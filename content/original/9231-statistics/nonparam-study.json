@@ -279,7 +279,7 @@
                 "label": "p-value (4 d.p.)",
                 "expected": "0.008853032903683318",
                 "type": "approximate",
-                "absolute_tolerance": 5e-05
+                "absolute_tolerance": 0.00005
               }
             ],
             "hint": "<p>A positive sign means a value above the null median, or a positive after-minus-before difference. Choose the tail from the alternative.</p>",
@@ -289,6 +289,10 @@
             "kind": "tip",
             "html": "<p>Decide which bin at the boundary must be included.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "4.4"
         ]
       }
     ],
@@ -477,7 +481,7 @@
             "label": "p-value (4 d.p.)",
             "expected": "0.0026631192591385594",
             "type": "approximate",
-            "absolute_tolerance": 5e-05
+            "absolute_tolerance": 0.00005
           }
         ],
         "hint": "<p>A positive sign means a value above the null median, or a positive after-minus-before difference. Choose the tail from the alternative.</p>",
@@ -735,6 +739,41 @@
           {
             "kind": "tip",
             "html": "<p>State the significance level with the decision.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "mf19-one-sample-boundary",
+            "prompt": "<p>Eight observations from a symmetric population give differences from the hypothesised median of \\(-1,2,-3,4,5,6,7,8\\). Use the two-tailed 5% signed-rank table.</p>",
+            "fields": [
+              {
+                "key": "statistic",
+                "label": "Smaller signed-rank sum",
+                "type": "number",
+                "expected": "4"
+              },
+              {
+                "key": "cutoff",
+                "label": "MF19 critical value",
+                "type": "number",
+                "expected": "3"
+              },
+              {
+                "key": "decision",
+                "label": "Decision",
+                "type": "choice",
+                "options": {
+                  "A": "Reject the null hypothesis",
+                  "B": "Do not reject the null hypothesis"
+                },
+                "expected": "B"
+              }
+            ],
+            "solution": "<p>The negative ranks sum to 4. The critical value is 3. Since \\(4&gt;3\\), do not reject the null hypothesis.</p>",
+            "hint": "<p>Rank absolute differences first. Use the smaller of the sums and the two-tailed 5% column.</p>"
           }
         ]
       },
@@ -769,7 +808,7 @@
                 "label": "p-value (4 d.p.)",
                 "expected": "0.057665787962435974",
                 "type": "approximate",
-                "absolute_tolerance": 5e-05
+                "absolute_tolerance": 0.00005
               }
             ],
             "hint": "<p>Rank magnitudes first. For a one-tailed alternative, check that the observed sum goes in the required direction.</p>",
@@ -779,6 +818,10 @@
             "kind": "tip",
             "html": "<p>Check the standard deviation and the direction of the continuity correction.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "4.4"
         ]
       }
     ],
@@ -844,6 +887,16 @@
           "<p>Rank the absolute differences from smallest to largest. Give each rank the sign of the original difference.</p><p>\\(P=210,\\quad Q=90,\\quad T=90\\).</p>",
           "<p>The null distribution has mean \\(150\\) and variance \\(1225\\).</p><p>Use the continuity boundary \\(\\frac{419}{2}\\).</p><p>The relevant normal tail \\(\\mathrm P(Z\\ge \\frac{\\frac{419}{2}-150}{35})\\) gives \\(0.0446\\).</p>",
           "<p>There is sufficient evidence that the population median process time is greater than 34 minutes.</p>"
+        ]
+      },
+      {
+        "title": "Read a two-sided critical value from MF19",
+        "question": "<p>Assume independent observations with a symmetric distribution. To test \\(H_0:m=20\\) against \\(H_1:m\\ne20\\), eight observations give differences from 20 of \\(-1,-2,3,4,5,6,7,8\\). Use MF19 to test at 5%.</p>",
+        "solution": [
+          "<p>The eight non-zero absolute differences are distinct and have ranks 1 to 8. The negative differences have ranks 1 and 2. Hence \\(Q=1+2=3\\) and \\(P=36-3=33\\).</p>",
+          "<p>Use the signed-rank table in MF19. Read the \\(n=8\\) row under the two-tailed 0.05 heading. The critical value is 3. The 0.05 one-tailed column would answer a different question.</p>",
+          "<p>\\(T=\\min(P,Q)=3\\). The rejection region is \\(T\\le3\\), so equality is enough and we reject \\(H_0\\).</p>",
+          "<p>There is evidence that the population median differs from 20.</p>"
         ]
       }
     ],
@@ -1235,6 +1288,41 @@
           {
             "kind": "tip",
             "html": "<p>State the significance level with the decision.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "mf19-matched-pairs-boundary",
+            "prompt": "<p>Eight paired differences in an independent, symmetric model are \\(2,-4,6,-8,10,12,14,16\\). Use the two-tailed 5% signed-rank table to decide whether the median difference is zero.</p>",
+            "fields": [
+              {
+                "key": "statistic",
+                "label": "Smaller signed-rank sum",
+                "type": "number",
+                "expected": "6"
+              },
+              {
+                "key": "cutoff",
+                "label": "MF19 critical value",
+                "type": "number",
+                "expected": "3"
+              },
+              {
+                "key": "decision",
+                "label": "Decision",
+                "type": "choice",
+                "options": {
+                  "A": "Reject the null hypothesis",
+                  "B": "Do not reject the null hypothesis"
+                },
+                "expected": "B"
+              }
+            ],
+            "solution": "<p>The negative ranks are 2 and 4, giving \\(T=6\\). At \\(n=8\\), the two-tailed critical value is 3. Do not reject the null hypothesis.</p>",
+            "hint": "<p>Each pair provides one difference. Use the row for the number of differences.</p>"
           }
         ]
       },
@@ -1269,7 +1357,7 @@
                 "label": "p-value (4 d.p.)",
                 "expected": "0.02804146144114241",
                 "type": "approximate",
-                "absolute_tolerance": 5e-05
+                "absolute_tolerance": 0.00005
               }
             ],
             "hint": "<p>Work with the positive rank sum. Apply the continuity correction before using the normal distribution.</p>",
@@ -1279,6 +1367,10 @@
             "kind": "tip",
             "html": "<p>Check the standard deviation and the direction of the continuity correction.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "4.4"
         ]
       }
     ],
@@ -1343,6 +1435,16 @@
         "solution": [
           "<p>\\(E(P)=\\frac{24(25)}{4}=150,\\qquad \\operatorname{Var}(P)=\\frac{24(25)(49)}{24}=1225\\).</p>",
           "<p>For the lower tail, the continuity-corrected boundary is \\(\\frac{175}{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Use the MF19 signed-rank table for paired measurements",
+        "question": "<p>Eight independent pairs of readings have after-minus-before differences \\(-2,-4,6,8,10,12,14,16\\). Assume the differences have a symmetric distribution. Test for a change in median at 5% using MF19.</p>",
+        "solution": [
+          "<p>The eight non-zero absolute differences are distinct and have ranks 1 to 8. The negative differences have ranks 1 and 2. Hence \\(Q=1+2=3\\) and \\(P=36-3=33\\).</p>",
+          "<p>Use the signed-rank table in MF19. Read the \\(n=8\\) row under the two-tailed 0.05 heading. The critical value is 3. The 0.05 one-tailed column would answer a different question.</p>",
+          "<p>\\(T=\\min(P,Q)=3\\). The rejection region is \\(T\\le3\\), so equality is enough and we reject \\(H_0\\).</p>",
+          "<p>There is evidence of a change in median for the paired readings.</p>"
         ]
       }
     ],
@@ -1728,6 +1830,115 @@
           {
             "kind": "tip",
             "html": "<p>Use an inclusive cutoff for the observed rank sum.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "mf19-rank-sum-boundary",
+            "prompt": "<p>For independent samples of sizes \\(m=4\\), \\(n=6\\), the smaller sample has pooled ranks \\(2,3,4,5\\). Apply the two-tailed 5% rank-sum table.</p>",
+            "fields": [
+              {
+                "key": "statistic",
+                "label": "Folded rank sum W",
+                "type": "number",
+                "expected": "14"
+              },
+              {
+                "key": "cutoff",
+                "label": "MF19 critical value",
+                "type": "number",
+                "expected": "12"
+              },
+              {
+                "key": "decision",
+                "label": "Decision",
+                "type": "choice",
+                "options": {
+                  "A": "Reject the null hypothesis",
+                  "B": "Do not reject the null hypothesis"
+                },
+                "expected": "B"
+              }
+            ],
+            "solution": "<p>\\(R_m=14\\) and \\(44-14=30\\). Hence \\(W=14&gt;12\\). Do not reject the null hypothesis.</p>",
+            "hint": "<p>Reflect the rank sum for the smaller sample and choose the smaller value before using the table.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "choose-design-and-assumptions",
+            "prompt": "<p>Choose the best test for each design. Assume all stated samples or pairs are independent and random.</p>",
+            "fields": [
+              {
+                "key": "asymmetric",
+                "label": "One sample, asymmetric population, test its median",
+                "type": "choice",
+                "options": {
+                  "A": "Sign test",
+                  "B": "Wilcoxon signed-rank test",
+                  "C": "Wilcoxon rank-sum test",
+                  "D": "Paired t-test",
+                  "E": "Pooled two-sample t-test"
+                },
+                "expected": "A"
+              },
+              {
+                "key": "pairedMedian",
+                "label": "Paired measurements, symmetric non-normal differences, test their median",
+                "type": "choice",
+                "options": {
+                  "A": "Sign test",
+                  "B": "Wilcoxon signed-rank test",
+                  "C": "Wilcoxon rank-sum test",
+                  "D": "Paired t-test",
+                  "E": "Pooled two-sample t-test"
+                },
+                "expected": "B"
+              },
+              {
+                "key": "independentMedian",
+                "label": "Independent groups with symmetric populations of the same shape, test a location shift",
+                "type": "choice",
+                "options": {
+                  "A": "Sign test",
+                  "B": "Wilcoxon signed-rank test",
+                  "C": "Wilcoxon rank-sum test",
+                  "D": "Paired t-test",
+                  "E": "Pooled two-sample t-test"
+                },
+                "expected": "C"
+              },
+              {
+                "key": "pairedMean",
+                "label": "Paired measurements with normal differences, test their mean",
+                "type": "choice",
+                "options": {
+                  "A": "Sign test",
+                  "B": "Wilcoxon signed-rank test",
+                  "C": "Wilcoxon rank-sum test",
+                  "D": "Paired t-test",
+                  "E": "Pooled two-sample t-test"
+                },
+                "expected": "D"
+              },
+              {
+                "key": "independentMean",
+                "label": "Independent normal groups with equal unknown variances, compare their means",
+                "type": "choice",
+                "options": {
+                  "A": "Sign test",
+                  "B": "Wilcoxon signed-rank test",
+                  "C": "Wilcoxon rank-sum test",
+                  "D": "Paired t-test",
+                  "E": "Pooled two-sample t-test"
+                },
+                "expected": "E"
+              }
+            ],
+            "solution": "<p>Use the sign test without a symmetry assumption. For signed ranks, rank absolute differences. For rank sum, pool independent samples. A paired t-test works on the differences. The pooled t-test here uses the equal-variance assumption.</p>",
+            "hint": "<p>Decide whether the data are paired or independent. Then check the target parameter and the distribution assumptions.</p>"
           }
         ]
       },
@@ -1762,7 +1973,7 @@
                 "label": "p-value (4 d.p.)",
                 "expected": "0.00904013300601946",
                 "type": "approximate",
-                "absolute_tolerance": 5e-05
+                "absolute_tolerance": 0.00005
               }
             ],
             "hint": "<p>Keep the ranks from both groups in a single ordering. In a directional test the sign of the deviation from the null mean matters.</p>",
@@ -1772,6 +1983,10 @@
             "kind": "tip",
             "html": "<p>Use the variance’s square root to standardise.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "4.4"
         ]
       }
     ],
@@ -1837,6 +2052,15 @@
           "<p>Rank the combined observations. Under the null, each selection of ranks of the right size is equally likely.</p><p>\\(R_m=274,\\quad m(m+n+1)-R_m=160,\\quad W=160\\).</p>",
           "<p>The null distribution has mean \\(217\\) and variance \\(\\frac{1736}{3}\\).</p><p>Use the continuity boundary \\(\\frac{547}{2}\\).</p><p>The relevant normal tail \\(\\mathrm P(Z\\ge \\frac{\\frac{547}{2}-217}{\\frac{2 \\sqrt{1302}}{3}})\\) gives \\(0.0094\\).</p>",
           "<p>There is sufficient evidence that A tends to have larger values than B.</p>"
+        ]
+      },
+      {
+        "title": "Use the two-sided rank-sum cutoff in MF19",
+        "question": "<p>Four study times in sample A are \\(12,15,18,21\\) minutes. Six in independent sample B are \\(17,24,26,29,30,32\\). Assume symmetric populations of the same shape. Use MF19 to test at the two-tailed 5% level for a location difference.</p>",
+        "solution": [
+          "<p>Rank all ten times together. Sample A takes ranks \\(1,2,4,5\\), so \\(R_m=12\\) for the smaller sample, \\(m=4\\).</p>",
+          "<p>With \\(n=6\\), the reflected sum is \\(m(m+n+1)-R_m=4\\times11-12=32\\). Thus \\(W=\\min(12,32)=12\\).</p>",
+          "<p>Read the \\(n=6\\) row, the \\(m=4\\) group and the two-tailed 0.05 column in the MF19 rank-sum table. The cutoff is 12. Since \\(W\\le12\\), reject the null hypothesis. There is evidence of a location difference.</p>"
         ]
       }
     ],

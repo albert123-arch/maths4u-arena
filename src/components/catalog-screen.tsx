@@ -18,6 +18,7 @@ import { BasketPanel, useTaskBasket } from "./task-basket";
 import { LessonPresentations } from "./lesson-presentations";
 import { ArchiveOriginNavigation } from './admin-archive-links';
 import { TeacherTaskPreview } from "./teacher-task-preview";
+import { FurtherStatisticsPreparation } from "./further-statistics-preparation";
 
 // Original imports store a shared stem and independent per-part prompts. Legacy
 // imports already contain the complete question in statement; keep that display.
@@ -179,23 +180,11 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
     </section>)}</div></section>) : visible.map(c => {
       const selected = c.chapters.find(ch => ch.id === chapter) ?? c.chapters[0], selectedIndex = c.chapters.findIndex(ch => ch.id === selected?.id);
       return <div key={c.id}>{lang === "ru" && c.description && <p className="muted course-description">{c.description}</p>}
-        {c.slug === "maths4u-9231-statistics" && !initial?.chapterTitle && !c.locked && <section className="card" aria-labelledby="further-statistics-preparation">
-          <h2 id="further-statistics-preparation">Before you start</h2>
-          <p>Paper 4 assumes knowledge from 9709 Papers 1, 3, 5 and 6. <a href="https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf#page=15">Cambridge 9231 prior knowledge</a></p>
-          <ul>
-            <li><Link href="/courses/maths4u-9709-p1/topics/orig_integration_areas">Definite integration and areas</Link> and <Link href="/courses/maths4u-9709-p3/topics/orig_9709_p3_int_substitution">integration by substitution</Link></li>
-            <li><Link href="/courses/maths4u-9709-s1/topics/orig_9709_s1_dist_tables_parameters">Discrete distributions</Link> and <Link href="/courses/maths4u-9709-s1/topics/orig_9709_s1_norm_normal_areas">normal probabilities</Link></li>
-          </ul>
-          <details><summary>Statistics 2 preparation (9709 Paper 6)</summary>
-            <p>Use these lessons to review shared skills. For the remaining Paper 6 work, use your course materials and the <a href="https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf#page=37">Cambridge 9709 syllabus</a>.</p>
-            <ul>
-              <li><strong>6.1 Poisson distribution.</strong> Review the model in <Link href="/courses/maths4u-9231-statistics/topics/stats_pgf_construct">Generating functions for common distributions</Link>. Study the Poisson approximation to the binomial and the normal approximation to the Poisson separately.</li>
-              <li><strong>6.2 Linear combinations.</strong> Review <Link href="/courses/maths4u-9231-statistics/topics/stats_pgf_sums">independent count sums</Link> and <Link href="/courses/maths4u-9231-statistics/topics/stats_inference_normal">differences of independent normal means</Link>. Practise general weighted combinations of random variables separately.</li>
-              <li><strong>6.3 Continuous random variables.</strong> Review <Link href="/courses/maths4u-9231-statistics/topics/stats_crv_density">probability densities and areas</Link> and <Link href="/courses/maths4u-9231-statistics/topics/stats_crv_moments">means and variances by integration</Link>.</li>
-              <li><strong>6.4 Sampling and estimation.</strong> Review <Link href="/courses/maths4u-9231-statistics/topics/stats_inference_one_sample">sample means, unbiased variance and standard error</Link> and <Link href="/courses/maths4u-9231-statistics/topics/stats_inference_differences">normal confidence intervals for differences</Link>. Cover random sample selection, the central limit theorem for one mean, and Paper 6 intervals for a single mean or proportion separately.</li>
-              <li><strong>6.5 Hypothesis tests.</strong> Review one- and two-tailed decisions in <Link href="/courses/maths4u-9231-statistics/topics/stats_inference_one_sample">one-sample inference</Link>. Cover one-mean normal tests, tests for a single binomial or Poisson count, and Type I and II error probabilities separately.</li>
-            </ul>
-          </details>
+        {c.slug === "maths4u-9231-statistics" && !c.locked && initial?.statisticsPreparation && <FurtherStatisticsPreparation units={initial.statisticsPreparation} />}
+        {c.slug === "olymp-number-theory2" && !c.locked && <section className="card" aria-labelledby="book2-published-scope">
+          <h2 id="book2-published-scope">{t("Модуль «Задачи на НОД»", "Advanced GCD module")}</h2>
+          <p>{t("Сейчас опубликованы одна глава, один урок и 20 письменных задач. Перед началом повторите признаки делимости, сравнения, алгоритм Евклида и тождество Безу.", "The published module contains one chapter, one lesson and 20 written problems. Revise divisibility, congruences, the Euclidean algorithm and Bézout’s identity before starting.")}</p>
+          <p>{t("Дальнейшие темы курса: делимость степеней, линейные диофантовы уравнения и китайская теорема об остатках.", "Planned topics include divisibility of powers, linear Diophantine equations and the Chinese remainder theorem.")}</p>
         </section>}
         {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p> : <div className="course-study-layout">
         <section className="card course-chapters"><h2>{t("Главы", "Chapters")} ({c.chapters.length})</h2>

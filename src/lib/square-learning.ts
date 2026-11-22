@@ -80,7 +80,7 @@ async function recordCheck(actor: Actor, event: z.infer<typeof eventSchema>, map
   return transaction(async tx => {
     await lockUser(tx, actor.id);
     const old = await tx.independentCheck.findUnique({ where: { userId_eventKey: { userId: actor.id, eventKey: event.eventKey } } });
-    if (old) { const alias = aliases.get(old.taskVersionId); ensure((old.taskVersionId === mappings.get(q.id) && old.contentVersion === topic.version || alias?.versionId === mappings.get(q.id) && alias?.contentVersion === old.contentVersion) && answerKey(old.answers) === answerKey(event.answers), 409, "EVENT_CONFLICT"); return; }
+    if (old) { const alias = aliases.get(old.taskVersionId); ensure((old.taskVersionId === mappings.get(q.id) && old.contentVersion === topic.version || alias?.versionId === mappings.get(q.id) && alias?.contentVersions.has(old.contentVersion)) && answerKey(old.answers) === answerKey(event.answers), 409, "EVENT_CONFLICT"); return; }
     // Keep device chronology so old guest mistakes cannot overwrite newer account work.
     // Future/extreme clocks are bounded; imported evidence cannot advance mastery.
     const now = Date.now(), checkedAt = new Date(imported ? Math.min(now, Math.max(now - 365 * 86400000, event.at)) : now);
@@ -113,9 +113,10 @@ export async function squareProgress(actor: Actor, topic: QuadraticTopic = quadr
   await assertLessonVisible(actor,topic.lessonId);
   const mappings = await visibleSquareMappings(actor,topic), uids = new Map([...mappings].map(([uid,v]) => [v,uid]));
   const aliases = topic.packageKey ? await packageCheckVersionAliases(topic.packageKey, new Set(mappings.values()), topic.version) : new Map();
+  const latest = new Set(uids.keys());
   for (const [old, current] of aliases) { const uid = uids.get(current.versionId); if (uid) uids.set(old, uid); }
   const rows = await db().independentCheck.findMany({ where: { userId: actor.id,...(topic.packageKey?{}:{contentVersion:topic.version}), taskVersionId: { in: [...uids.keys()] } }, orderBy: [{ checkedAt: "asc" }, { id: "asc" }] });
-  const evidence: Evidence[] = rows.filter(r => !aliases.has(r.taskVersionId) || aliases.get(r.taskVersionId)!.contentVersion === r.contentVersion).map(r => { const uid = uids.get(r.taskVersionId)!; return { eventKey: r.eventKey, uid, family: squareQuestion(uid, topic.key, topic.version).family_uid, correct: r.correct, helpUsed: r.helpUsed, at: r.checkedAt.getTime(), imported: r.imported }; });
+  const evidence: Evidence[] = rows.filter(r => latest.has(r.taskVersionId) || aliases.get(r.taskVersionId)?.contentVersions.has(r.contentVersion)).map(r => { const uid = uids.get(r.taskVersionId)!; return { eventKey: r.eventKey, uid, family: squareQuestion(uid, topic.key, topic.version).family_uid, correct: r.correct, helpUsed: r.helpUsed, at: r.checkedAt.getTime(), imported: r.imported }; });
   const notes = await db().learningProgress.findUnique({ where: { userId_lessonId: { userId: actor.id, lessonId: topic.lessonId } } });
   return { ...squareSnapshot(evidence), notesRead: notes?.completed ?? false };
 }
@@ -126,7 +127,7 @@ export async function importSquareProgress(actor: Actor, input: unknown, topic: 
   }).strict().parse(input);
   const mappings = await visibleSquareMappings(actor,topic);
   const aliases = topic.packageKey ? await packageCheckVersionAliases(topic.packageKey, new Set(mappings.values()), topic.version) : undefined;
-  let previous: { topic: QuadraticTopic; mappings: Map<string,string> } | undefined;
+  let previous: { topic: QuadraticTopic; mappings: Map<string,string>; aliases: ReadonlyMap<string, CompatibleCheckVersion> } | undefined;
   if (data.events.some(event => event.contentVersion && event.contentVersion !== topic.version)) {
     ensure(topic.previousBankVersion && topic.packageKey,400,"INVALID_INPUT");
     const oldTopic = packageTopic(topic.lessonId,topic.previousBankVersion);
@@ -137,15 +138,15 @@ export async function importSquareProgress(actor: Actor, input: unknown, topic: 
       const old = members.get(uid);
       if (old && (old.versionId === current || aliases?.get(old.versionId)?.versionId === current)) oldMappings.set(uid,old.versionId);
     }
-    previous = { topic: oldTopic, mappings: oldMappings };
+    previous = { topic: oldTopic, mappings: oldMappings, aliases: await packageCheckVersionAliases(topic.packageKey, new Set(oldMappings.values()), oldTopic.version) };
   }
   const batch = data.events.map(event => {
-    const target = !event.contentVersion || event.contentVersion === topic.version ? { topic, mappings } : previous;
+    const target = !event.contentVersion || event.contentVersion === topic.version ? { topic, mappings, aliases } : previous;
     ensure(target && (!event.contentVersion || target.topic.version === event.contentVersion)
       && target.mappings.has(event.uid)
       && gradeSquare(squareQuestion(event.uid,target.topic.key,target.topic.version),event.answers).valid,400,"INVALID_INPUT");
     return { event, target };
   });
-  for (const { event, target } of batch) await recordCheck(actor,event,target.mappings,true,target.topic, target.topic === topic ? aliases : undefined);
+  for (const { event, target } of batch) await recordCheck(actor,event,target.mappings,true,target.topic,target.aliases);
   return squareProgress(actor, topic);
 }

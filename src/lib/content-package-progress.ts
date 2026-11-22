@@ -4,7 +4,7 @@ import { packageVersionMappings } from "./content-packages";
 import { notationProgressPolicy } from "./content-progress-policy";
 import { digest } from "./security";
 
-export type CompatibleCheckVersion = { versionId: string; contentVersion: string };
+export type CompatibleCheckVersion = { versionId: string; contentVersions: Set<string> };
 type Member = { uid: string; taskId: string; versionId: string };
 function members(value: unknown): Member[] {
   const list = (value as { members?: unknown } | null)?.members;
@@ -17,7 +17,8 @@ export async function packageCheckVersionAliases(key: string, allowed: ReadonlyS
   // A numeric revision retains the same skills and identities. Read the old
   // evidence as earned, with the original grade and time from its receipt.
   const policy = revision?.current === pack
-    ? [{ fromVersion: revision.previous.version, fromFingerprint: digest(JSON.stringify(revision.previous)) }]
+    ? [{ fromVersion: revision.previous.version, fromFingerprint: digest(JSON.stringify(revision.previous)) },
+      ...notationProgressPolicy(revision.previous)]
     : notationProgressPolicy(pack);
   const aliases = new Map<string, CompatibleCheckVersion>();
   if (!policy.length || !allowed.size) return aliases;
@@ -32,7 +33,10 @@ export async function packageCheckVersionAliases(key: string, allowed: ReadonlyS
     for (const old of oldVersions) {
       const member = approved.find(m => m.versionId === old.id && m.taskId === old.taskId && m.uid === old.sourceUid);
       const latest = member && currentVersions.find(v => v.id === current.get(member.uid) && v.taskId === old.taskId && v.sourceUid === old.sourceUid);
-      if (latest && latest.id !== old.id) aliases.set(old.id, { versionId: latest.id, contentVersion: revision.fromVersion });
+      if (!latest) continue;
+      const alias = aliases.get(old.id) ?? { versionId: latest.id, contentVersions: new Set<string>() };
+      alias.contentVersions.add(revision.fromVersion);
+      aliases.set(old.id, alias);
     }
   }
   return aliases;

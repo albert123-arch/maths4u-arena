@@ -783,7 +783,7 @@
   },
   "addmaths-0606-functions-composites": {
     "updatedOn": "2026-11-22",
-    "description": "Choose the right order, apply the inner rule and restrict its output when needed.",
+    "description": "Form compositions and find their domains and ranges, including restricted inputs and turning points.",
     "sections": [
       {
         "id": "order",
@@ -991,6 +991,88 @@
             ]
           }
         ]
+      },
+      {
+        "id": "composite-range",
+        "title": "How do I find the range of a composition?",
+        "label": "Composite range",
+        "minutes": 9,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "1.2"
+        ],
+        "intro": "<p>The domain of \\(fg\\) contains the inputs \\(x\\) that survive both rules. The range contains the final outputs \\(y=f(g(x))\\). An intermediate value \\(g(x)\\) belongs to neither set automatically.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<ol><li>Keep the given inputs of \\(g\\) for which \\(g(x)\\) lies in the domain of \\(f\\).</li><li>Find the intermediate values \\(u=g(x)\\) on those inputs. Use the shape of the graph to locate any interior maximum or minimum.</li><li>Apply \\(f\\) to those attainable \\(u\\)-values. When \\(f\\) changes direction, check its turning points too.</li></ol>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-functions-composites-range-domain-check",
+            "prompt": "<p>Let \\(f(u)=\\sqrt{u-1}\\) on its natural domain. Let \\(g(x)=10-(x-1)^2\\) for \\(0\\le x\\le5\\). Find the domain and range of \\(fg\\). Write the range as an interval or an inequality in \\(y\\).</p>",
+            "fields": [
+              {
+                "type": "set",
+                "key": "domain",
+                "label": "Domain of fg",
+                "expected": "[0,4]",
+                "retry": [
+                  {
+                    "answer": "[-2,4]",
+                    "feedback": "<p>Also apply the stated condition \\(0\\le x\\le5\\).</p>"
+                  }
+                ]
+              },
+              {
+                "type": "set",
+                "key": "range",
+                "label": "Range of fg",
+                "expected": "[0,3]",
+                "retry": [
+                  {
+                    "answer": "[0,2sqrt(2)]",
+                    "feedback": "<p>Check the turning point \\(x=1\\), which is inside the allowed interval.</p>"
+                  }
+                ]
+              }
+            ],
+            "hint": "<p>Make the radicand non-negative first. Then use the vertex of \\(10-(x-1)^2\\) to find the largest output.</p>",
+            "solution": "<p>The condition \\(10-(x-1)^2\\ge1\\) gives \\(|x-1|\\le3\\), or \\(-2\\le x\\le4\\). Intersecting with \\([0,5]\\) gives domain \\([0,4]\\).</p><p>On this interval \\(g(x)\\) is greatest at \\(x=1\\), where \\(g(1)=10\\), and smallest at \\(x=4\\), where \\(g(4)=1\\). It takes every value between. Thus \\(\\sqrt{g(x)-1}\\) takes every value from \\(0\\) to \\(3\\), with both included.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Checking only the endpoints of an input interval works for a monotone function. If the composite changes direction inside the interval, also check the interior extreme value.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-functions-composites-range-turning-point-check",
+            "prompt": "<p>Let \\(f(u)=u^2\\) and \\(g(x)=x-1\\) for \\(0\\le x\\le3\\). Find the range of \\(fg\\). Give an interval or an inequality in \\(y\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "range",
+              "label": "Range of fg",
+              "expected": "[0,4]"
+            },
+            "retry": [
+              {
+                "answer": "[1,4]",
+                "feedback": "<p>The values \\(1\\) and \\(4\\) come from the endpoints. The interval also includes \\(x=1\\), where \\(g(x)=0\\) and \\(fg(x)=0\\).</p>"
+              }
+            ],
+            "hint": "<p>The values fed into the square are \\(-1\\le u\\le2\\). Does that interval contain zero?</p>",
+            "solution": "<p>The inner function reaches all of \\([-1,2]\\). The square decreases on \\([-1,0]\\) and increases on \\([0,2]\\). Its minimum is \\(0\\) at \\(u=0\\) and its maximum is \\(4\\) at \\(u=2\\). The range is \\([0,4]\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Label the first interval as inputs \\(x\\) and the final interval as outputs \\(y\\). Show why each finite endpoint is reached or excluded.</p>"
+          }
+        ]
       }
     ],
     "examples": [
@@ -1046,6 +1128,15 @@
           "<p>The output of g must be a valid input of f.</p>",
           "<p>Solve \\(4 - 4 x\\ge 4\\). Reverse the inequality when dividing by a negative number.</p>",
           "<p>Final answer: \\(x\\le 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the input and output sets of a composite",
+        "question": "<p>Let \\(f(u)=\\sqrt u\\) and \\(g(x)=4-x^2\\), where \\(-3\\le x\\le3\\). Find the domain and range of \\(fg\\).</p>",
+        "solution": [
+          "<p>The square root only accepts \\(u\\ge0\\). Require \\(4-x^2\\ge0\\), so \\(x^2\\le4\\). Intersect \\([-2,2]\\) with the stated domain \\([-3,3]\\) to get the domain \\([-2,2]\\).</p>",
+          "<p>On that interval, \\(x^2\\) runs through \\([0,4]\\). Therefore \\(g(x)=4-x^2\\) runs through \\([0,4]\\), with its maximum at the interior point \\(x=0\\). The two endpoints alone give \\(g=0\\) and miss the maximum.</p>",
+          "<p>As \\(g(x)\\) fills \\([0,4]\\), the increasing square root fills \\([0,2]\\). Hence the domain is \\(-2\\le x\\le2\\) and the range is \\(0\\le y\\le2\\), or \\([0,2]\\).</p>"
         ]
       }
     ],
@@ -1206,7 +1297,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Which rule goes first?</h2><p>\\(fg(x)=f(g(x))\\). Work from the bracket outwards.</p><h2>Does f squared mean the output is squared?</h2><p>\\(f^2(x)=f(f(x))\\) in this context.</p><h2>How can one rule limit the next?</h2><p>Check both domains. Solve the condition that the first output fits the next rule's domain.</p>",
+      "body": "<h2>Which rule goes first?</h2><p>\\(fg(x)=f(g(x))\\). Work from the bracket outwards.</p><h2>Does f squared mean the output is squared?</h2><p>\\(f^2(x)=f(f(x))\\) in this context.</p><h2>How can one rule limit the next?</h2><p>Check both domains. Solve the condition that the first output fits the next rule's domain.</p><h2>Find the range</h2><p>Restrict \\(x\\) first. Find the attainable \\(g(x)\\) and apply \\(f\\) to those values. Check interior turning points as well as endpoints.</p>",
       "checks": "<p>Let \\(f(x)=2 x + 7\\) and \\(g(x)=\\left(x - 4\\right)^{2}\\).</p><p>Find an expression for \\(fg(x)\\).</p><p>Answer follows.</p><p>\\(2 x^{2} - 16 x + 39\\)</p>",
       "examTip": "<p>For an inverse inequality, dividing by a negative coefficient reverses the order.</p>"
     }
@@ -2464,6 +2555,37 @@
         ]
       },
       {
+        "id": "reflect-quadratic-branch",
+        "title": "How do I sketch an inverse that is not a line?",
+        "label": "Reflect a curved branch",
+        "minutes": 8,
+        "objectiveCodes": [
+          "1.8"
+        ],
+        "intro": "<p>First restrict the original graph to a branch on which each output occurs once. Draw the original branch and use the same scales on both axes so that reflecting in \\(y=x\\) swaps coordinates visibly.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The reflected branch starts at the point with swapped endpoint coordinates. The original range becomes the inverse domain. Reflect only the stated domain of the original function.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not reflect the unused half of the parabola. Also distinguish a fixed point, where \\(f(x)=x\\), from an arbitrary intersection of a function and its inverse. An intersection off the mirror line would have a second, reflected intersection.</p>"
+          }
+        ]
+      },
+      {
         "id": "fixed-point",
         "title": "Where can these two lines meet?",
         "label": "Fixed point",
@@ -2623,6 +2745,23 @@
           "<p>The original x-intercept becomes the inverse y-intercept.</p>",
           "<p>Solve \\(4 x + 3=0\\), then exchange coordinates.</p>",
           "<p>Final answer: \\(- \\frac{3}{4}\\).</p>"
+        ]
+      },
+      {
+        "title": "Reflect the increasing branch of a parabola",
+        "question": "<p>Sketch \\(f(x)=(x-1)^2+2\\), for \\(x\\ge1\\), and its inverse on the same axes.</p>",
+        "solution": [
+          "<p>The original branch starts at \\((1,2)\\) and rises to the right. A second point is \\((2,3)\\). Its range is \\(y\\ge2\\).</p>",
+          "<p>Solving the inverse relation gives \\(f^{-1}(x)=1+\\sqrt{x-2}\\), for \\(x\\ge2\\). The plus sign selects the stated original branch \\(x\\ge1\\).</p>",
+          "<p>Reflect \\((1,2)\\) to \\((2,1)\\) and \\((2,3)\\) to \\((3,2)\\). Keep the reflected curve in the domain \\(x\\ge2\\).</p><p><img src=\"/assets/study/0606/functions/inverse-restricted-quadratic.svg\" alt=\"The branches start at (1,2) and (2,1) and reflect in y = x.\" width=\"332\" height=\"290\"></p>"
+        ]
+      },
+      {
+        "title": "Sketch an inverse branch on paper",
+        "question": "<p>On equal scales, sketch \\(g(x)=(x+2)^2-1\\), for \\(x\\ge-2\\), with \\(y=g^{-1}(x)\\). Include the mirror line and label both endpoints and one more reflected pair. Complete your drawing before revealing the model.</p>",
+        "solution": [
+          "<p>The endpoint \\((-2,-1)\\) and the point \\((-1,0)\\) belong to the original branch. Their reflections are \\((-1,-2)\\) and \\((0,-1)\\).</p>",
+          "<p>The inverse is \\(g^{-1}(x)=\\sqrt{x+1}-2\\), for \\(x\\ge-1\\). Check that your sketch starts at the correct included endpoint, follows the appropriate increasing branch, has the two reflected pairs and includes \\(y=x\\).</p><p><img src=\"/assets/study/0606/functions/inverse-restricted-quadratic-practice.svg\" alt=\"The branches start at (−2,−1) and (−1,−2) and reflect in y = x.\" width=\"332\" height=\"290\"></p>"
         ]
       }
     ],

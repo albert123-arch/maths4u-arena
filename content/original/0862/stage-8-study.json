@@ -514,7 +514,28 @@
           {
             "kind": "tip",
             "html": "<p>Use the inverse operation to check the sign of a quotient.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "check",
+            "id": "s8-estimate-negative-product",
+            "prompt": "<p>Predict the sign and check the magnitude using round numbers. Then calculate \\((-31)\\times 19\\).</p>",
+            "field": {
+              "key": "answer",
+              "type": "number",
+              "label": "Result",
+              "expected": "-589"
+            },
+            "hint": "<p>Use \\(30\\times20\\) to estimate the magnitude. One of the factors is negative.</p>",
+            "solution": "<p>The estimate is \\(-600\\). Since \\(31\\times19=589\\), the exact product is \\(-589\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ni.02"
         ]
       },
       {
@@ -583,7 +604,28 @@
           {
             "kind": "tip",
             "html": "<p>Write one line for the bracket and a second line for the product.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9
+          },
+          {
+            "kind": "check",
+            "id": "s8-root-power-order",
+            "prompt": "<p>Calculate \\((\\sqrt{81}-12)^2-\\sqrt[3]{64}\\times2\\).</p>",
+            "field": {
+              "key": "answer",
+              "type": "number",
+              "label": "Result",
+              "expected": "1"
+            },
+            "hint": "<p>Finish the roots, then the bracket and power. Complete the multiplication before the final subtraction.</p>",
+            "solution": "<p>\\((9-12)^2-4\\times2=9-8=1\\). Squaring the whole bracket differs from squaring just 12.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ni.01"
         ]
       },
       {
@@ -808,6 +850,22 @@
           "<p>\\(-5\\)</p>",
           "<p><strong>(b)</strong> Both \\(4^2=16\\) and \\((-4)^2=16\\) have a positive product.</p>",
           "<p>\\(-4\\) and \\(4\\)</p>"
+        ]
+      },
+      {
+        "title": "Estimate a signed quotient before working it out",
+        "question": "<p>Estimate \\((-398)\\div(-8)\\). Then find the exact value.</p>",
+        "solution": [
+          "<p>The two negatives cancel, so expect a positive number. \\(400\\div8=50\\) estimates the magnitude.</p>",
+          "<p>\\(398\\div8=49.75\\), just below 50 as expected.</p>"
+        ]
+      },
+      {
+        "title": "Keep each root and power in its own group",
+        "question": "<p>Calculate \\((\\sqrt{64}-10)^2-\\sqrt[3]{27}\\times4\\).</p>",
+        "solution": [
+          "<p>Compute \\(\\sqrt{64}=8\\) and \\(\\sqrt[3]{27}=3\\). The bracket becomes \\((8-10)^2=(-2)^2=4\\).</p>",
+          "<p>Multiply \\(3\\times4=12\\) before subtracting. The result is \\(4-12=-8\\).</p>"
         ]
       }
     ],
@@ -1117,6 +1175,81 @@
         ]
       },
       {
+        "id": "prime-powers",
+        "title": "How do prime factors help me find both?",
+        "label": "Prime powers",
+        "minutes": 8,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Prime factors are the building blocks of a whole number greater than one. A factor tree records each split until every branch ends at a prime.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>You can also divide repeatedly by small primes. Record each divisor, stop at 1 and use a power to group repeated primes.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "s8-prime-powers-180",
+            "prompt": "<p>Split 180 into prime factors. Count how often each prime occurs and enter the exponents in \\(180=2^a\\times3^b\\times5^c\\). Multiply your prime powers to check.</p>",
+            "fields": [
+              {
+                "key": "a",
+                "label": "Exponent of 2",
+                "type": "number",
+                "expected": "2"
+              },
+              {
+                "key": "b",
+                "label": "Exponent of 3",
+                "type": "number",
+                "expected": "2"
+              },
+              {
+                "key": "c",
+                "label": "Exponent of 5",
+                "type": "number",
+                "expected": "1"
+              }
+            ],
+            "hint": "<p>After 180 ÷ 2 = 90, see whether you can divide by 2 again. Continue until the remaining factor is one.</p>",
+            "solution": "<p>The successive prime divisors are 2, 2, 3, 3 and 5. Therefore \\(180=2^2\\times3^2\\times5\\), and \\(4\\times9\\times5=180\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "s8-prime-powers-hcf-lcm",
+            "prompt": "<p>Find the HCF and LCM of 72 and 90 by writing both prime factorisations first.</p>",
+            "fields": [
+              {
+                "key": "hcf",
+                "label": "Highest common factor",
+                "type": "number",
+                "expected": "18"
+              },
+              {
+                "key": "lcm",
+                "label": "Lowest common multiple",
+                "type": "number",
+                "expected": "360"
+              }
+            ],
+            "hint": "<p>Keep the smaller power of each prime for a common factor and the larger power for a common multiple.</p>",
+            "solution": "<p>\\(72=2^3\\times3^2\\) and \\(90=2\\times3^2\\times5\\). The HCF is \\(2\\times3^2=18\\); the LCM is \\(2^3\\times3^2\\times5=360\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>If a branch ends in 21, it is unfinished. Split it into 3 and 7 before counting the prime powers.</p>"
+          }
+        ]
+      },
+      {
         "id": "families",
         "title": "Where does a number belong?",
         "label": "Families",
@@ -1250,6 +1383,25 @@
           "<p><strong>(b)</strong> A negative whole-number value is an integer. Every integer is also rational.</p>",
           "<p>Integers</p>"
         ]
+      },
+      {
+        "title": "Find the prime factors of 84",
+        "question": "<p>Write 84 as a product of prime powers.</p>",
+        "solution": [
+          "<p>Split \\(84=2\\times42\\), then \\(42=2\\times21\\) and \\(21=3\\times7\\). Stop at 2, 2, 3 and 7 because each is prime.</p>",
+          "<p>Group the two copies of \\(2\\): \\(84=2^2\\times3\\times7\\).</p>",
+          "<p>Check by multiplication: \\(4\\times3\\times7=84\\).</p>"
+        ]
+      },
+      {
+        "title": "Use the least and greatest prime powers",
+        "question": "<p>Use prime factors to find the HCF and LCM of 60 and 84.</p>",
+        "solution": [
+          "<p>Start with \\(60=2^2\\times3\\times5\\) and \\(84=2^2\\times3\\times7\\). Both have \\(2^2\\) and one \\(3\\).</p>",
+          "<p>The HCF must divide both numbers, so keep each smaller exponent. A missing prime has exponent zero. Thus \\(\\mathrm{HCF}=2^2\\times3=12\\).</p>",
+          "<p>The LCM must be divisible by both numbers, so include each larger exponent. Thus \\(\\mathrm{LCM}=2^2\\times3\\times5\\times7=420\\).</p>",
+          "<p>Check that \\(60\\div12=5\\), \\(84\\div12=7\\), \\(420\\div60=7\\) and \\(420\\div84=5\\).</p>"
+        ]
       }
     ],
     "extraPractice": [
@@ -1365,7 +1517,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Which group size divides both totals?</h2><p>A factor divides a number exactly. To find the highest common factor, compare factor lists or use the common prime factors.</p><h2>When will two patterns meet again?</h2><p>The lowest common multiple is the first positive number that is a multiple of both inputs.</p><h2>Where does a number belong?</h2><p>The natural numbers are counting numbers. The integers include positive whole numbers, negative whole numbers and zero. A rational number can be written as a fraction of integers with non-zero denominator.</p><p><img src=\"/assets/study/0862/stage-8/factor-tree.svg\" alt=\"Factor tree for 36\" width=\"222\" height=\"170\"></p>",
+      "body": "<p>For prime factorisation, split until all factors are prime and write repeated primes as powers. Use the smallest exponent for each prime in the HCF and the largest for the LCM.</p><h2>Which group size divides both totals?</h2><p>A factor divides a number exactly. To find the highest common factor, compare factor lists or use the common prime factors.</p><h2>When will two patterns meet again?</h2><p>The lowest common multiple is the first positive number that is a multiple of both inputs.</p><h2>Where does a number belong?</h2><p>The natural numbers are counting numbers. The integers include positive whole numbers, negative whole numbers and zero. A rational number can be written as a fraction of integers with non-zero denominator.</p><p><img src=\"/assets/study/0862/stage-8/factor-tree.svg\" alt=\"Factor tree for 36\" width=\"222\" height=\"170\"></p>",
       "checks": "<p>A class has 102 wooden counters and 70 card squares. All objects must be used.</p><p>What is the greatest number of identical packs they can make?</p><p><strong>Check.</strong> \\(2\\)</p>",
       "examTip": "<p>Use the smallest family that contains the number when asked.</p>"
     }
@@ -3537,8 +3689,36 @@
           {
             "kind": "tip",
             "html": "<p>Name the direction and label the scale for each view.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Keep one scale in all three views. The front and top share the width. The front and side share the height. The top and side share the depth.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Notice how the width, depth and height match across the three views.</p>",
+            "figure": {
+              "src": "/assets/study/0862/stage-8/curriculum-orthographic-model.svg",
+              "alt": "Front, side and top views on one scale for a box 8 cm wide, 6 cm deep and 4 cm high",
+              "width": 320,
+              "height": 268,
+              "caption": ""
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>The model shows a cuboid 8 cm wide, 6 cm deep and 4 cm high. With one square for every 2 cm, the front spans 4 by 2 squares, the side 3 by 2 and the top 4 by 3.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
-        ]
+        ],
+        "objectiveCodes": [
+          "8Gg.07"
+        ],
+        "requirementStatus": "required"
       }
     ],
     "examples": [
@@ -3626,6 +3806,14 @@
           "<p>\\(16\\) mm</p>",
           "<p><strong>(b)</strong> The top view keeps width and depth. The side view keeps depth and height.</p>",
           "<p>Top: 14 mm by 4 mm. Side: 4 mm by 16 mm.</p>"
+        ]
+      },
+      {
+        "title": "Draw three views to one scale",
+        "question": "<p>On squared paper, copy the three labelled grids. Draw the front, side and top views of a box 10 cm wide, 4 cm deep and 6 cm high. Use one square to stand for 2 cm in all three views.</p><figure><img src=\"/assets/study/0862/stage-8/curriculum-orthographic-blank.svg\" alt=\"Blank grids labelled Front, Side and Top at a common scale of one square for two centimetres\" width=\"320\" height=\"268\"></figure>",
+        "solution": [
+          "<p>Convert the dimensions to 5 squares across, 2 squares deep and 3 squares high. Use front: width by height, side: depth by height and top: width by depth.</p>",
+          "<figure><img src=\"/assets/study/0862/stage-8/curriculum-orthographic-answer.svg\" alt=\"Front, side and top views on one scale for a box 10 cm wide, 4 cm deep and 6 cm high\" width=\"320\" height=\"268\"><figcaption>Compare your drawings. The front and top must be 5 squares wide, and the front and side 3 squares high.</figcaption></figure>"
         ]
       }
     ],
@@ -5473,7 +5661,16 @@
           {
             "kind": "tip",
             "html": "<p>Before concluding that a device is biased, check how it was used and whether your pattern persists over repeated trials.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Sp.04"
         ]
       }
     ],
@@ -5543,6 +5740,14 @@
           "<p>Add successes to get \\(8+33=41\\). Add trial counts to get \\(20+60=80\\).</p>",
           "<p>The combined relative frequency is \\(\\frac{41}{80}=0.5125\\).</p>",
           "<p>Averaging \\(0.4\\) and \\(0.55\\) would give the two runs the same weight, although the second has three times as many spins.</p>"
+        ]
+      },
+      {
+        "title": "Test a two-dice prediction",
+        "question": "<p>Predict how often the total of two fair dice is 7. List ordered outcomes that make 7 to justify your prediction.</p><p>Roll two distinguishable dice 12 times and keep a tally of 7 and not 7. Continue until you have 72 trials and fill a second row. Compare each observed fraction with the theoretical value.</p>",
+        "solution": [
+          "<p>Six of the 36 equally likely ordered outcomes total 7, so the chance is one sixth. The expected counts are 2 and 12 respectively.</p>",
+          "<p>One group obtained 3 in the first 12 and 13 after all 72. The fractions are one quarter and 13 over 72, compared with one sixth. Your tally can differ without disproving the model. Check both dice were rolled independently each time.</p>"
         ]
       }
     ],
@@ -6250,8 +6455,28 @@
           {
             "kind": "tip",
             "html": "<p>Leave light construction arcs so your method is visible.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>The orange arcs cross where both sides meet at C.</p>",
+            "figure": {
+              "src": "/assets/study/0862/stage-8/curriculum-construction-triangle-model.svg",
+              "alt": "Compass construction of triangle with base 6 centimetres and two sides of 5 centimetres; both arcs cross at C",
+              "width": 310,
+              "height": 194,
+              "caption": ""
+            }
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
-        ]
+        ],
+        "objectiveCodes": [
+          "8Gg.12"
+        ],
+        "requirementStatus": "required"
       },
       {
         "id": "bisect",
@@ -6314,8 +6539,39 @@
           {
             "kind": "tip",
             "html": "<p>Use the same compass opening for each pair of equal arcs.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Join both orange arc crossings to find the midpoint and the right angle.</p>",
+            "figure": {
+              "src": "/assets/study/0862/stage-8/curriculum-construction-segment-model.svg",
+              "alt": "Perpendicular bisector of the 6 centimetre segment XY drawn through the two crossings of equal 4 centimetre arcs",
+              "width": 310,
+              "height": 200,
+              "caption": ""
+            }
+          },
+          {
+            "kind": "key",
+            "html": "<p>The first orange arc marks equal distances OP and OQ. The next two meet at R.</p>",
+            "figure": {
+              "src": "/assets/study/0862/stage-8/curriculum-construction-angle-model.svg",
+              "alt": "Compass construction of a 90 degree angle bisector with equal marks P and Q and interior crossing R",
+              "width": 250,
+              "height": 190,
+              "caption": ""
+            }
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
-        ]
+        ],
+        "objectiveCodes": [
+          "8Gg.12"
+        ],
+        "requirementStatus": "required"
       }
     ],
     "examples": [
@@ -6383,6 +6639,24 @@
           "<p>Make two matching arcs from X and Y, with the same compass opening greater than half XY. Join the intersections of the arcs.</p>",
           "<p><strong>(c)</strong> The first two cuts are equally far from the vertex, and the new crossing is equally far from both cuts.</p>",
           "<p>From the vertex, draw one arc cutting both arms. Use each crossing as a centre for a pair of arcs of equal radius. Join the vertex to the interior crossing of these new arcs.</p>"
+        ]
+      },
+      {
+        "title": "Construct a triangle with a ruler and compass",
+        "question": "<p>Draw segment AB 8 cm long. Construct a triangle ABC above AB with AC = BC = 5 cm. Keep both compass arcs on your drawing. Compare with the model after completing the triangle.</p>",
+        "solution": [
+          "<p>Set the compass to 5 cm and draw an arc from A. With the same opening, draw another arc from B. Label the crossing above AB as C and join A to C and B to C.</p>",
+          "<figure><img src=\"/assets/study/0862/stage-8/curriculum-construction-triangle-answer.svg\" alt=\"Compass construction of triangle with base 8 centimetres and two sides of 5 centimetres; both arcs cross at C\" width=\"310\" height=\"194\"><figcaption>Check both arcs cross at C and verify both sloping sides are 5 cm.</figcaption></figure>"
+        ]
+      },
+      {
+        "title": "Construct a midpoint and an angle bisector",
+        "question": "<p>Draw XY 8 cm long and use 5 cm arcs to construct its perpendicular bisector and midpoint M. Draw a separate 60° angle and construct its bisector with your compass. Keep all the construction arcs visible before checking each diagram.</p>",
+        "solution": [
+          "<p>With the compass fixed at 5 cm, draw arcs from X and Y above and below the segment. Join both crossings. The line crosses XY at M and forms a right angle there.</p>",
+          "<figure><img src=\"/assets/study/0862/stage-8/curriculum-construction-segment-answer.svg\" alt=\"Perpendicular bisector of the 8 centimetre segment XY drawn through the two crossings of equal 5 centimetre arcs\" width=\"310\" height=\"200\"><figcaption>Compare the two crossings. Check XM = MY = 4 cm and check the right angle.</figcaption></figure>",
+          "<p>From O, mark points P and Q an equal distance along the two arms. Use the same compass opening at P and Q and mark the crossing R inside the angle. Draw OR, then check the two angles are both 30°.</p>",
+          "<figure><img src=\"/assets/study/0862/stage-8/curriculum-construction-angle-answer.svg\" alt=\"Compass construction of a 60 degree angle bisector with equal marks P and Q and interior crossing R\" width=\"250\" height=\"190\"><figcaption>Look for equal O–P and O–Q lengths and equal distances from R to P and Q.</figcaption></figure>"
         ]
       }
     ],
@@ -7747,6 +8021,11 @@
           {
             "kind": "tip",
             "html": "<p>Check several vertices, using the same vector each time.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -7811,6 +8090,15 @@
           {
             "kind": "tip",
             "html": "<p>Check the mirror line is halfway between the point and its image.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
         ]
       },
@@ -7868,6 +8156,11 @@
           {
             "kind": "tip",
             "html": "<p>Give an equation for the line when using coordinates.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -7933,6 +8226,39 @@
           "<p>\\(3\\)</p>",
           "<p><strong>(b)</strong> All points on that vertical line are equidistant from the point and its image.</p>",
           "<p>The mirror is the perpendicular bisector of the two points. It is the entire vertical line through the midpoint.</p>"
+        ]
+      },
+      {
+        "title": "Name a shifted mirror line from a whole image",
+        "question": "<p>The grid shows triangle \\(A(1,0),\\quad B(4,0),\\quad C(2,2)\\) and its image \\(A^{\\prime}(1,6),\\quad B^{\\prime}(4,6),\\quad C^{\\prime}(2,4)\\). What is the mirror line?</p><p><img src=\"/assets/study/0862/stage-8/curriculum-mirror-horizontal.svg\" width=\"330\" height=\"330\" alt=\"Triangle ABC and triangle A prime B prime C prime. Each pair of vertices is on a vertical segment with midpoint y equals 3.\"></p>",
+        "solution": [
+          "<p>The segments joining corresponding vertices are vertical. Their midpoints all have y-coordinate 3, so their common perpendicular bisector is the horizontal line \\(y=3\\).</p>",
+          "<p>For a vertical line such as \\(x=2\\), reverse the signed horizontal distance instead. The general rule is \\((x,y)\\mapsto(4-x,y)\\).</p>"
+        ]
+      },
+      {
+        "title": "Draw the two diagonal reflections",
+        "question": "<p>On squared paper plot triangle \\(A(1,0),\\quad B(4,0),\\quad C(2,2)\\). Draw and label its image in \\(y=x\\), then draw a separate image of the original triangle in \\(y=-x\\).</p>",
+        "solution": [
+          "<p>Across \\(y=x\\) the coordinates swap. Across \\(y=-x\\) they swap and both signs change.</p>",
+          "<p>Your first image should have vertices \\(A^{\\prime}(0,1),\\quad B^{\\prime}(0,4),\\quad C^{\\prime}(2,2)\\). Your second should have vertices \\(A^{\\prime}(0,-1),\\quad B^{\\prime}(0,-4),\\quad C^{\\prime}(-2,-2)\\). Join the labels in the same order and check that each image has the same side lengths as the original.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-mirror-diagonal.svg\" width=\"330\" height=\"330\" alt=\"Original triangle ABC and its reflected image in the falling diagonal y equals minus x.\"></p>"
+        ]
+      },
+      {
+        "title": "Translate the complete triangle and check the vector",
+        "question": "<p>Plot A at (1, −1), B at (3, 0) and C at (2, 2). Move the triangle 4 units left and 3 units up. Draw and label the image A′B′C′, then write the vector in column notation.</p>",
+        "solution": [
+          "<p>Subtract 4 from each x-coordinate and add 3 to each y-coordinate. A′ is \\((-3,2)\\), B′ is \\((-1,3)\\) and C′ is \\((-2,5)\\). Each vertex moves by \\(\\begin{pmatrix}-4\\\\3\\end{pmatrix}\\).</p>",
+          "<p><img width=\"320\" height=\"280\" src=\"/assets/study/0862/stage-8/curriculum-translate-whole-triangle.svg\" alt=\"Triangle ABC moves four units left and three up, with all six vertices marked\"></p>"
+        ]
+      },
+      {
+        "title": "Reflect vertices across a vertical line away from the origin",
+        "question": "<p>Plot A at (3, 1), B at (5, 1) and C at (4, 3). Reflect the triangle in the vertical line x = 2. Label the three image vertices and verify that each pair is the same distance from the line.</p>",
+        "solution": [
+          "<p>Keep the heights and count across \\(x=2\\). The new x-coordinates are \\(2-(3-2)=1\\), \\(2-(5-2)=-1\\), and \\(2-(4-2)=0\\).</p>",
+          "<p><img width=\"320\" height=\"280\" src=\"/assets/study/0862/stage-8/curriculum-mirror-vertical-shifted.svg\" alt=\"Triangle ABC and its mirror image on opposite sides of the line x equals 2\"></p>"
         ]
       }
     ],
@@ -8120,6 +8446,10 @@
           {
             "kind": "tip",
             "html": "<p>Label the centre before making the turn.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
           }
         ]
       },
@@ -8184,6 +8514,11 @@
           {
             "kind": "tip",
             "html": "<p>Check the shape remains similar and the matching sides use the same factor.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -8317,6 +8652,23 @@
           "<p>\\(2\\)</p>",
           "<p><strong>(b)</strong> Repeat for another pair of matching points to locate the centre if it is unknown.</p>",
           "<p>The original point, its image and the centre should lie on the same line.</p>"
+        ]
+      },
+      {
+        "title": "Recover the centre and direction from two triangles",
+        "question": "<p>Look at triangle \\(A(3,1),\\quad B(5,1),\\quad C(3,2)\\) and its image \\(A^{\\prime}(1,3),\\quad B^{\\prime}(1,5),\\quad C^{\\prime}(0,3)\\). Describe the rotation fully.</p><p><img src=\"/assets/study/0862/stage-8/curriculum-recover-rotation.svg\" width=\"330\" height=\"330\" alt=\"Non-overlapping triangles ABC and A prime B prime C prime to identify the rotation.\"></p>",
+        "solution": [
+          "<p>Draw the perpendicular bisectors of \\(AA'\\) and \\(CC'\\) to locate a point the same distance from each vertex and its image. They meet at \\((1,1)\\).</p>",
+          "<p>The ray from \\((1,1)\\) to \\(A\\) points right; the ray to \\(A'\\) points up. The rotation is \\(90^\\circ\\) anticlockwise about \\((1,1)\\). Check the same quarter-turn sends \\(B\\) to \\(B'\\) and \\(C\\) to \\(C'\\).</p>"
+        ]
+      },
+      {
+        "title": "Draw an enlargement centred at a vertex",
+        "question": "<p>Plot triangle \\(A(1,1),\\quad B(3,1),\\quad C(2,3)\\). Enlarge it by scale factor 2 with centre at A. Draw and label every image vertex.</p>",
+        "solution": [
+          "<p>The centre stays fixed. Double the displacement of each of the other vertices from A. The image is \\(A^{\\prime}(1,1),\\quad B^{\\prime}(5,1),\\quad C^{\\prime}(3,5)\\). Join all three vertices.</p>",
+          "<p>Check that \\(A'B'=2AB\\) and that the sides of the image are parallel to the matching sides of the object.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-enlarge-from-vertex.svg\" width=\"330\" height=\"330\" alt=\"Triangle ABC and scale-factor-two image sharing their vertex A.\"></p>"
         ]
       }
     ],
@@ -8639,7 +8991,16 @@
           {
             "kind": "tip",
             "html": "<p>Make a prediction and decide what you would measure before collecting data.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.01"
         ]
       }
     ],
@@ -8702,6 +9063,14 @@
           "<p>Record your travel time to school today, in minutes</p>",
           "<p><strong>(b)</strong> The trial should reveal whether the question produces data suitable for the investigation.</p>",
           "<p>Check that people understand the question, use minutes and record the same trip.</p>"
+        ]
+      },
+      {
+        "title": "Trial a measurement and justify a sample",
+        "question": "<p>Predict whether narrow leaves are shorter than wide leaves. Choose a collection of fallen leaves. Mark a centre line for measuring length and use a consistent rule for widest width. Decide your own cutoff for narrow and wide before selecting leaves.</p><p>Mix or number the leaves, take 4 without choosing by size, then trial the measurements. Record group, width and length for each. Improve one rule after the trial, then collect a fresh random sample of 12 and compare groups.</p>",
+        "solution": [
+          "<p>Example improvement: agree whether to include the stalk, then use the same rule for every leaf. Pick a number randomly, not the easiest leaf to measure. Keep the pilot separate if the method changed.</p>",
+          "<p>In your conclusion state both group sample sizes, the comparison you used and one limit. A small group or overlap between measurements makes a claim about all leaves less secure.</p>"
         ]
       }
     ],
@@ -8915,7 +9284,16 @@
           {
             "kind": "tip",
             "html": "<p>Check that all the disjoint parts add to the total.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -8972,7 +9350,16 @@
           {
             "kind": "tip",
             "html": "<p>Check the grand total using the row totals and again using the column totals.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -9036,7 +9423,16 @@
           {
             "kind": "tip",
             "html": "<p>Give a clear scale and a key for both groups.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -9093,7 +9489,16 @@
           {
             "kind": "tip",
             "html": "<p>Check the angles add to one complete turn.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       }
     ],
@@ -9178,6 +9583,42 @@
           "<p>\\(216\\) degrees</p>",
           "<p><strong>(b)</strong> Keep the total count with the pie charts if counts will also be compared.</p>",
           "<p>Each circle is the same size and only shows shares of its own total.</p>"
+        ]
+      },
+      {
+        "title": "Construct two views of one table",
+        "question": "<p>On squared paper draw dual bars for Groups A and B, then use the same data to draw compound bars. Label the horizontal categories, start the vertical count scale at zero and give each group a key. Which display makes each group easier to compare?</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Group A</th><th scope=\"col\">Group B</th></tr></thead><tbody><tr><th scope=\"row\">Red</th><td>2</td><td>4</td></tr><tr><th scope=\"row\">Blue</th><td>4</td><td>4</td></tr><tr><th scope=\"row\">Gold</th><td>6</td><td>4</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Draw equal-width A and B bars next to each other for each category. Use the same vertical scale and the same group colours across all categories. Dual bars make the two individual heights easy to compare.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-dual-8.svg\" width=\"360\" height=\"226\" alt=\"Dual bars for Red, Group A 2 and Group B 4, Blue, Group A 4 and Group B 4, Gold, Group A 6 and Group B 4\"></p>",
+          "<p>For the compound display, begin the B segment at the top of A. The full heights must be 6, 8, 10. Use the key to check both components and compare the totals.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-compound-8.svg\" width=\"360\" height=\"226\" alt=\"Compound bars for Red, Group A 2 and Group B 4, Blue, Group A 4 and Group B 4, Gold, Group A 6 and Group B 4\"></p>"
+        ]
+      },
+      {
+        "title": "Construct a whole from category counts",
+        "question": "<p>Draw and label a pie chart for these counts. Include a key, calculate all sectors and explain what the full circle represents.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Red</th><td>6</td></tr><tr><th scope=\"row\">Blue</th><td>8</td></tr><tr><th scope=\"row\">Gold</th><td>10</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The full circle represents 24 observations. Each observation represents 15°. The three angles are 90°, 120°, 150°; add them to check they make 360°.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-pie-8.svg\" width=\"360\" height=\"226\" alt=\"Pie chart with Red sector 90 degrees, Blue sector 120 degrees, Gold sector 150 degrees\"></p>"
+        ]
+      },
+      {
+        "title": "Organise individual replies in three tables",
+        "question": "<p>Each entry records one learner’s club choice: Both, Both, Only Art, Only Art, Neither, Only Music, Only Music, Both, Only Art, Only Art, Neither, Only Music, Only Music, Only Music.</p><p>Make a tally chart and count the frequency in each of the four groups. Then make a two-way table with Art yes/no as its rows and Music yes/no as its columns. Include all marginal totals.</p>",
+        "solution": [
+          "<p>Read each entry once. Use four separate tally rows. A fifth mark crosses the first four.</p><table><caption>Frequency by exact choice</caption><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Tally in groups of five</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Art only</th><td>||||</td><td>4</td></tr><tr><th scope=\"row\">Music only</th><td>||||/</td><td>5</td></tr><tr><th scope=\"row\">Both</th><td>|||</td><td>3</td></tr><tr><th scope=\"row\">Neither</th><td>||</td><td>2</td></tr></tbody></table>",
+          "<p>Both belongs in the Yes–Yes cell. Neither belongs in No–No. Add across rows and down columns.</p><table><caption>Counts for the two choices</caption><thead><tr><th scope=\"col\">Art</th><th scope=\"col\">Music: yes</th><th scope=\"col\">Music: no</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Yes</th><td>3</td><td>4</td><td>7</td></tr><tr><th scope=\"row\">No</th><td>5</td><td>2</td><td>7</td></tr><tr><th scope=\"row\">Total</th><td>8</td><td>6</td><td>14</td></tr></tbody></table>",
+          "<p>Check that all four combinations account for 14 learners and both sets of marginal totals give that same result.</p>"
+        ]
+      },
+      {
+        "title": "Build the same groups in a Venn and a Carroll diagram",
+        "question": "<p>There are 16 pupils. 8 take Art, 8 take Music and 3 take both. Draw a Venn diagram and a Carroll diagram for the pupils. Include pupils who take neither.</p>",
+        "solution": [
+          "<p>Place the shared pupils first. Subtract that number from each club total and count those inside the two circles. Put any pupils still uncounted outside both circles but within the rectangle.</p><p><img src=\"/assets/study/0862/stage-8/curriculum-art-music-venn-8.svg\" width=\"324\" height=\"165\" alt=\"Venn diagram showing 5 first only, 3 both, 5 second only and 3 outside\"></p>",
+          "<table><caption>Carroll diagram using the same four groups</caption><thead><tr><th scope=\"col\">Art</th><th scope=\"col\">Music: yes</th><th scope=\"col\">Music: no</th></tr></thead><tbody><tr><th scope=\"row\">Yes</th><td>3</td><td>5</td></tr><tr><th scope=\"row\">No</th><td>5</td><td>3</td></tr></tbody></table>",
+          "<p>Your overlap and Yes–Yes box should each contain 3. All four entries should add to 16.</p>"
         ]
       }
     ],
@@ -9383,7 +9824,16 @@
           {
             "kind": "tip",
             "html": "<p>Check an exact boundary belongs to only one group.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -9440,7 +9890,16 @@
           {
             "kind": "tip",
             "html": "<p>Use the key before reading the shortest or longest value.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -9526,7 +9985,26 @@
             },
             "hint": "<p>Trace the trend from the left of the plot to the right.</p>",
             "solution": "<p>Delays tend to fall as distance rises, so the association is negative.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 12,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 13,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       },
       {
@@ -9603,7 +10081,16 @@
           {
             "kind": "tip",
             "html": "<p>Use the key rather than guessing from the visual size.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 14,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8Ss.03"
         ]
       }
     ],
@@ -9694,6 +10181,59 @@
         "solution": [
           "<p>Each day contributes a temperature and a visitor count. Keep the two values together as one point.</p>",
           "<p>The points tend upwards. The count at 21 °C is below the count at 19 °C, but the overall association is positive.</p>"
+        ]
+      },
+      {
+        "title": "Draw the grouped observations to scale",
+        "question": "<p>Construct a frequency diagram for these measurements. Put boundaries on a continuous horizontal scale and mark every bar height on a count scale.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Range</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\">0 ≤ x &lt; 2</th><td>2</td></tr><tr><th scope=\"row\">2 ≤ x &lt; 4</th><td>5</td></tr><tr><th scope=\"row\">4 ≤ x &lt; 6</th><td>3</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The classes have the same width, so their heights can show the frequencies directly. Start the vertical axis at zero. Make neighbouring bars meet at the labelled class boundaries.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-equal-width-frequency-8.svg\" width=\"360\" height=\"226\" alt=\"Equal-width frequency diagram with class boundaries [0, 2, 4, 6], frequencies [2, 5, 3].\"></p>",
+          "<p>Check the heights add to 10 observations. The boundary between two bars belongs only to the class that includes that value.</p>"
+        ]
+      },
+      {
+        "title": "Organise every value into stems and leaves",
+        "question": "<p>Readings: 25, 19, 20, 21, 25, 17, 30. Construct a stem-and-leaf diagram and give a key.</p>",
+        "solution": [
+          "<p>Group by tens. For every reading write its units digit as a leaf in that row, then order the leaves in each row. A repeated value needs a repeated leaf.</p>",
+          "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Stem</th><th scope=\"col\">Leaves</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>7 9</td></tr><tr><th scope=\"row\">2</th><td>0 1 5 5</td></tr><tr><th scope=\"row\">3</th><td>0</td></tr></tbody></table></div>",
+          "<p>Key: 2 | 5 means 25.</p>",
+          "<p>Count 7 leaves, one for every reading. Both copies of 25 must still be shown.</p>"
+        ]
+      },
+      {
+        "title": "Plot the measurements as pairs",
+        "question": "<p>Draw a scatter graph for the observations. Use the first measurement on the horizontal axis. Do not join the points. Describe the overall relationship without claiming it is a cause.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Practice sessions</th><th scope=\"col\">Tasks solved</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>4</td></tr><tr><th scope=\"row\">2</th><td>5</td></tr><tr><th scope=\"row\">3</th><td>4</td></tr><tr><th scope=\"row\">4</th><td>7</td></tr><tr><th scope=\"row\">5</th><td>8</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Each row produces one point. Keep its two measurements paired and label the axes separately.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-paired-scatter-8.svg\" width=\"360\" height=\"226\" alt=\"Tasks solved against Practice sessions, plotted points [(1, 4), (2, 5), (3, 4), (4, 7), (5, 8)].\"></p>",
+          "<p>The overall association is positive, with several points away from a straight pattern. Check that there is a point for every row.</p>"
+        ]
+      },
+      {
+        "title": "Connect points from successive weeks",
+        "question": "<p>Draw a time-series graph for the weekly totals. Label the time axis and write one sentence about the pattern.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Books read</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>4</td></tr><tr><th scope=\"row\">2</th><td>6</td></tr><tr><th scope=\"row\">3</th><td>5</td></tr><tr><th scope=\"row\">4</th><td>8</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The four weeks are equally spaced on the horizontal axis. Connect successive observations in chronological order so the reader can see the changes.</p>",
+          "<p><img src=\"/assets/study/0862/stage-8/curriculum-weekly-time-series.svg\" width=\"360\" height=\"226\" alt=\"Books read against Week, plotted points [(1, 4), (2, 6), (3, 5), (4, 8)].\"></p>",
+          "<p>The total generally rises, but it dips from week 2 to week 3. The line describes recorded data and does not prove the rise will continue.</p>"
+        ]
+      },
+      {
+        "title": "Show changes along the depth of a pond",
+        "question": "<p>At depths 0, 1, 2 and 3 m a class measured temperatures of 18, 16, 14 and 13 °C. Draw a line graph. Give the depth interval where the temperature falls least.</p>",
+        "solution": [
+          "<p>Use depth on the horizontal axis and temperature on the vertical axis. Plot and join successive depths.</p><p><img src=\"/assets/study/0862/stage-8/curriculum-pond-line-8.svg\" width=\"326\" height=\"216\" alt=\"Water temperature falls from 18 degrees at the surface to 13 at 3 metres\"></p>",
+          "<p>Each interval spans 1 m. The last interval has a smaller drop, 1 °C rather than 2 °C.</p>"
+        ]
+      },
+      {
+        "title": "Make a clear infographic for the library",
+        "question": "<p>A pupil council wants to show which books to order. Use the data to make a small infographic suitable for a notice board. Give it a clear title, a labelled key and the actual number of votes in each category. Keep all full symbols the same size.</p><table><caption>Pupil votes</caption><thead><tr><th scope=\"col\">Book category</th><th scope=\"col\">Votes</th></tr></thead><tbody><tr><th scope=\"row\">Comics</th><td>12</td></tr><tr><th scope=\"row\">Mysteries</th><td>6</td></tr><tr><th scope=\"row\">Sport</th><td>3</td></tr></tbody></table>",
+        "solution": [
+          "<p>Use one full circle to stand for 3 votes. Write the count beside each row so the reader can check the picture against the table.</p><p><img src=\"/assets/study/0862/stage-8/curriculum-library-infographic-8.svg\" width=\"326\" height=\"201\" alt=\"Library survey infographic with Comics: 12, Mysteries: 6, Sport: 3. Each large circle represents 3 votes\"></p>",
+          "<p>Check that your title says who the data are about. A half-symbol has half the value of a full one, and the largest total should have the most filled symbols.</p>"
         ]
       }
     ],

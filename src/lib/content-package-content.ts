@@ -145,11 +145,28 @@ import stage9Transformations from "../../content/original/0862/stage-9-transform
 import stage9Statistics from "../../content/original/0862/stage-9-statistics-v1.json";
 import stage9CheckpointReview from "../../content/original/0862/stage-9-checkpoint-review-v1.json";
 import stage9MathematicalThinking from "../../content/original/0862/stage-9-mathematical-thinking-v1.json";
+import inductionCurriculum from "../../content/original/9231-fp1/induction-curriculum-revision.json";
+import crvCurriculum from "../../content/original/9231-statistics/crv-curriculum-revision.json";
+import differentialEquationsRevision from "../../content/original/9709-p3/differential-equations-revision.json";
+import geometryCurriculum from "../../content/original/0580/geometry-curriculum-revision.json";
+import percentagesCurriculum from "../../content/original/0580/percentages-curriculum-revision.json";
+import trigonometryCurriculum from "../../content/original/0580/trigonometry-curriculum-revision.json";
+import stage9CalculationCurriculum from "../../content/original/0862/stage-9-number-and-calculation-curriculum-revision.json";
 import { notationProgressPolicy } from "./content-progress-policy";
 import type { QuadraticTopic } from "./square-model";
 import { practicePrecisionPolicy } from "./lesson-answer-precision";
 import { reviseQuestionBank } from "./content-package-revision";
-export const contentPackages: ContentPackage[] = [contentPackageSchema.parse(roots),contentPackageSchema.parse(rational),contentPackageSchema.parse(summation),contentPackageSchema.parse(matrices1),contentPackageSchema.parse(polar),contentPackageSchema.parse(vectors),contentPackageSchema.parse(induction),contentPackageSchema.parse(statsCrv),contentPackageSchema.parse(statsInference),contentPackageSchema.parse(statsChi2),contentPackageSchema.parse(statsNonparam),contentPackageSchema.parse(statsPgf),contentPackageSchema.parse(fp2Hyperbolic),contentPackageSchema.parse(fp2Matrices2),contentPackageSchema.parse(fp2Differentiation),contentPackageSchema.parse(fp2Integration),contentPackageSchema.parse(fp2Complex),contentPackageSchema.parse(fp2Ode),contentPackageSchema.parse(mechanicsProjectiles),contentPackageSchema.parse(mechanicsEquilibrium),contentPackageSchema.parse(mechanicsCircular),contentPackageSchema.parse(mechanicsHooke),contentPackageSchema.parse(mechanicsVariable),contentPackageSchema.parse(mechanicsMomentum),contentPackageSchema.parse(p1Quadratics),contentPackageSchema.parse(p1Functions),contentPackageSchema.parse(p1CoordinateGeometry),contentPackageSchema.parse(p1CircularMeasure),contentPackageSchema.parse(p1Trigonometry),contentPackageSchema.parse(p1Series),contentPackageSchema.parse(p1BinomialExpansion),contentPackageSchema.parse(p1Differentiation),contentPackageSchema.parse(p1Integration),contentPackageSchema.parse(p3Algebra),contentPackageSchema.parse(p3FurtherAlgebra),contentPackageSchema.parse(p3Logarithms),contentPackageSchema.parse(p3Trigonometry),contentPackageSchema.parse(p3Differentiation),contentPackageSchema.parse(p3Integration),contentPackageSchema.parse(p3NumericalMethods),contentPackageSchema.parse(p3Vectors),contentPackageSchema.parse(p3DifferentialEquations),contentPackageSchema.parse(p3ComplexNumbers),contentPackageSchema.parse(m1Forces),contentPackageSchema.parse(m1Kinematics),contentPackageSchema.parse(m1Momentum),contentPackageSchema.parse(m1Newton),contentPackageSchema.parse(m1Energy),contentPackageSchema.parse(s1Representation),contentPackageSchema.parse(s1CentralTendency),contentPackageSchema.parse(s1Variation),contentPackageSchema.parse(s1Probability),contentPackageSchema.parse(s1Counting),contentPackageSchema.parse(s1Distributions),contentPackageSchema.parse(s1BinomialGeometric),contentPackageSchema.parse(s1Normal)];
+const primaryPackages = [
+  roots, rational, summation, matrices1, polar, vectors, induction, statsCrv, statsInference, statsChi2,
+  statsNonparam, statsPgf, fp2Hyperbolic, fp2Matrices2, fp2Differentiation, fp2Integration, fp2Complex,
+  fp2Ode, mechanicsProjectiles, mechanicsEquilibrium, mechanicsCircular, mechanicsHooke, mechanicsVariable,
+  mechanicsMomentum, p1Quadratics, p1Functions, p1CoordinateGeometry, p1CircularMeasure, p1Trigonometry,
+  p1Series, p1BinomialExpansion, p1Differentiation, p1Integration, p3Algebra, p3FurtherAlgebra,
+  p3Logarithms, p3Trigonometry, p3Differentiation, p3Integration, p3NumericalMethods, p3Vectors,
+  p3DifferentialEquations, p3ComplexNumbers, m1Forces, m1Kinematics, m1Momentum, m1Newton, m1Energy,
+  s1Representation, s1CentralTendency, s1Variation, s1Probability, s1Counting, s1Distributions,
+  s1BinomialGeometric, s1Normal
+];
 export function contentPackage(key: string, version?: string) {
   const latest = contentPackages.find(p => p.key === key);
   const p = !version || latest?.version === version ? latest : bankRevisions.get(key)?.previous;
@@ -157,7 +174,7 @@ export function contentPackage(key: string, version?: string) {
   return p;
 }
 const igcsePackages = [igcseNumberTypes, igcseNumberSets, igcsePowersRoots, igcseEquivalentForms, igcseOrdering, igcseFourOperations, igcseIndicesI, igcseStandardForm, igcseEstimation, igcseLimitsOfAccuracy, igcseRatioProportion, igcseRates, igcsePercentages, igcseCalculator, igcseTime, igcseMoney, igcseGrowthDecay, igcseSurds, igcseIntroAlgebra, igcseManipulation, igcseAlgebraicFractions, igcseIndicesII, igcseEquations, igcseInequalities, igcseSequences, igcseDirectInverse, igcsePracticalGraphs, igcseGraphsFunctions, igcseSketching, igcseDiff, igcseFunctions, igcseCoordinate, igcseGeometry, igcseMensuration, igcseTrigonometry, igcseTransformations, igcseProbability, igcseStatistics];
-contentPackages.push(...igcsePackages.map(p => contentPackageSchema.parse(p)));
+
 const addmathsPackages = [
   addmathsFunctions,
   addmathsQuadratics,
@@ -177,6 +194,13 @@ const addmathsPackages = [
   addmathsKinematics,
 ];
 const bankRevisions = new Map([
+  reviseQuestionBank(induction, inductionCurriculum),
+  reviseQuestionBank(statsCrv, crvCurriculum),
+  reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
+  reviseQuestionBank(igcseGeometry, geometryCurriculum),
+  reviseQuestionBank(igcsePercentages, percentagesCurriculum),
+  reviseQuestionBank(igcseTrigonometry, trigonometryCurriculum),
+  reviseQuestionBank(stage9NumberAndCalculation, stage9CalculationCurriculum),
   reviseQuestionBank(addmathsLogarithms, logarithmsRevision),
   reviseQuestionBank(addmathsStraightLine, straightLineRevision),
   reviseQuestionBank(addmathsDifferentiation1, differentiation1Revision),
@@ -188,7 +212,7 @@ export function questionPackageVersion(p: ContentPackage, uid: string) {
   const revision = bankRevision(p.key);
   return revision?.current.version === p.version && !revision.changed.has(uid) ? revision.previous.version : p.version;
 }
-contentPackages.push(...addmathsPackages.map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p)));
+
 const lowerSecondaryPackages = [
   stage7NumberCalculation,
   stage7Algebra,
@@ -221,7 +245,8 @@ const lowerSecondaryPackages = [
   stage9CheckpointReview,
   stage9MathematicalThinking,
 ];
-contentPackages.push(...lowerSecondaryPackages.map(p => contentPackageSchema.parse(p)));
+export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
+  .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {
   if (p.course.direction === "further" || ["9709", "0580", "0606", "0862"].includes(p.course.code)) {
     const slug = p.key === "9231-fp1-roots" ? "roots-of-polynomial-equations" : p.chapter.slug;
@@ -239,7 +264,9 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     title:l.title,summary:l.summary,version:p.version,sourceProject:"arena-package-"+p.key,
     storage:"maths4u.package."+l.id,api:"learning/packages/"+l.id,
     path:"/courses/"+p.course.slug+"/topics/"+l.id,packageKey:p.key,
-    compatibleVersions: previous ? [previous] : notationProgressPolicy(p).map(r=>r.fromVersion),
+    compatibleVersions: previous && revision
+      ? [previous, ...notationProgressPolicy(revision.previous).map(r => r.fromVersion)]
+      : notationProgressPolicy(p).map(r => r.fromVersion),
     ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
   }
 }

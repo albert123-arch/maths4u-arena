@@ -192,6 +192,33 @@
         ]
       },
       {
+        "id": "sketch-position-from-motion",
+        "title": "Can I sketch position from a description?",
+        "label": "Draw position against time",
+        "minutes": 7,
+        "objectiveCodes": [
+          "4.2"
+        ],
+        "intro": "<p>Write the position at the start and at each change of motion. Join the points using the gradient given by the velocity in that interval.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A straight line has constant velocity. A horizontal line means the position stays fixed, even when the position itself is not zero.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If the graph crosses zero, that means the trolley passes through the chosen origin. It is at rest only when the graph is horizontal.</p>"
+          }
+        ]
+      },
+      {
         "id": "constant-position",
         "title": "What does a horizontal line mean?",
         "label": "Read a rest interval",
@@ -375,6 +402,15 @@
           "<p>Passing the origin means \\(s=0\\). The gradient \\(4\\) is non-zero.</p>",
           "<p>Solve the linear equation to obtain \\(t=\\frac{7}{4}\\,\\mathrm s\\).</p>",
           "<p>At the later time, substitute into the position equation and take its magnitude, giving \\(13\\,\\mathrm m\\).</p>"
+        ]
+      },
+      {
+        "title": "Draw a displacement–time graph from a journey",
+        "question": "<p>At \\(t=0\\) a trolley is \\(4\\) m on the negative side of a fixed origin. It moves in the positive direction at \\(2\\,\\mathrm{m\\,s^{-1}}\\) for \\(4\\) s, rests for \\(2\\) s, then moves in the negative direction at \\(1\\,\\mathrm{m\\,s^{-1}}\\) for \\(3\\) s. Draw its displacement–time graph on paper before checking the model.</p>",
+        "solution": [
+          "<p>Plot \\((0,-4)\\). The first displacement change is \\(2\\cdot4=8\\) m, giving \\((4,4)\\). Join with an upward straight line, crossing the time axis at \\(t=2\\).</p>",
+          "<p>Rest leaves the position at \\(4\\) m until \\(t=6\\). The last change is \\(-1\\cdot3=-3\\) m, giving \\((9,1)\\).</p>",
+          "<p>Check that time is in seconds and position in metres. Compare your joins at \\(4\\) and \\(6\\) s, and verify gradients \\(2,0,-1\\). The displacement over the whole trip is the change from \\(-4\\) to \\(1\\), namely \\(+5\\) m. Do not take the area under a displacement graph.</p><p><img src=\"/assets/study/9709/orig_9709_m1_kin_motion/position-time-paper-model.svg\" alt=\"Three line segments joining (0,−4), (4,4), (6,4) and (9,1).\" width=\"440\" height=\"246\"></p>"
         ]
       }
     ],
@@ -860,6 +896,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "sketch-velocity-from-motion",
+        "title": "How do I draw a velocity graph across a reversal?",
+        "label": "Draw velocity and use area",
+        "minutes": 8,
+        "objectiveCodes": [
+          "4.2"
+        ],
+        "intro": "<p>Find the velocity and time at each boundary. A change of direction occurs when the velocity changes sign. Test whether the graph reaches zero before or after the end of a stage.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The gradient of a velocity–time graph gives signed acceleration. The area beneath it gives net displacement. Areas below the axis contribute negatively.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
       }
     ],
     "examples": [
@@ -924,6 +983,15 @@
           "<p>Draw a rising line, then a horizontal line, then a falling line. All three lie on or above the time axis.</p>",
           "<p>Add the area of the first triangle \\(8\\,\\mathrm m\\), the rectangle \\(40\\,\\mathrm m\\) and the last triangle \\(24\\,\\mathrm m\\). This gives \\(72\\,\\mathrm m\\).</p>",
           "<p>The last segment has velocity change \\(-8\\,\\mathrm{m\\,s^{-1}}\\) in \\(6\\,\\mathrm s\\), so its gradient is \\(- \\frac{4}{3}\\,\\mathrm{m\\,s^{-2}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch three velocity stages before finding the displacement",
+        "question": "<p>A particle starts from rest and accelerates at \\(2\\,\\mathrm{m\\,s^{-2}}\\) for \\(3\\) s. It holds its velocity for \\(2\\) s. It then has acceleration \\(-3\\,\\mathrm{m\\,s^{-2}}\\) for \\(3\\) s. Draw the velocity–time graph, label the turn and use signed areas to find the total displacement.</p>",
+        "solution": [
+          "<p>In the first stage velocity reaches \\(6\\,\\mathrm{m\\,s^{-1}}\\), at \\(t=3\\). It remains \\(6\\) until \\(t=5\\). In the last stage it follows \\(v=6-3(t-5)\\), reaching zero at \\(t=7\\) and \\(-3\\) at \\(t=8\\).</p>",
+          "<p>Check that your axes show \\(t\\) in s and \\(v\\) in \\(\\mathrm{m\\,s^{-1}}\\). Join \\((0,0),(3,6),(5,6),(8,-3)\\) in order with straight segments. Verify their gradients \\(2,0,-3\\) and the crossing at \\((7,0)\\).</p><p><img src=\"/assets/study/9709/orig_9709_m1_kin_velocity_graphs/velocity-time-paper-model.svg\" alt=\"Three stages on a velocity–time graph, with the final segment crossing zero at 7 s.\" width=\"440\" height=\"246\"></p>",
+          "<p>The signed areas are \\(9,12,6,-\\frac32\\) metres, since seconds times metres per second gives metres. Their sum is \\(\\frac{51}{2}\\) m. Distance travelled would instead use the positive magnitude of the last triangle.</p>"
         ]
       }
     ],
@@ -2245,6 +2313,29 @@
         ]
       },
       {
+        "id": "sketch-shared-phase-joins",
+        "title": "How do the position and velocity sketches agree at a join?",
+        "label": "Sketch linked stages",
+        "minutes": 9,
+        "objectiveCodes": [
+          "4.2"
+        ],
+        "intro": "<p>Use a single time axis. Compute both position and velocity at each phase boundary. Curvature of position depends on how the velocity changes. A sign change of velocity determines a turning point on the position graph.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>After a boundary at \\(t=b\\), a formula using local phase time must use \\(t-b\\). Check both formulas against \\(t=b\\) before sketching the join.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
         "id": "share-a-clock",
         "title": "How do I write equations for a delayed start?",
         "label": "Use a single time reference",
@@ -2569,6 +2660,15 @@
           "<p>The braking equation uses elapsed time since braking started. Its starting velocity is \\(10\\,\\mathrm{m\\,s^{-1}}\\).</p>",
           "<p>Set the final velocity to zero. This gives a braking duration of \\(\\frac{5}{2}\\,\\mathrm s\\), or \\(\\frac{15}{2}\\,\\mathrm s\\) from the start.</p>",
           "<p>The first distance is \\(50\\,\\mathrm m\\). Add the braking distance \\(\\frac{25}{2}\\,\\mathrm m\\) for \\(\\frac{125}{2}\\,\\mathrm m\\) in total.</p>"
+        ]
+      },
+      {
+        "title": "Draw two agreeing graphs across three linked stages",
+        "question": "<p>On separate axes, sketch displacement and velocity for</p>\\[\\displaystyle s(t)=\\begin{cases}t^2,&0\\le t\\le2,\\\\[2pt]4+4(t-2),&2\\le t\\le4,\\\\[2pt]12+4(t-4)-(t-4)^2,&4\\le t\\le7.\\end{cases}\\]<p>Label the joins and any turn. Give time in seconds and displacement in metres. Finish both sketches before revealing the model.</p>",
+        "solution": [
+          "<p>At \\(t=2\\) both position rules give \\(4\\), and at \\(t=4\\) both give \\(12\\). The velocity rules are \\(2t\\), \\(4\\), and \\(4-2(t-4)\\). Their shared values at the joins are \\(4\\) and \\(4\\).</p>",
+          "<p>The last velocity vanishes at \\(t=6\\). It changes from positive to negative, so displacement has a maximum \\(s(6)=16\\) m. The final values are \\(s(7)=15\\) m and \\(v(7)=-2\\,\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>Check your coordinates, units and continuous joins on both graphs. The position graph curves upwards, then rises at constant gradient, then curves downwards and turns. The velocity graph rises, levels off and then falls through zero.</p><p><img src=\"/assets/study/9709/orig_9709_m1_kin_piecewise/piecewise-position-paper-model.svg\" alt=\"Position is curved upward, then linear, then curved downward to a maximum of 16 m at 6 s.\" width=\"440\" height=\"246\"></p><p><img src=\"/assets/study/9709/orig_9709_m1_kin_piecewise/piecewise-velocity-paper-model.svg\" alt=\"Velocity rises to 4, stays at 4, then falls through zero at 6 s.\" width=\"440\" height=\"246\"></p>"
         ]
       }
     ],

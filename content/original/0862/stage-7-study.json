@@ -620,7 +620,28 @@
           {
             "kind": "tip",
             "html": "<p>Predict the sign before calculating the size.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "s7-estimate-signed-quotient",
+            "prompt": "<p>Estimate the sign and size of \\((-305)\\div5\\), then give the exact answer.</p>",
+            "field": {
+              "key": "answer",
+              "type": "number",
+              "label": "Result",
+              "expected": "-61"
+            },
+            "hint": "<p>A negative divided by a positive is negative. Use 300 for a quick estimate.</p>",
+            "solution": "<p>\\((-300)\\div5=-60\\) estimates the quotient. Five more to divide subtracts another 1, so the exact result is \\(-61\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ni.03"
         ]
       }
     ],
@@ -695,6 +716,14 @@
           "<p>\\(-33\\) degrees per hour.</p>",
           "<p><strong>(c)</strong> Both numbers can be negative because a negative divided by a negative is positive.</p>",
           "<p>\\(-66\\) divided by \\(-2\\) gives \\(33\\).</p>"
+        ]
+      },
+      {
+        "title": "Predict the sign and size before multiplying",
+        "question": "<p>Estimate and then calculate \\((-29)\\times 19\\).</p>",
+        "solution": [
+          "<p>One factor is negative, so the product is negative. The magnitude is close to \\(30\\times20=600\\).</p>",
+          "<p>Use \\(29\\times(20-1)=580-29=551\\). Restore the sign to get \\(-551\\).</p>"
         ]
       }
     ],
@@ -8393,7 +8422,16 @@
           {
             "kind": "tip",
             "html": "<p>Repeat using the same rules. Compare the estimates and consider their sample sizes.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Sp.05"
         ]
       }
     ],
@@ -8464,6 +8502,14 @@
           "<p>\\(\\frac{3}{65}\\).</p>",
           "<p><strong>(b)</strong> The estimate can still vary even when the spinner stays the same.</p>",
           "<p>It uses more trials, so an unusual result from one small set has less effect.</p>"
+        ]
+      },
+      {
+        "title": "Try 12 flips and 60 flips",
+        "question": "<p>Predict the number of heads in 12 fair coin flips and 60 flips. Make a tally with rows for 1–12 and 13–60, and columns for heads and tails. Carry out the flips and record your own results.</p><p>Calculate the head fraction after 12 and after all 60 flips. Compare both with one half. If a flip lands on its edge, agree how to handle it before starting.</p>",
+        "solution": [
+          "<p>A fair coin predicts 6 heads in 12 and 30 in 60. Example only: 7 heads then 22 more gives 7 out of 12 and 29 out of 60.</p>",
+          "<p>Your counts may differ. A larger run tends to give a more stable proportion, but can still be further from one half on a particular run. Check each row total before comparing.</p>"
         ]
       }
     ],
@@ -11338,7 +11384,16 @@
           {
             "kind": "tip",
             "html": "<p>Explain what the results suggest and what another sample could check.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.01"
         ]
       }
     ],
@@ -11409,6 +11464,14 @@
           "<p><strong>(b)</strong> Start with a question and a prediction. Collect results, represent the counts, then interpret them.</p>",
           "<p>An increase in sample size may reduce sampling variation.</p>",
           "<p>The prediction is not supported by these results. Repeat the same puzzle with larger groups selected in the same way.</p>"
+        ]
+      },
+      {
+        "title": "Trial one sampling rule, then improve it",
+        "question": "<p>Predict which colour is most common in a mixed set of buttons or counters. Draw a table with each colour, tally and total. Take 8 counters without looking, note what you get and put them back.</p><p>Mix the set well and repeat with 16 counters. Record your own two samples separately. Compare the most common colour and describe one change that would make your collection method fairer.</p>",
+        "solution": [
+          "<p>Example record only: for blue, yellow, green, a group counted 3, 4, 1 in its first sample and 9, 4, 3 in its second. Each set of tallies must add to its sample size.</p>",
+          "<p>The apparent winner changed. A small sample can miss some colours. Use the same mixing rule for both samples and test whether the prediction holds in another sample.</p>"
         ]
       }
     ],
@@ -11667,7 +11730,16 @@
           {
             "kind": "tip",
             "html": "<p>Put a finger on the row and the column to find the correct cell.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       },
       {
@@ -11743,7 +11815,16 @@
           {
             "kind": "tip",
             "html": "<p>Label both features and check all four counts add up.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       }
     ],
@@ -11816,6 +11897,24 @@
           "<p>\\(68\\).</p>",
           "<p><strong>(b)</strong> Each shape belongs in exactly one region or cell.</p>",
           "<p>Blue only 10, triangle only 2, both 4, neither 68. On a Venn diagram use the overlap for both. In a Carroll table the both count goes in the Blue and Triangle cell.</p>"
+        ]
+      },
+      {
+        "title": "Organise individual replies in three tables",
+        "question": "<p>Each entry records one learner’s club choice: Both, Only Art, Only Art, Only Music, Only Music, Both, Only Art, Neither, Only Music, Only Music.</p><p>Make a tally chart and count the frequency in each of the four groups. Then make a two-way table with Art yes/no as its rows and Music yes/no as its columns. Include all marginal totals.</p>",
+        "solution": [
+          "<p>Read each entry once. Use four separate tally rows. A fifth mark crosses the first four.</p><table><caption>Frequency by exact choice</caption><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Tally in groups of five</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Art only</th><td>|||</td><td>3</td></tr><tr><th scope=\"row\">Music only</th><td>||||</td><td>4</td></tr><tr><th scope=\"row\">Both</th><td>||</td><td>2</td></tr><tr><th scope=\"row\">Neither</th><td>|</td><td>1</td></tr></tbody></table>",
+          "<p>Both belongs in the Yes–Yes cell. Neither belongs in No–No. Add across rows and down columns.</p><table><caption>Counts for the two choices</caption><thead><tr><th scope=\"col\">Art</th><th scope=\"col\">Music: yes</th><th scope=\"col\">Music: no</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Yes</th><td>2</td><td>3</td><td>5</td></tr><tr><th scope=\"row\">No</th><td>4</td><td>1</td><td>5</td></tr><tr><th scope=\"row\">Total</th><td>6</td><td>4</td><td>10</td></tr></tbody></table>",
+          "<p>Check that all four combinations account for 10 learners and both sets of marginal totals give that same result.</p>"
+        ]
+      },
+      {
+        "title": "Build the same groups in a Venn and a Carroll diagram",
+        "question": "<p>There are 12 pupils. 6 take Art, 6 take Music and 2 take both. Draw a Venn diagram and a Carroll diagram for the pupils. Include pupils who take neither.</p>",
+        "solution": [
+          "<p>Place the shared pupils first. Subtract that number from each club total and count those inside the two circles. Put any pupils still uncounted outside both circles but within the rectangle.</p><p><img src=\"/assets/study/0862/stage-7/curriculum-art-music-venn-7.svg\" width=\"324\" height=\"165\" alt=\"Venn diagram showing 4 first only, 2 both, 4 second only and 2 outside\"></p>",
+          "<table><caption>Carroll diagram using the same four groups</caption><thead><tr><th scope=\"col\">Art</th><th scope=\"col\">Music: yes</th><th scope=\"col\">Music: no</th></tr></thead><tbody><tr><th scope=\"row\">Yes</th><td>2</td><td>4</td></tr><tr><th scope=\"row\">No</th><td>4</td><td>2</td></tr></tbody></table>",
+          "<p>Your overlap and Yes–Yes box should each contain 2. All four entries should add to 12.</p>"
         ]
       }
     ],
@@ -12002,7 +12101,16 @@
           {
             "kind": "tip",
             "html": "<p>Use the same scale and a clear key for both sets of bars.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       },
       {
@@ -12059,7 +12167,16 @@
           {
             "kind": "tip",
             "html": "<p>Check that all slices together make a full turn, or all waffle shares give 100%.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       },
       {
@@ -12116,7 +12233,16 @@
           {
             "kind": "tip",
             "html": "<p>State the units on the horizontal axis and the frequency on the vertical axis.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       }
     ],
@@ -12181,6 +12307,35 @@
           "<p>\\(16\\).</p>",
           "<p><strong>(b)</strong> Read the inequality on both sides of 20.</p>",
           "<p>It belongs in the second group. The first group stops before 20, while the second includes 20.</p>"
+        ]
+      },
+      {
+        "title": "Construct two views of one table",
+        "question": "<p>On squared paper draw dual bars for Groups A and B, then use the same data to draw compound bars. Label the horizontal categories, start the vertical count scale at zero and give each group a key. Which display makes each group easier to compare?</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Group A</th><th scope=\"col\">Group B</th></tr></thead><tbody><tr><th scope=\"row\">Music</th><td>5</td><td>4</td></tr><tr><th scope=\"row\">Games</th><td>3</td><td>6</td></tr><tr><th scope=\"row\">Art</th><td>7</td><td>2</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Draw equal-width A and B bars next to each other for each category. Use the same vertical scale and the same group colours across all categories. Dual bars make the two individual heights easy to compare.</p>",
+          "<p><img src=\"/assets/study/0862/stage-7/curriculum-dual-7.svg\" width=\"360\" height=\"226\" alt=\"Dual bars for Music, Group A 5 and Group B 4, Games, Group A 3 and Group B 6, Art, Group A 7 and Group B 2\"></p>",
+          "<p>For the compound display, begin the B segment at the top of A. The full heights must be 9, 9, 9. Use the key to check both components and compare the totals.</p>",
+          "<p><img src=\"/assets/study/0862/stage-7/curriculum-compound-7.svg\" width=\"360\" height=\"226\" alt=\"Compound bars for Music, Group A 5 and Group B 4, Games, Group A 3 and Group B 6, Art, Group A 7 and Group B 2\"></p>"
+        ]
+      },
+      {
+        "title": "Construct a whole from category counts",
+        "question": "<p>Draw and label a 20-cell waffle diagram and a pie chart for these counts. Include a key, calculate all sectors and explain what the full circle represents.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Music</th><td>8</td></tr><tr><th scope=\"row\">Games</th><td>5</td></tr><tr><th scope=\"row\">Art</th><td>7</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The full circle represents 20 observations. Each observation represents 18°. The three angles are 144°, 90°, 126°; add them to check they make 360°.</p>",
+          "<p><img src=\"/assets/study/0862/stage-7/curriculum-pie-7.svg\" width=\"360\" height=\"226\" alt=\"Pie chart with Music sector 144 degrees, Games sector 90 degrees, Art sector 126 degrees\"></p>",
+          "<p>Draw a 4 by 5 grid and colour one cell for each observation. Every cell must be counted once.</p>",
+          "<p><img src=\"/assets/study/0862/stage-7/curriculum-waffle-7.svg\" width=\"360\" height=\"226\" alt=\"Twenty-cell waffle chart with Music 8 cells, Games 5 cells, Art 7 cells\"></p>"
+        ]
+      },
+      {
+        "title": "Draw the grouped observations to scale",
+        "question": "<p>Construct a frequency diagram for these measurements. Put boundaries on a continuous horizontal scale and mark every bar height on a count scale.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Range</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\">20 ≤ x &lt; 25</th><td>3</td></tr><tr><th scope=\"row\">25 ≤ x &lt; 30</th><td>7</td></tr><tr><th scope=\"row\">30 ≤ x &lt; 35</th><td>4</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The classes have the same width, so their heights can show the frequencies directly. Start the vertical axis at zero. Make neighbouring bars meet at the labelled class boundaries.</p>",
+          "<p><img src=\"/assets/study/0862/stage-7/curriculum-equal-width-frequency-7.svg\" width=\"360\" height=\"226\" alt=\"Equal-width frequency diagram with class boundaries [20, 25, 30, 35], frequencies [3, 7, 4].\"></p>",
+          "<p>Check the heights add to 14 observations. The boundary between two bars belongs only to the class that includes that value.</p>"
         ]
       }
     ],
@@ -12355,7 +12510,16 @@
           {
             "kind": "tip",
             "html": "<p>Use two real readings from the graph to support a statement.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       },
       {
@@ -12424,7 +12588,16 @@
           {
             "kind": "tip",
             "html": "<p>Look at the axis labels and note any point far from the general pattern.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       },
       {
@@ -12481,7 +12654,16 @@
           {
             "kind": "tip",
             "html": "<p>Look for a clear scale, readable labels and a title that says what was counted.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ss.03"
         ]
       }
     ],
@@ -12548,6 +12730,30 @@
           "<p>\\(32\\).</p>",
           "<p><strong>(b)</strong> Making an icon larger to show a larger count can exaggerate how different the groups are.</p>",
           "<p>Use the same icon size and the same number represented by one icon for both colours.</p>"
+        ]
+      },
+      {
+        "title": "Draw a line graph and describe a changing rate",
+        "question": "<p>A class measures a plant on days 0, 2, 4 and 6. Its height is 2, 4, 5 and 8 cm. Draw a line graph. Label both axes, choose a scale and show the interval with the greatest rise.</p>",
+        "solution": [
+          "<p>Plot time across and height up. Both scales must advance in equal steps. Connect successive readings with straight segments.</p><p><img src=\"/assets/study/0862/stage-7/curriculum-plant-line-7.svg\" width=\"326\" height=\"216\" alt=\"Plant height rises from 2 to 8 centimetres over 6 days and rises fastest from day 4 to day 6\"></p>",
+          "<p>The rises are 2, 1 and 3 cm over equal stretches of time. The final stretch is steepest and has the greatest rise.</p>"
+        ]
+      },
+      {
+        "title": "Draw a scatter graph from five paired readings",
+        "question": "<p>The paired readings are (1, 2), (2, 4), (3, 3), (4, 6) and (5, 7). The first number is minutes of warm-up and the second is goals scored. Label the axes, draw a scatter graph and describe the overall pattern.</p>",
+        "solution": [
+          "<p>Use one point for each pair. Keep the readings paired and leave the points separate.</p><p><img src=\"/assets/study/0862/stage-7/curriculum-warmup-scatter-7.svg\" width=\"326\" height=\"216\" alt=\"Five individual points show an overall rise in goals scored with minutes of warm-up\"></p>",
+          "<p>The general pattern rises. The point (3, 3) is lower than (2, 4), so a steady increase at every point would be an overstatement.</p>"
+        ]
+      },
+      {
+        "title": "Make a clear infographic for the library",
+        "question": "<p>A pupil council wants to show which books to order. Use the data to make a small infographic suitable for a notice board. Give it a clear title, a labelled key and the actual number of votes in each category. Keep all full symbols the same size.</p><table><caption>Pupil votes</caption><thead><tr><th scope=\"col\">Book category</th><th scope=\"col\">Votes</th></tr></thead><tbody><tr><th scope=\"row\">Comics</th><td>8</td></tr><tr><th scope=\"row\">Mysteries</th><td>6</td></tr><tr><th scope=\"row\">Sport</th><td>4</td></tr></tbody></table>",
+        "solution": [
+          "<p>Use one full circle to stand for 2 votes. Write the count beside each row so the reader can check the picture against the table.</p><p><img src=\"/assets/study/0862/stage-7/curriculum-library-infographic-7.svg\" width=\"326\" height=\"201\" alt=\"Library survey infographic with Comics: 8, Mysteries: 6, Sport: 4. Each large circle represents 2 votes\"></p>",
+          "<p>Check that your title says who the data are about. A half-symbol has half the value of a full one, and the largest total should have the most filled symbols.</p>"
         ]
       }
     ],

@@ -1126,6 +1126,33 @@
             "html": "<p>In a ratio problem, label the two smaller segments before writing the fraction of the whole.</p>"
           }
         ]
+      },
+      {
+        "id": "symbolic-intersection-ratio",
+        "title": "How do I find the intersection ratio without coordinates?",
+        "label": "Compare symbolic routes",
+        "minutes": 8,
+        "objectiveCodes": [
+          "13.3"
+        ],
+        "intro": "<p>Use two non-parallel vectors \\(\\mathbf a,\\mathbf b\\) as directions. If two journeys end at the same point, the coefficients of both directions must agree.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Starting at a point with position vector \\(\\mathbf u\\) and moving a fraction \\(t\\) towards \\(\\mathbf v\\) gives \\(\\mathbf u+t(\\mathbf v-\\mathbf u)\\). Use separate letters for parameters on separate lines.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
       }
     ],
     "examples": [
@@ -1182,6 +1209,23 @@
           "<p>First calculate \\(\\overrightarrow{AB}=\\begin{pmatrix}84\\\\-42\\end{pmatrix}\\).</p>",
           "<p>The fraction completed is \\(\\frac{5}{7}\\). Add that fraction of the displacement to \\(\\begin{pmatrix}46\\\\-3\\end{pmatrix}\\).</p>",
           "<p>Answer: \\(\\begin{pmatrix}106\\\\-33\\end{pmatrix}\\).</p>"
+        ]
+      },
+      {
+        "title": "Use two expressions for the same intersection",
+        "question": "<p>In triangle \\(OAB\\), let \\(\\overrightarrow{OA}=\\mathbf a\\), \\(\\overrightarrow{OB}=\\mathbf b\\), \\(M\\) be the midpoint of \\(AB\\), and \\(\\overrightarrow{OP}=\\frac23\\mathbf b\\). Let \\(Q=AP\\cap OM\\). Find \\(\\overrightarrow{OQ}\\) and \\(OQ:QM\\).</p><p><img src=\"/assets/study/0606/vectors/symbolic-triangle-routes.svg\" alt=\"Triangle OAB with M on AB, P on OB and Q where AP crosses OM.\" width=\"380\" height=\"245\"></p>",
+        "solution": [
+          "<p>On \\(AP\\), write \\(\\overrightarrow{OQ}=(1-t)\\mathbf a+\\frac23t\\mathbf b\\). On \\(OM\\), write \\(\\overrightarrow{OQ}=\\frac{s}{2}(\\mathbf a+\\mathbf b)\\), using the midpoint.</p>",
+          "<p>Equating coefficients gives \\(1-t=\\frac s2=\\frac23t\\). Thus \\(t=\\frac35\\) and \\(s=\\frac45\\).</p>",
+          "<p>So \\(\\overrightarrow{OQ}=\\frac25(\\mathbf a+\\mathbf b)\\). The fraction of \\(OM\\) already travelled is \\(\\frac45\\), leaving \\(\\frac15\\). Therefore \\(OQ:QM=4:1\\).</p>"
+        ]
+      },
+      {
+        "title": "Choose both parameters yourself",
+        "question": "<p>In the same construction place \\(P\\) halfway from \\(O\\) to \\(B\\). On paper, find \\(\\overrightarrow{OQ}\\) and \\(OQ:QM\\) by equating the two coefficients.</p>",
+        "solution": [
+          "<p>The coefficient of \\(\\mathbf a\\) on \\(AP\\) is \\(1-t\\), and that of \\(\\mathbf b\\) is \\(\\frac t2\\). They must be equal on \\(OM\\), giving \\(t=\\frac23\\).</p>",
+          "<p>Each coefficient is \\(\\frac13\\), so \\(\\overrightarrow{OQ}=\\frac13(\\mathbf a+\\mathbf b)=\\frac23\\overrightarrow{OM}\\). Check that you used separate parameters for the two routes and compared both coefficients. The required ratio is \\(2:1\\).</p>"
         ]
       }
     ],
@@ -1572,6 +1616,29 @@
             "html": "<p>A collinearity proof needs a common point as well as a parallel direction.</p>"
           }
         ]
+      },
+      {
+        "id": "general-vector-intersection",
+        "title": "Can I choose where two symbolic lines meet?",
+        "label": "Design an intersection ratio",
+        "minutes": 7,
+        "objectiveCodes": [
+          "13.3"
+        ],
+        "intro": "<p>Recall that the midpoint \\(M\\) of \\(AB\\) lies on the direction \\(\\mathbf a+\\mathbf b\\) from \\(O\\). A point \\(Q\\) lies on \\(OM\\) if its coefficients of \\(\\mathbf a\\) and \\(\\mathbf b\\) are equal.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>If \\(P\\) is \\(\\rho\\) of the way from \\(O\\) to \\(B\\), a point on \\(AP\\) has vector \\((1-t)\\mathbf a+t\\rho\\mathbf b\\). This lies on \\(OM\\) when \\(t=\\frac1{1+\\rho}\\). The coefficient of each vector is then \\(\\frac{\\rho}{1+\\rho}\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          }
+        ]
       }
     ],
     "examples": [
@@ -1627,6 +1694,14 @@
           "<p>Compare both components at once. Solving the linear equations gives \\(r=\\frac{3}{2},\\ s=\\frac{4}{3}\\).</p>",
           "<p>Put either parameter back into its own expression to obtain \\(\\begin{pmatrix}\\frac{127}{2}\\\\-22\\end{pmatrix}\\).</p>",
           "<p>Answer: \\(\\begin{pmatrix}\\frac{127}{2}\\\\-22\\end{pmatrix}\\).</p>"
+        ]
+      },
+      {
+        "title": "Place P to obtain a prescribed ratio",
+        "question": "<p>Let \\(M\\) be the midpoint of \\(AB\\), let \\(P\\) lie inside \\(OB\\), and let \\(Q=AP\\cap OM\\). Find \\(\\rho\\) in \\(\\overrightarrow{OP}=\\rho\\mathbf b\\) so that \\(OQ:QM=3:2\\). Justify your choice on paper.</p>",
+        "solution": [
+          "<p>The length fraction \\(OQ/OM\\) has to be \\(\\frac35\\). Since \\(\\overrightarrow{OM}=\\frac12(\\mathbf a+\\mathbf b)\\), each coefficient of \\(\\overrightarrow{OQ}\\) must be \\(\\frac3{10}\\).</p>",
+          "<p>Set \\(\\frac{\\rho}{1+\\rho}=\\frac3{10}\\). This gives \\(10\\rho=3+3\\rho\\), so \\(\\rho=\\frac37\\). Your proof should verify both coefficients are equal and \\(0<\\rho<1\\), so \\(P\\) lies on the intended segment.</p>"
         ]
       }
     ],
@@ -1760,6 +1835,10 @@
       {
         "title": "Velocity, drift and collisions",
         "href": "/courses/maths4u-0606/topics/addmaths-0606-vectors-motion"
+      },
+      {
+        "title": "Find a ratio by comparing symbolic routes",
+        "href": "/courses/maths4u-0606/topics/addmaths-0606-vectors-ratios#symbolic-intersection-ratio"
       }
     ],
     "revision": {

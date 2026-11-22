@@ -1,0 +1,206 @@
+{
+  "version": "1.0.4",
+  "questions": [
+    {
+      "id": "M4U-9231-IN-E-R01",
+      "family_uid": "M4U-9231-IN-E-R01",
+      "lesson": "recurrences",
+      "title": "An affine update and its first threshold",
+      "collection": "exam",
+      "prompt_html": "<p>A sequence has \\(u_{0}=5\\) and \\[u_{n+1}=3u_n-4\\]for \\(n\\ge 0\\).</p><ol class=\"parts\" type=\"a\"><li><p>Prove by induction that \\(3^{n + 1} + 2\\) equals \\(u_{n}\\) for every integer \\(n\\ge 0\\).</p><span class=\"marks\">[5]</span></li><li><p>Find the first index n for which \\(u_{n}\\)&gt;700.</p><span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "\\[u_n=3^{n + 1} + 2\\]",
+      "solution_html": "<h4>(a)</h4><p>At n=0 the formula gives 5, the specified initial value. Assume it holds at an arbitrary \\(k\\ge 0\\). Substitution into the recurrence gives</p>\\[u_{k+1}=3 \\cdot 3^{k + 1} + 2=9 \\cdot 3^{k} + 2\\]<p>This is the proposed formula at k+1. The verified base and implication establish it for all integers \\(n\\ge 0\\).</p><h4>(b)</h4><p>The formula is strictly increasing. \\(u_{4}=245\\le 700\\) and \\(u_{5}=731\\)&gt;700, so the first index is 5.</p>",
+      "hint_html": "<p>Use the given recurrence after stating the kth formula. Check the least index using monotonicity, not one isolated substitution.</p>",
+      "marks": 7,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Check both sides at n=0, with the stated domain.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>State the formula at an arbitrary admissible k as the induction hypothesis.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the hypothesis in the actual next sum, derivative, recurrence or matrix product.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete next expression The proposed formula at k+1.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Conclude from the verified base and implication for every integer in the stated domain. Accept a valid equivalent induction.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the proved identity to the requested values or range, retaining the stated domain.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>The formula is strictly increasing. \\(u_{4}=245\\le 700\\) and \\(u_{5}=731\\)&gt;700, so the first index is 5.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-IN-E-R01"
+    },
+    {
+      "id": "M4U-9231-IN-E-R04",
+      "family_uid": "M4U-9231-IN-E-R04",
+      "lesson": "recurrences",
+      "title": "A changing increment produces a square",
+      "collection": "exam",
+      "prompt_html": "<p>A sequence has \\(u_{0}=1\\) and \\[u_{n+1}=2n+u_n+3\\]for \\(n\\ge 0\\).</p><ol class=\"parts\" type=\"a\"><li><p>Prove by induction that \\(\\left(n + 1\\right)^{2}\\) equals \\(u_{n}\\) for every integer \\(n\\ge 0\\).</p><span class=\"marks\">[5]</span></li><li><p>Find the least n for which \\(u_{n}\\)&gt;225.</p><span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "\\[u_n=\\left(n + 1\\right)^{2}\\]",
+      "solution_html": "<h4>(a)</h4><p>At n=0 the formula gives 1, the specified initial value. Assume it holds at an arbitrary \\(k\\ge 0\\). Substitution into the recurrence gives</p>\\[u_{k+1}=2 k + \\left(k + 1\\right)^{2} + 3=\\left(k + 2\\right)^{2}\\]<p>This is the proposed formula at k+1. The verified base and implication establish it for all integers \\(n\\ge 0\\).</p><h4>(b)</h4><p>The terms \\((n+1)^{2}\\) increase for \\(n\\ge 0\\). \\(u_{14}=225\\) and \\(u_{15}=256\\), so the strict inequality first holds at n=15.</p>",
+      "hint_html": "<p>Use the given recurrence after stating the kth formula. Check the least index using monotonicity, not one isolated substitution.</p>",
+      "marks": 7,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Check both sides at n=0, with the stated domain.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>State the formula at an arbitrary admissible k as the induction hypothesis.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the hypothesis in the actual next sum, derivative, recurrence or matrix product.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete next expression The proposed formula at k+1.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Conclude from the verified base and implication for every integer in the stated domain. Accept a valid equivalent induction.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the proved identity to the requested values or range, retaining the stated domain.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>The terms \\((n+1)^{2}\\) increase for \\(n\\ge 0\\). \\(u_{14}=225\\) and \\(u_{15}=256\\), so the strict inequality first holds at n=15.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-IN-E-R04"
+    },
+    {
+      "id": "M4U-9231-IN-E-R06",
+      "family_uid": "M4U-9231-IN-E-R06",
+      "lesson": "recurrences",
+      "title": "Factorials and a second identity",
+      "collection": "exam",
+      "prompt_html": "<p>A sequence has \\(u_{0}=1\\) and \\[u_{n+1}=u_n(n+2)\\]for \\(n\\ge 0\\).</p><ol class=\"parts\" type=\"a\"><li><p>Prove by induction that \\(\\left(n + 1\\right)!\\) equals \\(u_{n}\\) for every integer \\(n\\ge 0\\).</p><span class=\"marks\">[5]</span></li><li><p>Prove, also by induction, \\(\\sum_{r=0}^{n}(r+1)u_r=(n+2)!-1\\), \\(n\\ge 0\\).</p><span class=\"marks\">[5]</span></li></ol>",
+      "answer_html": "\\[u_n=\\left(n + 1\\right)!\\]",
+      "solution_html": "<h4>(a)</h4><p>At n=0 the formula gives 1, the specified initial value. Assume it holds at an arbitrary \\(k\\ge 0\\). Substitution into the recurrence gives</p>\\[u_{k+1}=\\left(k + 2\\right) \\left(k + 1\\right)!=\\left(k + 2\\right)!\\]<p>This is the proposed formula at k+1. The verified base and implication establish it for all integers \\(n\\ge 0\\).</p><h4>(b)</h4><p>At n=0 the sum is 1=2!−1. Assume the identity at k. The next added term is \\((k+2)u_{k+1}=(k+2)(k+2)!\\). The new total is (k+2)!−1+(k+2)(k+2)!=(k+3)!−1. The base and implication prove the identity for every \\(n\\ge 0\\).</p>",
+      "hint_html": "<p>Use the given recurrence after stating the kth formula. Check the least index using monotonicity, not one isolated substitution.</p>",
+      "marks": 10,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Check both sides at n=0, with the stated domain.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>State the formula at an arbitrary admissible k as the induction hypothesis.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the hypothesis in the actual next sum, derivative, recurrence or matrix product.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete next expression The proposed formula at k+1.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Conclude from the verified base and implication for every integer in the stated domain. Accept a valid equivalent induction.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Check both sides at n=0, with the stated domain.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>State the formula at an arbitrary admissible k as the induction hypothesis.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the hypothesis in the actual next sum, derivative, recurrence or matrix product.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete next expression (k+3)!−1 after adding \\((k+2)u_{k+1}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Conclude from the verified base and implication for every integer in the stated domain. Accept a valid equivalent induction.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-IN-E-R06"
+    }
+  ]
+}

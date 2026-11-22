@@ -1,5 +1,6 @@
 import type { CatalogDto, courseCatalog, topicContent } from "./catalog";
 import type { studyLayout } from "./authored-study";
+import type { furtherStatisticsPreparation } from "./further-statistics-preparation";
 export type PublicPageData = {
   courses?: Awaited<ReturnType<typeof courseCatalog>>;
   catalog?: CatalogDto;
@@ -10,6 +11,7 @@ export type PublicPageData = {
   chapterSummary?: string;
   lessonObjectives?: Record<string, string>;
   authoredStudy?: ReturnType<typeof studyLayout>;
+  statisticsPreparation?: ReturnType<typeof furtherStatisticsPreparation>;
   mode?: "NOTES" | "MC" | "SHORT" | "WRITTEN";
 };
 export type LanguagePair = { en: string; ru: string };

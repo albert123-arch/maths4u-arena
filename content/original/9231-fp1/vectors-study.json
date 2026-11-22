@@ -454,7 +454,7 @@
     ]
   },
   "fp1_vectors_lines": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Check line membership and intersections using independent parameters. Locate feet and common perpendiculars by scalar products.",
     "sections": [
       {
@@ -695,7 +695,7 @@
         "title": "How do I find the shortest join between skew lines?",
         "label": "Use both perpendicular equations",
         "intro": "<p>Take a variable point on each line. The shortest joining vector is perpendicular to both line directions.</p>",
-        "minutes": 7,
+        "minutes": 12,
         "level": "core",
         "blocks": [
           {
@@ -712,6 +712,10 @@
           {
             "kind": "example",
             "index": 5
+          },
+          {
+            "kind": "example",
+            "index": 7
           },
           {
             "kind": "check",
@@ -843,6 +847,16 @@
           "<p>If the joining vector is perpendicular to both directions, it has zero x- and y-components here.</p>",
           "<p>The x-coordinate condition gives \\(s=0\\) and the y-coordinate condition gives \\(t=-3\\).</p>",
           "<p>The endpoints then differ only in z, with length \\(4\\).</p>"
+        ]
+      },
+      {
+        "title": "Find both feet when neither direction is axis-aligned",
+        "question": "<p>Find the two feet, an equation of the common perpendicular, and the distance between \\(L_1:\\mathbf r=s(1,1,0)\\) and \\(L_2:\\mathbf r=(0,3,6)+t(0,1,1)\\).</p>",
+        "solution": [
+          "<p>Take \\(A=(s,s,0)\\) and \\(B=(0,3+t,6+t)\\). The join is \\(\\overrightarrow{AB}=(-s,3+t-s,6+t)\\). Its dot product with each given direction must vanish.</p>\\[\\begin{aligned}-2s+t+3&=0,\\\\-s+2t+9&=0.\\end{aligned}\\]",
+          "<p>From the first equation, \\(t=2s-3\\). Substitution gives \\(3s+3=0\\). Thus \\(s=-1\\) and \\(t=-5\\), giving \\(A=(-1,-1,0)\\) and \\(B=(0,-2,1)\\).</p>",
+          "<p>Join the two distinct feet. The vector \\((1,-1,1)\\) has zero dot product with both directions. Any nonzero multiple of it and any point on the same perpendicular give an equivalent equation.</p>\\[\\mathbf r=(-1,-1,0)+\\mu(1,-1,1),\\quad \\mu\\in\\mathbb R.\\]",
+          "<p>The distance is \\(|\\overrightarrow{AB}|=\\sqrt{1+1+1}=\\sqrt3\\). Both parameters were needed to locate the feet. A cross product alone gives only a direction.</p>"
         ]
       }
     ],

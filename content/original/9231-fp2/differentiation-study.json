@@ -1020,14 +1020,14 @@
     ]
   },
   "fp2_differentiation_functions": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Derive the hyperbolic and inverse-function derivative rules and apply them with the correct branch and chain factors.",
     "sections": [
       {
         "id": "exponential-derivatives",
         "title": "Why do sinh and cosh differentiate into each other?",
         "label": "Differentiate the definitions",
-        "minutes": 8,
+        "minutes": 12,
         "level": "core",
         "intro": "<p>Their definitions use exponentials with opposite exponents. Differentiating \\(\\mathrm e^{-x}\\) contributes an extra minus sign.</p>",
         "blocks": [
@@ -1046,6 +1046,32 @@
           {
             "kind": "example",
             "index": 0
+          },
+          {
+            "kind": "text",
+            "title": "Differentiate the reciprocal hyperbolic functions",
+            "html": "<p>From \\(\\operatorname{sech}x=1/\\cosh x\\), apply the reciprocal and chain rules. Since \\(\\cosh x\\ge1\\), this works for all real \\(x\\).</p>\\[\\frac{d}{dx}\\operatorname{sech}x=-\\frac{\\sinh x}{\\cosh^2x}=-\\operatorname{sech}x\\,\\tanh x.\\]<p>On paper, derive the corresponding rules for \\(\\operatorname{cosech}x=1/\\sinh x\\) and \\(\\coth x=\\cosh x/\\sinh x\\). State where each function is defined.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check the reciprocal and quotient rules",
+            "html": "<p>Both require \\(x\\ne0\\) since \\(\\sinh 0=0\\).</p>\\[\\frac{d}{dx}\\operatorname{cosech}x=-\\frac{\\cosh x}{\\sinh^2x}=-\\operatorname{cosech}x\\,\\coth x,\\]\\[\\frac{d}{dx}\\coth x=\\frac{\\sinh^2x-\\cosh^2x}{\\sinh^2x}=-\\operatorname{cosech}^2x.\\]"
+          },
+          {
+            "kind": "check",
+            "id": "fp2-diff-reciprocal-scaled",
+            "title": "Apply the chain rule to a reciprocal",
+            "prompt": "<p>Write \\(\\frac{d}{dx}\\operatorname{sech}(3x+1)\\) as \\(c\\,\\operatorname{sech}(3x+1)\\tanh(3x+1)\\). Find \\(c\\).</p>",
+            "fields": [
+              {
+                "key": "coefficient",
+                "label": "Coefficient c",
+                "type": "number",
+                "expected": "-3"
+              }
+            ],
+            "hint": "<p>First differentiate \\(\\operatorname{sech}u\\). Then use \\(u=3x+1\\) to obtain the chain factor.</p>",
+            "solution": "<p>With \\(u=3x+1\\), multiply the derivative \\(-\\operatorname{sech}u\\tanh u\\) by \\(du/dx=3\\). Therefore \\(c=-3\\).</p>"
           },
           {
             "kind": "check",

@@ -1,6 +1,6 @@
 {
   "fp2_matrices2_eigen": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Find every real eigenvalue and a matching non-zero eigenvector of a 2 by 2 or 3 by 3 matrix.",
     "sections": [
       {
@@ -268,6 +268,11 @@
             ],
             "hint": "<p>Subtract the unknown eigenvalue from the main diagonal before evaluating the determinant.</p>",
             "solution": "<p>An eigenvalue makes \\(A-\\lambda I\\) singular. The determinant equation is \\(\\lambda^{3} - 5 \\lambda^{2} - 12 \\lambda + 36=0\\).</p><p>Factor this polynomial as \\(\\left(\\lambda - 6\\right) \\left(\\lambda - 2\\right) \\left(\\lambda + 3\\right)=0\\). Its real roots give the full set \\(\\left\\{-3,2,6\\right\\}\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Use these eigenpairs to diagonalise",
+            "html": "<p>Derive the eigenpairs first, in the order you choose. Then continue to <a href=\"/courses/maths4u-9231-fp2/topics/fp2_matrices2_diagonal\">the complete two-dimensional worked example</a> and <a href=\"/courses/maths4u-9231-fp2/topics/fp2_matrices2_reconstruct\">the three-dimensional reconstruction</a>. Different eigenvector scales or a different column order give valid diagonalisation data as long as the paired eigenvalues are in the matching positions.</p>"
           }
         ]
       }
@@ -1338,14 +1343,14 @@
     ]
   },
   "fp2_matrices2_diagonal": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Diagonalise a matrix and use matched eigenvector columns to compute powers, vector images and square roots.",
     "sections": [
       {
         "id": "match-the-columns",
         "title": "How do Q and D record a change of basis?",
         "label": "Match columns to values",
-        "minutes": 8,
+        "minutes": 13,
         "level": "core",
         "intro": "<p>Read \\(AQ\\) by columns. Its first column is the image of the first column of \\(Q\\). Each such image must be the same column multiplied by its eigenvalue.</p>",
         "blocks": [
@@ -1364,6 +1369,10 @@
           {
             "kind": "example",
             "index": 0
+          },
+          {
+            "kind": "example",
+            "index": 7
           },
           {
             "kind": "check",
@@ -1649,6 +1658,17 @@
           "<p>The given eigenvalues already choose the square-root signs. Use \\(D=\\left(\\begin{matrix}-2 & 0\\\\0 & 3\\end{matrix}\\right)\\) with the stated eigenbasis.</p>",
           "<p>Then \\(B=QDQ^{-1}=\\left(\\begin{matrix}-2 & 0\\\\10 & 3\\end{matrix}\\right)\\). Squaring this expression recovers the original matrix.</p>"
         ]
+      },
+      {
+        "title": "Find a power formula from the original matrix",
+        "question": "<p>Starting with \\(A=\\begin{pmatrix}3&1\\\\1&3\\end{pmatrix}\\), find its eigenpairs, construct a diagonalisation, then derive a formula for \\(A^n\\) for \\(n\\ge0\\).</p>",
+        "solution": [
+          "<p>Factor the characteristic determinant.</p>\\[\\det(A-\\lambda I)=(3-\\lambda)^2-1=(\\lambda-4)(\\lambda-2).\\]",
+          "<p>For \\(\\lambda=4\\), the first row gives \\(-x+y=0\\), so use \\(\\mathbf v_4=(1,1)^{\\mathsf T}\\). For \\(\\lambda=2\\), it gives \\(x+y=0\\), so use \\(\\mathbf v_2=(1,-1)^{\\mathsf T}\\).</p>",
+          "<p>Put those vectors in the columns of \\(Q\\) and match the corresponding order down \\(D\\). Since \\(Q^2=2I\\), its inverse is \\(Q/2\\).</p>\\[Q=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad D=\\begin{pmatrix}4&0\\\\0&2\\end{pmatrix}.\\]",
+          "<p>The identity \\(AQ=QD\\) gives \\(A=QDQ^{-1}\\). Adjacent copies of \\(Q^{-1}Q\\) cancel in a power. Multiplying \\(QD^nQ^{-1}\\) gives</p>\\[A^n=\\frac12\\begin{pmatrix}4^n+2^n&4^n-2^n\\\\4^n-2^n&4^n+2^n\\end{pmatrix}.\\]",
+          "<p>At \\(n=0\\) this gives \\(I\\), and at \\(n=1\\) it gives \\(A\\). If the vectors are swapped, swap 4 and 2 in \\(D\\), too. Both consistent orders produce the same matrix.</p>"
+        ]
       }
     ],
     "extraPractice": [
@@ -1770,7 +1790,7 @@
     ]
   },
   "fp2_matrices2_reconstruct": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Reconstruct a matrix from independent inputs and use a change of basis to relate similar matrices.",
     "sections": [
       {
@@ -1863,7 +1883,7 @@
             "kind": "check",
             "id": "unordered-data-check-3",
             "title": "Treat each eigenvector as a column",
-            "prompt": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}-1\\\\-1\\end{matrix}\\right)\\) has eigenvalue \\(-5\\). Find entry \\((2,1)\\) of the matrix.</p>",
+            "prompt": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}-1\\\\-1\\end{matrix}\\right)\\) has eigenvalue \\(-5\\). Find entry \\((2,1)\\) of the matrix.</p>",
             "fields": [
               {
                 "key": "entry",
@@ -1881,7 +1901,7 @@
         "id": "same-transformation",
         "title": "How can two different matrices encode the same linear action?",
         "label": "Similarity",
-        "minutes": 8,
+        "minutes": 13,
         "level": "core",
         "intro": "<p>Coordinates of a vector can be changed without changing the underlying geometric transformation. A basis matrix describes the relation between those coordinates.</p>",
         "blocks": [
@@ -1902,10 +1922,14 @@
             "index": 3
           },
           {
+            "kind": "example",
+            "index": 7
+          },
+          {
             "kind": "check",
             "id": "same-transformation-check-4",
             "title": "Use three independent eigenvectors",
-            "prompt": "<p>An unknown \\(3\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\0\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(-1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_3=\\left(\\begin{matrix}1\\\\1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(4\\). Find entry \\((1,2)\\) of the matrix.</p>",
+            "prompt": "<p>An unknown \\(3\\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\0\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(-1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_3=\\left(\\begin{matrix}1\\\\1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(4\\). Find entry \\((1,2)\\) of the matrix.</p>",
             "fields": [
               {
                 "key": "entry",
@@ -1925,7 +1949,7 @@
             "kind": "check",
             "id": "same-transformation-check-5",
             "title": "Match the sign with the chosen vector",
-            "prompt": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(-7\\). Find entry \\((1,2)\\) of the matrix.</p>",
+            "prompt": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(-7\\). Find entry \\((1,2)\\) of the matrix.</p>",
             "fields": [
               {
                 "key": "entry",
@@ -1967,7 +1991,7 @@
             "kind": "check",
             "id": "rescale-shuffle-check-6",
             "title": "Read a second reconstruction entry",
-            "prompt": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(3\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-8\\). Find entry \\((2,1)\\) of the matrix.</p>",
+            "prompt": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(3\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-8\\). Find entry \\((2,1)\\) of the matrix.</p>",
             "fields": [
               {
                 "key": "entry",
@@ -2048,7 +2072,7 @@
       },
       {
         "title": "Recover from matched eigenvectors",
-        "question": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-3\\). Find entry \\((2,1)\\) of the matrix.</p>",
+        "question": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-3\\). Find entry \\((2,1)\\) of the matrix.</p>",
         "solution": [
           "<p>Put the vectors into the columns of \\(Q=\\left(\\begin{matrix}1 & 0\\\\-2 & 1\\end{matrix}\\right)\\) in the order listed. Put their eigenvalues into matching diagonal positions of \\(D=\\left(\\begin{matrix}2 & 0\\\\0 & -3\\end{matrix}\\right)\\).</p>",
           "<p>From \\(AQ=QD\\) and the invertibility of \\(Q\\), the required matrix is \\(QDQ^{-1}=\\left(\\begin{matrix}2 & 0\\\\-10 & -3\\end{matrix}\\right)\\).</p>"
@@ -2056,7 +2080,7 @@
       },
       {
         "title": "Recover a similar representation",
-        "question": "<p>An unknown \\(3\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_3=\\left(\\begin{matrix}1\\\\0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(4\\). Find entry \\((3,1)\\) of the matrix.</p>",
+        "question": "<p>An unknown \\(3\\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\\\0\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_3=\\left(\\begin{matrix}1\\\\0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(4\\). Find entry \\((3,1)\\) of the matrix.</p>",
         "solution": [
           "<p>Put the vectors into the columns of \\(Q=\\left(\\begin{matrix}1 & 0 & 1\\\\1 & 1 & 0\\\\0 & 0 & 1\\end{matrix}\\right)\\) in the order listed. Put their eigenvalues into matching diagonal positions of \\(D=\\left(\\begin{matrix}-2 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 4\\end{matrix}\\right)\\).</p>",
           "<p>From \\(AQ=QD\\) and the invertibility of \\(Q\\), the required matrix is \\(QDQ^{-1}=\\left(\\begin{matrix}-2 & 0 & 6\\\\-3 & 1 & 3\\\\0 & 0 & 4\\end{matrix}\\right)\\).</p>"
@@ -2064,7 +2088,7 @@
       },
       {
         "title": "A full two-dimensional change of basis",
-        "question": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(7\\). Find entry \\((1,2)\\) of the matrix.</p>",
+        "question": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\2\\end{matrix}\\right)\\) has eigenvalue \\(7\\). Find entry \\((1,2)\\) of the matrix.</p>",
         "solution": [
           "<p>Put the vectors into the columns of \\(Q=\\left(\\begin{matrix}1 & 1\\\\1 & 2\\end{matrix}\\right)\\) in the order listed. Put their eigenvalues into matching diagonal positions of \\(D=\\left(\\begin{matrix}-2 & 0\\\\0 & 7\\end{matrix}\\right)\\).</p>",
           "<p>From \\(AQ=QD\\) and the invertibility of \\(Q\\), the required matrix is \\(QDQ^{-1}=\\left(\\begin{matrix}-11 & 9\\\\-18 & 16\\end{matrix}\\right)\\).</p>"
@@ -2072,7 +2096,7 @@
       },
       {
         "title": "Verify the other sign input",
-        "question": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}2\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(6\\). Find entry \\((1,2)\\) of the matrix.</p>",
+        "question": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}2\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-2\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(6\\). Find entry \\((1,2)\\) of the matrix.</p>",
         "solution": [
           "<p>Put the vectors into the columns of \\(Q=\\left(\\begin{matrix}2 & 1\\\\1 & 1\\end{matrix}\\right)\\) in the order listed. Put their eigenvalues into matching diagonal positions of \\(D=\\left(\\begin{matrix}-2 & 0\\\\0 & 6\\end{matrix}\\right)\\).</p>",
           "<p>From \\(AQ=QD\\) and the invertibility of \\(Q\\), the required matrix is \\(QDQ^{-1}=\\left(\\begin{matrix}-10 & 16\\\\-8 & 14\\end{matrix}\\right)\\).</p>"
@@ -2084,6 +2108,17 @@
         "solution": [
           "<p>The second input is \\(3\\) times the first. A linear map must multiply its first image by the same factor.</p>",
           "<p>The stated output multiplier is \\(2\\). The multipliers differ, so no such linear map exists.</p>"
+        ]
+      },
+      {
+        "title": "Derive and use a three-dimensional diagonalisation",
+        "question": "<p>Diagonalise \\(A=\\begin{pmatrix}2&1&0\\\\0&3&1\\\\0&0&5\\end{pmatrix}\\). Use the factorisation to find the \\((1,3)\\) entry of \\(A^n\\), where \\(n\\) is a non-negative integer.</p>",
+        "solution": [
+          "<p>The diagonal entries of the triangular matrix give the three distinct eigenvalues \\(2,3,5\\). Solve \\((A-\\lambda I)\\mathbf v=\\mathbf 0\\) for each:</p><ul><li>For 2, the third row gives \\(z=0\\), and then the second gives \\(y=0\\). Take \\(\\mathbf v_2=(1,0,0)^{\\mathsf T}\\).</li><li>For 3, the third row gives \\(z=0\\) and the first gives \\(y=x\\). Take \\(\\mathbf v_3=(1,1,0)^{\\mathsf T}\\).</li><li>For 5, the first two rows give \\(y=3x\\), \\(z=2y=6x\\). Take \\(\\mathbf v_5=(1,3,6)^{\\mathsf T}\\).</li></ul>",
+          "<p>The eigenvectors in that order give \\(AQ=QD\\). Write the corresponding eigenvalues in the same order.</p>\\[Q=\\begin{pmatrix}1&1&1\\\\0&1&3\\\\0&0&6\\end{pmatrix},\\quad D=\\operatorname{diag}(2,3,5).\\]",
+          "<p>To invert \\(Q\\), solve \\(Q\\mathbf x=\\mathbf b\\) from the bottom row up. Then \\(x_3=b_3/6\\), \\(x_2=b_2-b_3/2\\) and \\(x_1=b_1-b_2+b_3/3\\).</p>\\[Q^{-1}=\\begin{pmatrix}1&-1&\\tfrac13\\\\0&1&-\\tfrac12\\\\0&0&\\tfrac16\\end{pmatrix}.\\]",
+          "<p>Now \\(A^n=QD^nQ^{-1}\\). Take the dot product of row 1 of \\(QD^n\\) with column 3 of \\(Q^{-1}\\).</p>\\[(A^n)_{13}=\\frac{2\\cdot2^n-3\\cdot3^n+5^n}{6}.\\]",
+          "<p>For \\(n=0\\) the numerator is \\(2-3+1=0\\); for \\(n=1\\) it is \\(4-9+5=0\\). Both matches are required. Scaling or reordering the eigenvectors is allowed if each eigenvalue stays paired with its vector.</p>"
         ]
       }
     ],
@@ -2129,7 +2164,7 @@
         "kind": "check",
         "id": "hp-reconstruct-practice-3",
         "title": "Zero action along an eigenvector",
-        "prompt": "<p>An unknown \\(2\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(3\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(0\\). Find entry \\((2,1)\\) of the matrix.</p>",
+        "prompt": "<p>An unknown \\(2\\times 2\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(3\\). \\(\\mathbf v_2=\\left(\\begin{matrix}1\\\\-2\\end{matrix}\\right)\\) has eigenvalue \\(0\\). Find entry \\((2,1)\\) of the matrix.</p>",
         "fields": [
           {
             "key": "entry",
@@ -2145,7 +2180,7 @@
         "kind": "check",
         "id": "hp-reconstruct-practice-4",
         "title": "Recover an entry in three dimensions",
-        "prompt": "<p>An unknown \\(3\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\2\\\\-1\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_3=\\left(\\begin{matrix}0\\\\0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-4\\). Find entry \\((2,3)\\) of the matrix.</p>",
+        "prompt": "<p>An unknown \\(3\\times 3\\) matrix has these independent eigenvectors. \\(\\mathbf v_1=\\left(\\begin{matrix}1\\\\2\\\\-1\\end{matrix}\\right)\\) has eigenvalue \\(1\\). \\(\\mathbf v_2=\\left(\\begin{matrix}0\\\\1\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(2\\). \\(\\mathbf v_3=\\left(\\begin{matrix}0\\\\0\\\\1\\end{matrix}\\right)\\) has eigenvalue \\(-4\\). Find entry \\((2,3)\\) of the matrix.</p>",
         "fields": [
           {
             "key": "entry",

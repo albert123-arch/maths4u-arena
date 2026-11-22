@@ -15,6 +15,8 @@ import { MixedNumberInput } from "./mixed-number-input";
 import styles from "./lesson-study.module.css";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
+const optionalSection = (section: StudySection) =>
+  section.requirementStatus === "optional" || section.level === "extension" && section.requirementStatus !== "required";
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
@@ -28,19 +30,21 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const selected = Math.max(0, sections.findIndex(section => section.id === activeId));
   const totalMinutes = sections.reduce((sum, section) => sum + section.minutes, 0);
-  const extensionMinutes = sections.reduce((sum, section) => sum + (section.level === "extension" ? section.minutes : 0), 0);
+  const extensionMinutes = sections.reduce((sum, section) => sum + (optionalSection(section) ? section.minutes : 0), 0);
   const additionalMaths = lesson.topic.lessonId.startsWith("addmaths-0606-");
-  const extensionName = additionalMaths ? "Further practice" : levelNames.extension;
+  const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
+  const extensionName = additionalMaths ? "Further practice" : igcse0580 ? "Extra practice" : levelNames.extension;
   const duration = extensionMinutes
-    ? (totalMinutes - extensionMinutes) + (additionalMaths ? " min lesson + " : " min Core + ") + extensionMinutes + " min " + extensionName
+    ? (totalMinutes - extensionMinutes) + " min lesson + " + extensionMinutes + " min " + extensionName
     : "About " + totalMinutes + " min";
   const revision = lesson.topic.path + "?view=revision";
   const revisionLink = <ButtonLink href={revision} className={styles.revisionLink}>Quick revision sheet (A4)</ButtonLink>;
-  const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
   const level = (section: StudySection) => {
-    if (igcse0580 && section.level === "further") return "Extended";
-    if (additionalMaths && section.level === "core") return "Lesson";
-    return section.level === "extension" ? extensionName : levelNames[section.level];
+    const depth = optionalSection(section) ? extensionName
+      : section.requirementStatus === "required" ? section.level === "core" ? "Required" : "Required · advanced"
+      : section.level === "core" && (additionalMaths || igcse0580) ? "Essential" : levelNames[section.level];
+    const tier = section.syllabusTier === "extended" ? "Extended syllabus" : section.syllabusTier === "core" ? "Core syllabus" : "";
+    return tier ? tier + " · " + depth : depth;
   };
   const sectionInfo = (section: StudySection) => level(section) + " · about " + section.minutes + " min";
   function contents() {
@@ -85,6 +89,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
       {study.sessions?.length ? <StudySessions study={study} checkpoints={checkpoints} /> : null}
       {sections.map((section, index) => {
         const previous = sections[index - 1], next = sections[index + 1];
+        const nextRequired = sections.slice(index + 1).find(candidate => !optionalSection(candidate));
         return <section key={section.id} id={section.id} className={styles.noteSection} tabIndex={-1} aria-labelledby={section.id + "-title"}>
           <header className={styles.sectionHeading}>
             {section.previousIds?.map(id => <span key={id} id={id} className={styles.previousSectionAnchor} aria-hidden="true" />)}
@@ -104,9 +109,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
           ) : null}
           <nav aria-label={section.label + " navigation"} className={styles.sectionNavigation}>
             {previous && <a className="ui-button ui-button--outline" href={"#" + previous.id}>{"← " + previous.label}</a>}
-            {next?.level === "extension" && <a className="ui-button ui-button--outline" href={"#" + next.id}>{extensionName + " · " + next.label + " →"}</a>}
-            {next && next.level !== "extension"
-              ? <a className="ui-button ui-button--primary" href={"#" + next.id}>{"Next · " + next.label + " →"}</a>
+            {next && optionalSection(next) && <a className="ui-button ui-button--outline" href={"#" + next.id}>{extensionName + " · " + next.label + " →"}</a>}
+            {nextRequired
+              ? <a className="ui-button ui-button--primary" href={"#" + nextRequired.id}>{"Next · " + nextRequired.label + " →"}</a>
               : <a className="ui-button ui-button--primary" href="#practice">Go to practice →</a>}
           </nav>
         </section>;

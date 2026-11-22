@@ -351,7 +351,7 @@ NUMBER = (
             S("place-value","Move across place values","Use the value of each place, rather than imagining a loose decimal point.",
               "Every place to the left is ten times the previous place. Scaling by ten repeatedly follows the index.","Going in the wrong direction makes a number smaller when it should get bigger.",lambda s:powers_ten(s,0),scale_places_picture()),
             S("standard-form","Read a standard-form number","Point to the single non-zero digit before the decimal point.",
-              f"Standard form is {m(r'A	imes10^n')} with {m(r'1\leq A<10')} and integer {m('n')}.","A coefficient of 12.3 must be changed along with its power of ten.",lambda s:powers_ten(s,1)),
+              f"Standard form is {m(r'A\times10^n')} with {m(r'1\leq A<10')} and integer {m('n')}.","A coefficient of 12.3 must be changed along with its power of ten.",lambda s:powers_ten(s,1)),
             S("negative-exponents","Scale by a small power of ten","Write a negative power of ten as a fraction when the direction is hard to see.",
               "Dividing by one hundredth multiplies by 100. Check whether your result should grow or shrink.","Dividing by a number less than 1 can make a positive value larger.",lambda s:powers_ten(s,2)),
         ],[("Standard form","A way to write a number using a coefficient and an integer power of ten."),("Coefficient","The number multiplying a power of ten.")]),

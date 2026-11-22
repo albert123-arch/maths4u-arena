@@ -1,0 +1,932 @@
+{
+  "version": "1.0.2",
+  "lessons": [],
+  "questions": [
+    {
+      "id": "maths4u_9231_stats_ch01_013_v1",
+      "family_uid": "maths4u_9231_stats_ch01_013_v1",
+      "lesson": "moments",
+      "title": "Fractional moments and a fourth root",
+      "collection": "exam",
+      "prompt_html": "<p>The cumulative distribution function of \\(X\\) is</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt0,\\\\x^3/64,&amp;0\\le x\\lt4,\\\\1,&amp;x\\ge4.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find \\(\\mathrm E(\\sqrt X)\\).</p><span class=\"marks\">[3]</span></li><li><p>Find \\(\\operatorname{Var}(\\sqrt X)\\).</p><span class=\"marks\">[2]</span></li><li><p>The variable \\(Y\\) is defined by \\(Y=X^{1/4}\\). Find its density.</p><span class=\"marks\">[3]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[\\frac{12}{7}.\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[\\frac3{49}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{11}}{16},&amp;0\\le y\\le \\sqrt{2}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>The density is \\(f(x)=3x^2/64\\) for \\(0\\le x\\le4\\). Therefore</p><div class=\"math-display\">\\[\\mathrm E(\\sqrt X)=\\int_0^4\\sqrt x\\,\\frac{3x^2}{64}dx\n=\\frac3{64}\\left[\\frac27x^{7/2}\\right]_0^4=\\frac{12}{7}.\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><p>The second moment of \\(\\sqrt X\\) is \\(\\mathrm E(X)\\), not \\(\\mathrm E(X^2)\\):</p><div class=\"math-display\">\\[\\mathrm E(X)=\\frac3{64}\\int_0^4x^3dx=3.\\]</div><p>Thus</p><div class=\"math-display\">\\[\\operatorname{Var}(\\sqrt X)=3-\\left(\\frac{12}{7}\\right)^2=\\frac3{49}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><p>The transformation \\(Y=\\sqrt[4]{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(0\\le Y\\le\\sqrt{2}\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{4})=F(y^{4}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 0\\\\\\frac{y^{12}}{64},&amp;0\\le y\\lt \\sqrt{2}\\\\1,&amp;y\\ge \\sqrt{2}.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{11}}{16},&amp;0\\le y\\le \\sqrt{2}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Differentiate the CDF before calculating the moment.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Use \\((\\sqrt X)^2=X\\).</p></section><section class=\"solution-part\"><h4>(c)</h4><p>For \\(y\\ge0\\), \\(Y\\le y\\) is equivalent to \\(X\\le y^4\\).</p></section>",
+      "marks": 8,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Find the density.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up and integrate the fractional moment.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the exact value.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct second moment.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Calculate the exact variance.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Transform the event in the CDF.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Differentiate the transformed CDF.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct support and zero elsewhere.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6793",
+        "original_uid": "9231_s21_qp_41_q3",
+        "archiveTaskId": "cmu2x3ti20a9f7b41qn3dsuoe",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6793",
+          "original_uid": "9231_s21_qp_41_q3",
+          "original_title": "June 2021 p41 q3",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2021,
+            "examSession": "June",
+            "seriesCode": "s21",
+            "paper": "41",
+            "questionNumber": "3"
+          },
+          "original_marks": 8,
+          "original_lesson": "The cumulative distribution function",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=425&filter=all#card-6793",
+          "source_sequence_number": 13,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены степень CDF и преобразование. В дисперсии квадратного корня отдельно подчёркнут нужный второй момент.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-13"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_019_v1",
+      "family_uid": "maths4u_9231_stats_ch01_019_v1",
+      "lesson": "monotone",
+      "title": "A square-root substitution",
+      "collection": "exam",
+      "prompt_html": "<p>The density of \\(X\\) is</p><div class=\"math-display\">\\[f(x)=\\begin{cases}\\frac1{34}\\left(3\\sqrt x-\\frac2{\\sqrt x}\\right),&amp;4\\le x\\le9,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find the cumulative distribution function of \\(X\\).</p><span class=\"marks\">[3]</span></li><li><p>The variable \\(Y\\) is defined by \\(Y=\\sqrt X\\). Find its probability density function.</p><span class=\"marks\">[3]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 4\\\\\\frac{x^{\\frac{3}{2}} - 2 \\sqrt{x} - 4}{17},&amp;4\\le x\\lt 9\\\\1,&amp;x\\ge 9.\\end{cases}\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{2} - 2}{17},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Integrate from the lower support endpoint for \\(4\\le x\\lt 9\\):</p><div class=\"math-display\">\\[F(x)=0+\\int_{4}^{x}\\frac{3 \\sqrt{u} - \\frac{2}{\\sqrt{u}}}{34}\\,du=0+\\left[\\frac{\\sqrt{u} \\left(u - 2\\right)}{17}\\right]_{4}^{x}=\\frac{x^{\\frac{3}{2}} - 2 \\sqrt{x} - 4}{17}\\]</div><p>Outside the support the CDF is 0 below the lower endpoint and 1 above the upper endpoint. Hence</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 4\\\\\\frac{x^{\\frac{3}{2}} - 2 \\sqrt{x} - 4}{17},&amp;4\\le x\\lt 9\\\\1,&amp;x\\ge 9.\\end{cases}\\]</div><p>The pieces meet continuously, and the CDF is non-decreasing from 0 to 1.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>The transformation \\(Y=\\sqrt{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(2\\le Y\\le3\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{2})=F(y^{2}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 2\\\\\\frac{y^{3} - 2 y - 4}{17},&amp;2\\le y\\lt 3\\\\1,&amp;y\\ge 3.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{2} - 2}{17},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Integrate from 4 and check that the result is 1 at 9.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Find \\(G(y)=F(y^2)\\) on \\(2\\le y\\le3\\), then differentiate.</p></section>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Integrate both powers of x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Use the correct lower-limit constant.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the complete CDF with its outer branches.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form the transformed CDF.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Differentiate correctly.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State the transformed support and zero elsewhere.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6085",
+        "original_uid": "9231_w18_qp_21_q6",
+        "archiveTaskId": "cmu2x3u4g0aab7b414lbwqbro",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6085",
+          "original_uid": "9231_w18_qp_21_q6",
+          "original_title": "November 2018 p21 q6",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2018,
+            "examSession": "November",
+            "seriesCode": "w18",
+            "paper": "21",
+            "questionNumber": "6"
+          },
+          "original_marks": 6,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6085",
+          "source_sequence_number": 19,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены радикальная плотность и границы. После перехода к квадратному корню получается новая квадратичная плотность.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-19"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_024_v1",
+      "family_uid": "maths4u_9231_stats_ch01_024_v1",
+      "lesson": "moments",
+      "title": "Moments after taking a square root",
+      "collection": "exam",
+      "prompt_html": "<p>A random variable \\(X\\) has density</p><div class=\"math-display\">\\[f(x)=\\begin{cases}\\frac1{10}\\left(4-\\frac1{\\sqrt x}\\right),&amp;1\\le x\\le4,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The variable \\(Y\\) is defined by \\(Y=\\sqrt X\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find the probability density function of \\(Y\\), using a CDF argument.</p><span class=\"marks\">[4]</span></li><li><p>Find \\(\\mathrm E(Y)\\).</p><span class=\"marks\">[3]</span></li><li><p>Find \\(\\operatorname{Var}(Y)\\).</p><span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{4 y - 1}{5},&amp;1\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[\\frac{47}{30}\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[\\frac{71}{900}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Integrate from the lower support endpoint for \\(1\\le x\\lt 4\\):</p><div class=\"math-display\">\\[F(x)=0+\\int_{1}^{x}\\frac{4 - \\frac{1}{\\sqrt{u}}}{10}\\,du=0+\\left[\\frac{- \\sqrt{u} + 2 u}{5}\\right]_{1}^{x}=\\frac{- \\sqrt{x} + 2 x - 1}{5}\\]</div><p>Outside the support the CDF is 0 below the lower endpoint and 1 above the upper endpoint. Hence</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 1\\\\\\frac{- \\sqrt{x} + 2 x - 1}{5},&amp;1\\le x\\lt 4\\\\1,&amp;x\\ge 4.\\end{cases}\\]</div><p>The pieces meet continuously, and the CDF is non-decreasing from 0 to 1.</p><p>The transformation \\(Y=\\sqrt{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(1\\le Y\\le2\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{2})=F(y^{2}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 1\\\\\\frac{2 y^{2} - y - 1}{5},&amp;1\\le y\\lt 2\\\\1,&amp;y\\ge 2.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{4 y - 1}{5},&amp;1\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Integrating over the transformed support gives</p><div class=\"math-display\">\\[\\mathrm E(Y)=\\frac15\\int_1^2 y(4y-1)dy\n=\\frac15\\left[\\frac{4y^3}3-\\frac{y^2}2\\right]_1^2=\\frac{47}{30}.\\]</div><p>Equivalently this is \\(\\mathrm E(\\sqrt X)\\), computed directly from the original density.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The second moment is</p><div class=\"math-display\">\\[\\mathrm E(Y^2)=\\frac15\\int_1^2 y^2(4y-1)dy=\\frac{38}{15}.\\]</div><p>Hence</p><div class=\"math-display\">\\[\\operatorname{Var}(Y)=\\frac{38}{15}-\\left(\\frac{47}{30}\\right)^2=\\frac{71}{900}.\\]</div></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>First integrate f to get F, then substitute \\(x=y^2\\).</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Use the density of Y and limits 1 and 2.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>Calculate \\(\\mathrm E(Y^2)\\); it also equals \\(\\mathrm E(X)\\).</p></section>",
+      "marks": 9,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the required CDF of X.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Transform the event for the square root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Differentiate to get the correct density.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State the support and zero elsewhere.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up the first moment.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Integrate and use both endpoints.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Find the exact mean.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find and use the second moment.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the exact variance.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6196",
+        "original_uid": "9231_s18_qp_23_q9",
+        "archiveTaskId": "cmu2x3ufv0ab17b412v05ipsc",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6196",
+          "original_uid": "9231_s18_qp_23_q9",
+          "original_title": "June 2018 p23 q9",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2018,
+            "examSession": "June",
+            "seriesCode": "s18",
+            "paper": "23",
+            "questionNumber": "9"
+          },
+          "original_marks": 9,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6196",
+          "source_sequence_number": 24,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены плотность и границы, добавлена дисперсия без увеличения общего числа баллов; моменты сверены в обеих переменных.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-24"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_028_v1",
+      "family_uid": "maths4u_9231_stats_ch01_028_v1",
+      "lesson": "piecewise",
+      "title": "A cube root with a moving breakpoint",
+      "collection": "exam",
+      "prompt_html": "<p>The density of \\(X\\) is</p><div class=\"math-display\">\\[f(x)=\\begin{cases}kx,&amp;0\\le x\\lt2,\\\\k(10-x),&amp;2\\le x\\le10,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find \\(k\\).</p><span class=\"marks\">[2]</span></li><li><p>Find the exact median.</p><span class=\"marks\">[3]</span></li><li><p>Let \\(Y=\\sqrt[3]{X+1}\\). Find the probability density function of \\(Y\\), using its CDF.</p><span class=\"marks\">[5]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[k=\\frac1{34}.\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[10-\\sqrt{34}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{2} \\left(y^{3} - 1\\right)}{34},&amp;1\\le y\\lt \\sqrt[3]{3}\\\\\\frac{3 y^{2} \\left(11 - y^{3}\\right)}{34},&amp;\\sqrt[3]{3}\\le y\\le \\sqrt[3]{11}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Normalisation gives</p><div class=\"math-display\">\\[1=k\\int_0^2x\\,dx+k\\int_2^{10}(10-x)dx=k(2+32).\\]</div><p>Therefore \\(k=1/34\\). Continuity at 2 is not assumed and would be false for this density.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>The first piece has probability \\(2/34=1/17\\lt1/2\\), so use the tail in the second piece:</p><div class=\"math-display\">\\[\\frac1{34}\\int_m^{10}(10-x)dx=\\frac{(10-m)^2}{68}=\\frac12.\\]</div><p>Hence \\((10-m)^2=34\\). The root in \\([2,10]\\) is</p><div class=\"math-display\">\\[m=10-\\sqrt{34}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><p>The transformation \\(Y=\\sqrt[3]{X + 1}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(1\\le Y\\le\\sqrt[3]{11}\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{3} - 1)=F(y^{3} - 1).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 1\\\\\\frac{y^{6} - 2 y^{3} + 1}{68},&amp;1\\le y\\lt \\sqrt[3]{3}\\\\\\frac{- y^{6} + 22 y^{3} - 53}{68},&amp;\\sqrt[3]{3}\\le y\\lt \\sqrt[3]{11}\\\\1,&amp;y\\ge \\sqrt[3]{11}.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y^{2} \\left(y^{3} - 1\\right)}{34},&amp;1\\le y\\lt \\sqrt[3]{3}\\\\\\frac{3 y^{2} \\left(11 - y^{3}\\right)}{34},&amp;\\sqrt[3]{3}\\le y\\le \\sqrt[3]{11}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section><figure class=\"model-figure\"><img src=\"/api/files/pkg_sv_28a_8b2f0245b719dbda731c077667e70c5f7d909e6ffb01ddeea6b59e4259305fc4\" alt=\"Graph of the revised probability density for question 28, showing its support and separate pieces.\"><figcaption>The graph is drawn from the revised density. Only the area under the curve represents probability; individual endpoint values do not affect the distribution. A jump in the density is permitted.</figcaption></figure>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Use the total area; a jump at the join is allowed.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Use a tail integral after checking the branch.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The inverse is \\(x=y^3-1\\); the old breakpoint 2 becomes \\(\\sqrt[3]3\\).</p></section>",
+      "marks": 10,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form the mass equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Find k.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Locate the median in the second section.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form and solve the tail equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Select the admissible exact median.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Map the endpoints and breakpoint correctly.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Write the CDF event for the increasing map.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Substitute into the correct branches.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate with the chain-rule factor.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give both density pieces and zero elsewhere.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6656",
+        "original_uid": "9231_s25_qp_43_q3",
+        "archiveTaskId": "cmu2x3uhb0abl7b41djzw2ydb",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6656",
+          "original_uid": "9231_s25_qp_43_q3",
+          "original_title": "June 2025 p43 q3",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2025,
+            "examSession": "June",
+            "seriesCode": "s25",
+            "paper": "43",
+            "questionNumber": "3"
+          },
+          "original_marks": 10,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6656",
+          "source_sequence_number": 28,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены носитель, скачок плотности и преобразование. В новой плотности проверен множитель 3y² и положение стыка.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-28"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_031_v1",
+      "family_uid": "maths4u_9231_stats_ch01_031_v1",
+      "lesson": "monotone",
+      "title": "A cube root giving a linear density",
+      "collection": "exam",
+      "prompt_html": "<p>The random variable \\(X\\) has density</p><div class=\"math-display\">\\[f(x)=\\begin{cases}\\frac16\\left(2x^{-1/3}-x^{-2/3}\\right),&amp;1\\le x\\le8,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find the cumulative distribution function of \\(X\\).</p><span class=\"marks\">[3]</span></li><li><p>Let \\(Y=X^{1/3}\\). Find the probability density function of \\(Y\\).</p><span class=\"marks\">[3]</span></li><li><p>Find the exact median of \\(Y\\).</p><span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 1\\\\\\frac{\\sqrt[3]{x} \\left(\\sqrt[3]{x} - 1\\right)}{2},&amp;1\\le x\\lt 8\\\\1,&amp;x\\ge 8.\\end{cases}\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}y - \\frac{1}{2},&amp;1\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[\\frac{1 + \\sqrt{5}}{2}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Integrate from the lower support endpoint for \\(1\\le x\\lt 8\\):</p><div class=\"math-display\">\\[F(x)=0+\\int_{1}^{x}\\frac{2 - \\frac{1}{\\sqrt[3]{u}}}{6 \\sqrt[3]{u}}\\,du=0+\\left[\\frac{\\sqrt[3]{u} \\left(\\sqrt[3]{u} - 1\\right)}{2}\\right]_{1}^{x}=\\frac{\\sqrt[3]{x} \\left(\\sqrt[3]{x} - 1\\right)}{2}\\]</div><p>Outside the support the CDF is 0 below the lower endpoint and 1 above the upper endpoint. Hence</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 1\\\\\\frac{\\sqrt[3]{x} \\left(\\sqrt[3]{x} - 1\\right)}{2},&amp;1\\le x\\lt 8\\\\1,&amp;x\\ge 8.\\end{cases}\\]</div><p>The pieces meet continuously, and the CDF is non-decreasing from 0 to 1.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>The transformation \\(Y=\\sqrt[3]{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(1\\le Y\\le2\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{3})=F(y^{3}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 1\\\\\\frac{y \\left(y - 1\\right)}{2},&amp;1\\le y\\lt 2\\\\1,&amp;y\\ge 2.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}y - \\frac{1}{2},&amp;1\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The CDF in the support is \\(G(y)=(y^2-y)/2\\). At the median,</p><div class=\"math-display\">\\[m^2-m=1,\\qquad m=\\frac{1\\pm\\sqrt5}{2}.\\]</div><p>Only the plus sign lies between 1 and 2. Hence</p><div class=\"math-display\">\\[m=\\frac{1+\\sqrt5}{2}.\\]</div></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>The antiderivative can be written in terms of the first two powers of \\(x^{1/3}\\).</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Use \\(G(y)=F(y^3)\\).</p></section><section class=\"solution-part\"><h4>(c)</h4><p>Choose the root in the transformed interval.</p></section>",
+      "marks": 8,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Integrate the two fractional powers.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Apply the lower limit correctly.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give a complete CDF.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form the transformed CDF.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Differentiate correctly.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct support.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up and solve the median equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Select the correct exact root.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6679",
+        "original_uid": "9231_s23_qp_43_q1",
+        "archiveTaskId": "cmu2x3usn0ac27b41o79vwjme",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6679",
+          "original_uid": "9231_s23_qp_43_q1",
+          "original_title": "June 2023 p43 q1",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2023,
+            "examSession": "June",
+            "seriesCode": "s23",
+            "paper": "43",
+            "questionNumber": "1"
+          },
+          "original_marks": 8,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6679",
+          "source_sequence_number": 31,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены дробные степени и границы. После преобразования новая линейная плотность даёт проверяемую точную медиану.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-31"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_033_v1",
+      "family_uid": "maths4u_9231_stats_ch01_033_v1",
+      "lesson": "moments",
+      "title": "A cubic tail and a fourth moment",
+      "collection": "exam",
+      "prompt_html": "<p>The random variable \\(X\\) has CDF</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt0,\\\\1-\\frac{(10-x)^3}{1000},&amp;0\\le x\\lt10,\\\\1,&amp;x\\ge10.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find the exact upper quartile of \\(X\\).</p><span class=\"marks\">[2]</span></li><li><p>Given that \\(\\mathrm E(X^2)=10\\), find \\(\\operatorname{Var}(X^2)\\).</p><span class=\"marks\">[5]</span></li><li><p>Let \\(Y=\\sqrt X\\). Find its probability density function.</p><span class=\"marks\">[3]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[5 \\left(2 - \\sqrt[3]{2}\\right)\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[\\frac{1300}{7}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y \\left(y^{2} - 10\\right)^{2}}{500},&amp;0\\le y\\le \\sqrt{10}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Set \\(F(Q_3)=3/4\\). Then</p><div class=\"math-display\">\\[(10-Q_3)^3=250,\\qquad 10-Q_3=\\frac{10}{\\sqrt[3]4}.\\]</div><p>Since \\(Q_3\\le10\\),</p><div class=\"math-display\">\\[Q_3=10\\left(1-4^{-1/3}\\right).\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><p>Differentiate the CDF to obtain</p><div class=\"math-display\">\\[f(x)=\\frac3{1000}(10-x)^2,\\qquad 0\\le x\\le10.\\]</div><p>For the variance of the squared variable, calculate the fourth moment:</p><div class=\"math-display\">\\[\\mathrm E(X^4)=\\frac3{1000}\\int_0^{10}x^4(10-x)^2dx\n=\\frac3{1000}\\int_0^{10}(100x^4-20x^5+x^6)dx.\\]</div><div class=\"math-display\">\\[=\\frac3{1000}\\left[20x^5-\\frac{10x^6}{3}+\\frac{x^7}{7}\\right]_0^{10}\n=\\frac{2000}{7}.\\]</div><p>Now use the given \\(\\mathrm E(X^2)=10\\):</p><div class=\"math-display\">\\[\\operatorname{Var}(X^2)=\\mathrm E(X^4)-[\\mathrm E(X^2)]^2\n=\\frac{2000}{7}-100=\\frac{1300}{7}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><p>The transformation \\(Y=\\sqrt{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(0\\le Y\\le\\sqrt{10}\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{2})=F(y^{2}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 0\\\\\\frac{y^{2} \\left(y^{4} - 30 y^{2} + 300\\right)}{1000},&amp;0\\le y\\lt \\sqrt{10}\\\\1,&amp;y\\ge \\sqrt{10}.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y \\left(y^{2} - 10\\right)^{2}}{500},&amp;0\\le y\\le \\sqrt{10}\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Use the tail probability one quarter.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>You need the fourth moment of X, not the variance of X.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>Substitute y squared into the CDF, then differentiate.</p></section>",
+      "marks": 10,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct quartile equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the exact admissible value.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Find the density.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up the fourth moment.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand and integrate the polynomial.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the fourth moment exactly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Use the correct variance identity.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct transformed CDF.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Differentiate with the chain rule.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the transformed support.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6783",
+        "original_uid": "9231_w22_qp_41_q5",
+        "archiveTaskId": "cmu2x3ut30acc7b41qtc9war2",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6783",
+          "original_uid": "9231_w22_qp_41_q5",
+          "original_title": "November 2022 p41 q5",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2022,
+            "examSession": "November",
+            "seriesCode": "w22",
+            "paper": "41",
+            "questionNumber": "5"
+          },
+          "original_marks": 10,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6783",
+          "source_sequence_number": 33,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Квадратичный хвост CDF заменён кубическим. В условии дан E(X²), а вычисление E(X⁴) оставлено содержательной частью задания.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-33"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_034_v1",
+      "family_uid": "maths4u_9231_stats_ch01_034_v1",
+      "lesson": "piecewise",
+      "title": "A prescribed probability and a shifted cube root",
+      "collection": "exam",
+      "prompt_html": "<p>The density of \\(X\\) is</p><div class=\"math-display\">\\[f(x)=\\begin{cases}\\frac16,&amp;0\\le x\\lt2,\\\\\\frac{6-x}{12},&amp;2\\le x\\le6,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find the cumulative distribution function.</p><span class=\"marks\">[3]</span></li><li><p>Find \\(a\\) such that \\(\\mathrm P(X\\le a)=5/6\\).</p><span class=\"marks\">[3]</span></li><li><p>Let \\(Y=\\sqrt[3]{X+2}\\). Find the probability density function of \\(Y\\), using its CDF.</p><span class=\"marks\">[5]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 0\\\\\\frac{x}{6},&amp;0\\le x\\lt 2\\\\1-\\frac{(6-x)^2}{24},&amp;2\\le x\\lt 6\\\\1,&amp;x\\ge 6.\\end{cases}\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[a=4.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{y^{2}}{2},&amp;\\sqrt[3]{2}\\le y\\lt \\sqrt[3]4\\\\\\frac{y^{2} \\left(8 - y^{3}\\right)}{4},&amp;\\sqrt[3]4\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Integrate from the lower support endpoint for \\(0\\le x\\lt 2\\):</p><div class=\"math-display\">\\[F(x)=0+\\int_{0}^{x}\\frac{1}{6}\\,du=0+\\left[\\frac{u}{6}\\right]_{0}^{x}=\\frac{x}{6}\\]</div><p>Include the accumulated probability \\(\\frac{1}{3}\\) from the earlier interval for \\(2\\le x\\lt 6\\):</p><div class=\"math-display\">\\[F(x)=\\frac{1}{3}+\\int_{2}^{x}\\frac{6 - u}{12}\\,du=\\frac{1}{3}+\\left[\\frac{u \\left(12 - u\\right)}{24}\\right]_{2}^{x}=1-\\frac{(6-x)^2}{24}\\]</div><p>Outside the support the CDF is 0 below the lower endpoint and 1 above the upper endpoint. Hence</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt 0\\\\\\frac{x}{6},&amp;0\\le x\\lt 2\\\\1-\\frac{(6-x)^2}{24},&amp;2\\le x\\lt 6\\\\1,&amp;x\\ge 6.\\end{cases}\\]</div><p>The pieces meet continuously, and the CDF is non-decreasing from 0 to 1.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Because \\(F(2)=1/3\\lt5/6\\), \\(a\\) lies in the second interval. Thus</p><div class=\"math-display\">\\[1-\\frac{(6-a)^2}{24}=\\frac56\n\\quad\\Longrightarrow\\quad (6-a)^2=4.\\]</div><p>The algebraic possibilities are \\(a=4\\) and \\(a=8\\). Only \\(a=4\\) lies in \\([2,6]\\).</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The transformation \\(Y=\\sqrt[3]{X + 2}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(\\sqrt[3]{2}\\le Y\\le2\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{3} - 2)=F(y^{3} - 2).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt \\sqrt[3]{2}\\\\\\frac{y^{3} - 2}{6},&amp;\\sqrt[3]{2}\\le y\\lt \\sqrt[3]4\\\\\\frac{- y^{6} + 16 y^{3} - 40}{24},&amp;\\sqrt[3]4\\le y\\lt 2\\\\1,&amp;y\\ge 2.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{y^{2}}{2},&amp;\\sqrt[3]{2}\\le y\\lt \\sqrt[3]4\\\\\\frac{y^{2} \\left(8 - y^{3}\\right)}{4},&amp;\\sqrt[3]4\\le y\\le 2\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>The accumulated probability at 2 is one third.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Locate the percentile before selecting a root.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The original breakpoint 2 becomes \\(\\sqrt[3]4\\), not 2.</p></section>",
+      "marks": 11,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct first CDF branch.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include the accumulated mass in the second branch.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the complete CDF.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct branch.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the probability equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Reject the root outside the support.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Map the support and breakpoint.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form the CDF event.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Substitute into both correct branches.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate piecewise.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the complete density.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6802",
+        "original_uid": "9231_s21_qp_43_q6",
+        "archiveTaskId": "cmu2x3v480aci7b41qidjb1ei",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6802",
+          "original_uid": "9231_s21_qp_43_q6",
+          "original_title": "June 2021 p43 q6",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2021,
+            "examSession": "June",
+            "seriesCode": "s21",
+            "paper": "43",
+            "questionNumber": "6"
+          },
+          "original_marks": 11,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6802",
+          "source_sequence_number": 34,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены обе ветви и вероятность; сдвиг внутри кубического корня меняет весь новый носитель.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-34"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_035_v1",
+      "family_uid": "maths4u_9231_stats_ch01_035_v1",
+      "lesson": "piecewise",
+      "title": "A smooth join after transformation",
+      "collection": "exam",
+      "prompt_html": "<p>The density of \\(X\\) is</p><div class=\"math-display\">\\[f(x)=\\begin{cases}\\frac3{32}(3-\\sqrt x),&amp;0\\le x\\lt4,\\\\\\frac3{16\\sqrt x},&amp;4\\le x\\le9,\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find \\(\\mathrm E(X)\\).</p><span class=\"marks\">[3]</span></li><li><p>Let \\(Y=\\sqrt X\\). Find the CDF and PDF of \\(Y\\).</p><span class=\"marks\">[5]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[\\frac{137}{40}.\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 0\\\\\\frac{y^{2} \\left(9 - 2 y\\right)}{32},&amp;0\\le y\\lt 2\\\\\\frac{3 y - 1}{8},&amp;2\\le y\\lt 3\\\\1,&amp;y\\ge 3.\\end{cases}\\]</div><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y \\left(3 - y\\right)}{16},&amp;0\\le y\\lt 2\\\\\\frac{3}{8},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Use both pieces:</p><div class=\"math-display\">\\[\\mathrm E(X)=\\frac3{32}\\int_0^4(3x-x^{3/2})dx+\\frac3{16}\\int_4^9x^{1/2}dx.\\]</div><div class=\"math-display\">\\[=\\frac3{32}\\left[\\frac{3x^2}{2}-\\frac25x^{5/2}\\right]_0^4+\n\\frac3{16}\\left[\\frac23x^{3/2}\\right]_4^9\n=\\frac{21}{20}+\\frac{19}{8}=\\frac{137}{40}.\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><p>The transformation \\(Y=\\sqrt{X}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(0\\le Y\\le3\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{2})=F(y^{2}).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 0\\\\\\frac{y^{2} \\left(9 - 2 y\\right)}{32},&amp;0\\le y\\lt 2\\\\\\frac{3 y - 1}{8},&amp;2\\le y\\lt 3\\\\1,&amp;y\\ge 3.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{3 y \\left(3 - y\\right)}{16},&amp;0\\le y\\lt 2\\\\\\frac{3}{8},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p><p>The transformed density is \\(3y(3-y)/16\\) below 2 and \\(3/8\\) from 2 to 3. Both pieces have height \\(3/8\\) at the join.</p></section><figure class=\"model-figure\"><img src=\"/api/files/pkg_sv_35a_363e700b9193f5797149b58d0461e2fa7625d4842dd642ad4e911f210f23a1ae\" alt=\"Graph of the revised probability density for question 35, showing its support and separate pieces.\"><figcaption>The graph is drawn from the revised density. Only the area under the curve represents probability; individual endpoint values do not affect the distribution.</figcaption></figure>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Multiply each piece by x before integrating.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>The old join at 4 becomes a join at 2.</p></section>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up the two first-moment integrals.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the powers and limits correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the exact mean.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Find the new support and join.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a CDF transformation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the two CDF branches with correct constants.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate both branches.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the complete PDF.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6817",
+        "original_uid": "9231_s20_qp_41_q3",
+        "archiveTaskId": "cmu2x3v4j0acn7b4146iokclj",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6817",
+          "original_uid": "9231_s20_qp_41_q3",
+          "original_title": "June 2020 p41 q3",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2020,
+            "examSession": "June",
+            "seriesCode": "s20",
+            "paper": "41",
+            "questionNumber": "3"
+          },
+          "original_marks": 8,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6817",
+          "source_sequence_number": 35,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменены радикальные коэффициенты и стык. E(X) дополнительно проверено как E(Y²).",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-35"
+    },
+    {
+      "id": "maths4u_9231_stats_ch01_036_v1",
+      "family_uid": "maths4u_9231_stats_ch01_036_v1",
+      "lesson": "monotone",
+      "title": "Quartiles before a shifted square root",
+      "collection": "exam",
+      "prompt_html": "<p>The CDF of \\(X\\) is</p><div class=\"math-display\">\\[F(x)=\\begin{cases}0,&amp;x\\lt0,\\\\\\frac{15x-x^2}{50},&amp;0\\le x\\lt5,\\\\1,&amp;x\\ge5.\\end{cases}\\]</div><ol class=\"parts\" type=\"a\"><li><p>Find the exact interquartile range of \\(X\\).</p><span class=\"marks\">[4]</span></li><li><p>Find \\(\\mathrm E(X^3)\\).</p><span class=\"marks\">[3]</span></li><li><p>Let \\(Y=\\sqrt{X+4}\\). Find its probability density function.</p><span class=\"marks\">[4]</span></li></ol>",
+      "answer_html": "<section class=\"solution-part\"><h4>(a)</h4><div class=\"math-display\">\\[\\frac52\\left(\\sqrt7-\\sqrt3\\right)\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><div class=\"math-display\">\\[\\frac{175}{8}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{y \\left(23 - 2 y^{2}\\right)}{25},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div></section>",
+      "solution_html": "<section class=\"solution-part\"><h4>(a)</h4><p>For a percentile probability \\(p\\), solve \\((15q-q^2)/50=p\\). The root in \\([0,5]\\) is</p><div class=\"math-display\">\\[q=\\frac{15-\\sqrt{225-200p}}2.\\]</div><p>Therefore</p><div class=\"math-display\">\\[Q_1=\\frac{15-5\\sqrt7}{2},\\qquad Q_3=\\frac{15-5\\sqrt3}{2}.\\]</div><p>The plus-sign quadratic roots exceed 5 and are inadmissible. Hence</p><div class=\"math-display\">\\[\\mathrm{IQR}=\\frac52(\\sqrt7-\\sqrt3).\\]</div></section><section class=\"solution-part\"><h4>(b)</h4><p>The density is \\(f(x)=(15-2x)/50\\) for \\(0\\le x\\le5\\). Thus</p><div class=\"math-display\">\\[\\mathrm E(X^3)=\\frac1{50}\\int_0^5(15x^3-2x^4)dx\n=\\frac1{50}\\left[\\frac{15x^4}{4}-\\frac{2x^5}{5}\\right]_0^5=\\frac{175}{8}.\\]</div></section><section class=\"solution-part\"><h4>(c)</h4><p>The transformation \\(Y=\\sqrt{X + 4}\\) is increasing on the support of \\(X\\). Mapping the endpoints gives \\(2\\le Y\\le3\\).</p><p>For \\(y\\) within this range,</p><div class=\"math-display\">\\[G(y)=\\mathrm P(Y\\le y)=\\mathrm P(X\\le y^{2} - 4)=F(y^{2} - 4).\\]</div><p>Substituting separately into the appropriate branches of the original CDF gives</p><div class=\"math-display\">\\[G(y)=\\begin{cases}0,&amp;y\\lt 2\\\\\\frac{- y^{4} + 23 y^{2} - 76}{50},&amp;2\\le y\\lt 3\\\\1,&amp;y\\ge 3.\\end{cases}\\]</div><p>Differentiate each non-constant branch with respect to \\(y\\):</p><div class=\"math-display\">\\[g(y)=\\begin{cases}\\frac{y \\left(23 - 2 y^{2}\\right)}{25},&amp;2\\le y\\le 3\\\\0,&amp;\\text{otherwise}.\\end{cases}\\]</div><p>The density is zero elsewhere. Values assigned to a density at isolated endpoints do not affect probabilities.</p></section>",
+      "hint_html": "<section class=\"solution-part\"><h4>(a)</h4><p>Keep the quadratic root that lies in the support.</p></section><section class=\"solution-part\"><h4>(b)</h4><p>Differentiate F, then use the third-moment integral.</p></section><section class=\"solution-part\"><h4>(c)</h4><p>The inverse is \\(X=Y^2-4\\), and the new support is not \\([0,\\sqrt5]\\).</p></section>",
+      "marks": 11,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up the lower-quartile equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Find the lower quartile.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the upper quartile using the correct root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Subtract in exact form.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Find the density.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set up and integrate the third moment.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the exact result.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Find the correct transformed support.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct inverse in the CDF.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate with the chain rule.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the complete density.</p>"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "original_id": "6832",
+        "original_uid": "9231_w20_qp_41_q6",
+        "archiveTaskId": "cmu2x3v4u0acs7b41tbth3pi3",
+        "sourceSha256": "30e29a21272f1709dad928f7ef708969af996367fb53d72c763ce22fb38c2845",
+        "ownerProvenance": {
+          "original_id": "6832",
+          "original_uid": "9231_w20_qp_41_q6",
+          "original_title": "November 2020 p41 q6",
+          "original_exam": {
+            "syllabus": "9231",
+            "year": 2020,
+            "examSession": "November",
+            "seriesCode": "w20",
+            "paper": "41",
+            "questionNumber": "6"
+          },
+          "original_marks": 11,
+          "original_lesson": "Finding the probability density function and cumulative distribution function of Y = g(X)",
+          "original_source_url": "https://maths4u.sbs/problems.php?subchapter_id=427&filter=all#card-6832",
+          "source_sequence_number": 36,
+          "original_archive": "archive/01_Continuous_random_variables_ORIGINAL_UNCHANGED.json",
+          "revision_type": "new_variant",
+          "change_note_ru": "Изменена CDF и введён сдвиг под корнем. Корни обоих уравнений квартилей проверены по носителю.",
+          "marks_note": "Original total retained; new author-written allocation."
+        }
+      },
+      "verification": "OWNER-36"
+    }
+  ]
+}

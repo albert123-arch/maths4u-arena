@@ -29,6 +29,9 @@ export type StudySection = {
   label: string;
   minutes: number;
   level: "core" | "further" | "extension";
+  requirementStatus?: "required" | "optional";
+  syllabusTier?: "core" | "extended";
+  objectiveCodes?: string[];
   intro: string;
   blocks: StudyBlock[];
 };

@@ -28,7 +28,7 @@ for (const width of [375, 1280]) {
       const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
       await expect(breadcrumb.getByRole("link", { name: "0580", exact: true })).toBeVisible();
       await expect(breadcrumb.getByRole("link", { name: "Graphs of functions" })).toBeVisible();
-      await expect(page.getByText(/^Section 1 of 3 · Core · about/)).toHaveCount(1);
+      await expect(page.getByText(/^Section 1 of 3 · Essential · about/)).toHaveCount(1);
       const valueTable = page.locator("#notes table").first();
       await expect(valueTable.getByRole("row").first().getByRole("columnheader")).toHaveCount(6);
       expect(await valueTable.evaluate(element => element.getBoundingClientRect().width - element.parentElement!.clientWidth)).toBeLessThanOrEqual(1);

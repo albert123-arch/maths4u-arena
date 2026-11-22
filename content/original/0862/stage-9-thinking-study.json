@@ -7,7 +7,7 @@
         "id": "combine-counts",
         "title": "Whose visits count in the mean?",
         "label": "Combine counts",
-        "minutes": 10,
+        "minutes": 14,
         "level": "core",
         "intro": "<p>A group mean tells you the total per person if everyone shared it equally. Multiply by the headcount to recover the total. The same idea works backwards when the combined mean is known and one group mean is missing.</p>",
         "blocks": [
@@ -96,6 +96,17 @@
           {
             "kind": "tip",
             "html": "<p>Show the combined numerator and denominator before dividing.</p>"
+          },
+          {
+            "kind": "text",
+            "id": "twm-combine-counts",
+            "title": "Your turn · Decide when a shortcut works",
+            "html": "<p>Two sets of club records show the mean number of library visits for each group.</p><table><thead><tr><th scope=\"col\">Set</th><th scope=\"col\">North</th><th scope=\"col\">South</th><th scope=\"col\">Combined mean</th></tr></thead><tbody><tr><td>A</td><td>4 members, mean 8</td><td>4 members, mean 12</td><td>10</td></tr><tr><td>B</td><td>5 members, mean 6</td><td>5 members, mean 16</td><td>11</td></tr></tbody></table><ol><li><strong>Conjecture.</strong> Write your own shortcut for estimating the combined mean from the group means. Include any conditions you think it needs.</li><li><strong>Check.</strong> Keep the means at 8 and 12. Try 3 North members and 9 South members, then swap the two headcounts. Work out the true combined means from the total visits.</li><li><strong>Give evidence.</strong> If your shortcut fails, give a counterexample with its predicted and actual means. If it still works, justify the condition you wrote.</li><li><strong>Improve.</strong> Explain how the larger group affects the result. Choose two unequal group sizes and two different means. Predict which mean the combined mean is closer to, then check.</li></ol>"
+          },
+          {
+            "kind": "further",
+            "title": "Read one argument after trying",
+            "html": "<p>Halving the sum of the two group means gives 10 in set A and 11 in set B. In each set the groups have equal sizes, so they contribute the same weight.</p><p>With 3 North members and 9 South members the actual mean is \\(\\frac{3\\times8+9\\times12}{12}=11\\), so a prediction of 10 is too low. With the sizes swapped the actual mean is \\(\\frac{9\\times8+3\\times12}{12}=9\\).</p><p>For equal-sized groups, you can average the two means. With unequal sizes, recover the total for each group first and divide their sum by the combined headcount. The larger group contributes more of the entries. When the means differ, the result is closer to the larger group’s mean.</p><p>For example, 2 people with mean 3 and 6 people with mean 7 give a combined mean of \\(\\frac{2\\times3+6\\times7}{8}=6\\), which is closer to 7.</p>"
           }
         ]
       },

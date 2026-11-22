@@ -1,0 +1,408 @@
+{
+  "version": "1.0.2",
+  "lessons": [
+    {
+      "key": "general",
+      "id": "orig_9709_p3_de_general",
+      "title": "General solutions by integration",
+      "summary": "Recover a family of curves from its gradient. Choose an antiderivative, keep one arbitrary constant and check by differentiating.",
+      "objective": "Integrate a rate depending on the independent variable and explain the role of the arbitrary constant.",
+      "before": "<p>Recall the integration rules for powers, linear exponents, reciprocals and trigonometric functions.</p>",
+      "ideas": "<p>Use \\(\\int x^n\\,\\mathrm dx=\\frac{x^{n+1}}{n+1}+C\\) when \\(n\\ne -1\\). Integrate a sum term by term.</p><p>For \\(k\\ne 0\\), an antiderivative of \\(\\mathrm e^{kx}\\) is \\(\\frac1k\\mathrm e^{kx}\\). Check the coefficient by differentiating.</p><p>\\(\\int\\frac{a}{bx+c}\\,\\mathrm dx=\\frac ab\\ln|bx+c|+C\\) for \\(b\\ne 0\\) on an interval avoiding \\(bx+c=0\\).</p>",
+      "method": "<ol><li>Integrate a power and a constant</li><li>Undo the chain multiplier</li><li>Integrate a linear reciprocal</li><li>Integrate sine and cosine</li><li>Differentiate back to the gradient</li></ol>",
+      "mistakes": [
+        "A constant on the right-hand side integrates to a term in x. The arbitrary integration constant is a separate term.",
+        "Do not increase the exponent as with a power of x. The linear exponent remains the same.",
+        "A solution obtained by integrating through a reciprocal is defined separately on either side of its pole."
+      ],
+      "examples": [
+        {
+          "title": "Integrate a polynomial gradient",
+          "question": "<p>The equation \\(\\frac{\\mathrm dy}{\\mathrm dx}=3 x^{2} - 2\\) has a general solution of the form \\(y=ax^3+bx+C\\). Find the two displayed coefficients.</p>",
+          "solution": "<p>The right-hand side depends only on \\(x\\), so integrate with respect to \\(x\\).</p><p>Raise each power by one and divide its coefficient by the new power. The constant gradient integrates to a multiple of x.</p><p>Write \\(y=x^{3} - 2 x+C\\). Differentiation removes \\(C\\) and gives \\(3 x^{2} - 2\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Reverse the chain factor of an exponential",
+          "question": "<p>The equation \\(\\frac{\\mathrm dy}{\\mathrm dx}=2 e^{3 x} - 2\\) has a general solution of the form \\(y=a\\mathrm e^{3x}+bx+C\\). Find the two displayed coefficients.</p>",
+          "solution": "<p>The right-hand side depends only on \\(x\\), so integrate with respect to \\(x\\).</p><p>Differentiating the exponential brings out its inner coefficient. Divide by that coefficient when integrating.</p><p>Write \\(y=- 2 x + \\frac{2 e^{3 x}}{3}+C\\). Differentiation removes \\(C\\) and gives \\(2 e^{3 x} - 2\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Spot a logarithmic antiderivative",
+          "question": "<p>The equation \\(\\frac{\\mathrm dy}{\\mathrm dx}=2 + \\frac{3}{2 x + 1}\\) has a general solution of the form \\(y=a\\ln|2x+1|+bx+C\\). Find the two displayed coefficients.</p>",
+          "solution": "<p>The right-hand side depends only on \\(x\\), so integrate with respect to \\(x\\).</p><p>The numerator is constant and the denominator is linear. Divide by the derivative of the denominator when integrating the reciprocal.</p><p>Write \\(y=\\frac{3}{2}\\ln|2x+1|+2x+C\\). Differentiation removes \\(C\\) and gives \\(2 + \\frac{3}{2 x + 1}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Spot a logarithmic antiderivative",
+          "question": "<p>The equation \\(\\frac{\\mathrm dy}{\\mathrm dx}=2 + \\frac{7}{3 x + 1}\\) has a general solution of the form \\(y=a\\ln|3x+1|+bx+C\\). Find the two displayed coefficients.</p>",
+          "solution": "<p>The right-hand side depends only on \\(x\\), so integrate with respect to \\(x\\).</p><p>The numerator is constant and the denominator is linear. Divide by the derivative of the denominator when integrating the reciprocal.</p><p>Write \\(y=\\frac{7}{3}\\ln|3x+1|+2x+C\\). Differentiation removes \\(C\\) and gives \\(2 + \\frac{7}{3 x + 1}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        }
+      ]
+    },
+    {
+      "key": "separation",
+      "id": "orig_9709_p3_de_separation",
+      "title": "Separating variables",
+      "summary": "Recognise separable equations, integrate each variable on its own side, and check restrictions introduced when dividing.",
+      "objective": "Separate a product of factors, choose the integration method for each side and record any constant solutions that division excluded.",
+      "before": "<p>Recall integration of powers and reciprocals, logarithms and the partial-fraction decomposition of a rational function.</p>",
+      "ideas": "<p>For \\(\\frac{\\mathrm dy}{\\mathrm dx}=f(x)g(y)\\) on a branch where \\(g(y)\\ne 0\\), integrate \\(\\int\\frac{1}{g(y)}\\,\\mathrm dy=\\int f(x)\\,\\mathrm dx\\).</p><p>\\(\\int\\frac1y\\,\\mathrm dy=\\ln|y|+C\\). Drop the absolute values only when the sign is known and the resulting argument is positive.</p><p>For two distinct linear factors, choose one constant numerator for each denominator. Clear denominators to determine those constants before integrating.</p>",
+      "method": "<ol><li>Separate powers</li><li>Integrate reciprocals</li><li>Split the rational side</li><li>Choose each integration method</li><li>Check zero factors separately</li></ol>",
+      "mistakes": [
+        "Integrate each side with respect to its own variable. Multiplying the integrated equation by a constant also multiplies any integration constant, which can be renamed.",
+        "The logarithm may appear on both sides. Look for a chain multiplier on each side.",
+        "Do not integrate a product as a product of integrals. The equivalent sum is what can be integrated term by term."
+      ],
+      "examples": [
+        {
+          "title": "Separate a reciprocal power of y",
+          "question": "<p>For \\(x>0,\\ y>0\\), \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{2 x^{2}}{y}\\). The general solution can be written as \\(y^{2}=ax^{3}+C\\). Find \\(a\\).</p>",
+          "solution": "<p>Multiply by the power of \\(y\\) from the denominator to isolate \\(y\\) terms on the left.</p><p>Integrating gives \\(\\frac{y^{2}}{2}=\\frac{2 x^{3}}{3}+C_1\\).</p><p>Multiply by \\(2\\) and rename the arbitrary constant. The result is \\(y^{2}=C + \\frac{4 x^{3}}{3}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Recognise logarithms on both sides",
+          "question": "<p>For \\(x>0,\\ y>0\\), \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3 y}{2 x + 1}\\). Write the integrated relation as \\(\\ln y=a\\ln(2 x + 1)+C\\). Find \\(a\\).</p>",
+          "solution": "<p>Divide by \\(y\\), which is positive, so the left integrand is \\(\\frac{1}{y}\\).</p><p>The right-hand side is a constant over a linear expression. Its antiderivative contains a factor \\(\\frac{1}{2}\\).</p><p>Therefore \\(\\ln y=C + \\frac{3 \\log{\\left(2 x + 1 \\right)}}{2}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Use partial fractions after separation",
+          "question": "<p>A positive function satisfies \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\left(y + 4\\right) \\left(2 y + 4\\right)\\). Find \\(a,b\\) such that the integrated relation is \\(a\\ln(y + 2)+b\\ln(y + 4)=2x+C\\).</p>",
+          "solution": "<p>Divide by the product of the positive linear factors.</p><p>The partial fractions of \\(\\frac{1}{\\left(y + 2\\right) \\left(y + 4\\right)}\\) are \\(- \\frac{1}{2 \\left(y + 4\\right)} + \\frac{1}{2 \\left(y + 2\\right)}\\) when written with separate denominators.</p><p>Integrating gives \\(\\frac{\\log{\\left(y + 2 \\right)}}{2} - \\frac{\\log{\\left(y + 4 \\right)}}{2}=C + 2 x\\), so the two coefficients have opposite signs.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Use partial fractions after separation",
+          "question": "<p>A positive function satisfies \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\left(y + 7\\right) \\left(4 y + 16\\right)\\). Find \\(a,b\\) such that the integrated relation is \\(a\\ln(y + 4)+b\\ln(y + 7)=4x+C\\).</p>",
+          "solution": "<p>Divide by the product of the positive linear factors.</p><p>The partial fractions of \\(\\frac{1}{\\left(y + 4\\right) \\left(y + 7\\right)}\\) are \\(- \\frac{1}{3 \\left(y + 7\\right)} + \\frac{1}{3 \\left(y + 4\\right)}\\) when written with separate denominators.</p><p>Integrating gives \\(\\frac{\\log{\\left(y + 4 \\right)}}{3} - \\frac{\\log{\\left(y + 7 \\right)}}{3}=C + 4 x\\), so the two coefficients have opposite signs.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        }
+      ]
+    },
+    {
+      "key": "particular",
+      "id": "orig_9709_p3_de_particular",
+      "title": "Initial conditions and particular solutions",
+      "summary": "Use a given point to find the integration constant, choose a branch, and state where a particular solution is valid.",
+      "objective": "Choose the particular curve through a given point and specify any necessary sign or interval restriction.",
+      "before": "<p>Recall the general family from separation, how to exponentiate both sides and how to solve inequalities in a radicand.</p>",
+      "ideas": "<p>First write the family with its free constant. Then use the condition to find the constant and rewrite the particular solution.</p><p>\\(\\ln|y|=F(x)+C\\) gives \\(y=A\\mathrm e^{F(x)}\\) on a non-zero branch, where the sign of \\(A\\) comes from the point.</p><p>Use the non-zero initial \\(y\\) or the sign of the shifted output, such as \\(y+b\\), to determine the sign in front of the square root.</p>",
+      "method": "<ol><li>Find the constant from a point</li><li>Restore the sign</li><li>Choose the root using the initial sign</li><li>Exclude an undefined derivative</li><li>Follow the requested form</li></ol>",
+      "mistakes": [
+        "The output value at a non-zero input is not generally the integration constant.",
+        "Using \\(A=\\mathrm e^C\\) on a negative branch loses the minus sign. The point fixes both magnitude and sign.",
+        "A particular solution through a point has one branch. A final \\(\\pm\\) retains a branch that fails the condition."
+      ],
+      "examples": [
+        {
+          "title": "Use a condition away from zero",
+          "question": "<p>Solve \\(\\frac{\\mathrm dy}{\\mathrm dx}=4 x + 3\\) with \\(y=11\\) at \\(x=1\\). Find the integration constant in \\(y=C + 2 x^{2} + 3 x\\) and the value at \\(x=2\\).</p>",
+          "solution": "<p>Integrate first to obtain \\(y=C + 2 x^{2} + 3 x\\).</p><p>Insert both coordinates of the given condition. The resulting constant is \\(C=6\\).</p><p>Use that value to obtain \\(y=2 x^{2} + 3 x + 6\\), then find \\(y=20\\) at the requested input.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Choose the correct sign after exponentiating",
+          "question": "<p>Solve \\(\\frac{\\mathrm dy}{\\mathrm dx}=2 y\\) with \\(y=6\\) at \\(x=0\\). Give the coefficient \\(A\\) in \\(y=A\\mathrm e^{2x}\\) and state its sign.</p>",
+          "solution": "<p>On a branch with \\(y\\ne 0\\), separation gives \\(\\ln|y|=C + 2 x\\).</p><p>Exponentiating gives \\(|y|=\\mathrm e^C\\mathrm e^{2x}\\). Restore the sign as part of the coefficient \\(A\\).</p><p>At \\(x=0\\) the exponential is one, so \\(A=6\\) and \\(y=6 e^{2 x}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Select the square-root branch",
+          "question": "<p>For \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{x}{y}\\), use \\(y=5\\) at \\(x=1\\). Find \\(C\\) in \\(y^2=C + x^{2}\\), then give the exact value at \\(x=2\\).</p>",
+          "solution": "<p>Multiply by \\(y\\) and integrate. After multiplying through by two, \\(y^2=C + x^{2}\\).</p><p>The initial point gives \\(C=24\\).</p><p>The positive square root agrees with the given point. Use \\(y=\\sqrt{x^{2} + 24}\\) to obtain \\(y=2 \\sqrt{7}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Select the square-root branch",
+          "question": "<p>For \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3 x}{y}\\), use \\(y=7\\) at \\(x=3\\). Find \\(C\\) in \\(y^2=C + 3 x^{2}\\), then give the exact value at \\(x=4\\).</p>",
+          "solution": "<p>Multiply by \\(y\\) and integrate. After multiplying through by two, \\(y^2=C + 3 x^{2}\\).</p><p>The initial point gives \\(C=22\\).</p><p>The positive square root agrees with the given point. Use \\(y=\\sqrt{3 x^{2} + 22}\\) to obtain \\(y=\\sqrt{70}\\).</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        }
+      ]
+    },
+    {
+      "key": "interpretation",
+      "id": "orig_9709_p3_de_interpretation",
+      "title": "Interpreting solutions in context",
+      "summary": "Use a solved model to find times and rates, distinguish limits from thresholds, and state where a model remains meaningful.",
+      "objective": "Read a limit, solve a threshold equation, find a signed rate and explain any endpoint or extrapolation restriction in context.",
+      "before": "<p>Recall initial conditions, the sign of exponential corrections and solving an exponential equation with logarithms.</p>",
+      "ideas": "<p>For \\(Q=L+A\\mathrm e^{-kt}\\) with \\(k>0\\), the limit is \\(L\\). If \\(A\\ne 0\\) the model never equals \\(L\\) at a finite time.</p><p>Solve for the exponential before taking logs. Check the sign and units of the resulting time.</p><p>Solve for the boundary of the physical interval. Check whether the question includes that boundary and whether the differential equation itself holds there.</p>",
+      "method": "<ol><li>Separate a level and a correction</li><li>Isolate the decaying quantity</li><li>Decide whether to include the endpoint</li><li>Use the original relation or differentiate</li><li>Compare with the stated constraints</li></ol>",
+      "mistakes": [
+        "The limiting level is not the initial value. The initial value is \\(L+A\\).",
+        "Taking a log of the whole sum does not split it into logs of the terms. Subtract the constant level first.",
+        "Do not extend a model for a thickness, mass or volume to negative values without justification."
+      ],
+      "examples": [
+        {
+          "title": "Identify the limiting level and the direction",
+          "question": "<p>A temperature model is \\(T=12 + 24 e^{- \\frac{2 t}{5}}\\) for \\(t\\ge0\\). Find the limiting temperature and decide whether the temperature approaches it from above or below.</p>",
+          "solution": "<p>The exponential has a negative exponent coefficient, so it tends to zero as time increases.</p><p>The constant term remains, giving a limiting temperature of \\(12\\) degrees Celsius.</p><p>The correction term is positive at every finite time, so the temperature approaches from above.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Calculate a threshold time exactly",
+          "question": "<p>A sampling signal is \\(S=15 + 16 e^{- \\frac{t}{2}}\\) for \\(t\\ge0\\). It reaches \\(23\\) at \\(t=a\\ln b\\) with \\(b>1\\). Give \\(a,b\\), using the integer \\(b\\) obtained by isolating the exponential and taking its reciprocal.</p>",
+          "solution": "<p>Subtract the constant level and divide by the initial offset. This gives \\(e^{- \\frac{t}{2}}=\\frac{1}{2}\\).</p><p>Take logarithms. Equivalently, invert first to make the exponent positive and the argument an integer.</p><p>The time is \\(t=2 \\log{\\left(2 \\right)}\\). It is positive because the signal falls towards its limit.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Stop a model when its quantity reaches zero",
+          "question": "<p>An ice layer melts according to \\(h=3 - t\\), where \\(h\\) is its thickness in millimetres and \\(t\\) is time in minutes. Include the instant it disappears. Give the valid time interval from the start and the thickness after one minute.</p>",
+          "solution": "<p>The model starts at \\(t=0\\) with positive thickness.</p><p>Solve \\(h=0\\) to find \\(t=3\\). The interval of validity is \\(0\\le t\\le 3\\).</p><p>At one minute, the thickness is \\(2\\) millimetres.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        },
+        {
+          "title": "Stop a model when its quantity reaches zero",
+          "question": "<p>An ice layer melts according to \\(h=10 - 2 t\\), where \\(h\\) is its thickness in millimetres and \\(t\\) is time in minutes. Include the instant it disappears. Give the valid time interval from the start and the thickness after one minute.</p>",
+          "solution": "<p>The model starts at \\(t=0\\) with positive thickness.</p><p>Solve \\(h=0\\) to find \\(t=5\\). The interval of validity is \\(0\\le t\\le 5\\).</p><p>At one minute, the thickness is \\(8\\) millimetres.</p>",
+          "verification": "MATHS4U-P3-DE-CHECKED"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9709-P3-DE-E-SEP-03",
+      "family_uid": "M4U-9709-P3-DE-E-SEP-03",
+      "lesson": "separation",
+      "collection": "exam",
+      "title": "An inverse-tangent integral",
+      "prompt_html": "<p>Solve \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{6y}{x^2+9}\\) over real \\(x\\).</p><ol type=\"a\"><li>For \\(y\\ne 0\\), integrate the separated equation. <span class=\"marks\">[3]</span></li><li>Give an explicit family incorporating every sign and the constant zero solution. <span class=\"marks\">[3]</span></li><li>Find \\(\\frac{y(3)}{y(0)}\\) for every non-zero branch. <span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "<ol type=\"a\"><li>\\(\\ln|y|=2\\tan^{-1}\\left(\\frac x3\\right)+C\\)</li><li>\\(y=A\\exp\\left(2\\tan^{-1}\\left(\\frac x3\\right)\\right),\\ A\\in\\mathbb R\\)</li><li>\\(\\mathrm e^{\\frac{\\pi}{2}}\\)</li></ol>",
+      "solution_html": "<ol type=\"a\"><li><p>Separate to obtain \\(\\int\\frac1y\\,\\mathrm dy=\\int\\frac6{x^2+9}\\,\\mathrm dx\\).</p><p>The derivative of \\(\\tan^{-1}\\left(\\frac x3\\right)\\) is \\(\\frac3{x^2+9}\\), giving the displayed result.</p></li><li><p>Exponentiating gives \\(|y|=\\mathrm e^C\\exp\\left(2\\tan^{-1}\\left(\\frac x3\\right)\\right)\\).</p><p>Use a signed constant \\(A\\). The value \\(A=0\\) is verified by direct substitution in the original equation.</p></li><li><p>The coefficient cancels. At zero the inverse tangent is zero, and at three it is \\(\\frac{\\pi}{4}\\).</p><p>The ratio is \\(\\mathrm e^{\\frac{\\pi}{2}}\\).</p></li></ol>",
+      "hint_html": "<p>On any non-zero branch, division by y leaves the standard inverse-tangent integral.</p>",
+      "fields": [],
+      "marks": 8,
+      "difficulty": 4,
+      "verification": "MATHS4U-P3-DE-CHECKED",
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Separate the variables.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Use the log with absolute value.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Use the inverse tangent with the correct multiplier.</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Exponentiate the separated equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Allow either sign in the coefficient.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Include and justify the zero solution.</p>"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both inverse-tangent values and cancel the amplification constant.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the exact ratio.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4U-9709-P3-DE-PART-02-0",
+      "family_uid": "M4U-9709-P3-DE-PART-02",
+      "lesson": "particular",
+      "collection": "short",
+      "title": "Choose the correct sign after exponentiating",
+      "prompt_html": "<p>Solve \\(\\frac{\\mathrm dy}{\\mathrm dx}=5 y\\) with \\(y=5\\) at \\(x=0\\). Give the coefficient \\(A\\) in \\(y=A\\mathrm e^{5x}\\) and state its sign.</p>",
+      "answer_html": "<p>\\(y=5 e^{5 x}\\).</p>",
+      "solution_html": "<p>On a branch with \\(y\\ne 0\\), separation gives \\(\\ln|y|=C + 5 x\\).</p><p>Exponentiating gives \\(|y|=\\mathrm e^C\\mathrm e^{5x}\\). Restore the sign as part of the coefficient \\(A\\).</p><p>At \\(x=0\\) the exponential is one, so \\(A=5\\) and \\(y=5 e^{5 x}\\).</p>",
+      "hint_html": "<p>Keep the sign required by the initial y-value after removing absolute values.</p>",
+      "fields": [
+        {
+          "key": "a",
+          "label": "Coefficient A",
+          "type": "number",
+          "expected": "5"
+        },
+        {
+          "key": "sign",
+          "label": "Sign of A",
+          "type": "choice",
+          "expected": "pos",
+          "options": {
+            "pos": "Positive",
+            "neg": "Negative"
+          }
+        }
+      ],
+      "marks": 2,
+      "difficulty": 1,
+      "verification": "MATHS4U-P3-DE-CHECKED",
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct coefficient a.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct sign of a.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4U-9709-P3-DE-PART-02-1",
+      "family_uid": "M4U-9709-P3-DE-PART-02",
+      "lesson": "particular",
+      "collection": "variant",
+      "title": "Choose the correct sign after exponentiating",
+      "prompt_html": "<p>Solve \\(\\frac{\\mathrm dy}{\\mathrm dx}=6 y\\) with \\(y=-2\\) at \\(x=0\\). Give the coefficient \\(A\\) in \\(y=A\\mathrm e^{6x}\\) and state its sign.</p>",
+      "answer_html": "<p>\\(y=- 2 e^{6 x}\\).</p>",
+      "solution_html": "<p>On a branch with \\(y\\ne 0\\), separation gives \\(\\ln|y|=C + 6 x\\).</p><p>Exponentiating gives \\(|y|=\\mathrm e^C\\mathrm e^{6x}\\). Restore the sign as part of the coefficient \\(A\\).</p><p>At \\(x=0\\) the exponential is one, so \\(A=-2\\) and \\(y=- 2 e^{6 x}\\).</p>",
+      "hint_html": "<p>Keep the sign required by the initial y-value after removing absolute values.</p>",
+      "fields": [
+        {
+          "key": "a",
+          "label": "Coefficient A",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "sign",
+          "label": "Sign of A",
+          "type": "choice",
+          "expected": "neg",
+          "options": {
+            "pos": "Positive",
+            "neg": "Negative"
+          }
+        }
+      ],
+      "marks": 2,
+      "difficulty": 1,
+      "verification": "MATHS4U-P3-DE-CHECKED",
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct coefficient a.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct sign of a.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4U-9709-P3-DE-E-PART-02",
+      "family_uid": "M4U-9709-P3-DE-E-PART-02",
+      "lesson": "particular",
+      "collection": "exam",
+      "title": "A condition away from the origin",
+      "prompt_html": "<p>The equation is \\(\\frac{\\mathrm dy}{\\mathrm dx}=-3(y-8)\\) and \\(y=5\\) at \\(x=1\\).</p><ol type=\"a\"><li>Integrate the separated equation on the branch through the given point. <span class=\"marks\">[2]</span></li><li>Find the particular solution in terms of \\(x\\). <span class=\"marks\">[3]</span></li><li>Find the exact value of \\(x\\) for which \\(y=7\\). <span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "<ol type=\"a\"><li>\\(\\ln|y-8|=-3x+C\\)</li><li>\\(y=8-3\\mathrm e^{-3(x-1)}\\)</li><li>\\(x=1+\\frac{\\ln3}{3}\\)</li></ol>",
+      "solution_html": "<ol type=\"a\"><li><p>On a branch with \\(y\\ne 8\\) divide by \\(y-8\\). The two integrals give \\(\\ln|y-8|=-3x+C\\).</p></li><li><p>Exponentiate and use a signed coefficient to obtain \\(y=8+A\\mathrm e^{-3x}\\).</p><p>The observation gives \\(A=-3\\mathrm e^3\\), leading to the stated solution.</p></li><li><p>Set \\(3\\mathrm e^{-3(x-1)}=1\\). Taking logarithms gives \\(3(x-1)=\\ln3\\).</p></li></ol>",
+      "hint_html": "<p>Separate using the deviation from eight. Use the condition to choose the signed coefficient.</p>",
+      "fields": [],
+      "marks": 7,
+      "difficulty": 4,
+      "verification": "MATHS4U-P3-DE-CHECKED",
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide by the non-zero deviation before integrating.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Give the integrated relation with a constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Exponentiate and preserve the sign.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the non-zero input in the condition.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the explicit particular solution.</p>"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Isolate the exponential and take a logarithm.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Find the exact input.</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

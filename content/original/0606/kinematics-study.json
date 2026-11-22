@@ -1618,6 +1618,41 @@
           }
         ],
         "intro": "<p>On a distance–time graph the gradient is speed. The graph is flat at an instant when speed is zero and rises again as the particle moves.</p>"
+      },
+      {
+        "id": "five-linked-motion-graphs",
+        "title": "How do I sketch all five graphs of one motion?",
+        "label": "Link the five graphs",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "14.15"
+        ],
+        "intro": "<p>Start with whichever model is given. Use gradients to pass from displacement to velocity and from velocity to acceleration. For the other direction, use signed area or integrate and set the initial value.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Find where \\(v\\) changes sign. For the speed graph reflect negative velocities. For distance travelled, use the area under speed from the start, so every contribution is non-negative. Displacement uses signed area and its stated initial value.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not replace displacement \\(s\\) with \\(|s|\\) to find distance travelled. Integrate \\(|v|\\) to count motion in both directions.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Put all graphs on the same time scale. At a change of direction the speed reaches zero, the displacement has a stationary point and the distance curve flattens. The acceleration need not be zero there.</p>"
+          }
+        ]
       }
     ],
     "examples": [
@@ -1667,6 +1702,26 @@
         "solution": [
           "<p>The velocity graph gives signed triangular areas \\(64\\,\\mathrm{m}\\) and \\(-196\\,\\mathrm{m}\\). Add their magnitudes.</p>",
           "<p>Answer: \\(260\\,\\mathrm{m}\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch all five graphs from one velocity model",
+        "question": "<p>A particle has velocity \\(v=2t-4\\) for \\(0\\le t\\le5\\), with \\(s(0)=1\\). Sketch its velocity, speed, displacement, distance travelled and acceleration against time.</p>",
+        "solution": [
+          "<p><strong>Velocity and speed.</strong> The velocity is a straight line from \\(-4\\) to \\(6\\) and crosses zero at \\(t=2\\). The sign changes from negative to positive, so the particle turns there. Reflect the part below zero to obtain the V-shaped speed graph \\( |2t-4| \\).</p>",
+          "<p><strong>Displacement.</strong> Integrate \\(v\\) and apply \\(s(0)=1\\), giving \\(s=t^2-4t+1\\). Plot \\((0,1)\\), \\((2,-3)\\), and \\((5,6)\\). The parabola decreases before \\(t=2\\) and increases afterwards because its slope is \\(v\\).</p>",
+          "<p><strong>Distance travelled.</strong> Before the turn, integrate \\(4-2t\\) from zero, giving \\(D=4t-t^2\\). The particle has travelled \\(4\\) metres at \\(t=2\\). Afterwards add the area of the triangle under \\(2t-4\\) from \\(2\\) to \\(t\\), giving \\(D=4+(t-2)^2=t^2-4t+8\\). Hence \\(D(5)=13\\). The gradient is zero only at the turn and never negative.</p>",
+          "<p><strong>Acceleration.</strong> The gradient of the velocity graph is always \\(2\\), so acceleration is a horizontal line at \\(2\\,\\mathrm{m\\,s^{-2}}\\).</p><p><img src=\"/assets/study/0606/kinematics/five-linked-motion-graphs.svg\" width=\"408\" height=\"426\" alt=\"Five graphs on the same time interval. Velocity crosses the axis at 2 s, speed forms a V, displacement reaches −3 m, distance increases to 13 m and acceleration is constant at 2 metres per second squared.\"></p>"
+        ]
+      },
+      {
+        "title": "Draw and check five graphs on paper",
+        "question": "<p>A particle has velocity \\(v=6-2t\\) for \\(0\\le t\\le6\\), and \\(s(0)=-2\\). On paper, sketch \\(v,|v|,s,D\\) and \\(a\\) against \\(t\\), where \\(D\\) is distance travelled from the start. Label each vertical axis and give time in seconds. Mark the turn and the start and end values before revealing the criteria.</p>",
+        "solution": [
+          "<p><strong>Velocity and speed check.</strong> Draw \\(v\\) as a descending line through \\((0,6),(3,0),(6,-6)\\). The speed has the same first segment and a reflected last segment reaching \\((6,6)\\).</p>",
+          "<p><strong>Displacement check.</strong> Use \\(s=-t^2+6t-2\\). The concave-down curve begins and ends at \\(-2\\), with maximum \\(7\\) at \\(t=3\\). Check that its tangent is horizontal there.</p>",
+          "<p><strong>Distance check.</strong> The first part is \\(D=6t-t^2\\) and reaches \\(9\\) at \\(t=3\\). The second part is \\(D=9+(t-3)^2\\) and reaches \\(18\\) at \\(t=6\\). The curves join at one horizontal tangent and do not dip below one another at the join.</p>",
+          "<p><strong>Acceleration check.</strong> Draw a horizontal line at \\(-2\\,\\mathrm{m\\,s^{-2}}\\). Award yourself one check for each correct shape with appropriate scales, signs and labels. Revise any graph where the values do not agree with the other four.</p>"
         ]
       }
     ],
@@ -1813,7 +1868,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>How do the signed graphs fit together?</h2><p>A displacement graph with gradient \\(v=0\\) has a horizontal tangent. An increasing velocity graph has positive acceleration, including where its velocity is negative.</p><h2>How do I draw the speed graph?</h2><p>Speed is \\(|v|\\). Reflect each section of the velocity graph below the time axis to the same height above it. Leave the other parts of the graph in place.</p><h2>What does the distance graph look like?</h2><p>The gradient of the distance graph is \\(|v|\\). The graph of accumulated distance begins at zero and increases while the particle moves in either direction.</p><h2>Quick worked example</h2><p>A parcel on a testing rail has velocity \\(v=4 t - 8\\) in metres per second over \\(0\\le t\\le 6\\). Its initial displacement from the origin is \\(-6\\,\\mathrm{m}\\).</p><p>Calculate the velocity when \\(t=6\\).</p><p>Substitute the final time into \\(4 t - 8\\). A graph of velocity keeps the sign.</p><p>Answer: \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p><img src=\"/assets/study/0606/kinematics/velocity-versus-speed.svg\" width=\"260\" alt=\"Velocity starts below the axis. Speed reflects this initial segment above the axis. The two graphs coincide after 2 seconds.\"></p>",
+      "body": "<h2>How do the signed graphs fit together?</h2><p>A displacement graph with gradient \\(v=0\\) has a horizontal tangent. An increasing velocity graph has positive acceleration, including where its velocity is negative.</p><h2>How do I draw the speed graph?</h2><p>Speed is \\(|v|\\). Reflect each section of the velocity graph below the time axis to the same height above it. Leave the other parts of the graph in place.</p><h2>What does the distance graph look like?</h2><p>The gradient of the distance graph is \\(|v|\\). The graph of accumulated distance begins at zero and increases while the particle moves in either direction.</p><h2>Quick worked example</h2><p>A parcel on a testing rail has velocity \\(v=4 t - 8\\) in metres per second over \\(0\\le t\\le 6\\). Its initial displacement from the origin is \\(-6\\,\\mathrm{m}\\).</p><p>Calculate the velocity when \\(t=6\\).</p><p>Substitute the final time into \\(4 t - 8\\). A graph of velocity keeps the sign.</p><p>Answer: \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p><img src=\"/assets/study/0606/kinematics/velocity-versus-speed.svg\" width=\"260\" alt=\"Velocity starts below the axis. Speed reflects this initial segment above the axis. The two graphs coincide after 2 seconds.\"></p><p>Find direction changes from the signs of \\(v\\). Use \\(s'=v\\), \\(D'=|v|\\), and \\(a=v'\\). A turn gives a horizontal tangent on both displacement and distance graphs.</p>",
       "checks": "<ul><li>A zero on the acceleration graph marks zero velocity gradient. It can occur when the particle has non-zero signed velocity.</li><li>A negative area under velocity contributes a positive area under speed after the reflection.</li></ul>",
       "examTip": "<p>Label both axes and units. For a velocity graph, show any sections below the time axis before converting to speed.</p>"
     }

@@ -1169,6 +1169,52 @@
         ]
       },
       {
+        "id": "scale-equations",
+        "title": "How can I match the coefficients?",
+        "label": "Scale first",
+        "minutes": 8,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>You can cancel a term even when its two coefficients start out different. Choose a letter and find a common multiple of the sizes of its coefficients.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Multiply every term on both sides of an equation by the same non-zero number. The new equation has exactly the same solutions because dividing through by that number reverses the change.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A common slip is scaling the letter terms but leaving the constant on the right unchanged.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-equations-linear-simultaneous-scale-both",
+            "prompt": "<p>Choose multipliers to eliminate one variable in \\(2x+3y=18\\) and \\(5x-4y=22\\). Check your result in both original equations. Enter \\((x,y)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Ordered pair",
+                "type": "pairs",
+                "expected": "(6,2)"
+              }
+            ],
+            "hint": "<p>To eliminate \\(y\\), its two coefficients can become \\(+12\\) and \\(-12\\). Scale the entire equations before adding.</p>",
+            "solution": "<p>Multiplying by \\(4\\) and \\(3\\) gives \\(8x+12y=72\\) and \\(15x-12y=66\\). Add to obtain \\(23x=138\\), then \\(x=6\\) and \\(y=2\\). Check \\(12+6=18\\) and \\(30-8=22\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use your pair in both original equations. This catches mistakes that can be hidden by checking only the combined equation.</p>"
+          }
+        ]
+      },
+      {
         "id": "substitute",
         "title": "When is substitution shorter?",
         "label": "Substitute",
@@ -1271,6 +1317,21 @@
             },
             "hint": "<p>Find one value first. Put it back in an original equation to find the other.</p>",
             "solution": "<p>Let \\(x\\) and \\(y\\) be the larger and smaller pack prices, in pounds. The two receipts give \\(10x+y=65\\) and \\(6x+y=41\\).</p><p>Subtract the second equation from the first. This leaves \\(4x=24\\). Use the first receipt to find the small pack price.</p><p>The answer is \\((6,5)\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-equations-linear-simultaneous-shop-scale",
+            "prompt": "<p>Two notebooks and three pens cost £12. Three notebooks and two pens cost £13. Form two equations, solve them by elimination and check both totals. Enter the pair (notebook price, pen price) in pounds.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Prices in pounds (notebook, pen)",
+                "type": "pairs",
+                "expected": "(3,2)"
+              }
+            ],
+            "hint": "<p>Set \\(n\\) to the notebook price and \\(p\\) to the pen price. For equal pen coefficients, multiply the first equation by \\(2\\) and the second by \\(3\\).</p>",
+            "solution": "<p>The equations are \\(2n+3p=12\\) and \\(3n+2p=13\\). Scale to \\(4n+6p=24\\) and \\(9n+6p=39\\). Subtract the first from the second to get \\(5n=15\\), so \\(n=3\\) and \\(p=2\\). Check \\(6+6=12\\) and \\(9+4=13\\).</p>"
           }
         ]
       }
@@ -1328,6 +1389,25 @@
           "<p>Let \\(x\\) and \\(y\\) be the larger and smaller pack prices, in pounds. The two receipts give \\(10x+y=104\\) and \\(4x+y=44\\).</p>",
           "<p>Subtract the second equation from the first. This leaves \\(6x=60\\). Use the first receipt to find the small pack price.</p>",
           "<p>The answer is \\((10,4)\\).</p>"
+        ]
+      },
+      {
+        "title": "Double one whole equation",
+        "question": "<p>Solve \\(2x+3y=17\\) and \\(4x-6y=-2\\).</p>",
+        "solution": [
+          "<p>To cancel \\(y\\) by addition, multiply the first equation by \\(2\\). This gives \\(4x+6y=34\\); the second equation already has \\(-6y\\).</p>",
+          "<p>Add the equations to get \\(8x=32\\), so \\(x=4\\).</p>",
+          "<p>Substitute in \\(2x+3y=17\\): \\(8+3y=17\\), so \\(y=3\\).</p>",
+          "<p>Check the pair \\((4,3)\\). It gives \\(8+9=17\\) and \\(16-18=-2\\) in the original equations.</p>"
+        ]
+      },
+      {
+        "title": "Scale both equations before adding",
+        "question": "<p>Solve \\(2x+3y=13\\) and \\(3x-2y=0\\).</p>",
+        "solution": [
+          "<p>The smallest positive common multiple of \\(3\\) and \\(2\\) is \\(6\\). Double the first equation and triple the second to get \\(4x+6y=26\\) and \\(9x-6y=0\\).</p>",
+          "<p>Add: \\(13x=26\\), so \\(x=2\\). Substitute in the first original equation: \\(4+3y=13\\), so \\(y=3\\).</p>",
+          "<p>Check \\((2,3)\\): \\(4+9=13\\) and \\(6-6=0\\).</p>"
         ]
       }
     ],
@@ -1430,7 +1510,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Which terms can I cancel?</h2><p>Add for opposite coefficients. Subtract for equal coefficients.</p><h2>When is substitution shorter?</h2><p>Use the whole expression when replacing it. Solve the remaining equation in one letter.</p><h2>How can I form two equations from the facts?</h2><p>Arrange like terms in the same columns so you can see what cancels.</p><p><img width=\"260\" src=\"/assets/study/0580/equations/lines.svg\" alt=\"Two distinct straight lines intersect at one marked point.\"></p>",
+      "body": "<p>For unlike coefficients, scale all terms on both sides of one or both equations to match one letter, then add for opposites or subtract for equal coefficients.</p><h2>Which terms can I cancel?</h2><p>Add for opposite coefficients. Subtract for equal coefficients.</p><h2>When is substitution shorter?</h2><p>Use the whole expression when replacing it. Solve the remaining equation in one letter.</p><h2>How can I form two equations from the facts?</h2><p>Arrange like terms in the same columns so you can see what cancels.</p><p><img width=\"260\" src=\"/assets/study/0580/equations/lines.svg\" alt=\"Two distinct straight lines intersect at one marked point.\"></p>",
       "checks": "<ol><li><p>Solve the simultaneous equations \\(7x+y=49\\) and \\(6x-y=29\\). Give an ordered pair \\((x,y)\\).</p><p><strong>Answer.</strong> \\((6,7)\\)</p></li><li><p>Solve \\(y=3x-13\\) and \\(7x+y=57\\) together. Give an ordered pair \\((x,y)\\).</p><p><strong>Answer.</strong> \\((7,8)\\)</p></li></ol>",
       "examTip": "<p>Use asked price order when you give the final pair.</p>"
     },
@@ -1897,7 +1977,7 @@
         "label": "Factors",
         "minutes": 7,
         "level": "core",
-        "intro": "<p>Make one side zero first. If the quadratic factors, a product of two factors is zero when at least one of them is zero.</p>",
+        "intro": "<p>On the Core route, continue with <a href=\"/courses/maths4u-0580/topics/igcse-0580-equations-linear-simultaneous\">Solving simultaneous linear equations</a>.</p><p>Make one side zero first. If the quadratic factors, a product of two factors is zero when at least one of them is zero.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -1955,6 +2035,11 @@
             "hint": "<p>A product of zero means at least one factor is zero.</p>",
             "solution": "<p>Factorise using two numbers whose product is the constant and whose sum is the middle coefficient.</p><p>The equation becomes \\((x+8)(x-7)=0\\). Set each factor equal to zero.</p><p>The answer is \\(x=-8\\ \\text{or}\\ x=7\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E2.5"
         ]
       },
       {
@@ -2014,6 +2099,11 @@
             "hint": "<p>Use both the positive and negative square root.</p>",
             "solution": "<p>Complete the square: \\((x-9)^2=16\\) after moving the constant.</p><p>Take both square roots. Then add 9 to each of the two answers.</p><p>The answer is \\(x=5\\ \\text{or}\\ x=13\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E2.5"
         ]
       },
       {
@@ -2072,7 +2162,37 @@
             },
             "hint": "<p>Use the whole numerator over 2a.</p>",
             "solution": "<p>The coefficients are \\(a=1\\), \\(b=5\\) and \\(c=-9\\), so the discriminant is \\(61\\).</p><p>Substitute the coefficients into the quadratic formula and keep both signs before the square root.</p><p>The answer is \\(x=\\frac{-5\\pm\\sqrt{61}}{2}\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-quadratic-nonmonic-roots",
+            "prompt": "<p>Solve \\(3x^2+2x-2=0\\). Give both roots exactly and verify them in the original equation.</p>",
+            "field": {
+              "key": "answer",
+              "label": "All real roots",
+              "type": "set",
+              "expected": "{(-1-sqrt(7))/3,(-1+sqrt(7))/3}"
+            },
+            "hint": "<p>The denominator is \\(2\\times3\\), and subtracting \\(4ac\\) with \\(c=-2\\) increases the discriminant.</p>",
+            "solution": "<p>\\(x=\\frac{-2\\pm\\sqrt{28}}6=\\frac{-1\\pm\\sqrt7}{3}\\). At either root \\((3x+1)^2=7\\), so \\(9x^2+6x-6=0\\), which is three times the original equation.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E2.5"
         ]
       }
     ],
@@ -2129,6 +2249,32 @@
           "<p>The coefficients are \\(a=1\\), \\(b=5\\) and \\(c=-10\\), so the discriminant is \\(65\\).</p>",
           "<p>Substitute the coefficients into the quadratic formula and keep both signs before the square root.</p>",
           "<p>The answer is \\(x=\\frac{-5\\pm\\sqrt{65}}{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Keep the leading coefficient in the denominator",
+        "question": "<p>Solve \\(4x^2-4x-1=0\\). Give both roots exactly.</p>",
+        "solution": [
+          "<p>Enter \\(a=4,\\,b=-4,\\,c=-1\\). The discriminant is \\(b^2-4ac=16+16=32\\).</p>",
+          "<p>Use the formula with denominator \\(2a=8\\): \\(x=\\frac{4\\pm\\sqrt{32}}8=\\frac{1\\pm\\sqrt2}{2}\\). Write both signs because the discriminant is positive.</p>",
+          "<p>To check the original expression, write it as \\((2x-1)^2-2\\). At either root \\(2x-1=\\pm\\sqrt2\\), so the original expression is zero.</p>"
+        ]
+      },
+      {
+        "title": "Substitute a negative leading coefficient",
+        "question": "<p>Solve \\(-2x^2+7x-3=0\\).</p>",
+        "solution": [
+          "<p>Here \\(a=-2\\) and \\(c=-3\\). The discriminant is \\(7^2-4(-2)(-3)=25\\) and the denominator is \\(2(-2)=-4\\).</p>",
+          "<p>Thus \\(x=\\frac{-7\\pm5}{-4}\\), giving \\(\\frac12\\) and 3. For \\(x=\\frac12\\), the terms give \\(-\\frac12+\\frac72-3=0\\). For \\(x=3\\), they give \\(-18+21-3=0\\).</p>",
+          "<p>You may instead multiply the whole equation by \\(-1\\) before using the formula. Changing only the leading sign changes the equation.</p>"
+        ]
+      },
+      {
+        "title": "Decide whether zero, one or two roots are real",
+        "question": "<p>Find the number of distinct real roots of \\(-4x^2+4x-1=0\\) and \\(3x^2+2x+1=0\\). Give any real root.</p>",
+        "solution": [
+          "<p>For \\(-4x^2+4x-1=0\\), the discriminant is \\(16-16=0\\). The two formula signs give the same root, \\(\\frac12\\). Check: \\(-1+2-1=0\\).</p>",
+          "<p>For \\(3x^2+2x+1=0\\), the discriminant is \\(4-12=-8\\). A negative discriminant has no real square root, so the equation has no real roots.</p>"
         ]
       }
     ],
@@ -2257,6 +2403,10 @@
       {
         "title": "Solving equations with fractions (Extended)",
         "href": "/courses/maths4u-0580/topics/igcse-0580-equations-fractional"
+      },
+      {
+        "title": "Core route · Solving simultaneous linear equations",
+        "href": "/courses/maths4u-0580/topics/igcse-0580-equations-linear-simultaneous"
       }
     ]
   },

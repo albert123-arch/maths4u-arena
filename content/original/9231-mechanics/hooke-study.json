@@ -512,7 +512,7 @@
     ]
   },
   "fm_hooke_energy": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Include elastic energy in work–energy calculations and distinguish fastest points from turning positions.",
     "sections": [
       {
@@ -701,7 +701,7 @@
             "kind": "check",
             "id": "energy-find-the-other-taut-turn-check",
             "title": "Find a turning point without losing tension",
-            "prompt": "<p>A mass of \\(3\\) kilograms on a light elastic string of natural length \\(\\frac{5}{3}\\,\\mathrm m\\) and modulus \\(50\\,\\mathrm N\\). It is released from rest below equilibrium at extension \\(\\frac{3}{2}\\,\\mathrm m\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
+            "prompt": "<p>A mass of \\(3\\) kilograms on a light elastic string of natural length \\(\\frac{5}{3}\\,\\mathrm m\\) and modulus \\(50\\,\\mathrm N\\). Its initial extension, measured from the natural length, is \\(\\frac{3}{2}\\,\\mathrm m\\). It is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
             "fields": [
               {
                 "key": "extension",
@@ -745,7 +745,7 @@
             "kind": "check",
             "id": "energy-match-energy-and-natural-boundary-check",
             "title": "Decide whether natural length is physically reached",
-            "prompt": "<p>A mass of \\(3\\) kilograms on a light vertical elastic string of stiffness \\(35\\) newtons per metre is released from rest at extension \\(\\frac{18}{7}\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+            "prompt": "<p>A mass of \\(3\\) kilograms on a light vertical elastic string of stiffness \\(35\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(\\frac{18}{7}\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
             "fields": [
               {
                 "key": "event",
@@ -775,7 +775,7 @@
             "kind": "check",
             "id": "energy-match-energy-and-natural-boundary-follow-up",
             "title": "Decide whether natural length is physically reached",
-            "prompt": "<p>A mass of \\(5\\) kilograms on a light vertical elastic string of stiffness \\(45\\) newtons per metre is released from rest at extension \\(\\frac{25}{9}\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+            "prompt": "<p>A mass of \\(5\\) kilograms on a light vertical elastic string of stiffness \\(45\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(\\frac{25}{9}\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
             "fields": [
               {
                 "key": "event",
@@ -830,7 +830,7 @@
       },
       {
         "title": "Find a turning point without losing tension",
-        "question": "<p>A mass of \\(2\\) kilograms on a light elastic string of natural length \\(\\frac{4}{3}\\,\\mathrm m\\) and modulus \\(\\frac{80}{3}\\,\\mathrm N\\). It is released from rest below equilibrium at extension \\(\\frac{3}{2}\\,\\mathrm m\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
+        "question": "<p>A mass of \\(2\\) kilograms on a light elastic string of natural length \\(\\frac{4}{3}\\,\\mathrm m\\) and modulus \\(\\frac{80}{3}\\,\\mathrm N\\). Its initial extension, measured from the natural length, is \\(\\frac{3}{2}\\,\\mathrm m\\). It is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
         "solution": [
           "<p>The potential energy \\(\\frac12kx^2-mgx\\) is parabolic and symmetric about the equilibrium extension.</p>",
           "<p>An equal-energy point on the other side has extension \\(\\frac{1}{2}\\,\\mathrm m\\), which is still positive.</p>",
@@ -839,20 +839,20 @@
       },
       {
         "title": "Decide whether natural length is physically reached",
-        "question": "<p>A mass of \\(2\\) kilograms on a light vertical elastic string of stiffness \\(30\\) newtons per metre is released from rest at extension \\(1\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+        "question": "<p>A mass of \\(2\\) kilograms on a light vertical elastic string of stiffness \\(30\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(1\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
         "solution": [
-          "<p>Use the energy balance to predict the kinetic energy at natural length.</p>",
-          "<p>After the rise against gravity, the prediction is \\(-5\\,\\mathrm J\\).</p>",
-          "<p>A negative prediction rules out reaching natural length. A zero prediction is a turning boundary. In this case: Turns while still taut.</p>"
+          "<p>Measure \\(x\\) downwards from the natural length, not from equilibrium. The release extension is \\(x_0=1\\,\\mathrm m\\); force balance gives \\(x_{\\mathrm{eq}}=\\frac{mg}{k}=\\frac{2}{3}\\,\\mathrm m\\), so the initial acceleration is upwards.</p>",
+          "<p>At natural length the elastic energy is zero and the mass would have gained gravitational energy \\(mgx_0\\).</p>\\[K(0)=\\frac{1}{2}kx_0^2-mgx_0=-5\\,\\mathrm J.\\]",
+          "<p>Since the energy prediction is negative, this point is outside the allowed motion. The opposite turning extension is \\(2x_{\\mathrm{eq}}-x_0=\\frac13\\,\\mathrm m\\), which is positive, so the string stays taut.</p>"
         ]
       },
       {
         "title": "Decide whether natural length is physically reached",
-        "question": "<p>A mass of \\(4\\) kilograms on a light vertical elastic string of stiffness \\(40\\) newtons per metre is released from rest at extension \\(2\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+        "question": "<p>A mass of \\(4\\) kilograms on a light vertical elastic string of stiffness \\(40\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(2\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
         "solution": [
-          "<p>Use the energy balance to predict the kinetic energy at natural length.</p>",
-          "<p>After the rise against gravity, the prediction is \\(0\\,\\mathrm J\\).</p>",
-          "<p>A negative prediction rules out reaching natural length. A zero prediction is a turning boundary. In this case: Just reaches natural length with zero speed.</p>"
+          "<p>Measure \\(x\\) downwards from the natural length, not from equilibrium. The release extension is \\(x_0=2\\,\\mathrm m\\); force balance gives \\(x_{\\mathrm{eq}}=\\frac{mg}{k}=1\\,\\mathrm m\\), so the initial acceleration is upwards.</p>",
+          "<p>At natural length the elastic energy is zero and the mass would have gained gravitational energy \\(mgx_0\\).</p>\\[K(0)=\\frac{1}{2}kx_0^2-mgx_0=0\\,\\mathrm J.\\]",
+          "<p>The mass just reaches the natural length at zero speed. The weight then acts downwards, so it turns there and does not travel into a slack phase.</p>"
         ]
       }
     ],
@@ -927,7 +927,7 @@
         "kind": "check",
         "id": "energy-find-the-other-taut-turn-extra",
         "title": "Find a turning point without losing tension",
-        "prompt": "<p>A mass of \\(4\\) kilograms on a light elastic string of natural length \\(2\\,\\mathrm m\\) and modulus \\(80\\,\\mathrm N\\). It is released from rest below equilibrium at extension \\(\\frac{3}{2}\\,\\mathrm m\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
+        "prompt": "<p>A mass of \\(4\\) kilograms on a light elastic string of natural length \\(2\\,\\mathrm m\\) and modulus \\(80\\,\\mathrm N\\). Its initial extension, measured from the natural length, is \\(\\frac{3}{2}\\,\\mathrm m\\). It is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its next turning extension and greatest speed.</p>",
         "fields": [
           {
             "key": "extension",
@@ -949,7 +949,7 @@
         "kind": "check",
         "id": "energy-match-energy-and-natural-boundary-extra",
         "title": "Decide whether natural length is physically reached",
-        "prompt": "<p>A mass of \\(6\\) kilograms on a light vertical elastic string of stiffness \\(50\\) newtons per metre is released from rest at extension \\(\\frac{8}{5}\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+        "prompt": "<p>A mass of \\(6\\) kilograms on a light vertical elastic string of stiffness \\(50\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(\\frac{8}{5}\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
         "fields": [
           {
             "key": "event",
@@ -1497,7 +1497,7 @@
     ]
   },
   "fm_hooke_stages": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Transfer positions and speeds between valid elastic, slack, dissipative and impact stages.",
     "sections": [
       {
@@ -1826,20 +1826,20 @@
       },
       {
         "title": "Decide whether natural length is physically reached",
-        "question": "<p>A mass of \\(2\\) kilograms on a light vertical elastic string of stiffness \\(30\\) newtons per metre is released from rest at extension \\(1\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+        "question": "<p>A mass of \\(2\\) kilograms on a light vertical elastic string of stiffness \\(30\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(1\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
         "solution": [
-          "<p>Use the energy balance to predict the kinetic energy at natural length.</p>",
-          "<p>After the rise against gravity, the prediction is \\(-5\\,\\mathrm J\\).</p>",
-          "<p>A negative prediction rules out reaching natural length. A zero prediction is a turning boundary. In this case: Turns while still taut.</p>"
+          "<p>Measure \\(x\\) downwards from the natural length, not from equilibrium. The release extension is \\(x_0=1\\,\\mathrm m\\); force balance gives \\(x_{\\mathrm{eq}}=\\frac{mg}{k}=\\frac{2}{3}\\,\\mathrm m\\), so the initial acceleration is upwards.</p>",
+          "<p>At natural length the elastic energy is zero and the mass would have gained gravitational energy \\(mgx_0\\).</p>\\[K(0)=\\frac{1}{2}kx_0^2-mgx_0=-5\\,\\mathrm J.\\]",
+          "<p>Since the energy prediction is negative, this point is outside the allowed motion. The opposite turning extension is \\(2x_{\\mathrm{eq}}-x_0=\\frac13\\,\\mathrm m\\), which is positive, so the string stays taut.</p>"
         ]
       },
       {
         "title": "Decide whether natural length is physically reached",
-        "question": "<p>A mass of \\(4\\) kilograms on a light vertical elastic string of stiffness \\(40\\) newtons per metre is released from rest at extension \\(2\\,\\mathrm m\\) below equilibrium. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
+        "question": "<p>A mass of \\(4\\) kilograms on a light vertical elastic string of stiffness \\(40\\) newtons per metre hangs below a fixed point. The initial extension, measured from the natural length, is \\(2\\,\\mathrm m\\). The particle is released from rest. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which event occurs first as it rises?</p>",
         "solution": [
-          "<p>Use the energy balance to predict the kinetic energy at natural length.</p>",
-          "<p>After the rise against gravity, the prediction is \\(0\\,\\mathrm J\\).</p>",
-          "<p>A negative prediction rules out reaching natural length. A zero prediction is a turning boundary. In this case: Just reaches natural length with zero speed.</p>"
+          "<p>Measure \\(x\\) downwards from the natural length, not from equilibrium. The release extension is \\(x_0=2\\,\\mathrm m\\); force balance gives \\(x_{\\mathrm{eq}}=\\frac{mg}{k}=1\\,\\mathrm m\\), so the initial acceleration is upwards.</p>",
+          "<p>At natural length the elastic energy is zero and the mass would have gained gravitational energy \\(mgx_0\\).</p>\\[K(0)=\\frac{1}{2}kx_0^2-mgx_0=0\\,\\mathrm J.\\]",
+          "<p>The mass just reaches the natural length at zero speed. The weight then acts downwards, so it turns there and does not travel into a slack phase.</p>"
         ]
       }
     ],

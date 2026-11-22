@@ -24,6 +24,18 @@ const reviewedFractionProse = Object.entries(fractionDisplay.prose);
 const reviewedBankProse: Readonly<Record<string, string>> = bankNotation.prose;
 const reviewedBankLabels: Readonly<Record<string, string>> = bankNotation.labels;
 const htmlTag = /(<(?:[^<>"']|"[^"]*"|'[^']*')+>)/g;
+const statedThreeFigureAnswer = /(Answer \\\()(-?\d+(?:\.\d+)?)(\\,\\mathrm\{(?:cm|m)\}(?:\^\{2\})?\\\) to 3 significant figures\.)/g;
+
+function showThreeFigures(raw: string, prefix: string, digits: string, suffix: string) {
+  const value = Number(digits);
+  const precision = value.toPrecision(3);
+  // Only show the precision of the same numerical result.
+  if (!value || !Number.isFinite(value) || Number(precision) !== value) return raw;
+  const scientific = precision.includes("e") || Math.abs(value) >= 100 && Number.isInteger(value / 10);
+  if (!scientific) return prefix + precision + suffix;
+  const [mantissa, exponent] = value.toExponential(2).split("e");
+  return prefix + mantissa + "\\times10^{" + Number(exponent) + "}" + suffix;
+}
 
 export function displayBankFieldLabel(label: string) {
   return Object.hasOwn(reviewedBankLabels, label) ? reviewedBankLabels[label] : label;
@@ -86,6 +98,7 @@ function mathAltText(node: MathMarkupNode): string {
 }
 export function renderContent(raw: string, anonymousImages = false) {
   // Retypeset the reviewed copy while keeping immutable question versions intact.
+  if (raw.includes("to 3 significant figures.")) raw = raw.replace(statedThreeFigureAnswer, showThreeFigures);
   if (raw.includes("/")) {
     for (const [before, after] of reviewedFractionProse) raw = raw.replaceAll(before, after);
   }

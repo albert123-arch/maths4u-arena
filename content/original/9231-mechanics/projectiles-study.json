@@ -1,6 +1,6 @@
 {
   "fm_projectiles_components": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Use common time for horizontal and vertical motion, and choose physical time roots for projectile events.",
     "sections": [
       {
@@ -25,6 +25,16 @@
           {
             "kind": "example",
             "index": 0
+          },
+          {
+            "kind": "text",
+            "title": "Modelling check · When is horizontal speed nearly constant?",
+            "html": "<p>A compact dense ball and a light shuttlecock leave the same launcher with the same velocity in still air. What does the constant-acceleration model predict about their horizontal velocities? Which object is more likely to depart from the prediction, and why?</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The model predicts constant, identical horizontal velocities. It omits drag. The light shuttlecock has a relatively large drag force compared with its mass, so its horizontal velocity can decrease noticeably. The approximation is more useful for the dense ball under these conditions.</p>"
           },
           {
             "kind": "check",
@@ -594,7 +604,7 @@
     ]
   },
   "fm_projectiles_trajectories": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Eliminate time, recover unknown launch settings and use a trajectory to decide clearance and impact positions.",
     "sections": [
       {
@@ -612,6 +622,16 @@
           {
             "kind": "example",
             "index": 0
+          },
+          {
+            "kind": "text",
+            "title": "Modelling check · Check a range prediction against the model",
+            "html": "<p>A dense ball and a light shuttlecock are projected at the same speed and angle, landing at launch level in still air. The no-drag model predicts the same range. Explain which object is more likely to land short of that prediction and what assumption you would change.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The light shuttlecock is more affected by air resistance because its drag acceleration is larger relative to gravity. Its horizontal speed falls, so the constant-horizontal-speed calculation can overestimate its range. A drag model lets acceleration depend on velocity, and the simple parabolic trajectory no longer follows.</p>"
           },
           {
             "kind": "check",

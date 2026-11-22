@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useContext, useState, useSyncExternalStore } from "react";
 import { ActorContext, useLocale } from "./ui";
 import { SquareReviewCard } from "./square-progress";
+import { CurriculumRoutes } from "./curriculum-routes";
 import { quadraticTopics } from "@/lib/square-model";
 import { courseLevels, levelHref, courseLabel, compareLearningCourses, discoverySample, learningDirections, searchDiscovery, type DiscoveryData, type DirectionKey } from "@/lib/discovery-model";
 
@@ -99,6 +100,7 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
       <nav className="discovery-breadcrumb" aria-label="Breadcrumb"><Link href="/">Maths4U</Link><span aria-hidden="true">/</span><span>{local(active)}</span></nav>
       <header className="discovery-page-heading"><h1>{active.key !== "olympiad" && active.code + " · "}{local(active)}</h1><p>{lang === "ru" ? active.descriptionRu : active.description}</p></header>
       <nav className="discovery-switcher" aria-label={t("Сменить направление", "Switch learning direction")}>{learningDirections.map(d => <Link key={d.key} href={levelHref(d.key, data.courses)} aria-current={d.key === direction ? "page" : undefined}>{local(d)}</Link>)}</nav>
+      {direction === "a-level" && courses.length > 0 && <CurriculumRoutes courses={courses} />}
       {courses.length > 0 && <section className="discovery-section"><h2>{t("Доступные курсы", "Choose a course")}</h2><div className="discovery-course-grid">{courses.map(c => <Link className="discovery-course" href={(lang === "ru" ? "/ru" : "") + "/courses/" + encodeURIComponent(c.slug)} key={c.slug}><h3>{courseLabel(c.slug, local(c))} <Arrow /></h3>{c.description && <p>{c.description}</p>}<span>{c.chapters} {t("глав", "chapters")} · {c.topics} {t("тем", "topics")}</span></Link>)}</div></section>}
       {!courses.length && !data.unavailable && <section className="discovery-bridge"><h2>{t("Продолжите на основном сайте Maths4U", "Explore this course on Maths4U")}</h2><p>{t("Материалы этого направления пока находятся на основном сайте. Ссылка ведёт к существующим темам и сохраняет доступ к вашим ресурсам.", "This direction is currently available on the main Maths4U site. Open the existing topics and learning resources there.")}</p><ButtonLink className="button" href={active.key === "olympiad" ? "https://maths4u.sbs/chapter.php?id=126" : "https://maths4u.sbs/program.php?key=" + active.legacy}>{t("Открыть материалы", "Open the resources")} <Arrow external /></ButtonLink></section>}
       {sample && <section className="discovery-examples"><h2>{t("Пример урока", "Sample lesson")}</h2><div>{sampleLink(sample)}</div></section>}

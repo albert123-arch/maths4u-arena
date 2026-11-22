@@ -1109,6 +1109,53 @@
         ]
       },
       {
+        "id": "first-factor",
+        "title": "How do I start when no root is given?",
+        "label": "Find the first factor",
+        "minutes": 6,
+        "objectiveCodes": [
+          "3.1",
+          "3.2",
+          "3.3"
+        ],
+        "intro": "<p>For an integer-coefficient monic cubic with a likely small root, test easy integer candidates. The most useful first trials are often \\(0,1,-1,2,-2\\). If zero is a root, take out \\(x\\). Otherwise use the factor theorem once a trial gives zero.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Work with the polynomial \\(P(x)\\). A zero \\(P(r)=0\\) gives a factor \\(x-r\\). One zero is a starting point: divide out the factor and solve the remaining quadratic.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-factors-polynomials-cubic-roots-find-first-root",
+            "prompt": "<p>Find every real root of \\(x^3-3x^2-10x+24=0\\). Choose a trial value yourself before solving the remaining quadratic.</p>",
+            "field": {
+              "key": "solutions",
+              "type": "set",
+              "label": "All roots",
+              "expected": "{-3,2,4}"
+            },
+            "hint": "<p>If \\(1\\) and \\(-1\\) do not give zero, try \\(2\\). Then divide by the factor you have found.</p>",
+            "solution": "<p>\\(P(2)=8-12-20+24=0\\). Dividing by \\(x-2\\) gives \\(x^2-x-12=(x-4)(x+3)\\). Hence \\(x=-3,2,4\\).</p>",
+            "retry": [
+              {
+                "answer": "{2}",
+                "feedback": "<p>The trial root is only the start. Divide by \\(x-2\\) and solve the quotient equal to zero as well.</p>"
+              }
+            ]
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Record the trial that actually verifies a factor. The fact that a number divides the constant does not on its own prove it is a root.</p>"
+          }
+        ]
+      },
+      {
         "id": "repeat",
         "title": "What if the quotient has a repeated root?",
         "label": "Repeat",
@@ -1292,6 +1339,15 @@
           "<p>Use the known root and solve the remaining quadratic.</p>",
           "<p>The quadratic factor is \\(2 x^{2} - 16 x + 22\\). Include all real roots from this factor.</p>",
           "<p>Final answer: \\(\\{-1, 4 - \\sqrt{5}, \\sqrt{5} + 4\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Find all the roots without a supplied factor",
+        "question": "<p>Solve \\(x^3-2x^2-5x+6=0\\).</p>",
+        "solution": [
+          "<p>\\(P(0)=6\\), so \\(x\\) is not a factor. The trial \\(x=1\\) gives \\(P(1)=1-2-5+6=0\\), so \\(x-1\\) is a factor.</p>",
+          "<p>Dividing by \\(x-1\\) gives \\(x^2-x-6\\). Check by multiplying \\((x-1)(x^2-x-6)\\) to recover the original cubic.</p>",
+          "<p>Factor the quotient: \\(x^2-x-6=(x-3)(x+2)\\). The full factorisation is \\((x-1)(x-3)(x+2)\\), so \\(x=-2,1,3\\).</p>"
         ]
       }
     ],

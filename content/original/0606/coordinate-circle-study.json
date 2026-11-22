@@ -500,6 +500,23 @@
           {
             "kind": "tip",
             "html": "<p>Rearrange for the variable that makes the substitution shortest.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-circles-intersections-with-a-line-oblique-secant",
+            "prompt": "<p>Find both intersections of \\(y=x-1\\) with \\(x^2+y^2=25\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Both intersections",
+              "type": "pairs",
+              "expected": "(-3,-4);(4,3)"
+            },
+            "hint": "<p>Substitute \\(x-1\\) in place of \\(y\\) and pair each root with its own value of \\(y\\).</p>",
+            "solution": "<p>Substitution gives \\(x^2+(x-1)^2=25\\), then \\(x^2-x-12=0\\). The factors are \\((x-4)(x+3)\\), giving \\((4,3)\\) and \\((-3,-4)\\).</p>"
           }
         ]
       },
@@ -574,7 +591,34 @@
           {
             "kind": "tip",
             "html": "<p>For a vertical line, substitute its fixed x-value directly.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-circles-intersections-with-a-line-tangent-parameter",
+            "prompt": "<p>Find all values of \\(c\\) for which \\(y=x+c\\) is tangent to \\(x^2+y^2=18\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Values of c",
+              "type": "set",
+              "expected": "{-6,6}"
+            },
+            "hint": "<p>Form the quadratic in \\(x\\), then set its discriminant equal to zero.</p>",
+            "retry": [
+              {
+                "answer": "{6}",
+                "feedback": "<p>Also use the negative square root. The two tangents lie on opposite sides of the circle.</p>"
+              }
+            ],
+            "solution": "<p>Substitution gives \\(2x^2+2cx+c^2-18=0\\). Its discriminant is \\(144-4c^2\\), so \\(c^2=36\\) and \\(c=-6\\) or \\(c=6\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.2"
         ]
       }
     ],
@@ -651,6 +695,24 @@
           "<p>2 points.</p>",
           "<p><strong>(b)</strong> Each tangent is horizontally \\(3\\) units from the centre.</p>",
           "<p>\\(x=-3\\) and \\(x=3\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the two intersections of a sloping line",
+        "question": "<p>Find the points where \\(y=x+1\\) meets the circle \\(x^2+y^2=25\\).</p>",
+        "solution": [
+          "<p>Substitute the expression for \\(y\\), giving \\(x^2+(x+1)^2=25\\). The line is sloping and misses the centre, so the chord is not a diameter.</p>",
+          "<p>Expand to get \\(2x^2+2x-24=0\\). Divide by \\(2\\) and factorise to get \\((x+4)(x-3)=0\\). Thus \\(x=-4\\) or \\(x=3\\).</p>",
+          "<p>Use the line separately for each root. The points are \\((-4,-3)\\) and \\((3,4)\\). Each has squared distance \\(25\\) from the centre.</p>"
+        ]
+      },
+      {
+        "title": "Find every parallel tangent in a family",
+        "question": "<p>Find all values of \\(c\\) for which \\(y=x+c\\) is tangent to \\(x^2+y^2=25\\).</p>",
+        "solution": [
+          "<p>Substitution gives the quadratic \\(2x^2+2cx+c^2-25=0\\). Its leading coefficient stays non-zero for every \\(c\\).</p>",
+          "<p>For exactly one intersection, set its discriminant to zero. The discriminant is \\((2c)^2-8(c^2-25)=200-4c^2\\).</p>",
+          "<p>So \\(c^2=50\\), giving both \\(c=5\\sqrt2\\) and \\(c=-5\\sqrt2\\). Parallel tangents occur on opposite sides of the centre.</p>"
         ]
       }
     ],
@@ -1392,7 +1454,40 @@
           {
             "kind": "tip",
             "html": "<p>Keep the subtraction in brackets to protect the signs.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "addmaths-0606-circles-two-circles-sloping-chord",
+            "prompt": "<p>Find the line and both endpoints of the common chord of \\(x^2+y^2=20\\) and \\((x-3)^2+(y-1)^2=10\\).</p>",
+            "fields": [
+              {
+                "key": "line",
+                "label": "Common chord line",
+                "type": "equation",
+                "expected": "3*x+y=10",
+                "variables": [
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "key": "points",
+                "label": "Both intersections",
+                "type": "pairs",
+                "expected": "(2,4);(4,-2)"
+              }
+            ],
+            "hint": "<p>Expand the second circle before subtracting. The centres differ in both coordinates, so both variables survive the subtraction.</p>",
+            "solution": "<p>Expanding the second circle gives \\(x^2+y^2-6x-2y=0\\). Use \\(x^2+y^2=20\\) to get \\(3x+y=10\\). Substituting \\(y=10-3x\\) into the first circle gives \\(x^2-6x+8=0\\), so \\(x=2\\) or \\(x=4\\). The points are \\((2,4)\\) and \\((4,-2)\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.4"
         ]
       }
     ],
@@ -1473,6 +1568,15 @@
           "<p>\\((12,-2),\\ (12,22)\\)</p>",
           "<p><strong>(c)</strong> The chord is vertical and the y-values are \\(-2\\) and \\(22\\).</p>",
           "<p>\\(24\\)</p>"
+        ]
+      },
+      {
+        "title": "Find a sloping common chord and both endpoints",
+        "question": "<p>Find the equation and endpoints of the common chord of \\(x^2+y^2=25\\) and \\((x-4)^2+(y-2)^2=5\\).</p>",
+        "solution": [
+          "<p>Expand the second equation to \\(x^2+y^2-8x-4y=-15\\). At a point on both circles, substitute \\(x^2+y^2=25\\). This gives \\(8x+4y=40\\), hence the chord line is \\(2x+y=10\\).</p>",
+          "<p>Substitute \\(y=10-2x\\) into the first circle: \\(x^2+(10-2x)^2=25\\). Rearrange to \\(x^2-8x+15=0\\), or \\((x-3)(x-5)=0\\).</p>",
+          "<p>From the chord line, \\(x=3\\) gives \\(y=4\\) and \\(x=5\\) gives \\(y=0\\). Thus the endpoints are \\((3,4)\\) and \\((5,0)\\). Substitution into both original equations confirms both points.</p>"
         ]
       }
     ],
@@ -1582,6 +1686,31 @@
         },
         "hint": "<p>Subtract the two equations and solve the resulting linear relation.</p>",
         "solution": "<p>Subtract the circle equations. The squared terms cancel and the difference gives \\(56x=112\\).</p><p>The line through both points therefore has constant x-coordinate \\(2\\).</p><p>\\(x=2\\)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "addmaths-0606-circles-two-circles-sloping-chord-extra",
+        "prompt": "<p>Find the line and both endpoints of the common chord of \\(x^2+y^2=25\\) and \\((x-1)^2+(y+7)^2=125\\).</p>",
+        "fields": [
+          {
+            "key": "line",
+            "label": "Common chord line",
+            "type": "equation",
+            "expected": "x-7*y=-25",
+            "variables": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "key": "points",
+            "label": "Both intersections",
+            "type": "pairs",
+            "expected": "(-4,3);(3,4)"
+          }
+        ],
+        "hint": "<p>Use the first equation to remove \\(x^2+y^2\\) from the expanded second one. Then substitute the resulting line into either circle.</p>",
+        "solution": "<p>The second equation expands to \\(x^2+y^2-2x+14y=75\\), so \\(x-7y=-25\\). Use \\(x=7y-25\\) in the first equation to get \\(y^2-7y+12=0\\). Hence \\(y=3\\) or \\(y=4\\), which gives \\((-4,3)\\) and \\((3,4)\\).</p>"
       }
     ],
     "related": [

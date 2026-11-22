@@ -2568,8 +2568,8 @@
         "title": "Where are the quartiles in an ordered list?",
         "label": "Find the middle of each half",
         "minutes": 6,
-        "level": "extension",
-        "intro": "<p>Put the data in order. The lower quartile is the median of the lower half. The upper quartile is the median of the upper half.</p>",
+        "level": "core",
+        "intro": "<p>On the Core route, continue with <a href=\"/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables\">Frequency tables and comparing data</a>.</p><p>Put the data in order. The lower quartile is the median of the lower half. The upper quartile is the median of the upper half.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -2624,6 +2624,11 @@
             "kind": "tip",
             "html": "<p>Write the two halves to make their sizes and middle positions clear.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.3"
         ]
       },
       {
@@ -2631,7 +2636,7 @@
         "title": "How is the interquartile range different from the range?",
         "label": "Subtract the two quartiles",
         "minutes": 7,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>The interquartile range gives the width between the lower and upper quartiles. The range gives the width of the whole ordered set.</p>",
         "blocks": [
           {
@@ -2683,6 +2688,11 @@
             "kind": "tip",
             "html": "<p>State the units from the original dataset.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.3"
         ]
       },
       {
@@ -2690,7 +2700,7 @@
         "title": "What happens when an extreme value changes?",
         "label": "Compare the measures that answer the question",
         "minutes": 8,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>Changing only the maximum can increase the range greatly. The central quartiles may stay the same.</p>",
         "blocks": [
           {
@@ -2742,6 +2752,11 @@
             "kind": "tip",
             "html": "<p>Give a separate numerical comparison of centre and spread when asked.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.3"
         ]
       }
     ],
@@ -2931,7 +2946,13 @@
       "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Find the middle of each half</th><td>Split the ordered data into lower and upper halves. For the method used here, leave out the overall median if the number of values is odd.</td></tr><tr><th scope=\"row\">Subtract the two quartiles</th><td>Calculate \\(\\mathrm{IQR}=Q_3-Q_1\\). A smaller IQR describes a narrower spread for the middle half.</td></tr><tr><th scope=\"row\">Compare the measures that answer the question</th><td>Use the median and IQR for a comparison of typical values and central spread. Limit your conclusion to the recorded groups.</td></tr></tbody></table></div><h2>Worked line</h2><p>\\(Q_1=4.5,\\quad Q_3=11,\\quad \\mathrm{IQR}=6.5\\)</p><h2>Check yourself</h2><p>The maximum rises from 15 to 60 while the data in the quartile positions stay the same. What happens to the IQR?</p><p><strong>Answer</strong> It stays the same.</p>",
       "checks": "<ul><li>Counting observations on the original unsorted list can put the quartile in the wrong place.</li><li>The interquartile range is not the number of observations between the quartiles.</li><li>Two sets can have the same median but different spreads. One measure does not describe an entire distribution.</li></ul>",
       "examTip": "<p>Give a separate numerical comparison of centre and spread when asked.</p>"
-    }
+    },
+    "related": [
+      {
+        "title": "Core route · Frequency tables and comparing data",
+        "href": "/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables"
+      }
+    ]
   },
   "igcse-0580-statistics-grouped-data": {
     "updatedOn": "2026-11-22",
@@ -2942,8 +2963,8 @@
         "title": "What value represents a whole class?",
         "label": "Find the class midpoint",
         "minutes": 6,
-        "level": "extension",
-        "intro": "<p>A grouped table tells us how many observations fall within each class. The individual values are missing.</p>",
+        "level": "core",
+        "intro": "<p>On the Core route, continue with <a href=\"/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables\">Frequency tables and comparing data</a>.</p><p>A grouped table tells us how many observations fall within each class. The individual values are missing.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -2998,6 +3019,11 @@
             "kind": "tip",
             "html": "<p>Check the midpoint lies inside its class.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E9.3"
         ]
       },
       {
@@ -3005,7 +3031,7 @@
         "title": "How do I estimate the mean from a table?",
         "label": "Build a midpoint × frequency column",
         "minutes": 7,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>Use the midpoint of each class as a representative value for the observations within that class.</p>",
         "blocks": [
           {
@@ -3058,7 +3084,29 @@
           {
             "kind": "tip",
             "html": "<p>Use the word estimate because the exact values within each interval are unknown.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-estimate-grouped-discrete",
+            "prompt": "<p>Six people collect badges. The inclusive count groups 0–4, 5–9 and 10–14 have frequencies 2, 3 and 1. Find the estimated mean. Explain why the mean may not be exact.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Estimated mean",
+              "type": "number",
+              "expected": "37/6"
+            },
+            "hint": "<p>Use the central whole-number count in each group. The endpoint 4 belongs to the first group.</p>",
+            "solution": "<p>The midpoint products are \\(4,21,12\\), so the estimated mean is \\(\\frac{37}{6}\\). The group totals do not tell us each exact badge count.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E9.3"
         ]
       },
       {
@@ -3066,7 +3114,7 @@
         "title": "Which class is the most frequent?",
         "label": "Read the largest count and report the interval",
         "minutes": 8,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>The modal class names a class with greatest frequency. It does not identify an exact mode in the original observations.</p>",
         "blocks": [
           {
@@ -3130,6 +3178,11 @@
             "kind": "tip",
             "html": "<p>Copy the complete inequality or endpoints from the table.</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "objectiveCodes": [
+          "E9.3"
         ]
       }
     ],
@@ -3185,6 +3238,17 @@
         "solution": [
           "<p>Different values within the same groups produce the same frequency table. Using midpoints assumes representative values.</p>",
           "<p>Answer The individual values within each interval are unknown..</p>"
+        ]
+      },
+      {
+        "title": "Estimate a mean for groups of whole numbers",
+        "question": "<p>Each pupil counts their stickers. The same results are shown grouped and ungrouped. Use the grouped table to estimate the mean and the ungrouped table to find the exact mean.</p><table><thead><tr><th scope=\"col\">Count group</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\">0–4</th><td>4</td></tr><tr><th scope=\"row\">5–9</th><td>3</td></tr><tr><th scope=\"row\">10–14</th><td>2</td></tr></tbody></table><table><thead><tr><th scope=\"col\">Number of stickers</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>1</td></tr><tr><th scope=\"row\">1</th><td>1</td></tr><tr><th scope=\"row\">2</th><td>1</td></tr><tr><th scope=\"row\">4</th><td>1</td></tr><tr><th scope=\"row\">5</th><td>2</td></tr><tr><th scope=\"row\">8</th><td>1</td></tr><tr><th scope=\"row\">11</th><td>1</td></tr><tr><th scope=\"row\">14</th><td>1</td></tr></tbody></table>",
+        "solution": [
+          "<p>The first class contains the integers 0, 1, 2, 3 and 4. Both endpoints belong to it; the midpoint is 2. Use 2, 7 and 12 as representatives of the three classes.</p>",
+          "<table><thead><tr><th scope=\"col\">Number of stickers</th><th scope=\"col\">Frequency</th><th scope=\"col\">Midpoint</th><th scope=\"col\">Product</th></tr></thead><tbody><tr><th scope=\"row\">0–4</th><td>4</td><td>2</td><td>8</td></tr><tr><th scope=\"row\">5–9</th><td>3</td><td>7</td><td>21</td></tr><tr><th scope=\"row\">10–14</th><td>2</td><td>12</td><td>24</td></tr></tbody></table>",
+          "<p>The grouped total is estimated as \\(8+21+24=53\\). Divide by the 9 pupils for an estimated mean of \\(\\frac{53}{9}\\).</p>",
+          "<p>The ungrouped table gives the exact total \\(0+1+2+4+5\\times2+8+11+14=50\\), so the exact mean is \\(\\frac{50}{9}\\).</p>",
+          "<p>Grouping hides where values fall inside each class. Replacing each observation by a midpoint creates an estimate even though the original observations are whole counts.</p>"
         ]
       }
     ],
@@ -3306,7 +3370,13 @@
       "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Find the class midpoint</th><td>For a continuous interval add the two boundaries and halve. For a group of discrete integer values average the smallest and largest integers in the group.</td></tr><tr><th scope=\"row\">Build a midpoint × frequency column</th><td>Multiply each midpoint by its frequency. Add these products and divide by the sum of the frequencies.</td></tr><tr><th scope=\"row\">Read the largest count and report the interval</th><td>Compare the frequency column and state the whole interval. For the modal-class questions here the intervals have equal width.</td></tr></tbody></table></div><h2>Worked line</h2><p>\\(\\frac{3\\cdot6+7\\cdot4}{6+4}=4.6\\)</p><h2>Check yourself</h2><p>Two equal-width classes have counts 6 and 4. Which class is modal?</p><p><strong>Answer</strong> The first class.</p>",
       "checks": "<ul><li>Class width and class midpoint answer different questions.</li><li>Dividing by the number of intervals ignores how many observations fall in each interval.</li><li>Reporting the largest frequency alone does not identify the class.</li></ul>",
       "examTip": "<p>Copy the complete inequality or endpoints from the table.</p>"
-    }
+    },
+    "related": [
+      {
+        "title": "Core route · Frequency tables and comparing data",
+        "href": "/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables"
+      }
+    ]
   },
   "igcse-0580-statistics-cumulative-frequency": {
     "updatedOn": "2026-11-22",
@@ -3317,8 +3387,8 @@
         "title": "What is the cumulative frequency at a boundary?",
         "label": "Add frequencies as you move through the classes",
         "minutes": 6,
-        "level": "extension",
-        "intro": "<p>Cumulative frequency tells how many observations are at or below a given upper class boundary.</p>",
+        "level": "core",
+        "intro": "<p>On the Core route, continue with <a href=\"/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables\">Frequency tables and comparing data</a>.</p><p>Cumulative frequency tells how many observations are at or below a given upper class boundary.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -3373,6 +3443,11 @@
             "kind": "tip",
             "html": "<p>Check that the running total never decreases.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.6"
         ]
       },
       {
@@ -3380,7 +3455,7 @@
         "title": "Which points do I plot?",
         "label": "Put time on x and running total on y",
         "minutes": 7,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>Each point needs an upper boundary and its cumulative frequency. Mark the plotted points with clear crosses.</p>",
         "blocks": [
           {
@@ -3445,6 +3520,11 @@
             "kind": "tip",
             "html": "<p>Use separate labels for the measured scale and cumulative frequency.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.6"
         ]
       },
       {
@@ -3452,7 +3532,7 @@
         "title": "How can I recover counts above a boundary or inside a class?",
         "label": "Subtract cumulative readings",
         "minutes": 8,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>A cumulative reading includes every observation up to the given boundary. It does not give a single class frequency directly.</p>",
         "blocks": [
           {
@@ -3504,6 +3584,11 @@
             "kind": "tip",
             "html": "<p>Mark the boundaries used for a count before moving across the curve.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.6"
         ]
       }
     ],
@@ -3669,7 +3754,13 @@
       "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Add frequencies as you move through the classes</th><td>Start at zero at the first lower boundary. Add one class frequency at a time until the final total equals the sample size.</td></tr><tr><th scope=\"row\">Put time on x and running total on y</th><td>Plot the initial lower boundary at zero. Finish at the full sample size and join the points using a smooth curve.</td></tr><tr><th scope=\"row\">Subtract cumulative readings</th><td>Subtract adjacent cumulative readings to find a class count. Subtract a reading from the final total to find a count above that boundary.</td></tr></tbody></table></div><p><img width=\"300\" src=\"/assets/study/0580/statistics/teach-cumulative.svg\" alt=\"Cumulative points at (0,0), (5,10), (10,20), (15,40), (20,60) and (30,80).\"></p><h2>Worked line</h2><p>The cumulative frequencies at 10 and 15 seconds are \\(20\\) and \\(40\\).</p><h2>Check yourself</h2><p>How many observations are greater than 10 seconds and at most 15 seconds?</p><p><strong>Answer</strong> \\(20\\)</p>",
       "checks": "<ul><li>A class containing zero observations leaves the running total unchanged.</li><li>Class midpoints are used for estimating a mean. They are not the horizontal coordinates of these cumulative points.</li><li>Read ‘more than’ and ‘at most’ carefully before subtracting.</li></ul>",
       "examTip": "<p>Mark the boundaries used for a count before moving across the curve.</p>"
-    }
+    },
+    "related": [
+      {
+        "title": "Core route · Frequency tables and comparing data",
+        "href": "/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables"
+      }
+    ]
   },
   "igcse-0580-statistics-percentiles-from-graphs": {
     "updatedOn": "2026-11-22",
@@ -4041,8 +4132,8 @@
         "title": "Why does a histogram use frequency density?",
         "label": "Make area represent frequency",
         "minutes": 6,
-        "level": "extension",
-        "intro": "<p>Histogram bars cover continuous class intervals. When the widths differ, heights alone cannot represent the counts fairly.</p>",
+        "level": "core",
+        "intro": "<p>On the Core route, continue with <a href=\"/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables\">Frequency tables and comparing data</a>.</p><p>Histogram bars cover continuous class intervals. When the widths differ, heights alone cannot represent the counts fairly.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -4100,6 +4191,11 @@
             "kind": "tip",
             "html": "<p>Label the vertical axis Frequency density. Use the actual class widths on the horizontal axis.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.7"
         ]
       },
       {
@@ -4107,7 +4203,7 @@
         "title": "How do I find a frequency from an existing histogram?",
         "label": "Multiply height by width",
         "minutes": 7,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>The bar height is its frequency density. The horizontal span shows the class width.</p>",
         "blocks": [
           {
@@ -4165,6 +4261,11 @@
             "kind": "tip",
             "html": "<p>Write the width and density you used before finding the area.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.7"
         ]
       },
       {
@@ -4172,7 +4273,7 @@
         "title": "What if the question gives a drawn height or asks for part of a bar?",
         "label": "Separate the drawing scale from the class interval",
         "minutes": 8,
-        "level": "extension",
+        "level": "core",
         "intro": "<p>The drawing might state heights in centimetres. The ratio of two heights still equals the ratio of their densities.</p>",
         "blocks": [
           {
@@ -4224,6 +4325,11 @@
             "kind": "tip",
             "html": "<p>State any assumption made about the spread within a class.</p>"
           }
+        ],
+        "syllabusTier": "extended",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "E9.7"
         ]
       }
     ],
@@ -4393,6 +4499,12 @@
       "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Make area represent frequency</th><td>Calculate \\(\\text{Frequency density}=\\frac{\\text{frequency}}{\\text{class width}}\\) for each class. Draw adjacent bars over the real class boundaries.</td></tr><tr><th scope=\"row\">Multiply height by width</th><td>Multiply each bar's density by the width for its frequency. Add the relevant areas to get a total.</td></tr><tr><th scope=\"row\">Separate the drawing scale from the class interval</th><td>Find a centimetres-per-density scale from the known bar, then apply it to the other density. To estimate a count for part of a class, use the partial width under a uniform-spread assumption.</td></tr></tbody></table></div><p><img width=\"300\" src=\"/assets/study/0580/statistics/teach-histogram.svg\" alt=\"Bars for the intervals 0–5, 5–10, 10–20 and 20–25 have densities 2, 5, 3 and 4.\"></p><h2>Worked line</h2><p>For width \\(10\\) and density \\(3\\), frequency is \\(10\\times3=30\\).</p><h2>Check yourself</h2><p>A class spans 4 units and has 18 observations. Find the frequency density.</p><p><strong>Answer</strong> \\(\\frac{9}{2}\\)</p>",
       "checks": "<ul><li>A taller but narrower bar can represent fewer observations.</li><li>Adding heights ignores the widths of the classes.</li><li>The drawn width in centimetres is not the numerical class width.</li></ul>",
       "examTip": "<p>State any assumption made about the spread within a class.</p>"
-    }
+    },
+    "related": [
+      {
+        "title": "Core route · Frequency tables and comparing data",
+        "href": "/courses/maths4u-0580/topics/igcse-0580-statistics-frequency-tables"
+      }
+    ]
   }
 }

@@ -94,6 +94,10 @@ jobs:
           done
       - name: Check portable dependency aliases
         run: node --test tests/package-links.test.mjs
+      - name: Check reviewed curriculum render corrections
+        run: |
+          npx tsx scripts/content/check-curriculum-math.mts
+          npx tsx --test tests/curriculum-9709-0606.test.ts tests/curriculum-statistics.test.ts tests/school-curriculum-corrections.test.ts
       - name: Check consent and public-only analytics
         run: node --test tests/platform-statistics.test.mjs
       - name: Check safe startup diagnostics

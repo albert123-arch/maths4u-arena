@@ -1510,6 +1510,33 @@
         ]
       },
       {
+        "id": "sketch-a-cubic",
+        "title": "How can I turn my derivative information into a sketch?",
+        "label": "Sketch a cubic",
+        "minutes": 8,
+        "objectiveCodes": [
+          "1.7"
+        ],
+        "intro": "<p>Find the intercepts from the original function and the stationary points from its derivative. Then join them in the order dictated by the derivative signs. A point at zero height and a point of zero gradient are different features.</p>",
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Check the domain before drawing. Mark each intercept and stationary point, decide which intervals rise and fall, and use the leading term of a polynomial to decide how the two ends continue.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
         "id": "restricted-ranges",
         "title": "How do domain restrictions change the range?",
         "label": "Ranges and endpoints",
@@ -1771,6 +1798,24 @@
           "<p>If \\(k=0\\), the only stationary point is \\((0,0)\\). It is neither a maximum nor a minimum, and the function \\(x^3\\) is strictly increasing.</p>",
           "<p>If \\(k&gt;0\\), there are two stationary inputs, \\(x=\\pm\\sqrt{k}\\). Since \\(f_k^{\\prime\\prime}(x)=6x\\), the negative input gives a maximum and the positive input gives a minimum:</p>\\[(-\\sqrt{k},\\,2k\\sqrt{k})\\quad\\text{maximum},\\qquad(\\sqrt{k},\\,-2k\\sqrt{k})\\quad\\text{minimum}.\\]",
           "<p>For \\(k&gt;0\\), the derivative is negative between the stationary inputs, so the function is not increasing throughout the real line. Therefore the complete condition for strict increase is \\(k\\le0\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch a cubic with both types of turning point",
+        "question": "<p>Sketch \\(y=x^3-3x\\), showing its intercepts, stationary coordinates and the nature of each stationary point.</p>",
+        "solution": [
+          "<p>Factor the original expression as \\(x(x^2-3)\\). The horizontal intercepts are at \\(x=-\\sqrt3,0,\\sqrt3\\); the vertical intercept is also the origin.</p>",
+          "<p>The derivative is \\(3(x^2-1)\\). It is positive outside \\([-1,1]\\) and negative inside. At \\(x=-1\\) the sign changes from positive to negative, giving a maximum at \\((-1,2)\\). At \\(x=1\\) it changes from negative to positive, giving a minimum at \\((1,-2)\\).</p>",
+          "<p>The domain is all real \\(x\\). The leading term is \\(x^3\\), so the left end goes down and the right end goes up. Draw a smooth curve following those ends and the increasing, decreasing, increasing intervals.</p><p><img src=\"/assets/study/9709/orig_differentiation_curve_behaviour/cubic-stationary-sketch.svg\" alt=\"A cubic crossing the axis at −√3, 0 and √3, with maximum (−1,2) and minimum (1,−2).\" width=\"440\" height=\"246\"></p>"
+        ]
+      },
+      {
+        "title": "Construct a different cubic sketch on paper",
+        "question": "<p>Sketch \\(y=-x^3+12x\\) on paper. Label all axis crossings and stationary points, identify each turning point and show the ends of the curve. Complete your sketch before revealing the model.</p>",
+        "solution": [
+          "<p>\\(-x^3+12x=x(12-x^2)\\). Mark the origin and the crossings at \\(x=\\pm2\\sqrt3\\).</p>",
+          "<p>The derivative \\(3(4-x^2)\\) is negative when \\(x<-2\\) or \\(x>2\\) and positive when \\(-2<x<2\\). The stationary points are a minimum at \\((-2,-16)\\) and a maximum at \\((2,16)\\).</p>",
+          "<p>For a complete sketch, check the three crossings, the two correctly labelled turning points, the falling–rising–falling order and continuation over all real \\(x\\) from upper left to lower right. Do not put a break at a stationary point.</p><p><img src=\"/assets/study/9709/orig_differentiation_curve_behaviour/cubic-stationary-practice.svg\" alt=\"A descending cubic with three roots, a minimum at (−2,−16) and a maximum at (2,16).\" width=\"440\" height=\"246\"></p>"
         ]
       }
     ],

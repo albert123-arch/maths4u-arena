@@ -86,7 +86,13 @@ export async function studentDashboard(actor: Actor, lang: string, input: unknow
       return [{ id: t.taskId, versionId: v.id, uid: q?.id ?? null, title: displayTitle(localized(v.texts, lang)?.title ?? "Question"), family: q?.family_uid ?? t.taskId, collection: q?.collection ?? (quick ? "short" : "exam"), quick, examStyle: q ? ["exam", "mixed"].includes(q.collection) : v.materialCategory === "EXAM", maximum: v.parts.reduce((sum, p) => sum + p.maxPoints, 0) }];
     });
     const byVersion = new Map(questions.map(q => [q.versionId, q]));
-    const evidence = checks.flatMap(e => { const alias = checkAliases.get(e.taskVersionId); if (alias && alias.contentVersion !== e.contentVersion) return []; const q = byVersion.get(alias?.versionId ?? e.taskVersionId); return q && (!topic || topic.packageKey || e.contentVersion === topic.version) ? [{ eventKey: e.eventKey, uid: q.uid ?? q.id, family: q.family, correct: e.correct, helpUsed: e.helpUsed, imported: e.imported, at: e.checkedAt.getTime() }] : []; });
+    const evidence = checks.flatMap(e => {
+      const alias = checkAliases.get(e.taskVersionId);
+      const q = byVersion.get(e.taskVersionId) ?? (alias?.contentVersions.has(e.contentVersion) ? byVersion.get(alias.versionId) : undefined);
+      return q && (!topic || topic.packageKey || e.contentVersion === topic.version)
+        ? [{ eventKey: e.eventKey, uid: q.uid ?? q.id, family: q.family, correct: e.correct, helpUsed: e.helpUsed, imported: e.imported, at: e.checkedAt.getTime() }]
+        : [];
+    });
     return { id: l.id, title: displayTitle(localized(l.versions[0]?.texts ?? [], lang)?.title ?? "Topic"), href: `/courses/${course.slug}/topics/${l.id}`, position: l.position, notesRead: !!l.progress[0]?.completed, openedAt: l.progress[0]?.openedAt.getTime() ?? 0,
       course: { id: course.id, slug: course.slug, title: displayTitle(localized(course.texts, lang).title), position: course.position, code: contentPackages.find(p => p.course.slug === course.slug)?.course.code ?? (course.slug === "maths4u-9709-p1" ? "9709" : null) },
       chapter: { id: l.topic.id, slug: l.topic.slug, title: displayTitle(localized(l.topic.texts, lang).title), position: l.topic.position }, questions, evidence,

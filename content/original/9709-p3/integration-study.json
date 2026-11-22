@@ -2005,6 +2005,24 @@
             ],
             "hint": "<p>Differentiate \\(\\ln x\\) and integrate the other factor \\(x\\).</p>",
             "solution": "<p>Take \\(u=\\ln x,\\ v=\\frac{x^2}{2}\\). The remainder is \\(\\int\\frac{x}{2}\\,dx=\\frac{x^2}{4}\\). Thus \\(A=\\frac12,\\ B=-\\frac14\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "M4U-9709-P3-INT-NOTE-PARTS-ATAN",
+            "title": "Evaluate a definite integral involving inverse tangent",
+            "prompt": "<p>Calculate the exact value of \\(\\int_0^1 2x\\arctan x\\,\\mathrm dx\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact value",
+              "type": "number",
+              "expected": "pi/2-1"
+            },
+            "hint": "<p>Take \\(u=\\arctan x\\) and \\(v=x^2\\). Write \\(x^2=(1+x^2)-1\\) in the remainder.</p>",
+            "solution": "<p>Parts gives \\([x^2\\arctan x]_0^1-\\int_0^1\\left(1-\\frac1{1+x^2}\\right)\\mathrm dx\\). This is \\(\\frac{\\pi}{4}-\\left(1-\\frac{\\pi}{4}\\right)=\\frac{\\pi}{2}-1\\).</p>"
           }
         ]
       },
@@ -2225,6 +2243,15 @@
           "<p>Integrating that remainder gives \\(- \\frac{x \\cos{\\left(4 x \\right)}}{4} + \\frac{\\sin{\\left(4 x \\right)}}{16}+C\\) for the original primitive.</p>",
           "<p>Evaluate the primitive at the upper limit, then subtract its value at the lower limit. The integral is \\(- \\frac{\\pi}{8}\\).</p>"
         ]
+      },
+      {
+        "title": "Use integration by parts with inverse tangent",
+        "question": "<p>Find \\(\\int x\\arctan x\\,\\mathrm dx\\).</p>",
+        "solution": [
+          "<p>Choose \\(u=\\arctan x\\), since its derivative is rational, and \\(v'=x\\), since it is easy to integrate. Then \\(u'=\\frac{1}{1+x^2}\\) and \\(v=\\frac{x^2}{2}\\).</p>",
+          "<p>Parts gives \\(\\frac{x^2}{2}\\arctan x-\\frac12\\int\\frac{x^2}{1+x^2}\\,\\mathrm dx\\). Split the fraction using \\(\\frac{x^2}{1+x^2}=1-\\frac{1}{1+x^2}\\).</p>",
+          "<p>The remaining integral is \\(x-\\arctan x\\). Subtract its half to obtain \\(\\frac{x^2+1}{2}\\arctan x-\\frac{x}{2}+C\\).</p>"
+        ]
       }
     ],
     "glossary": [
@@ -2253,7 +2280,7 @@
     ],
     "revision": {
       "body": "<p>Reverse the product rule: \\(\\int uv'\\,dx=uv-\\int u'v\\,dx\\). Pick \\(u\\) to simplify by differentiation and \\(v'\\) to give an easy primitive.</p>",
-      "checks": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Useful choice</th></tr></thead><tbody><tr><th scope=\"row\">Polynomial times \\(e^{kx}\\) or \\(\\sin kx\\)</th><td>Take the polynomial as \\(u\\). Repeat if a polynomial factor remains.</td></tr><tr><th scope=\"row\">\\(\\ln x\\) or \\(\\arctan x\\)</th><td>Take the named function as \\(u\\) and \\(v'=1\\).</td></tr><tr><th scope=\"row\">Definite product</th><td>Evaluate \\([uv]_a^b\\) and the remaining integral on the same interval.</td></tr></tbody></table></div><ul><li>Track the sign in \\(uv-\\int u'v\\,dx\\).</li><li>Use one final integration constant for an indefinite primitive.</li><li>Differentiate your result for a quick check.</li></ul>",
+      "checks": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Useful choice</th></tr></thead><tbody><tr><th scope=\"row\">Polynomial times \\(e^{kx}\\) or \\(\\sin kx\\)</th><td>Take the polynomial as \\(u\\). Repeat if a polynomial factor remains.</td></tr><tr><th scope=\"row\">\\(\\ln x\\) or \\(\\arctan x\\)</th><td>Take the named function as \\(u\\). With an isolated function use \\(v'=1\\). If the remainder includes \\(\\frac{x^2}{1+x^2}\\), rewrite it as \\(1-\\frac1{1+x^2}\\).</td></tr><tr><th scope=\"row\">Definite product</th><td>Evaluate \\([uv]_a^b\\) and the remaining integral on the same interval.</td></tr></tbody></table></div><ul><li>Track the sign in \\(uv-\\int u'v\\,dx\\).</li><li>Use one final integration constant for an indefinite primitive.</li><li>Differentiate your result for a quick check.</li></ul>",
       "examTip": "<p>Keep the lower endpoint in the calculation even when part of the product vanishes at zero.</p>"
     },
     "extraPractice": [

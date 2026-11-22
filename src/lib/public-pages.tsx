@@ -29,6 +29,7 @@ import { hasRussianPage, isPublicLearningPath, isPublicLearningRoute, mayHaveRus
 import { publicCourses, publicQuestions, publicTopic } from "./public-page-data";
 import type { PublicPageData } from "./public-page-model";
 import type { Locale } from "./locale";
+import { furtherStatisticsPreparation } from "./further-statistics-preparation";
 export type PageProps = { params: Promise<{ page?: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const shareImage = { url: arenaOrigin + "/share/maths4u-arena.png", width: 1200, height: 630, alt: "Maths4U Arena" };
 const directoryMetadata: Record<string, { title: string; description: string }> = {
@@ -218,7 +219,12 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     }
     initial.mode = ["MC", "SHORT", "WRITTEN"].includes(search.mode) ? search.mode as "MC" | "SHORT" | "WRITTEN" : "NOTES";
     if (initial.mode !== "NOTES") initial.catalog = await publicQuestions(locale, { ...search, topic: parts[3], mode: initial.mode });
-  } else if (parts[0] === "courses") initial.courses = await publicCourses(locale, parts[1]);
+  } else if (parts[0] === "courses") {
+    initial.courses = await publicCourses(locale, parts[1]);
+    if (path === "/courses/maths4u-9231-statistics" && !initial.chapterTitle && initial.courses.some(course => !course.locked)) {
+      initial.statisticsPreparation = furtherStatisticsPreparation();
+    }
+  }
   else if (parts[0] === "library") { const [courses, questions] = await Promise.all([publicCourses(locale), publicQuestions(locale, search)]); initial.courses = courses; initial.catalog = questions; }
   return <>{schema}<Platform publicData={initial} languagePair={pair} /></>;
 }

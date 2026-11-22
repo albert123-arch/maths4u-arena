@@ -1,6 +1,6 @@
 {
   "fp2_complex_powers": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Use and prove de Moivre’s theorem, handle negative powers and find all branches of rational powers.",
     "sections": [
       {
@@ -254,7 +254,7 @@
         "label": "Negative branches",
         "minutes": 6,
         "level": "extension",
-        "intro": "<p>Take a nonzero input and work with a positive modulus. A negative numerator gives the reciprocal modulus for the same positive exponent.</p>",
+        "intro": "<p>Let \\(z\\ne 0\\) and take \\(p/q\\) in lowest terms with \\(p<0\\), \\(q>0\\). A negative numerator gives the reciprocal of the modulus of the corresponding positive power. Include every argument of the input before scaling it.</p>",
         "blocks": [
           {
             "kind": "key",
@@ -292,9 +292,10 @@
           },
           {
             "kind": "tip",
-            "html": "<p>When a principal value alone is requested, read the question’s convention for which branch to report.</p>"
+            "html": "<p>If the question asks for the principal value using \\(-\\pi<\\operatorname{Arg}z\\le\\pi\\), use \\(|z|^{p/q}\\exp\\bigl(i(p/q)\\operatorname{Arg}z\\bigr)\\). This chooses from the \\(q\\) values using the principal argument of the <em>input</em>. It is different from expressing each output value with its own principal argument.</p>"
           }
-        ]
+        ],
+        "requirementStatus": "required"
       }
     ],
     "examples": [
@@ -1147,7 +1148,7 @@
         "id": "sine-even",
         "title": "Why do even sine powers contain cosine harmonics?",
         "label": "Even sine powers",
-        "minutes": 7,
+        "minutes": 11,
         "level": "core",
         "intro": "<p>An even power is unchanged when the angle changes sign.</p>",
         "blocks": [
@@ -1162,6 +1163,10 @@
           {
             "kind": "example",
             "index": 3
+          },
+          {
+            "kind": "example",
+            "index": 7
           },
           {
             "kind": "check",
@@ -1207,7 +1212,7 @@
         "id": "sine-odd",
         "title": "Why do odd sine powers contain sine harmonics?",
         "label": "Odd sine powers",
-        "minutes": 7,
+        "minutes": 10,
         "level": "core",
         "intro": "<p>An odd sine power changes sign with the angle, so the harmonics are also odd functions.</p>",
         "blocks": [
@@ -1227,7 +1232,7 @@
             "kind": "check",
             "id": "fp2-complex-harmonics-study-04",
             "title": "Check three coefficients in the fifth sine power",
-            "prompt": "<p>Write \\(\\sin^5\\theta\\) in harmonics of \\(\\theta\\). Give the exact coefficients of \\(\\sin(\\theta)\\), \\(\\sin(3\\theta)\\), \\(\\sin(5\\theta)\\).</p>",
+            "prompt": "<p>Write \\(\\sin^5\\theta\\) in harmonics of \\(\\theta\\). Give the exact coefficients of \\(\\sin(\\theta)\\), \\(\\sin(3\\theta)\\), \\(\\sin(5\\theta)\\).</p><p>On paper, write the full expansion of \\((u-u^{-1})^5\\) and explain why opposite powers combine as sines. Then give the coefficients below.</p>",
             "fields": [
               {
                 "key": "coef1",
@@ -1249,7 +1254,17 @@
               }
             ],
             "hint": "<p>Pair opposite exponential powers, then simplify the factor of i and the power of 2.</p>",
-            "solution": "<p>Use \\(u=\\mathrm e^{\\mathrm i\\theta}\\). Then \\(\\sin\\theta=\\tfrac{u-u^{-1}}{2\\mathrm i}\\). Keep the common denominator while expanding.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Term</th><th scope=\"col\">Coefficient</th></tr></thead><tbody><tr><th scope=\"row\">\\(\\sin(\\theta)\\)</th><td>\\(\\frac{5}{8}\\)</td></tr><tr><th scope=\"row\">\\(\\sin(3\\theta)\\)</th><td>\\(- \\frac{5}{16}\\)</td></tr><tr><th scope=\"row\">\\(\\sin(5\\theta)\\)</th><td>\\(\\frac{1}{16}\\)</td></tr></tbody></table></div>\\[\\sin^5\\theta=\\frac{5 \\sin\\theta}{8} - \\frac{5 \\sin{\\left(3 \\theta \\right)}}{16} + \\frac{\\sin{\\left(5 \\theta \\right)}}{16}\\]"
+            "solution": "<p>Use \\(u=e^{i\\theta}\\). Opposite powers have opposite coefficients because the original power is odd.</p>\\[\\begin{aligned}(u-u^{-1})^5={}&u^5-5u^3+10u\\\\&-10u^{-1}+5u^{-3}-u^{-5}.\\end{aligned}\\]<p>Each difference \\(u^k-u^{-k}\\) gives \\(2i\\sin(k\\theta)\\). The grouped expression is \\(2i\\left[\\sin(5\\theta)-5\\sin(3\\theta)+10\\sin\\theta\\right]\\). As \\((2i)^5=32i\\), divide by \\(32i\\).</p>\\[\\sin^5\\theta=\\frac{10\\sin\\theta-5\\sin(3\\theta)+\\sin(5\\theta)}{16}.\\]"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Expand a seventh sine power",
+            "html": "<p>Write \\(\\sin^7\\theta\\) using only \\(\\sin\\theta\\), \\(\\sin(3\\theta)\\), \\(\\sin(5\\theta)\\) and \\(\\sin(7\\theta)\\). On paper, show the opposite-power pairs and evaluate \\((2i)^7\\) before dividing. Check your result at \\(\\theta=\\pi/2\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check the odd-power pairing",
+            "html": "<p>Expand \\((u-u^{-1})^7\\) and regroup terms with opposite powers:</p>\\[\\begin{aligned}(u-u^{-1})^7={}&(u^7-u^{-7})-7(u^5-u^{-5})\\\\&+21(u^3-u^{-3})-35(u-u^{-1}).\\end{aligned}\\]<p>Each difference gives \\(2i\\sin(k\\theta)\\). Since \\((2i)^7=-128i\\), multiply all four coefficients by \\(-1/64\\).</p>\\[\\sin^7\\theta=\\frac{35\\sin\\theta-21\\sin(3\\theta)+7\\sin(5\\theta)-\\sin(7\\theta)}{64}.\\]<p>At \\(\\pi/2\\) the four terms give \\(35+21+7+1=64\\), so the result is 1. Check the sign of each pair and the sign of the denominator, even if your final value at this angle is correct.</p>"
           },
           {
             "kind": "tip",
@@ -1366,6 +1381,8 @@
         "question": "<p>Write \\(\\cos^4\\theta\\) in harmonics of \\(\\theta\\). Give the exact coefficients of \\(1\\), \\(\\cos(2\\theta)\\), \\(\\cos(4\\theta)\\).</p>",
         "solution": [
           "<p>Use \\(u=\\mathrm e^{\\mathrm i\\theta}\\). Then \\(\\cos\\theta=\\tfrac{u+u^{-1}}2\\). Keep the common denominator while expanding.</p>",
+          "\\[16\\cos^4\\theta=(u+u^{-1})^4=u^4+4u^2+6+4u^{-2}+u^{-4}.\\]",
+          "<p>Pair powers with opposite exponents, leaving the constant alone.</p>\\[(u^4+u^{-4})+4(u^2+u^{-2})+6=2\\cos(4\\theta)+8\\cos(2\\theta)+6.\\]",
           "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Term</th><th scope=\"col\">Coefficient</th></tr></thead><tbody><tr><th scope=\"row\">\\(1\\)</th><td>\\(\\frac{3}{8}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(2\\theta)\\)</th><td>\\(\\frac{1}{2}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(4\\theta)\\)</th><td>\\(\\frac{1}{8}\\)</td></tr></tbody></table></div>",
           "\\[\\cos^4\\theta=\\frac{\\cos{\\left(2 \\theta \\right)}}{2} + \\frac{\\cos{\\left(4 \\theta \\right)}}{8} + \\frac{3}{8}\\]"
         ]
@@ -1375,6 +1392,8 @@
         "question": "<p>Write \\(\\sin^4\\theta\\) in harmonics of \\(\\theta\\). Give the exact coefficients of \\(1\\), \\(\\cos(2\\theta)\\), \\(\\cos(4\\theta)\\).</p>",
         "solution": [
           "<p>Use \\(u=\\mathrm e^{\\mathrm i\\theta}\\). Then \\(\\sin\\theta=\\tfrac{u-u^{-1}}{2\\mathrm i}\\). Keep the common denominator while expanding.</p>",
+          "\\[(2i)^4\\sin^4\\theta=(u-u^{-1})^4=u^4-4u^2+6-4u^{-2}+u^{-4}.\\]",
+          "<p>The signs agree on each pair. Their sum is \\(2\\cos(4\\theta)-8\\cos(2\\theta)+6\\). Here \\((2i)^4=16\\), so divide by positive 16.</p>",
           "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Term</th><th scope=\"col\">Coefficient</th></tr></thead><tbody><tr><th scope=\"row\">\\(1\\)</th><td>\\(\\frac{3}{8}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(2\\theta)\\)</th><td>\\(- \\frac{1}{2}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(4\\theta)\\)</th><td>\\(\\frac{1}{8}\\)</td></tr></tbody></table></div>",
           "\\[\\sin^4\\theta=- \\frac{\\cos{\\left(2 \\theta \\right)}}{2} + \\frac{\\cos{\\left(4 \\theta \\right)}}{8} + \\frac{3}{8}\\]"
         ]
@@ -1406,6 +1425,17 @@
           "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Term</th><th scope=\"col\">Coefficient</th></tr></thead><tbody><tr><th scope=\"row\">\\(1\\)</th><td>\\(\\frac{3}{8}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(2\\theta)\\)</th><td>\\(- \\frac{1}{2}\\)</td></tr><tr><th scope=\"row\">\\(\\cos(4\\theta)\\)</th><td>\\(\\frac{1}{8}\\)</td></tr></tbody></table></div>",
           "\\[\\sin^4\\theta=- \\frac{\\cos{\\left(2 \\theta \\right)}}{2} + \\frac{\\cos{\\left(4 \\theta \\right)}}{8} + \\frac{3}{8}\\]",
           "<p>Integrate each harmonic. The factors from \\(\\int\\cos(k\\theta)\\,\\mathrm d\\theta\\) include \\(\\tfrac1k\\).</p>\\[\\left[\\frac{3 \\theta}{8} - \\frac{\\sin{\\left(2 \\theta \\right)}}{4} + \\frac{\\sin{\\left(4 \\theta \\right)}}{32}\\right]_{0}^{\\frac{\\pi}{2}}=\\frac{3 \\pi}{16}\\]"
+        ]
+      },
+      {
+        "title": "Derive and check the sixth sine power",
+        "question": "<p>Use \\(u=e^{i\\theta}\\) to express \\(\\sin^6\\theta\\) in terms of \\(\\cos(2\\theta)\\), \\(\\cos(4\\theta)\\) and \\(\\cos(6\\theta)\\). Check the answers at \\(0\\) and \\(\\pi/2\\).</p>",
+        "solution": [
+          "<p>Write \\((2i)^6\\sin^6\\theta=(u-u^{-1})^6\\). In the binomial expansion, the term with \\(r\\) copies of \\(-u^{-1}\\) has power \\(u^{6-2r}\\) and coefficient \\((-1)^r\\binom6r\\).</p>",
+          "\\[\\begin{aligned}(u-u^{-1})^6={}&u^6-6u^4+15u^2-20\\\\&+15u^{-2}-6u^{-4}+u^{-6}.\\end{aligned}\\]",
+          "<p>Combine opposite powers with the same coefficient using \\(u^k+u^{-k}=2\\cos(k\\theta)\\).</p>\\[\\begin{aligned}(u-u^{-1})^6={}&2\\cos(6\\theta)-12\\cos(4\\theta)\\\\&+30\\cos(2\\theta)-20.\\end{aligned}\\]",
+          "<p>Now \\((2i)^6=-64\\), so division reverses every sign.</p>\\[\\sin^6\\theta=\\frac{10-15\\cos(2\\theta)+6\\cos(4\\theta)-\\cos(6\\theta)}{32}.\\]",
+          "<p>At 0 the numerator is \\(10-15+6-1=0\\). At \\(\\pi/2\\) it is \\(10+15+6+1=32\\). These agree with the expected values 0 and 1.</p>"
         ]
       }
     ],
@@ -2089,7 +2119,7 @@
     ]
   },
   "fp2_complex_sums": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Sum finite, binomial and absolutely convergent complex series and recover the required real or imaginary part.",
     "sections": [
       {
@@ -2149,7 +2179,7 @@
         "id": "finite",
         "title": "How do I sum a finite geometric complex series?",
         "label": "Finite geometric sum",
-        "minutes": 7,
+        "minutes": 12,
         "level": "core",
         "intro": "<p>Use the same geometric identity as for a real ratio. Complex multiplication is distributive.</p>",
         "blocks": [
@@ -2164,6 +2194,25 @@
           {
             "kind": "example",
             "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Change the starting index",
+            "html": "<p>On paper, find the imaginary part of \\(\\sum_{r=2}^{n+1}e^{ir\\theta}\\) for a positive integer \\(n\\), in terms of \\(n\\) and \\(\\theta\\). Show the first term, number of terms and the two half-angle factorisations. Treat the case \\(e^{i\\theta}=1\\) separately.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your symbolic derivation",
+            "html": "<p>There are \\(n\\) terms and the first is \\(q^2\\), where \\(q=e^{i\\theta}\\). For \\(q\\ne1\\), start from \\(q^2(1-q^n)/(1-q)\\). Cancelling \\(-2i\\) leaves the sine quotient and the phase \\(2\\theta+(n-1)\\theta/2=(n+3)\\theta/2\\).</p>\\[S=\\frac{\\sin(n\\theta/2)\\sin((n+3)\\theta/2)}{\\sin(\\theta/2)}.\\]<p>For \\(q=1\\), all terms are real and \\(S=0\\). Your derivation should show where the \\(q^2\\) phase enters, and why this case cannot use the quotient.</p>"
           },
           {
             "kind": "check",
@@ -2281,7 +2330,7 @@
         "id": "binomial",
         "title": "How do binomial coefficients change the method?",
         "label": "Binomial sums",
-        "minutes": 7,
+        "minutes": 10,
         "level": "core",
         "intro": "<p>If the weights are binomial coefficients, use the binomial expansion of a sum instead of the geometric formula.</p>",
         "blocks": [
@@ -2296,6 +2345,20 @@
           {
             "kind": "example",
             "index": 5
+          },
+          {
+            "kind": "example",
+            "index": 9
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Shift the binomial phases",
+            "html": "<p>On paper, derive a closed form for \\(\\sum_{r=1}^n\\binom nr\\sin((r+1)\\theta)\\) for positive integer \\(n\\). Show which factor shifts all the phases, and correct for the missing zeroth term.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check the phase and the omitted term",
+            "html": "<p>To shift the phase of every complex term by \\(\\theta\\), multiply the entire binomial sum by \\(e^{i\\theta}\\). The term at \\(r=0\\) of this shifted expression is \\(e^{i\\theta}\\), not 1. Therefore</p>\\[\\begin{aligned}\\sum_{r=1}^n\\binom nr e^{i(r+1)\\theta}&=e^{i\\theta}(1+e^{i\\theta})^n-e^{i\\theta}\\\\&=(2\\cos(\\theta/2))^n e^{i(n+2)\\theta/2}-e^{i\\theta}.\\end{aligned}\\]<p>Its imaginary part is \\((2\\cos(\\theta/2))^n\\sin((n+2)\\theta/2)-\\sin\\theta\\). Check that the phase is shifted before you remove the omitted term, and that you subtract its imaginary contribution.</p>"
           },
           {
             "kind": "check",
@@ -2358,6 +2421,11 @@
           {
             "kind": "tip",
             "html": "<p>For weighted trigonometric sums, check the powers, trigonometric frequency and the starting index.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Advanced application · Weighted and differentiated sums",
+            "html": "<p>From \\(B(z)=(1+z)^n=\\sum_{r=0}^n\\binom nr z^r\\), differentiate with respect to \\(z\\), then multiply by \\(z\\) to restore the original powers:</p>\\[zB^{\\prime}(z)=nz(1+z)^{n-1}=\\sum_{r=0}^n r\\binom nr z^r.\\]<p>Now put \\(z=e^{i\\theta}\\) and take the required component. For example, with \\(n=3\\) and \\(z=i\\), the weighted sum is \\(3i(1+i)^2=-6\\). This is a separate step from the ordinary binomial sum.</p><p>For a differentiated trigonometric sum, use \\(\\frac{d}{d\\theta}\\cos(r\\theta)=-r\\sin(r\\theta)\\). Differentiate the finite sum term by term and preserve that sign.</p>"
           }
         ]
       }
@@ -2418,6 +2486,35 @@
           "<p>The binomial theorem gives the sum from 0 as \\((1+z)^{5}\\).</p>",
           "<p>Remove the 2 initial terms, because the requested sum starts at 2.</p>",
           "<p>The complex total is \\(-17 + 2 \\sqrt{3} i\\). Take the requested component or give both.</p>"
+        ]
+      },
+      {
+        "title": "Extract the components of a symbolic geometric sum",
+        "question": "<p>For a positive integer \\(n\\), find \\(C=\\sum_{r=1}^{n}\\cos(r\\theta)\\) and \\(S=\\sum_{r=1}^{n}\\sin(r\\theta)\\) in terms of \\(n\\) and \\(\\theta\\). Include the case where the common ratio is one.</p>",
+        "solution": [
+          "<p>Set \\(q=e^{i\\theta}\\), so \\(C+iS=q+q^2+\\cdots+q^n\\). When \\(q\\ne1\\), multiplying by \\(1-q\\) leaves just \\(q-q^{n+1}\\).</p>\\[C+iS=q\\frac{1-q^n}{1-q}.\\]",
+          "<p>Factor the numerator and denominator about their half angles. This leaves each bracket in the form \\(e^{-it}-e^{it}=-2i\\sin t\\).</p>\\[1-e^{in\\theta}=-2i\\,e^{in\\theta/2}\\sin\\frac{n\\theta}{2},\\]\\[1-e^{i\\theta}=-2i\\,e^{i\\theta/2}\\sin\\frac{\\theta}{2}.\\]",
+          "<p>Cancel \\(-2i\\) and combine the phases, including the factor \\(q\\). The remaining sine quotient is real and may be negative.</p>\\[C+iS=\\frac{\\sin(n\\theta/2)}{\\sin(\\theta/2)}e^{i(n+1)\\theta/2}.\\]",
+          "<p>Read off cosine and sine, using the same real prefactor in each expression.</p>\\[C=\\frac{\\sin(n\\theta/2)\\cos((n+1)\\theta/2)}{\\sin(\\theta/2)},\\]\\[S=\\frac{\\sin(n\\theta/2)\\sin((n+1)\\theta/2)}{\\sin(\\theta/2)}.\\]",
+          "<p>If \\(\\theta=2k\\pi\\) for an integer \\(k\\), every complex term is 1. Evaluate the original sum directly, giving \\(C=n\\) and \\(S=0\\).</p>"
+        ]
+      },
+      {
+        "title": "Complete the missing phases",
+        "question": "<p>Let \\(q=e^{2i\\theta}\\). For \\(q\\ne1\\), complete \\(\\sum_{r=0}^{n-1}q^r=(1-q^n)/(1-q)\\) by factoring both differences about their half angles. What is the phase of the final exponential? Give the imaginary part and treat \\(q=1\\) separately.</p>",
+        "solution": [
+          "<p>The numerator factors as \\(-2ie^{in\\theta}\\sin(n\\theta)\\). The denominator factors as \\(-2ie^{i\\theta}\\sin\\theta\\).</p>",
+          "<p>The sum is \\(e^{i(n-1)\\theta}\\sin(n\\theta)/\\sin\\theta\\), so the imaginary part is \\(\\sin(n\\theta)\\sin((n-1)\\theta)/\\sin\\theta\\). If \\(\\theta\\) is an integer multiple of \\(\\pi\\), the sum is \\(n\\), with imaginary part zero.</p>"
+        ]
+      },
+      {
+        "title": "Derive both symbolic binomial sums",
+        "question": "<p>For positive integer \\(n\\), give closed forms for \\(\\sum_{r=0}^{n}\\binom nr\\cos(r\\theta)\\) and \\(\\sum_{r=0}^{n}\\binom nr\\sin(r\\theta)\\).</p>",
+        "solution": [
+          "<p>The real and imaginary sums combine as \\(C+iS=\\sum_{r=0}^n\\binom nr e^{ir\\theta}=(1+e^{i\\theta})^n\\), by the ordinary finite binomial theorem.</p>",
+          "<p>Factor out the halfway phase. The remaining terms are conjugates.</p>\\[1+e^{i\\theta}=e^{i\\theta/2}(e^{-i\\theta/2}+e^{i\\theta/2})=2\\cos(\\theta/2)e^{i\\theta/2}.\\]",
+          "<p>Raise both factors to \\(n\\). The prefactor is real, so Re and Im act only on the exponential.</p>\\[C=(2\\cos(\\theta/2))^n\\cos(n\\theta/2),\\]\\[S=(2\\cos(\\theta/2))^n\\sin(n\\theta/2).\\]",
+          "<p>If \\(\\theta\\) is an odd multiple of \\(\\pi\\), both sums are zero for \\(n\\ge1\\) since the original complex expression is \\((1-1)^n\\). No division was needed.</p>"
         ]
       }
     ],

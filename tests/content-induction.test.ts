@@ -8,6 +8,25 @@ import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
 import {automaticPoints} from "../src/lib/works";
 const p=contentPackage("9231-fp1-induction");
 
+test("Induction: revision restores every recurrence subscript without changing the frozen tasks",()=>{
+ const original=contentPackage(p.key,"1.0.3");
+ const recurrences={
+  "M4U-9231-IN-E-R01":"3u_n-4",
+  "M4U-9231-IN-E-R04":"2n+u_n+3",
+  "M4U-9231-IN-E-R06":"u_n(n+2)",
+ };
+ assert.equal(p.version,"1.0.4");
+ assert.equal(p.questions.length,original.questions.length);
+ for(const [index,before] of original.questions.entries()){
+  const after=p.questions[index];
+  const rhs=recurrences[before.id as keyof typeof recurrences];
+  if(!rhs){assert.deepEqual(after,before);continue;}
+  assert(after.prompt_html.includes("u_{n+1}="+rhs),before.id);
+  assert.notEqual(after.prompt_html,before.prompt_html);
+  assert.deepEqual({...after,prompt_html:before.prompt_html},before);
+ }
+});
+
 test("Induction: independently authored identities, complete lessons and original-only provenance",async()=>{
  assert.equal(p.lessons.length,5);assert.equal(p.questions.length,70);assert.equal(p.source.supplied,0);assert.deepEqual(p.source.held,[]);
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,30);

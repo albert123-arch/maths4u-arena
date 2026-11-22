@@ -538,7 +538,7 @@
     ]
   },
   "fp1_matrices_inverses": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Find two- and three-dimensional matrix inverses and undo products on the correct side, including composite inverses.",
     "sections": [
       {
@@ -602,7 +602,7 @@
         "title": "How can I build the inverse of a three-by-three matrix?",
         "label": "Solve for each unit image",
         "intro": "<p>The jth column of the inverse must be mapped by A to the jth column of the identity. Solve those systems separately when the structure makes this efficient.</p>",
-        "minutes": 5,
+        "minutes": 10,
         "level": "core",
         "blocks": [
           {
@@ -612,6 +612,10 @@
           {
             "kind": "example",
             "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 7
           },
           {
             "kind": "check",
@@ -969,6 +973,17 @@
           "<p>Multiply the three inverses in that order. The product is \\(\\left[\\begin{matrix}\\frac{6}{7} & - \\frac{17}{21}\\\\- \\frac{19}{7} & \\frac{55}{21}\\end{matrix}\\right]\\).</p>",
           "<p>Its determinant is the reciprocal of \\((\\det A)(\\det B)(\\det C)\\), giving \\(\\frac{1}{21}\\).</p>"
         ]
+      },
+      {
+        "title": "Invert a full three-by-three matrix",
+        "question": "<p>Use cofactors to find the inverse of \\(A=\\begin{pmatrix}1&2&1\\\\2&1&3\\\\3&2&2\\end{pmatrix}\\). Verify your result by matrix multiplication.</p>",
+        "solution": [
+          "<p>Apply the alternating signs \\(\\begin{smallmatrix}+&-&+\\\\-&+&-\\\\+&-&+\\end{smallmatrix}\\). Deleting a row and a column gives the two-by-two determinant for each cofactor. The first cofactor row is</p>\\[(1\\cdot2-3\\cdot2,\\; -(2\\cdot2-3\\cdot3),\\;2\\cdot2-1\\cdot3)=(-4,5,1).\\]",
+          "<p>Expanding along row 1 gives \\(\\det A=1(-4)+2(5)+1(1)=7\\), so an inverse exists. Evaluate the other rows with the same alternating signs.</p>\\[\\begin{aligned}C_{21}&=-(2\\cdot2-1\\cdot2)=-2,\\\\C_{22}&=1\\cdot2-1\\cdot3=-1,\\\\C_{23}&=-(1\\cdot2-2\\cdot3)=4.\\end{aligned}\\]\\[\\begin{aligned}C_{31}&=2\\cdot3-1\\cdot1=5,\\\\C_{32}&=-(1\\cdot3-1\\cdot2)=-1,\\\\C_{33}&=1\\cdot1-2\\cdot2=-3.\\end{aligned}\\]",
+          "<p>Columns of the adjugate are rows of the cofactor matrix. Transposing is essential here.</p>\\[\\operatorname{adj}A=C^{\\mathsf T}=\\begin{pmatrix}-4&-2&5\\\\5&-1&-1\\\\1&4&-3\\end{pmatrix},\\qquad A^{-1}=\\frac{1}{7}\\operatorname{adj}A.\\]",
+          "<p>To check, multiply each row of \\(A\\) by each column of the adjugate. For example, the \\((1,2)\\) entry is \\(-2-2+4=0\\) and the \\((1,1)\\) entry is \\(-4+10+1=7\\).</p>\\[A\\operatorname{adj}A=\\begin{pmatrix}7&0&0\\\\0&7&0\\\\0&0&7\\end{pmatrix}\\quad\\Longrightarrow\\quad AA^{-1}=I.\\]",
+          "<p>If the question does not specify cofactors, row reduction of \\([A\\mid I]\\) to \\([I\\mid A^{-1}]\\) is also valid. Check the whole matrix, regardless of the method.</p>"
+        ]
       }
     ],
     "extraPractice": [
@@ -1200,7 +1215,7 @@
     ]
   },
   "fp1_matrices_determinants": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Evaluate determinants using cofactors and row operations, find singular cases and interpret orientation, area and volume.",
     "sections": [
       {
@@ -1414,7 +1429,7 @@
         "id": "volume-factor",
         "title": "What does a three-dimensional determinant measure?",
         "label": "Use the magnitude for volume",
-        "intro": "<p>A linear transformation in three dimensions scales volumes by the magnitude of its determinant. The sign describes orientation.</p>",
+        "intro": "<p>Review three-by-three determinants above before applying this result to a spatial map. The required area-scaling method concerns plane transformations.</p><p>A linear transformation in three dimensions scales volumes by the magnitude of its determinant. The sign describes orientation.</p>",
         "minutes": 7,
         "level": "core",
         "blocks": [
@@ -1479,7 +1494,8 @@
             "hint": "<p>The off-diagonal entries can shear a solid without changing the volume factor.</p>",
             "solution": "<p>The determinant of a triangular matrix is the product on its diagonal. Here it is \\(-10\\).</p><p>The volume scale factor is its magnitude, \\(10\\).</p><p>The resulting volume is \\(70\\).</p>"
           }
-        ]
+        ],
+        "requirementStatus": "optional"
       }
     ],
     "examples": [
@@ -2245,7 +2261,7 @@
     ]
   },
   "fp1_matrices_invariants": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Distinguish fixed points from invariant lines, check vertical directions and use three-coordinate transformations.",
     "sections": [
       {
@@ -2485,7 +2501,7 @@
         "id": "maps-with-three-coordinates",
         "title": "Which coordinates change in a spatial map?",
         "label": "Read the axis or plane of the map",
-        "intro": "<p>A rotation about a coordinate axis leaves its coordinate unchanged and rotates the two perpendicular coordinates. A reflection in a coordinate plane reverses the perpendicular coordinate.</p>",
+        "intro": "<p>Review invariant lines in the plane and three-by-three matrix multiplication before using the same ideas in space.</p><p>A rotation about a coordinate axis leaves its coordinate unchanged and rotates the two perpendicular coordinates. A reflection in a coordinate plane reverses the perpendicular coordinate.</p>",
         "minutes": 7,
         "level": "core",
         "blocks": [
@@ -2562,7 +2578,8 @@
             "hint": "<p>Identify the unaffected coordinate before changing the others.</p>",
             "solution": "<p>Use a two-coordinate rule on the affected axes. The x and z positions stay fixed while y changes sign.</p><p>The three unit images give the matrix \\(\\left[\\begin{matrix}1 & 0 & 0\\\\0 & -1 & 0\\\\0 & 0 & 1\\end{matrix}\\right]\\).</p><p>Its product with the given column is \\(\\left[\\begin{matrix}4\\\\1\\\\8\\end{matrix}\\right]\\).</p>"
           }
-        ]
+        ],
+        "requirementStatus": "optional"
       }
     ],
     "examples": [

@@ -1,6 +1,6 @@
 {
   "fp1_induction_sums": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Verify the first case, derive the next claim from the assumption and write a conclusion covering the stated integer range.",
     "sections": [
       {
@@ -8,7 +8,7 @@
         "title": "Which case starts an induction proof?",
         "label": "Use the smallest admissible index",
         "intro": "<p>Read the range of integers in the claim. Evaluate both sides of the first allowed case independently.</p>",
-        "minutes": 5,
+        "minutes": 9,
         "level": "core",
         "blocks": [
           {
@@ -44,6 +44,16 @@
           {
             "kind": "mistake",
             "html": "<p>Matching the two sides for one index starts the proof. It does not establish the step.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Conjecture a finite sum",
+            "html": "<p>On paper, evaluate \\(\\sum_{r=1}^{n}r(r+1)\\) for \\(n=1,2,3\\). Use the trial values to propose a cubic formula for the sum, then prove it by induction. If needed, find what is added when \\(n\\) increases by one.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The trial values are \\(2,8,20\\). They suggest \\(S_n=n(n+1)(n+2)/3\\). At \\(n=1\\) it gives 2. Assuming the conjecture at \\(k\\), add the next term:</p>\\[S_{k+1}=\\frac{k(k+1)(k+2)}3+(k+1)(k+2)=\\frac{(k+1)(k+2)(k+3)}3.\\]<p>This is the expression with the index advanced by one. Look for a general step which uses the assumed value of the whole sum at \\(k\\).</p>"
           }
         ]
       },
@@ -505,7 +515,7 @@
     ]
   },
   "fp1_induction_derivatives": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Follow the derivative order through constant, chain and product-rule steps, and handle cycles in a block of derivatives.",
     "sections": [
       {
@@ -716,7 +726,7 @@
         "title": "What does the product rule add at the next order?",
         "label": "Carry the polynomial coefficient update",
         "intro": "<p>When the expression is an exponential times a polynomial, differentiating once produces two contributions.</p>",
-        "minutes": 7,
+        "minutes": 11,
         "level": "core",
         "blocks": [
           {
@@ -779,6 +789,16 @@
             ],
             "hint": "<p>Apply the product rule to both factors. The derivative of the linear factor contributes to B.</p>",
             "solution": "<p>Suppose order k has exponential times \\(A_kx+B_k\\). At order zero the coefficients are \\(1,-6\\).</p><p>The product rule gives \\(A_{k+1}=5A_k\\) and \\(B_{k+1}=A_k+5B_k\\).</p><p>Hence \\(3125 x - 15625\\) is the polynomial factor at the requested order. Its coefficients can also be checked by repeated differentiation.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Conjecture from the first three derivatives",
+            "html": "<p>Let \\(f(x)=xe^x\\). On paper, calculate \\(f^{\\prime}, f^{\\prime\\prime},f^{\\prime\\prime\\prime}\\). Use those three cases to write your own formula for \\(f^{(n)}(x)\\) and prove it by induction for all non-negative integers \\(n\\). Check the case \\(n=0\\) before your general step.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The first three outputs are \\(e^x(x+1)\\), \\(e^x(x+2)\\) and \\(e^x(x+3)\\). Conjecture \\(f^{(n)}(x)=e^x(x+n)\\). The case \\(n=0\\) is the original function. Assume the formula at \\(n=k\\) and differentiate the assumed expression using the product rule:</p>\\[f^{(k+1)}(x)=e^x(x+k)+e^x=e^x(x+k+1).\\]<p>This is the conjecture at \\(k+1\\), so it holds for every \\(n\\ge0\\). Check that you produced the rule from the trial cases, used the assumed formula at the next step and reached the required expression.</p>"
           }
         ]
       }
@@ -999,7 +1019,7 @@
     ]
   },
   "fp1_induction_recurrences": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Prove a recursive formula or bound by substituting the inductive assumption, with enough initial values.",
     "sections": [
       {
@@ -1222,7 +1242,7 @@
         "title": "Can I test a proposed closed form by its differences?",
         "label": "Compare consecutive values",
         "intro": "<p>For a recurrence that adds a function of the index, the difference between successive candidate values should equal that increment.</p>",
-        "minutes": 7,
+        "minutes": 11,
         "level": "core",
         "blocks": [
           {
@@ -1291,6 +1311,16 @@
             ],
             "hint": "<p>Subtract adjacent target expressions rather than guessing the increment.</p>",
             "solution": "<p>At zero the formula gives zero.</p><p>Subtract the kth expression from the expression at k + 1, giving \\(2 k + 6\\).</p><p>Starting at zero and adding this expression each time establishes the proposed formula by induction.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Find a rule from differences",
+            "html": "<p>A sequence starts at \\(u_0=2\\) and satisfies \\(u_{n+1}=u_n+2n+2\\) for \\(n\\ge0\\). On paper, generate the next three terms, write a conjecture for \\(u_n\\), and prove it for all \\(n\\ge0\\). How do the first differences help identify the formula?</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The first four terms are \\(2,4,8,14\\). The first differences \\(2,4,6\\) suggest the total increase after \\(n\\) steps is \\(n(n+1)\\), giving \\(u_n=n(n+1)+2\\). At \\(n=0\\) this gives 2. Assuming it at \\(n=k\\), substitution gives</p>\\[u_{k+1}=k(k+1)+2+2k+2=(k+1)(k+2)+2.\\]<p>This matches the rule at \\(k+1\\), so induction completes the proof. Explain how you chose the candidate before checking it.</p>"
           }
         ]
       }
@@ -1520,7 +1550,7 @@
     ]
   },
   "fp1_induction_matrices": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Prove matrix-power formulae using actual products, parity cycles and corrections that vanish at higher powers.",
     "sections": [
       {
@@ -1572,7 +1602,7 @@
         "title": "How do I prove a triangular entry grows linearly?",
         "label": "Use its row–column product",
         "intro": "<p>A repeated shear can leave most matrix entries unchanged. One off-diagonal entry carries the accumulation.</p>",
-        "minutes": 5,
+        "minutes": 9,
         "level": "core",
         "blocks": [
           {
@@ -1608,6 +1638,16 @@
           {
             "kind": "mistake",
             "html": "<p>Checking the changing entry is useful only after the other entries have also been verified.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Find the matrix power rule",
+            "html": "<p>Let \\(A=\\begin{pmatrix}1&-3\\\\0&1\\end{pmatrix}\\). On paper, multiply to find \\(A^2\\) and \\(A^3\\), and use \\(A,A^2,A^3\\) to conjecture a rule for every entry of \\(A^n\\). Prove your conjecture for \\(n\\ge1\\) by induction. Identify which entry changes when you multiply by \\(A\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The diagonal stays 1, the bottom-left remains 0, and the top-right entries are \\(-3,-6,-9\\). Thus propose \\(A^n=\\begin{pmatrix}1&-3n\\\\0&1\\end{pmatrix}\\). The case \\(n=1\\) is the given matrix.</p><p>Assuming your rule at \\(k\\), multiply \\(A^k\\) by \\(A\\): the top-right entry is \\(1(-3)+(-3k)1=-3(k+1)\\). The other three entries are 1, 0 and 1 as before. This proves the formula by induction.</p><p>Your proof needs the trial values, your conjecture, the base case and a general multiplication. Checking more numerical powers alone does not prove it.</p>"
           }
         ]
       },
@@ -2014,7 +2054,7 @@
     ]
   },
   "fp1_induction_divisibility": {
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-11-22",
     "description": "Carry integer multiples through expressions with products or powers. Choose an induction step that reaches the correct index set.",
     "sections": [
       {
@@ -2022,7 +2062,7 @@
         "title": "How can a previous multiple establish the next one?",
         "label": "Isolate a multiple of the assumed expression",
         "intro": "<p>Divisibility means equality to the divisor times an integer. Products by integers preserve divisibility.</p>",
-        "minutes": 5,
+        "minutes": 9,
         "level": "core",
         "blocks": [
           {
@@ -2058,6 +2098,16 @@
           {
             "kind": "mistake",
             "html": "<p>Assuming a quotient is an integer is the conclusion you need to prove, not an available algebraic step.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Your turn · Test a common divisor before proving it",
+            "html": "<p>Find the first three values of \\(7^n-1\\), starting at \\(n=1\\). Identify their greatest common divisor. Conjecture that it divides \\(7^n-1\\) for every positive integer \\(n\\), and prove your conjecture by induction.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Check your reasoning",
+            "html": "<p>The trial values \\(6,48,342\\) have greatest common divisor 6. At \\(n=1\\) the divisibility is immediate. Assume \\(6\\mid 7^k-1\\). Since \\(7^{k+1}-1=7(7^k-1)+6\\), both terms on the right are multiples of 6. This proves the claim for all positive integers.</p>"
           }
         ]
       },

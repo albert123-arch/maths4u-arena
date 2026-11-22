@@ -502,7 +502,7 @@
         "blocks": [
           {
             "kind": "key",
-            "html": "<p>Standard form is \\(A\times10^n\\) with \\(1\\leq A<10\\) and integer \\(n\\).</p>"
+            "html": "<p>Standard form is \\(A\\times10^n\\) with \\(1\\leq A<10\\) and integer \\(n\\).</p>"
           },
           {
             "kind": "example",
@@ -826,7 +826,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Move across place values</h2><p>Every place to the left is ten times the previous place. Scaling by ten repeatedly follows the index.</p><h2>Read a standard-form number</h2><p>Standard form is \\(A\times10^n\\) with \\(1\\leq A<10\\) and integer \\(n\\).</p><h2>Scale by a small power of ten</h2><p>Dividing by one hundredth multiplies by 100. Check whether your result should grow or shrink.</p><p><img src=\"/assets/study/0862/stage-9/scale-place-values.svg\" alt=\"Place value rows showing 3.48 and the same digits two columns left as 348\" width=\"222\" height=\"228\"></p>",
+      "body": "<h2>Move across place values</h2><p>Every place to the left is ten times the previous place. Scaling by ten repeatedly follows the index.</p><h2>Read a standard-form number</h2><p>Standard form is \\(A\\times10^n\\) with \\(1\\leq A<10\\) and integer \\(n\\).</p><h2>Scale by a small power of ten</h2><p>Dividing by one hundredth multiplies by 100. Check whether your result should grow or shrink.</p><p><img src=\"/assets/study/0862/stage-9/scale-place-values.svg\" alt=\"Place value rows showing 3.48 and the same digits two columns left as 348\" width=\"222\" height=\"228\"></p>",
       "checks": "<p>The measurement display starts at \\(0.21\\).</p><p>Find the new reading after multiplying by \\(10^6\\).</p><p><strong>Check.</strong> \\(210000\\)</p>",
       "examTip": "<p>Show the step that explains your answer.</p>"
     }
@@ -1569,7 +1569,28 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "check",
+            "id": "s9-root-grouping",
+            "prompt": "<p>Write the expression for adding 16 and 9 and then taking the square root. What number does it equal?</p>",
+            "field": {
+              "key": "answer",
+              "type": "number",
+              "label": "Result",
+              "expected": "5"
+            },
+            "hint": "<p>Putting the addition inside the radical means the sum is worked out first.</p>",
+            "solution": "<p>\\(\\sqrt{16+9}=\\sqrt{25}=5\\). Root first would instead give \\(\\sqrt{16}+9=13\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ae.03"
         ]
       }
     ],
@@ -1658,6 +1679,14 @@
           "<p>\\(5x^3+5\\)</p>",
           "<p><strong>(b)</strong> \\(5\\times2^3+5=45\\).</p>",
           "<p>\\(45\\)</p>"
+        ]
+      },
+      {
+        "title": "Compare two orders involving a square root",
+        "question": "<p>Using \\(x\\) and \\(y\\), write one expression for the square root of \\(x\\) plus \\(y\\), with the root taken first. Write another for the square root of their sum. Compare them at \\(x=9,y=7\\).</p>",
+        "solution": [
+          "<p>Root first gives \\(\\sqrt{x}+y\\). The radical bar covers \\(x\\) only, so the result is \\(3+7=10\\).</p>",
+          "<p>Add first gives \\(\\sqrt{x+y}\\), with the bar covering the whole sum. The result is \\(\\sqrt{16}=4\\).</p>"
         ]
       }
     ],
@@ -8287,7 +8316,16 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Sp.04"
         ]
       }
     ],
@@ -8352,6 +8390,14 @@
           "<p>\\(\\frac{39}{112}\\)</p>",
           "<p><strong>(b)</strong> Keep the same success rule, count all trials and compare the observed proportion with \\(\\frac{5}{14}\\).</p>",
           "<p>With many trials the observed proportion is typically more stable.</p>"
+        ]
+      },
+      {
+        "title": "Use random digits to test a 30 percent model",
+        "question": "<p>Predict a hit count for 20 and 100 independent trials with hit probability 30 percent. Write digits 0–9 on ten equally sized slips. Let 0, 1 and 2 be hits; replace the slip and mix after each draw.</p><p>Make a tally in the first 20 trials and continue to 100. Record your own hits and misses. Compare observed proportions with 30 percent and suggest how a biased draw could distort the result.</p>",
+        "solution": [
+          "<p>The expected counts are 6 and 30. For example, 5 hits in 20 gives 25 percent; 31 in 100 gives 31 percent. These are example readings rather than target tallies.</p>",
+          "<p>Replacing the slip keeps the same probability. Using slips of visibly different sizes or leaving one out can break equally likely selection. Repeat with a better mixing method if the procedure seems biased.</p>"
         ]
       }
     ],
@@ -10238,7 +10284,28 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "s9-two-quantity-model",
+            "prompt": "<p>A session has 47 minutes. An audio clip takes 5 minutes and a practical demonstration takes 6 minutes. Write a two-variable equation, explain the coefficients, then find the clip count if there are two demonstrations.</p>",
+            "field": {
+              "key": "answer",
+              "type": "number",
+              "label": "Result",
+              "expected": "7"
+            },
+            "hint": "<p>After accounting for both demonstrations, share the remaining minutes into 5-minute slots.</p>",
+            "solution": "<p>If \\(c\\) is clips and \\(d\\) is demonstrations, \\(5c+6d=47\\). Each coefficient is minutes per item. With \\(d=2\\), \\(5c=35\\) so \\(c=7\\).</p>"
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ae.05"
         ]
       }
     ],
@@ -10307,6 +10374,14 @@
           "<p>\\(25\\)</p>",
           "<p><strong>(b)</strong> The coefficient of x gives the change per cycle.</p>",
           "<p>\\(y=10x+5\\)</p>"
+        ]
+      },
+      {
+        "title": "Represent two quantities that share a total",
+        "question": "<p>A club programmes \\(x\\) documentaries of 4 minutes and \\(y\\) reviews of 7 minutes in 53 minutes. Write an equation. How many documentaries fit if there are three reviews and no gaps?</p>",
+        "solution": [
+          "<p>The total is \\(4x+7y=53\\). The coefficient 4 is minutes per documentary; 7 is minutes per review. The right side is the available time.</p>",
+          "<p>Three reviews use \\(7\\times3=21\\) minutes. The 32 minutes left fit \\(32\\div4=8\\) documentaries. Both counts must be whole and non-negative.</p>"
         ]
       }
     ],
@@ -10663,7 +10738,20 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9As.06"
         ]
       }
     ],
@@ -10726,6 +10814,23 @@
           "<p>\\(-1\\)</p>",
           "<p><strong>(b)</strong> The y-intercept is 2. Keep the sign and value of the gradient.</p>",
           "<p>\\(y=-x+2\\)</p>"
+        ]
+      },
+      {
+        "title": "Read a falling line and give both forms",
+        "question": "<p>A straight line passes through \\((-2,5)\\) and \\((4,2)\\). Find its equation in the forms \\(y=mx+c\\) and \\(ax+by=d\\) with integer coefficients.</p>",
+        "solution": [
+          "<p>Moving six units to the right drops the line by three. Its gradient is \\(m=\\frac{-3}{6}=-\\frac12\\).</p>",
+          "<p>Substitute \\((4,2)\\) into \\(y=-\\frac12x+c\\) to get \\(2=-2+c\\) and \\(c=4\\).</p>",
+          "<p>Multiply every term in \\(y=-\\frac12x+4\\) by 2 and collect the variables to get \\(x+2y=8\\). Both forms agree at both points.</p>"
+        ]
+      },
+      {
+        "title": "Recover a different fractional slope from a grid",
+        "question": "<p>On a square grid mark \\((1,6)\\) and \\((7,2)\\), then draw their line. Find its gradient and give its equation in both forms. Check the two original coordinates.</p>",
+        "solution": [
+          "<p>The change in \\(y\\) is \\(-4\\) for a change in \\(x\\) of 6, so \\(m=-\\frac23\\). At \\((1,6)\\), \\(6=-\\frac23+c\\), so \\(c=\\frac{20}{3}\\).</p>",
+          "<p>The two forms are \\(y=-\\frac23x+\\frac{20}{3}\\) and \\(2x+3y=20\\). Check \\(2+18=20\\) and \\(14+6=20\\).</p>"
         ]
       }
     ],
@@ -11036,7 +11141,16 @@
           {
             "kind": "tip",
             "html": "<p>To find how much faster one route is, subtract the two speeds after converting their units.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9As.07"
         ]
       },
       {
@@ -11166,6 +11280,16 @@
           "<p>Material P has density \\(24\\div8=3\\,\\text{g}/\\text{cm}^3\\). Material Q has density \\(30\\div6=5\\,\\text{g}/\\text{cm}^3\\).</p>",
           "<p>Q is denser, so a block of the same mass needs less space. The volumes are \\(60\\div3=20\\,\\text{cm}^3\\) for P and \\(60\\div5=12\\,\\text{cm}^3\\) for Q.</p>",
           "<p>Choose Q. Its block takes up \\(12\\,\\text{cm}^3\\).</p>"
+        ]
+      },
+      {
+        "title": "Compare movement by plotting both sets on one scale",
+        "question": "<p>Plot these readings on the same grid. Join each model train's observations. Which train moves faster? Explain how the graph shows this even though the slower train starts ahead.</p><table><thead><tr><th scope=\"col\">Time in seconds</th><th scope=\"col\">A in metres</th><th scope=\"col\">B in metres</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>1</td><td>0</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>4</td></tr><tr><th scope=\"row\">6</th><td>4</td><td>6</td></tr></tbody></table>",
+        "solution": [
+          "<p>Use time in seconds on the horizontal axis, from 0 to 6 in steps of 2. Use position in metres on the vertical axis, from 0 to 6 in steps of 1. Mark all eight points, label both lines and keep the same two axes.</p>",
+          "<p><img width=\"330\" height=\"228\" src=\"/assets/study/0862/stage-9/curriculum-compare-train-rates.svg\" alt=\"The two trains on one grid: A starts at one metre, B rises twice as fast, and they meet at two seconds and two metres.\"></p>",
+          "<p>Train A gains \\(1\\,\\mathrm{m}\\) in \\(2\\,\\mathrm{s}\\), so its rate is \\(0.5\\,\\mathrm{m/s}\\). Train B gains \\(2\\,\\mathrm{m}\\) in the same time, so its rate is \\(1\\,\\mathrm{m/s}\\).</p>",
+          "<p>The B line has the steeper gradient. Position at the start says where a train is, whereas gradient says how quickly its position changes. Both reach 2 metres at 2 seconds.</p>"
         ]
       }
     ],
@@ -11530,6 +11654,10 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8
           }
         ]
       },
@@ -11599,6 +11727,21 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
           }
         ]
       }
@@ -11690,6 +11833,41 @@
           "<p>\\((-2,-2)\\)</p>",
           "<p><strong>(b)</strong> Translations preserve both side lengths and angles.</p>",
           "<p>A translation 2 units left and 2 units down. The areas are equal.</p>"
+        ]
+      },
+      {
+        "title": "Translate and then turn the whole triangle",
+        "question": "<p>Plot triangle \\(A(1,1),\\quad B(3,1),\\quad C(1,3)\\). Translate every vertex 2 right and 1 down. Then rotate the translated triangle \\(90^\\circ\\) anticlockwise about the origin.</p>",
+        "solution": [
+          "<p>The intermediate image has vertices \\(A^{\\prime}(3,0),\\quad B^{\\prime}(5,0),\\quad C^{\\prime}(3,2)\\). Keep these labels before moving the points again.</p>",
+          "<p>A quarter-turn anticlockwise about the origin changes a coordinate pair \\((x,y)\\) to \\((-y,x)\\). The final vertices are \\(A^{\\prime\\prime}(0,3),\\quad B^{\\prime\\prime}(0,5),\\quad C^{\\prime\\prime}(-2,3)\\).</p>",
+          "<p>Reversing the steps gives \\(A^{\\prime\\prime}(1,0),\\quad B^{\\prime\\prime}(1,2),\\quad C^{\\prime\\prime}(-1,0)\\) instead. The rotation changes the direction of the first move when it comes after the translation. Both final triangles are congruent to the original because neither move changes lengths.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-translate-then-turn.svg\" width=\"330\" height=\"330\" alt=\"Original, intermediate and final triangles after translation then quarter-turn about the origin.\"></p>"
+        ]
+      },
+      {
+        "title": "Work backwards to find the missing movement",
+        "question": "<p>The first move is a translation, and the second a \\(90^\\circ\\) anticlockwise turn about the origin. Find the translation taking \\(A(0,1),\\quad B(2,1),\\quad C(1,3)\\) through these steps to \\(A^{\\prime\\prime}(0,1),\\quad B^{\\prime\\prime}(0,3),\\quad C^{\\prime\\prime}(-2,2)\\). Draw the intermediate triangle.</p>",
+        "solution": [
+          "<p>Reverse the final turn: rotate the image \\(90^\\circ\\) clockwise to locate the intermediate vertices.</p>",
+          "<p>They are \\(A^{\\prime}(1,0),\\quad B^{\\prime}(3,0),\\quad C^{\\prime}(2,2)\\). Each corresponding vertex moved 1 right and 1 down. State that translation and then the given turn. Check all three vertices in the forward order.</p>"
+        ]
+      },
+      {
+        "title": "Identify the mirror from two complete triangles",
+        "question": "<p>Plot A(2, 1), B(4, 1), C(3, 3) and A′(0, 1), B′(−2, 1), C′(−1, 3). The image is a reflection. Draw and label the mirror line and explain how you checked all three pairs.</p>",
+        "solution": [
+          "<p>Each joining segment is horizontal. Its midpoint has x-coordinate 1. Their common perpendicular bisector is \\(x=1\\), so it reflects the entire triangle.</p>",
+          "<p><img width=\"320\" height=\"280\" src=\"/assets/study/0862/stage-9/curriculum-recover-mirror.svg\" alt=\"Three pairs of vertices show a common vertical mirror through x equals 1\"></p>"
+        ]
+      },
+      {
+        "title": "Identify a rotation by centre, angle and turn direction",
+        "question": "<p>Plot A(3, 1), B(5, 1), C(4, 3) and A′(2, 0), B′(2, −2), C′(4, −1). The image is a rotation. Find the centre, angle and direction. Check at least two corresponding vertices.</p>",
+        "solution": [
+          "<p>The perpendicular bisectors of \\(AA'\\) and \\(BB'\\) meet at \\(O(2,1)\\). From O, A is east and A′ is south, so the angle is 90° clockwise.</p>",
+          "<p>For C, the movement from O is two units right and two up. A clockwise quarter turn sends it two right and two down, which ends at \\(C'(4,-1)\\).</p>",
+          "<p><img width=\"320\" height=\"280\" src=\"/assets/study/0862/stage-9/curriculum-recover-quarter-turn.svg\" alt=\"Three pairs of vertices are related by a 90 degree clockwise turn about O at (2, 1)\"></p>"
         ]
       }
     ],
@@ -11946,6 +12124,20 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
         ]
       },
@@ -12015,6 +12207,11 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
           }
         ]
       },
@@ -12242,6 +12439,39 @@
           "<p>\\(40\\)</p>",
           "<p><strong>(b)</strong> Perimeter scales by k. Area scales by k squared.</p>",
           "<p>\\(25\\).</p>"
+        ]
+      },
+      {
+        "title": "Enlarge from a centre inside a triangle",
+        "question": "<p>Plot triangle \\(A(2,1),\\quad B(6,1),\\quad C(2,5)\\). Use scale factor 2 and centre O at (3, 2).</p>",
+        "solution": [
+          "<p>For each vertex, double its displacement from the centre along its own ray. For example, \\(A\\) is one left and one down from \\(O\\), so \\(A'\\) is two left and two down.</p>",
+          "<p>This gives \\(A^{\\prime}(1,0),\\quad B^{\\prime}(9,0),\\quad C^{\\prime}(1,8)\\). Keep the centre fixed and join the new points in the matching order.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-enlarge-inside.svg\" width=\"330\" height=\"330\" alt=\"Scale-factor-two enlargement from a point inside ABC.\"></p>"
+        ]
+      },
+      {
+        "title": "Enlarge from a centre on an edge of the triangle",
+        "question": "<p>Use the same original triangle \\(A(2,1),\\quad B(6,1),\\quad C(2,5)\\). Draw the enlargement of scale factor 2 about (4, 1), a centre on an edge of the triangle.</p>",
+        "solution": [
+          "<p>The displacements from (4, 1) double along their rays, giving \\(A^{\\prime}(0,1),\\quad B^{\\prime}(8,1),\\quad C^{\\prime}(0,9)\\). Check that the horizontal edge has length 8 after enlargement.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-enlarge-on.svg\" width=\"330\" height=\"330\" alt=\"Scale-factor-two enlargement from a point on an edge of triangle ABC.\"></p>"
+        ]
+      },
+      {
+        "title": "Enlarge from a centre outside the triangle",
+        "question": "<p>Use the same original triangle \\(A(2,1),\\quad B(6,1),\\quad C(2,5)\\). Draw the enlargement of scale factor 2 about (0, 0), a centre outside the triangle.</p>",
+        "solution": [
+          "<p>The displacements from (0, 0) double along their rays, giving \\(A^{\\prime}(4,2),\\quad B^{\\prime}(12,2),\\quad C^{\\prime}(4,10)\\). Check that the horizontal edge has length 8 after enlargement.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-enlarge-outside.svg\" width=\"330\" height=\"330\" alt=\"Scale-factor-two enlargement from a point outside triangle ABC.\"></p>"
+        ]
+      },
+      {
+        "title": "Find the centre as well as the scale factor",
+        "question": "<p>Draw triangle \\(A(1,1),\\quad B(5,1),\\quad C(1,5)\\) and its enlargement \\(A^{\\prime}(0,0),\\quad B^{\\prime}(8,0),\\quad C^{\\prime}(0,8)\\). Identify the centre and scale factor.</p>",
+        "solution": [
+          "<p>Extend the lines through two pairs of corresponding vertices. \\(AA'\\) lies on \\(y=x\\) and \\(BB'\\) lies on \\(x+3y=8\\), so the lines meet at \\((2,2)\\). Check that \\(CC'\\) passes through it too.</p>",
+          "<p>The image's horizontal side is 8 units long and the original's is 4 units, so the scale factor is 2. The centre is inside the original triangle.</p>"
         ]
       }
     ],
@@ -12660,7 +12890,16 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.01"
         ]
       }
     ],
@@ -12723,6 +12962,14 @@
           "<p>\\(\\frac{17}{24}\\)</p>",
           "<p><strong>(b)</strong> A related question could help explain the first pattern. Try both questions on a small group before a full survey.</p>",
           "<p>For example, ask whether music lessons outside school differ between classes.</p>"
+        ]
+      },
+      {
+        "title": "Pilot and revise a measurement investigation",
+        "question": "<p>Predict whether paper drop time depends on paper shape. Make one flat and one loosely crumpled sheet from the same type of paper. Use the same drop height and start signal.</p><p>Pilot three drops of each shape. Record your measured times, any failures and the timing method. Change one source of inconsistency and carry out ten new trials per shape, alternating shapes. Compare the two sets and suggest one follow-up question.</p>",
+        "solution": [
+          "<p>Example improvement: start timing on release rather than on a spoken count. Write down whether any trial touched a surface and agree a replacement rule before the main run.</p>",
+          "<p>Keep the pilot and main results in separate tables. Report your own typical times and spread and explain whether the result supports the prediction. Does changing the drop height change the difference?</p>"
         ]
       }
     ],
@@ -13027,7 +13274,16 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       },
       {
@@ -13103,7 +13359,16 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       },
       {
@@ -13179,7 +13444,16 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       }
     ],
@@ -13264,6 +13538,33 @@
           "<p>\\(180\\)</p>",
           "<p><strong>(b)</strong> A complete pie chart is a full circle.</p>",
           "<p>360°.</p>"
+        ]
+      },
+      {
+        "title": "Construct two views of one table",
+        "question": "<p>On squared paper draw dual bars for Groups A and B, then use the same data to draw compound bars. Label the horizontal categories, start the vertical count scale at zero and give each group a key. Which display makes each group easier to compare?</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Group A</th><th scope=\"col\">Group B</th></tr></thead><tbody><tr><th scope=\"row\">Train</th><td>4</td><td>2</td></tr><tr><th scope=\"row\">Cycle</th><td>7</td><td>3</td></tr><tr><th scope=\"row\">Walk</th><td>2</td><td>6</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Draw equal-width A and B bars next to each other for each category. Use the same vertical scale and the same group colours across all categories. Dual bars make the two individual heights easy to compare.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-dual-9.svg\" width=\"360\" height=\"226\" alt=\"Dual bars for Train, Group A 4 and Group B 2, Cycle, Group A 7 and Group B 3, Walk, Group A 2 and Group B 6\"></p>",
+          "<p>For the compound display, begin the B segment at the top of A. The full heights must be 6, 10, 8. Use the key to check both components and compare the totals.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-compound-9.svg\" width=\"360\" height=\"226\" alt=\"Compound bars for Train, Group A 4 and Group B 2, Cycle, Group A 7 and Group B 3, Walk, Group A 2 and Group B 6\"></p>"
+        ]
+      },
+      {
+        "title": "Construct a whole from category counts",
+        "question": "<p>Draw and label a pie chart for these counts. Include a key, calculate all sectors and explain what the full circle represents.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Train</th><td>6</td></tr><tr><th scope=\"row\">Cycle</th><td>10</td></tr><tr><th scope=\"row\">Walk</th><td>8</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The full circle represents 24 observations. Each observation represents 15°. The three angles are 90°, 150°, 120°; add them to check they make 360°.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-pie-9.svg\" width=\"360\" height=\"226\" alt=\"Pie chart with Train sector 90 degrees, Cycle sector 150 degrees, Walk sector 120 degrees\"></p>"
+        ]
+      },
+      {
+        "title": "Organise individual replies in three tables",
+        "question": "<p>Each entry records one learner’s club choice: Both, Both, Only Art, Only Art, Only Art, Neither, Only Music, Only Music, Both, Both, Only Art, Only Art, Only Art, Neither, Only Music.</p><p>Make a tally chart and count the frequency in each of the four groups. Then make a two-way table with Art yes/no as its rows and Music yes/no as its columns. Include all marginal totals.</p>",
+        "solution": [
+          "<p>Read each entry once. Use four separate tally rows. A fifth mark crosses the first four.</p><table><caption>Frequency by exact choice</caption><thead><tr><th scope=\"col\">Choice</th><th scope=\"col\">Tally in groups of five</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Art only</th><td>||||/ |</td><td>6</td></tr><tr><th scope=\"row\">Music only</th><td>|||</td><td>3</td></tr><tr><th scope=\"row\">Both</th><td>||||</td><td>4</td></tr><tr><th scope=\"row\">Neither</th><td>||</td><td>2</td></tr></tbody></table>",
+          "<p>Both belongs in the Yes–Yes cell. Neither belongs in No–No. Add across rows and down columns.</p><table><caption>Counts for the two choices</caption><thead><tr><th scope=\"col\">Art</th><th scope=\"col\">Music: yes</th><th scope=\"col\">Music: no</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Yes</th><td>4</td><td>6</td><td>10</td></tr><tr><th scope=\"row\">No</th><td>3</td><td>2</td><td>5</td></tr><tr><th scope=\"row\">Total</th><td>7</td><td>8</td><td>15</td></tr></tbody></table>",
+          "<p>Check that all four combinations account for 15 learners and both sets of marginal totals give that same result.</p>"
         ]
       }
     ],
@@ -13520,7 +13821,16 @@
           {
             "kind": "tip",
             "html": "<p>To decide which interval changed faster, compare change per unit of time. Looking at the two changes alone works only when the intervals are equally long.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       },
       {
@@ -13596,7 +13906,16 @@
           {
             "kind": "tip",
             "html": "<p>If the question asks for a modal class, give the interval for the highest point, rather than just its midpoint.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       },
       {
@@ -13705,7 +14024,16 @@
           {
             "kind": "tip",
             "html": "<p>Use the measured quantities and units when you describe a trend. Name any outlier by its coordinates.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       },
       {
@@ -13774,7 +14102,40 @@
           {
             "kind": "tip",
             "html": "<p>To find a median, read the values in order for one group at a time. For an even count, average the two middle values.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 13,
+            "tryFirst": true
           }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
+        ]
+      },
+      {
+        "id": "infographics",
+        "title": "How do I make a small infographic readers can check?",
+        "label": "Infographics",
+        "minutes": 6,
+        "level": "core",
+        "intro": "<p>Use a short title, categories, a clear key and the actual counts. A picture helps when its symbol sizes and values follow the same rule for every group.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 12,
+            "tryFirst": true
+          }
+        ],
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9Ss.03"
         ]
       }
     ],
@@ -13854,6 +14215,58 @@
           "<p>Read Group A from the stem outwards in each row: 42, 45, 49, 51, 57. Its middle score is 49.</p>",
           "<p>Read Group B in the same way: 41, 48, 50, 53, 55. Its middle score is 50.</p>",
           "<p>Group B has the higher median by 1 point. The highest individual score is in Group A, so that observation alone would give a different comparison.</p>"
+        ]
+      },
+      {
+        "title": "Build the frequency polygon from midpoints",
+        "question": "<p>Draw a frequency polygon for the grouped journey times. Show the class midpoints you used, label the two axes and connect the plotted points.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Journey time in min</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\">0 ≤ t &lt; 10</th><td>3</td></tr><tr><th scope=\"row\">10 ≤ t &lt; 20</th><td>6</td></tr><tr><th scope=\"row\">20 ≤ t &lt; 30</th><td>4</td></tr><tr><th scope=\"row\">30 ≤ t &lt; 40</th><td>2</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>The class midpoints are 5, 15, 25 and 35 minutes. The y-coordinates are the original class frequencies 3, 6, 4 and 2.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-journey-frequency-polygon.svg\" width=\"360\" height=\"226\" alt=\"Frequency against Journey time in min, plotted points [(5, 3), (15, 6), (25, 4), (35, 2)].\"></p>",
+          "<p>Check that each horizontal position is halfway between the class boundaries. Join successive points with straight line segments and avoid adding unrecorded classes.</p>"
+        ]
+      },
+      {
+        "title": "Organise every value into stems and leaves",
+        "question": "<p>Group A: 19, 24, 24, 27, 31, 36. Group B: 16, 23, 24, 28, 29, 30, 36. Draw a back-to-back stem-and-leaf diagram. Include a key for each side.</p>",
+        "solution": [
+          "<p>Use the same stems on both sides. Put Group A on the left; its leaves increase away from the stem. Put Group B on the right; its leaves increase towards the right. Keep repeated leaves.</p>",
+          "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Group A</th><th scope=\"col\">Stem</th><th scope=\"col\">Group B</th></tr></thead><tbody><tr><th scope=\"row\">9</th><td>1</td><td>6</td></tr><tr><th scope=\"row\">7 4 4</th><td>2</td><td>3 4 8 9</td></tr><tr><th scope=\"row\">6 1</th><td>3</td><td>0 6</td></tr></tbody></table></div>",
+          "<p>Group A key: 4 | 2 means 24. Group B key: 2 | 4 also means 24.</p>",
+          "<p>Count 6 left leaves and 7 right leaves. The leaves keep the original data values, so you can read each group's spread directly.</p>"
+        ]
+      },
+      {
+        "title": "Plot the measurements as pairs",
+        "question": "<p>Draw a scatter graph for the observations. Use the first measurement on the horizontal axis. Do not join the points. Describe the overall relationship without claiming it is a cause.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Practice sessions</th><th scope=\"col\">Tasks solved</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>3</td></tr><tr><th scope=\"row\">2</th><td>4</td></tr><tr><th scope=\"row\">3</th><td>7</td></tr><tr><th scope=\"row\">4</th><td>6</td></tr><tr><th scope=\"row\">5</th><td>9</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Each row produces one point. Keep its two measurements paired and label the axes separately.</p>",
+          "<p><img src=\"/assets/study/0862/stage-9/curriculum-paired-scatter-9.svg\" width=\"360\" height=\"226\" alt=\"Tasks solved against Practice sessions, plotted points [(1, 3), (2, 4), (3, 7), (4, 6), (5, 9)].\"></p>",
+          "<p>The overall association is positive, with several points away from a straight pattern. Check that there is a point for every row.</p>"
+        ]
+      },
+      {
+        "title": "Draw a line graph with uneven measurement intervals",
+        "question": "<p>For a spring, loads 0, 2, 3 and 6 N give lengths 10, 12, 13 and 16 cm. Use load as the horizontal axis, plot the readings then explain whether the change in length per newton is steady.</p>",
+        "solution": [
+          "<p>Give each newton the same horizontal width. The gap from 3 to 6 N should be three times the gap from 2 to 3 N.</p><p><img src=\"/assets/study/0862/stage-9/curriculum-spring-line-9.svg\" width=\"326\" height=\"216\" alt=\"Spring length against load is a straight line from 10 centimetres at zero load to 16 centimetres at 6 newtons\"></p>",
+          "<p>Each additional newton adds 1 cm, so the slopes between all plotted points agree.</p>"
+        ]
+      },
+      {
+        "title": "Make a clear infographic for the library",
+        "question": "<p>A pupil council wants to show which books to order. Use the data to make a small infographic suitable for a notice board. Give it a clear title, a labelled key and the actual number of votes in each category. Keep all full symbols the same size.</p><table><caption>Pupil votes</caption><thead><tr><th scope=\"col\">Book category</th><th scope=\"col\">Votes</th></tr></thead><tbody><tr><th scope=\"row\">Comics</th><td>12</td></tr><tr><th scope=\"row\">Mysteries</th><td>9</td></tr><tr><th scope=\"row\">Sport</th><td>6</td></tr></tbody></table>",
+        "solution": [
+          "<p>Use one full circle to stand for 6 votes. Write the count beside each row so the reader can check the picture against the table.</p><p><img src=\"/assets/study/0862/stage-9/curriculum-library-infographic-9.svg\" width=\"326\" height=\"201\" alt=\"Library survey infographic with Comics: 12, Mysteries: 9, Sport: 6. Each large circle represents 6 votes\"></p>",
+          "<p>Check that your title says who the data are about. A half-symbol has half the value of a full one, and the largest total should have the most filled symbols.</p>"
+        ]
+      },
+      {
+        "title": "Make a single stem-and-leaf diagram before comparing groups",
+        "question": "<p>The distances in a paper-plane trial, in centimetres, were 43, 38, 52, 41, 35, 49, 56 and 63. Draw a stem-and-leaf diagram, order the leaves and provide a key with units.</p>",
+        "solution": [
+          "<p>Group the distances by their tens digit. Write the units as leaves and sort those leaves in ascending order.</p><table><caption>Flight distances</caption><thead><tr><th scope=\"col\">Stem</th><th scope=\"col\">Leaves</th></tr></thead><tbody><tr><th scope=\"row\">3</th><td>5 8</td></tr><tr><th scope=\"row\">4</th><td>1 3 9</td></tr><tr><th scope=\"row\">5</th><td>2 6</td></tr><tr><th scope=\"row\">6</th><td>3</td></tr></tbody></table>",
+          "<p><strong>Key:</strong> 4 | 1 represents 41 cm. Count eight leaves, one for each flight.</p>"
         ]
       }
     ],
