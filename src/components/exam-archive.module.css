@@ -263,6 +263,14 @@
   overflow-wrap: anywhere;
 }
 
+.screen,
+.questions,
+.questionPanel,
+.questionCard,
+.solutionBody {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .questions :global(.katex-display),
 .questionPanel :global(.katex-display) {
   overflow-x: auto;
@@ -322,7 +330,8 @@
 }
 
 .asset {
-  max-width: max-content;
+  width: fit-content;
+  max-width: 100%;
   margin: var(--sp-3) 0;
 }
 
@@ -330,6 +339,41 @@
   display: block;
   max-width: min(100%, 40rem);
   height: auto;
+}
+
+.pdfExcerpt {
+  max-width: min(100%, 40rem);
+}
+
+.markedAsset {
+  position: relative;
+  width: max-content;
+  max-width: min(100%, 40rem);
+}
+
+.pdfClip {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  background: white;
+}
+
+.pdfClip canvas,
+.pdfTextLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pdfTextLayer {
+  fill: transparent;
+  font-family: sans-serif;
+  user-select: text;
+}
+
+.pdfTextLayer text::selection {
+  background: rgba(74, 130, 205, .35);
 }
 
 .findUser label {

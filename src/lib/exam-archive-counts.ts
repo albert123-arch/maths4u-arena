@@ -50,8 +50,8 @@ async function readCounts() {
       } } } },
     }),
     client.examArchivePaper.findMany({
-      where: { syllabus: { in: [...examArchiveSyllabuses] }, questions: { some: {} } },
-      select: { ...paperFields, questions: { select: { number: true, question: { select: { marks: true, syllabus: true } } } } },
+      where: { syllabus: { in: [...examArchiveSyllabuses] }, OR: [{ questions: { some: {} } }, { documents: { some: { kind: "question" } } }] },
+      select: { ...paperFields, documents: { select: { kind: true } }, questions: { select: { number: true, question: { select: { marks: true, syllabus: true } } } } },
       orderBy: [{ year: "desc" }, { session: "asc" }, { paperCode: "asc" }],
     }),
   ]);
@@ -79,7 +79,7 @@ async function readCounts() {
   }
   return { examByTopic, examByLesson, originalByLesson, papers: papers.flatMap(paper => {
     const questions = paper.questions.filter(row => row.question.syllabus === paper.syllabus);
-    return questions.length ? [archivePaperSummary(paper, questions)] : [];
+    return questions.length || paper.documents.some(row => row.kind === "question") ? [archivePaperSummary(paper, questions)] : [];
   }) };
 }
 

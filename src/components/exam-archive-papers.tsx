@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "./controls";
+import { ExamArchivePdfExcerpt } from "./exam-archive-pdf";
+import type { ArchiveImageTextLayer } from "@/lib/exam-archive-documents";
 import { Empty, Loading, MathContent } from "./ui";
 import { ArchiveLink, countLabel, emptyFilters, programmes, sessionLabel, sessionSort, sortLabel, Status, useArchive,
   type Navigate, type Paper, type Question, type Shared, type Support, type View } from "./exam-archive-navigation";
@@ -42,7 +44,7 @@ export function PastPapers({ overview, view, navigate, revision }: Shared) {
           <ArchiveLink view={view} next={{ syllabus: programme.code, year, session, paperId: paper.id, questionId: "" }}
             save={{ syllabus: programme.code, year, session, paperId: paper.id }} navigate={navigate} className={styles.row}>
             <strong>Question Paper {paper.paperCode}</strong>
-            <span>{countLabel(paper.questionCount, "question")}{paper.marks === null ? "" : " · " + countLabel(paper.marks, "mark")}</span>
+            <span>{paper.questionCount ? countLabel(paper.questionCount, "question") : "Question paper"}{paper.marks === null ? "" : " · " + countLabel(paper.marks, "mark")}</span>
           </ArchiveLink>
         </li>)}
       </ul>
@@ -70,8 +72,11 @@ function PaperDetail({ paperId, view, navigate, revision }: { paperId: string; v
     return <QuestionPanel key={view.questionId} view={view} navigate={navigate} revision={revision} />;
   }
   return <>
-    <ExamArchiveQuestionList questions={cards} view={view} navigate={navigate} revision={revision} jumpToQuestions />
-    {paper.officialUrl && <p className={styles.official}>
+    {cards.length > 0 && <ExamArchiveQuestionList questions={cards} view={view} navigate={navigate} revision={revision} jumpToQuestions />}
+    {paper.paperPdf ? <p className={styles.official}>
+      <a href={`/api/exam-archive/papers/${encodeURIComponent(paperId)}/pdf/question`} rel="noreferrer" target="_blank">Question paper PDF</a>
+      {paper.markSchemePdf && <>{" · "}<a href={`/api/exam-archive/papers/${encodeURIComponent(paperId)}/pdf/mark-scheme`} rel="noreferrer" target="_blank">Full mark scheme</a></>}
+    </p> : paper.officialUrl && <p className={styles.official}>
       <a href={paper.officialUrl} rel="noreferrer" target="_blank">Official question paper ↗</a>
     </p>}
   </>;
@@ -118,8 +123,8 @@ function ExamArchiveQuestionCard({ question, view, navigate, revision, showTopic
     : question.sourceReference?.replace(/ · Question [^·]+$/, "");
   const number = selectedPaper?.number ?? question.number;
   const anchor = questionAnchor(question.id);
-  const hasPrompt = question.statementHtml || question.parts.length > 0;
-  const hasSupport = question.support.solution || question.support.markScheme || question.legacyMarkSchemes.length > 0;
+  const hasPrompt = question.statementExcerpt || question.statementHtml || question.parts.length > 0;
+  const hasSupport = question.support.solution || question.support.markScheme || question.markSchemeExcerpt || question.legacyMarkSchemes.length > 0;
   return <article id={anchor} className={"card " + styles.questionCard} aria-labelledby={anchor + "-title"}>
     <header className={styles.questionHeader}>
       <div>
@@ -128,7 +133,9 @@ function ExamArchiveQuestionCard({ question, view, navigate, revision, showTopic
       </div>
       {question.marks !== null && <span className={styles.meta}>{countLabel(question.marks, "mark")}</span>}
     </header>
-    {question.statementHtml && <MathContent html={question.statementHtml} />}
+    {question.statementExcerpt ? <ExamArchivePdfExcerpt source={question.statementExcerpt} label="Question from the source paper"
+      fallback={question.statementHtml ? <MathContent html={question.statementHtml} /> : undefined} /> :
+      question.statementHtml && <MathContent html={question.statementHtml} />}
     {!hasPrompt && <p>This question is available in the source paper.</p>}
     <ArchiveAssets assets={[...question.assets, ...question.legacyImages]} />
     {question.parts.map((part, index) => <section key={part.label + index} className={styles.part}>
@@ -153,10 +160,19 @@ function ExamArchiveQuestionCard({ question, view, navigate, revision, showTopic
   </article>;
 }
 
-function ArchiveAssets({ assets }: { assets: { href: string; caption: string }[] }) {
+type ArchiveAsset = { href: string; caption: string; textLayer?: ArchiveImageTextLayer };
+
+function ArchiveAssets({ assets }: { assets: ArchiveAsset[] }) {
   const unique = [...new Map(assets.map(asset => [asset.href, asset])).values()];
   return <>{unique.map(asset => <figure key={asset.href} className={styles.asset}>
-    <Image src={asset.href} alt={asset.caption} unoptimized width={1000} height={750} referrerPolicy="no-referrer" />
+    {asset.textLayer ? <div className={styles.markedAsset}>
+      <Image src={asset.href} alt={asset.caption} unoptimized width={1000} height={750} referrerPolicy="no-referrer" />
+      <svg viewBox={`0 0 ${asset.textLayer.width} ${asset.textLayer.height}`} preserveAspectRatio="none"
+        className={styles.pdfTextLayer} aria-label="Recognised text from the mark scheme">
+        {asset.textLayer.lines.map((line, index) => <text key={index} x={line.x} y={line.y} fontSize={line.size}
+          textLength={line.width} lengthAdjust="spacingAndGlyphs">{line.text}</text>)}
+      </svg>
+    </div> : <Image src={asset.href} alt={asset.caption} unoptimized width={1000} height={750} referrerPolicy="no-referrer" />}
     {asset.caption && <figcaption>{asset.caption}</figcaption>}
   </figure>)}</>;
 }
@@ -165,9 +181,9 @@ function SolutionPanel({ question, revision, elementId }: { question: Question; 
   const [expanded, setExpanded] = useState(false);
   const resourcePath = "/questions/" + encodeURIComponent(question.id);
   const solution = useArchive<Support>(expanded && question.support.solution ? resourcePath + "/solution" : null, revision);
-  const marking = useArchive<Support>(expanded && question.support.markScheme ? resourcePath + "/mark-scheme" : null, revision);
+  const marking = useArchive<Support>(expanded && !question.markSchemeExcerpt && question.support.markScheme ? resourcePath + "/mark-scheme" : null, revision);
   const legacyImages = question.legacyMarkSchemes.filter(asset => !/\.pdf$/i.test(asset.href));
-  const hasMarking = question.support.markScheme || question.legacyMarkSchemes.length > 0;
+  const hasMarking = question.markSchemeExcerpt || question.support.markScheme || question.legacyMarkSchemes.length > 0;
   return <div>
     <Button type="button" className={styles.solutionToggle} aria-expanded={expanded} aria-controls={elementId}
       onClick={() => setExpanded(value => !value)}>Solution</Button>
@@ -176,9 +192,11 @@ function SolutionPanel({ question, revision, elementId }: { question: Question; 
         {question.support.solution && <SupportContent result={solution} />}
         {hasMarking && <section>
           <h4>Mark scheme</h4>
-          {question.support.markScheme && <SupportContent result={marking} additionalAssets={legacyImages} />}
-          {!question.support.markScheme && <ArchiveAssets assets={legacyImages} />}
-          {legacyImages.length < question.legacyMarkSchemes.length && <p>PDF mark scheme preview unavailable.</p>}
+          {question.markSchemeExcerpt ? <ExamArchivePdfExcerpt source={question.markSchemeExcerpt} label="Mark scheme from the source paper"
+            fallback={legacyImages.length > 0 ? <ArchiveAssets assets={legacyImages} /> : undefined} /> : <>
+            {question.support.markScheme ? <SupportContent result={marking} additionalAssets={legacyImages} /> : <ArchiveAssets assets={legacyImages} />}
+            {legacyImages.length < question.legacyMarkSchemes.length && <p>PDF mark scheme preview unavailable.</p>}
+          </>}
         </section>}
       </>}
     </div>
@@ -186,7 +204,7 @@ function SolutionPanel({ question, revision, elementId }: { question: Question; 
 }
 
 function SupportContent({ result, additionalAssets = [] }: {
-  result: ReturnType<typeof useArchive<Support>>; additionalAssets?: Support["assets"];
+  result: ReturnType<typeof useArchive<Support>>; additionalAssets?: ArchiveAsset[];
 }) {
   return <>
     {result?.error ? <Status error={result.error} /> : !result?.value ? <Loading /> :

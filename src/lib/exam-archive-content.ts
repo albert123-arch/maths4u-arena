@@ -9,6 +9,7 @@ import { privateStorageRoot } from "./storage-config";
 import { verifyBankSvg } from "./bank-svg.mjs";
 import { type ExamArchiveAccess, examArchiveHeaders, examArchiveId, logExamArchiveAccess } from "./exam-archive-access";
 import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exam-archive";
+import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
 
 const diagramTypes = ["image/png", "image/jpeg", "image/svg+xml"] as const;
 type DiagramMime = (typeof diagramTypes)[number];
@@ -94,6 +95,10 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
     return [{ label, marks: part.maxPoints, html, options }];
   }) ?? [];
   const internalStatement = archiveHtml(internal?.statementHtml);
+  const paperIds = papers.map(paper => paper.id);
+  const statementExcerpt = archivePdfExcerpt(internal?.statementExcerpt, "question", paperIds);
+  const markSchemeExcerpt = archivePdfExcerpt(internal?.markSchemeExcerpt, "mark-scheme", paperIds);
+  const layers = archiveImageTextLayers(internal?.markSchemeExcerpt);
   const statementHtml = internalStatement || archiveHtml(text?.statement) || null;
   const roles = allowedAssetRoles(rights);
   const assets = (version?.assets ?? []).filter(asset => roles.some(role => role === asset.role));
@@ -101,10 +106,11 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   const hasVerifiedMarkScheme = (value: { markSchemeStatus?: string; markSchemeText?: string | null } | undefined) =>
     value?.markSchemeStatus === "VERIFIED" && !!value.markSchemeText?.trim();
   return {
-    ...summary, hasContent: !!(statementHtml || parts.length), topics, papers, statementHtml, parts: internalStatement ? [] : parts,
+    ...summary, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
+    statementExcerpt, markSchemeExcerpt, parts: internalStatement || statementExcerpt ? [] : parts,
     assets: archiveAssetLinks(question.id, assets.filter(asset => asset.role === "STATEMENT")),
     legacyImages: archiveLegacyAssetLinks(internal?.images, "diagram"),
-    legacyMarkSchemes: archiveLegacyAssetLinks(internal?.markSchemes, "mark-scheme"),
+    legacyMarkSchemes: archiveLegacyAssetLinks(internal?.markSchemes, "mark-scheme").map(image => ({ ...image, textLayer: layers.get(image.href) })),
     sourceLinks: internal ? archiveLegacySourceLinks(question.sources) : [],
     teacherNotesHtml: access.admin ? archiveHtml(text?.teacherNote) || null : null,
     support: {

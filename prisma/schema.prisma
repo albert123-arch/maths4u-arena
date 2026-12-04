@@ -1245,8 +1245,22 @@ model ExamArchivePaper {
   officialUrl   String? @db.VarChar(500)
   markSchemeUrl String? @db.VarChar(500)
   questions     ExamArchivePaperQuestion[]
+  documents     ExamArchivePaperDocument[]
 
   @@unique([syllabus, year, session, paperCode], map: "ExamArchivePaper_identity")
+}
+
+/// Original paper PDFs are read only through the restricted archive routes.
+model ExamArchivePaperDocument {
+  paperId   String
+  kind      String @db.VarChar(16)
+  name      String @db.VarChar(100)
+  sha256    String @db.Char(64)
+  size      Int
+  bytes     Bytes  @db.LongBlob
+  paper     ExamArchivePaper @relation(fields: [paperId], references: [id], onDelete: Restrict)
+
+  @@id([paperId, kind])
 }
 
 model ExamArchiveQuestion {
@@ -1279,6 +1293,8 @@ model ExamArchiveInternalContent {
   images         Json
   solutionImages Json
   markSchemes    Json
+  statementExcerpt Json?
+  markSchemeExcerpt Json?
   question       ExamArchiveQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
 }
 

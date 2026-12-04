@@ -6,6 +6,7 @@ import {
 } from "@/lib/exam-archive-access";
 import { examArchiveOverview, examArchivePaper, examArchiveTopic } from "@/lib/exam-archive";
 import { examArchiveAsset, examArchiveQuestion, examArchiveQuestionCards, examArchiveSupport } from "@/lib/exam-archive-content";
+import { examArchivePdf } from "@/lib/exam-archive-documents";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,6 +58,7 @@ async function dispatch(request: Request, context: { params: Promise<{ archive?:
         const paper = await examArchivePaper(access, id);
         return respond(request, includeCards ? { ...paper, cards: await examArchiveQuestionCards(access, paper.questions) } : paper);
       }
+      if (collection === "papers" && parts.length === 4 && subroute === "pdf") return await examArchivePdf(access, id, asset, request);
       if (collection === "questions") {
         if (parts.length === 2) return respond(request, await examArchiveQuestion(access, id));
         if (parts.length === 3 && (subroute === "solution" || subroute === "mark-scheme")) {

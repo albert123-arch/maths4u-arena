@@ -188,17 +188,20 @@ export async function examArchivePaper(access: ExamArchiveAccess, rawId: string)
   const id = examArchiveId(rawId);
   const paper = await db().examArchivePaper.findFirst({
     where: { id, syllabus: { in: access.syllabuses } },
-    select: { ...paperSelect, questions: { select: { number: true, question: { select: listedQuestionSelect } } } },
+    select: { ...paperSelect, documents: { select: { kind: true } }, questions: { select: { number: true, question: { select: listedQuestionSelect } } } },
   });
   ensure(paper, 404, "NOT_FOUND");
   const visible = paper.questions
     .filter(row => row.question.syllabus === paper.syllabus)
     .sort((left, right) => paperOrder.compare(left.number, right.number));
-  ensure(visible.length, 404, "NOT_FOUND");
+  const paperPdf = paper.documents.some(row => row.kind === "question");
+  const markSchemePdf = paper.documents.some(row => row.kind === "mark-scheme");
+  ensure(visible.length || paperPdf, 404, "NOT_FOUND");
   await logExamArchiveAccess(access, "PAPER_READ", id);
   return {
     paper: {
       ...archivePaperSummary(paper, visible), officialUrl: officialExamUrl(paper.officialUrl), markSchemeUrl: officialExamUrl(paper.markSchemeUrl),
+      paperPdf, markSchemePdf,
     },
     questions: visible.map(({ number, question }) => questionSummary(access, question, paper, number)),
   };
@@ -316,6 +319,7 @@ export async function lookupExamArchiveQuestionCards(access: ExamArchiveAccess, 
       internalContent: { select: {
         questionId: true, statementHtml: true, images: true, markSchemes: true,
         solutionHtml: true, solutionImages: true,
+        statementExcerpt: true, markSchemeExcerpt: true,
       } },
     },
   });
