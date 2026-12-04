@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { archiveContentRights, officialExamUrl, type ExamArchiveQuestionMetadata } from "../src/lib/exam-archive";
 import { examArchiveGrantScope, examArchiveHeaders, hasExamArchiveAccess } from "../src/lib/exam-archive-access";
-import { archiveImageMatchesType, archiveLegacyAssetLinks, examArchiveFileRange } from "../src/lib/exam-archive-content";
+import { archiveImageMatchesType, archiveLegacyAssetLinks, archiveTypedHtml, archiveVerifiedMarkScheme, examArchiveFileRange } from "../src/lib/exam-archive-content";
 import { inRequestView } from "../src/lib/request-view";
 import type { Actor } from "../src/lib/security";
 
@@ -37,6 +37,23 @@ const entry: ExamArchiveQuestionMetadata = {
 };
 const student = { admin: false, syllabuses: ["9709"] as ("9709")[] };
 const admin = { ...student, admin: true };
+test("typed archive diagrams use scoped URLs and escape figure labels", () => {
+  const marker = "<p>[[diagram:typed-diagram-plate]]</p>";
+  const entry = { id: "typed-diagram-plate", svg: "<svg/>", caption: 'Plate"><script>alert(1)</script>' };
+  const html = archiveTypedHtml("q1", marker + '<img src="https://example.com/scan.png">', [entry]);
+  assert.match(html, /\/api\/exam-archive\/questions\/q1\/assets\/typed-diagram-plate/);
+  assert.match(html, /Plate&quot;&gt;&lt;script&gt;/);
+  assert.doesNotMatch(html, /<script|scan\.png|\[\[diagram:/);
+  assert.equal(archiveTypedHtml("q2", marker, []), marker);
+});
+
+test("official archive schemes use explicitly verified HTML only", () => {
+  const html = "<table><tr><td>B1</td></tr></table>";
+  assert.equal(archiveVerifiedMarkScheme([{ format: "ocr-draft", html }]), null);
+  assert.equal(archiveVerifiedMarkScheme([{ href: "https://maths4u.sbs/uploads/exams/ms.pdf" }, { format: "verified-html", html }]), html);
+  assert.equal(archiveVerifiedMarkScheme([{ format: "verified-html", html: " " }]), null);
+});
+
 const none = { statement: false, solution: false, markScheme: false, assets: false };
 
 test("Archive reference-only entries remain gated for both readers and administrators", () => {
@@ -86,6 +103,8 @@ test("Archive images require a matching type and validated passive SVG", () => {
   const safe = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M 0 0 H 2"/></svg>');
   const raster = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   assert.equal(archiveImageMatchesType(safe, "image/svg+xml"), true);
+  const labelled = Buffer.from('<svg aria-labelledby="diagram-title diagram-description"><title id="diagram-title">Ramp</title><desc id="diagram-description">Angle shown</desc><text font-style="italic">x</text></svg>');
+  assert.equal(archiveImageMatchesType(labelled, "image/svg+xml"), true);
   assert.equal(archiveImageMatchesType(raster, "image/svg+xml"), false);
   assert.equal(archiveImageMatchesType(raster, "image/png"), true);
   assert.equal(archiveImageMatchesType(safe, "image/png"), false);

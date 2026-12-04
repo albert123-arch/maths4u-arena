@@ -1,5 +1,6 @@
 import { lstat, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
+import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client";
 import { db } from "./prisma";
 import { ensure, AppError } from "./errors";
@@ -17,15 +18,59 @@ type ArchiveAssetRole = "STATEMENT" | "SOLUTION" | "MARK_SCHEME";
 type ArchiveRights = Awaited<ReturnType<typeof lookupExamArchiveQuestion>>["rights"];
 
 const fileWhere = { deletedAt: null, mimeType: { in: [...diagramTypes] } } satisfies Prisma.StoredFileWhereInput;
+function archiveAssetHref(questionId: string, assetId: string) {
+  return "/api/exam-archive/questions/" + encodeURIComponent(questionId) + "/assets/" + encodeURIComponent(assetId);
+}
+
 function archiveAssetLinks(questionId: string, assets: { id: string; caption: string }[]) {
   return assets.map(({ id, caption }) => ({
-    href: "/api/exam-archive/questions/" + encodeURIComponent(questionId) + "/assets/" + encodeURIComponent(id),
+    href: archiveAssetHref(questionId, id),
     caption,
   }));
 }
 
 // Source markup is rendered without fetching images or retaining arbitrary links.
 const archiveHtml = (text: string | null | undefined) => renderContent(text ?? "").replace(/<img\b[^>]*>/gi, "");
+const typedDiagramId = /^typed-diagram-[a-z0-9-]{1,64}$/;
+const typedDiagram = z.object({
+  id: z.string().regex(typedDiagramId),
+  caption: z.string().trim().min(1).max(500),
+  svg: z.string().min(1).max(1024 * 1024),
+});
+const typedMarkScheme = z.object({
+  format: z.literal("verified-html"),
+  html: z.string().trim().min(1).max(100_000),
+});
+
+function internalArchiveDiagrams(value: unknown) {
+  return new Map(Array.isArray(value) ? value.flatMap(item => {
+    const parsed = typedDiagram.safeParse(item);
+    return parsed.success ? [[parsed.data.id, parsed.data] as const] : [];
+  }) : []);
+}
+
+export function archiveTypedHtml(questionId: string, text: string | null | undefined, images: unknown) {
+  const html = archiveHtml(text);
+  if (!html.includes("[[diagram:")) return html;
+  const diagrams = internalArchiveDiagrams(images);
+  // Only whole, sanitised marker paragraphs can insert a private asset.
+  return html.replace(/<p>\[\[diagram:(typed-diagram-[a-z0-9-]{1,64})\]\]<\/p>/g, (marker, id: string) => {
+    const diagram = diagrams.get(id);
+    if (!diagram) return marker;
+    const alt = diagram.caption.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    return '<figure><img src="' + archiveAssetHref(questionId, id) + '" alt="' + alt + '" loading="lazy"></figure>';
+  });
+}
+
+export function archiveVerifiedMarkScheme(markSchemes: unknown) {
+  if (!Array.isArray(markSchemes)) return null;
+  for (const value of markSchemes) {
+    const candidate = typedMarkScheme.safeParse(value);
+    if (candidate.success) return candidate.data.html;
+  }
+  return null;
+}
+
 const english = { locale: "en" } as const;
 const localeAsset = { OR: [{ locale: null }, { locale: "en" }] } satisfies Prisma.TaskAssetWhereInput;
 const publishedVersion = (id: string, syllabus: string): Prisma.TaskVersionWhereInput =>
@@ -94,10 +139,11 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
       : partCount > 1 && index < 26 ? "(" + String.fromCharCode(97 + index) + ")" : "";
     return [{ label, marks: part.maxPoints, html, options }];
   }) ?? [];
-  const internalStatement = archiveHtml(internal?.statementHtml);
+  const internalStatement = archiveTypedHtml(question.id, internal?.statementHtml, internal?.images);
+  const typedScheme = archiveVerifiedMarkScheme(internal?.markSchemes);
   const paperIds = papers.map(paper => paper.id);
   const statementExcerpt = archivePdfExcerpt(internal?.statementExcerpt, "question", paperIds);
-  const markSchemeExcerpt = archivePdfExcerpt(internal?.markSchemeExcerpt, "mark-scheme", paperIds);
+  const markSchemeExcerpt = typedScheme ? null : archivePdfExcerpt(internal?.markSchemeExcerpt, "mark-scheme", paperIds);
   const layers = archiveImageTextLayers(internal?.markSchemeExcerpt);
   const statementHtml = internalStatement || archiveHtml(text?.statement) || null;
   const roles = allowedAssetRoles(rights);
@@ -110,13 +156,13 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
     statementExcerpt, markSchemeExcerpt, parts: internalStatement || statementExcerpt ? [] : parts,
     assets: archiveAssetLinks(question.id, assets.filter(asset => asset.role === "STATEMENT")),
     legacyImages: archiveLegacyAssetLinks(internal?.images, "diagram"),
-    legacyMarkSchemes: archiveLegacyAssetLinks(internal?.markSchemes, "mark-scheme").map(image => ({ ...image, textLayer: layers.get(image.href) })),
+    legacyMarkSchemes: typedScheme ? [] : archiveLegacyAssetLinks(internal?.markSchemes, "mark-scheme").map(image => ({ ...image, textLayer: layers.get(image.href) })),
     sourceLinks: internal ? archiveLegacySourceLinks(question.sources) : [],
     teacherNotesHtml: access.admin ? archiveHtml(text?.teacherNote) || null : null,
     support: {
       solution: !!internal?.solutionHtml?.trim() || archiveLegacyAssetLinks(internal?.solutionImages, "diagram").length > 0 ||
         rights.solution && (!!text?.solution?.trim() || hasAsset("SOLUTION")),
-      markScheme: rights.markScheme && (hasVerifiedMarkScheme(text) ||
+      markScheme: !!typedScheme || rights.markScheme && (hasVerifiedMarkScheme(text) ||
         !!version?.parts.some(part => hasVerifiedMarkScheme(part.texts[0])) || hasAsset("MARK_SCHEME")),
     },
   };
@@ -171,6 +217,18 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
       return { html, assets };
     }
   }
+  if (!solution && question.internalContent) {
+    const internal = await db().examArchiveInternalContent.findUnique({
+      where: { questionId: question.id }, select: { images: true, markSchemes: true },
+    });
+    const scheme = archiveVerifiedMarkScheme(internal?.markSchemes);
+    if (scheme) {
+      const html = archiveTypedHtml(question.id, scheme, internal?.images);
+      ensure(html, 404, "NOT_FOUND");
+      await logExamArchiveAccess(access, "MARK_SCHEME_READ", question.id);
+      return { html, assets: [] };
+    }
+  }
   ensure(question.taskVersionId && (solution ? rights.solution : rights.markScheme), 404, "NOT_FOUND");
   const role = solution ? "SOLUTION" : "MARK_SCHEME";
   const version = await db().taskVersion.findFirst({
@@ -223,6 +281,16 @@ export function examArchiveFileRange(header: string | null, size: number) {
 export async function examArchiveAsset(access: ExamArchiveAccess, rawQuestionId: string, rawAssetId: string, request: Request) {
   const { question, rights } = await lookupExamArchiveQuestion(access, rawQuestionId);
   const assetId = examArchiveId(rawAssetId);
+  if (typedDiagramId.test(assetId) && question.internalContent) {
+    const internal = await db().examArchiveInternalContent.findUnique({
+      where: { questionId: question.id }, select: { images: true },
+    });
+    const diagram = internalArchiveDiagrams(internal?.images).get(assetId);
+    ensure(diagram, 404, "NOT_FOUND");
+    const bytes = Buffer.from(diagram.svg);
+    ensure(archiveImageMatchesType(bytes, "image/svg+xml"), 404, "NOT_FOUND");
+    return archiveAssetResponse(access, assetId, bytes, "image/svg+xml", request);
+  }
   const roles = allowedAssetRoles(rights);
   ensure(question.taskVersionId && roles.length, 404, "NOT_FOUND");
   const asset = await db().taskAsset.findFirst({
@@ -244,10 +312,15 @@ export async function examArchiveAsset(access: ExamArchiveAccess, rawQuestionId:
     } catch { return null; }
   })();
   ensure(bytes && bytes.length === size && digest(bytes) === sha256 && archiveImageMatchesType(bytes, mimeType), 404, "NOT_FOUND");
+  return archiveAssetResponse(access, assetId, bytes, mimeType as DiagramMime, request);
+}
+
+async function archiveAssetResponse(access: ExamArchiveAccess, assetId: string, bytes: Buffer, mimeType: DiagramMime, request: Request) {
+  const size = bytes.length;
   const range = request.headers.get("range");
   const headers = {
     ...examArchiveHeaders,
-    "Content-Type": mimeType as DiagramMime,
+    "Content-Type": mimeType,
     "Content-Disposition": "inline",
     "Content-Security-Policy": "sandbox; default-src 'none'",
     "Cross-Origin-Resource-Policy": "same-origin",

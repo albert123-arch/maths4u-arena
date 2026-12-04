@@ -76,7 +76,7 @@ function PaperDetail({ paperId, view, navigate, revision }: { paperId: string; v
     {paper.paperPdf ? <p className={styles.official}>
       <a href={`/api/exam-archive/papers/${encodeURIComponent(paperId)}/pdf/question`} rel="noreferrer" target="_blank">Question paper PDF</a>
       {paper.markSchemePdf && <>{" · "}<a href={`/api/exam-archive/papers/${encodeURIComponent(paperId)}/pdf/mark-scheme`} rel="noreferrer" target="_blank">Full mark scheme</a></>}
-    </p> : paper.officialUrl && <p className={styles.official}>
+    </p> : paper.officialUrl && (!cards.length || cards.some(card => !card.statementHtml || card.statementExcerpt)) && <p className={styles.official}>
       <a href={paper.officialUrl} rel="noreferrer" target="_blank">Official question paper ↗</a>
     </p>}
   </>;
