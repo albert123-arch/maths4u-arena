@@ -208,9 +208,9 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
   const solution = kind === "solution";
   if (solution && question.internalContent) {
     const internal = await db().examArchiveInternalContent.findUnique({
-      where: { questionId: question.id }, select: { solutionHtml: true, solutionImages: true },
+      where: { questionId: question.id }, select: { solutionHtml: true, solutionImages: true, images: true },
     });
-    const html = archiveHtml(internal?.solutionHtml);
+    const html = archiveTypedHtml(question.id, internal?.solutionHtml, internal?.images);
     const assets = archiveLegacyAssetLinks(internal?.solutionImages, "diagram");
     if (html || assets.length) {
       await logExamArchiveAccess(access, "SOLUTION_READ", question.id);
