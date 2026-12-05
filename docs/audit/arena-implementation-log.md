@@ -218,3 +218,7 @@ Commit subject: Rebuild FP1 Rational functions teaching from owner review v2. [D
 Final Rational v2 verification: 43 unit/regression tests and the rollback-only reset integration passed; Node 22 Webpack/TypeScript/lint passed; 62-task HTTP checks, all 92 browser forms at 1280/375 px, ten final one-page A4s, 390 px light/dark and 40 final layout checks passed. All 92 worked-solution endpoints render cleanly. Regeneration is byte-identical; all 182 SVG references are valid; final 21-table snapshots and source files are unchanged. No publication performed.
 
 Rational v2 final figure follow-up: corrected the three active plots in mixed question 10.5 by row/column, omitting an empty source subplot. Added whole-axis crop regression across all supplied figures, bringing the unit suite to 43. Rebuilt and checked the corrected solution at both widths and themes; 182 final SVG assets, protected data unchanged.
+
+## 2026-12-06 — FP1 Summation owner v2
+
+Implemented Summation owner-v2 locally, source SHA and full assessment coverage recorded. Exact rational-expression grading is opt in; old ratio descriptors retain their domain semantics. Isolated DB rehearsal preserves 21 protected-table snapshots and all historical task versions. [Implementation evidence](fp1-summation-owner-v2-20261206.md).

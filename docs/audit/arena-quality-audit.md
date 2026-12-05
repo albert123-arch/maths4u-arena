@@ -118,3 +118,7 @@ The owner requested eight replacement teaching lessons from the supplied v3 revi
 ## FP1 Rational functions: owner edition v2 - 6 December 2026
 
 Implemented the owner-requested teaching replacement locally: ten lessons, all 35 source examples plus one supplement, 92 source checkpoints, 62 fresh practice/review tasks and ten A4 summaries. Site design preserved; graph colours follow the supplied files. Confirmed mobile-panel glyph loss was prevented by retaining shared SVG definitions; source example numbers remain visible. All 53 authored examination tasks and the closed archive are unchanged. [Scope, sources and evidence](arena-fp1-rational-learning-v2-20261206.md). No push or deploy.
+
+## 2026-12-06 — FP1 Summation owner v2
+
+Owner-approved Summation v2 is rebuilt locally: seven source-complete lessons; bounded exact rational expressions; existing examination questions and protected learner/archive tables preserved. See [verification](fp1-summation-owner-v2-20261206.md).

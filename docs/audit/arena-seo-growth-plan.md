@@ -90,3 +90,7 @@ Keep the chapter canonical and the four established lesson URLs; add four substa
 ## FP1 Rational functions v2 - local content update, 6 December 2026
 
 Ten substantive teaching pages reuse all five former topic URLs and add five necessary topics. Lesson descriptions are authored and at most 160 characters; source example numbers aid internal navigation. No thin query-state landing pages or fabricated analytics claims are added. QA checks cover canonical URLs, published sitemap inclusion, SSR teaching without JavaScript and noindex revision views. Private archive pages remain denied to guests and noindex. No production or Search Console changes are part of this task. [Content and release evidence](arena-fp1-rational-learning-v2-20261206.md).
+
+## 2026-12-06 — FP1 Summation owner v2
+
+Summation owner revision retains all existing topic URLs and the chapter canonical. Three added lessons supply complete notes, worked examples and practice; A4 remains noindex. No new traffic or indexing claims; deployment remains held.

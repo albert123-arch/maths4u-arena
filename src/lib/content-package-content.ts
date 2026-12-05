@@ -3,6 +3,7 @@ import roots from "../../content/original/9231-fp1/roots-v1.json";
 import rootsLearningV3 from "../../content/original/9231-fp1/roots-learning-v3.json";
 import rational from "../../content/original/9231-fp1/rational-v1.json";
 import rationalLearningV2 from "../../content/original/9231-fp1/rational-learning-v2.json";
+import summationLearningV2 from "../../content/original/9231-fp1/summation-learning-v2.json";
 import summation from "../../content/original/9231-fp1/summation-v1.json";
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
 import induction from "../../content/original/9231-fp1/induction-v1.json";
@@ -198,6 +199,7 @@ const addmathsPackages = [
 const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string> }>([
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
+  reviseLearningChapter(summation, summationLearningV2),
   reviseQuestionBank(induction, inductionCurriculum),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),

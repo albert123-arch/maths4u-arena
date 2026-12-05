@@ -122,3 +122,7 @@ RPE-V3-05: apply the owner-approved progress reset only to replaced-task practic
 | RAT-V2-06 | Medium | Worked examples refer to their source numbers; Stop and Think has a meaningful title. | Source numbers retained and authored checkpoint headings displayed. |
 
 [Verification and publication safeguards](arena-fp1-rational-learning-v2-20261206.md). Commit subject: Rebuild FP1 Rational functions teaching from owner review v2. Local only.
+
+## 2026-12-06 — FP1 Summation owner v2
+
+FP1 Summation owner-v2 implementation: complete source mapping, exact fractions, limits and strict-error checks implemented locally. Browser/print verification recorded in the linked report. No publication in this stage.

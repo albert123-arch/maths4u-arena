@@ -1,0 +1,2291 @@
+{
+  "version": "1.1.0",
+  "sourceMarkdownSha256": "efcca8431298355940713560462ee199c7b6134e8b01bce9d2250767eb72e8db",
+  "lessons": [
+    {
+      "key": "power-sums",
+      "id": "fp1_series_power_sums",
+      "title": "Standard summation formulae",
+      "summary": "Use the standard sums of r, r squared and r cubed, keep useful factors and verify a proposed sum.",
+      "objective": "Interpret sigma notation, transform a polynomial summand into standard sums, factorise an expression in $n$, and recover an unknown coefficient from a sum.",
+      "before": "<p>Expand and factorise polynomials, use arithmetic sums and keep exact fractions.</p>",
+      "ideas": "<p>A sequence has terms \\(u_1,u_2,u_3,\\ldots\\). A series adds these terms. The notation</p><p>\\[S_n=\\sum_{r=1}^{n}u_r=u_1+u_2+\\cdots+u_n\\]</p><p>means that \\(r\\) takes every integer value from \\(1\\) to \\(n\\). The index \\(r\\) changes; the upper limit \\(n\\) is fixed during the addition. For example, \\(\\sum_{r=1}^{4}(2r+3)=5+7+9+11=32\\).</p><p>The same expression can use a different dummy index, such as \\(k\\). Do not change the upper or lower limit unless you also change the terms correctly.</p><p>For a positive integer \\(n\\), the three power-sum formulae supplied in MF19 are:</p><p>\\[\\begin{aligned}\n\\sum_{r=1}^{n}r&=\\frac{n(n+1)}{2},\\\\\n\\sum_{r=1}^{n}r^2&=\\frac{n(n+1)(2n+1)}{6},\\\\\n\\sum_{r=1}^{n}r^3&=\\frac{n^2(n+1)^2}{4}.\n\\end{aligned}\\]</p><p><strong>Additional rule (not listed in MF19):</strong> \\(\\displaystyle\\sum_{r=1}^{n}1=n\\).</p><p>For constants \\(a,b,c,d\\) independent of \\(r\\), expand and separate terms:</p><p>\\[\\sum_{r=1}^{n}(ar^3+br^2+cr+d)=a\\sum_{r=1}^{n}r^3+b\\sum_{r=1}^{n}r^2+c\\sum_{r=1}^{n}r+dn.\\]</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "the stated expression is not the stated expression. Also the stated expression is not the stated expression; the cross term the stated expression must be included. Avoid multiplying two separate sums when the original general term is a product.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "1.1 · Separate the terms and simplify",
+          "question": "<p>Find a simplified expression in terms of \\(n\\) for \\(\\displaystyle\\sum_{r=1}^{n}(4r^2-3r+5)\\).</p>",
+          "solution": "<p><strong>Step 1.</strong> Use linearity; the constant 5 occurs \\(n\\) times.</p><p>\\[S_n=4\\sum_{r=1}^{n}r^2-3\\sum_{r=1}^{n}r+5n.\\]</p><p><strong>Step 2.</strong> Substitute the standard results.</p><p>\\[S_n=\\frac{4n(n+1)(2n+1)}6-\\frac{3n(n+1)}2+5n.\\]</p><p><strong>Step 3.</strong> Take out the common factor before expanding.</p><p>\\[\\begin{aligned}\nS_n&=\\frac n6\\big[4(n+1)(2n+1)-9(n+1)+30\\big]\\\\\n&=\\boxed{\\frac{n(8n^2+3n+25)}6}.\n\\end{aligned}\\]</p><p>Check \\(n=1\\): the first term is 6, and the formula gives 6.</p>",
+          "verification": "SER-V2-L01-E1"
+        },
+        {
+          "title": "1.2 · Show that a given result is true",
+          "question": "<p>Show that</p><p>\\[\\sum_{r=1}^{n}r(2r-1)=\\frac{n(n+1)(4n-1)}6.\\]</p>",
+          "solution": "<p>Start with the left-hand side. Expanding gives \\(2r^2-r\\), so</p><p>\\[\\begin{aligned}\n\\sum_{r=1}^{n}r(2r-1)&=2\\sum_{r=1}^{n}r^2-\\sum_{r=1}^{n}r\\\\\n&=\\frac{2n(n+1)(2n+1)}6-\\frac{n(n+1)}2\\\\\n&=\\frac{n(n+1)}6\\big[2(2n+1)-3\\big]\\\\\n&=\\frac{n(n+1)(4n-1)}6,\\quad\\text{as required.}\n\\end{aligned}\\]</p><p>A given answer is a target, not an assumption. Show the intermediate algebra that reaches it.</p>",
+          "verification": "SER-V2-L01-E2"
+        },
+        {
+          "title": "1.3 · Keep useful factors in a cubic sum",
+          "question": "<p>Find \\(\\displaystyle\\sum_{r=1}^{n}r(r+2)(r-1)\\), giving your answer in fully factorised form.</p>",
+          "solution": "<p><strong>Step 1.</strong> Expand \\(r(r+2)(r-1)=r^3+r^2-2r\\).</p><p>\\[\\begin{aligned}\nS_n&=\\frac{n^2(n+1)^2}4+\\frac{n(n+1)(2n+1)}6-n(n+1)\\\\\n&=\\frac{n(n+1)}{12}\\big[3n(n+1)+2(2n+1)-12\\big]\\\\\n&=\\frac{n(n+1)}{12}(3n^2+7n-10)\\\\\n&=\\boxed{\\frac{n(n-1)(n+1)(3n+10)}{12}}.\n\\end{aligned}\\]</p><p><strong>Step 2.</strong> Interpret the factor \\(n-1\\). The first term is zero, so \\(S_1=0\\); the factor is consistent with the series.</p>",
+          "verification": "SER-V2-L01-E3"
+        }
+      ]
+    },
+    {
+      "key": "patterns",
+      "id": "fp1_series_patterns",
+      "title": "Recognising patterns in series",
+      "summary": "Recognise a general term, group repeated signs and remove an unwanted subsequence before summing.",
+      "objective": "Identify a general term from an expanded series; distinguish the number of terms from the last value; group alternating terms and remove unwanted subsequences.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<p>A series written with dots may conceal its index. For an arithmetic pattern of bases \\(a,a+d,a+2d,\\ldots\\), the \\(r\\)th base is \\(a+(r-1)d\\). Apply any power or product to the whole base, not just to \\(r\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Bases</th><th scope=\"col\">\\(r\\)th base</th><th scope=\"col\">\\(n\\)th base</th></tr></thead><tbody><tr><td>\\(2,4,6,\\ldots\\)</td><td>\\(2r\\)</td><td>\\(2n\\)</td></tr><tr><td>\\(1,3,5,\\ldots\\)</td><td>\\(2r-1\\)</td><td>\\(2n-1\\)</td></tr><tr><td>\\(3,7,11,\\ldots\\)</td><td>\\(4r-1\\)</td><td>\\(4n-1\\)</td></tr></tbody></table></div><p>Write the first two terms and the final term implied by your \\(u_r\\). If they match the question, you can sum \\(u_r\\) from \\(r=1\\) to \\(n\\). When terms come in repeating groups, let \\(r\\) count groups instead of individual terms.</p><p>Alternating signs need not be written as \\((-1)^r\\). Pairing often converts a difficult-looking sum into a polynomial in the group index. With three repeating signs, collect three terms per group.</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "In a series ending with the stated expression, there may be the stated expression even terms, the stated expression consecutive terms, or the stated expression pairs. Read the first few terms. The final expression alone does not determine the number of terms.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "2.1 · Find the general term from the displayed series",
+          "question": "<p>Find an expression in terms of \\(n\\) for</p><p>\\[2^2+5^2+8^2+\\cdots+(3n-1)^2.\\]</p>",
+          "solution": "<p>The bases start at 2 and increase by 3. The \\(r\\)th base is \\(2+3(r-1)=3r-1\\); at \\(r=n\\) it is \\(3n-1\\).</p><p>\\[\\begin{aligned}\nS_n&=\\sum_{r=1}^{n}(3r-1)^2\\\\\n&=9\\sum_{r=1}^{n}r^2-6\\sum_{r=1}^{n}r+n\\\\\n&=\\frac{9n(n+1)(2n+1)}6-3n(n+1)+n\\\\\n&=\\boxed{\\frac{n(6n^2+3n-1)}2}.\n\\end{aligned}\\]</p><p>The answer depends on the number of terms, not the largest base.</p>",
+          "verification": "SER-V2-L02-E1"
+        },
+        {
+          "title": "2.2 · Pair alternating cubes",
+          "question": "<p>Find the sum</p><p>\\[2^3-1^3+4^3-3^3+\\cdots+(2n)^3-(2n-1)^3.\\]</p>",
+          "solution": "<p>There are \\(2n\\) individual terms, but \\(n\\) pairs.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Pair \\(r\\)</th><th scope=\"col\">Positive term</th><th scope=\"col\">Negative term</th><th scope=\"col\">Combined</th></tr></thead><tbody><tr><td>1</td><td>\\(2^3\\)</td><td>\\(-1^3\\)</td><td>\\(7\\)</td></tr><tr><td>2</td><td>\\(4^3\\)</td><td>\\(-3^3\\)</td><td>\\(37\\)</td></tr><tr><td>\\(r\\)</td><td>\\((2r)^3\\)</td><td>\\(-(2r-1)^3\\)</td><td>\\(12r^2-6r+1\\)</td></tr></tbody></table></div><p>Now the sum uses only squares, linear terms and constants:</p><p>\\[\\begin{aligned}\nS&=\\sum_{r=1}^{n}(12r^2-6r+1)\\\\\n&=2n(n+1)(2n+1)-3n(n+1)+n\\\\\n&=\\boxed{n^2(4n+3)}.\n\\end{aligned}\\]</p>",
+          "verification": "SER-V2-L02-E2"
+        },
+        {
+          "title": "2.3 · Remove an unwanted subsequence",
+          "question": "<p>Find the sum of the squares of the positive integers not divisible by 4 and less than \\(4n\\).</p>",
+          "solution": "<p><strong>Step 1.</strong> Begin with all integers from 1 to \\(4n\\). Remove \\(4,8,12,\\ldots,4n\\); removing \\(4n\\) also ensures the required upper endpoint is excluded.</p><p><strong>Step 2.</strong> Subtract the unwanted squares.</p><p>\\[\\begin{aligned}\nS&=\\sum_{r=1}^{4n}r^2-\\sum_{r=1}^{n}(4r)^2\\\\\n&=\\frac{4n(4n+1)(8n+1)}6-\\frac{16n(n+1)(2n+1)}6\\\\\n&=\\boxed{2n(8n^2-1)}.\n\\end{aligned}\\]</p><p>For \\(n=1\\), the required sum is \\(1^2+2^2+3^2=14\\), which agrees.</p>",
+          "verification": "SER-V2-L02-E3"
+        }
+      ]
+    },
+    {
+      "key": "finite-sums",
+      "id": "fp1_series_finite_sums",
+      "title": "Summations with different limits",
+      "summary": "Handle finite sums with different limits, count the terms and use differences of prefix sums accurately.",
+      "objective": "Count the terms between arbitrary integer limits, use prefix sums to change limits, and use a previous result to find a related sum without repeating the full calculation.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<p>Let \\(F(n)=\\sum_{r=1}^{n}u_r\\) with \\(F(0)=0\\). To calculate a sum beginning at \\(r=a\\), subtract the terms that precede \\(a\\).</p><p>\\[\\underbrace{u_1+\\cdots+u_{a-1}}_{F(a-1)}+\\underbrace{u_a+\\cdots+u_b}_{\\text{required sum}}=F(b).\\]</p><p>For integers \\(1\\le a\\le b\\),</p><p>\\[\\boxed{\\sum_{r=a}^{b}u_r=F(b)-F(a-1)}.\\]</p><p>The number of terms is \\(b-a+1\\). Thus \\(\\sum_{r=a}^{b}c=c(b-a+1)\\) for a constant \\(c\\).</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "the stated expression is the stated expression, not the stated expression. If the index starts at the stated expression, either add the stated expression separately or reindex; do not apply formulae with an incorrect number of constant terms.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "3.1 · Evaluate a sum with numerical limits",
+          "question": "<p>Evaluate \\(\\displaystyle\\sum_{r=13}^{36}(2r^2-r+1)\\).</p>",
+          "solution": "<p>First find a general prefix sum:</p><p>\\[\\begin{aligned}\nF(n)&=\\frac{2n(n+1)(2n+1)}6-\\frac{n(n+1)}2+n\\\\\n&=\\frac{n(4n^2+3n+5)}6.\n\\end{aligned}\\]</p><p>The required sum starts at 13, so the preceding sum ends at 12.</p><p>\\[\\begin{aligned}\nF(36)-F(12)&=31782-1234\\\\&=\\boxed{30548}.\n\\end{aligned}\\]</p>",
+          "verification": "SER-V2-L03-E1"
+        },
+        {
+          "title": "3.2 · Use a previous result (Hence)",
+          "question": "<p>(a) Show that \\(\\displaystyle\\sum_{r=1}^{n}r(r+2)=\\dfrac{n(n+1)(2n+7)}6\\).</p><p>(b) Hence find \\(\\displaystyle\\sum_{r=n+1}^{3n}r(r+2)\\), simplifying your answer.</p>",
+          "solution": "<p><strong>Part (a).</strong> Expand and use standard formulae:</p><p>\\[F(n)=\\frac{n(n+1)(2n+1)}6+n(n+1)=\\frac{n(n+1)(2n+7)}6.\\]</p><p><strong>Part (b).</strong> Use the same formula with two different upper limits.</p><p>\\[\\begin{aligned}\nF(3n)-F(n)&=\\frac{3n(3n+1)(6n+7)-n(n+1)(2n+7)}6\\\\\n&=\\frac n6(52n^2+72n+14)\\\\\n&=\\boxed{\\frac{n(26n^2+36n+7)}3}.\n\\end{aligned}\\]</p><p>We did not change the summand \\(r(r+2)\\). Only the upper limit in the result changed.</p>",
+          "verification": "SER-V2-L03-E2"
+        },
+        {
+          "title": "3.3 · When the lower limit is $n$",
+          "question": "<p>Find \\(\\displaystyle\\sum_{r=n}^{2n}(3r+2)\\) in terms of \\(n\\).</p>",
+          "solution": "<p>Use \\(F(k)=\\dfrac{k(3k+7)}2\\). Since the first required term is \\(u_n\\), subtract \\(F(n-1)\\):</p><p>\\[\\begin{aligned}\nS&=\\frac{2n(6n+7)-(n-1)(3n+4)}2\\\\\n&=\\boxed{\\frac{(n+1)(9n+4)}2}.\n\\end{aligned}\\]</p><p><strong>Alternative.</strong> This is an arithmetic series with \\(n+1\\) terms, first term \\(3n+2\\) and last term \\(6n+2\\). Its sum is \\(\\dfrac{n+1}{2}[(3n+2)+(6n+2)]\\), which gives the same result.</p>",
+          "verification": "SER-V2-L03-E3"
+        }
+      ]
+    },
+    {
+      "key": "differences",
+      "id": "fp1_series_differences",
+      "title": "Method of differences",
+      "summary": "Use partial fractions and boundary cancellation to sum series, including shifts of two or three indices.",
+      "objective": "Rewrite a fraction as a difference, expand a finite sum from both ends, identify the surviving terms and handle shifts of one, two or three indices.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<p>Suppose the \\(r\\)th term can be written as \\(f(r)-f(r+1)\\). Then</p><p>\\[\\begin{aligned}\n\\sum_{r=1}^{n}[f(r)-f(r+1)]={}&[f(1)-\\cancel{f(2)}]\\\\\n&+[\\cancel{f(2)}-\\cancel{f(3)}]+\\cdots\\\\\n&+[\\cancel{f(n)}-f(n+1)]\\\\\n={}&f(1)-f(n+1).\n\\end{aligned}\\]</p><p>The positive and negative copies of each interior term have equal magnitude. This is the <strong>method of differences</strong> (also called telescoping). The expression may not look like a difference at first: partial fractions are often the key.</p><p>If \\(a\\ne b\\) and the denominators are non-zero, then</p><p>\\[\\frac{C}{(r+a)(r+b)}=\\frac{C}{b-a}\\left(\\frac1{r+a}-\\frac1{r+b}\\right).\\]</p><p>To derive this, combine the two fractions: their numerator becomes \\((r+b)-(r+a)=b-a\\). You can also solve for the partial-fraction coefficients by equating numerators.</p><p>For \\(f(r)-f(r+2)\\), the negative copy of \\(f(r+2)\\) cancels the positive copy two rows below. Two terms at each end remain. The following table shows the arrangement for \\(n\\ge4\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Index</th><th scope=\"col\">Positive part</th><th scope=\"col\">Negative part</th></tr></thead><tbody><tr><td>\\(1\\)</td><td>\\(\\color{blue}{f(1)}\\)</td><td>\\(-f(3)\\)</td></tr><tr><td>\\(2\\)</td><td>\\(\\color{blue}{f(2)}\\)</td><td>\\(-f(4)\\)</td></tr><tr><td>\\(3\\)</td><td>\\(f(3)\\)</td><td>\\(-f(5)\\)</td></tr><tr><td>\\(\\vdots\\)</td><td>\\(\\vdots\\)</td><td>\\(\\vdots\\)</td></tr><tr><td>\\(n-1\\)</td><td>\\(f(n-1)\\)</td><td>\\(\\color{blue}{-f(n+1)}\\)</td></tr><tr><td>\\(n\\)</td><td>\\(f(n)\\)</td><td>\\(\\color{blue}{-f(n+2)}\\)</td></tr></tbody></table></div><p>Blue terms survive. The interior terms occur once with each sign. A shift of three produces three boundary terms at each end, provided the sum has at least three terms. The corresponding boundary expression remains valid for shorter sums after overlapping terms cancel.</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "Do not assume every difference leaves just one term from each end. Count the shift in the argument of the same function. For a general linear denominator the stated expression, a difference of the stated expression between constants corresponds to a shift of two indices, not the stated expression indices.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "4.1 · Find the finite sum from partial fractions",
+          "question": "<p>Use the method of differences to find \\(\\displaystyle\\sum_{r=1}^{n}\\frac{6}{(r+1)(r+2)}\\).</p>",
+          "solution": "<p><strong>Step 1.</strong> Write \\(\\dfrac{6}{(r+1)(r+2)}=\\dfrac A{r+1}+\\dfrac B{r+2}\\). Then</p><p>\\[6=A(r+2)+B(r+1).\\]</p><p>Set \\(r=-1\\) to obtain \\(A=6\\) and \\(r=-2\\) to obtain \\(B=-6\\).</p><p><strong>Step 2.</strong> Substitute and write the first and last terms of the finite sum.</p><p>\\[\\begin{aligned}\nS_n=6\\Bigg[&\\left(\\frac12-\\cancel{\\frac13}\\right)+\\left(\\cancel{\\frac13}-\\cancel{\\frac14}\\right)+\\cdots\\\\\n&+\\left(\\cancel{\\frac1n}-\\cancel{\\frac1{n+1}}\\right)+\\left(\\cancel{\\frac1{n+1}}-\\frac1{n+2}\\right)\\Bigg].\n\\end{aligned}\\]</p><p><strong>Step 3.</strong> The first positive fraction and final negative fraction remain.</p><p>\\[S_n=6\\left(\\frac12-\\frac1{n+2}\\right)=\\boxed{3-\\frac6{n+2}}.\\]</p><p>The displayed cancellation pattern is for sufficiently many terms; the result also holds for small \\(n\\) by direct substitution.</p>",
+          "verification": "SER-V2-L04-E1"
+        },
+        {
+          "title": "4.2 · A shift of two",
+          "question": "<p>Find, in terms of \\(n\\),</p><p>\\[\\sum_{r=1}^{n}\\frac{4}{(r+2)(r+4)}.\\]</p>",
+          "solution": "<p><strong>Step 1.</strong> Obtain the decomposition.</p><p>\\[\\frac{4}{(r+2)(r+4)}=2\\left(\\frac1{r+2}-\\frac1{r+4}\\right).\\]</p><p><strong>Step 2.</strong> Show cancellation. For \\(n\\ge4\\), a compact representation is</p><p>\\[\\begin{aligned}\n\\frac{S_n}{2}={}&\\underbrace{\\frac13+\\frac14}_{\\text{first two}}+\\cancel{\\frac15+\\cdots+\\frac1{n+2}}\\\\\n&-\\cancel{\\left(\\frac15+\\cdots+\\frac1{n+2}\\right)}-\\underbrace{\\left(\\frac1{n+3}+\\frac1{n+4}\\right)}_{\\text{last two}}.\n\\end{aligned}\\]</p><p>Equivalently, write the row expansion:</p><p>\\[\\begin{aligned}\n\\frac{S_n}{2}={}&\\left(\\frac13-\\frac15\\right)+\\left(\\frac14-\\frac16\\right)+\\cdots\\\\\n&+\\left(\\frac1{n+1}-\\frac1{n+3}\\right)+\\left(\\frac1{n+2}-\\frac1{n+4}\\right).\n\\end{aligned}\\]</p><p><strong>Step 3.</strong> Retain the boundary terms and restore the factor 2.</p><p>\\[\\boxed{S_n=\\frac76-\\frac2{n+3}-\\frac2{n+4}}.\\]</p>",
+          "verification": "SER-V2-L04-E2"
+        },
+        {
+          "title": "4.3 · A different starting index and a shift of three",
+          "question": "<p>For \\(n\\ge2\\), find \\(\\displaystyle\\sum_{r=2}^{n}\\frac{9}{(r-1)(r+2)}\\).</p>",
+          "solution": "<p>First decompose:</p><p>\\[\\frac{9}{(r-1)(r+2)}=3\\left(\\frac1{r-1}-\\frac1{r+2}\\right).\\]</p><p>For a sufficiently long sum, the first three and last three rows are</p><p>\\[\\begin{aligned}\n\\frac{S}{3}={}&\\left(1-\\frac14\\right)+\\left(\\frac12-\\frac15\\right)+\\left(\\frac13-\\frac16\\right)+\\cdots\\\\\n&+\\left(\\frac1{n-3}-\\frac1n\\right)+\\left(\\frac1{n-2}-\\frac1{n+1}\\right)\\\\\n&+\\left(\\frac1{n-1}-\\frac1{n+2}\\right).\n\\end{aligned}\\]</p><p>The positive denominators run from \\(1\\) to \\(n-1\\), while the negative denominators run from \\(4\\) to \\(n+2\\). The overlap cancels, leaving</p><p>\\[S=3\\left(1+\\frac12+\\frac13-\\frac1n-\\frac1{n+1}-\\frac1{n+2}\\right).\\]</p><p>\\[\\boxed{S=\\frac{11}2-\\frac3n-\\frac3{n+1}-\\frac3{n+2}}.\\]</p><p>For short sums, overlapping boundary terms cancel as well, so this formula still gives the correct sum for every \\(n\\ge2\\).</p>",
+          "verification": "SER-V2-L04-E3"
+        }
+      ]
+    },
+    {
+      "key": "advanced-differences",
+      "id": "fp1_series_advanced_differences",
+      "title": "More advanced method of differences",
+      "summary": "Group three partial fractions, use adjacent differences and telescope rational or radical expressions.",
+      "objective": "Recognise hidden differences, verify identities with three or more factors, organise three partial fractions into cancelling sums, and choose a method without being told the decomposition.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<p>Three consecutive linear factors can often be treated as the difference of two products of two factors. For example,</p><p>\\[\\frac{1}{(r+a)(r+a+1)}-\\frac{1}{(r+a+1)(r+a+2)}=\\frac{2}{(r+a)(r+a+1)(r+a+2)}.\\]</p><p>The two fractions share the middle factor. Their difference has numerator 2. This is useful when a question first asks you to establish an identity and then asks you to sum the series.</p><p>For distinct linear factors, write the appropriate partial-fraction form and multiply through by the denominator. Substitution at the three roots finds the coefficients. When the coefficients sum to zero and the denominators are shifted copies of the same expression, look for combinations of differences.</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "When decomposing three fractions, equal and opposite terms may cancel only after combining coefficients. Do not cross out unequal terms. Write the difference groups explicitly or align identical denominators.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "5.1 · Verify an identity and use it",
+          "question": "<p>(a) Show that</p><p>\\[\\frac{3}{(r+2)(r+3)(r+4)}=\\frac32\\left[\\frac1{(r+2)(r+3)}-\\frac1{(r+3)(r+4)}\\right].\\]</p><p>(b) Hence find the sum of the expression on the left from \\(r=1\\) to \\(r=n\\).</p>",
+          "solution": "<p><strong>Part (a).</strong> Use a common denominator on the right:</p><p>\\[\\frac32\\cdot\\frac{(r+4)-(r+2)}{(r+2)(r+3)(r+4)}=\\frac3{(r+2)(r+3)(r+4)}.\\]</p><p><strong>Part (b).</strong> Define \\(f(r)=\\dfrac1{(r+2)(r+3)}\\). The summand is \\(\\dfrac32[f(r)-f(r+1)]\\).</p><p>\\[\\begin{aligned}\nS_n=\\frac32\\Bigg[&\\left(\\frac1{3\\cdot4}-\\frac1{4\\cdot5}\\right)+\\left(\\frac1{4\\cdot5}-\\frac1{5\\cdot6}\\right)+\\cdots\\\\\n&+\\left(\\frac1{(n+2)(n+3)}-\\frac1{(n+3)(n+4)}\\right)\\Bigg].\n\\end{aligned}\\]</p><p>Each interior product appears with both signs. Thus</p><p>\\[\\boxed{S_n=\\frac18-\\frac{3}{2(n+3)(n+4)}}.\\]</p>",
+          "verification": "SER-V2-L05-E1"
+        },
+        {
+          "title": "5.2 · Use all three partial fractions",
+          "question": "<p>Find a simplified expression for</p><p>\\[\\sum_{r=1}^{n}\\frac{3r+5}{(r+1)(r+2)(r+3)}.\\]</p>",
+          "solution": "<p><strong>Step 1.</strong> Let the fraction equal \\(\\dfrac A{r+1}+\\dfrac B{r+2}+\\dfrac C{r+3}\\). Multiply through:</p><p>\\[3r+5=A(r+2)(r+3)+B(r+1)(r+3)+C(r+1)(r+2).\\]</p><p>Substituting \\(r=-1,-2,-3\\) gives respectively \\(2=2A\\), \\(-1=-B\\), \\(-4=2C\\). Therefore \\(A=1\\), \\(B=1\\), \\(C=-2\\).</p><p><strong>Step 2.</strong> Split the negative coefficient into two equal parts. The summand becomes</p><p>\\[\\left(\\frac1{r+1}-\\frac1{r+3}\\right)+\\left(\\frac1{r+2}-\\frac1{r+3}\\right).\\]</p><p><strong>Step 3.</strong> Apply cancellation to the two groups.</p><p>\\[\\begin{aligned}\nS_n={}&\\Bigg[\\left(\\frac12-\\frac14\\right)+\\left(\\frac13-\\frac15\\right)+\\cdots\\\\\n&\\qquad\\quad+\\left(\\frac1n-\\frac1{n+2}\\right)+\\left(\\frac1{n+1}-\\frac1{n+3}\\right)\\Bigg]\\\\\n&+\\left[\\left(\\frac13-\\frac14\\right)+\\cdots+\\left(\\frac1{n+2}-\\frac1{n+3}\\right)\\right]\\\\[2pt]\n={}&\\frac12+\\frac13-\\frac1{n+2}-\\frac1{n+3}+\\frac13-\\frac1{n+3}.\n\\end{aligned}\\]</p><p>In the first group two boundary terms remain at each end, and in the second group only one. Hence</p><p>\\[\\boxed{S_n=\\frac76-\\frac1{n+2}-\\frac2{n+3}}.\\]</p>",
+          "verification": "SER-V2-L05-E2"
+        },
+        {
+          "title": "5.3 · A difference hidden in a radical expression",
+          "question": "<p>Find the sum of the first \\(n\\) terms of the series with general term</p><p>\\[u_r=\\frac1{\\sqrt{r+3}+\\sqrt{r+2}}.\\]</p>",
+          "solution": "<p><strong>Step 1.</strong> Rationalise the denominator. This reveals a difference:</p><p>\\[u_r=\\frac{\\sqrt{r+3}-\\sqrt{r+2}}{(r+3)-(r+2)}=\\sqrt{r+3}-\\sqrt{r+2}.\\]</p><p><strong>Step 2.</strong> Write the early and late terms.</p><p>\\[\\begin{aligned}\nS_n={}&(\\cancel{\\sqrt4}-\\sqrt3)+(\\cancel{\\sqrt5}-\\cancel{\\sqrt4})+\\cdots\\\\\n&+(\\sqrt{n+3}-\\cancel{\\sqrt{n+2}})\\\\\n={}&\\boxed{\\sqrt{n+3}-\\sqrt3}.\n\\end{aligned}\\]</p><p>This example illustrates that the method of differences is not restricted to rational functions. A radical difference is useful practice in recognising a structure rather than a particular denominator.</p>",
+          "verification": "SER-V2-L05-E3"
+        }
+      ]
+    },
+    {
+      "key": "convergence",
+      "id": "fp1_series_convergence",
+      "title": "Convergence and remainders",
+      "summary": "Establish convergence from a finite sum, calculate signed tails and find the least integer for an error bound.",
+      "objective": "Determine convergence directly from the finite sum, evaluate the sum to infinity, find an exact remainder, and establish an accuracy bound or least number of terms.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<p>For a series \\(u_1+u_2+\\cdots\\), define \\(S_n=\\sum_{r=1}^{n}u_r\\). If \\(S_n\\) approaches a finite real number \\(L\\) as \\(n\\to\\infty\\), the series is convergent, and \\(S_\\infty=L\\).</p><p>\\[S_\\infty=\\lim_{n\\to\\infty}S_n,\\] provided the limit exists and is finite. For example, if \\(S_n=A-\\dfrac B{n+c}\\), then the fraction tends to zero and \\(S_\\infty=A\\). If the terms start at \\(r=a\\), use the finite sum from \\(a\\) to \\(n\\); its limit gives the infinite sum from \\(a\\).</p><p>When the series is convergent, the remainder is the sum of the terms not yet included.</p><p>\\[\\underbrace{u_1+\\cdots+u_n}_{S_n}+\\underbrace{u_{n+1}+u_{n+2}+\\cdots}_{R_n}=S_\\infty.\\]</p><p>Hence \\(R_n=S_\\infty-S_n=\\displaystyle\\sum_{r=n+1}^{\\infty}u_r\\). For positive terms, \\(R_n>0\\). For a general signed series, the absolute error is \\(|R_n|\\).</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "Do not conclude convergence merely because the stated expression. A finite limit of the stated expression is the required evidence here. Also distinguish a remainder (which may be negative) from its absolute value, the size of the error.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "6.1 · Find a sum to infinity",
+          "question": "<p>(a) Find \\(\\displaystyle S_n=\\sum_{r=1}^{n}\\frac{10}{(r+2)(r+3)}\\).</p><p>(b) Deduce \\(\\displaystyle\\sum_{r=1}^{\\infty}\\frac{10}{(r+2)(r+3)}\\).</p>",
+          "solution": "<p><strong>Part (a).</strong> Decompose the summand as \\(10[\\dfrac1{r+2}-\\dfrac1{r+3}]\\).</p><p>\\[\\begin{aligned}\nS_n&=10\\left[\\left(\\frac13-\\frac14\\right)+\\left(\\frac14-\\frac15\\right)+\\cdots+\\left(\\frac1{n+2}-\\frac1{n+3}\\right)\\right]\\\\\n&=\\frac{10}3-\\frac{10}{n+3}.\n\\end{aligned}\\]</p><p><strong>Part (b).</strong> As \\(n\\to\\infty\\), \\(\\dfrac{10}{n+3}\\to0\\). Hence the series converges and</p><p>\\[\\boxed{S_\\infty=\\frac{10}3}.\\]</p><p>Do not substitute \\(\\infty\\) as if it were a real number: explain what happens to the variable term.</p>",
+          "verification": "SER-V2-L06-E1"
+        },
+        {
+          "title": "6.2 · Find the least integer for a given accuracy",
+          "question": "<p>The series has general term \\(u_r=\\dfrac3{(r+1)(r+2)}\\). Find the least positive integer \\(n\\) for which the sum of the first \\(n\\) terms differs from the sum to infinity by less than \\(0.01\\).</p>",
+          "solution": "<p><strong>Step 1.</strong> Find the partial sum by differences:</p><p>\\[S_n=3\\left[\\left(\\frac12-\\frac13\\right)+\\cdots+\\left(\\frac1{n+1}-\\frac1{n+2}\\right)\\right]=\\frac32-\\frac3{n+2}.\\]</p><p>Therefore \\(S_\\infty=\\dfrac32\\) and \\(R_n=\\dfrac3{n+2}>0\\).</p><p><strong>Step 2.</strong> Translate the accuracy condition into an inequality.</p><p>\\[\\begin{aligned}\n\\frac3{n+2}&<\\frac1{100}\\\\\n300&<n+2\\\\\nn&>298.\n\\end{aligned}\\]</p><p>The denominator is positive, so multiplying does not change the direction of the inequality. Since the inequality is strict, the smallest possible integer is \\(\\boxed{299}\\).</p><p>At \\(n=298\\) the error is exactly \\(0.01\\), which is not allowed.</p>",
+          "verification": "SER-V2-L06-E2"
+        },
+        {
+          "title": "6.3 · Terms tending to zero are not enough",
+          "question": "<p>Investigate whether the series \\(\\displaystyle\\sum_{r=1}^{\\infty}\\frac1{\\sqrt{r+1}+\\sqrt r}\\) converges.</p>",
+          "solution": "<p>As \\(r\\to\\infty\\), the general term tends to zero. This is not sufficient to prove convergence. Rationalise and find the finite sum:</p><p>\\[\\begin{aligned}\nS_n&=\\sum_{r=1}^{n}(\\sqrt{r+1}-\\sqrt r)\\\\\n&=(\\sqrt2-1)+(\\sqrt3-\\sqrt2)+\\cdots+(\\sqrt{n+1}-\\sqrt n)\\\\\n&=\\sqrt{n+1}-1.\n\\end{aligned}\\]</p><p>As \\(n\\to\\infty\\), \\(S_n\\to+\\infty\\). The series is <strong>divergent</strong>. It has no finite sum to infinity even though \\(u_r\\to0\\).</p>",
+          "verification": "SER-V2-L06-E3"
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "id": "fp1_series_mixed",
+      "title": "Mixed examination problems",
+      "summary": "Choose and combine summation methods in original multi-part problems, with limits, identities and remainder bounds.",
+      "objective": "Choose a method from the structure of the series, use a result in a later part, prove a claim rather than merely quoting it, and present enough working for examination credit.",
+      "before": "<p>Use the preceding summation methods, keep the index limits visible and work with exact fractions.</p>",
+      "ideas": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Clue in the question</th><th scope=\"col\">First action</th></tr></thead><tbody><tr><td>Polynomial in \\(r\\)</td><td>Expand and separate powers.</td></tr><tr><td>Terms displayed with dots</td><td>Identify the general term and count the terms or groups.</td></tr><tr><td>A sum starting at \\(n+1\\)</td><td>Look for a previous prefix sum.</td></tr><tr><td>Product of shifted factors in a denominator</td><td>Look for partial fractions or a hidden difference.</td></tr><tr><td>An identity involving \\(f(r)\\)</td><td>Verify it, then use the difference.</td></tr><tr><td>Sum to infinity or error bound</td><td>Obtain \\(S_n\\) first; then take its limit and subtract.</td></tr></tbody></table></div><p>The command word matters: <em>show that</em> requires algebra reaching the stated result; <em>hence</em> calls for using the previous result; <em>deduce</em> requires a logical connection; <em>find</em> requires an answer with appropriate working. The questions below combine these skills rather than announce the method in advance.</p>",
+      "method": "<ol><li>Identify the general term and its limits.</li><li>Choose a standard sum or rewrite as a difference.</li><li>Show substitution or cancellation.</li><li>Simplify exactly and verify the boundaries.</li></ol>",
+      "mistakes": [
+        "Do not substitute numerical values of the stated expression when an expression in terms of the stated expression is required. Do not discard the final boundary terms until the finite sum has been written down. They may be needed for another part of the same question.",
+        "Do not omit intermediate substitution or boundary cancellation.",
+        "Check the first included index and all conditions."
+      ],
+      "examples": [
+        {
+          "title": "7.1 · Recognise a series, then reuse its sum",
+          "question": "<p>(a) Find a simplified expression for the first \\(n\\) terms of</p><p>\\[1\\cdot5+3\\cdot7+5\\cdot9+\\cdots.\\]</p><p>(b) Hence obtain the sum of the terms numbered \\(n+1\\) to \\(2n\\).</p>",
+          "solution": "<p><strong>Part (a).</strong> The first factors are \\(1,3,5,\\ldots\\) and the second factors are \\(5,7,9,\\ldots\\). The \\(r\\)th term is \\((2r-1)(2r+3)=4r^2+4r-3\\).</p><p>\\[\\begin{aligned}\nF(n)&=\\frac{4n(n+1)(2n+1)}6+2n(n+1)-3n\\\\\n&=\\frac n3[2(n+1)(2n+1)+6(n+1)-9]\\\\\n&=\\boxed{\\frac{n(4n^2+12n-1)}3}.\n\\end{aligned}\\]</p><p><strong>Part (b).</strong> The terms numbered \\(n+1\\) to \\(2n\\) are counted by \\(F(2n)-F(n)\\).</p><p>\\[\\begin{aligned}\nF(2n)-F(n)&=\\frac{2n(16n^2+24n-1)-n(4n^2+12n-1)}3\\\\\n&=\\boxed{\\frac{n(28n^2+36n-1)}3}.\n\\end{aligned}\\]</p><p>A typical allocation of marks would reward the correct general term, use of the standard formulae, accurate simplification, and the explicit subtraction in part (b).</p>",
+          "verification": "SER-V2-L07-E1"
+        },
+        {
+          "title": "7.2 · From an identity to a bound",
+          "question": "<p>Let \\(f(r)=\\dfrac1{(2r+1)(2r+3)}\\).</p><p>(a) Show that \\(f(r)-f(r+1)=\\dfrac4{(2r+1)(2r+3)(2r+5)}\\).</p><p>(b) Hence find the sum of the first \\(n\\) terms of the series with general term \\(\\dfrac5{(2r+1)(2r+3)(2r+5)}\\), and deduce its sum to infinity.</p><p>(c) Show that the remainder after \\(n\\) terms is less than \\(\\dfrac5{16n^2}\\).</p>",
+          "solution": "<p><strong>Part (a).</strong> Combine the fractions:</p><p>\\[\\begin{aligned}\nf(r)-f(r+1)&=\\frac1{(2r+1)(2r+3)}-\\frac1{(2r+3)(2r+5)}\\\\\n&=\\frac{(2r+5)-(2r+1)}{(2r+1)(2r+3)(2r+5)}\\\\\n&=\\frac4{(2r+1)(2r+3)(2r+5)}.\n\\end{aligned}\\]</p><p><strong>Part (b).</strong> Use the identity from (a) to write the summand as \\(\\dfrac54[f(r)-f(r+1)]\\).</p><p>\\[\\begin{aligned}\nS_n=\\frac54\\Bigg[&\\left(\\frac1{3\\cdot5}-\\frac1{5\\cdot7}\\right)+\\left(\\frac1{5\\cdot7}-\\frac1{7\\cdot9}\\right)+\\cdots\\\\\n&+\\left(\\frac1{(2n+1)(2n+3)}-\\frac1{(2n+3)(2n+5)}\\right)\\Bigg]\\\\\n=\\frac1{12}&-\\frac5{4(2n+3)(2n+5)}.\n\\end{aligned}\\]</p><p>As \\(n\\to\\infty\\) the final fraction tends to zero, so \\(\\boxed{S_\\infty=\\dfrac1{12}}\\).</p><p><strong>Part (c).</strong> \\(R_n=\\dfrac5{4(2n+3)(2n+5)}\\). Since \\(n>0\\), \\((2n+3)(2n+5)>4n^2\\) and the denominators are positive. Taking reciprocals gives</p><p>\\[\\boxed{0<R_n<\\frac5{16n^2}},\\]</p><p>as required. This is an exact algebraic comparison, not a numerical approximation.</p>",
+          "verification": "SER-V2-L07-E2"
+        },
+        {
+          "title": "7.3 · Determine an unknown constant from an infinite sum",
+          "question": "<p>The convergent series with general term</p><p>\\[u_r=\\frac{kr+6}{(r+1)(r+2)(r+3)}\\]</p><p>has sum to infinity \\(\\dfrac32\\), where \\(k\\) is a constant. Determine \\(k\\) and find \\(S_n\\) for this value.</p>",
+          "solution": "<p><strong>Step 1.</strong> Find the partial fractions in terms of \\(k\\). Multiplying through and substituting \\(r=-1,-2,-3\\) gives</p><p>\\[A=\\frac{6-k}{2},\\qquad B=2k-6,\\qquad C=\\frac{6-3k}{2}.\\]</p><p>Since \\(A+B+C=0\\), write</p><p>\\[u_r=A\\left(\\frac1{r+1}-\\frac1{r+2}\\right)-C\\left(\\frac1{r+2}-\\frac1{r+3}\\right).\\]</p><p><strong>Step 2.</strong> Both differences telescope. The first and last pairs of each are \\((\\dfrac12-\\dfrac13),\\ldots,(\\dfrac1{n+1}-\\dfrac1{n+2})\\) and \\((\\dfrac13-\\dfrac14),\\ldots,(\\dfrac1{n+2}-\\dfrac1{n+3})\\).</p><p>\\[S_n=A\\left(\\frac12-\\frac1{n+2}\\right)-C\\left(\\frac13-\\frac1{n+3}\\right).\\]</p><p>The limit is \\(\\dfrac A2-\\dfrac C3\\).</p><p><strong>Step 3.</strong> Use the given infinite sum.</p><p>\\[\\frac{6-k}4-\\frac{6-3k}6=\\frac{k+2}4=\\frac32.\\]</p><p>Thus \\(\\boxed{k=4}\\). Then \\(A=1,C=-3\\), giving</p><p>\\[\\boxed{S_n=\\frac32-\\frac1{n+2}-\\frac3{n+3}}.\\]</p><p>Check that \\(S_0=0\\) and that the limiting value is the one given in the question.</p>",
+          "verification": "SER-V2-L07-E3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9231-SER-V2-L01-P01",
+      "family_uid": "M4U-9231-SER-V2-L01-F01",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(3 r^{2} - 2 r + 1)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(2 n^{2} + n + 1\\right)}{2}\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=3\\frac{n(n+1)(2n+1)}6-2\\frac{n(n+1)}2+1n=\\dfrac{n \\left(2 n^{2} + n + 1\\right)}{2}.\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n^{2} + n + 1\\right)}{2}\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n^2 + n + 1)/2",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L01-V01",
+      "family_uid": "M4U-9231-SER-V2-L01-F01",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(5 r^{2} - 3 r + 1)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(5 n^{2} + 3 n + 1\\right)}{3}\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=5\\frac{n(n+1)(2n+1)}6-3\\frac{n(n+1)}2+1n=\\dfrac{n \\left(5 n^{2} + 3 n + 1\\right)}{3}.\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(\\dfrac{n \\left(5 n^{2} + 3 n + 1\\right)}{3}\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(5*n^2 + 3*n + 1)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L01-P02",
+      "family_uid": "M4U-9231-SER-V2-L01-F02",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(4 r^{2} - 3 r + 2)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(8 n^{2} + 3 n + 7\\right)}{6}\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=4\\frac{n(n+1)(2n+1)}6-3\\frac{n(n+1)}2+2n=\\dfrac{n \\left(8 n^{2} + 3 n + 7\\right)}{6}.\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(\\dfrac{n \\left(8 n^{2} + 3 n + 7\\right)}{6}\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(8*n^2 + 3*n + 7)/6",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L01-V02",
+      "family_uid": "M4U-9231-SER-V2-L01-F02",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(6 r^{2} - 4 r + 2)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(n \\left(2 n^{2} + n + 1\\right)\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=6\\frac{n(n+1)(2n+1)}6-4\\frac{n(n+1)}2+2n=n \\left(2 n^{2} + n + 1\\right).\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(n \\left(2 n^{2} + n + 1\\right)\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n^2 + n + 1)",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L01-P03",
+      "family_uid": "M4U-9231-SER-V2-L01-F03",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(5 r^{2} - 4 r + 3)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(10 n^{2} + 3 n + 11\\right)}{6}\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=5\\frac{n(n+1)(2n+1)}6-4\\frac{n(n+1)}2+3n=\\dfrac{n \\left(10 n^{2} + 3 n + 11\\right)}{6}.\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(\\dfrac{n \\left(10 n^{2} + 3 n + 11\\right)}{6}\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(10*n^2 + 3*n + 11)/6",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L01-V03",
+      "family_uid": "M4U-9231-SER-V2-L01-F03",
+      "lesson": "power-sums",
+      "title": "Standard summation formulae · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find a simplified formula for \\(S_n=\\sum_{r=1}^{n}(7 r^{2} - 5 r + 3)\\). Show the formula substitution.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(7 n^{2} + 3 n + 5\\right)}{3}\\)</p>",
+      "solution_html": "<p>Expand and separate the powers of the index. \\[S_n=7\\frac{n(n+1)(2n+1)}6-5\\frac{n(n+1)}2+3n=\\dfrac{n \\left(7 n^{2} + 3 n + 5\\right)}{3}.\\] Check the first term by substituting \\(n=1\\).</p><p>Partial sum S_n: \\(\\dfrac{n \\left(7 n^{2} + 3 n + 5\\right)}{3}\\)</p>",
+      "hint_html": "<p>Expand the general term first. Separate powers of the index; the constant occurs once for every included index. Keep a common factor when simplifying.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(7*n^2 + 3*n + 5)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L01-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-P01",
+      "family_uid": "M4U-9231-SER-V2-L02-F01",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 1",
+      "collection": "short",
+      "prompt_html": "<p>The rth term of a series is \\((3 r - 2)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(9 r^{2} - 12 r + 4\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(6 n^{2} - 3 n - 1\\right)}{2}\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((3 r - 2)^2=9 r^{2} - 12 r + 4\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=\\dfrac{n \\left(6 n^{2} - 3 n - 1\\right)}{2}.\\]</p><p>Expanded rth term: \\(9 r^{2} - 12 r + 4\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(6 n^{2} - 3 n - 1\\right)}{2}\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "9*r^2 - 12*r + 4",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(6*n^2 - 3*n - 1)/2",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-V01",
+      "family_uid": "M4U-9231-SER-V2-L02-F01",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 1",
+      "collection": "variant",
+      "prompt_html": "<p>The rth term of a series is \\((5 r - 3)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(25 r^{2} - 30 r + 9\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(50 n^{2} - 15 n - 11\\right)}{6}\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((5 r - 3)^2=25 r^{2} - 30 r + 9\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=\\dfrac{n \\left(50 n^{2} - 15 n - 11\\right)}{6}.\\]</p><p>Expanded rth term: \\(25 r^{2} - 30 r + 9\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(50 n^{2} - 15 n - 11\\right)}{6}\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "25*r^2 - 30*r + 9",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(50*n^2 - 15*n - 11)/6",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-P02",
+      "family_uid": "M4U-9231-SER-V2-L02-F02",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 2",
+      "collection": "short",
+      "prompt_html": "<p>The rth term of a series is \\((4 r - 3)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(16 r^{2} - 24 r + 9\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(16 n^{2} - 12 n - 1\\right)}{3}\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((4 r - 3)^2=16 r^{2} - 24 r + 9\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=\\dfrac{n \\left(16 n^{2} - 12 n - 1\\right)}{3}.\\]</p><p>Expanded rth term: \\(16 r^{2} - 24 r + 9\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(16 n^{2} - 12 n - 1\\right)}{3}\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "16*r^2 - 24*r + 9",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(16*n^2 - 12*n - 1)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-V02",
+      "family_uid": "M4U-9231-SER-V2-L02-F02",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 2",
+      "collection": "variant",
+      "prompt_html": "<p>The rth term of a series is \\((6 r - 4)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(36 r^{2} - 48 r + 16\\)</p><p>Partial sum S_n: \\(2 n \\left(6 n^{2} - 3 n - 1\\right)\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((6 r - 4)^2=36 r^{2} - 48 r + 16\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=2 n \\left(6 n^{2} - 3 n - 1\\right).\\]</p><p>Expanded rth term: \\(36 r^{2} - 48 r + 16\\)</p><p>Partial sum S_n: \\(2 n \\left(6 n^{2} - 3 n - 1\\right)\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "36*r^2 - 48*r + 16",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "2*n*(6*n^2 - 3*n - 1)",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-P03",
+      "family_uid": "M4U-9231-SER-V2-L02-F03",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 3",
+      "collection": "short",
+      "prompt_html": "<p>The rth term of a series is \\((5 r - 4)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(25 r^{2} - 40 r + 16\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(50 n^{2} - 45 n + 1\\right)}{6}\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((5 r - 4)^2=25 r^{2} - 40 r + 16\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=\\dfrac{n \\left(50 n^{2} - 45 n + 1\\right)}{6}.\\]</p><p>Expanded rth term: \\(25 r^{2} - 40 r + 16\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(50 n^{2} - 45 n + 1\\right)}{6}\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "25*r^2 - 40*r + 16",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(50*n^2 - 45*n + 1)/6",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L02-V03",
+      "family_uid": "M4U-9231-SER-V2-L02-F03",
+      "lesson": "patterns",
+      "title": "Recognising patterns in series · 3",
+      "collection": "variant",
+      "prompt_html": "<p>The rth term of a series is \\((7 r - 5)^2\\). Find its sum to \\(n\\) terms.</p>",
+      "answer_html": "<p>Expanded rth term: \\(49 r^{2} - 70 r + 25\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(7 n + 1\\right) \\left(14 n - 11\\right)}{6}\\)</p>",
+      "solution_html": "<p>Expand before summing: \\((7 r - 5)^2=49 r^{2} - 70 r + 25\\). Substitute the standard sums of \\(r^2,r,1\\): \\[S_n=\\dfrac{n \\left(7 n + 1\\right) \\left(14 n - 11\\right)}{6}.\\]</p><p>Expanded rth term: \\(49 r^{2} - 70 r + 25\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(7 n + 1\\right) \\left(14 n - 11\\right)}{6}\\)</p>",
+      "hint_html": "<p>Write the rth term or repeating group explicitly. Check its first and last members before substituting the standard formulae.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "expanded",
+          "label": "Expanded rth term",
+          "type": "polynomial",
+          "expected": "49*r^2 - 70*r + 25",
+          "variables": [
+            "r"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(7*n + 1)*(14*n - 11)/6",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded rth term</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L02-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-P01",
+      "family_uid": "M4U-9231-SER-V2-L03-F01",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(3 r^{2} + 2 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(n \\left(2 n + 1\\right) \\left(13 n + 5\\right)\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(3 r^{2} + 2 r)\\). Standard sums give \\(F(n)=\\dfrac{n \\left(n + 1\\right) \\left(2 n + 3\\right)}{2}\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=n \\left(2 n + 1\\right) \\left(13 n + 5\\right).\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(n \\left(2 n + 1\\right) \\left(13 n + 5\\right)\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n + 1)*(13*n + 5)",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-V01",
+      "family_uid": "M4U-9231-SER-V2-L03-F01",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(5 r^{2} + 3 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 23\\right)}{3}\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(5 r^{2} + 3 r)\\). Standard sums give \\(F(n)=\\dfrac{n \\left(n + 1\\right) \\left(5 n + 7\\right)}{3}\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 23\\right)}{3}.\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 23\\right)}{3}\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n + 1)*(65*n + 23)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-P02",
+      "family_uid": "M4U-9231-SER-V2-L03-F02",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(4 r^{2} + 3 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{2 n \\left(2 n + 1\\right) \\left(26 n + 11\\right)}{3}\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(4 r^{2} + 3 r)\\). Standard sums give \\(F(n)=\\dfrac{n \\left(n + 1\\right) \\left(8 n + 13\\right)}{6}\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=\\dfrac{2 n \\left(2 n + 1\\right) \\left(26 n + 11\\right)}{3}.\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{2 n \\left(2 n + 1\\right) \\left(26 n + 11\\right)}{3}\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "2*n*(2*n + 1)*(26*n + 11)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-V02",
+      "family_uid": "M4U-9231-SER-V2-L03-F02",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(6 r^{2} + 4 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(2 n \\left(2 n + 1\\right) \\left(13 n + 5\\right)\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(6 r^{2} + 4 r)\\). Standard sums give \\(F(n)=n \\left(n + 1\\right) \\left(2 n + 3\\right)\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=2 n \\left(2 n + 1\\right) \\left(13 n + 5\\right).\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(2 n \\left(2 n + 1\\right) \\left(13 n + 5\\right)\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "2*n*(2*n + 1)*(13*n + 5)",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-P03",
+      "family_uid": "M4U-9231-SER-V2-L03-F03",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(5 r^{2} + 4 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 29\\right)}{3}\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(5 r^{2} + 4 r)\\). Standard sums give \\(F(n)=\\dfrac{n \\left(n + 1\\right) \\left(10 n + 17\\right)}{6}\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 29\\right)}{3}.\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(65 n + 29\\right)}{3}\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n + 1)*(65*n + 29)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L03-V03",
+      "family_uid": "M4U-9231-SER-V2-L03-F03",
+      "lesson": "finite-sums",
+      "title": "Summations with different limits · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(\\sum_{r=n}^{3n}(7 r^{2} + 5 r)\\) for positive integers \\(n\\).</p>",
+      "answer_html": "<p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(91 n + 37\\right)}{3}\\)</p>",
+      "solution_html": "<p>Let \\(F(k)=\\sum_{r=1}^{k}(7 r^{2} + 5 r)\\). Standard sums give \\(F(n)=\\dfrac{n \\left(n + 1\\right) \\left(7 n + 11\\right)}{3}\\). The required sum includes \\(r=n\\), so subtract the prefix ending at \\(n-1\\): \\[F(3n)-F(n-1)=\\dfrac{n \\left(2 n + 1\\right) \\left(91 n + 37\\right)}{3}.\\]</p><p>Number of terms: \\(2 n + 1\\)</p><p>Partial sum S_n: \\(\\dfrac{n \\left(2 n + 1\\right) \\left(91 n + 37\\right)}{3}\\)</p>",
+      "hint_html": "<p>Define F(k) as the sum from 1 to k. Subtract F(a-1), not F(a), when the first required index is a.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "polynomial",
+          "expected": "2*n + 1",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "polynomial",
+          "expected": "n*(2*n + 1)*(91*n + 37)/3",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L03-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-P01",
+      "family_uid": "M4U-9231-SER-V2-L04-F01",
+      "lesson": "differences",
+      "title": "Method of differences · 1",
+      "collection": "short",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{3}{\\left(r + 2\\right) \\left(r + 3\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n}{n + 3}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{3}{\\left(r + 2\\right) \\left(r + 3\\right)}=3\\left(\\frac1{r+2}-\\frac1{r+3}\\right).\\] The index shift is 1, so retain 1 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{n}{n + 3}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{n}{n + 3}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n/(n + 3)",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-V01",
+      "family_uid": "M4U-9231-SER-V2-L04-F01",
+      "lesson": "differences",
+      "title": "Method of differences · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{5}{\\left(r + 3\\right) \\left(r + 4\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{5 n}{4 n + 16}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{5}{\\left(r + 3\\right) \\left(r + 4\\right)}=5\\left(\\frac1{r+3}-\\frac1{r+4}\\right).\\] The index shift is 1, so retain 1 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{5 n}{4 \\left(n + 4\\right)}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{5 n}{4 n + 16}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "5*n/(4*(n + 4))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-P02",
+      "family_uid": "M4U-9231-SER-V2-L04-F02",
+      "lesson": "differences",
+      "title": "Method of differences · 2",
+      "collection": "short",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{4}{\\left(r + 3\\right) \\left(r + 5\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(9 n + 41\\right)}{\\left(n + 5\\right) \\left(10 n + 40\\right)}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{4}{\\left(r + 3\\right) \\left(r + 5\\right)}=2\\left(\\frac1{r+3}-\\frac1{r+5}\\right).\\] The index shift is 2, so retain 2 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{n \\left(9 n + 41\\right)}{10 \\left(n + 4\\right) \\left(n + 5\\right)}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{n \\left(9 n + 41\\right)}{\\left(n + 5\\right) \\left(10 n + 40\\right)}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(9*n + 41)/(10*(n + 4)*(n + 5))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-V02",
+      "family_uid": "M4U-9231-SER-V2-L04-F02",
+      "lesson": "differences",
+      "title": "Method of differences · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{6}{\\left(r + 4\\right) \\left(r + 6\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 61\\right)}{\\left(n + 6\\right) \\left(10 n + 50\\right)}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{6}{\\left(r + 4\\right) \\left(r + 6\\right)}=3\\left(\\frac1{r+4}-\\frac1{r+6}\\right).\\] The index shift is 2, so retain 2 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{n \\left(11 n + 61\\right)}{10 \\left(n + 5\\right) \\left(n + 6\\right)}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 61\\right)}{\\left(n + 6\\right) \\left(10 n + 50\\right)}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(11*n + 61)/(10*(n + 5)*(n + 6))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-P03",
+      "family_uid": "M4U-9231-SER-V2-L04-F03",
+      "lesson": "differences",
+      "title": "Method of differences · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{5}{\\left(r + 4\\right) \\left(r + 7\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(107 n^{2} + 1296 n + 3889\\right)}{\\left(n + 6\\right) \\left(n + 7\\right) \\left(126 n + 630\\right)}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{5}{\\left(r + 4\\right) \\left(r + 7\\right)}=\\dfrac{5}{3}\\left(\\frac1{r+4}-\\frac1{r+7}\\right).\\] The index shift is 3, so retain 3 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{n \\left(107 n^{2} + 1296 n + 3889\\right)}{126 \\left(n + 5\\right) \\left(n + 6\\right) \\left(n + 7\\right)}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{n \\left(107 n^{2} + 1296 n + 3889\\right)}{\\left(n + 6\\right) \\left(n + 7\\right) \\left(126 n + 630\\right)}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(107*n^2 + 1296*n + 3889)/(126*(n + 5)*(n + 6)*(n + 7))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L04-V03",
+      "family_uid": "M4U-9231-SER-V2-L04-F03",
+      "lesson": "differences",
+      "title": "Method of differences · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use the method of differences to find \\(\\sum_{r=1}^{n}\\dfrac{7}{\\left(r + 5\\right) \\left(r + 8\\right)}\\). Show which boundary terms survive.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(73 n^{2} + 1029 n + 3602\\right)}{\\left(n + 7\\right) \\left(n + 8\\right) \\left(72 n + 432\\right)}\\)</p>",
+      "solution_html": "<p>Use \\[\\dfrac{7}{\\left(r + 5\\right) \\left(r + 8\\right)}=\\dfrac{7}{3}\\left(\\frac1{r+5}-\\frac1{r+8}\\right).\\] The index shift is 3, so retain 3 terms at each end. Cancel the common interior terms and restore the factor: \\[S_n=\\dfrac{n \\left(73 n^{2} + 1029 n + 3602\\right)}{72 \\left(n + 6\\right) \\left(n + 7\\right) \\left(n + 8\\right)}.\\] This also holds for short sums because overlapping boundary terms cancel.</p><p>Partial sum S_n: \\(\\dfrac{n \\left(73 n^{2} + 1029 n + 3602\\right)}{\\left(n + 7\\right) \\left(n + 8\\right) \\left(72 n + 432\\right)}\\)</p>",
+      "hint_html": "<p>Decompose the fraction, identify the index shift and write the first and last pairs. Keep every surviving boundary term, including overlap in a short sum.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(73*n^2 + 1029*n + 3602)/(72*(n + 6)*(n + 7)*(n + 8))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L04-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-P01",
+      "family_uid": "M4U-9231-SER-V2-L05-F01",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{6}{\\left(r + 2\\right) \\left(r + 3\\right) \\left(r + 4\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 7\\right)}{\\left(n + 4\\right) \\left(4 n + 12\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[3\\left(\\frac1{(r+2)(r+3)}-\\frac1{(r+3)(r+4)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 7\\right)}{4 \\left(n + 3\\right) \\left(n + 4\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 7\\right)}{\\left(n + 4\\right) \\left(4 n + 12\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 7)/(4*(n + 3)*(n + 4))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-V01",
+      "family_uid": "M4U-9231-SER-V2-L05-F01",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{10}{\\left(r + 3\\right) \\left(r + 4\\right) \\left(r + 5\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 9\\right)}{\\left(n + 5\\right) \\left(4 n + 16\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[5\\left(\\frac1{(r+3)(r+4)}-\\frac1{(r+4)(r+5)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 9\\right)}{4 \\left(n + 4\\right) \\left(n + 5\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 9\\right)}{\\left(n + 5\\right) \\left(4 n + 16\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 9)/(4*(n + 4)*(n + 5))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-P02",
+      "family_uid": "M4U-9231-SER-V2-L05-F02",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{8}{\\left(r + 3\\right) \\left(r + 4\\right) \\left(r + 5\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 9\\right)}{\\left(n + 5\\right) \\left(5 n + 20\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[4\\left(\\frac1{(r+3)(r+4)}-\\frac1{(r+4)(r+5)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 9\\right)}{5 \\left(n + 4\\right) \\left(n + 5\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 9\\right)}{\\left(n + 5\\right) \\left(5 n + 20\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 9)/(5*(n + 4)*(n + 5))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-V02",
+      "family_uid": "M4U-9231-SER-V2-L05-F02",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{12}{\\left(r + 4\\right) \\left(r + 5\\right) \\left(r + 6\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 11\\right)}{\\left(n + 6\\right) \\left(5 n + 25\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[6\\left(\\frac1{(r+4)(r+5)}-\\frac1{(r+5)(r+6)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 11\\right)}{5 \\left(n + 5\\right) \\left(n + 6\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 11\\right)}{\\left(n + 6\\right) \\left(5 n + 25\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 11)/(5*(n + 5)*(n + 6))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-P03",
+      "family_uid": "M4U-9231-SER-V2-L05-F03",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{10}{\\left(r + 4\\right) \\left(r + 5\\right) \\left(r + 6\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 11\\right)}{\\left(n + 6\\right) \\left(6 n + 30\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[5\\left(\\frac1{(r+4)(r+5)}-\\frac1{(r+5)(r+6)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 11\\right)}{6 \\left(n + 5\\right) \\left(n + 6\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 11\\right)}{\\left(n + 6\\right) \\left(6 n + 30\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 11)/(6*(n + 5)*(n + 6))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L05-V03",
+      "family_uid": "M4U-9231-SER-V2-L05-F03",
+      "lesson": "advanced-differences",
+      "title": "More advanced method of differences · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(S_n=\\sum_{r=1}^{n}\\dfrac{14}{\\left(r + 5\\right) \\left(r + 6\\right) \\left(r + 7\\right)}\\) using adjacent differences.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(n + 13\\right)}{\\left(n + 7\\right) \\left(6 n + 36\\right)}\\)</p>",
+      "solution_html": "<p>Write the general term as \\[7\\left(\\frac1{(r+5)(r+6)}-\\frac1{(r+6)(r+7)}\\right).\\] The middle fractions cancel. Retain the first positive and last negative fraction: \\[S_n=\\dfrac{n \\left(n + 13\\right)}{6 \\left(n + 6\\right) \\left(n + 7\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(n + 13\\right)}{\\left(n + 7\\right) \\left(6 n + 36\\right)}\\)</p>",
+      "hint_html": "<p>Look for adjacent differences of two-factor denominators. If the numerator is linear, group the partial fractions into differences before summing.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(n + 13)/(6*(n + 6)*(n + 7))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L05-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-P01",
+      "family_uid": "M4U-9231-SER-V2-L06-F01",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{3}{\\left(r + 2\\right) \\left(r + 3\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{30}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n}{n + 3}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(88\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{n}{n + 3}.\\] The variable tail tends to zero, giving \\(S_\\infty=1\\). The exact tail is \\(R_n=\\dfrac{3}{n + 3}\\). Solve \\(R_n<\\dfrac{1}{30}\\) without rounding; test the two neighbouring integers. At \\(n=87\\), the tail is \\(\\dfrac{1}{30}\\); at \\(n=88\\) it is \\(\\dfrac{3}{91}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{n}{n + 3}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(88\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n/(n + 3)",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "88"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-V01",
+      "family_uid": "M4U-9231-SER-V2-L06-F01",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{5}{\\left(r + 3\\right) \\left(r + 4\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{30}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{5 n}{4 n + 16}\\)</p><p>Sum to infinity: \\(\\dfrac{5}{4}\\)</p><p>Least positive integer n: \\(147\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{5 n}{4 \\left(n + 4\\right)}.\\] The variable tail tends to zero, giving \\(S_\\infty=\\dfrac{5}{4}\\). The exact tail is \\(R_n=\\dfrac{5}{n + 4}\\). Solve \\(R_n<\\dfrac{1}{30}\\) without rounding; test the two neighbouring integers. At \\(n=146\\), the tail is \\(\\dfrac{1}{30}\\); at \\(n=147\\) it is \\(\\dfrac{5}{151}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{5 n}{4 n + 16}\\)</p><p>Sum to infinity: \\(\\dfrac{5}{4}\\)</p><p>Least positive integer n: \\(147\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "5*n/(4*(n + 4))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "5/4"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "147"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-P02",
+      "family_uid": "M4U-9231-SER-V2-L06-F02",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 2",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{4}{\\left(r + 3\\right) \\left(r + 4\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{40}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n}{n + 4}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(157\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{n}{n + 4}.\\] The variable tail tends to zero, giving \\(S_\\infty=1\\). The exact tail is \\(R_n=\\dfrac{4}{n + 4}\\). Solve \\(R_n<\\dfrac{1}{40}\\) without rounding; test the two neighbouring integers. At \\(n=156\\), the tail is \\(\\dfrac{1}{40}\\); at \\(n=157\\) it is \\(\\dfrac{4}{161}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{n}{n + 4}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(157\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n/(n + 4)",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "157"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-V02",
+      "family_uid": "M4U-9231-SER-V2-L06-F02",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 2",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{6}{\\left(r + 4\\right) \\left(r + 5\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{40}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{6 n}{5 n + 25}\\)</p><p>Sum to infinity: \\(\\dfrac{6}{5}\\)</p><p>Least positive integer n: \\(236\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{6 n}{5 \\left(n + 5\\right)}.\\] The variable tail tends to zero, giving \\(S_\\infty=\\dfrac{6}{5}\\). The exact tail is \\(R_n=\\dfrac{6}{n + 5}\\). Solve \\(R_n<\\dfrac{1}{40}\\) without rounding; test the two neighbouring integers. At \\(n=235\\), the tail is \\(\\dfrac{1}{40}\\); at \\(n=236\\) it is \\(\\dfrac{6}{241}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{6 n}{5 n + 25}\\)</p><p>Sum to infinity: \\(\\dfrac{6}{5}\\)</p><p>Least positive integer n: \\(236\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "6*n/(5*(n + 5))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "6/5"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "236"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-P03",
+      "family_uid": "M4U-9231-SER-V2-L06-F03",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{5}{\\left(r + 4\\right) \\left(r + 5\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{50}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n}{n + 5}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(246\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{n}{n + 5}.\\] The variable tail tends to zero, giving \\(S_\\infty=1\\). The exact tail is \\(R_n=\\dfrac{5}{n + 5}\\). Solve \\(R_n<\\dfrac{1}{50}\\) without rounding; test the two neighbouring integers. At \\(n=245\\), the tail is \\(\\dfrac{1}{50}\\); at \\(n=246\\) it is \\(\\dfrac{5}{251}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{n}{n + 5}\\)</p><p>Sum to infinity: \\(1\\)</p><p>Least positive integer n: \\(246\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n/(n + 5)",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "246"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L06-V03",
+      "family_uid": "M4U-9231-SER-V2-L06-F03",
+      "lesson": "convergence",
+      "title": "Convergence and remainders · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{7}{\\left(r + 5\\right) \\left(r + 6\\right)}\\), find \\(S_n\\), \\(S_\\infty\\) and the least positive integer \\(n\\) for which \\(|S_\\infty-S_n|<\\dfrac{1}{50}\\).</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{7 n}{6 n + 36}\\)</p><p>Sum to infinity: \\(\\dfrac{7}{6}\\)</p><p>Least positive integer n: \\(345\\)</p>",
+      "solution_html": "<p>Adjacent differences give \\[S_n=\\dfrac{7 n}{6 \\left(n + 6\\right)}.\\] The variable tail tends to zero, giving \\(S_\\infty=\\dfrac{7}{6}\\). The exact tail is \\(R_n=\\dfrac{7}{n + 6}\\). Solve \\(R_n<\\dfrac{1}{50}\\) without rounding; test the two neighbouring integers. At \\(n=344\\), the tail is \\(\\dfrac{1}{50}\\); at \\(n=345\\) it is \\(\\dfrac{7}{351}\\). Only the latter is below the required bound.</p><p>Partial sum S_n: \\(\\dfrac{7 n}{6 n + 36}\\)</p><p>Sum to infinity: \\(\\dfrac{7}{6}\\)</p><p>Least positive integer n: \\(345\\)</p>",
+      "hint_html": "<p>Find the finite partial sum first. The signed remainder is the limiting sum minus the partial sum. For a strict error bound, check the adjacent integers.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "7*n/(6*(n + 6))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "7/6"
+        },
+        {
+          "key": "n",
+          "label": "Least positive integer n",
+          "type": "number",
+          "expected": "345"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive integer n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L06-V03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-P01",
+      "family_uid": "M4U-9231-SER-V2-L07-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{3 r + 2}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 19\\right)}{\\left(n + 3\\right) \\left(12 n + 24\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{11}{12}\\)</p><p>Exact remainder R_n: \\(\\dfrac{6 n + 11}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{7}{2 \\left(r + 3\\right)} + \\dfrac{4}{r + 2} - \\dfrac{1}{2 \\left(r + 1\\right)}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(11 n + 19\\right)}{12 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{11}{12}\\), then subtract: \\[R_n=\\dfrac{6 n + 11}{2 \\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 19\\right)}{\\left(n + 3\\right) \\left(12 n + 24\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{11}{12}\\)</p><p>Exact remainder R_n: \\(\\dfrac{6 n + 11}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(11*n + 19)/(12*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "11/12"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(6*n + 11)/(2*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-P01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-V01",
+      "family_uid": "M4U-9231-SER-V2-L07-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{5 r + 3}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(3 n + 5\\right)}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{3}{2}\\)</p><p>Exact remainder R_n: \\(\\dfrac{5 n + 9}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{6}{r + 3} + \\dfrac{7}{r + 2} - \\dfrac{1}{r + 1}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(3 n + 5\\right)}{2 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{3}{2}\\), then subtract: \\[R_n=\\dfrac{5 n + 9}{\\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(3 n + 5\\right)}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{3}{2}\\)</p><p>Exact remainder R_n: \\(\\dfrac{5 n + 9}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(3*n + 5)/(2*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "3/2"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(5*n + 9)/((n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-V01"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-P02",
+      "family_uid": "M4U-9231-SER-V2-L07-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{4 r + 3}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(5 n + 9\\right)}{\\left(n + 3\\right) \\left(4 n + 8\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{5}{4}\\)</p><p>Exact remainder R_n: \\(\\dfrac{8 n + 15}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{9}{2 \\left(r + 3\\right)} + \\dfrac{5}{r + 2} - \\dfrac{1}{2 \\left(r + 1\\right)}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(5 n + 9\\right)}{4 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{5}{4}\\), then subtract: \\[R_n=\\dfrac{8 n + 15}{2 \\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(5 n + 9\\right)}{\\left(n + 3\\right) \\left(4 n + 8\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{5}{4}\\)</p><p>Exact remainder R_n: \\(\\dfrac{8 n + 15}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(5*n + 9)/(4*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "5/4"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(8*n + 15)/(2*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-P02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-V02",
+      "family_uid": "M4U-9231-SER-V2-L07-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{6 r + 4}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 19\\right)}{\\left(n + 3\\right) \\left(6 n + 12\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{11}{6}\\)</p><p>Exact remainder R_n: \\(\\dfrac{6 n + 11}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{7}{r + 3} + \\dfrac{8}{r + 2} - \\dfrac{1}{r + 1}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(11 n + 19\\right)}{6 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{11}{6}\\), then subtract: \\[R_n=\\dfrac{6 n + 11}{\\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(11 n + 19\\right)}{\\left(n + 3\\right) \\left(6 n + 12\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{11}{6}\\)</p><p>Exact remainder R_n: \\(\\dfrac{6 n + 11}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(11*n + 19)/(6*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "11/6"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(6*n + 11)/((n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-V02"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-P03",
+      "family_uid": "M4U-9231-SER-V2-L07-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{5 r + 4}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(19 n + 35\\right)}{\\left(n + 3\\right) \\left(12 n + 24\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{19}{12}\\)</p><p>Exact remainder R_n: \\(\\dfrac{10 n + 19}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{11}{2 \\left(r + 3\\right)} + \\dfrac{6}{r + 2} - \\dfrac{1}{2 \\left(r + 1\\right)}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(19 n + 35\\right)}{12 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{19}{12}\\), then subtract: \\[R_n=\\dfrac{10 n + 19}{2 \\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(19 n + 35\\right)}{\\left(n + 3\\right) \\left(12 n + 24\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{19}{12}\\)</p><p>Exact remainder R_n: \\(\\dfrac{10 n + 19}{\\left(n + 3\\right) \\left(2 n + 4\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(19*n + 35)/(12*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "19/12"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(10*n + 19)/(2*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-P03"
+    },
+    {
+      "id": "M4U-9231-SER-V2-L07-V03",
+      "family_uid": "M4U-9231-SER-V2-L07-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(u_r=\\dfrac{7 r + 5}{\\left(r + 1\\right) \\left(r + 2\\right) \\left(r + 3\\right)}\\), find the partial fractions, show cancellation to obtain \\(S_n\\), and deduce \\(S_\\infty\\) and the exact remainder.</p>",
+      "answer_html": "<p>Partial sum S_n: \\(\\dfrac{n \\left(13 n + 23\\right)}{\\left(n + 3\\right) \\left(6 n + 12\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{13}{6}\\)</p><p>Exact remainder R_n: \\(\\dfrac{7 n + 13}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "solution_html": "<p>Clearing denominators and substituting the three roots gives \\[u_r=- \\dfrac{8}{r + 3} + \\dfrac{9}{r + 2} - \\dfrac{1}{r + 1}.\\] The coefficients sum to zero. Group them into adjacent differences, write the first and last pairs and cancel. This gives \\[S_n=\\dfrac{n \\left(13 n + 23\\right)}{6 \\left(n + 2\\right) \\left(n + 3\\right)}.\\] Take the finite limit, \\(S_\\infty=\\dfrac{13}{6}\\), then subtract: \\[R_n=\\dfrac{7 n + 13}{\\left(n + 2\\right) \\left(n + 3\\right)}.\\]</p><p>Partial sum S_n: \\(\\dfrac{n \\left(13 n + 23\\right)}{\\left(n + 3\\right) \\left(6 n + 12\\right)}\\)</p><p>Sum to infinity: \\(\\dfrac{13}{6}\\)</p><p>Exact remainder R_n: \\(\\dfrac{7 n + 13}{\\left(n + 2\\right) \\left(n + 3\\right)}\\)</p>",
+      "hint_html": "<p>Decide whether the general term is a polynomial or a difference. Use earlier parts, show cancellation where required, and take the limit only after finding the finite expression.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "sn",
+          "label": "Partial sum S_n",
+          "type": "expression",
+          "expected": "n*(13*n + 23)/(6*(n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Sum to infinity",
+          "type": "number",
+          "expected": "13/6"
+        },
+        {
+          "key": "rn",
+          "label": "Exact remainder R_n",
+          "type": "expression",
+          "expected": "(7*n + 13)/((n + 2)*(n + 3))",
+          "variables": [
+            "n"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Partial sum S_n</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum to infinity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact remainder R_n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-SER-V2-L07-V03"
+    }
+  ],
+  "retiredQuestions": [
+    "M4U-9231-SS-P11",
+    "M4U-9231-SS-P21",
+    "M4U-9231-SS-P31",
+    "M4U-9231-SS-P41",
+    "M4U-9231-SS-F11",
+    "M4U-9231-SS-F21",
+    "M4U-9231-SS-F31",
+    "M4U-9231-SS-F41",
+    "M4U-9231-SS-D11",
+    "M4U-9231-SS-D21",
+    "M4U-9231-SS-D31",
+    "M4U-9231-SS-D41",
+    "M4U-9231-SS-C11",
+    "M4U-9231-SS-C21",
+    "M4U-9231-SS-C31",
+    "M4U-9231-SS-C41",
+    "M4U-9231-SS-P12",
+    "M4U-9231-SS-P22",
+    "M4U-9231-SS-P32",
+    "M4U-9231-SS-P42",
+    "M4U-9231-SS-F12",
+    "M4U-9231-SS-F22",
+    "M4U-9231-SS-F32",
+    "M4U-9231-SS-F42",
+    "M4U-9231-SS-D12",
+    "M4U-9231-SS-D22",
+    "M4U-9231-SS-D32",
+    "M4U-9231-SS-D42",
+    "M4U-9231-SS-C12",
+    "M4U-9231-SS-C22",
+    "M4U-9231-SS-C32",
+    "M4U-9231-SS-C42"
+  ]
+}

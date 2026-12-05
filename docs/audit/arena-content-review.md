@@ -144,3 +144,7 @@ The 62 authored examination question objects remain verbatim, and old training t
 ## FP1 Rational functions - supplied v2 teaching, 6 December 2026
 
 Reviewed all supplied methods, examples and solutions against the owner's 77-page reference. The ten-lesson sequence retains the full theory, 35 source examples, all 62 independent tasks, 20 Your turn and ten Stop and Think checks. One supplementary reconstruction example and 62 fresh practice/review tasks are original. Domain exclusions, poles/holes, range endpoints, degenerate equations, reciprocals, both modulus mappings and both square-root branches are explicit. Result fields accept exact equivalent equations, inequalities, interval unions, fractions and coordinate sets; freehand sketches and proofs require paper comparison with full solutions. KaTeX formulae, HTML tables, SVG plots, and original graph colours. [Evidence and assessment map](arena-fp1-rational-learning-v2-20261206.md). The 53 authored examination tasks and private archive remain unchanged.
+
+## 2026-12-06 — FP1 Summation owner v2
+
+Summation §1.3: all 21 source worked examples, 14 Your Turn and 50 independent questions retained; proof checks are explicitly result checkpoints. New practice: 21 families plus 21 fresh variants. All 68 authored exams retained verbatim. [Review](fp1-summation-owner-v2-20261206.md).

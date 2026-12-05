@@ -1,5 +1,6 @@
 /** Bounded exact algebra for independent practice; never eval user input. */
 import { isCoordinateField, normaliseAnswerLabel, rangeOutputs, scalarLabels, setSymbol } from "./answer-notation";
+import { sameRationalFunction } from "./rational-function-answer";
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
 type Poly = Map<number, Scalar>; // base-7 exponents: two declared variables, then the exact constant pi
@@ -538,6 +539,17 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     const raw=input.trim().replace(/[−–]/g,"-"),actual=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw)?Number(raw):numeric(raw);
     if(!Number.isFinite(actual)||field.minimum!==undefined&&actual<field.minimum||field.maximum!==undefined&&actual>field.maximum)return false;
     return Math.abs(actual-target)<=tolerance+8*Number.EPSILON*Math.max(1,Math.abs(actual),Math.abs(target));
+  }
+  if (field.type === "expression") {
+    if (typeof field.expected !== "string" || field.variables?.length !== 1) return fail();
+    const labels: Record<string,string[]> = { sn:["Sn","S_n","S_{n}","S(n)"], rn:["Rn","R_n","R_{n}","R(n)"], ur:["ur","u_r","u_{r}","u(r)"] };
+    const assignment = /^\s*([^=]+?)\s*=\s*/.exec(input);
+    if (assignment) {
+      if (!(labels[field.key] ?? []).some(label=>normaliseAnswerLabel(label)===normaliseAnswerLabel(assignment[1])))
+        throw new AnswerVariableError("Enter the expression on its own or use the result label shown in the question.", true);
+      input=input.slice(assignment[0].length);
+    }
+    return sameRationalFunction(input,field.expected,field.variables[0]);
   }
   if (field.type === "choice") { if (!Object.hasOwn(field.options ?? {}, input)) fail(); return input === field.expected; }
   if (field.type === "ratio") {

@@ -18,6 +18,10 @@ export function scalarSymbol(field: Field) {
 
 export function scalarLabels(field: Field) {
   const labels = [scalarSymbol(field)].filter((label): label is string => !!label);
+  if (field.type === "polynomial" && ["sn", "rn", "ur"].includes(field.key)) {
+    const [letter,index] = field.key === "sn" ? ["S","n"] : field.key === "rn" ? ["R","n"] : ["u","r"];
+    labels.push(letter+index,letter+"_"+index,letter+"_{"+index+"}",letter+"("+index+")");
+  }
   const powerSum = /^s(minus)?(\d+)$/i.exec(field.key);
   if (powerSum) {
     const index = (powerSum[1] ? "-" : "") + powerSum[2];
