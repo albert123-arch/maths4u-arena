@@ -1,3 +1,4 @@
+import { prepareArchiveMarkSchemeHtml } from "./exam-archive-ms-layout";
 import { requireVisibleTasks } from "./cambridge-access";
 import sanitizeHtml from "sanitize-html";
 import katex from "katex";
@@ -122,9 +123,12 @@ export function renderContent(raw: string, anonymousImages = false) {
   });
   const html=sanitizeHtml(prepared, {
     allowedTags: ["p", "br", "strong", "em", "b", "i", "u", "sub", "sup", "ul", "ol", "li", "span", "div", "blockquote", "h2", "h3", "h4", "table", "thead", "tbody", "tr", "th", "td", "img"],
-    allowedAttributes: { img: ["src", "alt", "width", "height"], td: ["colspan", "rowspan"], th: ["colspan", "rowspan", "scope"], table: ["class"], div: ["class"], ol: ["type", "start", "class"], span: ["class"] },
+    allowedAttributes: { img: ["src", "alt", "width", "height"], td: ["colspan", "rowspan", "class", "data-ms-label", "role"], th: ["colspan", "rowspan", "scope", "class", "data-ms-label", "role"], tr: ["class", "role"], table: ["class", "role"], div: ["class"], ol: ["type", "start", "class"], span: ["class"] },
     allowedClasses: { ol: ["parts"], span: ["marks"], table: ["stem-leaf", "stem-leaf-back", "archive-ms", "archive-ms-legacy6", "archive-ms-modern4", "archive-ms-three", "archive-ms-plain3"],
-      div: ["stem-leaf-scroll", "table-scroll", "archive-ms-note"] },
+      div: ["stem-leaf-scroll", "table-scroll", "archive-ms-note", "archive-ms-view", "archive-ms-scroll", "archive-ms-cell"],
+      tr: ["archive-ms-row-start", "archive-ms-row-continuation"],
+      td: ["archive-ms-question", "archive-ms-commentary", "archive-ms-answer", "archive-ms-marks", "archive-ms-part-total", "archive-ms-total", "archive-ms-guidance", "archive-ms-empty"],
+      th: ["archive-ms-question", "archive-ms-commentary", "archive-ms-answer", "archive-ms-marks", "archive-ms-part-total", "archive-ms-total", "archive-ms-guidance", "archive-ms-empty"] },
     allowedSchemes: [], allowProtocolRelative: false,
     transformTags: {
       img: (tagName, attribs) => {
@@ -282,4 +286,8 @@ export async function editorTask(actor: Actor, id: string) {
 export async function exportTask(actor: Actor, id: string) {
   const task = await editorTask(actor,id), version = task.versions[0];
   return { project: "arena", records: [{ id: task.id, version: version.number, material: taskSchema.parse({ ...editableVersion(version), visibility:task.visibility, featureKey:task.featureKey, topicIds:task.topics.map(t=>t.topicId) }) }] };
+}
+
+export function renderArchiveMarkScheme(raw: string) {
+  return renderContent(prepareArchiveMarkSchemeHtml(raw)).replace(/<img\b[^>]*>/gi, "");
 }

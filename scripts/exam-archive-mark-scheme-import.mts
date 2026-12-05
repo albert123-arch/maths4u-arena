@@ -91,7 +91,7 @@ export async function importArchiveMarkSchemes(client: Client, input: unknown, r
       if (!previous.answerHtml || !previous.solutionHtml) throw new Error("MS_SUPPORT_REVIEW_REQUIRED");
       const transcription = {
         format: "verified-ms-transcription-v1", batch: pack.key, entryHash,
-        baseSupportHash: previous.contentHash, htmlHash: archiveMarkSchemeHtmlHash(row.markSchemeHtml), evidence: row.evidence,
+        baseSupportHash: proof?.baseSupportHash ?? previous.contentHash, htmlHash: archiveMarkSchemeHtmlHash(row.markSchemeHtml), evidence: row.evidence,
       };
       const contentHash = archiveSupportHash({ previous: previous.contentHash, transcription, markSchemeHtml: row.markSchemeHtml });
       const revision = previous.revision + 1;

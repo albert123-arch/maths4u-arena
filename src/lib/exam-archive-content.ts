@@ -5,7 +5,7 @@ import type { Prisma } from "../generated/prisma/client";
 import { db } from "./prisma";
 import { ensure, AppError } from "./errors";
 import { digest } from "./security";
-import { renderContent } from "./content";
+import { renderContent, renderArchiveMarkScheme } from "./content";
 import { privateStorageRoot } from "./storage-config";
 import { verifyBankSvg } from "./bank-svg.mjs";
 import { type ExamArchiveAccess, examArchiveHeaders, examArchiveId, logExamArchiveAccess } from "./exam-archive-access";
@@ -53,8 +53,8 @@ function internalArchiveDiagrams(value: unknown) {
   }) : []);
 }
 
-export function archiveTypedHtml(questionId: string, text: string | null | undefined, images: unknown) {
-  const html = archiveHtml(text);
+export function archiveTypedHtml(questionId: string, text: string | null | undefined, images: unknown, render: (value: string) => string = archiveHtml) {
+  const html = render(text ?? "");
   if (!html.includes("[[diagram:")) return html;
   const diagrams = internalArchiveDiagrams(images);
   // Only whole, sanitised marker paragraphs can insert a private asset.
@@ -245,7 +245,7 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
       const raw = { answer: reviewed.answerHtml, hint: reviewed.hintHtml,
         solution: reviewed.solutionHtml, "mark-scheme": reviewed.markSchemeHtml }[kind];
       if (kind === "answer" || kind === "hint" || raw) {
-        const html = archiveHtml(raw);
+        const html = kind === "mark-scheme" ? renderArchiveMarkScheme(raw ?? "") : archiveHtml(raw);
         ensure(html, 404, "NOT_FOUND");
         await logExamArchiveAccess(access, role + "_READ", question.id);
         return { html, assets: [] };
@@ -284,7 +284,7 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
     });
     const scheme = archiveVerifiedMarkScheme(internal?.markSchemes);
     if (scheme) {
-      const html = archiveTypedHtml(question.id, scheme, internal?.images);
+      const html = archiveTypedHtml(question.id, scheme, internal?.images, renderArchiveMarkScheme);
       ensure(html, 404, "NOT_FOUND");
       await logExamArchiveAccess(access, "MARK_SCHEME_READ", question.id);
       return { html, assets: [] };
@@ -311,7 +311,7 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
     solution: splitArchiveSolution(text?.solution).solution,
     "mark-scheme": text?.markSchemeStatus === "VERIFIED" && text.markSchemeText ? text.markSchemeText : partSchemes.join("\n"),
   };
-  const html = archiveHtml(sources[kind]);
+  const html = kind === "mark-scheme" ? renderArchiveMarkScheme(sources[kind] ?? "") : archiveHtml(sources[kind]);
   const assets = rights.assets ? archiveAssetLinks(question.id, version.assets) : [];
   ensure(html || assets.length, 404, "NOT_FOUND");
   await logExamArchiveAccess(access, role + "_READ", question.id);

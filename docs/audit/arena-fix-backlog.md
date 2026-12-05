@@ -25,3 +25,9 @@ Reconcile earlier findings by evidence. Do not re-implement already functioning 
 | High | AQ-12 | FP1 Roots short answers contain incomplete introductions or only the first printed part; some saved working has inconsistent algebra. | Fixed locally for all 65 existing cards using explicit immutable support revisions, 144 complete answer groups and checked solutions. Whole-question Answer/Solution/MS UI retained. All API and desktop/mobile checks passed. Commit title: `Store reviewed whole-question support for FP1 Roots`. [Evidence](arena-fp1-roots-support-20261205.md). |
 | Medium | AQ-13 | 44 Roots MS were source assets, although 21 were already text tables. | Fixed locally: 44 source-checked transcriptions, 421 HTML rows and 504 KaTeX formulae. All 65 cards now have text MS; the previous 21 MS and every previous revision remain unchanged. Commit title: `Digitise remaining FP1 Roots mark schemes`. [Evidence](arena-fp1-roots-ms-20261205.md). |
 | High | AQ-14 | Other unreviewed archive chapters still use the earlier summary-extraction path. | Not fixed by the Roots pilot. Review solutions and parts chapter by chapter, preserve source hashes, then add checked support revisions. No automatic mass classification. |
+
+
+| Priority | ID | Confirmed problem | Status and acceptance |
+| --- | --- | --- | --- |
+| High | AQ-15 | Offline MS tables split headings/mark codes, and narrow screens require scanning across six columns. | Fixed locally with shared rendering and full-width criterion steps; all 65 MS checked at 375, 768 and 1280 px. Service notes removed from display. [Evidence](arena-fp1-ms-layout-20261205.md). |
+| Medium | AQ-16 | Historical EITHER/OR questions include an alternative from another topic in a topic review. | Recommended separate topic views sharing the same canonical paper question. Full Past Papers source must stay complete. Routing is a separate follow-up, not claimed fixed by AQ-15. |

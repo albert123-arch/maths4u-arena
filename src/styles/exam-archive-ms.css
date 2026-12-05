@@ -1,0 +1,80 @@
+/* Shared by Arena and the private offline review. Only MS resources are affected. */
+.archive-ms-view {
+  min-width: 0;
+  max-width: 100%;
+  --ms-border: var(--c-border, #d9e1ee);
+  --ms-paper: var(--c-surface, #fff);
+  --ms-muted: var(--c-surface-muted, #eef3fb);
+}
+.archive-ms-view .archive-ms-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+.archive-ms-view table.archive-ms {
+  display: table; width: 100%; min-width: 44rem; max-width: none;
+  margin: .75rem 0; border-collapse: collapse; background: var(--ms-paper); font: inherit; line-height: 1.55;
+}
+.archive-ms-view .archive-ms th,
+.archive-ms-view .archive-ms td {
+  padding: .6rem; min-width: 0; max-width: none; border: 1px solid var(--ms-border);
+  text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.archive-ms-view .archive-ms thead th { background: var(--ms-muted); font-weight: 700; }
+.archive-ms-view .archive-ms-question { min-width: 4rem; }
+.archive-ms-view .archive-ms-commentary { min-width: 9rem; }
+.archive-ms-view .archive-ms-marks { min-width: 5rem; }
+.archive-ms-view .archive-ms-part-total,
+.archive-ms-view .archive-ms-total { min-width: 4rem; }
+.archive-ms-view .archive-ms-answer { min-width: 15rem; }
+.archive-ms-view .archive-ms-cell { min-width: 0; max-width: 100%; }
+.archive-ms-view .archive-ms p + p { margin-top: .5rem; }
+.archive-ms-view .archive-ms .katex { white-space: normal; }
+.archive-ms-view .archive-ms-marks .archive-ms-cell { white-space: nowrap; }
+.archive-ms-view .archive-ms-legacy6 td,
+.archive-ms-view .archive-ms-three td { border-top: 0; border-bottom: 0; }
+.archive-ms-view table.archive-ms-three,
+.archive-ms-view table.archive-ms-plain3 { min-width: 32rem; }
+.archive-ms-view table.archive-ms-plain3,
+.archive-ms-view .archive-ms-plain3 th,
+.archive-ms-view .archive-ms-plain3 td { border: 0; background: transparent; }
+
+@media screen and (max-width: 720px) {
+  .archive-ms-view .archive-ms-scroll { overflow: visible; }
+  .archive-ms-view table.archive-ms,
+  .archive-ms-view .archive-ms tbody {
+    display: block; width: 100%; min-width: 0; max-width: 100%; margin: 0; background: transparent;
+  }
+  .archive-ms-view .archive-ms thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+  }
+  .archive-ms-view .archive-ms tbody > tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: .4rem .6rem;
+    margin: .6rem 0; padding: .7rem; border: 1px solid var(--ms-border); border-radius: .4rem; background: var(--ms-paper);
+  }
+  .archive-ms-view .archive-ms tr.archive-ms-row-start { border-top: 2px solid var(--c-primary, #2b57d4); }
+  .archive-ms-view .archive-ms td,
+  .archive-ms-view .archive-ms tbody th {
+    display: block; width: auto; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0;
+  }
+  .archive-ms-view .archive-ms .archive-ms-question { grid-column: 1; grid-row: 1; }
+  .archive-ms-view .archive-ms .archive-ms-marks { grid-column: 2; grid-row: 1; }
+  .archive-ms-view .archive-ms .archive-ms-commentary { grid-column: 1 / -1; grid-row: 2; }
+  .archive-ms-view .archive-ms .archive-ms-answer { grid-column: 1 / -1; grid-row: 3; }
+  .archive-ms-view .archive-ms .archive-ms-guidance { grid-column: 1 / -1; grid-row: 4; }
+  .archive-ms-view .archive-ms .archive-ms-part-total { grid-column: 1; grid-row: 5; }
+  .archive-ms-view .archive-ms .archive-ms-total { grid-column: 2; grid-row: 5; }
+  .archive-ms-view .archive-ms .archive-ms-empty { display: none; }
+  .archive-ms-view .archive-ms-cell { overflow-x: auto; overflow-y: hidden; }
+  .archive-ms-view .archive-ms-marks {
+    align-self: start; padding: .15rem .4rem; border-radius: .3rem; background: var(--ms-muted); font-size: .9em;
+  }
+  .archive-ms-view .archive-ms-marks::before,
+  .archive-ms-view .archive-ms-part-total::before,
+  .archive-ms-view .archive-ms-total::before {
+    content: attr(data-ms-label) " "; display: block; font-size: .75em; font-weight: 600; color: var(--c-text-muted, #536988);
+  }
+  .archive-ms-view .archive-ms-commentary,
+  .archive-ms-view .archive-ms-guidance { font-size: .9em; color: var(--c-text-muted, #536988); }
+}
+@media print {
+  .archive-ms-view .archive-ms-scroll { overflow: visible; }
+  .archive-ms-view table.archive-ms { min-width: 0; font-size: 9pt; }
+  .archive-ms-view .archive-ms tr { break-inside: avoid; }
+}

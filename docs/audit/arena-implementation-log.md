@@ -116,3 +116,19 @@ The new local-only importer verifies exact source files and hashes, paper identi
 Verification: 33 focused tests, including two isolated-database integrations; all 65 MS API responses; 11 varied cards at 375 and 1280 px; all 65 offline review cards at both widths; 110 independent algebra assertions rerun. No formula errors, raster MS, page overflow, duplicate control IDs or missing control targets in checked cases. Twenty protected table counts and three original-content CRC checks still match the previous baseline. Original task versions, source content, assignments, attempts and learner progress remain intact.
 
 Private question/MS content stays outside Git and public deployment assets. Only code, tests, this report and a metadata-only manifest are committed. No push, deployment or production mutation. [Detailed evidence and local commands](arena-fp1-roots-ms-20261205.md). Commit title: `Digitise remaining FP1 Roots mark schemes`.
+
+
+## FP1 MS responsive display follow-up · 5 December 2026
+
+Owner review reproduced a real defect in the offline preview: the 2013 November /11 Q2 table wrapped “Commentary” and marking codes into vertical fragments. Previous no-overflow/KaTeX checks did not detect that readability failure. The preview and application had diverging MS styles.
+
+A shared source-table adapter and stylesheet now serve both paths. Desktop retains original columns and merged cells. At 720 px and below, each criterion is a readable full-width step with its part, working, mark code, guidance and relevant totals together. Only an intrinsically wide matrix/array may scroll inside its own mathematical cell; the whole mobile MS table fits. Source-note blocks are omitted from displayed MS as requested; their provenance remains in the immutable revision history.
+
+Six previously documented source typography defects are restored in new local MS revisions so hiding source notes cannot leave an unexplained wrong formula. Mark allocations, question identities, original sources, native text MS, answers and solutions remain intact. The importer keeps the underlying answer/solution fingerprint across MS-only corrections, preventing an older support pack from creating a spurious revision or demoting the correction.
+
+The matrix OR alternative is a separate topic-classification recommendation: show the relevant alternative in Roots or Matrices and retain complete EITHER/OR in Past Papers. This follow-up preserves whole-question source records; it does not claim that topic-specific alternative routing has been implemented.
+
+Commit title: `Make archive mark schemes readable on narrow screens`. Local only; no push or deployment. [Details](arena-fp1-ms-layout-20261205.md).
+
+
+Verified results: 38 focused unit/database tests plus the all-65 offline browser regression passed (39 total). The offline regression checked 375/768/1280 px; the application rehearsal checked all 65 API bodies and twelve cards at 375/1280 px. Production Webpack/TypeScript build, exact-code ESLint and diff checks passed. The final preservation report confirms twenty protected table counts and three original-content CRCs unchanged, with 117 support revisions. The MS renderer also explicitly rejects otherwise permitted raw images; approved diagram placeholders retain their grant-checked serving path.
