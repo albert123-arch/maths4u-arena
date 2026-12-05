@@ -31,3 +31,13 @@ Reconcile earlier findings by evidence. Do not re-implement already functioning 
 | --- | --- | --- | --- |
 | High | AQ-15 | Offline MS tables split headings/mark codes, and narrow screens require scanning across six columns. | Fixed locally with shared rendering and full-width criterion steps; all 65 MS checked at 375, 768 and 1280 px. Service notes removed from display. [Evidence](arena-fp1-ms-layout-20261205.md). |
 | Medium | AQ-16 | Historical EITHER/OR questions include an alternative from another topic in a topic review. | Fixed locally for the confirmed November 2014 /11 and /12 Q11 records: four source-bound topic views, two additional Matrices links, matching Answer/Solution/MS and complete original Past Papers. 43 unit tests, isolated DB integration, six API contexts and 375/1280 px checks passed. Commit title: `Separate FP1 alternatives by topic while preserving full papers`. [Evidence](arena-fp1-topic-alternatives-20261205.md). Other chapters still need explicit review under AQ-14. |
+
+
+## FP1 Rational functions follow-up · 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-17 | Rational functions has incomplete/incorrect stored solutions and 31 raster MS, including cropped criteria. | Fixed locally for all 56 existing cards: complete checked support, 31 source-checked HTML transcriptions; 25 earlier native MS unchanged. [Evidence](arena-fp1-rational-functions-20261205.md). Commit title: Review FP1 Rational functions and digitise remaining mark schemes. |
+| High | AQ-18 | Source-pinned support cannot own secure SVG graphs; MS validation can consume mathematical inequalities as HTML. | Fixed locally with validated private revision SVGs, authenticated asset serving, reference/collision guards and math-protected table validation. Security and browser regressions passed. |
+
+AQ-14 remains open for other archive chapters. The complete EITHER/OR records in this chapter retain their historical mapping; further topic separation requires an explicit source-partition review.

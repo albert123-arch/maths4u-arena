@@ -9,6 +9,8 @@ import { archiveSupportHash, archiveSupportSourceHash, archiveSupportPackSchema,
 
 import { reviewedMarkSchemeTranscription } from "../src/lib/exam-archive-mark-schemes";
 
+import { checkArchiveDiagramReferences } from "../src/lib/exam-archive-diagrams";
+
 type Client = ReturnType<typeof db>;
 
 export async function importArchiveSupport(client: Client, input: unknown, applyHash?: string) {
@@ -46,6 +48,8 @@ export async function importArchiveSupport(client: Client, input: unknown, apply
         throw new Error("SUPPORT_MS_PROOF_INVALID");
       }
       const markSchemeHtml = transcription ? previous!.markSchemeHtml : row.markSchemeHtml;
+      checkArchiveDiagramReferences([row.statementHtml, answerHtml, row.hintHtml, row.solutionHtml, markSchemeHtml],
+        source.images, row.review.diagrams);
       const finalHash = transcription ? archiveSupportHash({ contentHash, markSchemeHtml }) : contentHash;
       const markSchemeReview = transcription
         ? { markSchemeTranscription: { ...transcription, baseSupportHash: contentHash } } : {};

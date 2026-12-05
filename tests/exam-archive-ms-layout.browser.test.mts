@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { chromium, expect } from "@playwright/test";
 
 const preview = process.env.ARENA_MS_PREVIEW_FILE;
+const expectedCards = Number(process.env.ARENA_MS_EXPECTED_CARDS ?? 65);
 test("all FP1 MS remain readable on narrow screens and retain whole rows and codes on desktop", {
   skip: !preview, timeout: 120_000,
 }, async () => {
@@ -16,14 +17,18 @@ test("all FP1 MS remain readable on narrow screens and retain whole rows and cod
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(pathToFileURL(path.resolve(preview!)).href);
       const cards = page.locator("article");
-      await expect(cards).toHaveCount(65);
+      assert(Number.isInteger(expectedCards) && expectedCards > 0 && expectedCards <= 200);
+      await expect(cards).toHaveCount(expectedCards);
       for (const card of await cards.all()) {
         const button = card.getByRole("button", { name: "MS", exact: true });
         await button.click();
         const panel = card.locator("#" + await button.getAttribute("aria-controls"));
         await expect(panel).toBeVisible();
-        await expect(panel.locator(".katex-error,.archive-ms-note,img")).toHaveCount(0);
+        await expect(panel.locator(".katex-error,.archive-ms-note")).toHaveCount(0);
         assert(await panel.locator("table.archive-ms").count() > 0);
+        for (const image of await panel.locator("img").all()) {
+          assert.match(await image.getAttribute("src") ?? "", /^(?:data:image\/svg\+xml;base64,|\/api\/exam-archive\/questions\/[^/]+\/assets\/typed-diagram-)/);
+        }
         const issues = await panel.evaluate((element, narrow) => {
           const result: string[] = [];
           if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) result.push("page overflow");
@@ -56,7 +61,7 @@ test("all FP1 MS remain readable on narrow screens and retain whole rows and cod
         await button.click(); await expect(panel).toBeHidden();
       }
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ width, cards: 65, notes: 0, splitCodes: 0, wholeTableScrollOnMobile: 0 }));
+      console.log(JSON.stringify({ width, cards: expectedCards, notes: 0, splitCodes: 0, wholeTableScrollOnMobile: 0 }));
       await context.close();
     }
   } finally { await browser.close(); }

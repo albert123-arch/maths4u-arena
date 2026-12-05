@@ -10,6 +10,8 @@ import { archiveMarkSchemePackSchema, archiveMarkSchemeHtmlHash, reviewedMarkSch
 import { archiveSupportHash, archiveSupportSourceHash } from "../src/lib/exam-archive-support";
 import { localArchiveSupportClient } from "./exam-archive-support-import.mjs";
 
+import { checkArchiveDiagramReferences } from "../src/lib/exam-archive-diagrams";
+
 type Client = ReturnType<typeof db>;
 export type MSSourceRoots = { assetRoot: string; pdfRoots: string[] };
 
@@ -82,6 +84,8 @@ export async function importArchiveMarkSchemes(client: Client, input: unknown, r
         const name = paper.syllabus + "_" + session + String(paper.year).slice(-2) + "_ms_" + paper.paperCode + ".pdf";
         return !!session && pdfNames.get(row.questionId) === name;
       })) throw new Error("MS_PAPER_MISMATCH");
+      const previousReview = previous.review && typeof previous.review === "object" && !Array.isArray(previous.review) ? previous.review : {};
+      checkArchiveDiagramReferences([row.markSchemeHtml], source.images, previousReview.diagrams);
       const proof = reviewedMarkSchemeTranscription(previous);
       const entryHash = archiveSupportHash(row);
       if (proof?.batch === pack.key && proof.entryHash === entryHash) { existing++; continue; }

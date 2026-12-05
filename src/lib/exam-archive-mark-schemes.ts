@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { parseDocument } from "htmlparser2";
 import { findAll } from "domutils";
 import { z } from "zod";
+import { protectMathHtml } from "./math-markup.mjs";
 import { archiveSupportHtmlSchema } from "./exam-archive-support";
 
 export const archiveMSLayouts = ["legacy6", "modern4", "three", "plain3"] as const;
@@ -30,7 +31,7 @@ function isTag(node: Element): node is ReturnType<typeof findAll>[number] { retu
 
 /** Validate a real HTML grid, including original merged question/part cells. */
 export function archiveMarkSchemeTable(html: string, layout: typeof archiveMSLayouts[number], expectedRows: number) {
-  const doc = parseDocument(html);
+  const doc = parseDocument(protectMathHtml(html));
   const tables = findAll(node => node.name === "table", doc.children);
   if (tables.length !== 1 || !tables[0].attribs.class?.split(/\s+/).includes("archive-ms-" + layout)) return false;
   const bodies = tables[0].children.filter(isTag).filter(node => node.name === "tbody");
@@ -59,7 +60,7 @@ export function archiveMarkSchemeTable(html: string, layout: typeof archiveMSLay
 }
 
 const passiveMS = archiveSupportHtmlSchema.refine(value => {
-  const doc = parseDocument(value);
+  const doc = parseDocument(protectMathHtml(value));
   const tags = new Set(["div", "table", "thead", "tbody", "tr", "th", "td", "p", "br", "strong", "em", "b", "i", "h4", "sup", "sub", "span"]);
   const attrs = new Set(["class", "colspan", "rowspan", "scope"]);
   const allowed = new Set(["table-scroll", "archive-ms", "archive-ms-note", ...archiveMSLayouts.map(x => "archive-ms-" + x)]);

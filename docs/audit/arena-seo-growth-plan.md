@@ -51,3 +51,8 @@ The FP1 Roots transcription is private archive maintenance, not public SEO conte
 ### Restricted topic alternatives · 5 December 2026
 
 The Q11 topic views remain within the existing authenticated archive route and grant-checked API. They create no public content pages, previews or sitemap entries. Programme scope, expiry/revocation, noindex and no-store were checked for the selected context as well as the full question. Private examination text stays outside Git and public assets; the committed manifest contains only metadata and fingerprints. No indexing or traffic claim. [Local stage evidence](arena-fp1-topic-alternatives-20261205.md).
+
+
+## Private archive boundary · 5 December 2026
+
+The Rational functions editorial stage adds no indexable pages or public assets. Typed MS and SVGs remain behind existing archive authentication, no-store responses and noindex headers. No public sitemap/search/AI route was introduced. Local metadata-only audit documentation must not be used to publish private examination content. [Implementation evidence](arena-fp1-rational-functions-20261205.md).

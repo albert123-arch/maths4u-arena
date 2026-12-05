@@ -79,3 +79,8 @@ Completed the confirmed AQ-16 case locally: the two November 2014 /11 and /12 Q1
 43 focused unit tests and the real transactional database integration passed, followed by six API contexts, all four topic views at 375/1280 px, offline comparisons and the full 65-question API/twelve-card browser regression. Source/support guards, rollback, idempotency, grants, marks filters and context navigation passed. Nineteen protected-table counts, three original-content CRCs and all 117 existing support revisions remain unchanged; the only existing-table delta is the intended two topic mappings.
 
 Local commit title: `Separate FP1 alternatives by topic while preserving full papers`. [Detailed implementation, migration, evidence and remaining scope](arena-fp1-topic-alternatives-20261205.md). No push, deploy or production writes.
+
+
+## FP1 Rational functions · 5 December 2026
+
+Completed a source-bound review of all 56 existing archive cards. Confirmed incomplete support, incorrect stored algebra, 31 remaining raster MS, omitted continuation-page criteria and an HTML-validation defect affecting unescaped inequalities. All cards now have complete answers/solutions and text MS; existing native MS and source rows are preserved. Added authenticated revision-owned SVG support. Full evidence, source discrepancies and tested scope: [Rational functions stage](arena-fp1-rational-functions-20261205.md). Local commit title: Review FP1 Rational functions and digitise remaining mark schemes. No production mutation.

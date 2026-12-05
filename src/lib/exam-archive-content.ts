@@ -12,7 +12,8 @@ import { type ExamArchiveAccess, examArchiveHeaders, examArchiveId, logExamArchi
 import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exam-archive";
 import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
 import { archiveVersionAnswer, splitArchiveSolution } from "./exam-archive-answers";
-import { reviewedArchiveSupport } from "./exam-archive-support";
+import { archiveDiagramId as typedDiagramId, archiveDiagrams as internalArchiveDiagrams } from "./exam-archive-diagrams";
+import { archiveSupportImages, reviewedArchiveSupport } from "./exam-archive-support";
 import { chooseArchiveTopicView, isCurrentArchiveTopicView } from "./exam-archive-topic-views";
 import { archiveSupportSourceHash } from "./exam-archive-support";
 import { reviewedMarkSchemeTranscription } from "./exam-archive-mark-schemes";
@@ -37,23 +38,10 @@ function archiveAssetLinks(questionId: string, assets: { id: string; caption: st
 
 // Source markup is rendered without fetching images or retaining arbitrary links.
 const archiveHtml = (text: string | null | undefined) => renderContent(text ?? "").replace(/<img\b[^>]*>/gi, "");
-const typedDiagramId = /^typed-diagram-[a-z0-9-]{1,64}$/;
-const typedDiagram = z.object({
-  id: z.string().regex(typedDiagramId),
-  caption: z.string().trim().min(1).max(500),
-  svg: z.string().min(1).max(1024 * 1024),
-});
 const typedMarkScheme = z.object({
   format: z.literal("verified-html"),
   html: z.string().trim().min(1).max(100_000),
 });
-
-function internalArchiveDiagrams(value: unknown) {
-  return new Map(Array.isArray(value) ? value.flatMap(item => {
-    const parsed = typedDiagram.safeParse(item);
-    return parsed.success ? [[parsed.data.id, parsed.data] as const] : [];
-  }) : []);
-}
 
 export function archiveTypedHtml(questionId: string, text: string | null | undefined, images: unknown, render: (value: string) => string = archiveHtml) {
   const html = render(text ?? "");
@@ -147,7 +135,7 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
     return {
       ...summary, hasTopicAlternatives: true, marks: topicView.marks, topicContextId: topicId ?? null,
       section: { key: topicView.sectionKey, label: topicView.sectionKey.toUpperCase() },
-      hasContent: true, topics, papers, statementHtml: archiveTypedHtml(question.id, topicView.statementHtml, []),
+      hasContent: true, topics, papers, statementHtml: archiveTypedHtml(question.id, topicView.statementHtml, archiveSupportImages(internal, question.supportRevisions[0])),
       statementExcerpt: null, markSchemeExcerpt: null, parts: [], assets: [], legacyImages: [], legacyMarkSchemes: [],
       sourceLinks: [], teacherNotesHtml: null,
       support: { answer: !!topicView.answerHtml, hint: !!topicView.hintHtml, solution: !!topicView.solutionHtml, markScheme: !!topicView.markSchemeHtml },
@@ -171,7 +159,7 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
       : partCount > 1 && index < 26 ? "(" + String.fromCharCode(97 + index) + ")" : "";
     return [{ label, marks: part.maxPoints, html, options }];
   }) ?? [];
-  const internalStatement = archiveTypedHtml(question.id, reviewed?.statementHtml ?? internal?.statementHtml, internal?.images);
+  const internalStatement = archiveTypedHtml(question.id, reviewed?.statementHtml ?? internal?.statementHtml, archiveSupportImages(internal, question.supportRevisions[0]));
   const typedScheme = reviewed?.markSchemeHtml ?? archiveVerifiedMarkScheme(internal?.markSchemes);
   // A source-checked maximum resolves historical either/or totals without rewriting the bank.
   const verifiedMaximum = reviewed && reviewedMarkSchemeTranscription(question.supportRevisions[0])?.evidence.maximumMarks;
@@ -261,7 +249,7 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
     const raw = { answer: topicView.answerHtml, hint: topicView.hintHtml, solution: topicView.solutionHtml,
       "mark-scheme": topicView.markSchemeHtml }[kind];
     ensure(raw, 404, "NOT_FOUND");
-    const html = kind === "mark-scheme" ? renderArchiveMarkScheme(raw) : archiveHtml(raw);
+    const html = archiveTypedHtml(question.id, raw, archiveSupportImages(source, question.supportRevisions[0]), kind === "mark-scheme" ? renderArchiveMarkScheme : archiveHtml);
     await logExamArchiveAccess(access, role + "_READ", question.id);
     return { html, assets: [] };
   }
@@ -272,7 +260,7 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
       const raw = { answer: reviewed.answerHtml, hint: reviewed.hintHtml,
         solution: reviewed.solutionHtml, "mark-scheme": reviewed.markSchemeHtml }[kind];
       if (kind === "answer" || kind === "hint" || raw) {
-        const html = kind === "mark-scheme" ? renderArchiveMarkScheme(raw ?? "") : archiveHtml(raw);
+        const html = archiveTypedHtml(question.id, raw, archiveSupportImages(internal, question.supportRevisions[0]), kind === "mark-scheme" ? renderArchiveMarkScheme : archiveHtml);
         ensure(html, 404, "NOT_FOUND");
         await logExamArchiveAccess(access, role + "_READ", question.id);
         return { html, assets: [] };
@@ -375,9 +363,9 @@ export async function examArchiveAsset(access: ExamArchiveAccess, rawQuestionId:
   const assetId = examArchiveId(rawAssetId);
   if (typedDiagramId.test(assetId) && question.internalContent) {
     const internal = await db().examArchiveInternalContent.findUnique({
-      where: { questionId: question.id }, select: { images: true },
+      where: { questionId: question.id },
     });
-    const diagram = internalArchiveDiagrams(internal?.images).get(assetId);
+    const diagram = internalArchiveDiagrams(archiveSupportImages(internal, question.supportRevisions[0])).get(assetId);
     ensure(diagram, 404, "NOT_FOUND");
     const bytes = Buffer.from(diagram.svg);
     ensure(archiveImageMatchesType(bytes, "image/svg+xml"), 404, "NOT_FOUND");

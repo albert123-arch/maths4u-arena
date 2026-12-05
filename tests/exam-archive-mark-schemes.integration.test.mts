@@ -49,7 +49,7 @@ test("source-checked MS append atomically without changing answers, sources, nat
         assert(reviewedMarkSchemeTranscription(current), saved.id);
       } else assert.deepEqual(current, prior, "Other typed MS must be byte-for-byte unchanged.");
     }
-    assert.equal(after.filter(q => q.supportRevisions[0].markSchemeHtml).length, 65);
+    assert.equal(after.filter(q => q.supportRevisions[0].markSchemeHtml).length, ids.length);
     assert.deepEqual(await client.examArchiveSupportRevision.findMany({
       where: { id: { in: revisionsBefore.map(r => r.id) } }, orderBy: { id: "asc" } }), revisionsBefore);
 
@@ -89,15 +89,15 @@ test("source-checked MS append atomically without changing answers, sources, nat
 
     // Older answer/solution imports remain idempotent and cannot remove the new text MS.
     const replay = await importArchiveSupport(client, base, archiveSupportHash(base));
-    assert.equal(replay.inserted, 0); assert.equal(replay.existing, 65);
+    assert.equal(replay.inserted, 0); assert.equal(replay.existing, ids.length);
     assert.deepEqual(await client.examArchiveSupportRevision.findMany({ orderBy: { id: "asc" } }), stable);
     assert.deepEqual(await client.examArchiveQuestion.findMany({ where: { id: { in: ids } }, orderBy: { id: "asc" },
       include: { internalContent: true, papers: { orderBy: { paperId: "asc" } }, topics: { orderBy: { topicId: "asc" } } } }), questionsBefore);
     assert.deepEqual(await Promise.all([client.taskVersion.count(), client.taskText.count(),
       client.learningProgress.count(), client.attempt.count(), client.answer.count(), client.review.count(),
       client.work.count(), client.workItem.count(), client.examArchiveGrant.count()]), protectedBefore);
-    console.log(JSON.stringify({ msQuestions: pack.questions.length, inserted: applied.inserted, allTypedMS: 65,
-      existingNativePreserved: 21, repeatInserted: 0, oldPackReplayInserted: 0, guards: 9,
+    console.log(JSON.stringify({ msQuestions: pack.questions.length, inserted: applied.inserted, allTypedMS: ids.length,
+      existingNativePreserved: ids.length - pack.questions.length, repeatInserted: 0, oldPackReplayInserted: 0, guards: 9,
       originalSourceAndLearnerData: "unchanged", hash: dry.hash }));
   } finally { await client.$disconnect(); }
 });

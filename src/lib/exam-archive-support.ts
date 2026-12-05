@@ -3,6 +3,8 @@ import { parseDocument } from "htmlparser2";
 import { textContent } from "domutils";
 import { z } from "zod";
 import katex from "katex";
+import { protectMathHtml } from "./math-markup.mjs";
+import { archiveDiagramSchema, archiveDiagramReferences } from "./exam-archive-diagrams";
 
 type Source = {
   questionId: string;
@@ -38,7 +40,7 @@ function checkedFormulae(value: string) {
   const pattern = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
   // Validate the same HTML-decoded formulae that the existing renderer will see.
   try {
-    for (const match of value.matchAll(pattern)) katex.renderToString(textContent(parseDocument(match[1] ?? match[2])), {
+    for (const match of value.matchAll(pattern)) katex.renderToString(textContent(parseDocument((match[1] ?? match[2]).replaceAll("<", "&lt;").replaceAll(">", "&gt;"))), {
       throwOnError: true, trust: false, strict: "ignore", displayMode: match[2] !== undefined, maxExpand: 1000, maxSize: 20,
     });
     return !/\\[()[\]]/.test(value.replace(pattern, ""));
@@ -46,14 +48,15 @@ function checkedFormulae(value: string) {
 }
 
 export const archiveSupportHtmlSchema = z.string().min(1).max(100_000).refine(value => {
-  const content = textContent(parseDocument(value)).trim();
-  return !!content && checkedFormulae(value) && !/<(?:script|iframe|img|object|embed)\b|\son\w+\s*=|(?:href|src)\s*=/i.test(value)
+  const content = textContent(parseDocument(protectMathHtml(value))).trim();
+  return !!content && checkedFormulae(value) && !/<(?:script|iframe|img|svg|object|embed)\b|\son\w+\s*=|(?:href|src)\s*=/i.test(value)
     && !/\b(?:the roots are|we have|is given by|is equal to|are given by)\s*[:.]?$/i.test(content)
-    && !/\[\[diagram:/.test(value);
+    && archiveDiagramReferences(value) !== null;
 }, "Support must be complete passive text, formulae or tables.");
 const html = archiveSupportHtmlSchema;
 const part = z.object({ label: z.string().trim().max(40).regex(/^[a-zA-Z0-9() .-]*$/), answerHtml: html }).strict();
 const review = z.object({
+  diagrams: z.array(archiveDiagramSchema).min(1).max(40).refine(rows => new Set(rows.map(r => r.id)).size === rows.length).optional(),
   method: z.literal("editorial-algebra-check"),
   checks: z.array(z.string().trim().min(1).max(1000)).min(1).max(30),
   sources: z.array(z.enum(["stored-solution", "stored-answer", "stored-mark-scheme", "independent-algebra"])).min(1).max(4),
@@ -83,9 +86,22 @@ export function assembleArchiveAnswers(parts: ArchiveSupportEntry["parts"]) {
 }
 
 type Revision = { sourceHash: string; statementHtml?: string | null; answerHtml: string | null; hintHtml: string | null;
-  solutionHtml: string | null; markSchemeHtml: string | null };
+  solutionHtml: string | null; markSchemeHtml: string | null; review?: unknown };
 
 export function reviewedArchiveSupport(source: Source | null | undefined, revision: Revision | undefined) {
   // A changed source requires another checked revision. Old summaries are never carried into new questions.
   return source && revision?.sourceHash === archiveSupportSourceHash(source) ? revision : null;
+}
+
+
+/** Editorial SVGs are visible only while their immutable source pin is current. */
+export function archiveSupportImages(source: Source | null | undefined, revision: Revision | undefined) {
+  const current = reviewedArchiveSupport(source, revision);
+  const review = current?.review;
+  const diagrams = review && typeof review === "object" && !Array.isArray(review)
+    ? (review as Record<string, unknown>).diagrams : [];
+  const parsed = z.array(archiveDiagramSchema).max(40).safeParse(diagrams ?? []);
+  const original = Array.isArray(source?.images) ? source.images : [];
+  return parsed.success ? [...original, ...parsed.data.filter(diagram => !original.some(item =>
+    item && typeof item === "object" && "id" in item && item.id === diagram.id))] : original;
 }
