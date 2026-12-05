@@ -1,5 +1,6 @@
 /** Bounded exact algebra for independent practice; never eval user input. */
 import { isCoordinateField, normaliseAnswerLabel, rangeOutputs, scalarLabels, setSymbol } from "./answer-notation";
+import { matrixCells } from "./matrix-answer";
 import { sameRationalFunction } from "./rational-function-answer";
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
@@ -363,7 +364,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; left_zero?:string };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -539,6 +540,20 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     const raw=input.trim().replace(/[−–]/g,"-"),actual=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw)?Number(raw):numeric(raw);
     if(!Number.isFinite(actual)||field.minimum!==undefined&&actual<field.minimum||field.maximum!==undefined&&actual>field.maximum)return false;
     return Math.abs(actual-target)<=tolerance+8*Number.EPSILON*Math.max(1,Math.abs(actual),Math.abs(target));
+  }
+  if (field.type === "matrix") {
+    if(typeof field.expected!=="string"||!field.rows||!field.columns||(field.variables?.length??0)>1)return fail();
+    const cells=matrixCells(input,field.rows,field.columns),expected=matrixCells(field.expected,field.rows,field.columns);
+    if(field.left_zero!==undefined) {
+      if(field.variables?.length||field.rows!==2||field.columns!==2)return fail();
+      const left=matrixCells(field.left_zero,2,2).map(row=>row.map(v=>poly(v)));
+      const right=cells.map(row=>row.map(v=>poly(v)));
+      if(right.every(row=>row.every(v=>!v.size)))return false;
+      return left.every(row=>right[0].every((_v,col)=>!padd(pmul(row[0],right[0][col]),pmul(row[1],right[1][col])).size));
+    }
+    return cells.every((row,i)=>row.every((value,j)=>field.variables?.length
+      ? sameRationalFunction(value,expected[i][j],field.variables[0])
+      : same(poly(value),poly(expected[i][j]))));
   }
   if (field.type === "expression") {
     if (typeof field.expected !== "string" || field.variables?.length !== 1) return fail();

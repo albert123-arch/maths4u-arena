@@ -4,7 +4,12 @@ const id = z.string().regex(/^[a-zA-Z0-9_-]{2,80}$/);
 const packageKey = id.max(36);
 const html = z.string().min(1).max(100000);
 const criterion = z.object({ code: z.string().max(20), marks: z.number().int().positive().max(100), description_html: html, guidance_html: z.string().optional() }).strict();
-const field = z.object({ key: z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/), label: z.string().min(1), type: z.enum(["number", "approximate", "polynomial", "expression", "equation", "set", "choice", "pairs", "ratio"]), expected: z.union([z.string(), z.array(z.string())]), variables: z.array(z.string()).max(2).optional(), options: z.record(z.string(), z.string()).optional(), form: z.enum(["expanded", "monic"]).optional(), absolute_tolerance:z.number().finite().positive().max(1).optional(), minimum:z.number().finite().optional(), maximum:z.number().finite().optional() }).strict().superRefine((f,c)=>{
+const field = z.object({ key: z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/), label: z.string().min(1), type: z.enum(["number", "approximate", "polynomial", "expression", "equation", "set", "choice", "pairs", "ratio", "matrix"]), expected: z.union([z.string(), z.array(z.string())]), variables: z.array(z.string()).max(2).optional(), options: z.record(z.string(), z.string()).optional(), form: z.enum(["expanded", "monic"]).optional(), absolute_tolerance:z.number().finite().positive().max(1).optional(), minimum:z.number().finite().optional(), maximum:z.number().finite().optional(), rows:z.number().int().min(1).max(3).optional(), columns:z.number().int().min(1).max(3).optional(), left_zero:z.string().min(1).max(400).optional() }).strict().superRefine((f,c)=>{
+  if(f.type==="matrix") {
+    if(typeof f.expected!=="string"||!f.rows||!f.columns||(f.variables?.length??0)>1||f.form)c.addIssue({code:"custom",message:"Matrix fields need an ordered shape and at most one symbolic variable"});
+    if(f.left_zero!==undefined&&(f.rows!==2||f.columns!==2||f.variables?.length))c.addIssue({code:"custom",message:"A null-product witness must be a constant 2 by 2 matrix"});
+  } else if(f.rows!==undefined||f.columns!==undefined||f.left_zero!==undefined)c.addIssue({code:"custom",message:"Matrix descriptors require a matrix field"});
+  if(f.type==="expression"&&(typeof f.expected!=="string"||f.variables?.length!==1))c.addIssue({code:"custom",message:"A rational expression needs one declared variable"});
   if(f.form==="expanded"&&f.type!=="polynomial")c.addIssue({code:"custom",message:"Expanded form requires a polynomial field"});
   if(f.form==="monic"&&(f.type!=="equation"||f.variables?.length!==1))c.addIssue({code:"custom",message:"Monic form requires an equation in one declared variable"});
   if(f.type==="approximate"){

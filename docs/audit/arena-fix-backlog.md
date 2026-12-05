@@ -126,3 +126,7 @@ RPE-V3-05: apply the owner-approved progress reset only to replaced-task practic
 ## 2026-12-06 — FP1 Summation owner v2
 
 FP1 Summation owner-v2 implementation: complete source mapping, exact fractions, limits and strict-error checks implemented locally. Browser/print verification recorded in the linked report. No publication in this stage.
+
+## 2026-12-06 — FP1 Matrices owner edition
+
+Completed locally: FP1 Matrices 1 source coverage and arbitrary nonzero null-product witnesses; 3 by 3 input, cofactor transpose and non-collapsed/vertical line cases. Owner Polar chapter follows before the combined publication.

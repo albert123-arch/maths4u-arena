@@ -37,7 +37,9 @@ import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study
 import previous9231Fp1Rational from "../../content/original/9231-fp1/rational-study.json";
 import previous9231Fp1Summation from "../../content/original/9231-fp1/summation-study.json";
 import study9231Fp1Summation from "../../content/original/9231-fp1/summation-study-v2.json";
-import study9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study.json";
+import previous9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study.json";
+import rawStudy9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study-v1.json";
+import { matrixStudyPresentation } from "./matrix-display";
 import study9231Fp1Polar from "../../content/original/9231-fp1/polar-study.json";
 import study9231Fp1Vectors from "../../content/original/9231-fp1/vectors-study.json";
 import study9231Fp1Induction from "../../content/original/9231-fp1/induction-study.json";
@@ -145,6 +147,8 @@ type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previous
   previousChecks?: AuthoredCheck[];
 };
 
+const study9231Fp1Matrices1 = matrixStudyPresentation(rawStudy9231Fp1Matrices1);
+
 const lessons = {
   ...igcseNumberTypes,
   ...igcseNumberSets,
@@ -250,6 +254,9 @@ function lessonById(id: string, version?: string) {
   if (version === "1.0.0" && Object.hasOwn(study9231Fp1Summation, id)) {
     return (previous9231Fp1Summation as Record<string, AuthoredLesson>)[id];
   }
+  if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp1Matrices1, id)) {
+    return (previous9231Fp1Matrices1 as Record<string, AuthoredLesson>)[id];
+  }
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -297,9 +304,9 @@ function displayStudyOptions(options: Record<string, string>, shift: number) {
 
 function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, optionShift = 0): { kind: "check" } & StudyCheck {
   const fields = authoredFields(check).map(field => {
-    const { key, label, type, variables, dimension, options, inverseAngle } = field;
+    const { key, label, type, variables, dimension, rows, columns, options, inverseAngle } = field;
     return {
-      key, label, type, variables, dimension,
+      key, label, type, variables, dimension, ...(rows && columns && { rows, columns }),
       ...(/[\\$]/.test(label) && { labelHtml: renderContent(label) }),
       ...(options && { options: displayStudyOptions(options, optionShift) }),
       ...(inverseAngle && { inverseAngle: true }),
@@ -314,7 +321,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -447,7 +454,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

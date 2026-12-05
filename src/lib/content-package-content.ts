@@ -25,6 +25,7 @@ import fp2Complex from "../../content/original/9231-fp2/complex-v1.json";
 import fp2Integration from "../../content/original/9231-fp2/integration-v1.json";
 import fp2Differentiation from "../../content/original/9231-fp2/differentiation-v1.json";
 import polar from "../../content/original/9231-fp1/polar-v1.json";
+import matrices1LearningV1 from "../../content/original/9231-fp1/matrices1-learning-v1.json";
 import matrices1 from "../../content/original/9231-fp1/matrices1-v1.json";
 import p1Quadratics from "../../content/original/9709-p1/quadratics-v1.json";
 import p1Functions from "../../content/original/9709-p1/functions-v1.json";
@@ -196,10 +197,11 @@ const addmathsPackages = [
   addmathsIntegration,
   addmathsKinematics,
 ];
-const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string> }>([
+const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean }>([
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),
+  reviseLearningChapter(matrices1, matrices1LearningV1),
   reviseQuestionBank(induction, inductionCurriculum),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),

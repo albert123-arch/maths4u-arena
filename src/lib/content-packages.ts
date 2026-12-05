@@ -41,6 +41,7 @@ function lessonText(p:ContentPackage,l:ContentPackage["lessons"][number]){
 /** Owner-approved reset of practice checks for the explicit retirement list only.
  * Called inside the authorised import transaction; submitted work is separate. */
 export async function resetRetiredPracticeProgress(client: Client, p: ContentPackage) {
+  if (bankRevision(p.key)?.preserveRetiredProgress) return 0;
   const ids = retiredLearningChecks(p);
   if (!ids.size) return 0;
   const refs = await client.importRecord.findMany({where:{sourceProject:project(p),legacyId:{in:[...ids]}},include:{task:{include:{versions:{orderBy:{number:"desc"},take:1}}}}});
@@ -74,7 +75,7 @@ async function plan(client:Client,p:ContentPackage){
     && !r.task.examArchivedAt && r.task.versions[0]?.sourceUid === r.legacyId),
     409, "CHAPTER_EDITION_RETIREMENT_CHANGED");
   const retire = retiring.filter(r => !r.task.archivedAt).length;
-  const retiredProgress = retiring.length ? await client.independentCheck.count({where:{taskVersion:{taskId:{in:retiring.map(r=>r.taskId)}}}}) : 0;
+  const retiredProgress = !bankRevision(p.key)?.preserveRetiredProgress && retiring.length ? await client.independentCheck.count({where:{taskVersion:{taskId:{in:retiring.map(r=>r.taskId)}}}}) : 0;
   let create=0,update=0,skip=0;
   for(const q of p.questions){const r=records.find(r=>r.legacyId===q.id);
     ensure(!r||r.task.versions[0]?.sourceUid===q.id&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt,409,"PACKAGE_IDENTITY_CHANGED");

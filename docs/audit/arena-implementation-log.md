@@ -222,3 +222,7 @@ Rational v2 final figure follow-up: corrected the three active plots in mixed qu
 ## 2026-12-06 — FP1 Summation owner v2
 
 Implemented Summation owner-v2 locally, source SHA and full assessment coverage recorded. Exact rational-expression grading is opt in; old ratio descriptors retain their domain semantics. Isolated DB rehearsal preserves 21 protected-table snapshots and all historical task versions. [Implementation evidence](fp1-summation-owner-v2-20261206.md).
+
+## 2026-12-06 — FP1 Matrices owner edition
+
+Summation committed as 6ec90b69. Matrix edition implemented and rehearsed locally; 21 protected table snapshots preserved. New chapter retirement keeps historical learner evidence. Matrix source/desktop/mobile/print verification recorded in the [stage report](fp1-matrices1-owner-v1-20261206.md).

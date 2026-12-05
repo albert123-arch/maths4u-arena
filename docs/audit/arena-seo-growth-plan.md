@@ -94,3 +94,7 @@ Ten substantive teaching pages reuse all five former topic URLs and add five nec
 ## 2026-12-06 — FP1 Summation owner v2
 
 Summation owner revision retains all existing topic URLs and the chapter canonical. Three added lessons supply complete notes, worked examples and practice; A4 remains noindex. No new traffic or indexing claims; deployment remains held.
+
+## 2026-12-06 — FP1 Matrices owner edition
+
+Matrices retains its chapter canonical and all five existing lesson URLs; adds five substantial lessons. Descriptions <=160 characters; A4 remains noindex. No traffic or indexing gains asserted.

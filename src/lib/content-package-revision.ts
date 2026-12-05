@@ -42,6 +42,7 @@ export function reviseLearningChapter(source: unknown, edition: {
   lessons: unknown[];
   questions: unknown[];
   retiredQuestions: string[];
+  preserveRetiredProgress?: boolean;
 }) {
   const previous = contentPackageSchema.parse(source);
   const retired = new Set(edition.retiredQuestions);
@@ -67,5 +68,5 @@ export function reviseLearningChapter(source: unknown, edition: {
     if (JSON.stringify(current.questions.find(q => q.id === before.id)) !== JSON.stringify(before))
       throw Error("CHAPTER_EDITION_PROTECTED_CONTENT_CHANGED");
   }
-  return { previous, current, changed: new Map(added.map(q => [q.id, q])), retired };
+  return { previous, current, changed: new Map(added.map(q => [q.id, q])), retired, preserveRetiredProgress: edition.preserveRetiredProgress === true };
 }

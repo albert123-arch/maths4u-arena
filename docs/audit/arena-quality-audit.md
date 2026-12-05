@@ -122,3 +122,7 @@ Implemented the owner-requested teaching replacement locally: ten lessons, all 3
 ## 2026-12-06 — FP1 Summation owner v2
 
 Owner-approved Summation v2 is rebuilt locally: seven source-complete lessons; bounded exact rational expressions; existing examination questions and protected learner/archive tables preserved. See [verification](fp1-summation-owner-v2-20261206.md).
+
+## 2026-12-06 — FP1 Matrices owner edition
+
+Matrices owner edition: complete source mapping, exact ordered matrix input, native SVG geometry and readable independent matrix equations. Source A/B slips corrected; nonzero conditions explicitly checked. [Evidence](fp1-matrices1-owner-v1-20261206.md).

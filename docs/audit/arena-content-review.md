@@ -148,3 +148,7 @@ Reviewed all supplied methods, examples and solutions against the owner's 77-pag
 ## 2026-12-06 — FP1 Summation owner v2
 
 Summation §1.3: all 21 source worked examples, 14 Your Turn and 50 independent questions retained; proof checks are explicitly result checkpoints. New practice: 21 families plus 21 fresh variants. All 68 authored exams retained verbatim. [Review](fp1-summation-owner-v2-20261206.md).
+
+## 2026-12-06 — FP1 Matrices owner edition
+
+Matrices: 10 lessons, 31 worked examples, 20 Your Turn, 66 independent questions and 30 fresh practice pairs. 60 authored exams preserved. All geometric figures SVG; calculation illustrations are KaTeX/HTML. [Review](fp1-matrices1-owner-v1-20261206.md).

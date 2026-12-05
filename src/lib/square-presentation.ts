@@ -96,6 +96,11 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
       ? { en: "Enter a point as (1, 2) or x = 1, y = 2. Separate complete pairs with commas or semicolons.", ru: "Введите точку как (1, 2) или x = 1, y = 2. Пары можно разделять запятыми или точками с запятой.", placeholder: "(1, 2), (3, 4)" }
       : { en: "Enter each pair in the order shown. Separate complete pairs with commas or semicolons.", ru: "Введите каждую пару в указанном порядке. Несколько пар можно разделить запятыми или точками с запятой.", placeholder: "(1, 2), (3, 4)" };
   if (f.type === "factors") return { en: "Enter both linear factors, separated by a semicolon: x-1 ; x+2.", ru: "Введите оба линейных множителя через точку с запятой: x-1 ; x+2.", placeholder: "x-1 ; x+2" };
+  if (f.type === "matrix") return {
+    en: "Enter each exact entry in its position. Use fractions and sqrt(...) where needed. You can paste rows separated by semicolons or spreadsheet rows.",
+    ru: "Введите точные элементы матрицы на своих местах. Можно использовать дроби и sqrt(...), вставить строки через точку с запятой или скопировать из таблицы.",
+    placeholder: "Exact entry",
+  };
   if (f.type === "expression") return {
     en: "Enter the complete expression. Equivalent sums of fractions and single fractions are accepted. Use brackets in denominators.",
     ru: "Введите выражение целиком. Можно использовать сумму дробей или одну дробь; знаменатели заключайте в скобки.",

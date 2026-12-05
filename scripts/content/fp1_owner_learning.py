@@ -72,7 +72,7 @@ def parse_source(text,chapter):
    body=re.sub(r'^#{2,5} [^\n]*\n','',body,flags=re.M).strip().removesuffix('---').strip();solutions[n,m[1]]=body
  parsed=[]
  for i,m in enumerate(matches):
-  n=int(m[1]);raw=text[m.end():matches[i+1].start()if i+1<len(matches)else text.index('## Revision sheet')]
+  n=int(m[1]);raw=text[m.end():matches[i+1].start()if i+1<len(matches)else re.search(r'^## Revision [^\n]*',text,re.M|re.I).start()]
   main,tail=raw.split('### Your Turn',1);your,independent=re.split(r'^### Lesson [^\n]*practice[^\n]*\n',tail,maxsplit=1,flags=re.M)
   def questions(block,prefix):
    entries=list(re.finditer(r'^\*\*('+prefix+str(chapter)+r'\.'+str(n)+r'\.(\d+))\.\*\*\s*',block,re.M));qs={}
@@ -83,14 +83,17 @@ def parse_source(text,chapter):
 
 def worked(raw):
  raw=raw.strip().removesuffix('---').strip()
- marker=re.search(r'^\*\*(?:Step \d|Part \()',raw,re.M)
+ marker=re.search(r'^\*\*(?:Step \d|Part \(|Solution \()',raw,re.M)
  if marker:q=raw[:marker.start()].strip();rest=raw[marker.start():]
  else:
   parts=re.split(r'\n\s*\n',raw,maxsplit=1);q=parts[0];rest=parts[1]if len(parts)>1 else ''
   # A directive followed by its displayed expression is one question.
   if re.search(r'(?:that|for|terms of|following|series|sum|given by|where|Find|find|Evaluate|evaluate)[.:]?$',q)and rest.startswith('$$'):
    end=rest.index('$$',2)+2;q+='\n\n'+rest[:end];rest=rest[end:].strip()
- chunks=re.split(r'(?=^\*\*(?:Step \d|Part \())',rest,flags=re.M)
+ # Some source examples place the first explanation in the prompt paragraph.
+ clue=re.search(r' (?=The (?:images of the unit|matrix has the|rule is|coordinate rule is|area factor is)|Let \$y=)',q)
+ if clue:rest=q[clue.start():].strip()+'\n\n'+rest;q=q[:clue.start()].strip()
+ chunks=re.split(r'(?=^\*\*(?:Step \d|Part \(|Solution \())',rest,flags=re.M)
  if len(chunks)<=1:chunks=re.split(r'\n\s*\n',rest)
  return q,[c.strip()for c in chunks if c.strip()and c.strip()!='---']
 
@@ -100,7 +103,8 @@ def answer_html(fs):
   if f['type']=='choice':show=f['options'][str(f['expected'])]
   elif f['type']=='matrix':
    rows=f['expected'].split(';');show=math(r'\begin{pmatrix}'+r'\\'.join(' & '.join(tex(v.replace('^','**'))for v in row.split(','))for row in rows)+r'\end{pmatrix}')
-  elif f['type']=='set':show=math(str(f['expected']))
+  elif f['type']=='set':show=math(r'\varnothing')if f['expected']=='none'else math(r'\{'+','.join(tex(v.replace('^','**'))for v in f['expected'].split(','))+r'\}')
+  elif f['type']=='pairs':show=math(tex(S.sympify(f['expected'].replace('^','**'))))
   elif f['type']=='equation':show=math(tex(str(f['expected']).replace('^','**'))+'=0')
   else:show=math(tex(str(f['expected']).replace('^','**')))
   out.append(para(html.escape(f['label'])+': '+show))
@@ -156,7 +160,7 @@ def build(config):
    for v in [0,1]:
     data=config['variants'][n,j,v];fs=data['fields'];uid=f'M4U-9231-{config["code"]}-L{n:02d}-'+('V'if v else'P')+f'{j:02d}';answer=answer_html(fs)
     questions.append(dict(id=uid,family_uid=f'M4U-9231-{config["code"]}-L{n:02d}-F{j:02d}',lesson=key,title=title+' · '+str(j),collection='variant'if v else'short',prompt_html=convert(data['prompt']),answer_html=answer,solution_html=convert(data['solution'])+answer,hint_html=convert(data['hint']),marks=len(fs),difficulty=2 if j==1 else 3 if n<len(parsed)else 4,fields=fs,parts=[dict(label='',marking_criteria=[dict(code='B1',marks=1,description_html=para('Correct checked result: '+html.escape(f['label'])))for f in fs])],verification=uid))
- base=config['base'];retired=[q['id']for q in base['questions']if q['collection']!='exam'];edition=dict(version=config.get('version','1.1.0'),sourceMarkdownSha256=hashlib.sha256(config['source'].read_bytes()).hexdigest(),lessons=lessons,questions=questions,retiredQuestions=retired)
+ base=config['base'];retired=[q['id']for q in base['questions']if q['collection']!='exam'];edition=dict(version=config.get('version','1.1.0'),preserveRetiredProgress=True,sourceMarkdownSha256=hashlib.sha256(config['source'].read_bytes()).hexdigest(),lessons=lessons,questions=questions,retiredQuestions=retired)
  report=dict(sourceSha256=edition['sourceMarkdownSha256'],lessons=len(parsed),workedExamples=len(exreport),yourTurn=sum(len(l['yt'])for l in parsed),independentPractice=sum(len(l['practice'])for l in parsed),stopAndThink=len(parsed),shortPractice=len(questions)//2,freshVariants=len(questions)//2,preservedAuthoredExams=sum(q['collection']=='exam'for q in base['questions']),retiredLearningChecks=retired,coverage=coverage,examples=exreport,checks=config['checks'])
  for name,value in [(config['name']+'-learning-'+config['edition']+'.json',edition),(config['name']+'-study-'+config['edition']+'.json',study),(config['name']+'-learning-'+config['edition']+'-verification.json',report)]:writejson(name,value)
  print(json.dumps({k:v for k,v in report.items()if k not in ['retiredLearningChecks','coverage','examples','checks']},ensure_ascii=False));return report

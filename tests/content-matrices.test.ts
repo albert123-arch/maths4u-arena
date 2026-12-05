@@ -5,7 +5,7 @@ import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsFor
 import {packageTask} from "../src/lib/content-packages";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
 import {automaticPoints} from "../src/lib/works";
-const p=contentPackage("9231-fp1-matrices1");
+const p=contentPackage("9231-fp1-matrices1","1.0.1");
 test("Matrices: 60 owner identities, book sequence, 20 archive links and 40 new originals",()=>{
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,60);
  assert.equal(p.questions.filter(q=>q.collection!=="exam").length,40);
@@ -20,13 +20,13 @@ test("Matrices: 60 owner identities, book sequence, 20 archive links and 40 new 
 });
 test("Matrices: complete keys, partial matrices, all KaTeX and private source projections",()=>{
  for(const lesson of p.lessons){
-  const dto=squarePublicLesson(packageTopic(lesson.id)!);
+  const dto=squarePublicLesson(packageTopic(lesson.id,p.version)!);
   assert.equal(dto.examples.length,lesson.id==="fp1_matrices_inverses"?8:7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const json=JSON.stringify(dto);
   for(const hidden of ['"expected"','"ownerProvenance"','original_uid','original_exam','teacher_note','"verification"','Maths4U Original'])assert(!json.includes(hidden),hidden);
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution]),...dto.questions.map(q=>q.prompt)])assert(!text.includes("katex-error"),lesson.id);
-  for(const q of questionsForTopic(lesson.id)){
+  for(const q of questionsForTopic(lesson.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,r)=>sum+r.marks,0),q.marks);
    for(const text of [squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
    if(!q.fields.length){assert(!gradeSquare(q,{}).valid);continue;}
@@ -43,14 +43,14 @@ test("Matrices: complete keys, partial matrices, all KaTeX and private source pr
  }
 });
 test("Matrices: equivalent exact entries, complete sets and whole line equations",()=>{
- const product=questionsForTopic("fp1_matrices_operations").find(q=>q.id==="M4U-9231-M1-O11")!;
+ const product=questionsForTopic("fp1_matrices_operations",p.version).find(q=>q.id==="M4U-9231-M1-O11")!;
  const correct=Object.fromEntries(product.fields.map(f=>[f.key,f.expected as string]));
  assert(gradeSquare(product,correct).correct);
  assert(gradeSquare(product,{...correct,r1c1:"8/2"}).correct);
  const incomplete={...correct};delete incomplete.r2c2;assert(!gradeSquare(product,incomplete).correct);
- const roots=questionsForTopic("fp1_matrices_determinants").find(q=>q.id==="M4U-9231-M1-D21")!;
+ const roots=questionsForTopic("fp1_matrices_determinants",p.version).find(q=>q.id==="M4U-9231-M1-D21")!;
  assert(gradeSquare(roots,{values:"{3,1,-1}"}).correct);assert(!gradeSquare(roots,{values:"{1,3}"}).correct);
- const line=questionsForTopic("fp1_matrices_plane_maps").find(q=>q.id==="M4U-9231-M1-P31")!;
+ const line=questionsForTopic("fp1_matrices_plane_maps",p.version).find(q=>q.id==="M4U-9231-M1-P31")!;
  assert(gradeSquare(line,{line:"-6*u+8*v+2=0"}).correct);
  assert(!gradeSquare(line,{line:"-3*u+4*v=0"}).correct);
  const first=packageTask(p,p.questions.find(q=>q.id===product.id)!).parts[0];
