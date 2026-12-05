@@ -45,12 +45,13 @@ function checkedFormulae(value: string) {
   } catch { return false; }
 }
 
-const html = z.string().min(1).max(100_000).refine(value => {
+export const archiveSupportHtmlSchema = z.string().min(1).max(100_000).refine(value => {
   const content = textContent(parseDocument(value)).trim();
   return !!content && checkedFormulae(value) && !/<(?:script|iframe|img|object|embed)\b|\son\w+\s*=|(?:href|src)\s*=/i.test(value)
     && !/\b(?:the roots are|we have|is given by|is equal to|are given by)\s*[:.]?$/i.test(content)
     && !/\[\[diagram:/.test(value);
 }, "Support must be complete passive text, formulae or tables.");
+const html = archiveSupportHtmlSchema;
 const part = z.object({ label: z.string().trim().max(40).regex(/^[a-zA-Z0-9() .-]*$/), answerHtml: html }).strict();
 const review = z.object({
   method: z.literal("editorial-algebra-check"),

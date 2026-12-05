@@ -46,3 +46,14 @@ Confirmed the short-answer truncation defect and reviewed the complete solutions
 The local database rehearsal, 24 focused tests, 110 symbolic assertions, KaTeX validation, production-mode build and 375/1280 px browser checks passed. All 65 API answers and solutions matched the reviewed package. Protected source content, task versions and progress were preserved. No push, deployment or production mutation.
 
 Evidence, private package location, exact scope, remaining MS transcription and commands: [FP1 Roots stage](arena-fp1-roots-support-20261205.md). Commit title: `Store reviewed whole-question support for FP1 Roots`.
+
+
+## FP1 Roots: remaining 44 MS · 5 December 2026
+
+Completed AQ-13 locally. The remaining 44 existing MS are transcribed into 421 HTML table rows with 504 KaTeX formula occurrences. Compared against the retained source assets and full local PDF originals; restored cropped mark allocations and alternative methods. Separate editorial source notes distinguish printed source errors from transcription corrections. The 21 earlier text MS are unchanged, so all 65 existing chapter cards now have text MS.
+
+The new local-only importer verifies exact source files and hashes, paper identity, chapter scope, the immutable source fingerprint and the expected reviewed support revision. It appends an MS revision while retaining the whole-question Answer, Hint, Solution and part metadata. Earlier support packages cannot demote the typed MS. Source-verified maximum marks are used in the card display, resolving historical either/or totals without changing the original bank record.
+
+Verification: 33 focused tests, including two isolated-database integrations; all 65 MS API responses; 11 varied cards at 375 and 1280 px; all 65 offline review cards at both widths; 110 independent algebra assertions rerun. No formula errors, raster MS, page overflow, duplicate control IDs or missing control targets in checked cases. Twenty protected table counts and three original-content CRC checks still match the previous baseline. Original task versions, source content, assignments, attempts and learner progress remain intact.
+
+Private question/MS content stays outside Git and public deployment assets. Only code, tests, this report and a metadata-only manifest are committed. No push, deployment or production mutation. [Detailed evidence and local commands](arena-fp1-roots-ms-20261205.md). Commit title: `Digitise remaining FP1 Roots mark schemes`.

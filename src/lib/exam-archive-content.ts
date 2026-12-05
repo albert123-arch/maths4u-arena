@@ -13,6 +13,7 @@ import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exa
 import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
 import { archiveVersionAnswer, splitArchiveSolution } from "./exam-archive-answers";
 import { reviewedArchiveSupport } from "./exam-archive-support";
+import { reviewedMarkSchemeTranscription } from "./exam-archive-mark-schemes";
 
 const diagramTypes = ["image/png", "image/jpeg", "image/svg+xml"] as const;
 type DiagramMime = (typeof diagramTypes)[number];
@@ -157,6 +158,8 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   }) ?? [];
   const internalStatement = archiveTypedHtml(question.id, reviewed?.statementHtml ?? internal?.statementHtml, internal?.images);
   const typedScheme = reviewed?.markSchemeHtml ?? archiveVerifiedMarkScheme(internal?.markSchemes);
+  // A source-checked maximum resolves historical either/or totals without rewriting the bank.
+  const verifiedMaximum = reviewed && reviewedMarkSchemeTranscription(question.supportRevisions[0])?.evidence.maximumMarks;
   const paperIds = papers.map(paper => paper.id);
   const statementExcerpt = archivePdfExcerpt(internal?.statementExcerpt, "question", paperIds);
   const markSchemeExcerpt = typedScheme ? null : archivePdfExcerpt(internal?.markSchemeExcerpt, "mark-scheme", paperIds);
@@ -168,7 +171,7 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   const hasVerifiedMarkScheme = (value: { markSchemeStatus?: string; markSchemeText?: string | null } | undefined) =>
     value?.markSchemeStatus === "VERIFIED" && !!value.markSchemeText?.trim();
   return {
-    ...summary, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
+    ...summary, marks: verifiedMaximum || summary.marks, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
     statementExcerpt, markSchemeExcerpt, parts: internalStatement || statementExcerpt ? [] : parts,
     assets: archiveAssetLinks(question.id, assets.filter(asset => asset.role === "STATEMENT")),
     legacyImages: archiveLegacyAssetLinks(internal?.images, "diagram"),

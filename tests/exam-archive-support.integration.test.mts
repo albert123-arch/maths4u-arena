@@ -40,6 +40,9 @@ test("reviewed support imports are isolated, atomic, immutable and idempotent", 
     const other = structuredClone(pack); other.scope.chapterKey = "wrong-chapter";
     await assert.rejects(importArchiveSupport(client, other, archiveSupportHash(other)), /SUPPORT_SCOPE_MISMATCH/);
     const broken = structuredClone(pack);
+    // Native typed MS are unchanged by the separate transcription stage.
+    // Use two of them so this still exercises a real first write before rollback.
+    broken.questions = broken.questions.filter(q => q.markSchemeHtml);
     broken.questions.sort((a, b) => a.questionId.localeCompare(b.questionId));
     assert(broken.questions.length >= 2, "The rehearsal pack must contain at least two questions.");
     // The first write must roll back when a later official-MS check fails.

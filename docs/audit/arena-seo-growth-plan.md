@@ -41,3 +41,8 @@ Arena currently offers opted-in page views on its public homepage, course direct
 ## Private archive boundary · 5 December 2026
 
 The FP1 Roots support pilot adds no indexable URLs, public previews or growth landing pages. Its data and owner review HTML stay in the Git-ignored local package. Existing grant checks and noindex/no-store API headers were regression-tested. Public search, the question bank and sitemap are unchanged. See the [stage evidence](arena-fp1-roots-support-20261205.md).
+
+
+### Restricted archive MS follow-up · 5 December 2026
+
+The FP1 Roots transcription is private archive maintenance, not public SEO content. The 44 new text MS are stored only in the isolated database and Git-ignored editorial package; no examination text, SVG, source-image URL or PDF path is added to public pages, sitemaps or growth assets. Existing per-request archive grants, `noindex` and `no-store` remain in force. Browser/API tests verify that private source-proof paths are not returned. No indexing or traffic change is claimed.

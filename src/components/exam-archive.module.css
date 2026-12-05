@@ -670,3 +670,90 @@
     display: none;
   }
 }
+/* Source-layout MS tables: text and KaTeX, never a raster page. */
+.supportBody :global(.table-scroll) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.supportBody :global(.archive-ms) {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--c-text);
+  background: var(--c-surface);
+  font: inherit;
+  line-height: 1.55;
+}
+
+.supportBody :global(.archive-ms) th,
+.supportBody :global(.archive-ms) td {
+  padding: var(--sp-2);
+  border: 1px solid var(--c-border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.supportBody :global(.archive-ms) thead th {
+  background: var(--c-surface-muted);
+  font-weight: 700;
+}
+
+.supportBody :global(.archive-ms) p + p {
+  margin-top: var(--sp-2);
+}
+
+.supportBody :global(.archive-ms) :global(.katex) {
+  white-space: nowrap;
+}
+
+.supportBody :global(.archive-ms-legacy6),
+.supportBody :global(.archive-ms-modern4) {
+  min-width: 44rem;
+}
+
+.supportBody :global(.archive-ms-legacy6) td,
+.supportBody :global(.archive-ms-three) td {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.supportBody :global(.archive-ms-three),
+.supportBody :global(.archive-ms-plain3) {
+  min-width: 32rem;
+}
+
+.supportBody :global(.archive-ms-plain3),
+.supportBody :global(.archive-ms-plain3) th,
+.supportBody :global(.archive-ms-plain3) td {
+  border: 0;
+  background: transparent;
+}
+
+.supportBody :global(.archive-ms-note) {
+  padding: var(--sp-3);
+  border-inline-start: 3px solid var(--c-border);
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+}
+
+.supportBody :global(.archive-ms-note) h4 {
+  color: var(--c-text);
+  margin-bottom: var(--sp-1);
+}
+
+@media print {
+  .supportBody :global(.table-scroll) {
+    overflow: visible;
+  }
+
+  .supportBody :global(.archive-ms) {
+    min-width: 0;
+    font-size: 9pt;
+  }
+
+  .supportBody :global(.archive-ms) tr {
+    break-inside: avoid;
+  }
+}

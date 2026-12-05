@@ -123,7 +123,8 @@ export function renderContent(raw: string, anonymousImages = false) {
   const html=sanitizeHtml(prepared, {
     allowedTags: ["p", "br", "strong", "em", "b", "i", "u", "sub", "sup", "ul", "ol", "li", "span", "div", "blockquote", "h2", "h3", "h4", "table", "thead", "tbody", "tr", "th", "td", "img"],
     allowedAttributes: { img: ["src", "alt", "width", "height"], td: ["colspan", "rowspan"], th: ["colspan", "rowspan", "scope"], table: ["class"], div: ["class"], ol: ["type", "start", "class"], span: ["class"] },
-    allowedClasses: { ol: ["parts"], span: ["marks"], table: ["stem-leaf", "stem-leaf-back"], div: ["stem-leaf-scroll", "table-scroll"] },
+    allowedClasses: { ol: ["parts"], span: ["marks"], table: ["stem-leaf", "stem-leaf-back", "archive-ms", "archive-ms-legacy6", "archive-ms-modern4", "archive-ms-three", "archive-ms-plain3"],
+      div: ["stem-leaf-scroll", "table-scroll", "archive-ms-note"] },
     allowedSchemes: [], allowProtocolRelative: false,
     transformTags: {
       img: (tagName, attribs) => {

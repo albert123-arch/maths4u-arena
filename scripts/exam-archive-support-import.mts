@@ -7,6 +7,8 @@ import { db } from "../src/lib/prisma";
 import { archiveSupportHash, archiveSupportSourceHash, archiveSupportPackSchema, assembleArchiveAnswers,
   type ArchiveSupportPack } from "../src/lib/exam-archive-support";
 
+import { reviewedMarkSchemeTranscription } from "../src/lib/exam-archive-mark-schemes";
+
 type Client = ReturnType<typeof db>;
 
 export async function importArchiveSupport(client: Client, input: unknown, applyHash?: string) {
@@ -36,14 +38,24 @@ export async function importArchiveSupport(client: Client, input: unknown, apply
       const answerHtml = assembleArchiveAnswers(row.parts);
       const contentHash = archiveSupportHash({ ...row, answerHtml, batch: pack.key });
       const previous = question.supportRevisions[0];
-      if (previous?.contentHash === contentHash) { existing++; continue; }
+      const transcription = reviewedMarkSchemeTranscription(previous);
+      // Replaying an earlier answer/solution pack must not demote a source-checked text MS.
+      if (previous?.contentHash === contentHash || previous?.sourceHash === row.sourceHash
+          && transcription?.baseSupportHash === contentHash) { existing++; continue; }
+      if (previous?.markSchemeHtml && previous.markSchemeHtml !== originalMS && !transcription) {
+        throw new Error("SUPPORT_MS_PROOF_INVALID");
+      }
+      const markSchemeHtml = transcription ? previous!.markSchemeHtml : row.markSchemeHtml;
+      const finalHash = transcription ? archiveSupportHash({ contentHash, markSchemeHtml }) : contentHash;
+      const markSchemeReview = transcription
+        ? { markSchemeTranscription: { ...transcription, baseSupportHash: contentHash } } : {};
       const revision = (previous?.revision ?? 0) + 1;
-      changes.push({ questionId: row.questionId, revision, contentHash });
+      changes.push({ questionId: row.questionId, revision, contentHash: finalHash });
       if (applyHash) await tx.examArchiveSupportRevision.create({ data: {
-        id: "exam_support_" + archiveSupportHash([row.questionId, revision, contentHash]).slice(0, 40),
-        questionId: row.questionId, revision, sourceHash: row.sourceHash, contentHash, statementHtml: row.statementHtml, answerHtml,
-        hintHtml: row.hintHtml, solutionHtml: row.solutionHtml, markSchemeHtml: row.markSchemeHtml,
-        parts: row.parts, review: { ...row.review, batch: pack.key },
+        id: "exam_support_" + archiveSupportHash([row.questionId, revision, finalHash]).slice(0, 40),
+        questionId: row.questionId, revision, sourceHash: row.sourceHash, contentHash: finalHash, statementHtml: row.statementHtml, answerHtml,
+        hintHtml: row.hintHtml, solutionHtml: row.solutionHtml, markSchemeHtml,
+        parts: row.parts, review: { ...row.review, batch: pack.key, ...markSchemeReview },
       } });
     }
     return { hash, mode: applyHash ? "applied" : "dry-run", scope: pack.scope,
@@ -52,7 +64,7 @@ export async function importArchiveSupport(client: Client, input: unknown, apply
   }, { timeout: 120_000 });
 }
 
-async function localClient(envFile: string) {
+export async function localArchiveSupportClient(envFile: string) {
   const env = parse(await readFile(envFile));
   for (const key of ["MATHS4U_ENV", "MATHS4U_DATABASE_URL", "MATHS4U_DATABASE_NAME"]) {
     if (!env[key]) throw new Error("SUPPORT_LOCAL_ONLY");
@@ -72,7 +84,7 @@ async function main() {
     throw new Error("SUPPORT_USAGE");
   }
   const input = JSON.parse(await readFile(values.source, "utf8")) as ArchiveSupportPack;
-  const client = await localClient(values["env-file"]);
+  const client = await localArchiveSupportClient(values["env-file"]);
   try {
     const result = await importArchiveSupport(client, input, values.apply);
     // Only identities and hashes are logged. Private question/answer content stays local.

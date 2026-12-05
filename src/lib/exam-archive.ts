@@ -283,7 +283,7 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
 const questionDetailsSelect = {
   ...listedQuestionSelect,
   supportRevisions: { orderBy: { revision: "desc" }, take: 1, select: {
-    sourceHash: true, statementHtml: true, answerHtml: true, hintHtml: true, solutionHtml: true, markSchemeHtml: true,
+    sourceHash: true, statementHtml: true, answerHtml: true, hintHtml: true, solutionHtml: true, markSchemeHtml: true, review: true,
   } },
   topics: { select: { topic: { select: { id: true, title: true, syllabus: true } } } },
   papers: { select: { number: true, paper: { select: paperSelect } }, orderBy: { paper: { year: "desc" } } },
