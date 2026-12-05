@@ -7,7 +7,8 @@ import { packageTask } from "../src/lib/content-packages";
 import { readPackageAssets } from "../src/lib/content-package-assets";
 import { squareSnapshot, nextSquareReview } from "../src/lib/square-model";
 import { automaticPoints } from "../src/lib/works";
-const p=contentPackage("9231-fp1-rational");
+// The 1.0.1 release remains immutable; current owner teaching is tested separately.
+const p=contentPackage("9231-fp1-rational", "1.0.1");
 test("Rational package: all 53 supplied identities, five lessons and solution-only diagrams",async()=>{
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,53);
  assert.equal(p.questions.filter(q=>q.collection!=="exam").length,40);
@@ -19,13 +20,13 @@ test("Rational package: all 53 supplied identities, five lessons and solution-on
 });
 test("Rational complete answers, fresh variants, notes and guidance have valid mathematics rendering",()=>{
  for(const lesson of p.lessons){
-  const topic=packageTopic(lesson.id)!,dto=squarePublicLesson(topic);
+  const topic=packageTopic(lesson.id,p.version)!,dto=squarePublicLesson(topic);
   assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const raw=JSON.stringify(dto);
   for(const hidden of ['"expected"','"ownerProvenance"','source_uid','source_title','source_exam','teacher_note','"verification"','Maths4U Original'])assert(!raw.includes(hidden),hidden);
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution]),...dto.questions.map(q=>q.prompt)])assert(!text.includes("katex-error"),lesson.id);
-  for(const q of questionsForTopic(lesson.id)){
+  for(const q of questionsForTopic(lesson.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,r)=>sum+r.marks,0),q.marks);
    for(const text of [squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
    assert(!q.prompt_html.includes("/api/files/"),"Solution figure leaked into question");
@@ -49,7 +50,7 @@ test("Rational images are immutable TaskVersion assets and interval boundaries m
   assert(task.assets.every(a=>a.role==="SOLUTION"));
   for(const asset of images)assert(task.texts[0].solution?.includes("/api/files/"+asset.file_id));
  }
- const q=questionsForTopic("fp1_rational_modulus").find(q=>q.id==="M4U-9231-RF-M11")!;
+ const q=questionsForTopic("fp1_rational_modulus",p.version).find(q=>q.id==="M4U-9231-RF-M11")!;
  assert(gradeSquare(q,{inputs:"[2,inf) U (-inf,-1)"}).correct);
  assert(!gradeSquare(q,{inputs:"(-inf,-1] U [2,inf)"}).correct);
  assert(!gradeSquare(q,{inputs:"[2,inf)"}).correct);

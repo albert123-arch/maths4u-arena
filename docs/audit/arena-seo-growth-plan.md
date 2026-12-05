@@ -85,3 +85,8 @@ No public pages, sitemap entries, remote previews or public exam assets introduc
 ## FP1 Roots teaching edition v3 - 5 December 2026
 
 Keep the chapter canonical and the four established lesson URLs; add four substantive lesson URLs through the existing published-package sitemap and chapter hierarchy. Each new lesson has its own description within 160 characters and a separate noindex A4 view. Until the new fingerprint-approved data is applied, the old package and old metadata remain authoritative. No thin parameter/variant pages, public source-document downloads, archive previews or additional public exam content are introduced. Site styling and existing private-archive indexing restrictions are unchanged. No traffic uplift is claimed. [Evidence](arena-fp1-roots-learning-v3-20261205.md).
+
+
+## FP1 Rational functions v2 - local content update, 6 December 2026
+
+Ten substantive teaching pages reuse all five former topic URLs and add five necessary topics. Lesson descriptions are authored and at most 160 characters; source example numbers aid internal navigation. No thin query-state landing pages or fabricated analytics claims are added. QA checks cover canonical URLs, published sitemap inclusion, SSR teaching without JavaScript and noindex revision views. Private archive pages remain denied to guests and noindex. No production or Search Console changes are part of this task. [Content and release evidence](arena-fp1-rational-learning-v2-20261206.md).

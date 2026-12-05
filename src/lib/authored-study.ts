@@ -33,7 +33,8 @@ import binomialGeometric from "../../content/original/9709-s1/binomial-geometric
 import normal from "../../content/original/9709-s1/normal-study.json";
 import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
 import previous9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
-import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study.json";
+import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study-v2.json";
+import previous9231Fp1Rational from "../../content/original/9231-fp1/rational-study.json";
 import study9231Fp1Summation from "../../content/original/9231-fp1/summation-study.json";
 import study9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study.json";
 import study9231Fp1Polar from "../../content/original/9231-fp1/polar-study.json";
@@ -242,6 +243,9 @@ function lessonById(id: string, version?: string) {
   if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp1Roots, id)) {
     return (previous9231Fp1Roots as Record<string, AuthoredLesson>)[id];
   }
+  if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp1Rational, id)) {
+    return (previous9231Fp1Rational as Record<string, AuthoredLesson>)[id];
+  }
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -306,7 +310,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(check.id.startsWith("roots-v3-") && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -439,7 +443,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!id.startsWith("roots-v3-")) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

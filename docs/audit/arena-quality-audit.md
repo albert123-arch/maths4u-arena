@@ -113,3 +113,8 @@ Completed locally: 66 cards, 104 complete answer groups, checked proofs and 41 r
 ## FP1 Roots owner edition v3 - 5 December 2026
 
 The owner requested eight replacement teaching lessons from the supplied v3 review while retaining the current site design, 62 original examination questions and the private Cambridge archive. Confirmed gaps addressed locally: the old four-lesson structure, missing self-study checkpoints for the new material, monic-form assessment and unavailable worked help after a failed complex check. Immutable originals and old training versions remain intact. [Scope, checking design and evidence](arena-fp1-roots-learning-v3-20261205.md). Commit subject: Rebuild FP1 Roots teaching from owner review v3.
+
+
+## FP1 Rational functions: owner edition v2 - 6 December 2026
+
+Implemented the owner-requested teaching replacement locally: ten lessons, all 35 source examples plus one supplement, 92 source checkpoints, 62 fresh practice/review tasks and ten A4 summaries. Site design preserved; graph colours follow the supplied files. Confirmed mobile-panel glyph loss was prevented by retaining shared SVG definitions; source example numbers remain visible. All 53 authored examination tasks and the closed archive are unchanged. [Scope, sources and evidence](arena-fp1-rational-learning-v2-20261206.md). No push or deploy.

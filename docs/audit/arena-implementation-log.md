@@ -205,3 +205,16 @@ The owner-approved 32 old training checks are retired reversibly; all 62 origina
 Owner follow-up: reset practice progress for the replaced tasks. The reset is bounded to the explicit 32-task list; task versions, original tasks, other-course progress, submitted work and grades remain intact. A rolled-back local fixture verified the exact boundary.
 
 Verification complete: 81 unit/regression tests, the rollback-only reset integration, final Webpack/TypeScript/lint checks, 64-task API sweep, all-lesson desktop/mobile forms, 390 px light/dark/SEO/access checks and eight visually checked one-page A4 sheets passed. Source files and all 21 QA protected-table snapshots remain unchanged; the QA copy has no old retired-task checks to reset.
+
+
+## FP1 Rational functions teaching rebuilt from owner review v2 - 6 December 2026
+
+Implemented ten complete lessons, 36 worked examples, 92 source checkpoints, 31 primary/fresh-variant practice pairs and ten A4 sheets. Preserved the site's design and the owner's graph colours; graph panels remain readable on phones with their shared glyph definitions intact. A small shared heading correction displays authored checkpoint titles such as Stop and Think.
+
+The 53 authored examination question objects, 81 old solution-asset placements, all old lesson URLs and the closed Cambridge archive remain intact. Only the named 40 training tasks are retired reversibly; prior immutable versions and other learner data remain. Guarded local import/reapply verified 21 protected-table snapshots, zero updated originals and zero-write reimport; the reset fixture rolled back.
+
+Commit subject: Rebuild FP1 Rational functions teaching from owner review v2. [Detailed evidence](arena-fp1-rational-learning-v2-20261206.md). No push, deploy, production writes or maths4u.sbs changes.
+
+Final Rational v2 verification: 43 unit/regression tests and the rollback-only reset integration passed; Node 22 Webpack/TypeScript/lint passed; 62-task HTTP checks, all 92 browser forms at 1280/375 px, ten final one-page A4s, 390 px light/dark and 40 final layout checks passed. All 92 worked-solution endpoints render cleanly. Regeneration is byte-identical; all 182 SVG references are valid; final 21-table snapshots and source files are unchanged. No publication performed.
+
+Rational v2 final figure follow-up: corrected the three active plots in mixed question 10.5 by row/column, omitting an empty source subplot. Added whole-axis crop regression across all supplied figures, bringing the unit suite to 43. Rebuilt and checked the corrected solution at both widths and themes; 182 final SVG assets, protected data unchanged.

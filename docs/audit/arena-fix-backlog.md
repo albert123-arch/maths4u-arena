@@ -108,3 +108,17 @@ Other-course audit work remains separately scoped; no new variants, topic reloca
 [Verification and publication boundary](arena-fp1-roots-learning-v3-20261205.md). Local only; no push or deploy. Commit subject: Rebuild FP1 Roots teaching from owner review v3.
 
 RPE-V3-05: apply the owner-approved progress reset only to replaced-task practice checks and their device events; preview the count. RPE-V3-06: use authored Further lesson metadata rather than a long generic description. Both implemented locally; see the linked verification record.
+
+
+## FP1 Rational functions: owner-requested v2 replacement
+
+| ID | Priority | Confirmed need | Status |
+| --- | --- | --- | --- |
+| RAT-V2-01 | High | The owner supplied ten complete lessons to replace five old teaching lessons. | Implemented locally; all old lesson identities/URLs retained. |
+| RAT-V2-02 | High | New drawing/proof work needs usable self-study assessment. | 92 source checkpoints with full worked help; 31 fresh practice/review pairs. Written reasoning and sketches remain explicit paper work. |
+| RAT-V2-03 | High | Teaching replacement must preserve authored tasks, archive and learner records. | 53 authored question objects and 81 old asset placements unchanged; explicit 40-ID training retirement; old versions/mappings retained. |
+| RAT-V2-04 | Medium | Supplied two-panel figures would shrink on phones; cropping can remove shared font glyphs. | Separate full-height SVG panels, hoisted glyph definitions, source colours retained; no formula/table screenshots. |
+| RAT-V2-05 | Medium | Old data must not activate new theory or reveal new help keys before import. | Version/fingerprint guard and unknown-key rejection verified. |
+| RAT-V2-06 | Medium | Worked examples refer to their source numbers; Stop and Think has a meaningful title. | Source numbers retained and authored checkpoint headings displayed. |
+
+[Verification and publication safeguards](arena-fp1-rational-learning-v2-20261206.md). Commit subject: Rebuild FP1 Rational functions teaching from owner review v2. Local only.
