@@ -1282,6 +1282,7 @@ model ExamArchiveQuestion {
   sources           ExamArchiveSource[]
   internalContent   ExamArchiveInternalContent?
   supportRevisions  ExamArchiveSupportRevision[]
+  topicViewRevisions ExamArchiveTopicViewRevision[]
 
   @@index([syllabus])
 }
@@ -1315,6 +1316,7 @@ model ExamArchiveSupportRevision {
   review         Json
   createdAt      DateTime @default(now())
   question       ExamArchiveQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  topicViewRevisions ExamArchiveTopicViewRevision[]
 
   @@unique([questionId, revision])
   @@index([questionId, sourceHash])
@@ -1355,6 +1357,7 @@ model ExamArchiveTopic {
   lessonId     String?
   lesson       Lesson? @relation(fields: [lessonId], references: [id], onDelete: Restrict)
   questions    ExamArchiveQuestionTopic[]
+  viewRevisions ExamArchiveTopicViewRevision[]
 
   @@index([syllabus, courseKey])
   @@index([lessonId])
@@ -1368,4 +1371,34 @@ model ExamArchiveQuestionTopic {
 
   @@id([questionId, topicId])
   @@index([topicId])
+}
+
+
+/// Source-bound alternatives for topicwise reading; canonical past-paper support stays complete.
+model ExamArchiveTopicViewRevision {
+  id                String @id
+  questionId        String
+  topicId           String
+  revision          Int
+  supportRevisionId String
+  sourceHash        String @db.Char(64)
+  supportHash       String @db.Char(64)
+  contentHash       String @db.Char(64)
+  sectionKey        String @db.VarChar(40)
+  marks             Int
+  statementHtml     String @db.LongText
+  answerHtml        String @db.LongText
+  hintHtml          String? @db.LongText
+  solutionHtml      String @db.LongText
+  markSchemeHtml    String @db.LongText
+  parts             Json
+  review            Json
+  createdAt         DateTime @default(now())
+  question          ExamArchiveQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  topic             ExamArchiveTopic @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  supportRevision   ExamArchiveSupportRevision @relation(fields: [supportRevisionId], references: [id], onDelete: Restrict)
+
+  @@unique([questionId, topicId, revision])
+  @@index([topicId, questionId])
+  @@index([supportRevisionId])
 }

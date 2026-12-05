@@ -46,3 +46,8 @@ The FP1 Roots support pilot adds no indexable URLs, public previews or growth la
 ### Restricted archive MS follow-up · 5 December 2026
 
 The FP1 Roots transcription is private archive maintenance, not public SEO content. The 44 new text MS are stored only in the isolated database and Git-ignored editorial package; no examination text, SVG, source-image URL or PDF path is added to public pages, sitemaps or growth assets. Existing per-request archive grants, `noindex` and `no-store` remain in force. Browser/API tests verify that private source-proof paths are not returned. No indexing or traffic change is claimed.
+
+
+### Restricted topic alternatives · 5 December 2026
+
+The Q11 topic views remain within the existing authenticated archive route and grant-checked API. They create no public content pages, previews or sitemap entries. Programme scope, expiry/revocation, noindex and no-store were checked for the selected context as well as the full question. Private examination text stays outside Git and public assets; the committed manifest contains only metadata and fingerprints. No indexing or traffic claim. [Local stage evidence](arena-fp1-topic-alternatives-20261205.md).

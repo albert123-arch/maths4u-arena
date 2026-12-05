@@ -27,6 +27,8 @@ export function examArchiveCounts() {
   return refreshing;
 }
 
+export function invalidateExamArchiveCounts() { snapshot = undefined; }
+
 async function readCounts() {
   const client = db();
   const [topics, questions, original, papers] = await Promise.all([

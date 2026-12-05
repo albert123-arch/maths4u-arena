@@ -1,3 +1,4 @@
+import { chooseArchiveTopicView } from "./exam-archive-topic-views";
 import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client";
 import { db } from "./prisma";
@@ -235,18 +236,40 @@ async function authoredExamQuestions(topic: ListedTopic): Promise<Prisma.ExamArc
   return matching;
 }
 
-export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string, input: unknown = {}) {
+export async function examArchiveTopicScope(access: ExamArchiveAccess, rawId: string) {
   const id = examArchiveId(rawId);
-  const filters = archiveTopicFilters.parse(input);
-  ensure(filters.minMarks === undefined || filters.maxMarks === undefined || filters.minMarks <= filters.maxMarks, 400, "INVALID_MARKS_RANGE");
   const imported = await db().examArchiveTopic.findFirst({ where: { id, syllabus: { in: access.syllabuses } }, select: topicSelect });
   const topic = imported && !archiveTopicChapterSlugs[id] ? linkArchiveLesson(imported)
     : imported || id.startsWith("arena_") ? (await archiveTopics(access, true)).topics.find(row => row.id === id)
     : undefined;
   ensure(topic, 404, "NOT_FOUND");
-  const topicQuestions: Prisma.ExamArchiveQuestionWhereInput = imported
+  const where: Prisma.ExamArchiveQuestionWhereInput = imported
     ? { topics: { some: { topicId: id } } }
     : { OR: await authoredExamQuestions(topic) };
+  return { topic, where, viewWhere: { topic: {
+    syllabus: topic.syllabus, courseKey: topic.courseKey, chapterKey: topic.chapterKey,
+  } } satisfies Prisma.ExamArchiveTopicViewRevisionWhereInput };
+}
+
+async function topicMarksFilter(scope: Awaited<ReturnType<typeof examArchiveTopicScope>>, min?: number, max?: number): Promise<Prisma.ExamArchiveQuestionWhereInput> {
+  if (min === undefined && max === undefined) return {};
+  const rows = await db().examArchiveTopicViewRevision.findMany({ where: scope.viewWhere,
+    select: { questionId: true, topicId: true, revision: true, sectionKey: true, marks: true } });
+  const ids = [...new Set(rows.map(row => row.questionId))];
+  const matching = ids.filter(id => {
+    const view = chooseArchiveTopicView(rows.filter(row => row.questionId === id), scope.topic.id)!;
+    return (min === undefined || view.marks >= min) && (max === undefined || view.marks <= max);
+  });
+  const marks = { gte: min, lte: max };
+  return ids.length ? { OR: [{ id: { in: matching } }, { id: { notIn: ids }, marks }] } : { marks };
+}
+
+export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string, input: unknown = {}) {
+  const id = examArchiveId(rawId);
+  const filters = archiveTopicFilters.parse(input);
+  ensure(filters.minMarks === undefined || filters.maxMarks === undefined || filters.minMarks <= filters.maxMarks, 400, "INVALID_MARKS_RANGE");
+  const scope = await examArchiveTopicScope(access, id);
+  const { topic } = scope;
   const pageSize = 30;
   const page = filters.page ?? 1;
   const paperFilter: Prisma.ExamArchivePaperWhereInput = {
@@ -256,10 +279,8 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
     session: filters.session,
   };
   const where: Prisma.ExamArchiveQuestionWhereInput = {
-    syllabus: topic.syllabus, ...topicQuestions, papers: { some: { paper: paperFilter } },
+    syllabus: topic.syllabus, AND: [scope.where, await topicMarksFilter(scope, filters.minMarks, filters.maxMarks)], papers: { some: { paper: paperFilter } },
     difficulty: filters.difficulty, questionType: filters.type,
-    ...(filters.minMarks !== undefined || filters.maxMarks !== undefined
-      ? { marks: { gte: filters.minMarks, lte: filters.maxMarks } } : {}),
   };
   const counts = archiveQuestionCounts(await examArchiveCounts(), topic);
   const hasFilters = Object.entries(filters).some(([key, value]) => key !== "page" && key !== "originalPage" && value !== undefined);
@@ -268,6 +289,9 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
     db().examArchiveQuestion.findMany({
       where, select: {
         ...listedQuestionSelect,
+        topicViewRevisions: { where: scope.viewWhere, orderBy: { revision: "desc" }, select: {
+          topicId: true, revision: true, sectionKey: true, marks: true,
+        } },
         papers: { where: { paper: paperFilter }, select: { number: true, paper: { select: paperSelect } }, orderBy: { paper: { year: "desc" } }, take: 1 },
       }, orderBy: { id: "asc" }, skip: (page - 1) * pageSize, take: pageSize,
     }),
@@ -276,14 +300,15 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
   await logExamArchiveAccess(access, "TOPIC_READ", id);
   return {
     topic, total, page, pageSize, originalQuestions,
-    questions: questions.map(question => questionSummary(access, question, question.papers[0]?.paper, question.papers[0]?.number)),
+    questions: questions.map(question => ({ ...questionSummary(access, question, question.papers[0]?.paper, question.papers[0]?.number),
+      marks: chooseArchiveTopicView(question.topicViewRevisions, topic.id)?.marks ?? question.marks })),
   };
 }
 
 const questionDetailsSelect = {
   ...listedQuestionSelect,
   supportRevisions: { orderBy: { revision: "desc" }, take: 1, select: {
-    sourceHash: true, statementHtml: true, answerHtml: true, hintHtml: true, solutionHtml: true, markSchemeHtml: true, review: true,
+    sourceHash: true, contentHash: true, statementHtml: true, answerHtml: true, hintHtml: true, solutionHtml: true, markSchemeHtml: true, review: true,
   } },
   topics: { select: { topic: { select: { id: true, title: true, syllabus: true } } } },
   papers: { select: { number: true, paper: { select: paperSelect } }, orderBy: { paper: { year: "desc" } } },
@@ -305,20 +330,30 @@ function scopeQuestionDetails<T extends QuestionDetails>(access: ExamArchiveAcce
   };
 }
 
-export async function lookupExamArchiveQuestion(access: ExamArchiveAccess, rawId: string) {
+const topicViewSelect = {
+  id: true, questionId: true, topicId: true, revision: true, sourceHash: true, supportHash: true, sectionKey: true, marks: true,
+  statementHtml: true, answerHtml: true, hintHtml: true, solutionHtml: true, markSchemeHtml: true,
+} satisfies Prisma.ExamArchiveTopicViewRevisionSelect;
+
+export async function lookupExamArchiveQuestion(access: ExamArchiveAccess, rawId: string, rawTopicId?: string | null) {
+  const scope = rawTopicId ? await examArchiveTopicScope(access, rawTopicId) : null;
   const question = await db().examArchiveQuestion.findFirst({
-    where: { id: examArchiveId(rawId), syllabus: { in: access.syllabuses } },
-    select: questionDetailsSelect,
+    where: { id: examArchiveId(rawId), syllabus: { in: access.syllabuses }, ...(scope?.where ?? {}) },
+    select: { ...questionDetailsSelect, topicViewRevisions: { where: scope?.viewWhere ?? {},
+      orderBy: { revision: "desc" }, select: topicViewSelect } },
   });
   ensure(question, 404, "NOT_FOUND");
   return scopeQuestionDetails(access, question);
 }
 
-export async function lookupExamArchiveQuestionCards(access: ExamArchiveAccess, ids: string[]) {
+export async function lookupExamArchiveQuestionCards(access: ExamArchiveAccess, ids: string[], rawTopicId?: string | null) {
+  const scope = rawTopicId ? await examArchiveTopicScope(access, rawTopicId) : null;
   const questions = await db().examArchiveQuestion.findMany({
-    where: { id: { in: ids }, syllabus: { in: access.syllabuses } },
+    where: { id: { in: ids }, syllabus: { in: access.syllabuses }, ...(scope?.where ?? {}) },
     select: {
       ...questionDetailsSelect,
+      topicViewRevisions: { where: scope?.viewWhere ?? {},
+        orderBy: { revision: "desc" }, select: topicViewSelect },
       internalContent: { select: {
         questionId: true, statementHtml: true, images: true, markSchemes: true,
         solutionHtml: true, solutionImages: true,

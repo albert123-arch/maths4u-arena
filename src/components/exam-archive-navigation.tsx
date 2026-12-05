@@ -104,8 +104,10 @@ export function hrefFor(view: View) {
 }
 
 class ArchiveError extends Error {
-  constructor(readonly status: number) {
-    super([401, 403, 404].includes(status)
+  constructor(readonly status: number, code?: string) {
+    super(code === "ARCHIVE_TOPIC_VIEW_REVIEW_REQUIRED"
+      ? "This topic version needs a review. Open the complete question in Past Papers."
+      : [401, 403, 404].includes(status)
       ? "This archive page is unavailable. Your access may have expired."
       : "Could not load this archive page. Please try again.");
   }
@@ -116,7 +118,10 @@ export async function requestArchive<T>(path = "", options: RequestInit = {}): P
     cache: "no-store", credentials: "same-origin", ...options,
     headers: options.body ? { "Content-Type": "application/json" } : undefined,
   });
-  if (!response.ok) throw new ArchiveError(response.status);
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw new ArchiveError(response.status, data?.error);
+  }
   return response.status === 204 ? undefined as T : response.json();
 }
 

@@ -13,6 +13,8 @@ import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exa
 import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
 import { archiveVersionAnswer, splitArchiveSolution } from "./exam-archive-answers";
 import { reviewedArchiveSupport } from "./exam-archive-support";
+import { chooseArchiveTopicView, isCurrentArchiveTopicView } from "./exam-archive-topic-views";
+import { archiveSupportSourceHash } from "./exam-archive-support";
 import { reviewedMarkSchemeTranscription } from "./exam-archive-mark-schemes";
 
 const diagramTypes = ["image/png", "image/jpeg", "image/svg+xml"] as const;
@@ -133,11 +135,24 @@ const answerVersionSelect = {
 } satisfies Prisma.TaskVersionSelect;
 type AnswerVersion = Prisma.TaskVersionGetPayload<{ select: typeof answerVersionSelect }>;
 
-function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails, version?: QuestionVersion, answerVersion?: AnswerVersion) {
+function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails, version?: QuestionVersion, answerVersion?: AnswerVersion, topicId?: string | null) {
   const { question, rights, summary, topics, papers } = details;
   const internal = question.internalContent;
   const text = version?.texts[0];
   const reviewed = reviewedArchiveSupport(internal, question.supportRevisions[0]);
+  const topicView = topicId ? chooseArchiveTopicView(question.topicViewRevisions, topicId) : null;
+  if (topicView) {
+    ensure(internal && isCurrentArchiveTopicView(topicView, question.id, archiveSupportSourceHash(internal),
+      question.supportRevisions[0]?.contentHash), 409, "ARCHIVE_TOPIC_VIEW_REVIEW_REQUIRED");
+    return {
+      ...summary, hasTopicAlternatives: true, marks: topicView.marks, topicContextId: topicId ?? null,
+      section: { key: topicView.sectionKey, label: topicView.sectionKey.toUpperCase() },
+      hasContent: true, topics, papers, statementHtml: archiveTypedHtml(question.id, topicView.statementHtml, []),
+      statementExcerpt: null, markSchemeExcerpt: null, parts: [], assets: [], legacyImages: [], legacyMarkSchemes: [],
+      sourceLinks: [], teacherNotesHtml: null,
+      support: { answer: !!topicView.answerHtml, hint: !!topicView.hintHtml, solution: !!topicView.solutionHtml, markScheme: !!topicView.markSchemeHtml },
+    };
+  }
   const separated = reviewed
     ? { answer: reviewed.answerHtml ?? "", solution: reviewed.solutionHtml ?? "" }
     : splitArchiveSolution(internal?.solutionHtml ?? text?.solution);
@@ -171,7 +186,7 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   const hasVerifiedMarkScheme = (value: { markSchemeStatus?: string; markSchemeText?: string | null } | undefined) =>
     value?.markSchemeStatus === "VERIFIED" && !!value.markSchemeText?.trim();
   return {
-    ...summary, marks: verifiedMaximum || summary.marks, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
+    ...summary, hasTopicAlternatives: question.topicViewRevisions.length > 0, topicContextId: topicId ?? null, section: null, marks: verifiedMaximum || summary.marks, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
     statementExcerpt, markSchemeExcerpt, parts: internalStatement || statementExcerpt ? [] : parts,
     assets: archiveAssetLinks(question.id, assets.filter(asset => asset.role === "STATEMENT")),
     legacyImages: archiveLegacyAssetLinks(internal?.images, "diagram"),
@@ -189,8 +204,8 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   };
 }
 
-async function questionCardsById(access: ExamArchiveAccess, ids: string[]) {
-  const details = await lookupExamArchiveQuestionCards(access, ids);
+async function questionCardsById(access: ExamArchiveAccess, ids: string[], topicId?: string | null) {
+  const details = await lookupExamArchiveQuestionCards(access, ids, topicId);
   const approvedVersions = details.flatMap(({ rights, question }) => rights.statement && question.taskVersionId
     ? [publishedVersion(question.taskVersionId, question.syllabus)] : []);
   const answerVersions = details.flatMap(({ question }) => question.internalContent && question.taskVersionId
@@ -208,7 +223,7 @@ async function questionCardsById(access: ExamArchiveAccess, ids: string[]) {
   const questionById = new Map(details.map(row => [row.question.id,
     archiveQuestionCard(access, row,
       row.question.taskVersionId ? versionById.get(row.question.taskVersionId) : undefined,
-      row.question.taskVersionId ? answersByVersion.get(row.question.taskVersionId) : undefined),
+      row.question.taskVersionId ? answersByVersion.get(row.question.taskVersionId) : undefined, topicId),
   ]));
   await db().auditEvent.createMany({ data: details.map(({ question }) => ({
     actorId: access.actor.id, action: "EXAM_ARCHIVE_QUESTION_READ", targetId: question.id,
@@ -216,28 +231,40 @@ async function questionCardsById(access: ExamArchiveAccess, ids: string[]) {
   return questionById;
 }
 
-export async function examArchiveQuestion(access: ExamArchiveAccess, rawId: string) {
-  const cards = await questionCardsById(access, [examArchiveId(rawId)]);
+export async function examArchiveQuestion(access: ExamArchiveAccess, rawId: string, topicId?: string | null) {
+  const cards = await questionCardsById(access, [examArchiveId(rawId)], topicId);
   return cards.values().next().value!;
 }
 
 const archiveQuestionCardBatchSize = 30;
 type ListedQuestionSource = { id: string; number: string; sourceReference: string | null };
 
-export async function examArchiveQuestionCards(access: ExamArchiveAccess, questions: ListedQuestionSource[]) {
+export async function examArchiveQuestionCards(access: ExamArchiveAccess, questions: ListedQuestionSource[], topicId?: string | null) {
   const cards: Awaited<ReturnType<typeof examArchiveQuestion>>[] = [];
   for (let start = 0; start < questions.length; start += archiveQuestionCardBatchSize) {
     const batch = questions.slice(start, start + archiveQuestionCardBatchSize);
-    const byId = await questionCardsById(access, [...new Set(batch.map(question => question.id))]);
+    const byId = await questionCardsById(access, [...new Set(batch.map(question => question.id))], topicId);
     for (const { id, number, sourceReference } of batch) cards.push({ ...byId.get(id)!, number, sourceReference });
   }
   return cards;
 }
 
-export async function examArchiveSupport(access: ExamArchiveAccess, rawId: string, kind: ArchiveSupportKind) {
-  const { question, rights } = await lookupExamArchiveQuestion(access, rawId);
+export async function examArchiveSupport(access: ExamArchiveAccess, rawId: string, kind: ArchiveSupportKind, topicId?: string | null) {
+  const { question, rights } = await lookupExamArchiveQuestion(access, rawId, topicId);
   const solution = kind === "solution";
   const role = { answer: "ANSWER", hint: "HINT", solution: "SOLUTION", "mark-scheme": "MARK_SCHEME" }[kind] as ArchiveAssetRole;
+  const topicView = topicId ? chooseArchiveTopicView(question.topicViewRevisions, topicId) : null;
+  if (topicView) {
+    const source = await db().examArchiveInternalContent.findUnique({ where: { questionId: question.id } });
+    ensure(source && isCurrentArchiveTopicView(topicView, question.id, archiveSupportSourceHash(source),
+      question.supportRevisions[0]?.contentHash), 409, "ARCHIVE_TOPIC_VIEW_REVIEW_REQUIRED");
+    const raw = { answer: topicView.answerHtml, hint: topicView.hintHtml, solution: topicView.solutionHtml,
+      "mark-scheme": topicView.markSchemeHtml }[kind];
+    ensure(raw, 404, "NOT_FOUND");
+    const html = kind === "mark-scheme" ? renderArchiveMarkScheme(raw) : archiveHtml(raw);
+    await logExamArchiveAccess(access, role + "_READ", question.id);
+    return { html, assets: [] };
+  }
   if (question.internalContent && question.supportRevisions.length) {
     const internal = await db().examArchiveInternalContent.findUnique({ where: { questionId: question.id } });
     const reviewed = reviewedArchiveSupport(internal, question.supportRevisions[0]);

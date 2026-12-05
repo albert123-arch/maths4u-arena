@@ -107,7 +107,8 @@ export function ExamArchiveQuestionList({ questions, view, navigate, revision, j
 }
 
 export function QuestionPanel({ view, navigate, revision }: { view: View; navigate: Navigate; revision: number }) {
-  const result = useArchive<Question>("/questions/" + encodeURIComponent(view.questionId), revision);
+  const topicQuery = view.mode === "topicwise" && view.topicKey ? "?topicId=" + encodeURIComponent(view.topicKey) : "";
+  const result = useArchive<Question>("/questions/" + encodeURIComponent(view.questionId) + topicQuery, revision);
   return <section className={styles.questionPanel}>
     <ArchiveLink view={view} next={{ questionId: "", ...(view.mode === "topicwise" && { topicActivity: "exam" }) }} navigate={navigate} className={styles.backLink}>← {view.mode === "topicwise" ? "Exam-Style Problems" : "Questions"}</ArchiveLink>
     {result?.error ? <Status error={result.error} /> : !result?.value ? <Loading /> :
@@ -129,7 +130,7 @@ function ExamArchiveQuestionCard({ question, view, navigate, revision, showTopic
   return <article id={anchor} className={"card " + styles.questionCard} aria-labelledby={anchor + "-title"}>
     <header className={styles.questionHeader}>
       <div>
-        <h3 id={anchor + "-title"}>{number ? "Question " + number : "Question"}</h3>
+        <h3 id={anchor + "-title"}>{number ? "Question " + number : "Question"}{question.section && " · " + question.section.label}</h3>
         {source && <p className={styles.meta}>{source}</p>}
       </div>
       {question.marks !== null && <span className={styles.meta}>{countLabel(question.marks, "mark")}</span>}
@@ -149,9 +150,13 @@ function ExamArchiveQuestionCard({ question, view, navigate, revision, showTopic
       </section>)}
     </ArchiveFigures>
     {hasSupport && <QuestionSupport question={question} revision={revision} elementId={anchor + "-support"} />}
+    {question.section && question.papers[0] && <ArchiveLink view={view} next={{
+      mode: "past-papers", syllabus: question.papers[0].syllabus, year: question.papers[0].year,
+      session: question.papers[0].session, paperId: question.papers[0].id, questionId: question.id,
+    }} navigate={navigate} className={styles.backLink}>View full Question {number} in Past Papers</ArchiveLink>}
     {showTopicLinks && question.topics.length > 0 && <div className={styles.questionTopics}>
       {question.topics.map(topic => <ArchiveLink key={topic.id} view={view}
-        next={{ mode: "topicwise", topicKey: topic.id, questionId: "", topicActivity: "exam", filters: emptyFilters, originalPage: 1, page: 1 }} navigate={navigate}
+        next={{ mode: "topicwise", topicKey: topic.id, questionId: question.hasTopicAlternatives ? question.id : "", topicActivity: "exam", filters: emptyFilters, originalPage: 1, page: 1 }} navigate={navigate}
         save={{ mode: "topicwise", topicKey: topic.id }}>{topic.title}</ArchiveLink>)}
     </div>}
     {question.teacherNotesHtml && <details className={styles.support}><summary>Teacher notes</summary><MathContent html={question.teacherNotesHtml} /></details>}
@@ -193,7 +198,7 @@ function QuestionSupport({ question, revision, elementId }: { question: Question
     "mark-scheme": question.support.markScheme,
   };
   const remote = active && available[active] && !(active === "mark-scheme" && question.markSchemeExcerpt)
-    ? resourcePath + "/" + active : null;
+    ? resourcePath + "/" + active + (question.topicContextId ? "?topicId=" + encodeURIComponent(question.topicContextId) : "") : null;
   const result = useArchive<Support>(remote, revision);
   const legacyImages = question.legacyMarkSchemes.filter(asset => !/\.pdf$/i.test(asset.href));
   const panels = [

@@ -132,3 +132,12 @@ Commit title: `Make archive mark schemes readable on narrow screens`. Local only
 
 
 Verified results: 38 focused unit/database tests plus the all-65 offline browser regression passed (39 total). The offline regression checked 375/768/1280 px; the application rehearsal checked all 65 API bodies and twelve cards at 375/1280 px. Production Webpack/TypeScript build, exact-code ESLint and diff checks passed. The final preservation report confirms twenty protected table counts and three original-content CRCs unchanged, with 117 support revisions. The MS renderer also explicitly rejects otherwise permitted raw images; approved diagram placeholders retain their grant-checked serving path.
+
+
+## FP1 Q11 topic alternatives · 5 December 2026
+
+Completed the confirmed AQ-16 case locally: the two November 2014 /11 and /12 Q11 records have Roots-only and Matrices-only topic views with matching complete Answer, Solution and MS. Past Papers retains both full alternatives. Explicit source-bound selections are stored as four additive view revisions, sharing the original question IDs; only two Matrices topic links are added. The owner review HTML is updated.
+
+43 focused unit tests and the real transactional database integration passed, followed by six API contexts, all four topic views at 375/1280 px, offline comparisons and the full 65-question API/twelve-card browser regression. Source/support guards, rollback, idempotency, grants, marks filters and context navigation passed. Nineteen protected-table counts, three original-content CRCs and all 117 existing support revisions remain unchanged; the only existing-table delta is the intended two topic mappings.
+
+Local commit title: `Separate FP1 alternatives by topic while preserving full papers`. [Detailed implementation, migration, evidence and remaining scope](arena-fp1-topic-alternatives-20261205.md). No push, deploy or production writes.
