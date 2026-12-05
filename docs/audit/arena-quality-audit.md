@@ -89,3 +89,8 @@ Completed a source-bound review of all 56 existing archive cards. Confirmed inco
 ## FP1 Summation of series · 5 December 2026
 
 Completed the local review of 71 existing archive cards: 185 complete answer groups, checked solutions and text MS. The remaining 43 raster MS are now 296 HTML rows, with the previous 28 native MS unchanged. Confirmed and corrected wrong infinite-sum signs, missing solution parts, strict-boundary handling and damaged radical OCR. All 71 source MS were compared to originals. [Source discrepancies, preservation and verification](arena-fp1-summation-series-20261205.md). Commit title: Review FP1 Summation of series and digitise remaining mark schemes. No push or production change.
+
+
+## FP1 Matrices · 5 December 2026
+
+Completed the local review of 25 existing archive cards. Added complete support for 23, preserving the two previously checked Q11 records and all four topic views. Transcribed 16 remaining MS into 201 HTML rows; nine existing text MS remain unchanged. Four source-confirmed statement repairs restore missing vector entries and radicals. Verified MS errata are recorded explicitly; marking allocations and original source files are retained. [Evidence](arena-fp1-matrices-20261205.md). Commit title: Review FP1 Matrices and digitise remaining mark schemes. No production changes.

@@ -113,3 +113,8 @@ Reviewed all 56 existing chapter cards against 54 original PDFs. Added 211 answe
 ## FP1 Summation of series · 5 December 2026
 
 Reviewed 71 existing cards and their original MS; added 185 complete answer groups and checked worked solutions. Transcribed 43 remaining MS (296 HTML rows), preserving 28 earlier native MS. Recorded 389 question-linked algebra/numerical checks. Endpoint convergence, strict inequalities and logarithm domains are explicit. Three statement OCR repairs are source-bound overrides; immutable statements and mappings remain unchanged. Printed MS discrepancies are distinguished from checked solutions. No drawings are required for these algebraic questions. [Detailed chapter evidence](arena-fp1-summation-series-20261205.md). Local only, bank and progress preserved.
+
+
+## FP1 Matrices · 5 December 2026
+
+Reviewed all 25 existing cards against 24 original MS PDFs. Added 67 complete answer groups and detailed solutions for 23 cards; retained the earlier four answer groups and full support for two Q11 cards. Transcribed 16 MS (201 HTML rows), keeping seven native and two earlier reviewed MS unchanged. 261 question-linked symbolic/numerical checks cover ranks, bases, inverse matrices, powers, transformations and exceptional cases. Original MS sign/case errata are explicitly documented, and four broken statements are repaired by source-bound overrides. [Chapter evidence](arena-fp1-matrices-20261205.md). Local only; bank and progress preserved.

@@ -51,3 +51,13 @@ AQ-14 remains open for other archive chapters. The complete EITHER/OR records in
 | Medium | AQ-20 | Historic three-column Part Marks headers cause M/A/B criteria to be labelled as totals on mobile. | Fixed locally with content-sensitive code-cell roles, the source header retained and a regression test. |
 
 AQ-14 remains open for later archive chapters. This stage preserves the complete 2018 Q11 record and does not claim wider topic-alternative remapping.
+
+
+## FP1 Matrices follow-up · 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-21 | Matrices contains incomplete answer fragments, three missing solutions and 16 remaining raster MS, including omitted continuation pages. | Fixed locally: complete support across 25 cards, 16 MS transcriptions, nine existing text MS retained. The earlier Q11 support/views are unchanged. [Evidence](arena-fp1-matrices-20261205.md). Commit title: Review FP1 Matrices and digitise remaining mark schemes. |
+| High | AQ-22 | Four statements have missing vector components or damaged radicals; optional official MS basis examples contain two sign errors and one parameter-case typo. | Source-confirmed statement overrides and audited MS errata in new immutable revisions; original rows, files, codes and marks retained. |
+
+AQ-14 remains open for later archive chapters. The 2009/2010 full Q12 alternatives retain their existing mappings; this stage does not claim a wider alternative-taxonomy rewrite.

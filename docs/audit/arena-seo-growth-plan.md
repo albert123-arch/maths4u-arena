@@ -61,3 +61,8 @@ The Rational functions editorial stage adds no indexable pages or public assets.
 ## Summation of series private maintenance · 5 December 2026
 
 This work adds no public or indexable content. The 71 reviewed archive cards and their MS remain behind per-request archive grants, with no-store/noindex responses. Private source paths, complete question text, PDF files and the offline owner preview are excluded from Git/public build assets. The metadata-only audit does not create a public exam-content landing page. No traffic, ranking or indexing change is claimed. [Local evidence](arena-fp1-summation-series-20261205.md).
+
+
+## Matrices private archive maintenance · 5 December 2026
+
+The Matrices review creates no public/indexable pages, sitemap entries, external preview or public exam assets. All 25 archive cards remain behind per-request grants and no-store/noindex responses. Private question/MS text and the owner preview stay outside Git and public build output; the committed manifest contains metadata/fingerprints only. No indexing, traffic or ranking change is claimed. [Evidence](arena-fp1-matrices-20261205.md).

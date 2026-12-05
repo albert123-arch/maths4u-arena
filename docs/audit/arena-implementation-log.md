@@ -159,3 +159,12 @@ Completed locally: 71 cards, 185 answer groups, checked solutions, 43 source-fai
 The local rehearsal preserves 20 protected table counts, three source CRC sums, all 207 preceding support revisions, four topic-view revisions and original mappings. 178 additive review revisions include the initial support, MS and later editorial corrections. Guarded import integrations, all-71 API checks, sampled desktop/mobile application checks and offline reviews are recorded in the [detailed evidence](arena-fp1-summation-series-20261205.md). No push, deployment, production write or maths4u.sbs change.
 
 Commit title: Review FP1 Summation of series and digitise remaining mark schemes.
+
+
+## FP1 Matrices: checked support and MS · 5 December 2026
+
+Completed locally: 25 cards, 23 new complete support records, 16 newly transcribed MS (201 HTML rows), nine unchanged existing text MS and 261 question-linked mathematical checks. Restored four damaged statements and corrected verified MS typography without changing source files or mark allocations. The previous Roots/Matrices Q11 support and all four topic views are retained exactly.
+
+Both guarded import integrations, 49 unit tests, all-25 API/application checks at 375/1280 px, offline checks and the three-width MS layout sweep passed. The existing Q11 regression also passed in six API contexts and both application widths. Twenty protected-table counts, three source CRC sums, all 385 previous support revisions and old mappings remain unchanged.
+
+Commit title: Review FP1 Matrices and digitise remaining mark schemes. [Full evidence, private package paths and publication safeguards](arena-fp1-matrices-20261205.md). No push, deploy, production write or maths4u.sbs change.
