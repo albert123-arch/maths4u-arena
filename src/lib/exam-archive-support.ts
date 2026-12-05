@@ -55,7 +55,11 @@ export const archiveSupportHtmlSchema = z.string().min(1).max(100_000).refine(va
 }, "Support must be complete passive text, formulae or tables.");
 const html = archiveSupportHtmlSchema;
 const part = z.object({ label: z.string().trim().max(40).regex(/^[a-zA-Z0-9() .-]*$/), answerHtml: html }).strict();
+const statementImageReplacements = z.array(z.object({
+  sourceHref: z.string().url().max(2000), diagramId: archiveDiagramSchema.shape.id,
+}).strict()).min(1).max(40).refine(rows => new Set(rows.map(r => r.sourceHref)).size === rows.length);
 const review = z.object({
+  statementImageReplacements: statementImageReplacements.optional(),
   diagrams: z.array(archiveDiagramSchema).min(1).max(40).refine(rows => new Set(rows.map(r => r.id)).size === rows.length).optional(),
   method: z.literal("editorial-algebra-check"),
   checks: z.array(z.string().trim().min(1).max(1000)).min(1).max(30),
@@ -94,14 +98,40 @@ export function reviewedArchiveSupport(source: Source | null | undefined, revisi
 }
 
 
-/** Editorial SVGs are visible only while their immutable source pin is current. */
+/** A reviewed SVG replaces only its explicitly paired original statement asset. */
+export function checkArchiveStatementImageReplacements(
+  entry: { statementHtml?: string | null; review: { diagrams?: unknown; statementImageReplacements?: unknown } },
+  sourceImages: unknown,
+) {
+  const raw = entry.review.statementImageReplacements;
+  if (raw === undefined) return new Set<string>();
+  const replacements = statementImageReplacements.safeParse(raw);
+  const diagrams = z.array(archiveDiagramSchema).max(40).safeParse(entry.review.diagrams);
+  const references = archiveDiagramReferences(entry.statementHtml ?? "");
+  const originals = Array.isArray(sourceImages) ? sourceImages : [];
+  if (!replacements.success || !diagrams.success || !references || !entry.statementHtml
+      || replacements.data.some(row => !originals.some(image => image && typeof image === "object"
+        && "href" in image && image.href === row.sourceHref)
+        || !diagrams.data.some(image => image.id === row.diagramId) || !references.includes(row.diagramId))) {
+    throw new Error("SUPPORT_STATEMENT_IMAGE_REPLACEMENT_INVALID");
+  }
+  return new Set(replacements.data.map(row => row.sourceHref));
+}
+
+/** Editorial SVGs and exact asset replacements are active only while the source pin is current. */
 export function archiveSupportImages(source: Source | null | undefined, revision: Revision | undefined) {
   const current = reviewedArchiveSupport(source, revision);
-  const review = current?.review;
-  const diagrams = review && typeof review === "object" && !Array.isArray(review)
-    ? (review as Record<string, unknown>).diagrams : [];
-  const parsed = z.array(archiveDiagramSchema).max(40).safeParse(diagrams ?? []);
+  const metadata = current?.review;
+  const review = metadata && typeof metadata === "object" && !Array.isArray(metadata)
+    ? metadata as Record<string, unknown> : {};
+  const parsed = z.array(archiveDiagramSchema).max(40).safeParse(review.diagrams ?? []);
   const original = Array.isArray(source?.images) ? source.images : [];
-  return parsed.success ? [...original, ...parsed.data.filter(diagram => !original.some(item =>
-    item && typeof item === "object" && "id" in item && item.id === diagram.id))] : original;
+  if (!parsed.success) return original;
+  let replaced: Set<string>;
+  try { replaced = checkArchiveStatementImageReplacements({ statementHtml: current?.statementHtml, review }, original); }
+  catch { return original; }
+  const retained = original.filter(item => !(item && typeof item === "object" && "href" in item
+    && typeof item.href === "string" && replaced.has(item.href)));
+  return [...retained, ...parsed.data.filter(diagram => !original.some(item =>
+    item && typeof item === "object" && "id" in item && item.id === diagram.id))];
 }

@@ -118,3 +118,8 @@ Reviewed 71 existing cards and their original MS; added 185 complete answer grou
 ## FP1 Matrices · 5 December 2026
 
 Reviewed all 25 existing cards against 24 original MS PDFs. Added 67 complete answer groups and detailed solutions for 23 cards; retained the earlier four answer groups and full support for two Q11 cards. Transcribed 16 MS (201 HTML rows), keeping seven native and two earlier reviewed MS unchanged. 261 question-linked symbolic/numerical checks cover ranks, bases, inverse matrices, powers, transformations and exceptional cases. Original MS sign/case errata are explicitly documented, and four broken statements are repaired by source-bound overrides. [Chapter evidence](arena-fp1-matrices-20261205.md). Local only; bank and progress preserved.
+
+
+## FP1 Polar coordinates · 5 December 2026
+
+Reviewed 66 existing cards, 200 answer groups and all corresponding original MS pages. Transcribed 40 remaining MS into 391 HTML rows; 26 native text MS remain unchanged. 209 question-linked independent checks cover polar-Cartesian conversions, integrals, extrema, domains, intersections, brackets and rounding. Calculations use KaTeX, marking tables use HTML and 63 reviewed private SVGs show actual curves/regions. Missing given figures and complete answer extraction are repaired without rewriting original source rows. [Chapter evidence](arena-fp1-polar-coordinates-20261205.md). Local only; bank and progress preserved.

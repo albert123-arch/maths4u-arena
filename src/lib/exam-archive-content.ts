@@ -177,7 +177,7 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
     ...summary, hasTopicAlternatives: question.topicViewRevisions.length > 0, topicContextId: topicId ?? null, section: null, marks: verifiedMaximum || summary.marks, hasContent: !!(statementHtml || statementExcerpt || parts.length), topics, papers, statementHtml,
     statementExcerpt, markSchemeExcerpt, parts: internalStatement || statementExcerpt ? [] : parts,
     assets: archiveAssetLinks(question.id, assets.filter(asset => asset.role === "STATEMENT")),
-    legacyImages: archiveLegacyAssetLinks(internal?.images, "diagram"),
+    legacyImages: archiveLegacyAssetLinks(archiveSupportImages(internal, question.supportRevisions[0]), "diagram"),
     legacyMarkSchemes: typedScheme ? [] : archiveLegacyAssetLinks(internal?.markSchemes, "mark-scheme").map(image => ({ ...image, textLayer: layers.get(image.href) })),
     sourceLinks: internal ? archiveLegacySourceLinks(question.sources) : [],
     teacherNotesHtml: access.admin ? archiveHtml(text?.teacherNote) || null : null,

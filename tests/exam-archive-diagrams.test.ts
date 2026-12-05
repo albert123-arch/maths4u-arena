@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { archiveDiagramSchema, archiveDiagrams, archiveDiagramReferences, checkArchiveDiagramReferences } from "../src/lib/exam-archive-diagrams";
-import { archiveSupportHtmlSchema, archiveSupportSourceHash, archiveSupportImages } from "../src/lib/exam-archive-support";
+import { archiveSupportHtmlSchema, archiveSupportSourceHash, archiveSupportImages, checkArchiveStatementImageReplacements } from "../src/lib/exam-archive-support";
 import { archiveMarkSchemeTable } from "../src/lib/exam-archive-mark-schemes";
 
 const diagram = { id:"typed-diagram-reviewed-curve",caption:"A rational curve.",
@@ -45,4 +45,25 @@ test("HTML table validation does not consume inequalities as HTML tags",()=>{
 test("existing source diagram metadata remains compatible without entering the served SVG",()=>{
  assert.equal(archiveDiagrams([{...diagram,legacyPaper:"9231",originalPage:7}]).get(diagram.id)?.svg,diagram.svg);
  assert(!archiveDiagramSchema.safeParse({...diagram,legacyPaper:"9231"}).success);
+});
+
+test("a checked statement SVG replaces exactly one paired source image without deleting its source", () => {
+ const first={href:"https://maths4u.sbs/uploads/problems/first.png",caption:"Given partial curve"};
+ const second={href:"https://maths4u.sbs/uploads/problems/second.png",caption:"Another figure"};
+ const original={...source,images:[first,second]};
+ const revision={sourceHash:archiveSupportSourceHash(original),statementHtml:marker,answerHtml:marker,
+  hintHtml:null,solutionHtml:null,markSchemeHtml:null,review:{diagrams:[diagram],
+   statementImageReplacements:[{sourceHref:first.href,diagramId:diagram.id}]}};
+ assert.deepEqual(archiveSupportImages(original,revision),[second,diagram]);
+ assert.deepEqual(original.images,[first,second]);
+ assert.deepEqual(archiveSupportImages({...original,statementHtml:"<p>Changed source.</p>"},revision),[first,second]);
+ for (const bad of [
+  {...revision,statementHtml:"<p>No paired SVG in this statement.</p>"},
+  {...revision,review:{...revision.review,diagrams:[]}},
+  {...revision,review:{...revision.review,statementImageReplacements:[{sourceHref:second.href+"missing",diagramId:diagram.id}]}},
+  {...revision,review:{...revision.review,statementImageReplacements:[...revision.review.statementImageReplacements,...revision.review.statementImageReplacements]}},
+ ]) {
+  assert.throws(()=>checkArchiveStatementImageReplacements(bad,original.images),/SUPPORT_STATEMENT_IMAGE_REPLACEMENT_INVALID/);
+  assert.deepEqual(archiveSupportImages(original,bad),[first,second]);
+ }
 });

@@ -94,3 +94,8 @@ Completed the local review of 71 existing archive cards: 185 complete answer gro
 ## FP1 Matrices · 5 December 2026
 
 Completed the local review of 25 existing archive cards. Added complete support for 23, preserving the two previously checked Q11 records and all four topic views. Transcribed 16 remaining MS into 201 HTML rows; nine existing text MS remain unchanged. Four source-confirmed statement repairs restore missing vector entries and radicals. Verified MS errata are recorded explicitly; marking allocations and original source files are retained. [Evidence](arena-fp1-matrices-20261205.md). Commit title: Review FP1 Matrices and digitise remaining mark schemes. No production changes.
+
+
+## FP1 Polar coordinates · 5 December 2026
+
+Completed the local review of all 66 existing cards: 200 complete answer groups, checked solutions and 40 remaining MS transcribed into 391 HTML rows. The 26 native text MS are unchanged. Source-confirmed statement repairs, exact paired SVG replacement and 63 reviewed private SVGs preserve original bank identities and progress. Original marking inconsistencies are documented explicitly. [Evidence](arena-fp1-polar-coordinates-20261205.md). Commit title: Review FP1 Polar coordinates and digitise remaining mark schemes. No production changes.

@@ -61,3 +61,14 @@ AQ-14 remains open for later archive chapters. This stage preserves the complete
 | High | AQ-22 | Four statements have missing vector components or damaged radicals; optional official MS basis examples contain two sign errors and one parameter-case typo. | Source-confirmed statement overrides and audited MS errata in new immutable revisions; original rows, files, codes and marks retained. |
 
 AQ-14 remains open for later archive chapters. The 2009/2010 full Q12 alternatives retain their existing mappings; this stage does not claim a wider alternative-taxonomy rewrite.
+
+
+## FP1 Polar coordinates follow-up · 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-23 | Incomplete support, three missing solutions, 40 remaining raster MS and a missing given polar figure. | Fixed locally across 66 cards; complete answers/solutions, 40 text MS, 26 native MS retained and accurate private SVGs. [Evidence](arena-fp1-polar-coordinates-20261205.md). Commit title: Review FP1 Polar coordinates and digitise remaining mark schemes. |
+| Medium | AQ-24 | A checked statement SVG would otherwise duplicate its old raster figure; broad suppression could hide unrelated figures. | Exact source-pinned asset pairing, import/runtime validation and regression tests. Original images are retained; only the reviewed paired image is omitted in that statement view. |
+| Medium | AQ-25 | Historical polar markings contain a missing integration coefficient, a subtotal typo and negative-radius sketch conventions. | Independently checked; the coefficient correction is recorded, source subtotal inconsistency is retained explicitly, and sketches follow the printed marking requirements. Canonical sources and old mappings are unchanged. |
+
+AQ-14 remains open for later archive chapters. No new examination variants or wider alternative-taxonomy changes are claimed.

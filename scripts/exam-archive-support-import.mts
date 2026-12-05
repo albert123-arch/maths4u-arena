@@ -5,7 +5,7 @@ import { parse } from "dotenv";
 import { databaseConfig } from "../src/lib/database-url";
 import { db } from "../src/lib/prisma";
 import { archiveSupportHash, archiveSupportSourceHash, archiveSupportPackSchema, assembleArchiveAnswers,
-  type ArchiveSupportPack } from "../src/lib/exam-archive-support";
+  checkArchiveStatementImageReplacements, type ArchiveSupportPack } from "../src/lib/exam-archive-support";
 
 import { reviewedMarkSchemeTranscription } from "../src/lib/exam-archive-mark-schemes";
 
@@ -37,6 +37,7 @@ export async function importArchiveSupport(client: Client, input: unknown, apply
       const originalMS = scheme && typeof scheme === "object" && !Array.isArray(scheme) ? scheme.html : null;
       // Official marking is retained byte for byte, never inferred from a worked solution.
       if (row.markSchemeHtml !== (originalMS ?? null)) throw new Error("SUPPORT_MS_CHANGED");
+      checkArchiveStatementImageReplacements(row, source.images);
       const answerHtml = assembleArchiveAnswers(row.parts);
       const contentHash = archiveSupportHash({ ...row, answerHtml, batch: pack.key });
       const previous = question.supportRevisions[0];

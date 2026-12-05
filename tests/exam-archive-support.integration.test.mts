@@ -34,6 +34,16 @@ test("reviewed support imports are isolated, atomic, immutable and idempotent", 
     const repeat = await importArchiveSupport(client, pack, dry.hash);
     assert.equal(repeat.inserted, 0); assert.equal(repeat.existing, pack.questions.length);
 
+    const paired = pack.questions.find(q => q.review.statementImageReplacements?.length);
+    if (paired) {
+      const invalidReplacement = structuredClone(pack);
+      invalidReplacement.questions = [structuredClone(paired)];
+      invalidReplacement.questions[0].review.statementImageReplacements![0].sourceHref += ".not-a-source";
+      await assert.rejects(importArchiveSupport(client, invalidReplacement, archiveSupportHash(invalidReplacement)),
+        /SUPPORT_STATEMENT_IMAGE_REPLACEMENT_INVALID/);
+      assert.deepEqual(await client.examArchiveSupportRevision.findMany({ orderBy: { id: "asc" } }), revisionsAfter);
+    }
+
     await assert.rejects(importArchiveSupport(client, pack, "0".repeat(64)), /SUPPORT_PLAN_CHANGED/);
     const stale = structuredClone(pack); stale.questions[0].sourceHash = "0".repeat(64);
     await assert.rejects(importArchiveSupport(client, stale, archiveSupportHash(stale)), /SUPPORT_SOURCE_CHANGED/);
