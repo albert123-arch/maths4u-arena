@@ -36,3 +36,8 @@ Use the Arena URL-prefix property in Search Console or filter the domain propert
 | 71–90 | Re-run the original sample and the six lesson pathways. Review which resources get found and which move learners to practice. | Publish the cohort comparison, measured completions over starts and availability of lab/field data. Keep variants that improve access without reducing accuracy or completion, and mark unresolved or low-volume tests inconclusive. |
 
 Arena currently offers opted-in page views on its public homepage, course directory and library only. Those events cannot report lesson starts, response quality, completion or referrer queries. For the first round, use Search Console for search and structured, consented walkthroughs for learning. Define a start as opening the first checked task and completion as reaching its review conclusion after attempting the checks. If later an approved aggregate measurement becomes available, use separate counted events and report completion divided by starts, with cohort and device counts. Preserve the platform analytics boundaries for answers, student data, user identifiers, query strings and account routes.
+
+
+## Private archive boundary · 5 December 2026
+
+The FP1 Roots support pilot adds no indexable URLs, public previews or growth landing pages. Its data and owner review HTML stay in the Git-ignored local package. Existing grant checks and noindex/no-store API headers were regression-tested. Public search, the question bank and sitemap are unchanged. See the [stage evidence](arena-fp1-roots-support-20261205.md).

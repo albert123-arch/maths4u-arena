@@ -12,6 +12,7 @@ import { type ExamArchiveAccess, examArchiveHeaders, examArchiveId, logExamArchi
 import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exam-archive";
 import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
 import { archiveVersionAnswer, splitArchiveSolution } from "./exam-archive-answers";
+import { reviewedArchiveSupport } from "./exam-archive-support";
 
 const diagramTypes = ["image/png", "image/jpeg", "image/svg+xml"] as const;
 type DiagramMime = (typeof diagramTypes)[number];
@@ -135,10 +136,13 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
   const { question, rights, summary, topics, papers } = details;
   const internal = question.internalContent;
   const text = version?.texts[0];
-  const separated = splitArchiveSolution(internal?.solutionHtml ?? text?.solution);
+  const reviewed = reviewedArchiveSupport(internal, question.supportRevisions[0]);
+  const separated = reviewed
+    ? { answer: reviewed.answerHtml ?? "", solution: reviewed.solutionHtml ?? "" }
+    : splitArchiveSolution(internal?.solutionHtml ?? text?.solution);
   const completeAnswerVersion = !internal || question.sources.length === 1;
-  const answer = separated.answer || (completeAnswerVersion ? archiveVersionAnswer(internal ? answerVersion : version) : "");
-  const hint = (internal ? answerVersion : version)?.texts[0]?.hint?.trim();
+  const answer = reviewed ? separated.answer : separated.answer || (completeAnswerVersion ? archiveVersionAnswer(internal ? answerVersion : version) : "");
+  const hint = reviewed ? reviewed.hintHtml : (internal ? answerVersion : version)?.texts[0]?.hint?.trim();
   const printedLabel = question.sources.length === 1 ? question.sources[0].printedPart : null;
   const partCount = version?.parts.length ?? 0;
   const parts = version?.parts.flatMap((part, index) => {
@@ -151,8 +155,8 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
       : partCount > 1 && index < 26 ? "(" + String.fromCharCode(97 + index) + ")" : "";
     return [{ label, marks: part.maxPoints, html, options }];
   }) ?? [];
-  const internalStatement = archiveTypedHtml(question.id, internal?.statementHtml, internal?.images);
-  const typedScheme = archiveVerifiedMarkScheme(internal?.markSchemes);
+  const internalStatement = archiveTypedHtml(question.id, reviewed?.statementHtml ?? internal?.statementHtml, internal?.images);
+  const typedScheme = reviewed?.markSchemeHtml ?? archiveVerifiedMarkScheme(internal?.markSchemes);
   const paperIds = papers.map(paper => paper.id);
   const statementExcerpt = archivePdfExcerpt(internal?.statementExcerpt, "question", paperIds);
   const markSchemeExcerpt = typedScheme ? null : archivePdfExcerpt(internal?.markSchemeExcerpt, "mark-scheme", paperIds);
@@ -231,6 +235,21 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
   const { question, rights } = await lookupExamArchiveQuestion(access, rawId);
   const solution = kind === "solution";
   const role = { answer: "ANSWER", hint: "HINT", solution: "SOLUTION", "mark-scheme": "MARK_SCHEME" }[kind] as ArchiveAssetRole;
+  if (question.internalContent && question.supportRevisions.length) {
+    const internal = await db().examArchiveInternalContent.findUnique({ where: { questionId: question.id } });
+    const reviewed = reviewedArchiveSupport(internal, question.supportRevisions[0]);
+    if (reviewed) {
+      const raw = { answer: reviewed.answerHtml, hint: reviewed.hintHtml,
+        solution: reviewed.solutionHtml, "mark-scheme": reviewed.markSchemeHtml }[kind];
+      if (kind === "answer" || kind === "hint" || raw) {
+        const html = archiveHtml(raw);
+        ensure(html, 404, "NOT_FOUND");
+        await logExamArchiveAccess(access, role + "_READ", question.id);
+        return { html, assets: [] };
+      }
+      // Existing MS images and untranscribed source assets keep their original restricted viewer.
+    }
+  }
   if ((kind === "answer" || kind === "hint") && question.internalContent) {
     const internal = await db().examArchiveInternalContent.findUnique({
       where: { questionId: question.id }, select: { solutionHtml: true },

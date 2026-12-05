@@ -1281,6 +1281,7 @@ model ExamArchiveQuestion {
   topics            ExamArchiveQuestionTopic[]
   sources           ExamArchiveSource[]
   internalContent   ExamArchiveInternalContent?
+  supportRevisions  ExamArchiveSupportRevision[]
 
   @@index([syllabus])
 }
@@ -1296,6 +1297,27 @@ model ExamArchiveInternalContent {
   statementExcerpt Json?
   markSchemeExcerpt Json?
   question       ExamArchiveQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+}
+
+/// Reviewed, immutable support for a whole archive question. Legacy source markup stays intact.
+model ExamArchiveSupportRevision {
+  id             String @id
+  questionId     String
+  revision       Int
+  sourceHash     String @db.Char(64)
+  contentHash    String @db.Char(64)
+  statementHtml  String? @db.LongText
+  answerHtml     String? @db.LongText
+  hintHtml       String? @db.LongText
+  solutionHtml   String? @db.LongText
+  markSchemeHtml String? @db.LongText
+  parts          Json
+  review         Json
+  createdAt      DateTime @default(now())
+  question       ExamArchiveQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([questionId, revision])
+  @@index([questionId, sourceHash])
 }
 
 model ExamArchivePaperQuestion {

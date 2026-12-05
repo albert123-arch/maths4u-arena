@@ -16,3 +16,12 @@
 | Medium | AQ-11 | Eight Stage 7 probability checks use the generic accessible name “Your answer”. Further Statistics links give an incomplete view of Paper 6 preparation. | Name each quantity, link each Paper 6 section to relevant learning and identify scope gaps. | Fixed in `9be3ed8e`. Eight answers at both widths and all 11 prerequisite links verified. |
 
 Reconcile earlier findings by evidence. Do not re-implement already functioning Stage 7 mixed-number checks, 0606 calculus or original content correction packages. See [audit evidence](arena-quality-audit.md) and [implementation history](arena-implementation-log.md).
+
+
+## Restricted archive follow-up
+
+| Priority | ID | Confirmed problem | Status and acceptance |
+| --- | --- | --- | --- |
+| High | AQ-12 | FP1 Roots short answers contain incomplete introductions or only the first printed part; some saved working has inconsistent algebra. | Fixed locally for all 65 existing cards using explicit immutable support revisions, 144 complete answer groups and checked solutions. Whole-question Answer/Solution/MS UI retained. All API and desktop/mobile checks passed. Commit title: `Store reviewed whole-question support for FP1 Roots`. [Evidence](arena-fp1-roots-support-20261205.md). |
+| Medium | AQ-13 | 44 Roots MS are still source assets, although 21 are already text tables. | Retained unchanged; transcription remains a separate content task. Existing viewers and access restrictions are preserved. |
+| High | AQ-14 | Other unreviewed archive chapters still use the earlier summary-extraction path. | Not fixed by the Roots pilot. Review solutions and parts chapter by chapter, preserve source hashes, then add checked support revisions. No automatic mass classification. |

@@ -96,3 +96,12 @@ Added compact diagram limits, per-card size controls and a keyboard-operated zoo
 The production build, TypeScript compilation, targeted lint and 20 Node tests passed. Browser verification at 375 and 1280 px covered separate API requests, exclusive panels, conditional Hint, SVG shrinking/reset/zoom, Enter/Space/Escape, focus return, unique IDs, control targets and page width. API checks confirmed active scoped access and denial for guests, ungranted users, other syllabuses, expiry and revocation. The temporary local hint and grant fixtures were restored, and all 12 protected-table counts matched the baseline.
 
 The [archive implementation notes](../ARENA-INTERNAL-EXAM-ARCHIVE-20261122.md) describe the data sources and exact limits. Local implementation only: no push, deployment, production writes, new variants or resumed digitisation.
+
+
+## FP1 Roots support pilot · 5 December 2026
+
+Confirmed the short-answer truncation defect and reviewed the complete solutions for all 65 existing Roots cards. Added versioned, explicit whole-question support with 144 answer groups. Fixed inconsistent algebra and omitted steps while retaining the imported source and all 21 existing text MS unchanged; 44 MS remain on their original asset path. No new hints or papers were added.
+
+The local database rehearsal, 24 focused tests, 110 symbolic assertions, KaTeX validation, production-mode build and 375/1280 px browser checks passed. All 65 API answers and solutions matched the reviewed package. Protected source content, task versions and progress were preserved. No push, deployment or production mutation.
+
+Evidence, private package location, exact scope, remaining MS transcription and commands: [FP1 Roots stage](arena-fp1-roots-support-20261205.md). Commit title: `Store reviewed whole-question support for FP1 Roots`.
