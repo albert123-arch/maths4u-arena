@@ -11,6 +11,9 @@ import { readPackageAssets, installPackageAssets, packageTaskAssets } from "./co
 import { syncEnabledCourseTree } from './course-tree';
 
 type Client=Prisma.TransactionClient;
+function retiredLearningChecks(p: ContentPackage): ReadonlySet<string> {
+  return bankRevision(p.key)?.retired ?? new Set<string>();
+}
 const project=(p:ContentPackage)=>"arena-package-"+p.key;
 const releaseKey=(p:ContentPackage)=>"pkg:"+p.key+":"+p.version;
 export const packageFingerprint=(p:ContentPackage)=>digest(JSON.stringify(p));
@@ -35,6 +38,16 @@ function lessonText(p:ContentPackage,l:ContentPackage["lessons"][number]){
   return {locale:"en" as const,title:l.title,body:'<h2>Objective</h2><p>'+l.objective+'</p><h3>Before you start</h3>'+l.before+'<h2>Key ideas</h2>'+l.ideas+'<h2>Method</h2>'+l.method+'<h3>Common mistakes</h3><ul>'+l.mistakes.map(s=>'<li>'+s+'</li>').join('')+'</ul>',
     examples:l.examples.map(e=>'<h3>'+e.title+'</h3>'+e.question+'<details><summary>Follow the solution</summary>'+e.solution+'</details>').join('')};
 }
+/** Owner-approved reset of practice checks for the explicit retirement list only.
+ * Called inside the authorised import transaction; submitted work is separate. */
+export async function resetRetiredPracticeProgress(client: Client, p: ContentPackage) {
+  const ids = retiredLearningChecks(p);
+  if (!ids.size) return 0;
+  const refs = await client.importRecord.findMany({where:{sourceProject:project(p),legacyId:{in:[...ids]}},include:{task:{include:{versions:{orderBy:{number:"desc"},take:1}}}}});
+  ensure(refs.every(r=>r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt&&r.task.versions[0]?.sourceUid===r.legacyId),409,"CHAPTER_EDITION_RETIREMENT_CHANGED");
+  const removed = await client.independentCheck.deleteMany({where:{taskVersion:{taskId:{in:refs.map(r=>r.taskId)}}}});
+  return removed.count;
+}
 async function plan(client:Client,p:ContentPackage){
   await readPackageAssets(p);
   const fingerprint=packageFingerprint(p),release=await client.contentRelease.findUnique({where:{key:releaseKey(p)}});
@@ -55,6 +68,13 @@ async function plan(client:Client,p:ContentPackage){
         return member?.taskId === r.taskId && member.versionId === r.task.versions[0]?.id;
       }), 409, "BANK_REVISION_BASE_CHANGED");
   }
+  const retiredIds = retiredLearningChecks(p);
+  const retiring = records.filter(r => retiredIds.has(r.legacyId));
+  ensure(retiring.every(r => r.task.origin === "ORIGINAL" && r.task.originManual
+    && !r.task.examArchivedAt && r.task.versions[0]?.sourceUid === r.legacyId),
+    409, "CHAPTER_EDITION_RETIREMENT_CHANGED");
+  const retire = retiring.filter(r => !r.task.archivedAt).length;
+  const retiredProgress = retiring.length ? await client.independentCheck.count({where:{taskVersion:{taskId:{in:retiring.map(r=>r.taskId)}}}}) : 0;
   let create=0,update=0,skip=0;
   for(const q of p.questions){const r=records.find(r=>r.legacyId===q.id);
     ensure(!r||r.task.versions[0]?.sourceUid===q.id&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt,409,"PACKAGE_IDENTITY_CHANGED");
@@ -63,11 +83,11 @@ async function plan(client:Client,p:ContentPackage){
   }
   const lessons=await client.lesson.findMany({where:{id:{in:p.lessons.map(l=>l.id)}},include:{versions:{orderBy:{number:"desc"},take:1,include:{texts:true}}}});
   ensure(lessons.every(l=>l.topicId===p.chapter.id&&!l.archivedAt),409,"PACKAGE_LESSON_COLLISION");
-  const lessonChanges=p.lessons.filter(l=>{const old=lessons.find(r=>r.id===l.id)?.versions[0]?.texts.find(t=>t.locale==="en"),t=lessonText(p,l);return !old||old.title!==t.title||old.body!==t.body||old.examples!==t.examples;}).length;
-  ensure(!release||!create&&!update&&!lessonChanges,409,"PACKAGE_INSTALLED_CHANGED");
-  const token=digest(JSON.stringify({fingerprint,course,chapter,state,records:records.map(r=>({id:r.taskId,uid:r.legacyId,hash:r.contentHash,versions:r.task.versions,visibility:r.task.visibility,archivedAt:r.task.archivedAt})),lessons}));
+  const lessonChanges=p.lessons.filter(l=>{const old=lessons.find(r=>r.id===l.id)?.versions[0]?.texts.find(t=>t.locale==="en"),t=lessonText(p,l);return !old||old.title!==t.title||old.body!==t.body||old.examples!==t.examples||lessons.find(r=>r.id===l.id)?.position!==p.lessons.indexOf(l);}).length;
+  ensure(!release||!create&&!update&&!lessonChanges&&!retire&&!retiredProgress,409,"PACKAGE_INSTALLED_CHANGED");
+  const token=digest(JSON.stringify({fingerprint,course,chapter,state,records:records.map(r=>({id:r.taskId,uid:r.legacyId,hash:r.contentHash,versions:r.task.versions,visibility:r.task.visibility,archivedAt:r.task.archivedAt})),lessons,retiredProgress}));
   const installed=state?{state:state.state,version:state.version,fingerprint:state.fingerprint}:null;
-  return {key:p.key,version:p.version,fingerprint,token,state:release?"ALREADY_APPLIED":"DRY_RUN",create,update,skip,lessonChanges,installed};
+  return {key:p.key,version:p.version,fingerprint,token,state:release?"ALREADY_APPLIED":"DRY_RUN",create,update,skip,retire,retiredProgress,lessonChanges,installed};
 }
 export async function planContentPackage(actor:Actor,key:string){permit(actor);return plan(db(),contentPackage(key));}
 export async function applyContentPackage(actor:Actor,key:string,input:unknown){
@@ -86,7 +106,7 @@ export async function applyContentPackage(actor:Actor,key:string,input:unknown){
     for(const [position,l] of p.lessons.entries()){
       const t=lessonText(p,l),previous=await tx.lesson.findUnique({where:{id:l.id},include:{versions:{orderBy:{number:"desc"},take:1,include:{texts:true}}}});
       if(!previous)await tx.lesson.create({data:{id:l.id,topicId:chapter.id,position,versions:{create:{number:1,texts:{create:t}}}}});
-      else {const v=previous.versions[0],text=v.texts.find(t=>t.locale==="en");if(!text||text.title!==t.title||text.body!==t.body||text.examples!==t.examples)await tx.lessonVersion.create({data:{lessonId:l.id,number:v.number+1,texts:{create:t}}});}
+      else {const v=previous.versions[0],text=v.texts.find(t=>t.locale==="en");if(!text||text.title!==t.title||text.body!==t.body||text.examples!==t.examples)await tx.lessonVersion.create({data:{lessonId:l.id,number:v.number+1,texts:{create:t}}});if(previous.position!==position)await tx.lesson.update({where:{id:l.id},data:{position}});}
     }
     const members=[];
     for(const [position,q] of p.questions.entries()){
@@ -104,8 +124,18 @@ export async function applyContentPackage(actor:Actor,key:string,input:unknown){
       const latest=await tx.taskVersion.findFirstOrThrow({where:{taskId:taskId!},orderBy:{number:"desc"},select:{id:true}});
       members.push({uid:q.id,taskId:taskId!,versionId:latest.id});
     }
+    // Reversible retirement applies only to the explicit owner-approved checks.
+    // Task versions, import mappings, assignments, attempts and answers stay intact.
+    const retiredIds = retiredLearningChecks(p);
+    if (retiredIds.size) {
+      const retiring = await tx.importRecord.findMany({where:{
+        sourceProject:project(p), legacyId:{in:[...retiredIds]},
+      },select:{taskId:true}});
+      await resetRetiredPracticeProgress(tx,p);
+      await tx.task.updateMany({where:{id:{in:retiring.map(r=>r.taskId)},archivedAt:null},data:{archivedAt:new Date()}});
+    }
     await tx.contentPackage.upsert({where:{key},create:{key,version:p.version,fingerprint:report.fingerprint,courseId:course.id,chapterId:chapter.id,state:"DRAFT"},update:{version:p.version,fingerprint:report.fingerprint}});
-    await tx.contentRelease.create({data:{key:releaseKey(p),fingerprint:report.fingerprint,state:"APPLIED",completedAt:new Date(),details:{created:report.create,updated:report.update,skipped:report.skip,members}}});
+    await tx.contentRelease.create({data:{key:releaseKey(p),fingerprint:report.fingerprint,state:"APPLIED",completedAt:new Date(),details:{created:report.create,updated:report.update,skipped:report.skip,...(retiredIds.size?{retiredLearningChecks:[...retiredIds],resetPracticeChecks:report.retiredProgress}:{}),members}}});
     await syncEnabledCourseTree(tx,actor,course.id);
     await tx.auditEvent.create({data:{actorId:actor.id,action:"CONTENT_PACKAGE_APPLIED",targetId:releaseKey(p)}});
     return {...report,state:"APPLIED"};
@@ -120,7 +150,7 @@ export async function changeContentPackage(actor:Actor,key:string,input:unknown)
     if(pack.state===next)return {state:next};
     ensure(data.action!=="restore"||pack.state==="ARCHIVED",409,"PACKAGE_NOT_ARCHIVED");
     ensure(data.action!=="publish"||pack.state!=="ARCHIVED",409,"PACKAGE_ARCHIVED");
-    const refs=await tx.importRecord.findMany({where:{sourceProject:project(p)},select:{taskId:true}});
+    const refs=await tx.importRecord.findMany({where:{sourceProject:project(p),...(retiredLearningChecks(p).size?{legacyId:{in:p.questions.map(q=>q.id)}}:{})},select:{taskId:true}});
     ensure(refs.length===p.questions.length,409,"PACKAGE_INCOMPLETE");
     const ids=refs.map(r=>r.taskId);
     ensure(await tx.task.count({where:{id:{in:ids},origin:"ORIGINAL",originManual:true,examArchivedAt:null}})===ids.length,409,"PACKAGE_PROVENANCE_CHANGED");

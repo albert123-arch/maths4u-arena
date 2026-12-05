@@ -109,3 +109,7 @@ Completed locally: 87 existing cards, 268 complete answer groups, checked soluti
 ## FP1 Proof by induction - 5 December 2026
 
 Completed locally: 66 cards, 104 complete answer groups, checked proofs and 41 remaining MS transcribed into 356 HTML rows. The 25 native MS and one previously reviewed support card are unchanged. Seven source-confirmed statement repairs; whole Q11 alternatives retained. [Evidence](arena-fp1-proof-induction-20261205.md). Commit title: Review FP1 Proof by induction and digitise remaining mark schemes. No production change.
+
+## FP1 Roots owner edition v3 - 5 December 2026
+
+The owner requested eight replacement teaching lessons from the supplied v3 review while retaining the current site design, 62 original examination questions and the private Cambridge archive. Confirmed gaps addressed locally: the old four-lesson structure, missing self-study checkpoints for the new material, monic-form assessment and unavailable worked help after a failed complex check. Immutable originals and old training versions remain intact. [Scope, checking design and evidence](arena-fp1-roots-learning-v3-20261205.md). Commit subject: Rebuild FP1 Roots teaching from owner review v3.

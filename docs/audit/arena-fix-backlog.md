@@ -95,3 +95,16 @@ AQ-14 remains open for later chapters. No new variants or broad alternative-topi
 | Medium | AQ-32 | Full Q11 legacy mark total adds both alternatives; implicit domains/proof conditions can be missed. | Display maximum 13 per alternative from checked original; both branches complete. Domains, exact degree, starting indices and two-derivative transitions explicit. |
 
 Other-course audit work remains separately scoped; no new variants, topic relocation or production publication included.
+
+## FP1 Roots v3 - owner-requested teaching replacement
+
+| ID | Priority | Confirmed need | Implementation |
+| --- | --- | --- | --- |
+| RPE-V3-01 | High | Supplied eight-lesson edition differs from four installed lessons. | Local versioned edition; all four old lesson IDs/URLs retained, four added; 18 supplied examples plus six supplementary examples. |
+| RPE-V3-02 | High | New exercises require complete-answer checks without pretending to grade proofs. | 53 formative checks, 64 paired practice tasks, monic-aware equation equivalence, paper-proof instructions and on-demand worked help. |
+| RPE-V3-03 | High | Replacement must not delete 62 authored exam tasks, the archive or learner history. | Explicit 32-ID reversible training retirement, new task identities, preserved old versions/mappings and guarded local import. |
+| RPE-V3-04 | Medium | New teaching must not activate over an old published package. | Fingerprint-based old-edition selection for notes, revision sheets, metadata and study checking until new data is applied. |
+
+[Verification and publication boundary](arena-fp1-roots-learning-v3-20261205.md). Local only; no push or deploy. Commit subject: Rebuild FP1 Roots teaching from owner review v3.
+
+RPE-V3-05: apply the owner-approved progress reset only to replaced-task practice checks and their device events; preview the count. RPE-V3-06: use authored Further lesson metadata rather than a long generic description. Both implemented locally; see the linked verification record.

@@ -14,6 +14,7 @@ export type StudyCheck = {
   prompt: string;
   fields: (SquareField & { inverseAngle?: boolean; labelHtml?: string })[];
   hint: string;
+  solutionAvailable?: true;
 };
 
 export type StudyBlock =

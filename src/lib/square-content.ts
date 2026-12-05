@@ -10,7 +10,7 @@ import trigonometryPracticeDiagrams from "../../content/original/0580/trigonomet
 import transformationPracticeDiagrams from "../../content/original/0580/transformations-vectors-practice-diagrams.json";
 import { quadraticsTeaching } from "./quadratics-notes";
 import pack from "../../content/original/completing-square-20261105-v1.json";
-import { checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
+import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
 import { type SquareLesson, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic } from "./square-model";
@@ -109,7 +109,7 @@ function practiceChoiceText(uid: string, field: ExactField, option: string, text
 
 export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic()): SquareLesson {
   const packaged=packageTeaching(topic);
-  const layout = topic.packageKey ? studyLayout(topic.lessonId) : undefined;
+  const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent(topic.summary.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
@@ -127,6 +127,8 @@ function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision
     if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...precision }).en;
     return precision.classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback;
   }
+  const monicHint = monicEquationFeedback(f, input);
+  if (monicHint) return monicHint;
   const multiplier = q.fields.find(x => /^(a|form_a)$/.test(x.key));
   const centre = q.fields.find(x => /^(h|form_h)$/.test(x.key));
   if (multiplier && /^(h|form_h)$/.test(f.key)) {

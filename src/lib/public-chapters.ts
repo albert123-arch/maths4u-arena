@@ -19,7 +19,7 @@ export const publicChapters = cache(async (courseSlug?: string, lessonId?: strin
   const packages = requested.flatMap(latest => {
     const state = byKey.get(latest.key);
     if (!state) return [];
-    const p = ["9709", "0580", "0606", "0862"].includes(latest.course.code) ? publishedPackage(latest,state) : latest;
+    const p = latest.key === "9231-fp1-roots" || ["9709", "0580", "0606", "0862"].includes(latest.course.code) ? publishedPackage(latest,state) : latest;
     if (!p) return [];
     const chapterPath = publicChapterPath(p);
     if (!chapterPath) return [];
@@ -38,7 +38,7 @@ export const publicChapters = cache(async (courseSlug?: string, lessonId?: strin
     const lessons = requestedLessons(p).flatMap(lesson => {
       const versionDate = versionDates.get(lesson.id);
       if (versionDate === undefined) return [];
-      const study = studyMetadata(lesson.id);
+      const study = studyMetadata(lesson.id, p.version);
       const modified = Math.max(publishedAt, versionDate, study ? Date.parse(study.updatedOn) : 0);
       return [{
         id: lesson.id, title: lesson.title, objective: lesson.objective, path: coursePath + "/topics/" + lesson.id,
@@ -109,7 +109,7 @@ export function chapterMetadata(ch: PublicChapter, lesson?: PublicLesson) {
   const course = furtherCourseName(ch.courseTitle), focus = lesson?.title.split(/,| and /)[0].trimEnd();
   return {
     title: (lesson ? ch.chapterTitle + ": " + focus + " — " : ch.chapterTitle + " — ") + "9231 " + course + " notes & practice | Maths4U",
-    description: lesson ? lesson.objective + " Worked examples, quick checks and exam-style practice with solutions."
+    description: lesson ? lesson.description ?? lesson.objective + " Worked examples, quick checks and exam-style practice with solutions."
       : "Study " + ch.chapterTitle + " for 9231 " + course + ". Explore " + ch.lessons.length + " lessons with notes, worked examples, quick checks and exam-style questions.",
   };
 }

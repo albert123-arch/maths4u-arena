@@ -37,7 +37,7 @@ import { adminArchiveContext, planCourseTree, applyCourseTree, disableCourseTree
 import { squarePublicLesson } from "@/lib/square-content";
 import { activeBankTopic, publicLearningTopic } from "@/lib/public-learning-topic";
 import { assertLessonVisible } from "@/lib/content-access";
-import { gradeStudyCheck, hasOriginalRevisionStudy } from "@/lib/authored-study";
+import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution } from "@/lib/authored-study";
 import { readStudyCheckpoints, recordStudyCheckpoint, studyCheckpointLesson, studyCheckpointRequest } from "@/lib/study-checkpoints";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
@@ -124,6 +124,15 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
+    if (route === "learning/study-solution" && method === "POST") {
+      const { lessonId, id } = z.object({ lessonId: studyCheckpointLesson, id: z.string().min(1).max(128) }).strict().parse(input);
+      const lesson = await publicLearningTopic(lessonId);
+      ensure(lesson?.packageKey, 404, "NOT_FOUND");
+      await assertLessonVisible(null, lessonId);
+      const html = studyCheckSolution(lessonId, id, lesson.version);
+      ensure(html, 404, "NOT_FOUND");
+      return json({ html });
+    }
     if (route === "learning/study-check" && method === "GET") {
       const lessonId = studyCheckpointLesson.parse(url.searchParams.get("lessonId"));
       const actor = requestView()?.lens ? null : await actorForToken(tokenFrom(request));
@@ -134,7 +143,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const lesson = await publicLearningTopic(lessonId);
       ensure(lesson?.packageKey || hasOriginalRevisionStudy(lessonId), 404, "NOT_FOUND");
       await assertLessonVisible(null, lessonId);
-      const result = gradeStudyCheck(lessonId, id, answer ?? answers!);
+      const result = gradeStudyCheck(lessonId, id, answer ?? answers!, lesson?.version);
       ensure(result, 404, "NOT_FOUND");
       if (event && result.status !== "format" && !requestView()?.lens) {
         const actor = await actorForToken(tokenFrom(request));

@@ -32,3 +32,40 @@ export function reviseQuestionBank(source: unknown, revision: { version: string;
   }
   return { previous, current, changed };
 }
+
+
+/** An owner-approved teaching edition adds lessons/checks and retires only named
+ * training checks. The complete authored examination bank is retained verbatim.
+ * Retired identities remain available in the preceding immutable release. */
+export function reviseLearningChapter(source: unknown, edition: {
+  version: string;
+  lessons: unknown[];
+  questions: unknown[];
+  retiredQuestions: string[];
+}) {
+  const previous = contentPackageSchema.parse(source);
+  const retired = new Set(edition.retiredQuestions);
+  if (!retired.size || retired.size !== edition.retiredQuestions.length
+    || edition.version === previous.version) throw Error("CHAPTER_EDITION_INVALID");
+  for (const id of retired) {
+    const question = previous.questions.find(q => q.id === id);
+    if (!question || question.collection === "exam" || question.provenance)
+      throw Error("CHAPTER_EDITION_PROTECTED_QUESTION: " + id);
+  }
+  const current = contentPackageSchema.parse({
+    ...previous, version: edition.version, lessons: edition.lessons,
+    questions: [...previous.questions.filter(q => !retired.has(q.id)), ...edition.questions],
+  });
+  for (const lesson of previous.lessons) {
+    const next = current.lessons.find(l => l.id === lesson.id);
+    if (!next || next.key !== lesson.key) throw Error("CHAPTER_EDITION_LESSON_IDENTITY_CHANGED");
+  }
+  const previousIds = new Set(previous.questions.map(q => q.id));
+  const added = current.questions.filter(q => !previousIds.has(q.id));
+  if (added.length !== edition.questions.length) throw Error("CHAPTER_EDITION_QUESTION_COLLISION");
+  for (const before of previous.questions.filter(q => !retired.has(q.id))) {
+    if (JSON.stringify(current.questions.find(q => q.id === before.id)) !== JSON.stringify(before))
+      throw Error("CHAPTER_EDITION_PROTECTED_CONTENT_CHANGED");
+  }
+  return { previous, current, changed: new Map(added.map(q => [q.id, q])), retired };
+}

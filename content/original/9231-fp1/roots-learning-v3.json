@@ -1,0 +1,3095 @@
+{
+  "version": "1.1.0",
+  "sourceMarkdownSha256": "c8cff4a43a7cd3dc5ead7ddd72b7b5cf9e8e1223f373964f85896856290df3c8",
+  "lessons": [
+    {
+      "key": "coefficients",
+      "id": "fp1_roots_coefficients",
+      "title": "Quadratic equations",
+      "summary": "Connect quadratic roots to coefficients. Reconstruct equations and use ratios or differences between roots.",
+      "objective": "Connect roots to coefficients, construct a quadratic from its root information, and use relationships between roots to determine unknown coefficients.",
+      "before": "<p>You need expansion, factorisation and exact fraction arithmetic.</p>",
+      "ideas": "<p>Suppose \\(\\alpha\\) and \\(\\beta\\) are the roots of \\(ax^2+bx+c=0\\), where \\(a\\ne0\\). The equation can be written in factored form, even if we do not know the numerical values of its roots:</p><p>\\[a(x-\\alpha)(x-\\beta)=a\\big[x^2-(\\alpha+\\beta)x+\\alpha\\beta\\big].\\]</p><p>Comparing the coefficient of each power with \\(ax^2+bx+c\\) gives \\(-a(\\alpha+\\beta)=b\\) and \\(a\\alpha\\beta=c\\).</p><p>\\[\\boxed{\\alpha+\\beta=-\\frac{b}{a}}\\qquad\\boxed{\\alpha\\beta=\\frac{c}{a}}\\]</p><p>These identities include real, complex and repeated roots. We also write \\(\\sum\\alpha =\\alpha+\\beta=S_1\\) and \\(\\sum\\alpha\\beta =\\alpha\\beta\\). If the sum \\(s\\) and product \\(p\\) are known, the monic equation is</p><p>\\[x^2-sx+p=0.\\]</p><p>A condition such as \"one root is three times the other\" is an algebraic relationship. Represent the roots as \\(t\\) and \\(3t\\); their sum and product are \\(4t\\) and \\(3t^2\\). This means</p><p>\\[(\\alpha+\\beta)^2=16t^2=\\frac{16}{3}\\alpha\\beta.\\]</p><p>If two real roots differ by \\(d\\), we instead use</p><p>\\[(\\alpha+\\beta)^2-4\\alpha\\beta=d^2.\\]</p><p>This connects the unknown coefficients directly to the condition in the question.</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Forgetting to divide every coefficient by the leading coefficient.",
+        "Discarding a sign without using the given positive-root condition.",
+        "Reading a power sum as the square or cube of the root sum."
+      ],
+      "examples": [
+        {
+          "title": "Read the roots without solving",
+          "question": "<p>The equation \\(3x^2+5x-7=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find \\(\\alpha+\\beta\\), \\(\\alpha\\beta\\) and \\((\\alpha-\\beta)^2\\).</p>",
+          "solution": "<p><strong>Step 1. Identify the coefficients.</strong></p><p>Here \\(a=3\\), \\(b=5\\), \\(c=-7\\). Therefore</p><p>\\[\\alpha+\\beta=-\\frac{5}{3},\\qquad \\alpha\\beta=-\\frac{7}{3}.\\]</p><p><strong>Step 2. Rewrite the expression using these two quantities.</strong></p><p>\\[\\begin{aligned}(\\alpha-\\beta)^2&=(\\alpha+\\beta)^2-4\\alpha\\beta\\\\&=\\left(-\\frac{5}{3}\\right)^2-4\\left(-\\frac{7}{3}\\right)\\\\&=\\frac{25}{9}+\\frac{84}{9}=\\boxed{\\frac{109}{9}}.\\end{aligned}\\]</p><p>Notice that neither root had to be calculated.</p>",
+          "verification": "RPE-V3-L01-E1"
+        },
+        {
+          "title": "Find an unknown coefficient",
+          "question": "<p>The equation \\(x^2-kx+27=0\\) has two positive real roots, one of which is three times the other. Find \\(k\\).</p>",
+          "solution": "<p><strong>Step 1. Use the sum and product.</strong></p><p>\\[\\alpha+\\beta=k,\\qquad \\alpha\\beta=27.\\]</p><p><strong>Step 2. Use the relationship between the roots.</strong></p><p>Because the roots are in the ratio \\(1:3\\),</p><p>\\[k^2=\\frac{16}{3}\\times27=144.\\]</p><p><strong>Step 3. Apply the given condition.</strong></p><p>\\(k=\\pm12\\), but the sum of two positive roots must be positive. Hence \\(\\boxed{k=12}\\).</p>",
+          "verification": "RPE-V3-L01-E2"
+        },
+        {
+          "title": "Use a stated difference between roots",
+          "question": "<p>The two real roots of \\(x^2-6x+c=0\\) differ by \\(2\\). Find \\(c\\) without calculating the roots.</p>",
+          "solution": "<p>The root sum is \\(6\\) and product is \\(c\\).</p><p>Use \\((\\alpha-\\beta)^2=(\\alpha+\\beta)^2-4\\alpha\\beta\\): \\(4=36-4c\\).</p><p>Thus \\(c=8\\). The resulting discriminant is \\(36-32=4>0\\), agreeing with two real roots.</p>",
+          "verification": "RPE-V3-L1-supplement"
+        }
+      ]
+    },
+    {
+      "key": "cubic-quartic",
+      "id": "fp1_roots_cubic_quartic",
+      "title": "Cubic and quartic equations",
+      "summary": "Read cubic and quartic coefficients, count repeated roots and reconstruct equations from symmetric sums.",
+      "objective": "Use root--coefficient relations for degrees 3 and 4, interpret missing terms, and reconstruct equations from symmetric root information.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_coefficients\">Quadratic equations</a>.</p>",
+      "ideas": "<p>A cubic equation has three roots, counting multiplicity. Expand the three factors:</p><p>\\[\\begin{aligned}\n(x-\\alpha)(x-\\beta)(x-\\gamma)\n&=x^3-(\\alpha+\\beta+\\gamma)x^2\\\\\n&\\quad+(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)x-\\alpha\\beta\\gamma.\n\\end{aligned}\\]</p><p>If \\(ax^3+bx^2+cx+d=0\\) has roots \\(\\alpha,\\beta,\\gamma\\), then</p><p>\\[\\begin{aligned}\\sum\\alpha =\\alpha+\\beta+\\gamma&=-\\frac{b}{a},\\\\\\sum\\alpha\\beta =\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha&=\\frac{c}{a},\\\\\\sum\\alpha\\beta\\gamma =\\alpha\\beta\\gamma&=-\\frac{d}{a}.\\end{aligned}\\]</p><p>Each sum includes every indicated combination of root positions once, even if some roots are equal. Thus \\(S_1=\\sum\\alpha\\). The monic equation is \\(x^3-(\\sum\\alpha )x^2+(\\sum\\alpha\\beta )x-\\alpha\\beta\\gamma=0\\).</p><p>If \\(ax^4+bx^3+cx^2+dx+e=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\), the same alternating-sign pattern holds. To build the coefficient of \\(x^2\\), take all six distinct products of two roots; for the coefficient of \\(x\\), take all four products of three.</p><p>\\[\\begin{aligned}\n\\sum\\alpha &=\\alpha+\\beta+\\gamma+\\delta=-\\frac{b}{a},\\\\\n\\sum\\alpha\\beta &=\\alpha\\beta+\\alpha\\gamma+\\alpha\\delta+\\beta\\gamma+\\beta\\delta+\\gamma\\delta=\\frac{c}{a},\\\\\n\\sum\\alpha\\beta\\gamma &=\\alpha\\beta\\gamma+\\alpha\\beta\\delta+\\alpha\\gamma\\delta+\\beta\\gamma\\delta=-\\frac{d}{a},\\\\\n\\sum\\alpha\\beta\\gamma\\delta &=\\alpha\\beta\\gamma\\delta=\\frac{e}{a}.\n\\end{aligned}\\]</p><p>The monic equation is \\(x^4-S_1x^3+(\\sum\\alpha\\beta )x^2-(\\sum\\alpha\\beta\\gamma )x+\\alpha\\beta\\gamma\\delta=0\\).</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Forgetting to divide every coefficient by the leading coefficient.",
+        "Ignoring a stated sign, denominator restriction or repeated root.",
+        "Reading a power sum as the square or cube of the root sum."
+      ],
+      "examples": [
+        {
+          "title": "A non-monic cubic",
+          "question": "<p>The equation \\(2x^3-5x^2-3x+7=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the sum of the roots, the sum of their pairwise products, and their product.</p>",
+          "solution": "<p><strong>Identify the coefficients, then apply the formulae.</strong></p><p>\\[\\begin{aligned}\n\\alpha+\\beta+\\gamma&=-\\frac{-5}{2}=\\boxed{\\frac{5}{2}},\\\\\n\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha&=\\boxed{-\\frac{3}{2}},\\\\\n\\alpha\\beta\\gamma&=-\\frac{7}{2}=\\boxed{-\\frac{7}{2}}.\n\\end{aligned}\\]</p>",
+          "verification": "RPE-V3-L02-E1"
+        },
+        {
+          "title": "Reconstruct a quartic",
+          "question": "<p>A quartic has \\(\\sum\\alpha =-2\\), \\(\\sum\\alpha\\beta =3\\), \\(\\sum\\alpha\\beta\\gamma =5\\) and \\(\\sum\\alpha\\beta\\gamma\\delta =-7\\). Find its monic equation.</p>",
+          "solution": "<p>Substitute these values in the coefficient pattern:</p><p>\\[x^4-(-2)x^3+3x^2-5x+(-7)=0.\\]</p><p>Hence the equation is \\(\\boxed{x^4+2x^3+3x^2-5x-7=0}\\).</p>",
+          "verification": "RPE-V3-L02-E2"
+        },
+        {
+          "title": "Count a repeated root twice",
+          "question": "<p>A monic cubic has roots \\(u,u,v\\), where \\(v>u>0\\). The root sum is \\(6\\) and pair-product sum is \\(9\\). Find its equation.</p>",
+          "solution": "<p>The two conditions are \\(2u+v=6\\) and \\(u^2+2uv=9\\). Hence \\(v=6-2u\\).</p><p>Substitute: \\(u^2+2u(6-2u)=9\\), so \\(3u^2-12u+9=3(u-1)(u-3)=0\\).</p><p>If \\(u=3\\), then \\(v=0\\), contrary to \\(v>u>0\\). Therefore \\(u=1,v=4\\).</p><p>The product, counting both copies of \\(u\\), is \\(4\\). The cubic is \\(y^3-6y^2+9y-4=(y-1)^2(y-4)=0\\).</p>",
+          "verification": "RPE-V3-L2-supplement"
+        }
+      ]
+    },
+    {
+      "key": "symmetric-sums",
+      "id": "fp1_roots_symmetric_sums",
+      "title": "Symmetric functions of roots",
+      "summary": "Calculate sums of squares, cubes, reciprocals and products without finding the individual roots.",
+      "objective": "Evaluate sums of squares, cubes and reciprocals and other expressions unchanged by permuting the roots.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_cubic_quartic\">Cubic and quartic equations</a>.</p>",
+      "ideas": "<p>An expression is symmetric if swapping the roots leaves it unchanged. For three roots, expand the square of their sum:</p><p>\\[(\\alpha+\\beta+\\gamma)^2=\\alpha^2+\\beta^2+\\gamma^2+2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha).\\]</p><p>For a quadratic, cubic or quartic, \\(S_2=\\sum\\alpha^2=S_1^2-2\\sum\\alpha\\beta\\). For cubics and quartics, multiplying out \\(S_1^3\\) and \\(S_1(\\sum\\alpha\\beta )\\) gives</p><p>\\[S_3=\\sum\\alpha^3=S_1^3-3S_1(\\sum\\alpha\\beta )+3\\sum\\alpha\\beta\\gamma .\\]</p><p>For a quadratic, omit the triple-product term. The identity follows by expanding the cube of the sum and subtracting the mixed terms. Write \\(S_n=\\sum\\alpha^n\\), the sum of the \\(n\\)th powers of all roots. In particular, \\(S_1=\\sum\\alpha\\). Do not confuse \\(S_2\\) with \\(S_1^2\\).</p><p>If none of the three roots is zero,</p><p>\\[\\frac{1}{\\alpha}+\\frac{1}{\\beta}+\\frac{1}{\\gamma}=\\frac{\\beta\\gamma+\\gamma\\alpha+\\alpha\\beta}{\\alpha\\beta\\gamma}=\\frac{\\sum\\alpha\\beta }{\\alpha\\beta\\gamma}.\\]</p><p>The pairwise products of the reciprocals add to \\(\\frac{S_1}{\\alpha\\beta\\gamma}\\). Squaring their sum and subtracting twice this pairwise sum gives</p><p>\\[S_{-2}=\\left(\\frac{\\sum\\alpha\\beta }{\\alpha\\beta\\gamma}\\right)^2-2\\frac{S_1}{\\alpha\\beta\\gamma}.\\]</p><p>For four roots the reciprocal sum is \\(\\frac{\\sum\\alpha\\beta\\gamma }{\\alpha\\beta\\gamma\\delta}\\), and the pairwise reciprocal sum is \\(\\frac{\\sum\\alpha\\beta }{\\alpha\\beta\\gamma\\delta}\\). For two roots the corresponding quantities are \\(\\frac{S_1}{\\alpha\\beta}\\) and \\(\\frac{1}{\\alpha\\beta}\\).</p><p>For three roots, the pairwise products are \\(\\alpha\\beta,\\beta\\gamma,\\gamma\\alpha\\). Expanding their sum squared yields</p><p>\\[\\begin{aligned} (\\alpha\\beta)^2+(\\beta\\gamma)^2+(\\gamma\\alpha)^2&=(\\sum\\alpha\\beta )^2-2S_1\\alpha\\beta\\gamma.\\end{aligned}\\]</p><p>To see why, notice that \\((\\alpha\\beta)(\\beta\\gamma)+(\\beta\\gamma)(\\gamma\\alpha)+(\\gamma\\alpha)(\\alpha\\beta)=\\alpha\\beta\\gamma(\\alpha+\\beta+\\gamma)=S_1\\alpha\\beta\\gamma\\). A second useful expansion is</p><p>\\[\\alpha\\beta(\\alpha+\\beta)+\\beta\\gamma(\\beta+\\gamma)+\\gamma\\alpha(\\gamma+\\alpha)=S_1(\\sum\\alpha\\beta )-3\\alpha\\beta\\gamma.\\]</p><p>Indeed, expanding \\(S_1(\\sum\\alpha\\beta )\\) produces these six terms plus three copies of \\(\\alpha\\beta\\gamma\\).</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Forgetting to divide every coefficient by the leading coefficient.",
+        "Ignoring a stated sign, denominator restriction or repeated root.",
+        "Reading a power sum as the square or cube of the root sum."
+      ],
+      "examples": [
+        {
+          "title": "Evaluate powers and reciprocals",
+          "question": "<p>The equation \\(2x^3+3x^2-4x+5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find \\(S_2,S_3,S_{-1},S_{-2}\\).</p>",
+          "solution": "<p>The coefficients give \\(\\sum\\alpha =-\\frac{3}{2}\\), \\(\\sum\\alpha\\beta =-2\\), \\(\\sum\\alpha\\beta\\gamma =-\\frac{5}{2}\\). Thus</p><p>\\[\\begin{aligned}\nS_2&=\\frac{9}{4}+4=\\boxed{\\frac{25}{4}},\\\\\nS_3&=\\left(-\\frac{3}{2}\\right)^3-3\\left(-\\frac{3}{2}\\right)(-2)+3\\left(-\\frac{5}{2}\\right)=\\boxed{-\\frac{159}{8}},\\\\\nS_{-1}&=(-2)\\left(-\\frac{2}{5}\\right)=\\boxed{\\frac{4}{5}},\\\\\nS_{-2}&=\\frac{16}{25}-2\\left(-\\frac{3}{2}\\right)\\left(-\\frac{2}{5}\\right)=\\boxed{-\\frac{14}{25}}.\n\\end{aligned}\\]</p><p>A negative sum of squares is possible because the roots need not all be real.</p>",
+          "verification": "RPE-V3-L03-E1"
+        },
+        {
+          "title": "Products and ratios",
+          "question": "<p>The equation \\(x^3-2x^2+5x+3=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the sum of the squares of the pairwise products and the sum of all six ratios of different roots, e.g. \\(\\frac{\\alpha}{\\beta}\\).</p>",
+          "solution": "<p>Here \\(\\sum\\alpha =2\\), \\(\\sum\\alpha\\beta =5\\), \\(\\sum\\alpha\\beta\\gamma =-3\\).</p><p>\\[\\begin{aligned}\n(\\alpha\\beta)^2+(\\beta\\gamma)^2+(\\gamma\\alpha)^2&=5^2-2(2)(-3)=\\boxed{37}.\n\\end{aligned}\\]</p><p>For the ratio sum, multiply the sum of roots by the sum of their reciprocals. This gives nine terms, three of which are 1. Subtract them:</p><p>\\[\\begin{aligned}\n\\left(\\alpha+\\beta+\\gamma\\right)\\left(\\frac{1}{\\alpha}+\\frac{1}{\\beta}+\\frac{1}{\\gamma}\\right)-3\n&=2\\left(-\\frac{5}{3}\\right)-3=\\boxed{-\\frac{19}{3}}.\n\\end{aligned}\\]</p>",
+          "verification": "RPE-V3-L03-E2"
+        },
+        {
+          "title": "Reciprocal sums for a quartic",
+          "question": "<p>Find \\(S_{-1}\\) and \\(S_{-2}\\) for all four roots of \\(2x^4-x^3+3x^2-4x+5=0\\).</p>",
+          "solution": "<p>The non-zero constant term means no root is zero. For the reciprocal roots, the sum is \\(-\\frac{-4}{5}=\\frac45\\) and the pair-product sum is \\(\\frac35\\).</p><p>Apply the square-sum identity to the reciprocal roots: \\(S_{-2}=(\\frac45)^2-2(\\frac35)=\\frac{16}{25}-\\frac65=-\\frac{14}{25}\\).</p><p>A negative sum of squares is possible here because the roots need not all be real.</p>",
+          "verification": "RPE-V3-L3-supplement"
+        }
+      ]
+    },
+    {
+      "key": "power-sums",
+      "id": "fp1_roots_power_sums",
+      "title": "Power sums and recurrence relations",
+      "summary": "Derive root-equation recurrences for higher and negative power sums, with the correct starting values.",
+      "objective": "Derive recurrence relations from an equation satisfied by every root; calculate higher and negative powers without knowing the individual roots.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_symmetric_sums\">Symmetric functions of roots</a>.</p>",
+      "ideas": "<p>For a cubic, write \\(S_n=\\sum\\alpha^n=\\alpha^n+\\beta^n+\\gamma^n\\); for a quartic add \\(\\delta^n\\). For a polynomial of degree \\(m\\), define \\(S_0=m\\): each root contributes one term. When all roots are non-zero, negative indices are also allowed.</p><p>Every root satisfies \\(ax^3+bx^2+cx+d=0\\). Multiplying by \\(x^n\\) and using \\(x=\\alpha,\\beta,\\gamma\\) in turn gives three equations. Add them to obtain</p><p>\\[\\boxed{aS_{n+3}+bS_{n+2}+cS_{n+1}+dS_n=0.}\\]</p><p>For \\(n=0\\), the last term is \\(dS_0=3d\\). Start with \\(S_1=\\sum\\alpha =-\\frac{b}{a}\\) and \\(S_2=S_1^2-2\\sum\\alpha\\beta\\). If \\(n<0\\), the roots must all be non-zero.</p><p>For a quartic \\(ax^4+bx^3+cx^2+dx+e=0\\), the same method gives</p><p>\\[aS_{n+4}+bS_{n+3}+cS_{n+2}+dS_{n+1}+eS_n=0.\\]</p><p>For a quadratic, use \\(aS_{n+2}+bS_{n+1}+cS_n=0\\). To reach negative indices, divide the original equation by a suitable power of \\(x\\). This is valid only if no root is zero.</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Forgetting to divide every coefficient by the leading coefficient.",
+        "Ignoring a stated sign, denominator restriction or repeated root.",
+        "Reading a power sum as the square or cube of the root sum."
+      ],
+      "examples": [
+        {
+          "title": "Find higher powers using a recurrence",
+          "question": "<p>The equation \\(2x^3-x^2-4x+5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find \\(S_3\\) and \\(S_4\\).</p>",
+          "solution": "<p><strong>Step 1. Find the starting values.</strong></p><p>\\[S_1=\\frac{1}{2},\\qquad S_2=\\left(\\frac{1}{2}\\right)^2-2(-2)=\\frac{17}{4}.\\]</p><p><strong>Step 2. Add the three original root equations.</strong></p><p>\\[\\begin{aligned}2S_3-S_2-4S_1+15&=0\\\\2S_3&=\\frac{17}{4}+2-15\\\\S_3&=\\boxed{-\\frac{35}{8}}.\\end{aligned}\\]</p><p><strong>Step 3. Multiply the original equation by \\(x\\) and add again.</strong></p><p>\\[\\begin{aligned}2S_4-S_3-4S_2+5S_1&=0\\\\S_4&=\\frac{1}{2}\\left(-\\frac{35}{8}+17-\\frac{5}{2}\\right)=\\boxed{\\frac{81}{16}}.\\end{aligned}\\]</p>",
+          "verification": "RPE-V3-L04-E1"
+        },
+        {
+          "title": "Choose the right power of x",
+          "question": "<p>The equation \\(x^4-2x^3+3x^2+4x-2=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\). Find \\(S_3\\) and \\(S_{-2}\\).</p>",
+          "solution": "<p><strong>Step 1. Calculate the initial sums.</strong></p><p>\\[S_1=2,\\qquad S_2=2^2-2(3)=-2,\\qquad S_{-1}=-\\frac{4}{-2}=2.\\]</p><p><strong>Step 2. Divide the equation by \\(x\\), then sum over the roots.</strong></p><p>\\[\\begin{aligned}x^3-2x^2+3x+4-2x^{-1}&=0\\\\S_3-2S_2+3S_1+16-2S_{-1}&=0\\\\S_3+4+6+16-4&=0\\quad\\Rightarrow\\quad \\boxed{S_3=-22}.\\end{aligned}\\]</p><p><strong>Step 3. Divide the original equation by \\(x^2\\) and add.</strong></p><p>\\[\\begin{aligned}S_2-2S_1+12+4S_{-1}-2S_{-2}&=0\\\\-2-4+12+8-2S_{-2}&=0\\quad\\Rightarrow\\quad\\boxed{S_{-2}=7}.\\end{aligned}\\]</p>",
+          "verification": "RPE-V3-L04-E2"
+        },
+        {
+          "title": "A zero root changes which powers are allowed",
+          "question": "<p>The roots of \\(x^3-3x^2+2x=0\\) are counted with multiplicity. Find \\(S_4\\) and decide whether \\(S_{-1}\\) is defined.</p>",
+          "solution": "<p>The coefficient relations give \\(S_0=3\\), \\(S_1=3\\) and \\(S_2=3^2-2(2)=5\\).</p><p>The root equation yields \\(S_{n+3}=3S_{n+2}-2S_{n+1}\\) for \\(n\\ge0\\). Thus \\(S_3=15-6=9\\) and \\(S_4=27-10=17\\).</p><p>The zero constant term gives a zero root, so \\(S_{-1}\\) is undefined. Define \\(S_0\\) by the three root occurrences; do not use negative indices here.</p>",
+          "verification": "RPE-V3-L4-supplement"
+        }
+      ]
+    },
+    {
+      "key": "transformations",
+      "id": "fp1_roots_transformations",
+      "title": "Linear transformations of roots",
+      "summary": "Choose inverse substitutions for translated, scaled and reflected polynomial roots.",
+      "objective": "Construct a new equation when each new root is a linear function of an original root, and choose the substitution independently.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_power_sums\">Power sums and recurrence relations</a>.</p>",
+      "ideas": "<p>If \\(P(x)=0\\) has roots \\(\\alpha,\\beta,\\gamma\\), an equation whose roots are \\(2\\alpha+3,2\\beta+3,2\\gamma+3\\) must have a variable representing the transformed root. We do not need the values of \\(\\alpha,\\beta,\\gamma\\).</p><p>\\[\\underbrace{x}_{\\text{old root}}\\ \\xrightarrow{\\ y=mx+k\\ }\\ \\underbrace{y}_{\\text{new root}}\n\\qquad (m\\ne0)\\]</p><p>Rearrange to \\(x=\\dfrac{y-k}{m}\\). Substitute this expression into the <em>old</em> equation. Clear denominators, expand and simplify. The degree remains the same because the transformation is invertible.</p><ol><li>Identify the rule that turns an old root into a new one.</li><li>Write it as \\(y=f(x)\\) and rearrange to express \\(x\\) in terms of \\(y\\).</li><li>Substitute into the original equation and clear denominators.</li><li>Expand, simplify and check the degree of the result.</li></ol><p>The sum of the old roots is 2. The sum of the new roots is</p><p>\\[(2-\\alpha)+(2-\\beta)+(2-\\gamma)=6-2=4.\\]</p><p>Our new equation has sum \\(-(-4)=4\\), as expected. This does not check every coefficient, but it is an excellent first check.</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Substituting the forward rule in place of its inverse.",
+        "Dividing by an expression that could be zero at a root.",
+        "Dropping repeated transformed values or failing to check the final degree."
+      ],
+      "examples": [
+        {
+          "title": "A scale and a shift",
+          "question": "<p>The equation \\(2x^2+3x-4=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation whose roots are \\(3\\alpha-2\\) and \\(3\\beta-2\\).</p>",
+          "solution": "<p><strong>Step 1. Choose the substitution.</strong></p><p>\\[y=3x-2\\quad\\Rightarrow\\quad x=\\frac{y+2}{3}.\\]</p><p><strong>Step 2. Substitute and multiply by 9.</strong></p><p>\\[2\\left(\\frac{y+2}{3}\\right)^2+3\\left(\\frac{y+2}{3}\\right)-4=0\\]</p><p>\\[2(y+2)^2+9(y+2)-36=0.\\]</p><p><strong>Step 3. Expand and simplify.</strong></p><p>\\[\\boxed{2y^2+17y-10=0}.\\]</p>",
+          "verification": "RPE-V3-L05-E1"
+        },
+        {
+          "title": "A transformation that changes the sign",
+          "question": "<p>The equation \\(x^3-2x^2+4x-7=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(2-\\alpha,2-\\beta,2-\\gamma\\).</p>",
+          "solution": "<p><strong>Step 1. Express the old variable in terms of the new one.</strong></p><p>\\[y=2-x\\quad\\Rightarrow\\quad x=2-y.\\]</p><p><strong>Step 2. Substitute.</strong></p><p>\\[(2-y)^3-2(2-y)^2+4(2-y)-7=0.\\]</p><p><strong>Step 3. Expand each bracket.</strong></p><p>\\[\\begin{aligned}8-12y+6y^2-y^3-8+8y-2y^2+8-4y-7&=0\\\\-y^3+4y^2-8y+1&=0.\\end{aligned}\\]</p><p>Multiplying by \\(-1\\) gives the equivalent equation</p><p>\\[\\boxed{y^3-4y^2+8y-1=0}.\\]</p>",
+          "verification": "RPE-V3-L05-E2"
+        },
+        {
+          "title": "Choose a shift that removes the quadratic term",
+          "question": "<p>The roots of \\(x^3-3x^2+4x-2=0\\) are each increased by \\(k\\). Find \\(k\\) so the new roots have sum zero, then find their equation.</p>",
+          "solution": "<p>The old root sum is \\(3\\). The new sum is \\(3+3k\\), so \\(k=-1\\).</p><p>Take \\(y=x-1\\), hence \\(x=y+1\\). Substitute \\((y+1)^3-3(y+1)^2+4(y+1)-2=0\\).</p><p>Expand and collect: \\(y^3+y=0\\). Its quadratic coefficient is zero, confirming the new root sum is zero.</p>",
+          "verification": "RPE-V3-L5-supplement"
+        }
+      ]
+    },
+    {
+      "key": "fractional-transformations",
+      "id": "fp1_roots_fractional_transformations",
+      "title": "Reciprocal and fractional transformations",
+      "summary": "Form reciprocal and fractional-root equations while checking old and new denominator restrictions.",
+      "objective": "Form equations with reciprocal, shifted reciprocal and fractional linear roots; recognise the restrictions on denominators.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_transformations\">Linear transformations of roots</a>.</p>",
+      "ideas": "<p>Suppose \\(P(x)=0\\) has degree \\(m\\) and a non-zero constant term. Its roots are non-zero, so their reciprocals are defined. If \\(y=\\frac{1}{x}\\), then \\(x=\\frac{1}{y}\\).</p><p>For a cubic \\(ax^3+bx^2+cx+d=0\\) with \\(d\\ne0\\), substitution gives</p><p>\\[\\frac{a}{y^3}+\\frac{b}{y^2}+\\frac{c}{y}+d=0\\quad\\Longrightarrow\\quad dy^3+cy^2+by+a=0.\\]</p><p>The coefficients are reversed, including any zeros. The same idea applies to quadratics and quartics, using \\(y^2\\) or \\(y^4\\) to clear denominators.</p><p>For roots \\(\\dfrac{1}{\\alpha-h},\\dfrac{1}{\\beta-h},\\dfrac{1}{\\gamma-h}\\), use</p><p>\\[y=\\frac{1}{x-h}\\quad\\Longrightarrow\\quad x=h+\\frac{1}{y}.\\]</p><p>When the new root is \\(y=\\dfrac{Ax+B}{Cx+D}\\), multiply by the denominator and collect the terms in \\(x\\):</p><p>\\[y(Cx+D)=Ax+B\\quad\\Rightarrow\\quad (Cy-A)x=B-Dy\\quad\\Rightarrow\\quad x=\\frac{B-Dy}{Cy-A}.\\]</p><p>Assume \\(AD-BC\\ne0\\) and \\(Cx+D\\ne0\\) at each original root. This ensures the transformation is invertible on the relevant roots.</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Substituting the forward rule in place of its inverse.",
+        "Dividing by an expression that could be zero at a root.",
+        "Dropping repeated transformed values or failing to check the final degree."
+      ],
+      "examples": [
+        {
+          "title": "Reciprocals of the roots",
+          "question": "<p>The equation \\(2x^3-3x^2+x+5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\dfrac{1}{\\alpha},\\dfrac{1}{\\beta},\\dfrac{1}{\\gamma}\\).</p>",
+          "solution": "<p>Since the constant term is 5, none of the original roots is zero. Let \\(y=\\frac{1}{x}\\), so \\(x=\\frac{1}{y}\\).</p><p>\\[\\frac{2}{y^3}-\\frac{3}{y^2}+\\frac{1}{y}+5=0.\\]</p><p>Multiplying by \\(y^3\\) gives \\(\\boxed{5y^3+y^2-3y+2=0}\\).</p>",
+          "verification": "RPE-V3-L06-E1"
+        },
+        {
+          "title": "A reciprocal after a translation",
+          "question": "<p>The equation \\(x^3-2x^2+5x-3=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\frac{1}{\\alpha+1},\\frac{1}{\\beta+1},\\frac{1}{\\gamma+1}\\).</p>",
+          "solution": "<p>Let \\(y=\\frac{1}{x+1}\\), so \\(x=\\frac{1-y}{y}\\). The original polynomial has value \\(-11\\) at \\(x=-1\\), so every denominator is non-zero.</p><p>\\[(1-y)^3-2y(1-y)^2+5y^2(1-y)-3y^3=0.\\]</p><p>Expanding and changing the sign gives \\(\\boxed{11y^3-12y^2+5y-1=0}\\).</p>",
+          "verification": "RPE-V3-L06-E2"
+        },
+        {
+          "title": "A fraction involving the root twice",
+          "question": "<p>The equation \\(2x^2+3x+5=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation with roots \\(\\dfrac{2\\alpha+1}{\\alpha-1}\\) and \\(\\dfrac{2\\beta+1}{\\beta-1}\\).</p>",
+          "solution": "<p><strong>Step 1. Rearrange.</strong></p><p>\\[y=\\frac{2x+1}{x-1}\\quad\\Rightarrow\\quad xy-y=2x+1\\quad\\Rightarrow\\quad x=\\frac{y+1}{y-2}.\\]</p><p>The old polynomial is not zero at \\(x=1\\), and \\(y=2\\) cannot occur under this transformation.</p><p><strong>Step 2. Substitute and multiply by \\((y-2)^2\\).</strong></p><p>\\[2(y+1)^2+3(y+1)(y-2)+5(y-2)^2=0.\\]</p><p><strong>Step 3. Expand.</strong></p><p>\\[\\boxed{10y^2-19y+16=0}.\\]</p><p>The new polynomial is non-zero at \\(y=2\\), so clearing denominators has not introduced that forbidden value.</p>",
+          "verification": "RPE-V3-L06-E3"
+        }
+      ]
+    },
+    {
+      "key": "powers-transformations",
+      "id": "fp1_roots_powers_transformations",
+      "title": "Squares and cubes of roots",
+      "summary": "Build equations for squared or cubed roots and preserve repeated transformed values.",
+      "objective": "Eliminate the old variable algebraically, preserve multiplicities, and use transformed equations to calculate higher power sums.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_fractional_transformations\">Reciprocal and fractional transformations</a>.</p>",
+      "ideas": "<p>Unlike a linear transformation, squaring is not one-to-one: two different old roots can have the same square. We must keep both contributions to the new polynomial, including repeated roots. Do not choose only one square-root branch.</p><p>Write the old equation in the form \\(E(x^2)+xO(x^2)=0\\), where \\(E\\) and \\(O\\) are polynomials. Then</p><p>\\[E(x^2)=-xO(x^2)\\quad\\Rightarrow\\quad E(y)^2=yO(y)^2,\\qquad y=x^2.\\]</p><p>Every term now involves \\(y\\) only. This produces the polynomial with the squared roots (up to a non-zero scalar). The degree is unchanged: repeated transformed roots are retained.</p><p>If \\(P(x)=a\\prod_i(x-r_i)\\) has degree \\(m\\), then \\(P(x)P(-x)=(-1)^m a^2\\prod_i(x^2-r_i^2)\\). Separating even and odd terms gives exactly \\(E(y)^2-yO(y)^2\\), with the appropriate constant multiplier. Therefore repeated squared roots are retained.</p><p>The rearrangement method works when the exponents on each side belong to one residue class modulo 3 (e.g. \\(0,3\\) on one side and \\(1\\) on the other). For a general cubic, another method is to use Vieta's formulae: the new sum, pairwise sum and product are \\(S_3\\), \\((\\sum\\alpha\\beta )^3-3(\\sum\\alpha\\beta )(\\sum\\alpha )\\alpha\\beta\\gamma+3(\\alpha\\beta\\gamma)^2\\) and \\((\\alpha\\beta\\gamma)^3\\). The middle identity is the cube-sum formula applied to \\(\\alpha\\beta,\\beta\\gamma,\\gamma\\alpha\\).</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Substituting the forward rule in place of its inverse.",
+        "Dividing by an expression that could be zero at a root.",
+        "Dropping repeated transformed values or failing to check the final degree."
+      ],
+      "examples": [
+        {
+          "title": "Square the roots of a cubic",
+          "question": "<p>The equation \\(2x^3-3x^2+x+4=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\alpha^2,\\beta^2,\\gamma^2\\).</p>",
+          "solution": "<p><strong>Step 1. Collect the even and odd powers separately.</strong></p><p>\\[2x^3+x=3x^2-4\\quad\\Rightarrow\\quad x(2x^2+1)=3x^2-4.\\]</p><p><strong>Step 2. Square both sides.</strong></p><p>\\[x^2(2x^2+1)^2=(3x^2-4)^2.\\]</p><p><strong>Step 3. Replace \\(x^2\\) by \\(y\\), then expand.</strong></p><p>\\[\\begin{aligned}y(2y+1)^2&=(3y-4)^2\\\\4y^3+4y^2+y&=9y^2-24y+16\\\\\\boxed{4y^3-5y^2+25y-16=0}.\\end{aligned}\\]</p>",
+          "verification": "RPE-V3-L07-E1"
+        },
+        {
+          "title": "Square the roots of a quartic",
+          "question": "<p>The equation \\(x^4-2x^3+3x^2+x-5=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\). Find the quartic equation whose roots are \\(\\alpha^2,\\beta^2,\\gamma^2,\\delta^2\\). Group even and odd terms, then square:</p>",
+          "solution": "<p>\\[x^4+3x^2-5=x(2x^2-1)\\quad\\Rightarrow\\quad (x^4+3x^2-5)^2=x^2(2x^2-1)^2.\\]</p><p>Let \\(y=x^2\\). Thus \\((y^2+3y-5)^2=y(2y-1)^2\\). Expanding gives</p><p>\\[\\boxed{y^4+2y^3+3y^2-31y+25=0}.\\]</p>",
+          "verification": "RPE-V3-L07-E2"
+        },
+        {
+          "title": "Cube the roots, then find a higher power sum",
+          "question": "<p>The equation \\(x^3-4x+2=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\alpha^3,\\beta^3,\\gamma^3\\). Hence find \\(S_6\\) for the original equation.</p>",
+          "solution": "<p><strong>Step 1. Isolate a term so that cubing gives only powers of \\(x^3\\).</strong></p><p>\\[x^3+2=4x\\quad\\Rightarrow\\quad(x^3+2)^3=64x^3.\\]</p><p>Let \\(y=x^3\\). Then \\((y+2)^3=64y\\), giving</p><p>\\[\\boxed{y^3+6y^2-52y+8=0}.\\]</p><p><strong>Step 2. Find the sum of squares of the new roots.</strong></p><p>Because \\((\\alpha^3)^2=\\alpha^6\\), the required sum is</p><p>\\[S_6=(-6)^2-2(-52)=\\boxed{140}.\\]</p>",
+          "verification": "RPE-V3-L07-E3"
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "id": "fp1_roots_mixed",
+      "title": "Mixed examination problems",
+      "summary": "Choose and combine root-coefficient identities and substitutions in multistep examination problems.",
+      "objective": "Select an efficient method, combine transformations, interpret relationships between roots, and use a transformed equation to deduce further results.",
+      "before": "<p>Build on <a href=\"/courses/maths4u-9231-fp1/topics/fp1_roots_powers_transformations\">Squares and cubes of roots</a>.</p>",
+      "ideas": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\"><strong>If the question asks for...</strong></th><th scope=\"col\"><strong>Start with...</strong></th></tr></thead><tbody><tr><td>A symmetric expression</td><td>Vieta's formulae, expansion or common denominators.</td></tr><tr><td>Higher or negative powers</td><td>A recurrence with the appropriate starting values.</td></tr><tr><td>A new equation, roots \\(f(\\alpha)\\)</td><td>Write \\(y=f(x)\\), then eliminate \\(x\\).</td></tr><tr><td>Roots involving two old roots</td><td>Express each new root using the remaining old root.</td></tr></tbody></table></div><p>If the three roots have sum \\(\\sum\\alpha\\) and product \\(\\alpha\\beta\\gamma\\ne0\\), then</p><p>\\[\\alpha+\\beta=S_1-\\gamma,\\qquad \\alpha\\beta=\\frac{\\alpha\\beta\\gamma}{\\gamma}.\\]</p><p>The same applies to the other pairs. We can transform one old root at a time even though the question appears to involve two roots.</p><p>For the pairwise products, the sum is \\(\\sum\\alpha\\beta\\), the sum of pairwise products is \\((\\sum\\alpha )\\alpha\\beta\\gamma\\), and the product is \\((\\alpha\\beta\\gamma)^2\\). This method remains valid even when an old root is zero.</p><p>For roots such as \\((\\alpha-1)^2\\), first translate all the roots by \\(-1\\), using \\(u=x-1\\). Next square the roots of the resulting equation, using \\(y=u^2\\). This avoids working with an unwieldy composite substitution.</p>",
+      "method": "<ol><li>State the relevant root quantities and restrictions.</li><li>Choose an identity or inverse substitution.</li><li>Keep the intermediate algebra visible.</li><li>Check every requested result and condition.</li></ol>",
+      "mistakes": [
+        "Substituting the forward rule in place of its inverse.",
+        "Dividing by an expression that could be zero at a root.",
+        "Dropping repeated transformed values or failing to check the final degree."
+      ],
+      "examples": [
+        {
+          "title": "Use the remaining root",
+          "question": "<p>The equation \\(x^3-4x^2+2x+5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find cubic equations whose roots are (a) \\(\\alpha+\\beta,\\beta+\\gamma,\\gamma+\\alpha\\) and (b) \\(\\alpha\\beta,\\beta\\gamma,\\gamma\\alpha\\).</p>",
+          "solution": "<p><strong>(a) Pairwise sums.</strong></p><p>Since \\(\\sum\\alpha =4\\), the required transformation is \\(y=4-x\\), so \\(x=4-y\\).</p><p>\\[(4-y)^3-4(4-y)^2+2(4-y)+5=0.\\]</p><p>After expansion and multiplication by \\(-1\\):</p><p>\\[\\boxed{y^3-8y^2+18y-13=0}.\\]</p><p><strong>(b) Pairwise products.</strong></p><p>Since \\(\\alpha\\beta\\gamma=-5\\), take \\(y=-\\frac{5}{x}\\), so \\(x=-\\frac{5}{y}\\). Substitute and multiply by \\(y^3\\):</p><p>\\[-125-100y-10y^2+5y^3=0.\\]</p><p>Divide by 5 to obtain \\(\\boxed{y^3-2y^2-20y-25=0}\\).</p>",
+          "verification": "RPE-V3-L08-E1"
+        },
+        {
+          "title": "Use a new equation to evaluate a sum",
+          "question": "<p>The equation \\(x^3-x^2+3x+2=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). <strong>(a)</strong> Find the cubic equation whose roots are</p><p>\\[\\frac{1}{\\alpha+2},\\qquad\\frac{1}{\\beta+2},\\qquad\\frac{1}{\\gamma+2}.\\]</p><p><strong>(b)</strong> Hence find \\(\\dfrac{1}{(\\alpha+2)^2}+\\dfrac{1}{(\\beta+2)^2}+\\dfrac{1}{(\\gamma+2)^2}\\).</p>",
+          "solution": "<p><strong>Part (a). Choose the substitution.</strong></p><p>\\[y=\\frac{1}{x+2}\\quad\\Rightarrow\\quad x=\\frac{1-2y}{y}.\\]</p><p>The original polynomial at \\(x=-2\\) is \\(-16\\), so all denominators are non-zero. Substitute and multiply by \\(y^3\\):</p><p>\\[(1-2y)^3-y(1-2y)^2+3y^2(1-2y)+2y^3=0.\\]</p><p>Expanding gives \\(1-7y+19y^2-16y^3=0\\), so</p><p>\\[\\boxed{16y^3-19y^2+7y-1=0}.\\]</p><p><strong>Part (b). Interpret the requested expression.</strong></p><p>It is \\(S_2\\) for the equation in \\(y\\). Using its coefficients,</p><p>\\[S_2=\\left(\\frac{19}{16}\\right)^2-2\\left(\\frac{7}{16}\\right)=\\boxed{\\frac{137}{256}}.\\]</p>",
+          "verification": "RPE-V3-L08-E2"
+        },
+        {
+          "title": "Separate a composite transformation into two stages",
+          "question": "<p>Form an equation for \\((r+1)^2\\) as \\(r\\) runs over the three roots of \\(x^3+x^2-2x+1=0\\).</p>",
+          "solution": "<p>First put \\(u=x+1\\), so \\(x=u-1\\). The equation in \\(u\\) is \\(u^3-2u^2-u+3=0\\).</p><p>Group odd and even powers: \\(u(u^2-1)=2u^2-3\\).</p><p>Square and set \\(y=u^2\\): \\(y(y-1)^2=(2y-3)^2\\).</p><p>Expand and collect: \\(y^3-6y^2+13y-9=0\\). No division by \\(y-1\\) is used, so no root occurrence is removed.</p>",
+          "verification": "RPE-V3-L8-supplement"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9231-RPE-V3-L01-P01",
+      "family_uid": "M4U-9231-RPE-V3-L01-F01",
+      "lesson": "coefficients",
+      "title": "Sum and product",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(5x^2-4x-3=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find \\(\\alpha+\\beta\\) and \\(\\alpha\\beta\\).</p>",
+      "answer_html": "<p>Sum of roots: \\(\\dfrac{4}{5}\\)</p><p>Product of roots: \\(- \\dfrac{3}{5}\\)</p>",
+      "solution_html": "<p>\\(\\alpha+\\beta=-\\frac{-4}{5}=\\boxed{\\frac{4}{5}}\\), \\(\\alpha\\beta=\\boxed{-\\frac{3}{5}}\\).</p>",
+      "hint_html": "<p>Divide both coefficients by the leading coefficient; reverse the sign for the sum.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "4/5"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-3/5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-V01",
+      "family_uid": "M4U-9231-RPE-V3-L01-F01",
+      "lesson": "coefficients",
+      "title": "Sum and product",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{2} - 3 x - 5=0\\) has roots \\(\\alpha,\\beta\\). Find their sum and product.</p>",
+      "answer_html": "<p>Sum of roots: \\(\\dfrac{3}{2}\\)</p><p>Product of roots: \\(- \\dfrac{5}{2}\\)</p>",
+      "solution_html": "<p>Compare the coefficients after division by the leading coefficient. The signs alternate: \\(-,+,-,+\\).</p>",
+      "hint_html": "<p>Insert zero coefficients for missing terms, then compare every root position.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "3/2"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-5/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-P02",
+      "family_uid": "M4U-9231-RPE-V3-L01-F02",
+      "lesson": "coefficients",
+      "title": "A difference between roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^2+7x+11=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find \\((\\alpha-\\beta)^2\\).</p>",
+      "answer_html": "<p>Squared difference of roots: \\(5\\)</p>",
+      "solution_html": "<p>\\((\\alpha-\\beta)^2=(\\alpha+\\beta)^2-4\\alpha\\beta=(-7)^2-44=\\boxed{5}\\).</p>",
+      "hint_html": "<p>Use the square of the sum minus four times the product.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "difference",
+          "label": "Squared difference of roots",
+          "type": "number",
+          "expected": "5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Squared difference of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-V02",
+      "family_uid": "M4U-9231-RPE-V3-L01-F02",
+      "lesson": "coefficients",
+      "title": "A difference between roots",
+      "collection": "variant",
+      "prompt_html": "<p>The roots of \\(x^{2} + 5 x + 3=0\\) are \\(\\alpha,\\beta\\). Find \\((\\alpha-\\beta)^2\\).</p>",
+      "answer_html": "<p>Squared difference of roots: \\(13\\)</p>",
+      "solution_html": "<p>Compare the coefficients after division by the leading coefficient. The signs alternate: \\(-,+,-,+\\).</p>",
+      "hint_html": "<p>Insert zero coefficients for missing terms, then compare every root position.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "difference",
+          "label": "Squared difference of roots",
+          "type": "number",
+          "expected": "13"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Squared difference of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-P03",
+      "family_uid": "M4U-9231-RPE-V3-L01-F03",
+      "lesson": "coefficients",
+      "title": "Reconstruct a monic quadratic",
+      "collection": "short",
+      "prompt_html": "<p>The roots of a monic quadratic equation have sum \\(-4\\) and product \\(7\\). Find the equation.</p>",
+      "answer_html": "<p>Complete monic equation in y: \\(y^{2} + 4 y + 7=0\\)</p>",
+      "solution_html": "<p>Use \\(x^2-(\\alpha+\\beta)x+\\alpha\\beta=0\\): \\(\\boxed{x^2+4x+7=0}\\).</p>",
+      "hint_html": "<p>Build the monic polynomial as y squared minus the root sum times y plus the product.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete monic equation in y",
+          "type": "equation",
+          "expected": "y^2 + 4*y + 7",
+          "variables": [
+            "y"
+          ],
+          "form": "monic"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete monic equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-V03",
+      "family_uid": "M4U-9231-RPE-V3-L01-F03",
+      "lesson": "coefficients",
+      "title": "Reconstruct a monic quadratic",
+      "collection": "variant",
+      "prompt_html": "<p>A monic quadratic has root sum \\(3\\) and root product \\(-10\\). Find its equation.</p>",
+      "answer_html": "<p>Complete monic equation in y: \\(y^{2} - 3 y - 10=0\\)</p>",
+      "solution_html": "<p>The equation is \\(y^2-sy+p=0\\). Substitute \\(s=3,p=-10\\) to get \\(y^2-3y-10=0\\).</p>",
+      "hint_html": "<p>The sum is the negative of the linear coefficient.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete monic equation in y",
+          "type": "equation",
+          "expected": "y^2 - 3*y - 10",
+          "variables": [
+            "y"
+          ],
+          "form": "monic"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete monic equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-P04",
+      "family_uid": "M4U-9231-RPE-V3-L01-F04",
+      "lesson": "coefficients",
+      "title": "Two unknown coefficients",
+      "collection": "short",
+      "prompt_html": "<p>The roots of \\(3x^2+px+q=0\\) have sum \\(\\frac{5}{3}\\) and product \\(-4\\). Find \\(p\\) and \\(q\\).</p>",
+      "answer_html": "<p>Value of p: \\(-5\\)</p><p>Value of q: \\(-12\\)</p>",
+      "solution_html": "<p>\\(-\\frac{p}{3}=\\frac{5}{3}\\) and \\(\\frac{q}{3}=-4\\). Hence \\(\\boxed{p=-5,\\ q=-12}\\).</p>",
+      "hint_html": "<p>Read the unknown linear coefficient from the sum, and the constant from the product.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "p",
+          "label": "Value of p",
+          "type": "number",
+          "expected": "-5"
+        },
+        {
+          "key": "q",
+          "label": "Value of q",
+          "type": "number",
+          "expected": "-12"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of p</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of q</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L01-V04",
+      "family_uid": "M4U-9231-RPE-V3-L01-F04",
+      "lesson": "coefficients",
+      "title": "Two unknown coefficients",
+      "collection": "variant",
+      "prompt_html": "<p>The roots of \\(2x^2+px+q=0\\) have sum \\(-3\\) and product \\(5\\). Find \\(p\\) and \\(q\\).</p>",
+      "answer_html": "<p>Value of p: \\(6\\)</p><p>Value of q: \\(10\\)</p>",
+      "solution_html": "<p>\\(-\\frac p2=-3\\) gives \\(p=6\\); \\(\\frac q2=5\\) gives \\(q=10\\).</p>",
+      "hint_html": "<p>Both root quantities require division by the leading coefficient.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "p",
+          "label": "Value of p",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "q",
+          "label": "Value of q",
+          "type": "number",
+          "expected": "10"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of p</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of q</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L01-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-P01",
+      "family_uid": "M4U-9231-RPE-V3-L02-F01",
+      "lesson": "cubic-quartic",
+      "title": "Three cubic quantities",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3+4x^2-2x-9=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find \\(\\alpha+\\beta+\\gamma\\), \\(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha\\) and \\(\\alpha\\beta\\gamma\\).</p>",
+      "answer_html": "<p>Sum of roots: \\(-4\\)</p><p>Sum of pair products: \\(-2\\)</p><p>Product of roots: \\(9\\)</p>",
+      "solution_html": "<p>The coefficients give \\(\\boxed{\\sum\\alpha =-4,\\ \\sum\\alpha\\beta =-2,\\ \\sum\\alpha\\beta\\gamma =9}\\).</p>",
+      "hint_html": "<p>For a cubic, the signs for sum, pair products and product alternate minus, plus, minus.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "-4"
+        },
+        {
+          "key": "pair_products",
+          "label": "Sum of pair products",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-V01",
+      "family_uid": "M4U-9231-RPE-V3-L02-F01",
+      "lesson": "cubic-quartic",
+      "title": "Three cubic quantities",
+      "collection": "variant",
+      "prompt_html": "<p>For the roots of \\(2 x^{3} - 3 x^{2} + 5 x - 7=0\\), find the sum of roots, pair-product sum and product of all three roots.</p>",
+      "answer_html": "<p>Sum of roots: \\(\\dfrac{3}{2}\\)</p><p>Sum of pair products: \\(\\dfrac{5}{2}\\)</p><p>Product of roots: \\(\\dfrac{7}{2}\\)</p>",
+      "solution_html": "<p>Compare the coefficients after division by the leading coefficient. The signs alternate: \\(-,+,-,+\\).</p>",
+      "hint_html": "<p>Insert zero coefficients for missing terms, then compare every root position.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "3/2"
+        },
+        {
+          "key": "pair_products",
+          "label": "Sum of pair products",
+          "type": "number",
+          "expected": "5/2"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "7/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-P02",
+      "family_uid": "M4U-9231-RPE-V3-L02-F02",
+      "lesson": "cubic-quartic",
+      "title": "Four quartic quantities",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(4x^4-3x^3+2x-5=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\). Find \\(\\sum\\alpha ,\\sum\\alpha\\beta ,\\sum\\alpha\\beta\\gamma ,\\sum\\alpha\\beta\\gamma\\delta\\).</p>",
+      "answer_html": "<p>Sum of roots: \\(\\dfrac{3}{4}\\)</p><p>Sum of pair products: \\(0\\)</p><p>Sum of triple products: \\(- \\dfrac{1}{2}\\)</p><p>Product of roots: \\(- \\dfrac{5}{4}\\)</p>",
+      "solution_html": "<p>\\(\\boxed{\\sum\\alpha =\\frac{3}{4},\\ \\sum\\alpha\\beta =0,\\ \\sum\\alpha\\beta\\gamma =-\\frac{1}{2},\\ \\sum\\alpha\\beta\\gamma\\delta =-\\frac{5}{4}}\\).</p>",
+      "hint_html": "<p>Insert the missing squared term with coefficient zero. There are six pair products and four triple products.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "3/4"
+        },
+        {
+          "key": "pair_products",
+          "label": "Sum of pair products",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "triple_products",
+          "label": "Sum of triple products",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-5/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of triple products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-V02",
+      "family_uid": "M4U-9231-RPE-V3-L02-F02",
+      "lesson": "cubic-quartic",
+      "title": "Four quartic quantities",
+      "collection": "variant",
+      "prompt_html": "<p>For the roots of \\(3 x^{4} + 2 x^{3} - x^{2} + 4 x + 2=0\\), find the sum of roots, pair-product sum, triple-product sum and product of all four roots.</p>",
+      "answer_html": "<p>Sum of roots: \\(- \\dfrac{2}{3}\\)</p><p>Sum of pair products: \\(- \\dfrac{1}{3}\\)</p><p>Sum of triple products: \\(- \\dfrac{4}{3}\\)</p><p>Product of roots: \\(\\dfrac{2}{3}\\)</p>",
+      "solution_html": "<p>Compare the coefficients after division by the leading coefficient. The signs alternate: \\(-,+,-,+\\).</p>",
+      "hint_html": "<p>Insert zero coefficients for missing terms, then compare every root position.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s1",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "-2/3"
+        },
+        {
+          "key": "pair_products",
+          "label": "Sum of pair products",
+          "type": "number",
+          "expected": "-1/3"
+        },
+        {
+          "key": "triple_products",
+          "label": "Sum of triple products",
+          "type": "number",
+          "expected": "-4/3"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "2/3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of triple products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-P03",
+      "family_uid": "M4U-9231-RPE-V3-L02-F03",
+      "lesson": "cubic-quartic",
+      "title": "Reconstruct a monic cubic",
+      "collection": "short",
+      "prompt_html": "<p>Find the monic cubic equation with \\(\\sum\\alpha =2\\), \\(\\sum\\alpha\\beta =-7\\), \\(\\sum\\alpha\\beta\\gamma =-3\\).</p>",
+      "answer_html": "<p>Complete monic equation in y: \\(y^{3} - 2 y^{2} - 7 y + 3=0\\)</p>",
+      "solution_html": "<p>Substitute into \\(x^3-S_1x^2+(\\sum\\alpha\\beta )x-\\alpha\\beta\\gamma=0\\): \\(\\boxed{x^3-2x^2-7x+3=0}\\).</p>",
+      "hint_html": "<p>Reconstruct all four cubic coefficients, including the sign of the root product.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete monic equation in y",
+          "type": "equation",
+          "expected": "y^3 - 2*y^2 - 7*y + 3",
+          "variables": [
+            "y"
+          ],
+          "form": "monic"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete monic equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-V03",
+      "family_uid": "M4U-9231-RPE-V3-L02-F03",
+      "lesson": "cubic-quartic",
+      "title": "Reconstruct a monic cubic",
+      "collection": "variant",
+      "prompt_html": "<p>Find a monic cubic with sum of roots \\(-1\\), pair-product sum \\(-5\\) and product \\(2\\).</p>",
+      "answer_html": "<p>Complete monic equation in y: \\(y^{3} + y^{2} - 5 y - 2=0\\)</p>",
+      "solution_html": "<p>Use \\(y^3-sy^2+py-r=0\\). Substitution gives \\(y^3+y^2-5y-2=0\\).</p>",
+      "hint_html": "<p>Use all three signs in the cubic coefficient pattern.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete monic equation in y",
+          "type": "equation",
+          "expected": "y^3 + y^2 - 5*y - 2",
+          "variables": [
+            "y"
+          ],
+          "form": "monic"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete monic equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-P04",
+      "family_uid": "M4U-9231-RPE-V3-L02-F04",
+      "lesson": "cubic-quartic",
+      "title": "Unknown cubic coefficients",
+      "collection": "short",
+      "prompt_html": "<p>The roots of \\(2x^3+px^2+qx+6=0\\) satisfy \\(\\sum\\alpha =3\\) and \\(\\sum\\alpha\\beta =-4\\). Find \\(p,q\\) and the product of the roots.</p>",
+      "answer_html": "<p>Value of p: \\(-6\\)</p><p>Value of q: \\(-8\\)</p><p>Product of roots: \\(-3\\)</p>",
+      "solution_html": "<p>\\(-\\frac{p}{2}=3\\), \\(\\frac{q}{2}=-4\\), \\(\\sum\\alpha\\beta\\gamma =-\\frac{6}{2}\\), so \\(\\boxed{p=-6,\\ q=-8,\\ \\sum\\alpha\\beta\\gamma =-3}\\).</p>",
+      "hint_html": "<p>Divide by the leading coefficient before comparing the two unknown coefficients.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "p",
+          "label": "Value of p",
+          "type": "number",
+          "expected": "-6"
+        },
+        {
+          "key": "q",
+          "label": "Value of q",
+          "type": "number",
+          "expected": "-8"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of p</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of q</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L02-V04",
+      "family_uid": "M4U-9231-RPE-V3-L02-F04",
+      "lesson": "cubic-quartic",
+      "title": "Unknown cubic coefficients",
+      "collection": "variant",
+      "prompt_html": "<p>The roots of \\(3x^3+px^2+qx-9=0\\) have sum \\(-2\\) and pair-product sum \\(4\\). Find \\(p,q\\) and their product.</p>",
+      "answer_html": "<p>Value of p: \\(6\\)</p><p>Value of q: \\(12\\)</p><p>Product of roots: \\(3\\)</p>",
+      "solution_html": "<p>\\(-\\frac p3=-2\\), \\(\\frac q3=4\\) and the root product is \\(-\\frac{-9}3\\). Thus \\(p=6,q=12\\), product \\(3\\).</p>",
+      "hint_html": "<p>The cubic product reverses the sign of the constant coefficient.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "p",
+          "label": "Value of p",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "q",
+          "label": "Value of q",
+          "type": "number",
+          "expected": "12"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of p</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Value of q</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L02-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-P01",
+      "family_uid": "M4U-9231-RPE-V3-L03-F01",
+      "lesson": "symmetric-sums",
+      "title": "Squares, reciprocals and reality",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(3x^2-2x+4=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find \\(\\alpha^2+\\beta^2\\) and \\(\\frac{1}{\\alpha}+\\frac{1}{\\beta}\\). Deduce whether both roots can be real.</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(- \\dfrac{20}{9}\\)</p><p>S-1 (sum of powers): \\(\\dfrac{1}{2}\\)</p><p>Can both roots be real?: No: the sum of their squares is negative.</p>",
+      "solution_html": "<p>\\(\\sum\\alpha =\\frac{2}{3},\\sum\\alpha\\beta =\\frac{4}{3}\\). Then \\(S_2=\\frac{4}{9}-\\frac{8}{3}=\\boxed{-\\frac{20}{9}}\\) and \\(S_{-1}=\\frac{S_1}{\\alpha\\beta}=\\boxed{\\frac{1}{2}}\\). Since squares of real numbers are non-negative, both roots cannot be real.</p>",
+      "hint_html": "<p>Calculate the square sum from the sum and product, then interpret its sign over the real numbers.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "-20/9"
+        },
+        {
+          "key": "sminus1",
+          "label": "S-1 (sum of powers)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "reality",
+          "label": "Can both roots be real?",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "<p>Yes</p>",
+            "B": "<p>No: the sum of their squares is negative.</p>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-1 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Can both roots be real?</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-V01",
+      "family_uid": "M4U-9231-RPE-V3-L03-F01",
+      "lesson": "symmetric-sums",
+      "title": "Squares, reciprocals and reality",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(2 x^{2} + 3 x + 4=0\\), find \\(S_{2},S_{-1}\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(- \\dfrac{7}{4}\\)</p><p>S-1 (sum of powers): \\(- \\dfrac{3}{4}\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=2,\\quad S_1=- \\dfrac{3}{2},\\quad \\sum\\alpha\\beta=2\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=- \\dfrac{7}{4}\\).</p><p>The non-zero constant term means reciprocal roots are defined. Their polynomial is \\(4 x^{2} + 3 x + 2=0\\).</p><p>\\(S_{-1}=- \\dfrac{3}{4},\\quad S_{-2}=S_{-1}^2-2(\\dfrac{1}{2})=- \\dfrac{7}{16}\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "-7/4"
+        },
+        {
+          "key": "sminus1",
+          "label": "S-1 (sum of powers)",
+          "type": "number",
+          "expected": "-3/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-1 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-P02",
+      "family_uid": "M4U-9231-RPE-V3-L03-F02",
+      "lesson": "symmetric-sums",
+      "title": "Reciprocal square sum",
+      "collection": "short",
+      "prompt_html": "<p>For \\(x^3+3x^2+2x-4=0\\), find \\(S_2,S_{-1},S_{-2}\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(5\\)</p><p>S-1 (sum of powers): \\(\\dfrac{1}{2}\\)</p><p>S-2 (sum of powers): \\(\\dfrac{7}{4}\\)</p>",
+      "solution_html": "<p>\\(\\sum\\alpha =-3,\\sum\\alpha\\beta =2,\\sum\\alpha\\beta\\gamma =4\\). Hence \\(S_2=9-4=\\boxed{5}\\), \\(S_{-1}=\\boxed{\\frac{1}{2}}\\) and \\(S_{-2}=(\\frac{1}{2})^2-2(-\\frac{3}{4})=\\boxed{\\frac{7}{4}}\\).</p>",
+      "hint_html": "<p>The reciprocal root sum is the pair-product sum divided by the product. Apply the square identity to the reciprocals.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "5"
+        },
+        {
+          "key": "sminus1",
+          "label": "S-1 (sum of powers)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "sminus2",
+          "label": "S-2 (sum of powers)",
+          "type": "number",
+          "expected": "7/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-1 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-2 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-V02",
+      "family_uid": "M4U-9231-RPE-V3-L03-F02",
+      "lesson": "symmetric-sums",
+      "title": "Reciprocal square sum",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(x^{3} - x^{2} + 3 x - 2=0\\), find \\(S_{2},S_{-1},S_{-2}\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(-5\\)</p><p>S-1 (sum of powers): \\(\\dfrac{3}{2}\\)</p><p>S-2 (sum of powers): \\(\\dfrac{5}{4}\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=3,\\quad S_1=1,\\quad \\sum\\alpha\\beta=3\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=-5\\).</p><p>The non-zero constant term means reciprocal roots are defined. Their polynomial is \\(2 x^{3} - 3 x^{2} + x - 1=0\\).</p><p>\\(S_{-1}=\\dfrac{3}{2},\\quad S_{-2}=S_{-1}^2-2(\\dfrac{1}{2})=\\dfrac{5}{4}\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "-5"
+        },
+        {
+          "key": "sminus1",
+          "label": "S-1 (sum of powers)",
+          "type": "number",
+          "expected": "3/2"
+        },
+        {
+          "key": "sminus2",
+          "label": "S-2 (sum of powers)",
+          "type": "number",
+          "expected": "5/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-1 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-2 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-P03",
+      "family_uid": "M4U-9231-RPE-V3-L03-F03",
+      "lesson": "symmetric-sums",
+      "title": "Sum of cubes",
+      "collection": "short",
+      "prompt_html": "<p>For \\(2x^3-x^2+3x+6=0\\), find \\(S_3\\).</p>",
+      "answer_html": "<p>S3 (sum of powers): \\(- \\dfrac{89}{8}\\)</p>",
+      "solution_html": "<p>\\(\\sum\\alpha =\\frac{1}{2},\\sum\\alpha\\beta =\\frac{3}{2},\\sum\\alpha\\beta\\gamma =-3\\). Then \\(S_3=\\frac{1}{8}-3(\\frac{1}{2})(\\frac{3}{2})+3(-3)=\\boxed{-\\frac{89}{8}}\\).</p>",
+      "hint_html": "<p>Expand the cube of the root sum and remove the mixed terms.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-89/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-V03",
+      "family_uid": "M4U-9231-RPE-V3-L03-F03",
+      "lesson": "symmetric-sums",
+      "title": "Sum of cubes",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(x^{3} + 2 x^{2} - x + 4=0\\), find \\(S_{3}\\).</p>",
+      "answer_html": "<p>S3 (sum of powers): \\(-26\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=3,\\quad S_1=-2,\\quad \\sum\\alpha\\beta=-1\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=6\\).</p><p>Multiply the root equation by a suitable power and sum: \\((1)S_{n+3}+(2)S_{n+2}+(-1)S_{n+1}+(4)S_n=0\\). The constant is included once per root.</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{3}=-26\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-26"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-P04",
+      "family_uid": "M4U-9231-RPE-V3-L03-F04",
+      "lesson": "symmetric-sums",
+      "title": "Less familiar symmetric sums",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3-3x^2-2x+7=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find</p><p>\\[\\text{(a) }(\\alpha\\beta)^2+(\\beta\\gamma)^2+(\\gamma\\alpha)^2,\\qquad\\text{(b) }\\alpha\\beta(\\alpha+\\beta)+\\beta\\gamma(\\beta+\\gamma)+\\gamma\\alpha(\\gamma+\\alpha).\\]</p>",
+      "answer_html": "<p>(a) Sum of squared pair products: \\(46\\)</p><p>(b) Sum of pair products times pair sums: \\(15\\)</p>",
+      "solution_html": "<p>\\(\\sum\\alpha =3,\\sum\\alpha\\beta =-2,\\sum\\alpha\\beta\\gamma =-7\\). (a) \\((-2)^2-2(3)(-7)=\\boxed{46}\\). (b) \\(3(-2)-3(-7)=\\boxed{15}\\).</p>",
+      "hint_html": "<p>Treat the pairwise products as three new numbers; expand their square sum and their product with the root sum.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "(a) Sum of squared pair products",
+          "type": "number",
+          "expected": "46"
+        },
+        {
+          "key": "b",
+          "label": "(b) Sum of pair products times pair sums",
+          "type": "number",
+          "expected": "15"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: (a) Sum of squared pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: (b) Sum of pair products times pair sums</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L03-V04",
+      "family_uid": "M4U-9231-RPE-V3-L03-F04",
+      "lesson": "symmetric-sums",
+      "title": "Less familiar symmetric sums",
+      "collection": "variant",
+      "prompt_html": "<p>For the roots of \\(x^3+2x^2+4x-3=0\\), find \\((\\alpha\\beta)^2+(\\beta\\gamma)^2+(\\gamma\\alpha)^2\\) and \\(\\alpha\\beta(\\alpha+\\beta)+\\beta\\gamma(\\beta+\\gamma)+\\gamma\\alpha(\\gamma+\\alpha)\\).</p>",
+      "answer_html": "<p>Sum of squared pair products: \\(28\\)</p><p>Mixed symmetric sum: \\(-17\\)</p>",
+      "solution_html": "<p>Here \\(S_1=-2\\), pair-product sum \\(4\\), product \\(3\\). The two expressions are \\(4^2-2(-2)(3)=28\\) and \\((-2)(4)-3(3)=-17\\).</p>",
+      "hint_html": "<p>Expand the square of the pair-product sum and the product of the root sum with that pair-product sum.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "Sum of squared pair products",
+          "type": "number",
+          "expected": "28"
+        },
+        {
+          "key": "b",
+          "label": "Mixed symmetric sum",
+          "type": "number",
+          "expected": "-17"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of squared pair products</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Mixed symmetric sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L03-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-P01",
+      "family_uid": "M4U-9231-RPE-V3-L04-F01",
+      "lesson": "power-sums",
+      "title": "Quadratic power recurrence",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^2-3x+5=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find \\(S_2,S_3,S_4\\) using a recurrence.</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(-1\\)</p><p>S3 (sum of powers): \\(-18\\)</p><p>S4 (sum of powers): \\(-49\\)</p>",
+      "solution_html": "<p>\\(S_1=3,S_0=2\\); use \\(S_{n+2}=3S_{n+1}-5S_n\\). Thus \\(S_2=9-10=-1\\), \\(S_3=-3-15=-18\\), \\(S_4=-54+5=-49\\).</p>",
+      "hint_html": "<p>Use S0 = 2; sum the quadratic root equation before moving to the next power.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-18"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "-49"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-V01",
+      "family_uid": "M4U-9231-RPE-V3-L04-F01",
+      "lesson": "power-sums",
+      "title": "Quadratic power recurrence",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(x^{2} - 2 x + 3=0\\), find \\(S_{2},S_{3},S_{4}\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(-2\\)</p><p>S3 (sum of powers): \\(-10\\)</p><p>S4 (sum of powers): \\(-14\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=2,\\quad S_1=2,\\quad \\sum\\alpha\\beta=3\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=-2\\).</p><p>Multiply the root equation by a suitable power and sum: \\((1)S_{n+2}+(-2)S_{n+1}+(3)S_n=0\\). The constant is included once per root.</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{3}=-10\\).</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{4}=-14\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-10"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "-14"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-P02",
+      "family_uid": "M4U-9231-RPE-V3-L04-F02",
+      "lesson": "power-sums",
+      "title": "Cubic power recurrence",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3-2x+4=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find \\(S_2,S_3,S_4,S_5\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(4\\)</p><p>S3 (sum of powers): \\(-12\\)</p><p>S4 (sum of powers): \\(8\\)</p><p>S5 (sum of powers): \\(-40\\)</p>",
+      "solution_html": "<p>\\(S_1=0,S_2=4\\); use \\(S_{n+3}=2S_{n+1}-4S_n\\). Thus \\(\\boxed{S_2=4,\\ S_3=-12,\\ S_4=8,\\ S_5=-40}\\).</p>",
+      "hint_html": "<p>Use S0 = 3 and sum the cubic root equation in increasing powers.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-12"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "8"
+        },
+        {
+          "key": "s5",
+          "label": "S5 (sum of powers)",
+          "type": "number",
+          "expected": "-40"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S5 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-V02",
+      "family_uid": "M4U-9231-RPE-V3-L04-F02",
+      "lesson": "power-sums",
+      "title": "Cubic power recurrence",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(x^{3} - 3 x + 2=0\\), find \\(S_{2},S_{3},S_{4},S_{5}\\).</p>",
+      "answer_html": "<p>S2 (sum of powers): \\(6\\)</p><p>S3 (sum of powers): \\(-6\\)</p><p>S4 (sum of powers): \\(18\\)</p><p>S5 (sum of powers): \\(-30\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=3,\\quad S_1=0,\\quad \\sum\\alpha\\beta=-3\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=6\\).</p><p>Multiply the root equation by a suitable power and sum: \\((1)S_{n+3}+(0)S_{n+2}+(-3)S_{n+1}+(2)S_n=0\\). The constant is included once per root.</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{3}=-6\\).</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{4}=18\\).</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{5}=-30\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "S2 (sum of powers)",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-6"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "18"
+        },
+        {
+          "key": "s5",
+          "label": "S5 (sum of powers)",
+          "type": "number",
+          "expected": "-30"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S2 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S5 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-P03",
+      "family_uid": "M4U-9231-RPE-V3-L04-F03",
+      "lesson": "power-sums",
+      "title": "Negative powers and a recurrence",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(2x^3+3x^2-x-4=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Show that \\(2S_{n+3}+3S_{n+2}-S_{n+1}-4S_n=0\\), and hence find \\(S_{-2}\\).</p><p>Show the method on paper. The check confirms the listed results, not the written proof.</p>",
+      "answer_html": "<p>Recurrence (result only): \\(2S_{n+3}+3S_{n+2}-S_{n+1}-4S_n=0\\)</p><p>S-2 (sum of powers): \\(\\dfrac{25}{16}\\)</p>",
+      "solution_html": "<p>Multiply by \\(x^n\\) and sum to obtain \\(2S_{n+3}+3S_{n+2}-S_{n+1}-4S_n=0\\). With \\(n=-2\\), \\(S_1=-\\frac{3}{2}\\), \\(S_{-1}=-\\frac{1}{4}\\) and \\(S_0=3\\), we get \\(-3+9+\\frac{1}{4}-4S_{-2}=0\\). Hence \\(\\boxed{S_{-2}=\\frac{25}{16}}\\).</p>",
+      "hint_html": "<p>Multiply by x to a general power and sum; for a negative index first check the constant term.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "recurrence",
+          "label": "Recurrence (result only)",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "<p>\\(2S_{n+3}+3S_{n+2}-S_{n+1}-4S_n=0\\)</p>",
+            "B": "<p>\\(2S_{n+3}+3S_{n+2}-S_{n+1}-4=0\\)</p>",
+            "C": "<p>\\(S_{n+3}+3S_{n+2}-S_{n+1}-4S_n=0\\)</p>"
+          }
+        },
+        {
+          "key": "sminus2",
+          "label": "S-2 (sum of powers)",
+          "type": "number",
+          "expected": "25/16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Recurrence (result only)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-2 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-V03",
+      "family_uid": "M4U-9231-RPE-V3-L04-F03",
+      "lesson": "power-sums",
+      "title": "Negative powers and a recurrence",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(3 x^{3} - 2 x^{2} + x + 5=0\\), find \\(S_{-2}\\).</p>",
+      "answer_html": "<p>S-2 (sum of powers): \\(\\dfrac{21}{25}\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=3,\\quad S_1=\\dfrac{2}{3},\\quad \\sum\\alpha\\beta=\\dfrac{1}{3}\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=- \\dfrac{2}{9}\\).</p><p>The non-zero constant term means reciprocal roots are defined. Their polynomial is \\(5 x^{3} + x^{2} - 2 x + 3=0\\).</p><p>\\(S_{-1}=- \\dfrac{1}{5},\\quad S_{-2}=S_{-1}^2-2(- \\dfrac{2}{5})=\\dfrac{21}{25}\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sminus2",
+          "label": "S-2 (sum of powers)",
+          "type": "number",
+          "expected": "21/25"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S-2 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-P04",
+      "family_uid": "M4U-9231-RPE-V3-L04-F04",
+      "lesson": "power-sums",
+      "title": "Quartic power sums",
+      "collection": "short",
+      "prompt_html": "<p>For \\(x^4+2x^3-x^2+3x+5=0\\), find \\(S_3\\) and \\(S_4\\) using a recurrence or otherwise.</p>",
+      "answer_html": "<p>S3 (sum of powers): \\(-23\\)</p><p>S4 (sum of powers): \\(38\\)</p>",
+      "solution_html": "<p>\\(S_1=-2,S_2=6,S_{-1}=-\\frac{3}{5}\\). Divide by \\(x\\) and sum: \\(S_3+2S_2-S_1+12+5S_{-1}=0\\), giving \\(S_3=-23\\). Then \\(S_4+2S_3-S_2+3S_1+20=0\\), giving \\(\\boxed{S_4=38}\\).</p>",
+      "hint_html": "<p>Find the initial root sums and count each constant once for all four root positions.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "-23"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "38"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L04-V04",
+      "family_uid": "M4U-9231-RPE-V3-L04-F04",
+      "lesson": "power-sums",
+      "title": "Quartic power sums",
+      "collection": "variant",
+      "prompt_html": "<p>For all roots of \\(x^{4} - x^{3} + 2 x^{2} - 3 x + 4=0\\), find \\(S_{3},S_{4}\\).</p>",
+      "answer_html": "<p>S3 (sum of powers): \\(4\\)</p><p>S4 (sum of powers): \\(-3\\)</p>",
+      "solution_html": "<p>Read the coefficients first: \\(S_0=4,\\quad S_1=1,\\quad \\sum\\alpha\\beta=2\\).</p><p>\\(S_2=S_1^2-2\\sum\\alpha\\beta=-3\\).</p><p>Multiply the root equation by a suitable power and sum: \\((1)S_{n+4}+(-1)S_{n+3}+(2)S_{n+2}+(-3)S_{n+1}+(4)S_n=0\\). The constant is included once per root.</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{3}=4\\).</p><p>Use the already calculated sums in the recurrence to obtain \\(S_{4}=-3\\).</p>",
+      "hint_html": "<p>Write the initial sums first. Count the constant term once for each root.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s3",
+          "label": "S3 (sum of powers)",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "-3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S3 (sum of powers)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L04-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-P01",
+      "family_uid": "M4U-9231-RPE-V3-L05-F01",
+      "lesson": "transformations",
+      "title": "Scale both roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^2+4x-7=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation with roots \\(2\\alpha,2\\beta\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{2} + 8 y - 28=0\\)</p>",
+      "solution_html": "<p>\\(x=\\frac{y}{2}\\). Multiply by 4: \\(y^2+8y-28=0\\).</p>",
+      "hint_html": "<p>Write y = 2x, then express x in terms of y before substituting.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^2 + 8*y - 28",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-V01",
+      "family_uid": "M4U-9231-RPE-V3-L05-F01",
+      "lesson": "transformations",
+      "title": "Scale both roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{2} - x - 3=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(3 x\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(2 y^{2} - 3 y - 27=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=3 x\\ \\Longrightarrow\\ x=\\dfrac{y}{3}\\).</p><p>Substitute into the old equation: \\(\\dfrac{2 y^{2}}{9} - \\dfrac{y}{3} - 3=0\\).</p><p>Clear the constant or variable denominator to obtain \\(2 y^{2} - 3 y - 27=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(2 y^{2} - 3 y - 27=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "2*y^2 - 3*y - 27",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-P02",
+      "family_uid": "M4U-9231-RPE-V3-L05-F02",
+      "lesson": "transformations",
+      "title": "Translate both roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(3x^2-x+5=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation with roots \\(\\alpha-2,\\beta-2\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(3 y^{2} + 11 y + 15=0\\)</p>",
+      "solution_html": "<p>\\(x=y+2\\). Expand \\(3(y+2)^2-(y+2)+5=0\\) to give \\(\\boxed{3y^2+11y+15=0}\\).</p>",
+      "hint_html": "<p>A decrease in the roots requires the opposite shift inside the old equation.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "3*y^2 + 11*y + 15",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-V02",
+      "family_uid": "M4U-9231-RPE-V3-L05-F02",
+      "lesson": "transformations",
+      "title": "Translate both roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{2} + 2 x + 4=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(x + 1\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{2} + 3=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=x + 1\\ \\Longrightarrow\\ x=y - 1\\).</p><p>Substitute into the old equation: \\(2 y + \\left(y - 1\\right)^{2} + 2=0\\).</p><p>Clear the constant or variable denominator to obtain \\(y^{2} + 3=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(y^{2} + 3=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^2 + 3",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-P03",
+      "family_uid": "M4U-9231-RPE-V3-L05-F03",
+      "lesson": "transformations",
+      "title": "Reflect three roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3+3x^2-4x+2=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation with roots \\(1-\\alpha,1-\\beta,1-\\gamma\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} - 6 y^{2} + 5 y - 2=0\\)</p>",
+      "solution_html": "<p>\\(x=1-y\\). Substitute \\((1-y)^3+3(1-y)^2-4(1-y)+2=0\\). Expand and multiply by \\(-1\\): \\(\\boxed{y^3-6y^2+5y-2=0}\\).</p>",
+      "hint_html": "<p>Use y = 1 - x, and check the sign of the leading cubic term after expansion.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 - 6*y^2 + 5*y - 2",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-V03",
+      "family_uid": "M4U-9231-RPE-V3-L05-F03",
+      "lesson": "transformations",
+      "title": "Reflect three roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{3} - x^{2} + 3 x + 1=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(2 - x\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(2 y^{3} - 11 y^{2} + 23 y - 19=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=2 - x\\ \\Longrightarrow\\ x=2 - y\\).</p><p>Substitute into the old equation: \\(- 3 y + 2 \\left(2 - y\\right)^{3} - \\left(2 - y\\right)^{2} + 7=0\\).</p><p>Clear the constant or variable denominator to obtain \\(- 2 y^{3} + 11 y^{2} - 23 y + 19=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(2 y^{3} - 11 y^{2} + 23 y - 19=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "2*y^3 - 11*y^2 + 23*y - 19",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-P04",
+      "family_uid": "M4U-9231-RPE-V3-L05-F04",
+      "lesson": "transformations",
+      "title": "Combine scaling and translation",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(2x^3-x^2+3x-5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation with roots \\(2\\alpha+1,2\\beta+1,2\\gamma+1\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} - 4 y^{2} + 11 y - 28=0\\)</p>",
+      "solution_html": "<p>\\(x=\\frac{y-1}{2}\\). Multiply by 8:</p><p>\\[2(y-1)^3-2(y-1)^2+12(y-1)-40=0.\\]</p><p>Expand and divide by 2 to obtain \\(\\boxed{y^3-4y^2+11y-28=0}\\).</p>",
+      "hint_html": "<p>Rearrange the scale-and-shift rule first; clear all constant denominators together.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 - 4*y^2 + 11*y - 28",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L05-V04",
+      "family_uid": "M4U-9231-RPE-V3-L05-F04",
+      "lesson": "transformations",
+      "title": "Combine scaling and translation",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{3} + x^{2} - 2 x + 4=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(3 x - 2\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} + 9 y^{2} + 6 y + 92=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=3 x - 2\\ \\Longrightarrow\\ x=\\dfrac{y}{3} + \\dfrac{2}{3}\\).</p><p>Substitute into the old equation: \\(- \\dfrac{2 y}{3} + \\left(\\dfrac{y}{3} + \\dfrac{2}{3}\\right)^{3} + \\left(\\dfrac{y}{3} + \\dfrac{2}{3}\\right)^{2} + \\dfrac{8}{3}=0\\).</p><p>Clear the constant or variable denominator to obtain \\(y^{3} + 9 y^{2} + 6 y + 92=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(y^{3} + 9 y^{2} + 6 y + 92=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 + 9*y^2 + 6*y + 92",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L05-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-P01",
+      "family_uid": "M4U-9231-RPE-V3-L06-F01",
+      "lesson": "fractional-transformations",
+      "title": "Reciprocals of two roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(3x^2-5x-2=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation with roots \\(\\dfrac{1}{\\alpha},\\dfrac{1}{\\beta}\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(2 y^{2} + 5 y - 3=0\\)</p>",
+      "solution_html": "<p>Set \\(x=\\frac{1}{y}\\), multiply by \\(y^2\\) and change sign: \\(\\boxed{2y^2+5y-3=0}\\).</p>",
+      "hint_html": "<p>The constant is non-zero. Reverse all three coefficients, then choose a positive leading coefficient.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "2*y^2 + 5*y - 3",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-V01",
+      "family_uid": "M4U-9231-RPE-V3-L06-F01",
+      "lesson": "fractional-transformations",
+      "title": "Reciprocals of two roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{2} + 3 x - 4=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(\\dfrac{1}{x}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(4 y^{2} - 3 y - 2=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=\\dfrac{1}{x}\\ \\Longrightarrow\\ x=\\dfrac{1}{y}\\).</p><p>The excluded old value is \\(x=0\\). The polynomial there is \\(-4\\ne0\\), so the transformation is defined for every old root.</p><p>Substitute into the old equation: \\(-4 + \\dfrac{3}{y} + \\dfrac{2}{y^{2}}=0\\).</p><p>Clear the constant or variable denominator to obtain \\(- 4 y^{2} + 3 y + 2=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(4 y^{2} - 3 y - 2=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "4*y^2 - 3*y - 2",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-P02",
+      "family_uid": "M4U-9231-RPE-V3-L06-F02",
+      "lesson": "fractional-transformations",
+      "title": "Reciprocals of four roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^4+2x^3-x^2+4x-3=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\). Find the quartic equation with roots \\(\\dfrac{1}{\\alpha},\\dfrac{1}{\\beta},\\dfrac{1}{\\gamma},\\dfrac{1}{\\delta}\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(3 y^{4} - 4 y^{3} + y^{2} - 2 y - 1=0\\)</p>",
+      "solution_html": "<p>Set \\(x=\\frac{1}{y}\\), multiply by \\(y^4\\) and change sign: \\(\\boxed{3y^4-4y^3+y^2-2y-1=0}\\).</p>",
+      "hint_html": "<p>Reverse all five coefficients, retaining the zero or missing terms.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "3*y^4 - 4*y^3 + y^2 - 2*y - 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-V02",
+      "family_uid": "M4U-9231-RPE-V3-L06-F02",
+      "lesson": "fractional-transformations",
+      "title": "Reciprocals of four roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{4} - x^{3} + 3 x^{2} - x + 5=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(\\dfrac{1}{x}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(5 y^{4} - y^{3} + 3 y^{2} - y + 2=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=\\dfrac{1}{x}\\ \\Longrightarrow\\ x=\\dfrac{1}{y}\\).</p><p>The excluded old value is \\(x=0\\). The polynomial there is \\(5\\ne0\\), so the transformation is defined for every old root.</p><p>Substitute into the old equation: \\(5 - \\dfrac{1}{y} + \\dfrac{3}{y^{2}} - \\dfrac{1}{y^{3}} + \\dfrac{2}{y^{4}}=0\\).</p><p>Clear the constant or variable denominator to obtain \\(5 y^{4} - y^{3} + 3 y^{2} - y + 2=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(5 y^{4} - y^{3} + 3 y^{2} - y + 2=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "5*y^4 - y^3 + 3*y^2 - y + 2",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-P03",
+      "family_uid": "M4U-9231-RPE-V3-L06-F03",
+      "lesson": "fractional-transformations",
+      "title": "Shift then invert",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3+x^2-4x+6=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation with roots \\(\\frac{1}{\\alpha+2},\\frac{1}{\\beta+2},\\frac{1}{\\gamma+2}\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(10 y^{3} + 4 y^{2} - 5 y + 1=0\\)</p>",
+      "solution_html": "<p>Set \\(x=\\frac{1-2y}{y}\\). After multiplication by \\(y^3\\), \\((1-2y)^3+y(1-2y)^2-4y^2(1-2y)+6y^3=0\\). Thus \\(\\boxed{10y^3+4y^2-5y+1=0}\\).</p>",
+      "hint_html": "<p>Set y = 1/(x+2), rearrange for x and check the old polynomial at -2.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "10*y^3 + 4*y^2 - 5*y + 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-V03",
+      "family_uid": "M4U-9231-RPE-V3-L06-F03",
+      "lesson": "fractional-transformations",
+      "title": "Shift then invert",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{3} - 2 x^{2} + x + 5=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(\\dfrac{1}{x - 1}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(5 y^{3} + y + 1=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=\\dfrac{1}{x - 1}\\ \\Longrightarrow\\ x=\\dfrac{y + 1}{y}\\).</p><p>The excluded old value is \\(x=1\\). The polynomial there is \\(5\\ne0\\), so the transformation is defined for every old root.</p><p>Substitute into the old equation: \\(5 + \\dfrac{y + 1}{y} - \\dfrac{2 \\left(y + 1\\right)^{2}}{y^{2}} + \\dfrac{\\left(y + 1\\right)^{3}}{y^{3}}=0\\).</p><p>Clear the constant or variable denominator to obtain \\(5 y^{3} + y + 1=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(5 y^{3} + y + 1=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "5*y^3 + y + 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-P04",
+      "family_uid": "M4U-9231-RPE-V3-L06-F04",
+      "lesson": "fractional-transformations",
+      "title": "A root in numerator and denominator",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(2x^2+x+4=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation with roots \\(\\frac{\\alpha-1}{\\alpha}\\) and \\(\\frac{\\beta-1}{\\beta}\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(4 y^{2} - 9 y + 7=0\\)</p>",
+      "solution_html": "<p>From \\(y=1-\\frac{1}{x}\\), use \\(x=\\frac{1}{1-y}\\). Then \\(2+(1-y)+4(1-y)^2=0\\), giving \\(\\boxed{4y^2-9y+7=0}\\).</p>",
+      "hint_html": "<p>Rewrite the new root as 1 - 1/x before rearranging for x.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "4*y^2 - 9*y + 7",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L06-V04",
+      "family_uid": "M4U-9231-RPE-V3-L06-F04",
+      "lesson": "fractional-transformations",
+      "title": "A root in numerator and denominator",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(3 x^{2} - 2 x + 5=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(\\dfrac{x + 2}{x}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(5 y^{2} - 14 y + 21=0\\)</p>",
+      "solution_html": "<p>Define the new root, then work backwards: \\(y=\\dfrac{x + 2}{x}\\ \\Longrightarrow\\ x=\\dfrac{2}{y - 1}\\).</p><p>The excluded old value is \\(x=0\\). The polynomial there is \\(5\\ne0\\), so the transformation is defined for every old root.</p><p>Substitute into the old equation: \\(5 - \\dfrac{4}{y - 1} + \\dfrac{12}{\\left(y - 1\\right)^{2}}=0\\).</p><p>Clear the constant or variable denominator to obtain \\(5 y^{2} - 14 y + 21=0\\).</p><p>Divide by the common non-zero coefficient and choose a positive leading coefficient: \\(5 y^{2} - 14 y + 21=0\\).</p>",
+      "hint_html": "<p>Write the new root as y, rearrange for the old root and check excluded denominators.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "5*y^2 - 14*y + 21",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L06-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-P01",
+      "family_uid": "M4U-9231-RPE-V3-L07-F01",
+      "lesson": "powers-transformations",
+      "title": "Squared quadratic roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^2-3x+7=0\\) has roots \\(\\alpha\\) and \\(\\beta\\). Find the quadratic equation whose roots are \\(\\alpha^2,\\beta^2\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{2} + 5 y + 49=0\\)</p>",
+      "solution_html": "<p>The original sum is 3 and product is 7. For the new roots the sum is \\(3^2-2(7)=-5\\) and product \\(7^2=49\\). Thus \\(\\boxed{y^2+5y+49=0}\\).</p>",
+      "hint_html": "<p>Find the sum and product of the squared roots from the original two root quantities.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^2 + 5*y + 49",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-V01",
+      "family_uid": "M4U-9231-RPE-V3-L07-F01",
+      "lesson": "powers-transformations",
+      "title": "Squared quadratic roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{2} + 2 x + 3=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(x^{2}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{2} + 2 y + 9=0\\)</p>",
+      "solution_html": "<p>Separate even and odd powers: \\(x^{2} + 3+x(2)=0\\).</p><p>Move the even part to the other side, then square without dividing by either polynomial. With \\(y=x^2\\),</p><p>\\(y(2)^2=(y + 3)^2\\).</p><p>Expand and collect powers of \\(y\\): \\(y^{2} + 2 y + 9=0\\). Every root occurrence is retained.</p>",
+      "hint_html": "<p>Keep both root branches and their multiplicities; do not divide by a possibly zero factor.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^2 + 2*y + 9",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-P02",
+      "family_uid": "M4U-9231-RPE-V3-L07-F02",
+      "lesson": "powers-transformations",
+      "title": "Squared cubic roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3-2x^2+3x+5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\alpha^2,\\beta^2,\\gamma^2\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} + 2 y^{2} + 29 y - 25=0\\)</p>",
+      "solution_html": "<p>\\(x(x^2+3)=2x^2-5\\). Square and set \\(y=x^2\\): \\(y(y+3)^2=(2y-5)^2\\), hence \\(\\boxed{y^3+2y^2+29y-25=0}\\).</p>",
+      "hint_html": "<p>Separate the even powers from x times the odd-power polynomial, then square without dividing.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 + 2*y^2 + 29*y - 25",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-V02",
+      "family_uid": "M4U-9231-RPE-V3-L07-F02",
+      "lesson": "powers-transformations",
+      "title": "Squared cubic roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(2 x^{3} + x^{2} - 3 x + 4=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(x^{2}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(4 y^{3} - 13 y^{2} + y - 16=0\\)</p>",
+      "solution_html": "<p>Separate even and odd powers: \\(x^{2} + 4+x(2 x^{2} - 3)=0\\).</p><p>Move the even part to the other side, then square without dividing by either polynomial. With \\(y=x^2\\),</p><p>\\(y(2 y - 3)^2=(y + 4)^2\\).</p><p>Expand and collect powers of \\(y\\): \\(4 y^{3} - 13 y^{2} + y - 16=0\\). Every root occurrence is retained.</p>",
+      "hint_html": "<p>Keep both root branches and their multiplicities; do not divide by a possibly zero factor.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "4*y^3 - 13*y^2 + y - 16",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-P03",
+      "family_uid": "M4U-9231-RPE-V3-L07-F03",
+      "lesson": "powers-transformations",
+      "title": "Squared quartic roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^4+x^3-2x^2+3x+4=0\\) has roots \\(\\alpha,\\beta,\\gamma,\\delta\\). Find the quartic equation whose roots are \\(\\alpha^2,\\beta^2,\\gamma^2,\\delta^2\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{4} - 5 y^{3} + 6 y^{2} - 25 y + 16=0\\)</p>",
+      "solution_html": "<p>\\(x^4-2x^2+4=-x(x^2+3)\\). Square and substitute: \\((y^2-2y+4)^2=y(y+3)^2\\). Expand to obtain \\(\\boxed{y^4-5y^3+6y^2-25y+16=0}\\).</p>",
+      "hint_html": "<p>Group both even terms together and both odd terms together before squaring.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^4 - 5*y^3 + 6*y^2 - 25*y + 16",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-V03",
+      "family_uid": "M4U-9231-RPE-V3-L07-F03",
+      "lesson": "powers-transformations",
+      "title": "Squared quartic roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{4} - 2 x^{3} + x^{2} + 2 x + 3=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(x^{2}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{4} - 2 y^{3} + 15 y^{2} + 2 y + 9=0\\)</p>",
+      "solution_html": "<p>Separate even and odd powers: \\(x^{4} + x^{2} + 3+x(2 - 2 x^{2})=0\\).</p><p>Move the even part to the other side, then square without dividing by either polynomial. With \\(y=x^2\\),</p><p>\\(y(2 - 2 y)^2=(y^{2} + y + 3)^2\\).</p><p>Expand and collect powers of \\(y\\): \\(y^{4} - 2 y^{3} + 15 y^{2} + 2 y + 9=0\\). Every root occurrence is retained.</p>",
+      "hint_html": "<p>Keep both root branches and their multiplicities; do not divide by a possibly zero factor.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^4 - 2*y^3 + 15*y^2 + 2*y + 9",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-P04",
+      "family_uid": "M4U-9231-RPE-V3-L07-F04",
+      "lesson": "powers-transformations",
+      "title": "Cubed roots",
+      "collection": "short",
+      "prompt_html": "<p>The equation \\(x^3+2x-5=0\\) has roots \\(\\alpha,\\beta,\\gamma\\). Find the cubic equation whose roots are \\(\\alpha^3,\\beta^3,\\gamma^3\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} - 15 y^{2} + 83 y - 125=0\\)</p>",
+      "solution_html": "<p>\\(x^3-5=-2x\\). Cube and set \\(y=x^3\\): \\((y-5)^3=-8y\\), giving \\(\\boxed{y^3-15y^2+83y-125=0}\\).</p>",
+      "hint_html": "<p>Isolate x cubed and cube the rearrangement so every exponent becomes a multiple of three.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 - 15*y^2 + 83*y - 125",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L07-V04",
+      "family_uid": "M4U-9231-RPE-V3-L07-F04",
+      "lesson": "powers-transformations",
+      "title": "Cubed roots",
+      "collection": "variant",
+      "prompt_html": "<p>The equation \\(x^{3} - 3 x + 1=0\\) has roots counted with multiplicity. Find an equation whose roots are \\(x^{3}\\) evaluated at each old root.</p>",
+      "answer_html": "<p>Complete equation in y: \\(y^{3} + 3 y^{2} - 24 y + 1=0\\)</p>",
+      "solution_html": "<p>Rearrange \\(x^3+1=3x\\). Cube to obtain \\((x^3+1)^3=27x^3\\). Let \\(y=x^3\\), so \\((y+1)^3=27y\\). Expanding gives \\(y^3+3y^2-24y+1=0\\).</p>",
+      "hint_html": "<p>Keep both root branches and their multiplicities; do not divide by a possibly zero factor.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "y^3 + 3*y^2 - 24*y + 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L07-V04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-P01",
+      "family_uid": "M4U-9231-RPE-V3-L08-F01",
+      "lesson": "mixed",
+      "title": "Pairwise sums and products",
+      "collection": "short",
+      "prompt_html": "<p>For the roots of \\(x^{3} - 2 x^{2} + 3 x - 4=0\\), find the sum of \\(\\alpha+\\beta,\\beta+\\gamma,\\gamma+\\alpha\\) and the product of \\(\\alpha\\beta,\\beta\\gamma,\\gamma\\alpha\\).</p>",
+      "answer_html": "<p>Sum of the three pairwise sums: \\(4\\)</p><p>Product of the three pairwise products: \\(16\\)</p>",
+      "solution_html": "<p>Each old root occurs in two pairwise sums, so their sum is \\(2S_1\\). The product of the three pairwise products is \\((\\alpha\\beta\\gamma)^2\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "pair_sum",
+          "label": "Sum of the three pairwise sums",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "pair_product",
+          "label": "Product of the three pairwise products",
+          "type": "number",
+          "expected": "16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of the three pairwise sums</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of the three pairwise products</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-P01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-V01",
+      "family_uid": "M4U-9231-RPE-V3-L08-F01",
+      "lesson": "mixed",
+      "title": "Pairwise sums and products",
+      "collection": "variant",
+      "prompt_html": "<p>For the roots of \\(x^{3} - 2 x^{2} + 3 x - 3=0\\), find the sum of \\(\\alpha+\\beta,\\beta+\\gamma,\\gamma+\\alpha\\) and the product of \\(\\alpha\\beta,\\beta\\gamma,\\gamma\\alpha\\).</p>",
+      "answer_html": "<p>Sum of the three pairwise sums: \\(4\\)</p><p>Product of the three pairwise products: \\(9\\)</p>",
+      "solution_html": "<p>Each old root occurs in two pairwise sums, so their sum is \\(2S_1\\). The product of the three pairwise products is \\((\\alpha\\beta\\gamma)^2\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "pair_sum",
+          "label": "Sum of the three pairwise sums",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "pair_product",
+          "label": "Product of the three pairwise products",
+          "type": "number",
+          "expected": "9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of the three pairwise sums</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Product of the three pairwise products</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-V01"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-P02",
+      "family_uid": "M4U-9231-RPE-V3-L08-F02",
+      "lesson": "mixed",
+      "title": "Shifted reciprocal equation",
+      "collection": "short",
+      "prompt_html": "<p>Find the equation with roots \\(rac1{r+1}\\), where \\(r\\) runs over the roots of \\(x^{3} + x^{2} - 2 x + 3=0\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(5 y^{3} - y^{2} - 2 y + 1=0\\)</p>",
+      "solution_html": "<p>Check the old polynomial at \\(-1\\), then substitute \\(x=\\frac{1-y}{y}\\), clear denominators and expand: \\(5 y^{3} - y^{2} - 2 y + 1=0\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "5*y^3 - y^2 - 2*y + 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-P02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-V02",
+      "family_uid": "M4U-9231-RPE-V3-L08-F02",
+      "lesson": "mixed",
+      "title": "Shifted reciprocal equation",
+      "collection": "variant",
+      "prompt_html": "<p>Find the equation with roots \\(rac1{r+1}\\), where \\(r\\) runs over the roots of \\(x^{3} + x^{2} - 2 x + 4=0\\).</p>",
+      "answer_html": "<p>Complete equation in y: \\(6 y^{3} - y^{2} - 2 y + 1=0\\)</p>",
+      "solution_html": "<p>Check the old polynomial at \\(-1\\), then substitute \\(x=\\frac{1-y}{y}\\), clear denominators and expand: \\(6 y^{3} - y^{2} - 2 y + 1=0\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "equation",
+          "label": "Complete equation in y",
+          "type": "equation",
+          "expected": "6*y^3 - y^2 - 2*y + 1",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Complete equation in y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-V02"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-P03",
+      "family_uid": "M4U-9231-RPE-V3-L08-F03",
+      "lesson": "mixed",
+      "title": "Higher-power review",
+      "collection": "short",
+      "prompt_html": "<p>For the roots of \\(x^{3} - 3 x^{2} + x - 2=0\\), find \\(S_4\\).</p>",
+      "answer_html": "<p>S4 (sum of powers): \\(71\\)</p>",
+      "solution_html": "<p>Start with \\(S_0=3\\), \\(S_1=3\\), \\(S_2=7\\). The root equation then gives \\(S_3=24\\) and \\(S_4=71\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "71"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-P03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-V03",
+      "family_uid": "M4U-9231-RPE-V3-L08-F03",
+      "lesson": "mixed",
+      "title": "Higher-power review",
+      "collection": "variant",
+      "prompt_html": "<p>For the roots of \\(x^{3} - 3 x^{2} + x - 1=0\\), find \\(S_4\\).</p>",
+      "answer_html": "<p>S4 (sum of powers): \\(59\\)</p>",
+      "solution_html": "<p>Start with \\(S_0=3\\), \\(S_1=3\\), \\(S_2=7\\). The root equation then gives \\(S_3=21\\) and \\(S_4=59\\).</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s4",
+          "label": "S4 (sum of powers)",
+          "type": "number",
+          "expected": "59"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: S4 (sum of powers)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-V03"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-P04",
+      "family_uid": "M4U-9231-RPE-V3-L08-F04",
+      "lesson": "mixed",
+      "title": "Use a square sum to test reality",
+      "collection": "short",
+      "prompt_html": "<p>For the two roots of \\(x^{2} + 2 x + 3=0\\), calculate \\(S_2\\) and select the valid conclusion.</p>",
+      "answer_html": "<p>Sum of squares of roots: \\(-2\\)</p><p>What does the sign prove?: A negative sum of squares proves not all roots are real.</p>",
+      "solution_html": "<p>\\(S_2=S_1^2-2\\alpha\\beta\\). A negative value is impossible for two real roots; this does not require either root to be calculated.</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "Sum of squares of roots",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "reason",
+          "label": "What does the sign prove?",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "<p>A non-negative sum of squares proves all roots are real.</p>",
+            "B": "<p>A negative sum of squares proves not all roots are real.</p>",
+            "C": "<p>The sum of squares of any complex numbers must be positive.</p>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of squares of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: What does the sign prove?</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-P04"
+    },
+    {
+      "id": "M4U-9231-RPE-V3-L08-V04",
+      "family_uid": "M4U-9231-RPE-V3-L08-F04",
+      "lesson": "mixed",
+      "title": "Use a square sum to test reality",
+      "collection": "variant",
+      "prompt_html": "<p>For the two roots of \\(x^{2} + 2 x + 5=0\\), calculate \\(S_2\\) and select the valid conclusion.</p>",
+      "answer_html": "<p>Sum of squares of roots: \\(-6\\)</p><p>What does the sign prove?: A negative sum of squares proves not all roots are real.</p>",
+      "solution_html": "<p>\\(S_2=S_1^2-2\\alpha\\beta\\). A negative value is impossible for two real roots; this does not require either root to be calculated.</p>",
+      "hint_html": "<p>Choose the coefficient identity before calculating individual roots.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "s2",
+          "label": "Sum of squares of roots",
+          "type": "number",
+          "expected": "-6"
+        },
+        {
+          "key": "reason",
+          "label": "What does the sign prove?",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "<p>A non-negative sum of squares proves all roots are real.</p>",
+            "B": "<p>A negative sum of squares proves not all roots are real.</p>",
+            "C": "<p>The sum of squares of any complex numbers must be positive.</p>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: Sum of squares of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Complete checked result: What does the sign prove?</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RPE-V3-L08-V04"
+    }
+  ],
+  "retiredQuestions": [
+    "M4U-9231-RPE-C11",
+    "M4U-9231-RPE-C21",
+    "M4U-9231-RPE-C31",
+    "M4U-9231-RPE-C41",
+    "M4U-9231-RPE-S11",
+    "M4U-9231-RPE-S21",
+    "M4U-9231-RPE-S31",
+    "M4U-9231-RPE-S41",
+    "M4U-9231-RPE-T11",
+    "M4U-9231-RPE-T21",
+    "M4U-9231-RPE-T31",
+    "M4U-9231-RPE-T41",
+    "M4U-9231-RPE-M11",
+    "M4U-9231-RPE-M21",
+    "M4U-9231-RPE-M31",
+    "M4U-9231-RPE-M41",
+    "M4U-9231-RPE-C12",
+    "M4U-9231-RPE-C22",
+    "M4U-9231-RPE-C32",
+    "M4U-9231-RPE-C42",
+    "M4U-9231-RPE-S12",
+    "M4U-9231-RPE-S22",
+    "M4U-9231-RPE-S32",
+    "M4U-9231-RPE-S42",
+    "M4U-9231-RPE-T12",
+    "M4U-9231-RPE-T22",
+    "M4U-9231-RPE-T32",
+    "M4U-9231-RPE-T42",
+    "M4U-9231-RPE-M12",
+    "M4U-9231-RPE-M22",
+    "M4U-9231-RPE-M32",
+    "M4U-9231-RPE-M42"
+  ]
+}

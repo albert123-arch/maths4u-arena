@@ -31,7 +31,8 @@ import counting from "../../content/original/9709-s1/counting-study.json";
 import distributions from "../../content/original/9709-s1/distributions-study.json";
 import binomialGeometric from "../../content/original/9709-s1/binomial-geometric-study.json";
 import normal from "../../content/original/9709-s1/normal-study.json";
-import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
+import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
+import previous9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
 import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study.json";
 import study9231Fp1Summation from "../../content/original/9231-fp1/summation-study.json";
 import study9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study.json";
@@ -118,7 +119,7 @@ import igcseEquivalentForms from "../../content/original/0580/fractions-decimals
 import igcseOrdering from "../../content/original/0580/ordering-study.json";
 import { z } from "zod";
 import { renderContent } from "./content";
-import { checkExact, checkExactInverseAngle, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isRoundedNumberAnswer, AnswerVariableError, type ExactField, type InverseAngle } from "./exact-answer";
+import { monicEquationFeedback, checkExact, checkExactInverseAngle, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isRoundedNumberAnswer, AnswerVariableError, type ExactField, type InverseAngle } from "./exact-answer";
 import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision, studyPrecisionPolicy, type LessonPrecision } from "./lesson-answer-precision";
@@ -235,7 +236,12 @@ const lessons = {
 } as Record<string, AuthoredLesson>;
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
-function lessonById(id: string) {
+function lessonById(id: string, version?: string) {
+  // An application release must not activate a new teaching edition ahead of
+  // its fingerprint-approved database package. Historical task keys stay pinned.
+  if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp1Roots, id)) {
+    return (previous9231Fp1Roots as Record<string, AuthoredLesson>)[id];
+  }
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -243,8 +249,8 @@ export function hasOriginalRevisionStudy(lessonId: string) {
   return Object.hasOwn(crossTopic, lessonId);
 }
 
-export function studyMetadata(lessonId: string) {
-  const lesson = lessonById(lessonId);
+export function studyMetadata(lessonId: string, version?: string) {
+  const lesson = lessonById(lessonId, version);
   return lesson && { updatedOn: lesson.updatedOn, description: lesson.description };
 }
 
@@ -300,6 +306,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
+    ...(check.id.startsWith("roots-v3-") && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -314,8 +321,8 @@ function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, 
   };
 }
 
-export function studyLayout(lessonId: string) {
-  const lesson = lessonById(lessonId);
+export function studyLayout(lessonId: string, version?: string) {
+  const lesson = lessonById(lessonId, version);
   if (!lesson) return undefined;
   const path = examPaths[lessonId] ?? lesson.examPractice;
   const policy = studyPrecisionPolicy(lessonId);
@@ -351,8 +358,8 @@ export function studyLayout(lessonId: string) {
   return { study, examples };
 }
 
-export function studyRevision(lessonId: string) {
-  const lesson = lessonById(lessonId);
+export function studyRevision(lessonId: string, version?: string) {
+  const lesson = lessonById(lessonId, version);
   if (!lesson) return undefined;
   const { body, checks, examTip } = lesson.revision;
   return { body: renderContent(body), checks: renderContent(checks), examTip: renderContent(examTip) };
@@ -379,6 +386,8 @@ function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, p
       return { status: "retry", feedback: renderContent("<p>" + feedback + "</p>") };
     }
     if (correct) return undefined;
+    const monicHint = monicEquationFeedback(field, answer);
+    if (monicHint) return { status: "retry", feedback: renderContent("<p>" + monicHint + "</p>") };
     if (!field.inverseAngle && isRoundedNumberAnswer(field, answer, mechanics || !!classroom)) {
       precisionHint = "<p>" + (format.mixedNumber || significantFigures || decimalPlaces !== undefined ? answerFormat(format).en : classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback) + "</p>";
     }
@@ -407,8 +416,8 @@ export const studyCheckRequest = z.object({
     .refine(fields => Object.keys(fields).length >= 1 && Object.keys(fields).length <= 12).optional(),
 }).strict().refine(data => !!data.answer !== !!data.answers);
 
-export function gradeStudyCheck(lessonId: string, id: string, answers: string | Record<string, string>): StudyCheckResult | undefined {
-  const lesson = lessonById(lessonId);
+export function gradeStudyCheck(lessonId: string, id: string, answers: string | Record<string, string>, version?: string): StudyCheckResult | undefined {
+  const lesson = lessonById(lessonId, version);
   const block = lesson?.sections.flatMap(section => section.blocks).find(b => b.kind === "check" && b.id === id)
     ?? lesson?.extraPractice?.find(b => b.id === id)
     ?? lesson?.previousChecks?.find(b => b.id === id);
@@ -426,4 +435,13 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
     };
   }
   return { status: "correct", feedback: renderContent(block.solution) };
+}
+
+/** Explicitly enabled self-study help; never returns a private lesson or answer key. */
+export function studyCheckSolution(lessonId: string, id: string, version?: string) {
+  if (!id.startsWith("roots-v3-")) return undefined;
+  const lesson = lessonById(lessonId, version);
+  const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
+    ?? lesson?.extraPractice?.find(block => block.id === id);
+  return check?.kind === "check" ? renderContent(check.solution) : undefined;
 }

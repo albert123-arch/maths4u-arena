@@ -1,5 +1,6 @@
 // Server-only registry: never import package JSON from a client component.
 import roots from "../../content/original/9231-fp1/roots-v1.json";
+import rootsLearningV3 from "../../content/original/9231-fp1/roots-learning-v3.json";
 import rational from "../../content/original/9231-fp1/rational-v1.json";
 import summation from "../../content/original/9231-fp1/summation-v1.json";
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
@@ -155,7 +156,7 @@ import stage9CalculationCurriculum from "../../content/original/0862/stage-9-num
 import { notationProgressPolicy } from "./content-progress-policy";
 import type { QuadraticTopic } from "./square-model";
 import { practicePrecisionPolicy } from "./lesson-answer-precision";
-import { reviseQuestionBank } from "./content-package-revision";
+import { reviseQuestionBank, reviseLearningChapter } from "./content-package-revision";
 const primaryPackages = [
   roots, rational, summation, matrices1, polar, vectors, induction, statsCrv, statsInference, statsChi2,
   statsNonparam, statsPgf, fp2Hyperbolic, fp2Matrices2, fp2Differentiation, fp2Integration, fp2Complex,
@@ -193,7 +194,8 @@ const addmathsPackages = [
   addmathsIntegration,
   addmathsKinematics,
 ];
-const bankRevisions = new Map([
+const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string> }>([
+  reviseLearningChapter(roots, rootsLearningV3),
   reviseQuestionBank(induction, inductionCurriculum),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
@@ -267,6 +269,7 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     compatibleVersions: previous && revision
       ? [previous, ...notationProgressPolicy(revision.previous).map(r => r.fromVersion)]
       : notationProgressPolicy(p).map(r => r.fromVersion),
+    ...(previous && revision?.retired && { retiredQuestions: revision.previous.questions.filter(q => q.lesson === l.key && revision.retired?.has(q.id)).map(q => q.id) }),
     ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
   }
 }

@@ -21,17 +21,17 @@ test("lesson summaries render maths and preserve surrounding plain text", () => 
   assert.equal(squarePublicLesson({ ...topic, summary: "Plain summary" }).summaryHtml, undefined);
 });
 test("C1 package schema, complete marks and all supplied identities",()=>{
- const p=contentPackages[0];assert.equal(p.questions.length,94);assert.equal(p.source.supplied,62);assert.equal(p.source.held.length,0);
+ const p=contentPackages[0];assert.equal(p.questions.length,126);assert.equal(p.source.supplied,62);assert.equal(p.source.held.length,0);
  assert.equal(p.questions.filter(q=>q.provenance).length,62);
  const wrong=structuredClone(p);wrong.questions[0].marks++;assert.equal(contentPackageSchema.safeParse(wrong).success,false);
  const duplicate=structuredClone(p);duplicate.questions.push(duplicate.questions[0]);assert.equal(contentPackageSchema.safeParse(duplicate).success,false);
  for(const q of p.questions){assert(!q.id.startsWith("legacy_"));assert.equal(squareMarkingRows({...q,provenance:undefined}).reduce((n,r)=>n+r.marks,0),q.marks);}
 });
-test("four lessons reuse the complete-answer/review engine without leaking keys or provenance",()=>{
+test("eight lessons reuse the complete-answer/review engine without leaking keys or provenance",()=>{
  const p=contentPackages[0];
  for(const l of p.lessons){
   const topic=packageTopic(l.id)!,dto=squarePublicLesson(topic),raw=JSON.stringify(dto),questions=questionsForTopic(l.id);
-  assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
+  assert.equal(dto.examples.length,3);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   for(const forbidden of ['"expected"','"ownerProvenance"','"original_id"','original_source_url','original_exam','"verification"','teacher_review','Maths4U Original','FM June'])assert(!raw.includes(forbidden),forbidden);
   for(const q of questions){
    for(const text of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
@@ -57,7 +57,7 @@ test("assigned quick-check keys are immutable descriptors and equivalent exact a
   assert.equal(automaticPoints(full as never,{value:"999"},q.id),0);
   assert.equal(automaticPoints(full as never,{value:"1/0"},q.id),0);
  }
- const eq=p.questions.find(q=>q.fields[0]?.type==="equation")!,part=packageTask(p,eq).parts[0];
+ const eq=p.questions.find(q=>q.fields[0]?.type==="equation"&&!q.fields[0]?.form)!,part=packageTask(p,eq).parts[0];
  const full={...part,acceptedAnswers:part.acceptedAnswers.map(value=>({value})),numericAnswer:null,options:[]};
  assert.equal(automaticPoints(full as never,{value:"2*("+eq.fields[0].expected+")=0"},eq.id),1);
 });

@@ -4,8 +4,9 @@ const id = z.string().regex(/^[a-zA-Z0-9_-]{2,80}$/);
 const packageKey = id.max(36);
 const html = z.string().min(1).max(100000);
 const criterion = z.object({ code: z.string().max(20), marks: z.number().int().positive().max(100), description_html: html, guidance_html: z.string().optional() }).strict();
-const field = z.object({ key: z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/), label: z.string().min(1), type: z.enum(["number", "approximate", "polynomial", "expression", "equation", "set", "choice", "pairs", "ratio"]), expected: z.union([z.string(), z.array(z.string())]), variables: z.array(z.string()).max(2).optional(), options: z.record(z.string(), z.string()).optional(), form: z.literal("expanded").optional(), absolute_tolerance:z.number().finite().positive().max(1).optional(), minimum:z.number().finite().optional(), maximum:z.number().finite().optional() }).strict().superRefine((f,c)=>{
-  if(f.form&&f.type!=="polynomial")c.addIssue({code:"custom",message:"Expanded form requires a polynomial field"});
+const field = z.object({ key: z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/), label: z.string().min(1), type: z.enum(["number", "approximate", "polynomial", "expression", "equation", "set", "choice", "pairs", "ratio"]), expected: z.union([z.string(), z.array(z.string())]), variables: z.array(z.string()).max(2).optional(), options: z.record(z.string(), z.string()).optional(), form: z.enum(["expanded", "monic"]).optional(), absolute_tolerance:z.number().finite().positive().max(1).optional(), minimum:z.number().finite().optional(), maximum:z.number().finite().optional() }).strict().superRefine((f,c)=>{
+  if(f.form==="expanded"&&f.type!=="polynomial")c.addIssue({code:"custom",message:"Expanded form requires a polynomial field"});
+  if(f.form==="monic"&&(f.type!=="equation"||f.variables?.length!==1))c.addIssue({code:"custom",message:"Monic form requires an equation in one declared variable"});
   if(f.type==="approximate"){
     const target=typeof f.expected==="string"&&f.expected.trim()!==""?Number(f.expected):NaN;
     if(!Number.isFinite(target)||f.absolute_tolerance===undefined||f.variables?.length||f.form)c.addIssue({code:"custom",message:"Approximate fields need a finite scalar target and explicit tolerance"});

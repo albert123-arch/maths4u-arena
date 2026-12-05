@@ -133,3 +133,9 @@ Reviewed 87 cards, 268 answer groups and original MS. Transcribed 43 MS into 449
 ## FP1 Proof by induction - 5 December 2026
 
 Reviewed all 66 cards and 104 answer groups. 41 MS typed into 356 source-layout HTML rows; 25 native MS unchanged. 168 question-linked checks plus editorial proof review cover hypotheses, base cases, algebra, domains and complete conclusions. All formulae use KaTeX; tables use HTML. [Evidence](arena-fp1-proof-induction-20261205.md). Local only; bank and progress preserved.
+
+## FP1 Roots - supplied v3 teaching edition, 5 December 2026
+
+Eight lessons preserve all supplied methods, 18 source examples and 57 independent exercises. Six supplementary examples and paired practice variants are independently authored. Exact numerical and whole-equation fields check requested results; monic is an explicit immutable constraint. Higher/negative powers, denominator exclusions, degree and repeated occurrences are retained. Proofs require written reasoning and comparison; a correct checkpoint is not a proof mark. Formulae use KaTeX and tables use HTML, with no site font/CSS changes.
+
+The 62 authored examination question objects remain verbatim, and old training task versions remain stored. The Cambridge archive is unchanged. [Mathematical checks, source references and assessment map](arena-fp1-roots-learning-v3-20261205.md). Commit subject: Rebuild FP1 Roots teaching from owner review v3.

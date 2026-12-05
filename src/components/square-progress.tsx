@@ -5,7 +5,7 @@ import { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { ActorContext, api, ErrorNotice } from "./ui";
 import { useView } from "./view-state";
-import { readSquareDevice, type SquareDeviceProgress } from "@/lib/square-device-progress";
+import { currentSquareDeviceEvents, readSquareDevice, type SquareDeviceProgress } from "@/lib/square-device-progress";
 import { quadraticTopic, quadraticTopics, type QuadraticTopic, squareSnapshot, type SquareSnapshot, type CheckEvent, type CheckResult } from "@/lib/square-model";
 
 
@@ -17,7 +17,13 @@ export function useReviewNow() {
   return now;
 }
 function read(topic: QuadraticTopic): Device {
-  return readSquareDevice(localStorage.getItem(topic.storage + ".guest.v1"), topic);
+  const key = topic.storage + ".guest.v1", device = readSquareDevice(localStorage.getItem(key), topic);
+  const events = currentSquareDeviceEvents(device, topic);
+  if (events.length === device.events.length) return device;
+  const current = { ...device, events };
+  // The owner approved clearing progress only for the replaced teaching tasks.
+  localStorage.setItem(key, JSON.stringify(current));
+  return current;
 }
 export function useSquareProgress(sessionReady: boolean, topic: QuadraticTopic = quadraticTopic()) {
   const lens = useView();
@@ -29,8 +35,9 @@ export function useSquareProgress(sessionReady: boolean, topic: QuadraticTopic =
     async function load() {
       let device: Device = { version: squareVersion, events: [] };
       try { if (!lens) device = read(topic); } catch { if (live) setStorageIssue(true); }
-      if (live) setPending(actor ? device.events.filter(e => !e.claimedBy).length : 0);
-      try { const s = lens?.mode === "ROLE" ? empty() : actor ? await api<SquareSnapshot>(topic.api + "/progress") : squareSnapshot(device.events.map(e => e.result)); if (live) setSnapshot(s); }
+      const currentEvents = currentSquareDeviceEvents(device, topic);
+      if (live) setPending(actor ? currentEvents.filter(e => !e.claimedBy).length : 0);
+      try { const s = lens?.mode === "ROLE" ? empty() : actor ? await api<SquareSnapshot>(topic.api + "/progress") : squareSnapshot(currentEvents.map(e => e.result)); if (live) setSnapshot(s); }
       catch(e) { if (live) setError(e); } finally { if (live) setReady(true); }
     }
     void load(); return () => { live = false; };
@@ -46,7 +53,7 @@ export function useSquareProgress(sessionReady: boolean, topic: QuadraticTopic =
   async function sync() {
     if (!actor || lens) return; setSyncing(true); setError(null);
     try {
-      const d = read(topic), pending = d.events.filter(e => !e.claimedBy);
+      const d = read(topic), pending = currentSquareDeviceEvents(d, topic).filter(e => !e.claimedBy);
       let s = snapshot;
       for (let i = 0; i < pending.length; i += 100) {
         const batch = pending.slice(i, i + 100);

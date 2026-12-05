@@ -81,3 +81,7 @@ No public pages, sitemap entries, remote previews or public exam assets introduc
 ## Proof by induction private archive maintenance - 5 December 2026
 
 No public pages, sitemap entries, remote previews or public exam assets introduced. Archive grants and no-store/noindex remain enforced. Content and original-source evidence stay outside Git/public builds. No traffic or indexing improvement claimed. [Evidence](arena-fp1-proof-induction-20261205.md).
+
+## FP1 Roots teaching edition v3 - 5 December 2026
+
+Keep the chapter canonical and the four established lesson URLs; add four substantive lesson URLs through the existing published-package sitemap and chapter hierarchy. Each new lesson has its own description within 160 characters and a separate noindex A4 view. Until the new fingerprint-approved data is applied, the old package and old metadata remain authoritative. No thin parameter/variant pages, public source-document downloads, archive previews or additional public exam content are introduced. Site styling and existing private-archive indexing restrictions are unchanged. No traffic uplift is claimed. [Evidence](arena-fp1-roots-learning-v3-20261205.md).

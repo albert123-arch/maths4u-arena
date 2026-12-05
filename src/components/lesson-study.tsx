@@ -232,6 +232,10 @@ export function StudyWrittenQuestions({ questions }: { questions: NonNullable<St
 
 function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
+  const [solution, setSolution] = useState<string | null>(null);
+  const [solutionOpen, setSolutionOpen] = useState(false);
+  const [loadingSolution, setLoadingSolution] = useState(false);
+  const [solutionFailed, setSolutionFailed] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [hint, setHint] = useState(false);
   const [helpUsed, setHelpUsed] = useState(false);
@@ -246,6 +250,18 @@ function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = fals
   const actions = <>
     <Button variant="primary" disabled={busy || preview || session === "loading" || !complete} type="submit">{busy ? "Checking…" : session === "loading" ? "Preparing check…" : "Check"}</Button>
     <Button type="button" aria-expanded={hint} aria-controls={id + "-hint"} onClick={() => { if (!hint) setHelpUsed(true); setHint(!hint); }}>Hint</Button>
+    {check.solutionAvailable && (hint || result) && <Button type="button" disabled={loadingSolution || busy || preview}
+      aria-expanded={solutionOpen} aria-controls={id + "-solution"} onClick={async () => {
+        if (solutionOpen) { setSolutionOpen(false); return; }
+        setHelpUsed(true);
+        if (solution !== null) { setSolutionOpen(true); return; }
+        setLoadingSolution(true); setSolutionFailed(false);
+        try {
+          const help = await api<{ html: string }>("learning/study-solution", "POST", { lessonId, id: check.id }, session === "device" ? "omit" : "same-origin");
+          setSolution(help.html); setSolutionOpen(true);
+        } catch { setSolutionFailed(true); }
+        finally { setLoadingSolution(false); }
+      }}>{loadingSolution ? "Loading solution…" : "Worked solution"}</Button>}
   </>;
   function change(key: string, value: string) {
     setAnswers(current => ({ ...current, [key]: value }));
@@ -255,6 +271,8 @@ function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = fals
   function restart() {
     setAnswers({});
     setHint(false);
+    setSolutionOpen(false);
+    setSolutionFailed(false);
     setHelpUsed(false);
     setResult(null);
     attempt.current = null;
@@ -317,12 +335,18 @@ function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = fals
     })}
     {!simple && <div className={styles.actions}>{actions}</div>}
     <div className={styles.hint} id={id + "-hint"} hidden={!hint}><MathContent html={check.hint} /></div>
+    {check.solutionAvailable && <div className={styles.hint} id={id + "-solution"} hidden={!solutionOpen}>
+      <strong>Worked solution</strong>
+      <p>Compare every step with your own working. Then try a fresh practice question without help.</p>
+      {solution !== null && <MathContent html={solution} />}
+    </div>}
+    {solutionFailed && <p role="alert">The worked solution could not be loaded. Try again.</p>}
     <div id={id + "-result"} aria-live="polite">
       {result && <div className={styles.checkResult} data-status={result.status}>
         <strong>{result.status === "correct" ? "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
         <MathContent html={result.feedback} />
         {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}
-        {result.checkpoint?.helpUsed && <Button type="button" onClick={restart}>Start a new attempt</Button>}
+        {result.checkpoint?.helpUsed && <Button type="button" disabled={loadingSolution} onClick={restart}>Start a new attempt</Button>}
       </div>}
       {failed && <p className={styles.checkResult} data-status="retry">The answer could not be checked. Try again.</p>}
     </div>

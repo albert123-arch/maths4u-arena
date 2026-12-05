@@ -195,3 +195,13 @@ Completed locally: 66 cards, 104 answer groups, 41 new text MS (356 rows), 25 un
 Both isolated integrations, 50 unit tests, all-card API/UI at 375/1280 px, all Topicwise contexts, offline review and three-width MS layout passed. Final fraction-format/guidance changes were rechecked for all 66 API cards and all 12 changed rendered cards; 54 other rendered card hashes unchanged. All 20 protected-table counts, three CRC sums, 798 preceding support revisions, four topic views and mappings unchanged.
 
 Commit title: Review FP1 Proof by induction and digitise remaining mark schemes. [Evidence](arena-fp1-proof-induction-20261205.md). Content-only; no push, deploy, production write or maths4u.sbs change.
+
+## FP1 Roots teaching rebuilt from owner review v3 - 5 December 2026
+
+Implemented locally: eight lessons, 24 worked examples, 53 formative checks, 32 primary/fresh-variant pairs and eight A4 summaries. Added opt-in monic-form checks and worked-solution help after an attempt/hint; assisted results remain distinct from independent success. No CSS or typography changes.
+
+The owner-approved 32 old training checks are retired reversibly; all 62 original examination question objects, old versions, stable lesson URLs and the Cambridge archive are retained. The guarded local dry run/apply/reapply verified 21 protected-table snapshots, zero updated originals and zero-write repeat import. Old published theory remains selected until new data is applied. [Full evidence and remaining publication step](arena-fp1-roots-learning-v3-20261205.md). Commit subject: Rebuild FP1 Roots teaching from owner review v3. No push, deploy, production write or maths4u.sbs change.
+
+Owner follow-up: reset practice progress for the replaced tasks. The reset is bounded to the explicit 32-task list; task versions, original tasks, other-course progress, submitted work and grades remain intact. A rolled-back local fixture verified the exact boundary.
+
+Verification complete: 81 unit/regression tests, the rollback-only reset integration, final Webpack/TypeScript/lint checks, 64-task API sweep, all-lesson desktop/mobile forms, 390 px light/dark/SEO/access checks and eight visually checked one-page A4 sheets passed. Source files and all 21 QA protected-table snapshots remain unchanged; the QA copy has no old retired-task checks to reset.

@@ -362,7 +362,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded"; absolute_tolerance?:number; minimum?:number; maximum?:number };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -564,7 +564,18 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     return answerSetKey(field, values, prompt) === answerSetKey(field, expected, prompt);
   }
   if (field.type === "pairs") return pairsKey(input, field.dimension, isCoordinateField(field)) === pairsKey(expected, field.dimension);
-  if (field.type === "equation") return proportional(equation(input,field.variables??[]),equation(expected,field.variables??[]));
+  if (field.type === "equation") {
+    const variables = field.variables ?? [];
+    if (!proportional(equation(input, variables), equation(expected, variables))) return false;
+    if (field.form !== "monic") return true;
+    if (variables.length !== 1) return fail();
+    const sides = input.split("="), left = poly(sides[0], variables), right = poly(sides[1] ?? "0", variables);
+    // Either P(y)=0 or 0=P(y) is a monic equation when P has leading
+    // coefficient 1. With terms on both sides use the left-minus-right form.
+    const value = !left.size ? right : !right.size ? left : padd(left, right, -BigInt(1));
+    const leading = value.get(Math.max(...value.keys()));
+    return !!leading && same(constant(leading), constant(scalar(BigInt(1))));
+  }
   if (field.type === "factors") {
     const parts=split(input,";"), vars=field.variables??[], index=vars.indexOf(field.factor_variable??vars[0]);
     if(parts.length!==2 || index<0)fail();
@@ -579,4 +590,11 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     return equivalent && (field.form !== "expanded" || isExpandedPolynomial(input, field.variables ?? []));
   }
   return fail();
+}
+
+/** A correct set of roots is distinct from the requested monic form. */
+export function monicEquationFeedback(field: ExactField, input: string) {
+  return field.form === "monic" && checkExact({ ...field, form: undefined }, input) && !checkExact(field, input)
+    ? "This equation has the correct roots. Divide by the leading coefficient to make it monic (coefficient 1)."
+    : undefined;
 }

@@ -16,3 +16,11 @@ export function firstStoredValue(storage: Pick<Storage, "getItem">, keys: string
   for (const key of keys) { const value = storage.getItem(key); if (value !== null) return value; }
   return null;
 }
+
+/** Retired teaching evidence is excluded from current mastery and account
+ * imports. The caller may persist the owner-approved progress reset. A new exercise must not inherit an old check result. */
+export function currentSquareDeviceEvents(device: SquareDeviceProgress, topic: Pick<QuadraticTopic, "retiredQuestions">) {
+  if (!topic.retiredQuestions?.length) return device.events;
+  const retired = new Set(topic.retiredQuestions);
+  return device.events.filter(event => !retired.has(event.uid));
+}

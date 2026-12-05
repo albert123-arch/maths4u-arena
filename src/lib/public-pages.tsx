@@ -139,7 +139,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const previous = quadraticTopics.find(t => t.path === path);
   const previousRequested=previous&&(search.practice==="previous"||!!search.item&&questionsForTopic(previous.key).some(q=>q.id===search.item));
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
-    const revision = studyRevision(packaged.lessonId);
+    const revision = studyRevision(packaged.lessonId, packaged.version);
     if (revision) {
       await assertLessonVisible(null, packaged.lessonId);
       return <StudyRevision title={packaged.title} revision={revision} path={path}
