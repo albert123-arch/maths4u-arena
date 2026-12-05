@@ -150,3 +150,12 @@ Completed the next chapter locally: 56 existing cards, 211 whole-question answer
 49 focused tests, two isolated import integrations, all-56 support API checks, desktop/mobile application cards, all-56 offline cards and three-width MS readability checks passed. The prior Roots/Matrices/full-Q11 regression also passed. Twenty protected table counts, three original-content CRCs, previous support/topic-view revisions and mappings remain intact. Build, TypeScript, lint and diff checks passed.
 
 Commit title: Review FP1 Rational functions and digitise remaining mark schemes. [Detailed source discrepancies, preservation, private package locations and verification](arena-fp1-rational-functions-20261205.md). No push, deployment, production changes or maths4u.sbs writes.
+
+
+## FP1 Summation of series: checked support and MS · 5 December 2026
+
+Completed locally: 71 cards, 185 answer groups, checked solutions, 43 source-faithful MS transcriptions (296 HTML rows), and 28 unchanged native MS. Added the narrow-screen Part Marks code-cell correction. Source tables use HTML, all mathematical working uses KaTeX.
+
+The local rehearsal preserves 20 protected table counts, three source CRC sums, all 207 preceding support revisions, four topic-view revisions and original mappings. 178 additive review revisions include the initial support, MS and later editorial corrections. Guarded import integrations, all-71 API checks, sampled desktop/mobile application checks and offline reviews are recorded in the [detailed evidence](arena-fp1-summation-series-20261205.md). No push, deployment, production write or maths4u.sbs change.
+
+Commit title: Review FP1 Summation of series and digitise remaining mark schemes.

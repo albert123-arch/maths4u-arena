@@ -84,3 +84,8 @@ Local commit title: `Separate FP1 alternatives by topic while preserving full pa
 ## FP1 Rational functions · 5 December 2026
 
 Completed a source-bound review of all 56 existing archive cards. Confirmed incomplete support, incorrect stored algebra, 31 remaining raster MS, omitted continuation-page criteria and an HTML-validation defect affecting unescaped inequalities. All cards now have complete answers/solutions and text MS; existing native MS and source rows are preserved. Added authenticated revision-owned SVG support. Full evidence, source discrepancies and tested scope: [Rational functions stage](arena-fp1-rational-functions-20261205.md). Local commit title: Review FP1 Rational functions and digitise remaining mark schemes. No production mutation.
+
+
+## FP1 Summation of series · 5 December 2026
+
+Completed the local review of 71 existing archive cards: 185 complete answer groups, checked solutions and text MS. The remaining 43 raster MS are now 296 HTML rows, with the previous 28 native MS unchanged. Confirmed and corrected wrong infinite-sum signs, missing solution parts, strict-boundary handling and damaged radical OCR. All 71 source MS were compared to originals. [Source discrepancies, preservation and verification](arena-fp1-summation-series-20261205.md). Commit title: Review FP1 Summation of series and digitise remaining mark schemes. No push or production change.

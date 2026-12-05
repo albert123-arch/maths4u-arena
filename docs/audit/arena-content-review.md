@@ -108,3 +108,8 @@ Local commit title: `Separate FP1 alternatives by topic while preserving full pa
 ## FP1 Rational functions · 5 December 2026
 
 Reviewed all 56 existing chapter cards against 54 original PDFs. Added 211 answer groups, complete solutions, 31 source-faithful MS transcriptions (376 HTML rows) and reviewed SVGs. The existing 25 native text MS remain unchanged. 375 independent algebra/expected-result assertions passed. Exceptional cancellation cases and printed QP/MS disagreements are explicitly distinguished from transcription errors. The two historical EITHER/OR records stay complete; no topic remapping is claimed. [Source cases and evidence](arena-fp1-rational-functions-20261205.md). Local only; bank and progress preserved.
+
+
+## FP1 Summation of series · 5 December 2026
+
+Reviewed 71 existing cards and their original MS; added 185 complete answer groups and checked worked solutions. Transcribed 43 remaining MS (296 HTML rows), preserving 28 earlier native MS. Recorded 389 question-linked algebra/numerical checks. Endpoint convergence, strict inequalities and logarithm domains are explicit. Three statement OCR repairs are source-bound overrides; immutable statements and mappings remain unchanged. Printed MS discrepancies are distinguished from checked solutions. No drawings are required for these algebraic questions. [Detailed chapter evidence](arena-fp1-summation-series-20261205.md). Local only, bank and progress preserved.

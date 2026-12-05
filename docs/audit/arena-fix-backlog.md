@@ -41,3 +41,13 @@ Reconcile earlier findings by evidence. Do not re-implement already functioning 
 | High | AQ-18 | Source-pinned support cannot own secure SVG graphs; MS validation can consume mathematical inequalities as HTML. | Fixed locally with validated private revision SVGs, authenticated asset serving, reference/collision guards and math-protected table validation. Security and browser regressions passed. |
 
 AQ-14 remains open for other archive chapters. The complete EITHER/OR records in this chapter retain their historical mapping; further topic separation requires an explicit source-partition review.
+
+
+## FP1 Summation of series follow-up · 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-19 | Summation of series contains incomplete/incorrect stored answers/solutions and 43 raster MS. | Fixed locally across all 71 existing cards, with source-bound support and source-checked HTML MS. The previous 28 native MS and old revisions remain intact. [Evidence](arena-fp1-summation-series-20261205.md). Commit title: Review FP1 Summation of series and digitise remaining mark schemes. |
+| Medium | AQ-20 | Historic three-column Part Marks headers cause M/A/B criteria to be labelled as totals on mobile. | Fixed locally with content-sensitive code-cell roles, the source header retained and a regression test. |
+
+AQ-14 remains open for later archive chapters. This stage preserves the complete 2018 Q11 record and does not claim wider topic-alternative remapping.

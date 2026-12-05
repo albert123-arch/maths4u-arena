@@ -56,3 +56,19 @@ test("MS display does not guess columns for unrelated tables or change other con
   assert(renderContent(image).includes("<img"));
   assert(!renderArchiveMarkScheme(six+image).includes("<img"));
 });
+
+test("historical Part Marks headers keep criterion codes separate from totals", () => {
+  const raw='<table class="archive-ms-three"><thead><tr><th>Qu</th><th>Solution</th><th>Part Marks</th></tr></thead>'
+    +'<tbody><tr><th rowspan="3">2</th><td>Find fractions.</td><td>M1 A1</td></tr>'
+    +'<tr><td>Sum to infinity.</td><td>B1<br>[1]</td></tr>'
+    +'<tr><td>Subtotal.</td><td>[3]</td></tr></tbody></table>';
+  const rendered=renderArchiveMarkScheme(raw),doc=parseDocument(rendered);
+  assert.match(rendered,/>Part Marks</);
+  const cells=findAll(n=>(n.attribs.class??"").split(/\s+/).includes("archive-ms-marks"),doc.children);
+  assert.equal(cells.length,2);
+  assert.equal(cells[0].attribs["data-ms-label"],"Marks");
+  assert.match(textContent(cells[1]),/B1/);
+  const totals=findAll(n=>(n.attribs.class??"").split(/\s+/).includes("archive-ms-part-total"),doc.children);
+  assert.equal(totals.length,1);
+  assert.equal(textContent(totals[0]),"[3]");
+});

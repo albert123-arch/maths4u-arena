@@ -56,3 +56,8 @@ The Q11 topic views remain within the existing authenticated archive route and g
 ## Private archive boundary · 5 December 2026
 
 The Rational functions editorial stage adds no indexable pages or public assets. Typed MS and SVGs remain behind existing archive authentication, no-store responses and noindex headers. No public sitemap/search/AI route was introduced. Local metadata-only audit documentation must not be used to publish private examination content. [Implementation evidence](arena-fp1-rational-functions-20261205.md).
+
+
+## Summation of series private maintenance · 5 December 2026
+
+This work adds no public or indexable content. The 71 reviewed archive cards and their MS remain behind per-request archive grants, with no-store/noindex responses. Private source paths, complete question text, PDF files and the offline owner preview are excluded from Git/public build assets. The metadata-only audit does not create a public exam-content landing page. No traffic, ranking or indexing change is claimed. [Local evidence](arena-fp1-summation-series-20261205.md).

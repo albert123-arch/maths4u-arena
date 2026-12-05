@@ -60,6 +60,8 @@ export function prepareArchiveMarkSchemeHtml(raw: string) {
           if (!role || column + colspan > roles.length) continue;
           const value = textContent(cell).trim();
           if (role === "question" && value) { startsPart = value !== currentPart; currentPart = value; }
+          // Historical three-column grids label both criteria and totals "Part Marks".
+          if (role === "part-total" && /(?:^|\s|>)(?:M|A|B|DM|DB)\d/i.test(value)) role = "marks";
           if (role === "marks" && /^\[?\d+\]?$/.test(value)) role = /[a-z][)]/i.test(currentPart) ? "part-total" : "total";
           addClass(cell, "archive-ms-" + role, ...(!value ? ["archive-ms-empty"] : []));
           cell.attribs["data-ms-label"] = names[role];

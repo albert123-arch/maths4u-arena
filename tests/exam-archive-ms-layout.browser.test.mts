@@ -7,7 +7,7 @@ import { chromium, expect } from "@playwright/test";
 const preview = process.env.ARENA_MS_PREVIEW_FILE;
 const expectedCards = Number(process.env.ARENA_MS_EXPECTED_CARDS ?? 65);
 test("all FP1 MS remain readable on narrow screens and retain whole rows and codes on desktop", {
-  skip: !preview, timeout: 120_000,
+  skip: !preview, timeout: Math.max(120_000, expectedCards * 5_000),
 }, async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
