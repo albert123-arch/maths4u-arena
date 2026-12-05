@@ -186,3 +186,12 @@ Completed locally: 87 cards, 268 answer groups, 43 new text MS (449 rows), 44 un
 Two isolated integrations, 50 unit tests, all-card API/UI at 375/1280 px, offline and three-width MS layout passed. Twenty protected-table counts, three CRC sums, all 667 preceding support revisions and four topic views unchanged. Existing validated standalone reused; no application code changed.
 
 Commit title: Review FP1 Vectors and digitise remaining mark schemes. [Evidence](arena-fp1-vectors-20261205.md). No push, deploy, production write or maths4u.sbs modification.
+
+
+## FP1 Proof by induction: checked support and MS - 5 December 2026
+
+Completed locally: 66 cards, 104 answer groups, 41 new text MS (356 rows), 25 unchanged native MS and 168 question-linked mathematical checks. Retained one earlier support and restored seven source-confirmed statement transcriptions.
+
+Both isolated integrations, 50 unit tests, all-card API/UI at 375/1280 px, all Topicwise contexts, offline review and three-width MS layout passed. Final fraction-format/guidance changes were rechecked for all 66 API cards and all 12 changed rendered cards; 54 other rendered card hashes unchanged. All 20 protected-table counts, three CRC sums, 798 preceding support revisions, four topic views and mappings unchanged.
+
+Commit title: Review FP1 Proof by induction and digitise remaining mark schemes. [Evidence](arena-fp1-proof-induction-20261205.md). Content-only; no push, deploy, production write or maths4u.sbs change.

@@ -84,3 +84,14 @@ AQ-14 remains open for later archive chapters. No new examination variants or wi
 | Medium | AQ-29 | Twenty-one 2D matrix-transformation cards are linked under Vectors. | Confirmed taxonomy recommendation; all cards reviewed, links retained. Separate source/topic mapping review needed before relocation. |
 
 AQ-14 remains open for later chapters. No new variants or broad alternative-topic reclassification claimed.
+
+
+## FP1 Proof by induction follow-up - 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-30 | Fragmentary answers, incomplete proof steps and 41 raster MS. | Fixed locally across 66 cards: 104 answer groups, checked proofs, 41 text MS and 25 unchanged native MS; one earlier support retained. [Evidence](arena-fp1-proof-induction-20261205.md). Commit title: Review FP1 Proof by induction and digitise remaining mark schemes. |
+| Medium | AQ-31 | Damaged derivative index, lost z != 1 restriction, broken math spans and redundant printed numbers. | Seven bounded source-confirmed statement revisions. Canonical sources and historical versions retained. |
+| Medium | AQ-32 | Full Q11 legacy mark total adds both alternatives; implicit domains/proof conditions can be missed. | Display maximum 13 per alternative from checked original; both branches complete. Domains, exact degree, starting indices and two-derivative transitions explicit. |
+
+Other-course audit work remains separately scoped; no new variants, topic relocation or production publication included.
