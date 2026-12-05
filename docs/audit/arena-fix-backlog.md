@@ -72,3 +72,15 @@ AQ-14 remains open for later archive chapters. The 2009/2010 full Q12 alternativ
 | Medium | AQ-25 | Historical polar markings contain a missing integration coefficient, a subtotal typo and negative-radius sketch conventions. | Independently checked; the coefficient correction is recorded, source subtotal inconsistency is retained explicitly, and sketches follow the printed marking requirements. Canonical sources and old mappings are unchanged. |
 
 AQ-14 remains open for later archive chapters. No new examination variants or wider alternative-taxonomy changes are claimed.
+
+
+## FP1 Vectors follow-up В· 5 December 2026
+
+| Priority | ID | Confirmed problem | Status |
+| --- | --- | --- | --- |
+| High | AQ-26 | Fragmentary answers, three absent stored solutions and 43 raster MS. | Fixed locally across 87 cards: 268 answer groups, checked working, 43 text MS and 44 unchanged native MS. [Evidence](arena-fp1-vectors-20261205.md). Commit title: Review FP1 Vectors and digitise remaining mark schemes. |
+| Medium | AQ-27 | Historical OCR damage, ambiguous parameter wording and two wrong displayed maximums. | Bounded source-confirmed statement revisions; MS maxima display 5 and 11. Canonical rows and assigned versions unchanged. |
+| Medium | AQ-28 | Original marking has a missing factor, inconsistent parameter names and an unstated positive-factor assumption. | Independently checked and documented; narrow typed corrections/private source evidence. Native MS retained. |
+| Medium | AQ-29 | Twenty-one 2D matrix-transformation cards are linked under Vectors. | Confirmed taxonomy recommendation; all cards reviewed, links retained. Separate source/topic mapping review needed before relocation. |
+
+AQ-14 remains open for later chapters. No new variants or broad alternative-topic reclassification claimed.

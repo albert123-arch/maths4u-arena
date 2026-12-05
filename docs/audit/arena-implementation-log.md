@@ -177,3 +177,12 @@ Completed locally: 66 existing cards, 200 answer groups, 40 new text MS (391 HTM
 Both isolated integrations, 50 unit tests, Node 22 Webpack build, all-card API/UI checks at 375/1280 px, offline checks, three-width MS layout and existing Q11 regressions passed. Twenty protected-table counts, three source CRC sums, all earlier support/view revisions and mappings are unchanged.
 
 Commit title: Review FP1 Polar coordinates and digitise remaining mark schemes. [Full evidence and later-publication safeguards](arena-fp1-polar-coordinates-20261205.md). No push, deploy, production write or maths4u.sbs modification.
+
+
+## FP1 Vectors: checked support and MS В· 5 December 2026
+
+Completed locally: 87 cards, 268 answer groups, 43 new text MS (449 rows), 44 unchanged native MS, 867 mathematical checks. Source-confirmed repairs and documented ambiguities retain original files, versions, mappings and learner data.
+
+Two isolated integrations, 50 unit tests, all-card API/UI at 375/1280 px, offline and three-width MS layout passed. Twenty protected-table counts, three CRC sums, all 667 preceding support revisions and four topic views unchanged. Existing validated standalone reused; no application code changed.
+
+Commit title: Review FP1 Vectors and digitise remaining mark schemes. [Evidence](arena-fp1-vectors-20261205.md). No push, deploy, production write or maths4u.sbs modification.

@@ -99,3 +99,8 @@ Completed the local review of 25 existing archive cards. Added complete support 
 ## FP1 Polar coordinates · 5 December 2026
 
 Completed the local review of all 66 existing cards: 200 complete answer groups, checked solutions and 40 remaining MS transcribed into 391 HTML rows. The 26 native text MS are unchanged. Source-confirmed statement repairs, exact paired SVG replacement and 63 reviewed private SVGs preserve original bank identities and progress. Original marking inconsistencies are documented explicitly. [Evidence](arena-fp1-polar-coordinates-20261205.md). Commit title: Review FP1 Polar coordinates and digitise remaining mark schemes. No production changes.
+
+
+## FP1 Vectors В· 5 December 2026
+
+Completed locally: 87 existing cards, 268 complete answer groups, checked solutions and 43 remaining MS transcribed into 449 HTML rows. The 44 native MS remain unchanged. Source-confirmed statement repairs and independently checked geometric/parameter cases preserve bank and progress. [Evidence](arena-fp1-vectors-20261205.md). Commit title: Review FP1 Vectors and digitise remaining mark schemes. No production changes.

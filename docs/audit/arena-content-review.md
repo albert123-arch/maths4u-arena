@@ -123,3 +123,8 @@ Reviewed all 25 existing cards against 24 original MS PDFs. Added 67 complete an
 ## FP1 Polar coordinates · 5 December 2026
 
 Reviewed 66 existing cards, 200 answer groups and all corresponding original MS pages. Transcribed 40 remaining MS into 391 HTML rows; 26 native text MS remain unchanged. 209 question-linked independent checks cover polar-Cartesian conversions, integrals, extrema, domains, intersections, brackets and rounding. Calculations use KaTeX, marking tables use HTML and 63 reviewed private SVGs show actual curves/regions. Missing given figures and complete answer extraction are repaired without rewriting original source rows. [Chapter evidence](arena-fp1-polar-coordinates-20261205.md). Local only; bank and progress preserved.
+
+
+## FP1 Vectors В· 5 December 2026
+
+Reviewed 87 cards, 268 answer groups and original MS. Transcribed 43 MS into 449 HTML rows; 44 native MS unchanged. 867 checks cover normals, projections, closest endpoints, angle types, parameter cases, bases and matrices. KaTeX formulae and HTML tables; mixed-topic links and full alternatives retained. [Evidence](arena-fp1-vectors-20261205.md). Local only; bank and progress preserved.
