@@ -267,7 +267,7 @@
 .questions,
 .questionPanel,
 .questionCard,
-.solutionBody {
+.supportBody {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -530,11 +530,27 @@
   color: var(--c-primary);
 }
 
-.solutionToggle {
-  width: max-content;
+.questionCard :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
-.solutionBody {
+
+.supportButtons,
+.diagramTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.supportButtons button[aria-expanded="true"] {
+  color: var(--c-primary);
+  background: var(--c-surface-muted);
+  border-color: var(--c-primary);
+}
+
+.supportBody {
   display: grid;
   min-width: 0;
   gap: var(--sp-3);
@@ -545,7 +561,112 @@
   background: var(--c-surface-muted);
 }
 
-.questionCard :global(.katex-display) {
-  overflow-x: auto;
-  overflow-y: hidden;
+.supportBody[hidden] {
+  display: none;
+}
+
+.diagrams,
+.diagramContent {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.diagramTools {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+}
+
+.diagramTools button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.diagramContent figure {
+  width: 100%;
+  max-width: 100%;
+}
+
+.diagramContent img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, calc(100% * var(--archive-diagram-scale, 1)), calc(28rem * var(--archive-diagram-scale, 1)));
+  max-height: calc(26rem * var(--archive-diagram-scale, 1));
+  object-fit: contain;
+}
+
+.diagramContent img[role="button"] {
+  cursor: zoom-in;
+}
+
+.diagramContent img[role="button"]:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+.diagramContent .markedAsset {
+  width: fit-content;
+}
+
+.diagramDialog {
+  width: min(94vw, 80rem);
+  max-width: 94vw;
+  max-height: 94vh;
+  margin: auto;
+  padding: var(--sp-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.diagramDialog::backdrop {
+  background: rgb(10 24 48 / .65);
+}
+
+.diagramDialogHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.diagramDialogHeader h4 {
+  max-width: 50ch;
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.diagramViewport {
+  max-height: 70vh;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+}
+
+.diagramCanvas {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.diagramCanvas img {
+  display: block;
+  flex: none;
+  max-width: none;
+  max-height: none;
+}
+
+@media print {
+  .supportButtons,
+  .diagramTools,
+  .diagramDialog {
+    display: none;
+  }
 }

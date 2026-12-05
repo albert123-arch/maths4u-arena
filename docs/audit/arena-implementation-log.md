@@ -85,3 +85,14 @@ The public catalogue uses compact cards with lesson totals. Course pages place t
 The shared language control opens an exact counterpart when it exists. Otherwise, the Russian materials entry resolves an available direction from the published catalogue. It creates no additional translated lesson URLs or language alternates. The footer links to learning levels, account help and the new About page with the existing support address and privacy information. Sign-in keeps its original return target, and username guidance appears only at registration. A returning guest sees one Continue card linking to the last available lesson.
 
 On the isolated preview, browser checks at 375 and 1280 px covered the 0580 lesson, course grid, guest return and language navigation. The six-column value table fit on mobile. The selected 38th chapter of 0580 remained visible after reload. The learner journey opened the A4 sheet, corrected an answer and continued to the next lesson. The sitemap still lists 872 URLs, including three Russian pages.
+
+
+## Archive follow-up · Separate support and resize diagrams · 5 December 2026
+
+Confirmed that the archive's Solution button fetched and displayed both the worked solution and MS. Replaced it with independent Answer, Hint, Solution and MS toggles, with one selected panel per question. Answers are read from explicit existing summaries or complete saved version answers; hints are shown only when a saved hint exists. Selected resources use distinct grant-checked API routes and are fetched on demand. No stored question text or educational records are rewritten.
+
+Added compact diagram limits, per-card size controls and a keyboard-operated zoom dialog. A mobile browser check caught a first-step shrink that did not change a width-constrained image; corrected the responsive limits and verified an immediate decrease at both widths.
+
+The production build, TypeScript compilation, targeted lint and 20 Node tests passed. Browser verification at 375 and 1280 px covered separate API requests, exclusive panels, conditional Hint, SVG shrinking/reset/zoom, Enter/Space/Escape, focus return, unique IDs, control targets and page width. API checks confirmed active scoped access and denial for guests, ungranted users, other syllabuses, expiry and revocation. The temporary local hint and grant fixtures were restored, and all 12 protected-table counts matched the baseline.
+
+The [archive implementation notes](../ARENA-INTERNAL-EXAM-ARCHIVE-20261122.md) describe the data sources and exact limits. Local implementation only: no push, deployment, production writes, new variants or resumed digitisation.

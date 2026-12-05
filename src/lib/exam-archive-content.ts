@@ -11,10 +11,12 @@ import { verifyBankSvg } from "./bank-svg.mjs";
 import { type ExamArchiveAccess, examArchiveHeaders, examArchiveId, logExamArchiveAccess } from "./exam-archive-access";
 import { lookupExamArchiveQuestion, lookupExamArchiveQuestionCards } from "./exam-archive";
 import { archiveImageTextLayers, archivePdfExcerpt } from "./exam-archive-documents";
+import { archiveVersionAnswer, splitArchiveSolution } from "./exam-archive-answers";
 
 const diagramTypes = ["image/png", "image/jpeg", "image/svg+xml"] as const;
 type DiagramMime = (typeof diagramTypes)[number];
-type ArchiveAssetRole = "STATEMENT" | "SOLUTION" | "MARK_SCHEME";
+type ArchiveAssetRole = "STATEMENT" | "ANSWER" | "HINT" | "SOLUTION" | "MARK_SCHEME";
+export type ArchiveSupportKind = "answer" | "hint" | "solution" | "mark-scheme";
 type ArchiveRights = Awaited<ReturnType<typeof lookupExamArchiveQuestion>>["rights"];
 
 const fileWhere = { deletedAt: null, mimeType: { in: [...diagramTypes] } } satisfies Prisma.StoredFileWhereInput;
@@ -58,7 +60,7 @@ export function archiveTypedHtml(questionId: string, text: string | null | undef
     const diagram = diagrams.get(id);
     if (!diagram) return marker;
     const alt = diagram.caption.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-    return '<figure><img src="' + archiveAssetHref(questionId, id) + '" alt="' + alt + '" loading="lazy"></figure>';
+    return '<figure><img src="' + archiveAssetHref(questionId, id) + '" alt="' + alt + '" loading="lazy" role="button" tabindex="0" aria-label="Open diagram: ' + alt + '"></figure>';
   });
 }
 
@@ -111,22 +113,32 @@ function archiveLegacySourceLinks(sources: { sourceKey: string; printedPart: str
 const questionVersionSelect = (admin: boolean) => ({
   id: true,
   texts: { where: english, select: {
-    statement: true, ...(admin && { teacherNote: true }), solution: true, markSchemeText: true, markSchemeStatus: true,
+    statement: true, ...(admin && { teacherNote: true }), answer: true, hint: true, solution: true, markSchemeText: true, markSchemeStatus: true,
   } },
   parts: { orderBy: { position: "asc" }, select: {
-    maxPoints: true, texts: { where: english, select: { prompt: true, markSchemeText: true, markSchemeStatus: true } },
+    maxPoints: true, texts: { where: english, select: { prompt: true, answer: true, markSchemeText: true, markSchemeStatus: true } },
     options: { orderBy: { position: "asc" }, select: { texts: { where: english, select: { text: true } } } },
   } },
-  assets: { where: { role: { in: ["STATEMENT", "SOLUTION", "MARK_SCHEME"] }, ...localeAsset, file: fileWhere }, select: { id: true, caption: true, role: true } },
+  assets: { where: { role: { in: ["STATEMENT", "ANSWER", "HINT", "SOLUTION", "MARK_SCHEME"] }, ...localeAsset, file: fileWhere }, select: { id: true, caption: true, role: true } },
 } satisfies Prisma.TaskVersionSelect);
 
 type QuestionDetails = Awaited<ReturnType<typeof lookupExamArchiveQuestionCards>>[number];
 type QuestionVersion = Prisma.TaskVersionGetPayload<{ select: ReturnType<typeof questionVersionSelect> }>;
 
-function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails, version?: QuestionVersion) {
+const answerVersionSelect = {
+  id: true, texts: { where: english, select: { answer: true, hint: true } },
+  parts: { orderBy: { position: "asc" }, select: { texts: { where: english, select: { answer: true } } } },
+} satisfies Prisma.TaskVersionSelect;
+type AnswerVersion = Prisma.TaskVersionGetPayload<{ select: typeof answerVersionSelect }>;
+
+function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails, version?: QuestionVersion, answerVersion?: AnswerVersion) {
   const { question, rights, summary, topics, papers } = details;
   const internal = question.internalContent;
   const text = version?.texts[0];
+  const separated = splitArchiveSolution(internal?.solutionHtml ?? text?.solution);
+  const completeAnswerVersion = !internal || question.sources.length === 1;
+  const answer = separated.answer || (completeAnswerVersion ? archiveVersionAnswer(internal ? answerVersion : version) : "");
+  const hint = (internal ? answerVersion : version)?.texts[0]?.hint?.trim();
   const printedLabel = question.sources.length === 1 ? question.sources[0].printedPart : null;
   const partCount = version?.parts.length ?? 0;
   const parts = version?.parts.flatMap((part, index) => {
@@ -160,8 +172,10 @@ function archiveQuestionCard(access: ExamArchiveAccess, details: QuestionDetails
     sourceLinks: internal ? archiveLegacySourceLinks(question.sources) : [],
     teacherNotesHtml: access.admin ? archiveHtml(text?.teacherNote) || null : null,
     support: {
-      solution: !!internal?.solutionHtml?.trim() || archiveLegacyAssetLinks(internal?.solutionImages, "diagram").length > 0 ||
-        rights.solution && (!!text?.solution?.trim() || hasAsset("SOLUTION")),
+      answer: !!answer && (!!internal || rights.solution) || rights.solution && hasAsset("ANSWER"),
+      hint: !!hint && (!!internal || rights.solution) || rights.solution && hasAsset("HINT"),
+      solution: !!internal && !!separated.solution.trim() || archiveLegacyAssetLinks(internal?.solutionImages, "diagram").length > 0 ||
+        rights.solution && (!!separated.solution.trim() || hasAsset("SOLUTION")),
       markScheme: !!typedScheme || rights.markScheme && (hasVerifiedMarkScheme(text) ||
         !!version?.parts.some(part => hasVerifiedMarkScheme(part.texts[0])) || hasAsset("MARK_SCHEME")),
     },
@@ -172,12 +186,22 @@ async function questionCardsById(access: ExamArchiveAccess, ids: string[]) {
   const details = await lookupExamArchiveQuestionCards(access, ids);
   const approvedVersions = details.flatMap(({ rights, question }) => rights.statement && question.taskVersionId
     ? [publishedVersion(question.taskVersionId, question.syllabus)] : []);
-  const versions = approvedVersions.length ? await db().taskVersion.findMany({
-    where: { OR: approvedVersions }, select: questionVersionSelect(access.admin),
-  }) : [];
+  const answerVersions = details.flatMap(({ question }) => question.internalContent && question.taskVersionId
+    ? [{ id: question.taskVersionId, syllabus: question.syllabus }] : []);
+  const [versions, savedAnswers] = await Promise.all([
+    approvedVersions.length ? db().taskVersion.findMany({
+      where: { OR: approvedVersions }, select: questionVersionSelect(access.admin),
+    }) : [],
+    answerVersions.length ? db().taskVersion.findMany({
+      where: { OR: answerVersions }, select: answerVersionSelect,
+    }) : [],
+  ]);
   const versionById = new Map(versions.map(row => [row.id, row]));
+  const answersByVersion = new Map(savedAnswers.map(row => [row.id, row]));
   const questionById = new Map(details.map(row => [row.question.id,
-    archiveQuestionCard(access, row, row.question.taskVersionId ? versionById.get(row.question.taskVersionId) : undefined),
+    archiveQuestionCard(access, row,
+      row.question.taskVersionId ? versionById.get(row.question.taskVersionId) : undefined,
+      row.question.taskVersionId ? answersByVersion.get(row.question.taskVersionId) : undefined),
   ]));
   await db().auditEvent.createMany({ data: details.map(({ question }) => ({
     actorId: access.actor.id, action: "EXAM_ARCHIVE_QUESTION_READ", targetId: question.id,
@@ -203,21 +227,36 @@ export async function examArchiveQuestionCards(access: ExamArchiveAccess, questi
   return cards;
 }
 
-export async function examArchiveSupport(access: ExamArchiveAccess, rawId: string, kind: "solution" | "mark-scheme") {
+export async function examArchiveSupport(access: ExamArchiveAccess, rawId: string, kind: ArchiveSupportKind) {
   const { question, rights } = await lookupExamArchiveQuestion(access, rawId);
   const solution = kind === "solution";
+  const role = { answer: "ANSWER", hint: "HINT", solution: "SOLUTION", "mark-scheme": "MARK_SCHEME" }[kind] as ArchiveAssetRole;
+  if ((kind === "answer" || kind === "hint") && question.internalContent) {
+    const internal = await db().examArchiveInternalContent.findUnique({
+      where: { questionId: question.id }, select: { solutionHtml: true },
+    });
+    const storedAnswer = kind === "answer" ? splitArchiveSolution(internal?.solutionHtml).answer : "";
+    const version = !storedAnswer && question.taskVersionId && (kind === "hint" || question.sources.length === 1)
+      ? await db().taskVersion.findFirst({
+        where: { id: question.taskVersionId, syllabus: question.syllabus }, select: answerVersionSelect,
+      }) : undefined;
+    const html = archiveHtml(storedAnswer || (kind === "answer" ? archiveVersionAnswer(version ?? undefined) : version?.texts[0]?.hint));
+    ensure(html, 404, "NOT_FOUND");
+    await logExamArchiveAccess(access, role + "_READ", question.id);
+    return { html, assets: [] };
+  }
   if (solution && question.internalContent) {
     const internal = await db().examArchiveInternalContent.findUnique({
       where: { questionId: question.id }, select: { solutionHtml: true, solutionImages: true, images: true },
     });
-    const html = archiveTypedHtml(question.id, internal?.solutionHtml, internal?.images);
+    const html = archiveTypedHtml(question.id, splitArchiveSolution(internal?.solutionHtml).solution, internal?.images);
     const assets = archiveLegacyAssetLinks(internal?.solutionImages, "diagram");
     if (html || assets.length) {
       await logExamArchiveAccess(access, "SOLUTION_READ", question.id);
       return { html, assets };
     }
   }
-  if (!solution && question.internalContent) {
+  if (kind === "mark-scheme" && question.internalContent) {
     const internal = await db().examArchiveInternalContent.findUnique({
       where: { questionId: question.id }, select: { images: true, markSchemes: true },
     });
@@ -229,14 +268,13 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
       return { html, assets: [] };
     }
   }
-  ensure(question.taskVersionId && (solution ? rights.solution : rights.markScheme), 404, "NOT_FOUND");
-  const role = solution ? "SOLUTION" : "MARK_SCHEME";
+  ensure(question.taskVersionId && (kind === "mark-scheme" ? rights.markScheme : rights.solution), 404, "NOT_FOUND");
   const version = await db().taskVersion.findFirst({
     where: publishedVersion(question.taskVersionId, question.syllabus),
     select: {
-      texts: { where: english, select: { solution: true, markSchemeText: true, markSchemeStatus: true } },
+      texts: { where: english, select: { answer: true, hint: true, solution: true, markSchemeText: true, markSchemeStatus: true } },
       parts: { orderBy: { position: "asc" }, select: {
-        texts: { where: english, select: { markSchemeText: true, markSchemeStatus: true } },
+        texts: { where: english, select: { answer: true, markSchemeText: true, markSchemeStatus: true } },
       } },
       assets: { where: { role, ...localeAsset, file: fileWhere }, select: { id: true, caption: true } },
     },
@@ -245,17 +283,22 @@ export async function examArchiveSupport(access: ExamArchiveAccess, rawId: strin
   const text = version.texts[0];
   const partSchemes = version.parts.flatMap(part =>
     part.texts[0]?.markSchemeStatus === "VERIFIED" && part.texts[0].markSchemeText ? [part.texts[0].markSchemeText] : []);
-  const html = archiveHtml(solution ? text?.solution : text?.markSchemeStatus === "VERIFIED" && text.markSchemeText
-    ? text.markSchemeText : partSchemes.join("\n"));
+  const sources = {
+    answer: splitArchiveSolution(text?.solution).answer || archiveVersionAnswer(version),
+    hint: text?.hint,
+    solution: splitArchiveSolution(text?.solution).solution,
+    "mark-scheme": text?.markSchemeStatus === "VERIFIED" && text.markSchemeText ? text.markSchemeText : partSchemes.join("\n"),
+  };
+  const html = archiveHtml(sources[kind]);
   const assets = rights.assets ? archiveAssetLinks(question.id, version.assets) : [];
   ensure(html || assets.length, 404, "NOT_FOUND");
-  await logExamArchiveAccess(access, solution ? "SOLUTION_READ" : "MARK_SCHEME_READ", question.id);
+  await logExamArchiveAccess(access, role + "_READ", question.id);
   return { html, assets };
 }
 
 function allowedAssetRoles(rights: ArchiveRights): ArchiveAssetRole[] {
   if (!rights.statement || !rights.assets) return [];
-  return ["STATEMENT", ...(rights.solution ? ["SOLUTION" as const] : []), ...(rights.markScheme ? ["MARK_SCHEME" as const] : [])];
+  return ["STATEMENT", ...(rights.solution ? ["ANSWER" as const, "HINT" as const, "SOLUTION" as const] : []), ...(rights.markScheme ? ["MARK_SCHEME" as const] : [])];
 }
 
 export function archiveImageMatchesType(bytes: Buffer, mime: string) {

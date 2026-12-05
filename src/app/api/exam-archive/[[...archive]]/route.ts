@@ -61,7 +61,7 @@ async function dispatch(request: Request, context: { params: Promise<{ archive?:
       if (collection === "papers" && parts.length === 4 && subroute === "pdf") return await examArchivePdf(access, id, asset, request);
       if (collection === "questions") {
         if (parts.length === 2) return respond(request, await examArchiveQuestion(access, id));
-        if (parts.length === 3 && (subroute === "solution" || subroute === "mark-scheme")) {
+        if (parts.length === 3 && (subroute === "answer" || subroute === "hint" || subroute === "solution" || subroute === "mark-scheme")) {
           return respond(request, await examArchiveSupport(access, id, subroute));
         }
         if (parts.length === 4 && subroute === "assets") return await examArchiveAsset(access, id, asset, request);
