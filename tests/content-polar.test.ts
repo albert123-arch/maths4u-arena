@@ -7,7 +7,7 @@ import { packageTask } from "../src/lib/content-packages";
 import { readPackageAssets } from "../src/lib/content-package-assets";
 import { squareSnapshot, nextSquareReview } from "../src/lib/square-model";
 import { automaticPoints } from "../src/lib/works";
-const p=contentPackage("9231-fp1-polar");
+const p=contentPackage("9231-fp1-polar","1.0.1");
 test("Polar package: all 63 supplied identities, five lessons and solution-only diagrams",async()=>{
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,63);
  assert.equal(p.questions.filter(q=>q.collection!=="exam").length,40);
@@ -19,7 +19,7 @@ test("Polar package: all 63 supplied identities, five lessons and solution-only 
 });
 test("Polar complete answers, fresh variants, notes and guidance have valid mathematics rendering",()=>{
  for(const lesson of p.lessons){
-  const topic=packageTopic(lesson.id)!,dto=squarePublicLesson(topic);
+  const topic=packageTopic(lesson.id,"1.0.1")!,dto=squarePublicLesson(topic);
   assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const raw=JSON.stringify(dto);

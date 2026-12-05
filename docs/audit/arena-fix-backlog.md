@@ -130,3 +130,8 @@ FP1 Summation owner-v2 implementation: complete source mapping, exact fractions,
 ## 2026-12-06 — FP1 Matrices owner edition
 
 Completed locally: FP1 Matrices 1 source coverage and arbitrary nonzero null-product witnesses; 3 by 3 input, cofactor transpose and non-collapsed/vertical line cases. Owner Polar chapter follows before the combined publication.
+
+
+## 2026-12-06 — FP1 Polar and combined release
+
+FP1-POLAR-OWNER-V1: implementation, 94 source checks at desktop/mobile, 60-task API sweep, ten one-page A4 sheets and isolated preservation complete; final combined local release checks pass (74 lesson flows); publication and live verification follow. Retire only 40 teaching tasks; preserve all 63 authored exams. [Detailed evidence](fp1-polar-owner-v1-20261206.md).

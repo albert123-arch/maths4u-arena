@@ -23,6 +23,7 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.constantKind) return {en: "Give an exact expression. Use pi, e^(...) or exp(...), ln(...) and sqrt(...). Put a whole denominator in brackets.",ru:"Введите точное выражение: pi, e^(...) или exp(...), ln(...), sqrt(...). Знаменатель целиком заключайте в скобки.",placeholder:"Exact expression"};
   if (f.mixedNumber) return {
     en: f.mixedNumber === "simplest" ? "Enter the mixed number with the fractional part in simplest form." : "Enter the whole number and the fractional part.",
     ru: f.mixedNumber === "simplest" ? "Запишите смешанное число и сократите дробную часть." : "Введите целую и дробную части.",

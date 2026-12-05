@@ -40,7 +40,8 @@ import study9231Fp1Summation from "../../content/original/9231-fp1/summation-stu
 import previous9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study.json";
 import rawStudy9231Fp1Matrices1 from "../../content/original/9231-fp1/matrices1-study-v1.json";
 import { matrixStudyPresentation } from "./matrix-display";
-import study9231Fp1Polar from "../../content/original/9231-fp1/polar-study.json";
+import previous9231Fp1Polar from "../../content/original/9231-fp1/polar-study.json";
+import study9231Fp1Polar from "../../content/original/9231-fp1/polar-study-v1.json";
 import study9231Fp1Vectors from "../../content/original/9231-fp1/vectors-study.json";
 import study9231Fp1Induction from "../../content/original/9231-fp1/induction-study.json";
 import study9231Fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-study.json";
@@ -257,6 +258,7 @@ function lessonById(id: string, version?: string) {
   if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp1Matrices1, id)) {
     return (previous9231Fp1Matrices1 as Record<string, AuthoredLesson>)[id];
   }
+  if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp1Polar, id)) return (previous9231Fp1Polar as Record<string, AuthoredLesson>)[id];
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -306,7 +308,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
   const fields = authoredFields(check).map(field => {
     const { key, label, type, variables, dimension, rows, columns, options, inverseAngle } = field;
     return {
-      key, label, type, variables, dimension, ...(rows && columns && { rows, columns }),
+      key, label, type, variables, dimension, ...(rows && columns && { rows, columns }), ...(field.constant && { constantKind: field.constant.kind }),
       ...(/[\\$]/.test(label) && { labelHtml: renderContent(label) }),
       ...(options && { options: displayStudyOptions(options, optionShift) }),
       ...(inverseAngle && { inverseAngle: true }),
@@ -321,7 +323,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -385,7 +387,7 @@ function studyAnswerMatches(field: StudyField, answer: string, prompt: string) {
 }
 
 function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, policy: LessonPrecision | undefined): StudyCheckResult | undefined {
-  const format = { ...field, ...lessonAnswerPrecision(policy, check.id, field, check.prompt) };
+  const format = { ...field, ...(field.constant && {constantKind:field.constant.kind}), ...lessonAnswerPrecision(policy, check.id, field, check.prompt) };
   const { significantFigures, decimalPlaces, classroom } = format;
   const mixedFeedback = mixedNumberFeedback(format.mixedNumber, input);
   if (mixedFeedback) return { status: "retry", feedback: renderContent("<p>" + mixedFeedback + "</p>") };
@@ -403,6 +405,7 @@ function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, p
     if (correct) return undefined;
     const monicHint = monicEquationFeedback(field, answer);
     if (monicHint) return { status: "retry", feedback: renderContent("<p>" + monicHint + "</p>") };
+    if (field.constant && /^[+-]?(?:\d*\.\d+|\d+)$/u.test(answer.trim()))precisionHint="<p>Give the exact expression, using pi, e^(...) or ln(...) as needed; keep brackets around a whole denominator.</p>";
     if (!field.inverseAngle && isRoundedNumberAnswer(field, answer, mechanics || !!classroom)) {
       precisionHint = "<p>" + (format.mixedNumber || significantFigures || decimalPlaces !== undefined ? answerFormat(format).en : classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback) + "</p>";
     }
@@ -454,7 +457,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

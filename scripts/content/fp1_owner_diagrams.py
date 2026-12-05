@@ -7,7 +7,7 @@ import fitz,re,json,hashlib,copy,xml.etree.ElementTree as ET
 from pypdf import PdfReader,PdfWriter
 from pypdf.generic import IndirectObject,DictionaryObject,NameObject,DecodedStreamObject
 ROOT=Path(__file__).resolve().parents[2]
-def extract(SOURCE,MD,dest,manifest,formula_names=()):
+def extract(SOURCE,MD,dest,manifest,formula_names=(),preserve_outer_bounds=False):
  dest.mkdir(parents=True,exist_ok=True)
  public_prefix='/'+dest.relative_to(ROOT/'public').as_posix()+'/'
  reader=PdfReader(SOURCE);doc=fitz.open(SOURCE);names=list(re.finditer(r'!\[([^\]]+)\]\(([^)]+\.svg)\)',MD.read_text(encoding='utf8')))
@@ -22,7 +22,7 @@ def extract(SOURCE,MD,dest,manifest,formula_names=()):
  # Panel boundaries follow actual axes frames, not equal-width guesses.
  NS='http://www.w3.org/2000/svg';ET.register_namespace('',NS);ET.register_namespace('xlink','http://www.w3.org/1999/xlink')
  previous=json.loads(manifest.read_text(encoding='utf8'))if manifest.exists()else None
- report=[]
+ report=[];seen={}
  for source,(pn,xref,pdfname,bb)in zip(names,forms):
   stem=Path(source[2]).stem
   if stem in formula_names:
@@ -38,15 +38,21 @@ def extract(SOURCE,MD,dest,manifest,formula_names=()):
   legend=[line['bbox'][1]for b in pg.get_text('dict')['blocks']if 'lines'in b for line in b['lines']if ''.join(s['text']for s in line['spans']).strip()in ['Object','Image','Fixed / invariant line or displacement']]
   if legend:h=min(h,min(legend)-4)
   count=len(frames);files=[]
-  if count==1:
+  if count==1 and not preserve_outer_bounds:
    visible=[line['bbox']for b in pg.get_text('dict')['blocks']if 'lines'in b for line in b['lines']if line['bbox'][3]<=h]
    left=max(0,min([frames[0].x0-38]+[b[0]-3 for b in visible]));right=min(w,max([frames[0].x1+20]+[b[2]+3 for b in visible]));cuts=[left,right]
   for i in range(count):
    tree=copy.deepcopy(root);left=cuts[i];pw=cuts[i+1]-left;assert frames[i].x0>=left and frames[i].x1<=left+pw,stem;tree.set('viewBox',f'{left:.4f} 0 {pw:.4f} {h:.4f}');tree.set('width',str(round(pw,4)));tree.set('height',str(round(h,4)));tree.set('role','img')
    title=ET.Element('{'+NS+'}title');title.text=source[1]+(f' Panel {i+1} of {count}.'if count>1 else'');tree.insert(0,title)
    rect=ET.Element('{'+NS+'}rect',dict(x=str(left),y='0',width=str(pw),height=str(h),fill='#fff'));tree.insert(1,rect)
-   filename=stem.replace('_','-')+(f'-panel-{i+1}'if count>1 else'')+'.svg';file=dest/filename;file.write_bytes(re.sub(rb'[\t ]+$',b'',ET.tostring(tree,encoding='utf8',xml_declaration=True),flags=re.M))
+   filename=stem.replace('_','-')+(f'-panel-{i+1}'if count>1 else'')+'.svg';file=dest/filename;data=re.sub(rb'[\t ]+$',b'',ET.tostring(tree,encoding='utf8',xml_declaration=True),flags=re.M)
+   geometry=re.sub(rb'<title>.*?</title>',b'',data,flags=re.S)
+   if filename in seen:
+    assert seen[filename][0]==geometry,('Repeated source diagram has different vector geometry',filename)
+    files.append(copy.deepcopy(seen[filename][1]));continue
+   file.write_bytes(data)
    files.append(dict(src=public_prefix+filename,width=pw,height=h,plotFrame=[frames[i].x0,frames[i].y0,frames[i].x1,frames[i].y1],viewBox=[left,0,pw,h],sha256=hashlib.sha256(file.read_bytes()).hexdigest()))
+   seen[filename]=(geometry,copy.deepcopy(files[-1]))
   report.append(dict(source=source[2],page=pn,mode='Native vector form; original colours retained',files=files))
  if previous:
   current={f['src']for r in report for f in r['files']}

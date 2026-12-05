@@ -126,3 +126,8 @@ Owner-approved Summation v2 is rebuilt locally: seven source-complete lessons; b
 ## 2026-12-06 — FP1 Matrices owner edition
 
 Matrices owner edition: complete source mapping, exact ordered matrix input, native SVG geometry and readable independent matrix equations. Source A/B slips corrected; nonzero conditions explicitly checked. [Evidence](fp1-matrices1-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP1 Polar and combined release
+
+Polar owner edition addresses the exact exponential/log/pi input gap, retains non-negative-radius geometry and full question parts, and keeps the authored bank and private archive intact. [Detailed evidence](fp1-polar-owner-v1-20261206.md).

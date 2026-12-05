@@ -87,6 +87,9 @@ def worked(raw):
  if marker:q=raw[:marker.start()].strip();rest=raw[marker.start():]
  else:
   parts=re.split(r'\n\s*\n',raw,maxsplit=1);q=parts[0];rest=parts[1]if len(parts)>1 else ''
+  # Keep a second paragraph of mixed-question instructions visible.
+  if re.match(r'^\(a\) (?:Sketch|Show|Find|State|Determine|Calculate)',rest):
+   parts=re.split(r'\n\s*\n',rest,maxsplit=1);q+='\n\n'+parts[0];rest=parts[1]if len(parts)>1 else''
   # A directive followed by its displayed expression is one question.
   if re.search(r'(?:that|for|terms of|following|series|sum|given by|where|Find|find|Evaluate|evaluate)[.:]?$',q)and rest.startswith('$$'):
    end=rest.index('$$',2)+2;q+='\n\n'+rest[:end];rest=rest[end:].strip()
@@ -103,6 +106,19 @@ def answer_html(fs):
   if f['type']=='choice':show=f['options'][str(f['expected'])]
   elif f['type']=='matrix':
    rows=f['expected'].split(';');show=math(r'\begin{pmatrix}'+r'\\'.join(' & '.join(tex(v.replace('^','**'))for v in row.split(','))for row in rows)+r'\end{pmatrix}')
+  elif f['type']=='set'and re.search(r'[\[\]()U]',f['expected']):
+   def bounds(raw):
+    raw=raw.strip()
+    if raw in ['inf','+inf']:return r'\infty'
+    if raw=='-inf':return r'-\infty'
+    return tex(raw.replace('^','**'))
+   pieces=[]
+   for piece in f['expected'].split('U'):
+    part=piece.strip()
+    if part[0]in '(['and part[-1]in ')]':
+     lo,hi=part[1:-1].split(',');pieces.append(r'\left'+part[0]+bounds(lo)+','+bounds(hi)+r'\right'+part[-1])
+    else:pieces.append(r'\{'+','.join(bounds(v)for v in part.strip('{}').split(','))+r'\}')
+   show=math(r'\cup'.join(pieces))
   elif f['type']=='set':show=math(r'\varnothing')if f['expected']=='none'else math(r'\{'+','.join(tex(v.replace('^','**'))for v in f['expected'].split(','))+r'\}')
   elif f['type']=='pairs':show=math(tex(S.sympify(f['expected'].replace('^','**'))))
   elif f['type']=='equation':show=math(tex(str(f['expected']).replace('^','**'))+'=0')

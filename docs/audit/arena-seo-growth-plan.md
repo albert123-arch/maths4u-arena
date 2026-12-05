@@ -98,3 +98,8 @@ Summation owner revision retains all existing topic URLs and the chapter canonic
 ## 2026-12-06 — FP1 Matrices owner edition
 
 Matrices retains its chapter canonical and all five existing lesson URLs; adds five substantial lessons. Descriptions <=160 characters; A4 remains noindex. No traffic or indexing gains asserted.
+
+
+## 2026-12-06 — FP1 Polar and combined release
+
+Polar preserves all five original lesson URLs and adds five source-complete topics with concise metadata, canonical links and an ordered chapter path. Revision pages remain noindex; no thin alternate query pages or archive indexing is introduced. [Detailed evidence](fp1-polar-owner-v1-20261206.md).

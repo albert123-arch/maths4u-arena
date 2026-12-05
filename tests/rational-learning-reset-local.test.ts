@@ -12,7 +12,7 @@ const localFixture = process.env.MATHS4U_ENV === "test" && target?.hostname === 
   && target.port === "33317" && /^\/maths4u_test_arena_curriculum_[a-f0-9]{10}$/.test(target.pathname);
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
-test("Rational owner-approved reset deletes only retired practice evidence, never retained task results", { skip: !localFixture }, async () => {
+test("Rational release preserves historical evidence while fresh exercises get new identities", { skip: !localFixture }, async () => {
   const client = db(), p = contentPackage("9231-fp1-rational");
   const retired = bankRevision(p.key)!.retired!;
   try {
@@ -31,8 +31,8 @@ test("Rational owner-approved reset deletes only retired practice evidence, neve
           userId: actor.id, taskVersionId, eventKey: randomUUID(), contentVersion: "qa-reset-fixture",
           answers: {}, correct: true, helpUsed: false,
         } }));
-        assert.equal(await resetRetiredPracticeProgress(tx, p), 1);
-        assert.equal(await tx.independentCheck.count({ where: { id: rows[0].id } }), 0);
+        assert.equal(await resetRetiredPracticeProgress(tx, p), 0);
+        assert.equal(await tx.independentCheck.count({ where: { id: rows[0].id } }), 1);
         assert.equal(await tx.independentCheck.count({ where: { id: { in: rows.slice(1).map(row => row.id) } } }), 2);
         throw rollback;
       }, { timeout: 30000 });

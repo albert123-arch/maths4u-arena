@@ -1,5 +1,6 @@
 /** Bounded exact algebra for independent practice; never eval user input. */
 import { isCoordinateField, normaliseAnswerLabel, rangeOutputs, scalarLabels, setSymbol } from "./answer-notation";
+import { constantAst, constantAstText, type ConstantAst } from "./exact-expression-ast";
 import { matrixCells } from "./matrix-answer";
 import { sameRationalFunction } from "./rational-function-answer";
 type Rat = [bigint, bigint];
@@ -169,7 +170,7 @@ function checkVariable(name: string, allowed: string[], range: boolean) {
   throw new AnswerVariableError("This field asks for " + allowed.slice(0, 2).join(" or ") + ". Use that symbol in your answer.");
 }
 
-const answerVariable = /^(?:[a-z](?:\^-1)?(?:\(x\))?|lambda)$/i;
+const answerVariable = /^(?:[a-z](?:\^-1)?(?:\(x\))?|lambda|theta)$/i;
 
 function comparisonInterval(raw: string, allowed: string[], range: boolean): Interval | undefined {
   const parts = raw.split(/(<=|>=|<|>)/).map(part => part.trim());
@@ -364,7 +365,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; left_zero?:string };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -438,7 +439,7 @@ export function scalarAnswerValue(field: ExactField, input: string): string {
 }
 
 export function isRoundedNumberAnswer(field: ExactField, input: string, includeInteger = false) {
-  if (field.type !== "number" || typeof field.expected !== "string") return false;
+  if (field.type !== "number" || typeof field.expected !== "string" || field.constant) return false;
   const entered = normalize(scalarAnswerValue(field, input));
   const decimals = /^[+-]?\d*\.(\d+)$/.exec(entered)?.[1].length
     ?? (includeInteger && /^[+-]?\d+$/.test(entered) ? 0 : undefined);
@@ -448,7 +449,7 @@ export function isRoundedNumberAnswer(field: ExactField, input: string, includeI
 }
 
 function roundableScalar(field: ExactField, allowInteger: boolean) {
-  if (field.type !== "number" || typeof field.expected !== "string" || field.variables?.length) return undefined;
+  if (field.type !== "number" || typeof field.expected !== "string" || field.variables?.length || field.constant) return undefined;
   const value = numeric(field.expected);
   return Number.isFinite(value) && (!Number.isInteger(value) || allowInteger && Math.abs(value) >= 1000) ? value : undefined;
 }
@@ -526,9 +527,79 @@ function ratioParts(input: string) {
   return parts;
 }
 
+export type ExactConstant = {kind:"pi"}|{kind:"log"}|{kind:"exp";argument:string};
+
+/** Exact constants are opt-in in the immutable question descriptor. */
+function sameExactConstant(actual:string,expected:string,descriptor:ExactConstant):boolean {
+ type CP=Map<number,Scalar>;type RF={n:CP;d:CP};
+ const one=()=>new Map<number,Scalar>([[0,scalar(BigInt(1))]]);
+ const cp=(s:Scalar):CP=>s.size?new Map([[0,s]]):new Map();
+ function plus(a:CP,b:CP,sign=BigInt(1)):CP {const c=new Map(a);for(const[k,v]of b){const w=add(c.get(k)??new Map(),v,sign);if(w.size)c.set(k,w);else c.delete(k);}if(c.size>25)fail();return c;}
+ function times(a:CP,b:CP):CP {let c:CP=new Map();for(const[i,u]of a)for(const[j,v]of b){if(i+j>24)fail();c=plus(c,new Map([[i+j,mul(u,v)]]));}return c;}
+ function combine(a:RF,b:RF,op:string):RF {
+  if(op==="/"){if(!b.n.size)fail();return{n:times(a.n,b.d),d:times(a.d,b.n)};}
+  if(op==="*")return{n:times(a.n,b.n),d:times(a.d,b.d)};
+  return{n:plus(times(a.n,b.d),times(b.n,a.d),op==="-"?-BigInt(1):BigInt(1)),d:times(a.d,b.d)};
+ }
+ function power(a:RF,n:number):RF {if(!Number.isInteger(n)||Math.abs(n)>12)fail();if(n<0){if(!a.n.size)fail();a={n:a.d,d:a.n};}let v:RF={n:one(),d:one()};for(let i=0;i<Math.abs(n);i++)v=combine(v,a,"*");return v;}
+ function fractionOf(n:ConstantAst):Rat {const v=pscalar(poly(constantAstText(n)));if([...v.keys()].some(k=>k!==1))return fail();return v.get(1)??[BigInt(0),BigInt(1)];}
+ function rational(n:Rat):number {const v=Number(n[0])/Number(n[1]);if(!Number.isFinite(v))fail();return v;}
+ function exponentialArgument(n:ConstantAst):ConstantAst|undefined {
+  if(n.kind==="name"&&n.value==="e")return{kind:"number",value:"1"};
+  if(n.kind==="call"&&n.name==="exp")return n.argument;
+  if(n.kind==="binary"&&n.op==="^"){const a=exponentialArgument(n.left);if(a)return{kind:"binary",op:"*",left:a,right:n.right};}
+  if(n.kind==="call"&&n.name==="sqrt"){const a=exponentialArgument(n.argument);if(a)return{kind:"binary",op:"/",left:a,right:{kind:"number",value:"2"}};}
+ }
+ let operations=0;
+ function rf(n:ConstantAst):RF {
+  if(++operations>500)fail();
+  const a=exponentialArgument(n);
+  if(a){if(descriptor.kind!=="exp")return fail();const value=poly(constantAstText(a)),unit=poly(descriptor.argument);if(!unit.size||numeric(descriptor.argument)<=0)fail();let multiple:Scalar|undefined;
+   if(!value.size)multiple=scalar(BigInt(0));else{const degree=unit.keys().next().value!;multiple=mul(value.get(degree)??new Map(),inv(unit.get(degree)!));if(!same(value,pmul(unit,constant(multiple))))fail();}
+   if([...multiple.keys()].some(k=>k!==1))fail();const r=multiple.get(1)??[BigInt(0),BigInt(1)];if(r[1]!==BigInt(1)||r[0]<-BigInt(12)||r[0]>BigInt(12))fail();return power({n:new Map([[1,scalar(BigInt(1))]]),d:one()},Number(r[0]));
+  }
+  if(n.kind==="name"){if(n.value!=="pi"||descriptor.kind!=="pi")return fail();return{n:new Map([[1,scalar(BigInt(1))]]),d:one()};}
+  if(n.kind==="negative")return combine({n:cp(scalar(-BigInt(1))),d:one()},rf(n.value),"*");
+  if(n.kind==="binary"){
+   if(n.op==="^")return power(rf(n.left),rational(fractionOf(n.right)));
+   return combine(rf(n.left),rf(n.right),n.op);
+  }
+  if(n.kind==="call"&&n.name!=="sqrt")return fail();
+  return{n:cp(pscalar(poly(constantAstText(n)))),d:one()};
+ }
+ type Logs=Map<string,Rat>;
+ function lplus(a:Logs,b:Logs,sign=BigInt(1)):Logs{const c=new Map(a);for(const[k,v]of b){const t=radd(c.get(k)??[BigInt(0),BigInt(1)],[sign*v[0],v[1]]);if(t[0])c.set(k,t);else c.delete(k);}if(c.size>30)fail();return c;}
+ function scale(a:Logs,v:Rat):Logs{return new Map([...a].map(([k,t])=>[k,rmul(t,v)]).filter(([,t])=>(t as Rat)[0]) as [string,Rat][]);}
+ function scalarLog(a:Logs):Rat{if([...a.keys()].some(k=>k!=="constant"))return fail();return a.get("constant")??[BigInt(0),BigInt(1)];}
+ function logArg(n:ConstantAst):Logs {
+  const raw=constantAstText(n),v=poly(raw);if(numeric(raw)<=0)fail();
+  const simple=[...v.keys()].every(k=>k===0)&&[...(v.get(0)??new Map()).keys()].every(k=>k===1);
+  if(simple){const [a,b]=(v.get(0)??new Map()).get(1)??[BigInt(0),BigInt(1)];if(a>BigInt(1000000)||b>BigInt(1000000))fail();const out:Logs=new Map();
+   function factor(v:bigint,sign:bigint){for(let p=BigInt(2);p*p<=v;p++){let count=BigInt(0);while(v%p===BigInt(0)){v/=p;count++;}if(count){const k="ln:"+p,t=radd(out.get(k)??[BigInt(0),BigInt(1)],[count*sign,BigInt(1)]);if(t[0])out.set(k,t);else out.delete(k);}}if(v>BigInt(1)){const k="ln:"+v,t=radd(out.get(k)??[BigInt(0),BigInt(1)],[sign,BigInt(1)]);if(t[0])out.set(k,t);else out.delete(k);}}
+   factor(a,BigInt(1));factor(b,-BigInt(1));return out;
+  }
+  return new Map([["ln:"+JSON.stringify(polynomialKey(raw)),[BigInt(1),BigInt(1)]]]);
+ }
+ function logs(n:ConstantAst):Logs {
+  if(++operations>500)fail();
+  if(n.kind==="negative")return scale(logs(n.value),[-BigInt(1),BigInt(1)]);
+  if(n.kind==="call"&&n.name==="ln")return logArg(n.argument);
+  if(n.kind==="binary"){
+   if(n.op==="+"||n.op==="-")return lplus(logs(n.left),logs(n.right),n.op==="-"?-BigInt(1):BigInt(1));
+   if(n.op==="/"){const [a,b]=scalarLog(logs(n.right));return scale(logs(n.left),rat(b,a));}
+   if(n.op==="*"){const a=logs(n.left),b=logs(n.right);return [...a.keys()].every(k=>k==="constant")?scale(b,scalarLog(a)):scale(a,scalarLog(b));}
+  }
+  const r=fractionOf(n);return r[0]?new Map([["constant",r]]):new Map();
+ }
+ const a=constantAst(actual),b=constantAst(expected);
+ if(descriptor.kind==="log")return !lplus(logs(a),logs(b),-BigInt(1)).size;
+ const u=rf(a),v=rf(b);return !plus(times(u.n,v.d),times(v.n,u.d),-BigInt(1)).size;
+}
+
 export function checkExact(field: ExactField, input: string, prompt?: string): boolean {
   if (typeof input !== "string" || !input.trim() || input.length > 400) fail();
   input = scalarAnswerValue(field, input);
+  if(field.constant){if(field.type!=="number"||typeof field.expected!=="string"||field.variables?.length||field.form)return fail();return sameExactConstant(input,field.expected,field.constant);}
   // Opt-in descriptor is saved in the assigned immutable version. Existing
   // exact fields never acquire a tolerance through a later content package.
   if(field.type==="approximate"){

@@ -152,3 +152,8 @@ Summation §1.3: all 21 source worked examples, 14 Your Turn and 50 independent 
 ## 2026-12-06 — FP1 Matrices owner edition
 
 Matrices: 10 lessons, 31 worked examples, 20 Your Turn, 66 independent questions and 30 fresh practice pairs. 60 authored exams preserved. All geometric figures SVG; calculation illustrations are KaTeX/HTML. [Review](fp1-matrices1-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP1 Polar and combined release
+
+Polar §1.5: 10 full lessons, 32 worked examples, 94 source checks and 30 fresh practice pairs; source geometry and all exact calculations reviewed. KaTeX/HTML calculations; SVG geometry only. [Detailed evidence](fp1-polar-owner-v1-20261206.md).

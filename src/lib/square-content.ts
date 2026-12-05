@@ -115,7 +115,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic()): Sq
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent(topic.summary.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
-  return { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions: questionsForTopic(topic.key, topic.version).map(q => ({ uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })), marks: q.marks, manual: /sketch|explain|justify/i.test(q.prompt_html) || q.collection === "exam" || q.collection === "mixed" })) };
+  return { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions: questionsForTopic(topic.key, topic.version).map(q => ({ uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })), marks: q.marks, manual: /sketch|explain|justify/i.test(q.prompt_html) || q.collection === "exam" || q.collection === "mixed" })) };
 }
 export function learningTopic(key:string){return packageTopic(key)??quadraticTopic(key);}
 // Feedback describes an identifiable answer pattern, not an assumed thought process.
@@ -124,8 +124,9 @@ function matchesFeedbackPattern(f: ExactField, input: string) {
   try { return checkExact(f, input); } catch { return false; }
 }
 function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision: ReturnType<typeof lessonAnswerPrecision>) {
+  if(f.constant && /^[+-]?(?:\d*\.\d+|\d+)$/.test(input.trim()))return "Give the exact expression, using pi, e^(...) or ln(...) as needed. Keep brackets around a whole denominator.";
   if (isRoundedNumberAnswer(f, input, q.precisionPolicy === "mechanics" || !!precision.classroom)) {
-    if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...precision }).en;
+    if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...(f.constant && {constantKind:f.constant.kind}), ...precision }).en;
     return precision.classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback;
   }
   const monicHint = monicEquationFeedback(f, input);
@@ -179,7 +180,7 @@ export function gradeSquare(q: SourceQuestion, answers: Record<string,string>): 
       else {
         valid = false;
         fields[f.key] = { correct: false, formatError: true, message: "Check the format. " +
-          (error instanceof AnswerVariableError ? error.message : answerFormat({ ...f, ...precision }).en) };
+          (error instanceof AnswerVariableError ? error.message : answerFormat({ ...f, ...(f.constant && {constantKind:f.constant.kind}), ...precision }).en) };
       }
     }
     if (f.key === "expanded" && fields[f.key].correct && !isExpandedPolynomial(answers[f.key], f.variables ?? [])) fields[f.key] = { correct: false, message: "This is equivalent, but this field asks for expanded form. Multiply out the brackets." };
@@ -202,5 +203,7 @@ export function squareHelp(q: SourceQuestion, kind: SupportKind) {
   const figures = q.revisedBank ? undefined : practiceFigures[q.id];
   const solution = projectSolutionImages(q.solution_html, q.id).html;
   const html = q.answer_html + replacePracticeImages(solution, figures?.solutionImages) + (figures?.solution ?? "");
-  return renderContent(q.id.startsWith("M4U-9231-MAT-V1-") ? splitIndependentMatrixDisplays(html) : html);
+  // Natural logarithms in these new exact-answer exercises use Cambridge ln notation.
+  const typeset = q.id.startsWith("M4U-9231-POL-V1-") && q.fields.some(f=>f.constant?.kind==="log") ? html.replace(/\\log\b/g,"\\ln") : html;
+  return renderContent(q.id.startsWith("M4U-9231-MAT-V1-") ? splitIndependentMatrixDisplays(typeset) : typeset);
 }

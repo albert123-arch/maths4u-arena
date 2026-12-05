@@ -24,6 +24,7 @@ import fp2Ode from "../../content/original/9231-fp2/ode-v1.json";
 import fp2Complex from "../../content/original/9231-fp2/complex-v1.json";
 import fp2Integration from "../../content/original/9231-fp2/integration-v1.json";
 import fp2Differentiation from "../../content/original/9231-fp2/differentiation-v1.json";
+import polarLearningV1 from "../../content/original/9231-fp1/polar-learning-v1.json";
 import polar from "../../content/original/9231-fp1/polar-v1.json";
 import matrices1LearningV1 from "../../content/original/9231-fp1/matrices1-learning-v1.json";
 import matrices1 from "../../content/original/9231-fp1/matrices1-v1.json";
@@ -202,6 +203,7 @@ const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { 
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),
   reviseLearningChapter(matrices1, matrices1LearningV1),
+  reviseLearningChapter(polar, polarLearningV1),
   reviseQuestionBank(induction, inductionCurriculum),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),

@@ -226,3 +226,10 @@ Implemented Summation owner-v2 locally, source SHA and full assessment coverage 
 ## 2026-12-06 — FP1 Matrices owner edition
 
 Summation committed as 6ec90b69. Matrix edition implemented and rehearsed locally; 21 protected table snapshots preserved. New chapter retirement keeps historical learner evidence. Matrix source/desktop/mobile/print verification recorded in the [stage report](fp1-matrices1-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP1 Polar and combined release
+
+Matrices committed as a2189974. Polar owner edition implemented and rehearsed against the loopback QA copy. Added bounded exact constants and preserved Rational retired-task evidence for the combined release. Fresh Arena SQL backup verified; no production content write yet. [Detailed evidence](fp1-polar-owner-v1-20261206.md).
+
+Final combined local gate: 47 regression tests, production Webpack/TypeScript build and all 74 desktop/mobile lesson flows pass. The fresh SQL export is verified. Publishing is authorised for Rational, Summation, Matrices and Polar; package application must preserve old authored questions and retired learner evidence. Deployment/live results are recorded separately from the push.
