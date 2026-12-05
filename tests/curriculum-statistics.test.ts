@@ -66,7 +66,14 @@ test("a second reviewed correction retains device evidence from the earlier nota
     result: { eventKey: "before-audit", uid: "earlier-question", family: "earlier-family", correct: true, helpUsed: false, at: 1000 },
   };
   const recovered = readSquareDevice(JSON.stringify({ version: "1.0.0", events: [event] }), topic);
-  assert.deepEqual(recovered.events, [{ ...event, contentVersion: "1.0.1" }]);
+  assert.deepEqual(recovered.events, [{ ...event, contentVersion: "1.0.0" }]);
+  // A migrated storage container must not relabel an older event on the next read.
+  const reread = readSquareDevice(JSON.stringify(recovered), topic);
+  assert.deepEqual(reread.events, recovered.events);
+  const explicitlyVersioned = readSquareDevice(JSON.stringify({
+    version: "1.0.1", events: [{ ...event, contentVersion: "1.0.0" }],
+  }), topic);
+  assert.deepEqual(explicitlyVersioned.events, recovered.events);
 });
 
 test("stated significant figures render with zeroes without modifying the numerical result", () => {

@@ -253,3 +253,8 @@ The release registry now retains the exact three-version Rational lineage. Uncha
 Local verification: 35 focused regression tests pass. Semantic validation checks all 46 domains and 44 excluded poles/holes across 62 fresh tasks. Isolated apply creates zero identities, updates eight versions and skips 107 questions. All 155 task IDs, all old version contents, the 1.1.0 receipt and 21 protected table hashes are preserved; historical guest import and current rejection of the all-real domain pass. Test-only user/check rows were removed and the original protected hashes restored. Fresh production backup verified. Final browser sweep and publication follow; see [erratum evidence](fp1-rational-domain-erratum-20261206.md).
 
 Erratum final local gate: all 74 desktop/mobile flows pass with current Rational 1.1.1. The historical retirement guard matches all 40 approved older records; unknown identities fail closed. The predecessor release passed complete Linux CI. Fresh backup is verified.
+
+
+## 2026-12-06 — FP1 owner-edition publication verified
+
+Hostinger d5150ff0 completed at 04:24 Asia/Tashkent; Rational 1.1.1 imported as 0 new identities, 8 new versions and 107 skips, then ALREADY_APPLIED with 115 skips. The other three editions remain Published. All 74 native live flows pass; 206 lesson-image occurrences load per width, console errors zero. The 21 protected production table counts remain identical after guest testing. The historical guest-version regression now preserves 1.0.0 and checks repeated migration; 65 release regressions and 6 consent checks pass locally (one test intentionally skipped). See [publication evidence](fp1-polar-owner-v1-20261206.md).
