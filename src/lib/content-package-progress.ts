@@ -1,8 +1,9 @@
 import { db } from "./prisma";
-import { bankRevision, contentPackage } from "./content-package-content";
-import { packageVersionMappings } from "./content-packages";
+import { contentPackage, packageAncestors } from "./content-package-content";
+import { packageVersionMappings, packageReleaseMembers, packageFingerprint } from "./content-packages";
 import { notationProgressPolicy } from "./content-progress-policy";
 import { digest } from "./security";
+import { ensure } from "./errors";
 
 export type CompatibleCheckVersion = { versionId: string; contentVersions: Set<string> };
 type Member = { uid: string; taskId: string; versionId: string };
@@ -13,17 +14,17 @@ function members(value: unknown): Member[] {
 
 /** Read aliases only: immutable checks/answers/work items are never rewritten. */
 export async function packageCheckVersionAliases(key: string, allowed: ReadonlySet<string>, version?: string) {
-  const pack = contentPackage(key,version), revision = bankRevision(key);
-  // A numeric revision retains the same skills and identities. Read the old
-  // evidence as earned, with the original grade and time from its receipt.
-  const policy = revision?.current === pack
-    ? [{ fromVersion: revision.previous.version, fromFingerprint: digest(JSON.stringify(revision.previous)) },
-      ...notationProgressPolicy(revision.previous)]
-    : notationProgressPolicy(pack);
+  const pack=contentPackage(key,version),ancestors=packageAncestors(pack);
+  // Every immutable predecessor keeps its original grade and chronology.
+  const policy=[...ancestors.map(previous=>({fromVersion:previous.version,fromFingerprint:digest(JSON.stringify(previous))})),
+    ...notationProgressPolicy(ancestors.at(-1)??pack)];
   const aliases = new Map<string, CompatibleCheckVersion>();
   if (!policy.length || !allowed.size) return aliases;
   // Retain the current receipt, fingerprint and identity guards for grading.
-  const current = await packageVersionMappings(key,version);
+  const state=await db().contentPackage.findUnique({where:{key},select:{version:true,fingerprint:true,state:true}});
+  ensure(state&&state.state!=="ARCHIVED"&&state.fingerprint===packageFingerprint(contentPackage(key,state.version)),404,"NOT_FOUND");
+  const current=state.version===pack.version?await packageVersionMappings(key,version)
+    :new Map([...(await packageReleaseMembers(pack))].map(([uid,member])=>[uid,member.versionId]));
   const currentVersions = await db().taskVersion.findMany({ where: { id: { in: [...current.values()].filter(id => allowed.has(id)) } }, select: { id: true, taskId: true, sourceUid: true } });
   for (const revision of policy) {
     const receipt = await db().contentRelease.findUnique({ where: { key: `pkg:${key}:${revision.fromVersion}` } });

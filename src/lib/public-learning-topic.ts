@@ -1,6 +1,6 @@
 import {db} from './prisma';
 import {digest} from './security';
-import {bankRevision,contentPackage,packageTopic} from './content-package-content';
+import {bankRevision,contentPackage,contentPackageVersions,packageTopic} from './content-package-content';
 import {quadraticTopics,type QuadraticTopic} from './square-model';
 import type {ContentPackage} from './content-package-schema';
 
@@ -11,8 +11,7 @@ export function matchesPublishedPackage(p: ContentPackage, state: State) {
 }
 export function publishedPackage(p: ContentPackage, state: State) {
   if (matchesPublishedPackage(p,state)) return p;
-  const previous = bankRevision(p.key)?.previous;
-  if (previous && matchesPublishedPackage(previous,state)) return previous;
+  return contentPackageVersions(p.key).find(version=>matchesPublishedPackage(version,state));
 }
 /** Before applying a bank revision, keep the installed release on every practice path. */
 export async function activeBankTopic(topic: QuadraticTopic | undefined) {

@@ -1,0 +1,896 @@
+{
+  "version": "1.1.1",
+  "reason": "Exclude the original denominator zero from eight newly authored practice domains; keep the 1.1.0 release immutable.",
+  "questions": [
+    {
+      "id": "M4U-9231-RAT-V2-L03-P01",
+      "family_uid": "M4U-9231-RAT-V2-L03-F01",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} + 3}{x - 1}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,-3)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x - 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: \\((-1,-2),\\quad(3,6)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=1\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 1\\).</p><p>Divide the polynomials: \\(f(x)=x + 1+\\dfrac{4}{x - 1}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 1\\).</p><p>At \\(x=1\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((0,-3)\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 3\\right) \\left(x + 1\\right)}{\\left(x - 1\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,-2)\\), a local maximum.</p><p>Substitution gives \\((3,6)\\), a local minimum.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,-3)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x - 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: \\((-1,-2),\\quad(3,6)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f1-primary.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,1) U (1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(0,-3)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 2*x - 3",
+            "x^2 - 2*x + 1"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,-2);(3,6)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-P01"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L03-V01",
+      "family_uid": "M4U-9231-RAT-V2-L03-F01",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} - x + 7}{x - 2}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{7}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x - 5}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: \\((-1,-3),\\quad(5,9)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=2\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 2\\).</p><p>Divide the polynomials: \\(f(x)=x + 1+\\dfrac{9}{x - 2}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 1\\).</p><p>At \\(x=2\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((0,- \\dfrac{7}{2})\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 5\\right) \\left(x + 1\\right)}{\\left(x - 2\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,-3)\\), a local maximum.</p><p>Substitution gives \\((5,9)\\), a local minimum.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{7}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x - 5}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: \\((-1,-3),\\quad(5,9)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f1-variant.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,2) U (2,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "2",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(0,-7/2)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 4*x - 5",
+            "x^2 - 4*x + 4"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,-3);(5,9)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-V01"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L03-P02",
+      "family_uid": "M4U-9231-RAT-V2-L03-F02",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 2",
+      "collection": "short",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} + x - 4}{x - 1}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((- \\dfrac{\\sqrt{17}}{2} - \\dfrac{1}{2},0),\\quad(- \\dfrac{1}{2} + \\dfrac{\\sqrt{17}}{2},0),\\quad(0,4)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x + 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: No such point.</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=1\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 1\\).</p><p>Divide the polynomials: \\(f(x)=x + 2+\\dfrac{-2}{x - 1}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 2\\).</p><p>At \\(x=1\\), the one-sided limits are \\(\\infty\\) from the left and \\(-\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((- \\dfrac{\\sqrt{17}}{2} - \\dfrac{1}{2},0)\\), \\((- \\dfrac{1}{2} + \\dfrac{\\sqrt{17}}{2},0)\\), \\((0,4)\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{x^{2} - 2 x + 3}{\\left(x - 1\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>There are no allowed real roots of the derivative numerator, so no stationary points.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((- \\dfrac{\\sqrt{17}}{2} - \\dfrac{1}{2},0),\\quad(- \\dfrac{1}{2} + \\dfrac{\\sqrt{17}}{2},0),\\quad(0,4)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x + 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: No such point.</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f2-primary.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,1) U (1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 2",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(-sqrt(17)/2 - 1/2,0);(-1/2 + sqrt(17)/2,0);(0,4)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 2*x + 3",
+            "x^2 - 2*x + 1"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "none"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-P02"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L03-V02",
+      "family_uid": "M4U-9231-RAT-V2-L03-F02",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 2",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} - 7}{x - 2}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((- \\sqrt{7},0),\\quad(\\sqrt{7},0),\\quad(0,\\dfrac{7}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x + 7}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: No such point.</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=2\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 2\\).</p><p>Divide the polynomials: \\(f(x)=x + 2+\\dfrac{-3}{x - 2}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 2\\).</p><p>At \\(x=2\\), the one-sided limits are \\(\\infty\\) from the left and \\(-\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((- \\sqrt{7},0)\\), \\((\\sqrt{7},0)\\), \\((0,\\dfrac{7}{2})\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{x^{2} - 4 x + 7}{\\left(x - 2\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>There are no allowed real roots of the derivative numerator, so no stationary points.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((- \\sqrt{7},0),\\quad(\\sqrt{7},0),\\quad(0,\\dfrac{7}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x + 7}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: No such point.</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f2-variant.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,2) U (2,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "2",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 2",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(-sqrt(7),0);(sqrt(7),0);(0,7/2)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 4*x + 7",
+            "x^2 - 4*x + 4"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "none"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-V02"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L03-P03",
+      "family_uid": "M4U-9231-RAT-V2-L03-F03",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{\\left(x + 1\\right)^{2}}{x - 1}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 3=0\\)</p><p>Axis intercepts (x, y), or none: \\((-1,0),\\quad(0,-1)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x - 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: \\((-1,0),\\quad(3,8)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=1\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 1\\).</p><p>Divide the polynomials: \\(f(x)=x + 3+\\dfrac{4}{x - 1}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 3\\).</p><p>At \\(x=1\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((-1,0)\\), \\((0,-1)\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 3\\right) \\left(x + 1\\right)}{\\left(x - 1\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,0)\\), a local maximum.</p><p>Substitution gives \\((3,8)\\), a local minimum.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 3=0\\)</p><p>Axis intercepts (x, y), or none: \\((-1,0),\\quad(0,-1)\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 2 x - 3}{x^{2} - 2 x + 1}\\)</p><p>Stationary points (x, y), or none: \\((-1,0),\\quad(3,8)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f3-primary.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,1) U (1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 3",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,0);(0,-1)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 2*x - 3",
+            "x^2 - 2*x + 1"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,0);(3,8)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-P03"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L03-V03",
+      "family_uid": "M4U-9231-RAT-V2-L03-F03",
+      "lesson": "asymptotes",
+      "title": "Curves with linear denominators · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} + x + 3}{x - 2}\\), obtain a divided form, determine the stationary points and sketch the curve. Label asymptotes and intercepts.</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 3=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{3}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x - 5}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: \\((-1,-1),\\quad(5,11)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=2\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 2\\).</p><p>Divide the polynomials: \\(f(x)=x + 3+\\dfrac{9}{x - 2}\\). The remainder term tends to zero, so the end asymptote is \\(y=x + 3\\).</p><p>At \\(x=2\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((0,- \\dfrac{3}{2})\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 5\\right) \\left(x + 1\\right)}{\\left(x - 2\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,-1)\\), a local maximum.</p><p>Substitution gives \\((5,11)\\), a local minimum.</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y - 3=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{3}{2})\\)</p><p>Derivative: \\(\\dfrac{x^{2} - 4 x - 5}{x^{2} - 4 x + 4}\\)</p><p>Stationary points (x, y), or none: \\((-1,-1),\\quad(5,11)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l03-f3-variant.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Differentiate the divided form. A positive remainder and a negative remainder give different stationary-point cases.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,2) U (2,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "2",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y - 3",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(0,-3/2)"
+        },
+        {
+          "key": "derivative",
+          "label": "Derivative",
+          "type": "ratio",
+          "expected": [
+            "x^2 - 4*x - 5",
+            "x^2 - 4*x + 4"
+          ],
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,-1);(5,11)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L03-V03"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L10-P01",
+      "family_uid": "M4U-9231-RAT-V2-L10-F01",
+      "lesson": "parameters",
+      "title": "Mixed examination problems · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} - 2 x + 5}{x - 1}\\), find the asymptotes, stationary points and range. Sketch the curve and solve \\(f(x)>x-1\\).</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y + 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,-5)\\)</p><p>Stationary points (x, y), or none: \\((-1,-4),\\quad(3,4)\\)</p><p>Range (values of y): \\((-\\infty,-4]\\;\\cup\\;[4,\\infty)\\)</p><p>Discriminant as a polynomial in y: \\(y^{2} - 16\\)</p><p>Solution set (values of x): \\((1,\\infty)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=1\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 1\\).</p><p>Divide the polynomials: \\(f(x)=x - 1+\\dfrac{4}{x - 1}\\). The remainder term tends to zero, so the end asymptote is \\(y=x - 1\\).</p><p>At \\(x=1\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((0,-5)\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 3\\right) \\left(x + 1\\right)}{\\left(x - 1\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,-4)\\), a local maximum.</p><p>Substitution gives \\((3,4)\\), a local minimum.</p><p>Put \\(y=f(x)\\) and rearrange to \\(- x^{2} + x \\left(y + 2\\right) - y - 5=0\\).</p><p>For a genuine quadratic in \\(x\\), require \\(\\Delta=\\left(y - 4\\right) \\left(y + 4\\right)\\geq0\\).</p><p>Keep only levels with at least one real input in the original domain. The range is \\(\\left(-\\infty, -4\\right] \\cup \\left[4, \\infty\\right)\\). Finite included endpoints are attained; open endpoints are not.</p><p>Subtract the comparison expression without multiplying by an unknown-sign denominator:</p><p>\\[f(x)-(x - 1)=\\dfrac{4}{x - 1}.\\]</p><p>Solve the numerator for the boundary crossings and exclude the denominator zeros. The critical values are \\(1\\). Read the required signs from the sketch or confirm them with one test input in each interval. Include an allowed zero only for a non-strict inequality. This gives \\(x\\in \\left(1, \\infty\\right)\\).</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 1\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{1\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y + 1=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,-5)\\)</p><p>Stationary points (x, y), or none: \\((-1,-4),\\quad(3,4)\\)</p><p>Range (values of y): \\((-\\infty,-4]\\;\\cup\\;[4,\\infty)\\)</p><p>Discriminant as a polynomial in y: \\(y^{2} - 16\\)</p><p>Solution set (values of x): \\((1,\\infty)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l10-f1-primary.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Use the divided form for differentiation and the comparison inequality; use the two stationary heights for the range.</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,1) U (1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y + 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(0,-5)"
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,-4);(3,4)"
+        },
+        {
+          "key": "range",
+          "label": "Range (values of y)",
+          "type": "set",
+          "expected": "(-inf,-4] U [4,inf)",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "discriminant",
+          "label": "Discriminant as a polynomial in y",
+          "type": "polynomial",
+          "expected": "y^2 - 16",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "intervals",
+          "label": "Solution set (values of x)",
+          "type": "set",
+          "expected": "(1,inf)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Range (values of y)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Discriminant as a polynomial in y</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Solution set (values of x)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L10-P01"
+    },
+    {
+      "id": "M4U-9231-RAT-V2-L10-V01",
+      "family_uid": "M4U-9231-RAT-V2-L10-F01",
+      "lesson": "parameters",
+      "title": "Mixed examination problems · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(f(x)=\\dfrac{x^{2} - 4 x + 13}{x - 2}\\), find the asymptotes, stationary points and range. Sketch the curve and solve \\(f(x)>x-2\\).</p><p>Make the sketch and any proof on paper. The fields check its defining results; compare the drawing and reasoning with the solution.</p>",
+      "answer_html": "<p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y + 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{13}{2})\\)</p><p>Stationary points (x, y), or none: \\((-1,-6),\\quad(5,6)\\)</p><p>Range (values of y): \\((-\\infty,-6]\\;\\cup\\;[6,\\infty)\\)</p><p>Discriminant as a polynomial in y: \\(y^{2} - 36\\)</p><p>Solution set (values of x): \\((2,\\infty)\\)</p>",
+      "solution_html": "<p>The original denominator is zero at \\(x=2\\). The numerator is non-zero there, so exclude this value from the domain: \\(x\\in\\mathbb{R},\\ x\\ne 2\\).</p><p>Divide the polynomials: \\(f(x)=x - 2+\\dfrac{9}{x - 2}\\). The remainder term tends to zero, so the end asymptote is \\(y=x - 2\\).</p><p>At \\(x=2\\), the one-sided limits are \\(-\\infty\\) from the left and \\(\\infty\\) from the right. This gives a vertical asymptote.</p><p>Solve the numerator equation within the domain, and substitute \\(x=0\\) only if it is allowed. The axis intercepts are \\((0,- \\dfrac{13}{2})\\).</p><p>Differentiate and factor: \\(f\\prime(x)=\\dfrac{\\left(x - 5\\right) \\left(x + 1\\right)}{\\left(x - 2\\right)^{2}}\\). Set its numerator to zero and reject excluded values.</p><p>Substitution gives \\((-1,-6)\\), a local maximum.</p><p>Substitution gives \\((5,6)\\), a local minimum.</p><p>Put \\(y=f(x)\\) and rearrange to \\(- x^{2} + x \\left(y + 4\\right) - 2 y - 13=0\\).</p><p>For a genuine quadratic in \\(x\\), require \\(\\Delta=\\left(y - 6\\right) \\left(y + 6\\right)\\geq0\\).</p><p>Keep only levels with at least one real input in the original domain. The range is \\(\\left(-\\infty, -6\\right] \\cup \\left[6, \\infty\\right)\\). Finite included endpoints are attained; open endpoints are not.</p><p>Subtract the comparison expression without multiplying by an unknown-sign denominator:</p><p>\\[f(x)-(x - 2)=\\dfrac{9}{x - 2}.\\]</p><p>Solve the numerator for the boundary crossings and exclude the denominator zeros. The critical values are \\(2\\). Read the required signs from the sketch or confirm them with one test input in each interval. Include an allowed zero only for a non-strict inequality. This gives \\(x\\in \\left(2, \\infty\\right)\\).</p><p>Domain (values of x): \\(x\\in\\mathbb{R},\\ x\\ne 2\\)</p><p>Vertical asymptotes: x-values (or none): \\(\\{2\\}\\)</p><p>Horizontal or oblique asymptote: \\(- x + y + 2=0\\)</p><p>Axis intercepts (x, y), or none: \\((0,- \\dfrac{13}{2})\\)</p><p>Stationary points (x, y), or none: \\((-1,-6),\\quad(5,6)\\)</p><p>Range (values of y): \\((-\\infty,-6]\\;\\cup\\;[6,\\infty)\\)</p><p>Discriminant as a polynomial in y: \\(y^{2} - 36\\)</p><p>Solution set (values of x): \\((2,\\infty)\\)</p><p><img src=\"/assets/study/9231/fp1-rational-v2/practice-l10-f1-variant.svg\" alt=\"Solution sketch: the labelled axes, branches and limiting lines\" width=\"560\" height=\"368\"></p><p><em>Solution sketch: the labelled axes, branches and limiting lines</em></p>",
+      "hint_html": "<p>Use the divided form for differentiation and the comparison inequality; use the two stationary heights for the range.</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Domain (values of x)",
+          "type": "set",
+          "expected": "(-inf,2) U (2,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "poles",
+          "label": "Vertical asymptotes: x-values (or none)",
+          "type": "set",
+          "expected": "2",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "end",
+          "label": "Horizontal or oblique asymptote",
+          "type": "equation",
+          "expected": "-x + y + 2",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "intercepts",
+          "label": "Axis intercepts (x, y), or none",
+          "type": "pairs",
+          "expected": "(0,-13/2)"
+        },
+        {
+          "key": "stationary",
+          "label": "Stationary points (x, y), or none",
+          "type": "pairs",
+          "expected": "(-1,-6);(5,6)"
+        },
+        {
+          "key": "range",
+          "label": "Range (values of y)",
+          "type": "set",
+          "expected": "(-inf,-6] U [6,inf)",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "discriminant",
+          "label": "Discriminant as a polynomial in y",
+          "type": "polynomial",
+          "expected": "y^2 - 36",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "intervals",
+          "label": "Solution set (values of x)",
+          "type": "set",
+          "expected": "(2,inf)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain (values of x)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Vertical asymptotes: x-values (or none)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Horizontal or oblique asymptote</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Axis intercepts (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Stationary points (x, y), or none</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Range (values of y)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Discriminant as a polynomial in y</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Solution set (values of x)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-RAT-V2-L10-V01"
+    }
+  ]
+}

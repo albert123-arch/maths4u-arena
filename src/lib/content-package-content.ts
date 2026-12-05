@@ -3,6 +3,7 @@ import roots from "../../content/original/9231-fp1/roots-v1.json";
 import rootsLearningV3 from "../../content/original/9231-fp1/roots-learning-v3.json";
 import rational from "../../content/original/9231-fp1/rational-v1.json";
 import rationalLearningV2 from "../../content/original/9231-fp1/rational-learning-v2.json";
+import rationalDomains from "../../content/original/9231-fp1/rational-domains-v1.1.1.json";
 import summationLearningV2 from "../../content/original/9231-fp1/summation-learning-v2.json";
 import summation from "../../content/original/9231-fp1/summation-v1.json";
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
@@ -174,7 +175,7 @@ const primaryPackages = [
 ];
 export function contentPackage(key: string, version?: string) {
   const latest = contentPackages.find(p => p.key === key);
-  const p = !version || latest?.version === version ? latest : bankRevisions.get(key)?.previous;
+  const p = !version ? latest : contentPackageVersions(key).find(p=>p.version===version);
   if (!p || version && p.version !== version) throw Error("UNKNOWN_CONTENT_PACKAGE");
   return p;
 }
@@ -217,10 +218,23 @@ const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { 
   reviseQuestionBank(addmathsDifferentiation2, differentiation2Revision),
   reviseQuestionBank(addmathsIntegration, integrationRevision),
 ].map(revision => [revision.current.key, revision]));
-export function bankRevision(key: string) { return bankRevisions.get(key); }
-export function questionPackageVersion(p: ContentPackage, uid: string) {
-  const revision = bankRevision(p.key);
-  return revision?.current.version === p.version && !revision.changed.has(uid) ? revision.previous.version : p.version;
+const rationalLearningRevision=bankRevisions.get("9231-fp1-rational")!;
+const correctedRational=reviseQuestionBank(rationalLearningRevision.current,rationalDomains);
+bankRevisions.set("9231-fp1-rational",{...correctedRational,retired:rationalLearningRevision.retired,preserveRetiredProgress:true});
+const revisionHistory=[...bankRevisions.values(),rationalLearningRevision];
+export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
+export function packageAncestors(pack:ContentPackage){
+ const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
+ for(let revision=bankRevision(cursor.key,cursor.version);revision;revision=bankRevision(cursor.key,cursor.version)){
+  if(seen.has(revision.previous.version))throw Error("PACKAGE_HISTORY_CYCLE");
+  cursor=revision.previous;seen.add(cursor.version);result.push(cursor);
+ }
+ return result;
+}
+export function contentPackageVersions(key:string){const latest=contentPackages.find(p=>p.key===key);return latest?[latest,...packageAncestors(latest)]:[];}
+export function questionPackageVersion(p:ContentPackage,uid:string):string{
+ const revision=bankRevision(p.key,p.version);
+ return revision&&!revision.changed.has(uid)?questionPackageVersion(revision.previous,uid):p.version;
 }
 
 const lowerSecondaryPackages = [
@@ -265,19 +279,19 @@ export function publicChapterPath(p: ContentPackage) {
 }
 export function packageTopic(key: string, version?: string): QuadraticTopic | undefined {
   for (const latest of contentPackages) {
-    const revision = bankRevision(latest.key);
-    const p = revision && version === revision.previous.version ? revision.previous : latest;
+    const p = version?contentPackageVersions(latest.key).find(p=>p.version===version):latest;
+    const revision = p&&bankRevision(p.key,p.version);
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
-    const previous = revision?.current === p ? revision.previous.version : undefined;
+    const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
     return {key:l.id,code:l.key,lessonId:l.id,
     title:l.title,summary:l.summary,version:p.version,sourceProject:"arena-package-"+p.key,
     storage:"maths4u.package."+l.id,api:"learning/packages/"+l.id,
     path:"/courses/"+p.course.slug+"/topics/"+l.id,packageKey:p.key,
     compatibleVersions: previous && revision
-      ? [previous, ...notationProgressPolicy(revision.previous).map(r => r.fromVersion)]
+      ? [...new Set(packageAncestors(p).flatMap(pack=>[pack.version,...notationProgressPolicy(pack).map(r=>r.fromVersion)]))]
       : notationProgressPolicy(p).map(r => r.fromVersion),
-    ...(previous && revision?.retired && { retiredQuestions: revision.previous.questions.filter(q => q.lesson === l.key && revision.retired?.has(q.id)).map(q => q.id) }),
+    ...(previous && revision?.retired && { retiredQuestions: [...new Set(packageAncestors(p).flatMap(pack=>pack.questions.filter(q=>q.lesson===l.key&&revision.retired?.has(q.id)).map(q=>q.id)))] }),
     ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
   }
 }

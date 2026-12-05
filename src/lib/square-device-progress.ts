@@ -7,7 +7,7 @@ export function readSquareDevice(raw: string | null, topic: Pick<QuadraticTopic,
   const d = JSON.parse(raw) as SquareDeviceProgress;
   if ((d.version !== topic.version && !topic.compatibleVersions?.includes(d.version)) || !Array.isArray(d.events) || d.events.length > 5000 || d.events.some(e => !e || !e.result || typeof e.result.correct !== "boolean" || typeof e.result.helpUsed !== "boolean" || !Number.isFinite(e.result.at) || !e.answers)) throw Error("Device results could not be read. They have not been replaced.");
   const events = d.version !== topic.version && topic.previousBankVersion
-    ? d.events.map(event => ({ ...event, contentVersion: event.contentVersion ?? topic.previousBankVersion }))
+    ? d.events.map(event => ({ ...event, contentVersion: event.contentVersion ?? d.version }))
     : d.events;
   return { version: topic.version, events };
 }

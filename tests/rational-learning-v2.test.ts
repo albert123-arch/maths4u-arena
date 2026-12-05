@@ -15,7 +15,7 @@ import {checkExact,type ExactField} from '../src/lib/exact-answer';
 import {gradeSquare,squarePublicLesson,questionsForTopic} from '../src/lib/square-content';
 import {renderContent} from '../src/lib/content';
 import {reviseLearningChapter} from '../src/lib/content-package-revision';
-const pack=contentPackage('9231-fp1-rational');
+const pack=contentPackage('9231-fp1-rational',edition.version);
 const answer=(f:ExactField)=>Array.isArray(f.expected)?f.expected.join(';'):f.expected;
 const forms=(l:typeof study[keyof typeof study])=>[...l.sections.flatMap(s=>s.blocks.filter(b=>b.kind==='check')),...l.extraPractice] as {id:string;prompt:string;fields:ExactField[];solution:string}[];
 

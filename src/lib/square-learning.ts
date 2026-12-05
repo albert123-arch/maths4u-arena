@@ -127,21 +127,17 @@ export async function importSquareProgress(actor: Actor, input: unknown, topic: 
   }).strict().parse(input);
   const mappings = await visibleSquareMappings(actor,topic);
   const aliases = topic.packageKey ? await packageCheckVersionAliases(topic.packageKey, new Set(mappings.values()), topic.version) : undefined;
-  let previous: { topic: QuadraticTopic; mappings: Map<string,string>; aliases: ReadonlyMap<string, CompatibleCheckVersion> } | undefined;
-  if (data.events.some(event => event.contentVersion && event.contentVersion !== topic.version)) {
-    ensure(topic.previousBankVersion && topic.packageKey,400,"INVALID_INPUT");
-    const oldTopic = packageTopic(topic.lessonId,topic.previousBankVersion);
-    ensure(oldTopic,400,"INVALID_INPUT");
-    const members = await packageReleaseMembers(contentPackage(topic.packageKey,oldTopic.version));
-    const oldMappings = new Map<string,string>();
-    for (const [uid,current] of mappings) {
-      const old = members.get(uid);
-      if (old && (old.versionId === current || aliases?.get(old.versionId)?.versionId === current)) oldMappings.set(uid,old.versionId);
-    }
-    previous = { topic: oldTopic, mappings: oldMappings, aliases: await packageCheckVersionAliases(topic.packageKey, new Set(oldMappings.values()), oldTopic.version) };
+  const previous=new Map<string,{topic:QuadraticTopic;mappings:Map<string,string>;aliases:ReadonlyMap<string,CompatibleCheckVersion>}>();
+  const oldVersions=new Set(data.events.map(event=>event.contentVersion).filter((value):value is string=>!!value&&value!==topic.version));
+  for(const oldVersion of oldVersions){
+    ensure(topic.packageKey&&topic.compatibleVersions?.includes(oldVersion),400,"INVALID_INPUT");
+    const oldTopic=packageTopic(topic.lessonId,oldVersion);ensure(oldTopic,400,"INVALID_INPUT");
+    const members=await packageReleaseMembers(contentPackage(topic.packageKey,oldVersion)),oldMappings=new Map<string,string>();
+    for(const [uid,current]of mappings){const old=members.get(uid);if(old&&(old.versionId===current||aliases?.get(old.versionId)?.versionId===current))oldMappings.set(uid,old.versionId);}
+    previous.set(oldVersion,{topic:oldTopic,mappings:oldMappings,aliases:await packageCheckVersionAliases(topic.packageKey,new Set(oldMappings.values()),oldVersion)});
   }
   const batch = data.events.map(event => {
-    const target = !event.contentVersion || event.contentVersion === topic.version ? { topic, mappings, aliases } : previous;
+    const target = !event.contentVersion || event.contentVersion === topic.version ? { topic, mappings, aliases } : previous.get(event.contentVersion);
     ensure(target && (!event.contentVersion || target.topic.version === event.contentVersion)
       && target.mappings.has(event.uid)
       && gradeSquare(squareQuestion(event.uid,target.topic.key,target.topic.version),event.answers).valid,400,"INVALID_INPUT");

@@ -5,7 +5,7 @@ import { admin, digest, lockUser, type Actor } from "./security";
 import { ensure } from "./errors";
 import { requestView } from "./request-view";
 import { createTaskVersion, taskSchema } from "./content";
-import { bankRevision, contentPackage, contentPackages, questionPackageVersion } from "./content-package-content";
+import { bankRevision, contentPackage, contentPackages, questionPackageVersion, packageAncestors } from "./content-package-content";
 import type { ContentPackage, PackageQuestion } from "./content-package-schema";
 import { readPackageAssets, installPackageAssets, packageTaskAssets } from "./content-package-assets";
 import { syncEnabledCourseTree } from './course-tree';
@@ -49,6 +49,9 @@ export async function resetRetiredPracticeProgress(client: Client, p: ContentPac
   const removed = await client.independentCheck.deleteMany({where:{taskVersion:{taskId:{in:refs.map(r=>r.taskId)}}}});
   return removed.count;
 }
+export function matchesPackageMember(record:{legacyId:string;taskId:string;task:{versions:{id:string}[]}},members:ReadonlyMap<string,{taskId:string;versionId:string}>){
+ const member=members.get(record.legacyId);return !!member&&member.taskId===record.taskId&&member.versionId===record.task.versions[0]?.id;
+}
 async function plan(client:Client,p:ContentPackage){
   await readPackageAssets(p);
   const fingerprint=packageFingerprint(p),release=await client.contentRelease.findUnique({where:{key:releaseKey(p)}});
@@ -62,12 +65,13 @@ async function plan(client:Client,p:ContentPackage){
   const previous = bankRevision(p.key)?.previous;
   if (previous && state && !release) {
     const approved = await packageReleaseMembers(previous, client);
+    const previousIds=new Set(previous.questions.map(q=>q.id)),priorRecords=records.filter(r=>previousIds.has(r.legacyId));
+    const historical=records.filter(r=>!previousIds.has(r.legacyId)),retired=retiredLearningChecks(p);
+    const historicalApprovals=historical.length?await Promise.all(packageAncestors(previous).map(pack=>packageReleaseMembers(pack,client))):[];
     ensure(state.version === previous.version && state.fingerprint === packageFingerprint(previous)
-      && records.length === previous.questions.length
-      && records.every(r => {
-        const member = approved.get(r.legacyId);
-        return member?.taskId === r.taskId && member.versionId === r.task.versions[0]?.id;
-      }), 409, "BANK_REVISION_BASE_CHANGED");
+      && priorRecords.length === previous.questions.length
+      && historical.every(r=>retired.has(r.legacyId)&&r.task.archivedAt&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt&&r.task.versions[0]?.sourceUid===r.legacyId&&historicalApprovals.some(members=>matchesPackageMember(r,members)))
+      && priorRecords.every(r=>matchesPackageMember(r,approved)), 409, "BANK_REVISION_BASE_CHANGED");
   }
   const retiredIds = retiredLearningChecks(p);
   const retiring = records.filter(r => retiredIds.has(r.legacyId));
