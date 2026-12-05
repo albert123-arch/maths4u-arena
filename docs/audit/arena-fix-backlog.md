@@ -135,3 +135,11 @@ Completed locally: FP1 Matrices 1 source coverage and arbitrary nonzero null-pro
 ## 2026-12-06 — FP1 Polar and combined release
 
 FP1-POLAR-OWNER-V1: implementation, 94 source checks at desktop/mobile, 60-task API sweep, ten one-page A4 sheets and isolated preservation complete; final combined local release checks pass (74 lesson flows); publication and live verification follow. Retire only 40 teaching tasks; preserve all 63 authored exams. [Detailed evidence](fp1-polar-owner-v1-20261206.md).
+
+## 2026-12-06 — Partial chapter release with active archive navigation
+
+Confirmed defect, high publication impact: `/admin/content-packages` rolled back a reviewed teaching edition because archive navigation recognised only notation revisions of its still-installed siblings. Reproduced the exact Polar-first state: Polar current, Rational/Summation/Matrices at their verified predecessors, archive navigation enabled. No half-imported batch was retained.
+
+Correction: accept only the declared bank-revision predecessor with an exact current-catalogue hash, exact predecessor version/fingerprint and matching APPLIED receipt, and only in the existing course-scoped published-release path. Keep the archive navigation in place until all siblings are current; unknown versions, DRAFT states, modified catalogues and invalid receipts still fail closed. This does not grant notation-only mastery compatibility to replacement questions.
+
+Verification: six tree tests pass, including partial-release orders, invalid fingerprints and receipts; actual loopback DB scenario with active archive and a Polar-first release passes and is completely rolled back. TypeScript/ESLint pass. Add the regression to Linux CI. Production deployment and application are checked separately. Commit subject: Allow reviewed chapter releases with active archive navigation.

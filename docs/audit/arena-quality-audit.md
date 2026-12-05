@@ -131,3 +131,11 @@ Matrices owner edition: complete source mapping, exact ordered matrix input, nat
 ## 2026-12-06 — FP1 Polar and combined release
 
 Polar owner edition addresses the exact exponential/log/pi input gap, retains non-negative-radius geometry and full question parts, and keeps the authored bank and private archive intact. [Detailed evidence](fp1-polar-owner-v1-20261206.md).
+
+## 2026-12-06 — Partial chapter release with active archive navigation
+
+Confirmed defect, high publication impact: `/admin/content-packages` rolled back a reviewed teaching edition because archive navigation recognised only notation revisions of its still-installed siblings. Reproduced the exact Polar-first state: Polar current, Rational/Summation/Matrices at their verified predecessors, archive navigation enabled. No half-imported batch was retained.
+
+Correction: accept only the declared bank-revision predecessor with an exact current-catalogue hash, exact predecessor version/fingerprint and matching APPLIED receipt, and only in the existing course-scoped published-release path. Keep the archive navigation in place until all siblings are current; unknown versions, DRAFT states, modified catalogues and invalid receipts still fail closed. This does not grant notation-only mastery compatibility to replacement questions.
+
+Verification: six tree tests pass, including partial-release orders, invalid fingerprints and receipts; actual loopback DB scenario with active archive and a Polar-first release passes and is completely rolled back. TypeScript/ESLint pass. Add the regression to Linux CI. Production deployment and application are checked separately. Commit subject: Allow reviewed chapter releases with active archive navigation.

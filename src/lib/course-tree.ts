@@ -5,12 +5,26 @@ import { admin, digest, lockUser, type Actor } from './security';
 import { ensure } from './errors';
 import { archiveAdmin } from './content-access';
 import { cambridgeTask } from './cambridge-access';
-import { contentPackages } from './content-package-content';
+import { contentPackages, bankRevision } from './content-package-content';
 import type { ContentPackage } from './content-package-schema';
 import { notationProgressPolicy } from './content-progress-policy';
 import { buildCourseTreePlan, unallocatedId, type TreeInput } from './course-tree-plan';
 type Client=Prisma.TransactionClient;
 function permit(actor:Actor){admin(actor);ensure(archiveAdmin(actor),403,'FORBIDDEN');}
+type InstalledChapterState={state:string;version:string;fingerprint:string};
+// A teaching replacement is not a notation-only mastery migration. During a
+// reviewed multi-chapter release, retain the existing archive navigation until
+// every sibling has its current receipt. Unknown baselines still fail closed.
+export function reviewedPendingTreeRevision(pack:ContentPackage,state:InstalledChapterState,courseScoped:boolean){
+ if(!courseScoped||state.state!=="PUBLISHED")return;
+ const notation=notationProgressPolicy(pack).find(r=>r.fromVersion===state.version&&r.fromFingerprint===state.fingerprint);
+ if(notation)return notation;
+ const revision=bankRevision(pack.key);
+ if(!revision||revision.current.version!==pack.version||digest(JSON.stringify(revision.current))!==digest(JSON.stringify(pack)))return;
+ const previous=revision.previous,fromFingerprint=digest(JSON.stringify(previous));
+ if(state.version!==previous.version||state.fingerprint!==fromFingerprint)return;
+ return {fromVersion:previous.version,fromFingerprint};
+}
 async function installedFurtherPackages(client:Client,courseId?:string){
  const installed=await client.contentPackage.findMany(courseId?{where:{courseId}}:undefined);
  const states=new Map(installed.map(s=>[s.key,s]));
@@ -19,7 +33,7 @@ async function installedFurtherPackages(client:Client,courseId?:string){
  for(const p of packs){
   const state=states.get(p.key)!;
   if(state.version===p.version&&state.fingerprint===digest(JSON.stringify(p)))continue;
-  const prior=courseId&&state.state==='PUBLISHED'&&notationProgressPolicy(p).find(r=>r.fromVersion===state.version&&r.fromFingerprint===state.fingerprint);
+  const prior=reviewedPendingTreeRevision(p,state,!!courseId);
   ensure(prior,409,'PACKAGE_CHANGED');
   const receipt=await client.contentRelease.findUnique({where:{key:'pkg:'+p.key+':'+prior.fromVersion}});
   ensure(receipt?.state==='APPLIED'&&receipt.fingerprint===prior.fromFingerprint,409,'PACKAGE_CHANGED');

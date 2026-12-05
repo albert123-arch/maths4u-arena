@@ -235,3 +235,11 @@ Matrices committed as a2189974. Polar owner edition implemented and rehearsed ag
 Final combined local gate: 47 regression tests, production Webpack/TypeScript build and all 74 desktop/mobile lesson flows pass. The fresh SQL export is verified. Publishing is authorised for Rational, Summation, Matrices and Polar; package application must preserve old authored questions and retired learner evidence. Deployment/live results are recorded separately from the push.
 
 Linux release follow-up: replaced explicit any in the Summation/Matrix test helpers with typed source checks and missing-value assertions. The legacy Series regression now explicitly requests immutable 1.0.0, while new owner editions are checked separately. Full repository ESLint, TypeScript and 14 focused follow-up tests pass. Added all owner-edition and exact matrix/rational/constant tests to the Linux workflow. No application content, descriptors or database plans changed in this follow-up.
+
+## 2026-12-06 — Partial chapter release with active archive navigation
+
+Confirmed defect, high publication impact: `/admin/content-packages` rolled back a reviewed teaching edition because archive navigation recognised only notation revisions of its still-installed siblings. Reproduced the exact Polar-first state: Polar current, Rational/Summation/Matrices at their verified predecessors, archive navigation enabled. No half-imported batch was retained.
+
+Correction: accept only the declared bank-revision predecessor with an exact current-catalogue hash, exact predecessor version/fingerprint and matching APPLIED receipt, and only in the existing course-scoped published-release path. Keep the archive navigation in place until all siblings are current; unknown versions, DRAFT states, modified catalogues and invalid receipts still fail closed. This does not grant notation-only mastery compatibility to replacement questions.
+
+Verification: six tree tests pass, including partial-release orders, invalid fingerprints and receipts; actual loopback DB scenario with active archive and a Polar-first release passes and is completely rolled back. TypeScript/ESLint pass. Add the regression to Linux CI. Production deployment and application are checked separately. Commit subject: Allow reviewed chapter releases with active archive navigation.
