@@ -12,7 +12,8 @@ import {checkExact,type ExactField} from "../src/lib/exact-answer";
 import {gradeSquare,squarePublicLesson} from "../src/lib/square-content";
 import {renderContent} from "../src/lib/content";
 const p=contentPackage("9231-fp1-summation");
-const forms=(l:any)=>[...l.sections.flatMap((s:any)=>s.blocks.filter((b:any)=>b.kind==="check")),...l.extraPractice];
+type SourceCheck={kind:"check";id:string;prompt:string;fields:ExactField[]};
+function forms(raw:unknown):SourceCheck[]{const l=raw as {sections:{blocks:{kind:string}[]}[];extraPractice:SourceCheck[]};return [...l.sections.flatMap(s=>s.blocks.filter(b=>b.kind==="check").map(b=>b as SourceCheck)),...l.extraPractice];}
 const answer=(f:ExactField)=>Array.isArray(f.expected)?f.expected.join(";"):f.expected;
 test("series edition retains all authored exams, old lesson IDs, old descriptors and protected version identities",()=>{
  assert.deepEqual(contentPackage(p.key,"1.0.0"),baseline);assert.equal(p.version,edition.version);assert.equal(p.lessons.length,7);
@@ -31,7 +32,7 @@ test("all 71 source checks accept complete results and reject incorrect or missi
    count++;const answers=Object.fromEntries(form.fields.map((f:ExactField)=>[f.key,answer(f)]));
    assert.equal(gradeStudyCheck(id,form.id,answers)?.status,"correct",form.id+JSON.stringify(answers));
    for(const f of form.fields){
-    const wrong=f.type==="choice"?Object.keys(f.options).find(k=>k!==f.expected):"999";
+    const wrong=f.type==="choice"?Object.keys(f.options??{}).find(k=>k!==f.expected):"999";assert(wrong!==undefined);
     assert.notEqual(gradeStudyCheck(id,form.id,{...answers,[f.key]:wrong})?.status,"correct",form.id+"/"+f.key);
     const missing={...answers};delete missing[f.key];assert.equal(gradeStudyCheck(id,form.id,missing)?.status,"format");
    }
@@ -55,10 +56,10 @@ test("42 fresh practice tasks are correct, paired for review and accompanied by 
  }
 });
 test("natural split fractions and explicit proof checkpoints work without pretending to assess a full proof",()=>{
- const id="fp1_series_differences",l=study[id];const c=forms(l).find((q:any)=>q.id.endsWith("your-turn-2"));
+ const id="fp1_series_differences",l=study[id];const c=forms(l).find(q=>q.id.endsWith("your-turn-2"));assert(c);
  assert.equal(gradeStudyCheck(id,c.id,{sn:"S_n = 9/2-3/(n+1)-3/(n+2)"})?.status,"correct");
  assert.match(c.prompt,/correct final value alone does not establish a proof/);
  assert(checkExact({key:"sn",label:"Partial sum S_n",type:"expression",variables:["n"],expected:"1/2-3/(2(2n+3))"},"n/(2n+3)"));
- const radical=forms(study.fp1_series_advanced_differences).find((c:any)=>c.id.endsWith("practice-5"));
- assert.deepEqual(radical.fields.map((f:any)=>f.key),["upper","lower"]);assert.match(radical.prompt,/sqrt/);
+ const radical=forms(study.fp1_series_advanced_differences).find(c=>c.id.endsWith("practice-5"));assert(radical);
+ assert.deepEqual(radical.fields.map(f=>f.key),["upper","lower"]);assert.match(radical.prompt,/sqrt/);
 });

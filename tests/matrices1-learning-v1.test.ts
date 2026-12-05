@@ -12,7 +12,8 @@ import {checkExact,type ExactField} from "../src/lib/exact-answer";
 import {gradeSquare,squarePublicLesson} from "../src/lib/square-content";
 import {renderContent} from "../src/lib/content";
 const p=contentPackage("9231-fp1-matrices1");
-const forms=(l:any)=>[...l.sections.flatMap((s:any)=>s.blocks.filter((b:any)=>b.kind==="check")),...l.extraPractice];
+type SourceCheck={kind:"check";id:string;prompt:string;fields:ExactField[]};
+function forms(raw:unknown):SourceCheck[]{const l=raw as {sections:{blocks:{kind:string}[]}[];extraPractice:SourceCheck[]};return [...l.sections.flatMap(s=>s.blocks.filter(b=>b.kind==="check").map(b=>b as SourceCheck)),...l.extraPractice];}
 const answer=(f:ExactField)=>Array.isArray(f.expected)?f.expected.join(";"):f.expected;
 test("matrices edition retains all authored exams, old lesson IDs, old descriptors and protected version identities",()=>{
  assert.deepEqual(contentPackage(p.key,"1.0.1"),baseline);assert.equal(p.version,edition.version);assert.equal(p.lessons.length,10);
@@ -31,7 +32,7 @@ test("all 96 source checks accept complete results and reject incorrect or missi
    count++;const answers=Object.fromEntries(form.fields.map((f:ExactField)=>[f.key,answer(f)]));
    assert.equal(gradeStudyCheck(id,form.id,answers)?.status,"correct",form.id+JSON.stringify(answers));
    for(const f of form.fields){
-    const wrong=f.type==="choice"?Object.keys(f.options).find(k=>k!==f.expected):"999";
+    const wrong=f.type==="choice"?Object.keys(f.options??{}).find(k=>k!==f.expected):"999";assert(wrong!==undefined);
     assert.notEqual(gradeStudyCheck(id,form.id,{...answers,[f.key]:wrong})?.status,"correct",form.id+"/"+f.key);
     const missing={...answers};delete missing[f.key];assert.equal(gradeStudyCheck(id,form.id,missing)?.status,"format");
    }
@@ -60,9 +61,10 @@ test("matrix shape reaches the client without expected values or server-only nul
  assert(!JSON.stringify(squarePublicLesson(packageTopic("fp1_matrices_operations")!)).includes('"left_zero"'));
 });
 test("geometric line conditions, source corrections and every recovered vector panel are independently checked",()=>{
- const line=forms(study.fp1_matrices_invariants).find((c:any)=>c.id.endsWith("practice-6"));
- assert(checkExact(line.fields.find((f:any)=>f.key==="slopes"),"1/2"));
- assert(!checkExact(line.fields.find((f:any)=>f.key==="slopes"),"-1/2,1/2"));
+ const line=forms(study.fp1_matrices_invariants).find(c=>c.id.endsWith("practice-6"));assert(line);
+ const slopes=line.fields.find(f=>f.key==="slopes");assert(slopes);
+ assert(checkExact(slopes,"1/2"));
+ assert(!checkExact(slopes,"-1/2,1/2"));
  assert(report.sourceErrata.length>=4);
  for(const item of report.diagrams.illustrations)for(const f of item.files){
   const path="public"+f.src,raw=readFileSync(path,"utf8");assert.equal(createHash("sha256").update(raw).digest("hex"),f.sha256);

@@ -5,7 +5,7 @@ import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsFor
 import {packageTask} from "../src/lib/content-packages";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
 import {automaticPoints} from "../src/lib/works";
-const p=contentPackage("9231-fp1-summation");
+const p=contentPackage("9231-fp1-summation","1.0.0");
 test("Series: all 68 supplied new identities, four book-sequenced lessons, no unrelated assets",()=>{
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,68);
  assert.equal(p.questions.filter(q=>q.collection!=="exam").length,32);
@@ -19,13 +19,13 @@ test("Series: all 68 supplied new identities, four book-sequenced lessons, no un
 });
 test("Series: complete keys, incomplete/wrong formulae, all KaTeX and private source projections",()=>{
  for(const lesson of p.lessons){
-  const dto=squarePublicLesson(packageTopic(lesson.id)!);
+  const dto=squarePublicLesson(packageTopic(lesson.id,p.version)!);
   assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const json=JSON.stringify(dto);
   for(const hidden of ['"expected"','"ownerProvenance"','original_uid','original_exam','teacher_note','"verification"','Maths4U Original'])assert(!json.includes(hidden),hidden);
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution]),...dto.questions.map(q=>q.prompt)])assert(!text.includes("katex-error"),lesson.id);
-  for(const q of questionsForTopic(lesson.id)){
+  for(const q of questionsForTopic(lesson.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,r)=>sum+r.marks,0),q.marks);
    for(const text of [squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
    if(!q.fields.length){assert(!gradeSquare(q,{}).valid);continue;}
@@ -42,12 +42,12 @@ test("Series: complete keys, incomplete/wrong formulae, all KaTeX and private so
  }
 });
 test("Series: equivalent whole expressions and parity fields are checked separately",()=>{
- const power=questionsForTopic("fp1_series_power_sums").find(q=>q.id==="M4U-9231-SS-P11")!;
+ const power=questionsForTopic("fp1_series_power_sums",p.version).find(q=>q.id==="M4U-9231-SS-P11")!;
  assert(gradeSquare(power,{total:"(n^2+n)/2"}).correct);
  assert(!gradeSquare(power,{total:"n^2/2"}).correct);
- const parity=questionsForTopic("fp1_series_finite_sums").find(q=>q.id==="M4U-9231-SS-F31")!;
+ const parity=questionsForTopic("fp1_series_finite_sums",p.version).find(q=>q.id==="M4U-9231-SS-F31")!;
  assert(!gradeSquare(parity,{even:"-n*(2*n+3)",odd:"-n*(2*n+3)"}).correct);
- const ratio=questionsForTopic("fp1_series_differences").find(q=>q.id==="M4U-9231-SS-D11")!;
+ const ratio=questionsForTopic("fp1_series_differences",p.version).find(q=>q.id==="M4U-9231-SS-D11")!;
  assert(gradeSquare(ratio,{total:"n ; n+2"}).correct);
  assert(gradeSquare(ratio,{total:"2*n ; 2*n+4"}).correct);
  assert(!gradeSquare(ratio,{total:"n ; n+1"}).correct);
