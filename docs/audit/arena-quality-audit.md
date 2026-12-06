@@ -181,3 +181,8 @@ Confirmed and fixed locally: incomplete whole-question FP2 Hyperbolic support, t
 ## 2026-12-06 — Hostinger cold-start availability
 
 Confirmed high-impact cold-start defect: Hostinger exits idle workers after 300 seconds and the old gate returns bare 503 JSON to the first page. Added bounded safe-page waiting and retryable HTML fallback; API/write readiness remains closed. Fourteen HTTP regressions, focused startup/archive tests and standalone artifact validation pass. [Evidence](arena-availability-20261206.md). Actual ChatGPT tool access is a separate unresolved observation pending post-release verification.
+
+
+## 2026-12-06 — Availability and Hyperbolic publication verified
+
+Published source d8beb4a1 plus availability fix 61728628. Hostinger Completed / Current; full Linux CI successful. All 140 chapters pass (179 public HTTP checks); eight private Hyperbolic cards pass 24 support-panel checks. Preserved 20 unaffected hashes and 24 counts. Actual ChatGPT fetch remains unverified and still returns its generic inaccessible result. [Evidence](arena-availability-20261206.md).

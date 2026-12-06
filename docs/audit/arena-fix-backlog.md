@@ -199,3 +199,8 @@ Completed local first FP2 archive chapter Hyperbolic functions. Added eight answ
 ## 2026-12-06 — Hostinger cold-start availability
 
 Availability: implement cold-start page waiting (complete locally); publish ready d8beb4a1 and wrapper fix, verify Hostinger/live first-request behavior and preservation (in progress). Investigate actual ChatGPT-fetch access separately; user-agent requests are 200 and robots permits public lessons, so no security rule change is justified. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — Availability and Hyperbolic publication verified
+
+Cold-start correction and ready FP2 Hyperbolic support: published and verified. No confirmed course-page defect remains in the 140-chapter HTTP sweep. Open observation: actual ChatGPT fetch service cannot access Arena despite permitted robots and successful local-network bot-identifier requests; no confirmed IP/WAF cause. Keep private archive restrictions intact. [Evidence](arena-availability-20261206.md).

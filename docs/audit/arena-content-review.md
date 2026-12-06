@@ -209,3 +209,8 @@ Reviewed all eight Hyperbolic cards and eight native text MS against complete or
 ## 2026-12-06 — Hostinger cold-start availability
 
 Ready FP2 Hyperbolic source review remains complete (eight cards and three additive native-MS corrections). The current availability correction changes no teaching/question content, source IDs or answer checking. Publication requires source/parent reconciliation and bank/progress preservation readback. [Availability evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — Availability and Hyperbolic publication verified
+
+Eight reviewed FP2 Hyperbolic cards are published as 11 additive revisions; exact source/mapping and support readback matches. All 24 live Answer/Solution/MS panels, eight HTML marking tables, secure SVG and KaTeX pass. Original bank, canonical source MS and learner data unchanged. [Evidence](arena-availability-20261206.md).

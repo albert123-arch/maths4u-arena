@@ -307,3 +307,8 @@ Completed FP2 Hyperbolic archive review: eight cards, 17 answer groups, eight al
 ## 2026-12-06 — Hostinger cold-start availability
 
 Completed the local Hostinger readiness-gate correction; 14 HTTP cases pass, 28 archive/startup/diagnostic cases pass (one POSIX case deferred to Linux), focused lint and standalone artifact inclusion/audit pass. Fresh protected-state backup and 21 live table checksums recorded. Ready source predecessor d8beb4a1; deployment and separate ChatGPT recheck are next. [Evidence](arena-availability-20261206.md). Commit subject: Hold first Arena page requests through Hostinger cold startup.
+
+
+## 2026-12-06 — Availability and Hyperbolic publication verified
+
+Published d8beb4a1 and 61728628; Hostinger confirms current successful release, Linux CI 47621924938 is green. Reconciled source pins and applied 8 Hyperbolic support + 3 native-MS revisions; exact readback, 179 public HTTP checks and 24 private support panels pass. Preserved 20 unaffected checksums, all existing bank/source rows, grants, assignments, attempts and progress. Actual ChatGPT tool fetch remains a separately documented limitation. [Evidence](arena-availability-20261206.md).

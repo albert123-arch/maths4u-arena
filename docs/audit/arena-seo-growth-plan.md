@@ -153,3 +153,8 @@ Hyperbolic archive work stays local and restricted. Guest/no-grant/wrong-syllabu
 ## 2026-12-06 — Hostinger cold-start availability
 
 Reliability first: avoid serving cold-start 503 JSON to public lesson visitors/crawlers. Hold safe page requests briefly; timed-out startup fallback remains 503/no-store/noindex with Retry-After. Do not index the temporary page or private archive. Actual ChatGPT fetch failure is not explained by robots and is not claimed fixed from a spoofed UA. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — Availability and Hyperbolic publication verified
+
+Availability release live: all 140 public chapter pages and 14 representative lessons return valid 200 HTML; robots/sitemap are reachable. Actual ChatGPT fetch still reports an inaccessible URL, so bot reachability from OpenAI IPs is not claimed. No indexing, protection or archive-access rules are changed. [Evidence](arena-availability-20261206.md).

@@ -1,6 +1,6 @@
 # FP2 Hyperbolic functions: answers, solutions and source-compared MS
 
-Date: 6 December 2026. Local only. Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+Date: 6 December 2026. Reviewed locally, then published under the owner's later request. Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
 
 ## Scope and result
 
@@ -49,3 +49,8 @@ Evidence/content remain in ignored .local storage and the isolated loopback QA d
 ## Later publication
 
 No push, deploy or production write is authorised for this stage. Neither Arena production nor maths4u.sbs was modified. A later approved publication must revalidate destination source/native-HTML/PDF pins, apply eight answer/solution revisions, regenerate three MS parent hashes at the destination and confirm exact dry-run fingerprints. Local parent fingerprints are not presumed portable.
+
+
+## Published after the owner authorised all ready changes
+
+Source d8beb4a1 is now in main with the cold-start correction 61728628. A freshly verified backup precedes the guarded append-only production import. All eight complete support cards and three MS typography revisions are published (11 new revisions, total 929). Production source and parent conditions match the local reviewed state, so no parent-fingerprint adaptation is required. Exact readback and 20 unaffected table checksums pass. Live review confirms all eight cards and 24 separate support panels, professional formulae, eight HTML marking tables and the secured SVG. The owner’s student-preview session is restored after testing; no learner answers or progress are written. [Publication evidence](arena-availability-20261206.md).

@@ -34,3 +34,20 @@ Primary reference for crawler distinctions: https://developers.openai.com/api/do
 ## Publication verification
 
 The owner now authorizes pushing all ready changes. Ready source predecessor: d8beb4a1. The availability change is committed under the subject Hold first Arena page requests through Hostinger cold startup. Deployment status, live cold-start behavior, crawler recheck and preservation readback will be recorded after Hostinger completes. Do not equate a successful push with a completed deployment.
+
+
+## Completed publication and live verification
+
+The owner’s later push request supersedes the earlier local-only hold. Source commits d8beb4a1 and 61728628 are in main. Hostinger reports 61728628 Completed / Current; the new runtime gate is visible in production logs. The worker prepared at 12:19:47.570 and became ready at 12:19:51.907 Asia/Tashkent. A later worker prepared at 12:23:57.406 and became ready at 12:24:01.790. Idle-worker exit remains normal hosting behaviour; no keepalive service or plan change is introduced.
+
+Linux run 47621924938 passes every step, including full lint, types, mathematics, production build, populated-database migration, standalone startup, readiness, repeat deployment and preservation fixtures.
+
+After more than five minutes from the deployment’s initial worker start, the first explicit Polar page probe returns HTTP 200, the correct heading and rendered mathematics (1,817 ms). The live load balancer was not forced onto an idle worker: other traffic started a worker at 12:23:57, so this is not claimed as a controlled live cold-start experiment. The 14 loopback HTTP tests exercise that exact controlled case. All 140 sitemap chapter pages, all 15 course pages, 14 representative lessons and additional entry/bot-identifier probes pass: 179 HTTP checks, zero failures or KaTeX errors.
+
+The guarded Hyperbolic preview reports ready=1 without writes. Applied eight complete answer/solution revisions and three native-MS corrections; ready=1, committed=1, protected_counts_preserved=1, total support history 918 to 929. Exact readback matches all 56 pinned source/mapping conditions and all 11 new revisions. Twenty existing protected table checksums and 24 unaffected counts match the fresh baseline. The original question/content records, source native MS, topic mappings, bank tasks/versions, grants, accounts, assignments, attempts, answers and progress are unchanged.
+
+Live owner-session review opens Answer, Solution and MS separately in all eight cards (24 panels), with eight native HTML marking tables, zero KaTeX errors and the secure SVG loaded in all three relevant panels. The temporary real-admin view is restored to the owner’s preceding student preview; its temporary test tab is closed. The guest archive still displays the access gate. No permissions are granted and no learning answers are submitted.
+
+Actual ChatGPT web-fetch access still fails with its generic inaccessible-URL result, including a fresh query URL after deployment. Normal requests and both documented bot identifiers receive HTTP 200; public robots allows them. Hostinger reports no DDoS events in the last 30 days, but that is not proof that an IP/WAF-level bot rule is absent. No specific external blocking mechanism is confirmed. This remains an explicit limitation, not a claim of successful actual OpenAI connectivity. No protection or private-archive restriction is weakened.
+
+Metadata-only publication record: arena-availability-publication-20261206.json. Full response evidence and private SQL rehearsal stay under ignored .local. maths4u.sbs is unchanged. A subsequent documentation-only commit records these results without changing the verified application artifact.
