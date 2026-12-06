@@ -81,6 +81,39 @@ def parse_source(text,chapter):
   parsed.append(dict(n=n,title=m[2],main=main,yt=questions(your,'YT '),practice=questions(independent,''),stopSolution=solutions[n,'Stop and Think']))
  return parsed
 
+def parse_review_source(text,chapter):
+ """Owner review editions with stable Y/P labels and a separate full solution appendix."""
+ theory,teachers=text.split('## Teacher solutions and self-assessment',1)
+ theory=theory.split('## Revision Sheet',1)[0]
+ solutions={}
+ sections=list(re.finditer(r'^### Lesson '+str(chapter)+r'\.(\d+): [^\n]+\n',teachers,re.M))
+ for i,m in enumerate(sections):
+  n=int(m[1]);body=teachers[m.end():sections[i+1].start()if i+1<len(sections)else len(teachers)]
+  entries=list(re.finditer(r'^\*\*(Stop and Think|'+str(chapter)+r'\.'+str(n)+r'-(?:Y|P)\d+)\.\*\*\s*',body,re.M))
+  for j,e in enumerate(entries):solutions[n,e[1]]=body[e.end():entries[j+1].start()if j+1<len(entries)else len(body)].strip().removesuffix('---').strip()
+ matches=list(re.finditer(r'^## Lesson '+str(chapter)+r'\.(\d+): (.+)$',theory,re.M));parsed=[]
+ for i,m in enumerate(matches):
+  n=int(m[1]);raw=theory[m.end():matches[i+1].start()if i+1<len(matches)else len(theory)]
+  main,tail=raw.split('### Your Turn',1);your,independent=re.split(r'^### (?:Independent Practice|Examination practice)\s*$',tail,maxsplit=1,flags=re.M)
+  def questions(body,prefix):
+   entries=list(re.finditer(r'^\*\*('+str(chapter)+r'\.'+str(n)+'-'+prefix+r'(\d+))\.\*\*\s*',body,re.M));result={}
+   for j,e in enumerate(entries):result[int(e[2])]=dict(source=e[1],prompt=body[e.end():entries[j+1].start()if j+1<len(entries)else len(body)].strip().removesuffix('---').strip(),solution=solutions[n,e[1]])
+   return result
+  parsed.append(dict(n=n,title=m[2],main=main,yt=questions(your,'Y'),practice=questions(independent,'P'),stopSolution=solutions[n,'Stop and Think']))
+ assert len(parsed)==len(matches) and all(len(l['yt'])==2 and len(l['practice'])>=6 for l in parsed)
+ return parsed
+
+def worked_review(raw):
+ """Keep all question parts visible; reveal a complete explicitly marked solution."""
+ raw=raw.strip().removesuffix('---').strip();m=re.search(r'\*\*Solution\.\*\*\s*',raw)
+ assert m,raw[:180]
+ prompt=raw[:m.start()].strip();solution=raw[m.end():].strip()
+ # The builder places source geometry outside collapsed solution steps.
+ solution=re.sub(r'!\[[^\]]*\]\([^)]+\.svg\)','',solution)
+ chunks=re.split(r'(?=\*\*(?:Base case|Inductive hypothesis|Inductive step|Conclusion)\.\*\*)',solution)
+ if len(chunks)==1:chunks=re.split(r'\n\s*\n',solution)
+ return prompt,[c.strip()for c in chunks if c.strip()]
+
 def worked(raw):
  raw=raw.strip().removesuffix('---').strip()
  marker=re.search(r'^\*\*(?:Step \d|Part \(|Solution \()',raw,re.M)
@@ -149,7 +182,7 @@ def build(config):
     if kind=='tip':tip=convert(body)
     blocks.append(dict(kind=kind,html=convert(body)))
    elif head.startswith('Worked Example'):
-    label,etitle=head.split(':',1);q,steps=worked(raw);assert steps,(n,head)
+    label,etitle=head.split(':',1);q,steps=config.get('workedParser',worked)(raw);assert steps,(n,head)
     examples.append(dict(title=label.replace('Worked Example ','')+' · '+etitle.strip(),question=convert(q),solution=[convert(s)for s in steps]));blocks.append(dict(kind='example',index=len(examples)-1))
     exreport.append(dict(lesson=n,source=label,steps=len(steps),prompt=q))
     # Geometry remains visible before steps are opened. Formula-only diagrams

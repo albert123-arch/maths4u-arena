@@ -314,7 +314,7 @@ function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = fals
         </label>)}
       </fieldset>;
       if (field.type === "matrix" && field.rows && field.columns) return <div key={field.key}>
-        <MatrixInput label={field.label} rows={field.rows} columns={field.columns} value={answers[field.key] ?? ""}
+        <MatrixInput label={field.label} rows={field.rows} columns={field.columns} columnLabels={field.geometry ? (field.geometry === "line" ? ["Position", "Direction"] : ["Position", "First direction", "Second direction"]) : undefined} value={answers[field.key] ?? ""}
           readOnly={busy || preview} describedBy={fieldId + "-format " + id + "-result"}
           invalid={result ? result.status !== "correct" : undefined} onChange={value=>change(field.key,value)} />
         <p className={styles.format} id={fieldId + "-format"}>{format.en}</p>

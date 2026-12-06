@@ -7,7 +7,7 @@ import { packageTask } from "../src/lib/content-packages";
 import { readPackageAssets } from "../src/lib/content-package-assets";
 import { squareSnapshot, nextSquareReview } from "../src/lib/square-model";
 import { automaticPoints } from "../src/lib/works";
-const p=contentPackage("9231-fp1-vectors");
+const p=contentPackage("9231-fp1-vectors","1.0.0");
 test("Vectors package: all 84 supplied identities, five lessons and solution-only diagrams",async()=>{
  assert.equal(p.questions.filter(q=>q.collection==="exam").length,84);
  assert.equal(p.questions.filter(q=>q.collection!=="exam").length,40);
@@ -38,13 +38,13 @@ test("Vectors: all coordinates and normalised coefficients are required, with ex
 });
 test("Vectors complete answers, fresh variants, notes and guidance have valid mathematics rendering",()=>{
  for(const lesson of p.lessons){
-  const topic=packageTopic(lesson.id)!,dto=squarePublicLesson(topic);
+  const topic=packageTopic(lesson.id,"1.0.0")!,dto=squarePublicLesson(topic);
   assert.equal(dto.examples.length,lesson.id==="fp1_vectors_lines"?8:7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const raw=JSON.stringify(dto);
   for(const hidden of ['"expected"','"ownerProvenance"','source_uid','source_title','source_exam','teacher_note','"verification"','Maths4U Original'])assert(!raw.includes(hidden),hidden);
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution]),...dto.questions.map(q=>q.prompt)])assert(!text.includes("katex-error"),lesson.id);
-  for(const q of questionsForTopic(lesson.id)){
+  for(const q of questionsForTopic(lesson.id,"1.0.0")){
    assert.equal(squareMarkingRows(q).reduce((sum,r)=>sum+r.marks,0),q.marks);
    for(const text of [squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
    assert(!q.prompt_html.includes("/api/files/"),"Solution figure leaked into question");

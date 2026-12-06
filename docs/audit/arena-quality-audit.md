@@ -157,3 +157,8 @@ All four reviewed editions are published: Rational 1.1.1; Summation, Matrices an
 ### 2026-12-06 — Legacy guest-import preservation
 
 The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP1 Vectors, local owner edition
+
+Confirmed: the old checker could not accept three-variable plane equations or equivalent complete spatial parametrisations. Added opt-in exact spatial checks and ten complete owner lessons; fixed overlapping source labels and the parallel-line diagram. Source 94 checks, 60 fresh practice tasks, 29 geometry SVGs, ten A4 sheets. Old 84 authored exam objects and 124 task/version records are preserved. Local browser and isolated database checks pass. Publication is held by the owner's latest instruction; Induction waits for a replacement manuscript. Evidence and commit subject: [Vectors stage](fp1-vectors-owner-v1-20261206.md).

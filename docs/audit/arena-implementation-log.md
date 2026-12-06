@@ -275,3 +275,10 @@ Final guest-reader regression gate: all 54 owner-edition/progress tests plus all
 
 
 Final artifact gate: the Node 22 production compilation/TypeScript build and packaging completed successfully. The artifact audit checked 33,447 files and found no local environment files, test fixtures or detected credentials. Commit subject: Preserve approved notation-era guest imports across FP1 releases. No content or database re-import is required.
+
+
+## 2026-12-06 — Owner Vectors edition, local only
+
+Rebuilt ten FP1 Vectors lessons from Chapter 06 with complete worked examples, 94 source checks, 60 fresh practice/review tasks, 29 reviewed SVGs and ten A4 sheets. Added bounded exact spatial checking and labelled affine answer grids. The isolated rehearsal preserves 21 protected tables and all 124 old question/version records; 84 authored exams are unchanged, 40 old teaching tasks are reversibly retired, zero progress records reset. Desktop/mobile flows, separate help, all source answers, fresh-task API requests, rendering and one-page A4 checks pass. Production build and focused lint pass. Evidence: [Vectors](fp1-vectors-owner-v1-20261206.md).
+
+The owner's later instruction supersedes publication: do not push or update Arena. Proof by induction is intentionally unchanged until a replacement file is supplied. Commit subject: Rebuild FP1 Vectors from owner material with complete spatial answer checks.

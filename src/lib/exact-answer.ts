@@ -5,7 +5,7 @@ import { matrixCells } from "./matrix-answer";
 import { sameRationalFunction } from "./rational-function-answer";
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
-type Poly = Map<number, Scalar>; // base-7 exponents: two declared variables, then the exact constant pi
+type Poly = Map<number, Scalar>; // base-7 exponents: first two variables, exact pi, then a third declared variable
 const fail = (): never => { throw new Error("Use numbers, fractions, sqrt(...), brackets and powers up to 6. Check the answer format."); };
 const gcd = (a: bigint, b: bigint): bigint => b ? gcd(b, a % b) : a < BigInt(0) ? -a : a;
 function rat(a: bigint, b = BigInt(1)): Rat {
@@ -41,7 +41,7 @@ function inv(s: Scalar, depth = 0): Scalar {
 }
 const constant = (s: Scalar): Poly => s.size ? new Map([[0, s]]) : new Map();
 function padd(a: Poly, b: Poly, sign = BigInt(1)): Poly { const p = new Map(a); for (const [k, s] of b) { const n = add(p.get(k) ?? new Map(), s, sign); if (n.size) p.set(k, n); else p.delete(k); } return p; }
-function pmul(a: Poly, b: Poly): Poly { let p: Poly = new Map(); for (const [i, x] of a) for (const [j, y] of b) { const first = i % 7 + j % 7, second = Math.floor(i / 7) % 7 + Math.floor(j / 7) % 7, pi = Math.floor(i / 49) + Math.floor(j / 49); if (first + second + pi > 6) fail(); p = padd(p, new Map([[first + 7 * second + 49 * pi, mul(x, y)]])); if (p.size > 28) fail(); } return p; }
+function pmul(a: Poly, b: Poly): Poly { let p: Poly = new Map(); for (const [i, x] of a) for (const [j, y] of b) { const first = i % 7 + j % 7, second = Math.floor(i / 7) % 7 + Math.floor(j / 7) % 7, pi = Math.floor(i / 49) % 7 + Math.floor(j / 49) % 7, third = Math.floor(i / 343) + Math.floor(j / 343); if (first + second + pi + third > 6) fail(); p = padd(p, new Map([[first + 7 * second + 49 * pi + 343 * third, mul(x, y)]])); if (p.size > 28) fail(); } return p; }
 function pscalar(p: Poly) { if ([...p.keys()].some(k => k !== 0)) fail(); return p.get(0) ?? new Map<number, Rat>(); }
 function normalize(raw: string) {
   if (raw.length > 400) fail();
@@ -51,7 +51,7 @@ function normalize(raw: string) {
 }
 export function polynomialKey(raw: string, variables: string[] = []): [number, [number, string, string][]][] {
   const s = normalize(raw), tokens = s.match(/sqrt|pi|\d+(?:\.\d*)?|\.\d+|[a-z]|[()+*/^\-]/g) ?? [];
-  if (!s || tokens.join("") !== s || tokens.length > 120 || variables.length > 2 || new Set(variables).size !== variables.length || variables.some(v=>!/^\w$/.test(v))) fail();
+  if (!s || tokens.join("") !== s || tokens.length > 120 || variables.length > 3 || new Set(variables).size !== variables.length || variables.some(v=>!/^\w$/.test(v))) fail();
   let at = 0, depth = 0;
   const take = (t: string) => tokens[at] === t ? (at++, true) : false;
   function expr(): Poly { let p = term(); while (tokens[at] === "+" || tokens[at] === "-") { const sign = tokens[at++] === "+" ? BigInt(1) : -BigInt(1); p = padd(p, term(), sign); } return p; }
@@ -81,7 +81,7 @@ export function polynomialKey(raw: string, variables: string[] = []): [number, [
         if (!n) return new Map(); const [a, b] = rootParts(Number(n * d)); return constant(new Map([[b, rat(BigInt(a), d)]]));
       }
       const t = tokens[at++];
-      if (variables.includes(t)) return new Map([[7 ** variables.indexOf(t), scalar(BigInt(1))]]);
+      if (variables.includes(t)) return new Map([[7 ** (variables.indexOf(t) < 2 ? variables.indexOf(t) : variables.indexOf(t) + 1), scalar(BigInt(1))]]);
       if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t ?? "")) fail();
       const parts = t.split("."), digits = parts[1]?.length ?? 0; return constant(scalar(BigInt(parts.join("")), BigInt(10) ** BigInt(digits)));
     } finally { depth--; }
@@ -365,7 +365,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -615,6 +615,28 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if (field.type === "matrix") {
     if(typeof field.expected!=="string"||!field.rows||!field.columns||(field.variables?.length??0)>1)return fail();
     const cells=matrixCells(input,field.rows,field.columns),expected=matrixCells(field.expected,field.rows,field.columns);
+    if(field.geometry) {
+      if(field.rows!==3||field.columns!==(field.geometry==="line"?2:3)||field.variables?.length)return fail();
+      const actual=cells.map(row=>row.map(v=>poly(v))),reference=expected.map(row=>row.map(v=>poly(v)));
+      const col=(m:Poly[][],j:number)=>m.map(row=>row[j]);
+      const dot=(u:Poly[],v:Poly[])=>u.reduce((sum,value,i)=>padd(sum,pmul(value,v[i])),new Map<number,Scalar>());
+      const cross=(u:Poly[],v:Poly[])=>[0,1,2].map(i=>padd(pmul(u[(i+1)%3],v[(i+2)%3]),pmul(u[(i+2)%3],v[(i+1)%3]),-BigInt(1)));
+      const zero=(u:Poly[])=>u.every(v=>!v.size);
+      const delta=col(actual,0).map((v,i)=>padd(v,reference[i][0],-BigInt(1)));
+      if(field.geometry==="line") {
+        const direction=col(reference,1),given=col(actual,1);
+        return !zero(direction)&&!zero(given)&&zero(cross(direction,given))&&zero(cross(delta,direction));
+      }
+      const normal=cross(col(reference,1),col(reference,2)),b=col(actual,1),c=col(actual,2);
+      return !zero(normal)&&!zero(cross(b,c))&&!dot(normal,delta).size&&!dot(normal,b).size&&!dot(normal,c).size;
+    }
+    if(field.vectorMode) {
+      if(field.rows!==3||field.columns!==1||field.variables?.length)return fail();
+      const actual=cells.map(row=>poly(row[0])),reference=expected.map(row=>poly(row[0]));
+      if(!actual.some(v=>v.size)||!reference.some(v=>v.size))return false;
+      if(!actual.every((value,i)=>reference.every((ref,j)=>same(pmul(value,ref),pmul(actual[j],reference[i])))))return false;
+      return field.vectorMode!=="unit"||same(actual.reduce((sum,v)=>padd(sum,pmul(v,v)),new Map()),constant(scalar(BigInt(1))));
+    }
     if(field.left_zero!==undefined) {
       if(field.variables?.length||field.rows!==2||field.columns!==2)return fail();
       const left=matrixCells(field.left_zero,2,2).map(row=>row.map(v=>poly(v)));
@@ -678,7 +700,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     const parts=split(input,";"), vars=field.variables??[], index=vars.indexOf(field.factor_variable??vars[0]);
     if(parts.length!==2 || index<0)fail();
     const factors=parts.map(p=>poly(p,vars));
-    if(factors.some(p=>Math.max(...[...p.keys()].map(k=>index===0?k%7:Math.floor(k/7)%7))!==1))return false;
+    if(factors.some(p=>Math.max(...[...p.keys()].map(k=>Math.floor(k/(7**(index<2?index:index+1)))%7))!==1))return false;
     return same(pmul(factors[0],factors[1]),poly(expected,vars));
   }
   if (field.type === "polynomial" || field.type === "number") {

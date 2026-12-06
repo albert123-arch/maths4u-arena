@@ -129,3 +129,8 @@ All 37 published lesson flows retain their canonical URLs. Formula rendering, im
 ### 2026-12-06 — Legacy guest-import preservation
 
 The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).
+
+
+## 2026-12-06 — Vectors teaching edition, held locally
+
+Preserve `/courses/maths4u-9231-fp1/chapters/vectors` and all five old lesson URLs. Add five descriptive lesson identities within the same chapter, with unique descriptions below 160 characters, related lesson links and the existing canonical/query-state and noindex A4 policy. Preserve private archive boundaries. This is content readiness, not a traffic result; no production deployment, indexing action or analytics claim. Chapter 07 waits for revised owner material. See [Vectors stage](fp1-vectors-owner-v1-20261206.md).

@@ -161,3 +161,15 @@ DONE: publish owner-reviewed chapters 2-5; correct eight Rational practice domai
 ### 2026-12-06 — Legacy guest-import preservation
 
 The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP1 Vectors stage and Induction hold
+
+| Issue | Evidence and impact | Severity | Correction/status | Verification |
+|---|---|---|---|---|
+| FP1-VEC-SPATIAL | Correct alternate anchors, normals and plane bases were not representable by old checks | High | Implemented locally with bounded opt-in exact descriptors | Exact/geometry, schema, public DTO and browser tests |
+| FP1-VEC-OWNER | Supplied ten-lesson edition exceeded the former five-lesson teaching layout | Medium | Complete owner material, source exercises, practice/review and A4 integrated locally | 94 source checks, 60 fresh tasks, 20 desktop/mobile flows |
+| FP1-VEC-SVG | Source labels overlap; 6.5.1 needs a parallel separate line | Medium | 29 exact-data SVG reconstructions, source palette retained | All reviewed visually and byte verified |
+| FP1-IND-OWNER | Owner intends to remove unnecessary material from Chapter 07 | Pending owner source | Deliberately not replaced; wait for revised file | Current Induction package and lessons unchanged |
+
+Commit subject and details: [Vectors stage](fp1-vectors-owner-v1-20261206.md). Local only; no publication under the superseded authorisation.

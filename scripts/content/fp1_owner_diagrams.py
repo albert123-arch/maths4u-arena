@@ -7,7 +7,7 @@ import fitz,re,json,hashlib,copy,xml.etree.ElementTree as ET
 from pypdf import PdfReader,PdfWriter
 from pypdf.generic import IndirectObject,DictionaryObject,NameObject,DecodedStreamObject
 ROOT=Path(__file__).resolve().parents[2]
-def extract(SOURCE,MD,dest,manifest,formula_names=(),preserve_outer_bounds=False):
+def extract(SOURCE,MD,dest,manifest,formula_names=(),preserve_outer_bounds=False,split_axes=True):
  dest.mkdir(parents=True,exist_ok=True)
  public_prefix='/'+dest.relative_to(ROOT/'public').as_posix()+'/'
  reader=PdfReader(SOURCE);doc=fitz.open(SOURCE);names=list(re.finditer(r'!\[([^\]]+)\]\(([^)]+\.svg)\)',MD.read_text(encoding='utf8')))
@@ -31,7 +31,7 @@ def extract(SOURCE,MD,dest,manifest,formula_names=(),preserve_outer_bounds=False
   page[NameObject('/Resources')]=DictionaryObject({NameObject('/XObject'):DictionaryObject({NameObject('/F'):ref})});stream=DecodedStreamObject();stream.set_data(f'q 1 0 0 1 {-bb[0]} {-bb[1]} cm /F Do Q'.encode());page[NameObject('/Contents')]=writer._add_object(stream)
   data=BytesIO();writer.write(data);fd=fitz.open(stream=data.getvalue(),filetype='pdf');pg=fd[0];raw=pg.get_svg_image(text_as_path=True);root=ET.fromstring(raw);w,h=pg.rect.width,pg.rect.height
   assert not re.search(r'<(?:image|script|foreignObject)\b|(?:href|src)=["\'](?:https?:|data:|//)',raw)
-  frames=[d['rect']for d in pg.get_drawings()if d.get('fill')==(1.0,1.0,1.0)and d['rect'].width>40 and d['rect'].height>40 and d['rect'].get_area()<w*h*.95]
+  frames=[d['rect']for d in pg.get_drawings()if d.get('fill')==(1.0,1.0,1.0)and d['rect'].width>40 and d['rect'].height>40 and d['rect'].get_area()<w*h*.95]if split_axes else[pg.rect]
   assert 1<=len(frames)<=3,stem
   frames.sort(key=lambda b:b.x0)
   cuts=[0]+[(a.x1+b.x0)/2 for a,b in zip(frames,frames[1:])]+[w]

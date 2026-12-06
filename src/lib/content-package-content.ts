@@ -6,6 +6,7 @@ import rationalLearningV2 from "../../content/original/9231-fp1/rational-learnin
 import rationalDomains from "../../content/original/9231-fp1/rational-domains-v1.1.1.json";
 import summationLearningV2 from "../../content/original/9231-fp1/summation-learning-v2.json";
 import summation from "../../content/original/9231-fp1/summation-v1.json";
+import vectorsLearningV1 from "../../content/original/9231-fp1/vectors-learning-v1.json";
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
 import induction from "../../content/original/9231-fp1/induction-v1.json";
 import statsCrv from "../../content/original/9231-statistics/crv-v1.json";
@@ -205,6 +206,7 @@ const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { 
   reviseLearningChapter(summation, summationLearningV2),
   reviseLearningChapter(matrices1, matrices1LearningV1),
   reviseLearningChapter(polar, polarLearningV1),
+  reviseLearningChapter(vectors, vectorsLearningV1),
   reviseQuestionBank(induction, inductionCurriculum),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),

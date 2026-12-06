@@ -97,6 +97,21 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
       ? { en: "Enter a point as (1, 2) or x = 1, y = 2. Separate complete pairs with commas or semicolons.", ru: "Введите точку как (1, 2) или x = 1, y = 2. Пары можно разделять запятыми или точками с запятой.", placeholder: "(1, 2), (3, 4)" }
       : { en: "Enter each pair in the order shown. Separate complete pairs with commas or semicolons.", ru: "Введите каждую пару в указанном порядке. Несколько пар можно разделить запятыми или точками с запятой.", placeholder: "(1, 2), (3, 4)" };
   if (f.type === "factors") return { en: "Enter both linear factors, separated by a semicolon: x-1 ; x+2.", ru: "Введите оба линейных множителя через точку с запятой: x-1 ; x+2.", placeholder: "x-1 ; x+2" };
+  if (f.type === "matrix" && f.geometry) return {
+    en: f.geometry === "line" ? "Use columns for a position vector and a non-zero direction vector. Any equivalent anchor and direction are accepted." : "Use columns for a position vector and two independent in-plane directions. Any valid parametrisation is accepted.",
+    ru: f.geometry === "line" ? "В первом столбце — точка прямой, во втором — ненулевой направляющий вектор. Подходит любая равносильная запись." : "В первом столбце — точка плоскости, в двух следующих — независимые векторы в плоскости. Подходит любая верная параметризация.",
+    placeholder:"Exact component",
+  };
+  if (f.type === "matrix" && f.vectorMode) return {
+    en: f.vectorMode === "unit" ? "Enter a unit normal in three exact components. Either sign is accepted. You can paste (1, 2, 3) into the column." : "Enter three exact components. Any non-zero multiple of a correct direction is accepted. You can paste a coordinate triple into the column.",
+    ru: f.vectorMode === "unit" ? "Введите три точные компоненты единичной нормали. Допускаются оба направления." : "Введите три точные компоненты. Подходит любое ненулевое кратное верного направляющего вектора.",
+    placeholder: "Exact component",
+  };
+  if (f.type === "equation" && f.variables?.length === 3) return {
+    en:"Enter the complete plane equation, for example 2x - y + 3z = 5. Equivalent non-zero multiples are accepted.",
+    ru:"Введите уравнение плоскости целиком, например 2x - y + 3z = 5. Подходят равносильные ненулевые кратные уравнения.",
+    placeholder:"2x - y + 3z = 5",
+  };
   if (f.type === "matrix") return {
     en: "Enter each exact entry in its position. Use fractions and sqrt(...) where needed. You can paste rows separated by semicolons or spreadsheet rows.",
     ru: "Введите точные элементы матрицы на своих местах. Можно использовать дроби и sqrt(...), вставить строки через точку с запятой или скопировать из таблицы.",
