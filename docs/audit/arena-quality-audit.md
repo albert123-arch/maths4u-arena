@@ -166,3 +166,8 @@ Confirmed: the old checker could not accept three-variable plane equations or eq
 ## 2026-12-06 — FP1 Induction owner v2, local only
 
 Revised owner source received and fully integrated: eight lessons, 24 worked examples, 74 source checkpoints and 48 fresh practice/review tasks. Corrected three confirmed source slips in divisibility wording and matrix names. Complete proofs remain available separately; named-result checks do not claim to grade the whole argument. Existing design, 30 authored exams, closed archive and prior learner evidence are preserved. Seventy-six focused tests, desktop/mobile flows, one-page A4 checks, production build and isolated preservation pass. [Stage evidence and commit subject](fp1-induction-owner-v2-20261206.md). Publication remains on hold.
+
+
+## 2026-12-06 — FP1 Vectors and Induction published
+
+Published the reviewed FP1 Vectors and revised Induction editions under the owner’s latest instruction. All 18 lessons and 18 A4 pages pass live desktop/mobile checks; 168 source checks and 108 practice keys pass. No confirmed release defect remains in this scope. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).

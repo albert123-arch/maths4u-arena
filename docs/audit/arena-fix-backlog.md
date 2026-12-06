@@ -184,3 +184,8 @@ Commit subject and details: [Vectors stage](fp1-vectors-owner-v1-20261206.md). L
 | FP1-IND-RELEASE | Owner currently forbids publication | Release constraint | Local commit only; no push/deploy/import | 21 protected snapshots and 70 old records preserved on QA copy |
 
 The earlier pending-source entry is resolved for local implementation only. [Evidence and commit subject](fp1-induction-owner-v2-20261206.md).
+
+
+## 2026-12-06 — FP1 Vectors and Induction published
+
+Resolved the medium-impact gap between the locally reviewed owner editions and the live FP1 Vectors/Induction chapters. Both guarded packages are now Published at 1.1.0; repeat plans are ALREADY_APPLIED. No change to unrelated backlog priorities. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).

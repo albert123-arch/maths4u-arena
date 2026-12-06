@@ -292,3 +292,8 @@ All 30 authored exam objects, immutable 1.0.4/1.0.3 editions and closed archive 
 Seventy-six focused tests, ESLint, Node 22 Webpack/TypeScript/packaging, all 16 desktop/mobile lesson flows, 48-task API checks, additional paper-proof/keyboard/SSR/security checks and eight one-page A4 sheets pass. Regeneration is byte-identical. [Detailed evidence](fp1-induction-owner-v2-20261206.md).
 
 Commit subject: Rebuild FP1 Induction from owner v2 with complete proof checkpoints. Local only: no push, deploy, production import or maths4u.sbs changes. The previous pending-source hold is resolved; the publication hold remains.
+
+
+## 2026-12-06 — FP1 Vectors and Induction published
+
+Pushed 9d6bf917 and 55e2db48 to main; Hostinger completed the source deployment at 11:10 Asia/Tashkent. Applied the two guarded 1.1.0 packages: 108 new teaching identities, 114 authored exam objects unchanged, 80 old teaching identities reversibly retired, zero progress resets. All 20 unaffected protected table hashes and all 13 backup StudyCheckEvidence rows match; additional genuine Polar activity is retained. Linux CI and live 36 browser flows pass. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).

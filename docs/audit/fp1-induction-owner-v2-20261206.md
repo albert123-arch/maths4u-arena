@@ -56,3 +56,8 @@ All 21 protected table snapshots and all 70 pre-existing question/version/mappin
 Local evidence: .local/fp1-induction-learning-v2/ . No claim of live availability.
 
 Commit subject: Rebuild FP1 Induction from owner v2 with complete proof checkpoints.
+
+
+## Subsequent authorised publication
+
+The owner subsequently authorised publication on 6 December 2026. The local-only hold above is historical. The edition is now deployed and applied on Arena; see [live verification and preservation evidence](fp1-vectors-induction-publication-20261206.md).

@@ -42,3 +42,8 @@ The guarded local rehearsal uses the existing isolated loopback test schema only
 Commit subject: Rebuild FP1 Vectors from owner material with complete spatial answer checks.
 
 Final regression gate: 67 owner-edition, exact-answer, historical Vectors and progress tests pass. The extra current-source browser sweep passes at both widths, including alternate equation scaling and an alternate anchor/basis in the plane grid. The final preservation recheck restores the same 21 protected hashes and verifies all 124 prior question/version/mapping records. Induction remains at its existing source and version. No push, deployment or production write is authorised at present.
+
+
+## Subsequent authorised publication
+
+The owner subsequently authorised publication on 6 December 2026. The local-only hold above is historical. The edition is now deployed and applied on Arena; see [live verification and preservation evidence](fp1-vectors-induction-publication-20261206.md).

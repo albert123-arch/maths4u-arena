@@ -138,3 +138,8 @@ Preserve `/courses/maths4u-9231-fp1/chapters/vectors` and all five old lesson UR
 ## 2026-12-06 — Induction v2 local readiness
 
 Preserve the Proof by induction chapter URL and all five existing lesson identities; add three source-specific lessons within the same chapter. All eight topic pages have canonical URLs, unique descriptions within 160 characters, ordered related links and sitemap inclusion. Formulae and explanations are readable in server-rendered notes; A4 query pages remain noindex and the private archive remains denied to guests. Verified on the loopback preview only. No push, indexing submission or traffic claim. [Stage evidence and commit subject](fp1-induction-owner-v2-20261206.md).
+
+
+## 2026-12-06 — FP1 Vectors and Induction published
+
+Production spot/sweep evidence for these 18 FP1 lessons: canonical URLs and unique descriptions within 160 characters are present, and all 18 A4 query pages remain noindex. Private archive guest access remains denied. No indexing, traffic or engagement improvement is claimed. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
