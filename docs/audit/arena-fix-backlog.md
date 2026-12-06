@@ -228,3 +228,7 @@ FP2-CPX-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-923
 ## 2026-12-06 — FP2 Differential Equations owner review
 
 FP2-ODE-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-9231-fp2/chapters/differential-equations. Medium learner impact: shortened former pathway replaced with the complete twelve-lesson owner edition; incorrect intermediate product notation and phone table overflow corrected. Exact equivalent exponential/log answers and full solution controls verified. All 69 authored exams and 21 protected QA table hashes unchanged; 40 old teaching identities retire reversibly. No unresolved confirmed defect remains within this chapter stage. Publication remains outside this local-only task. [Verification](fp2-ode-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differentiation owner review
+
+DONE locally — FP2 Differentiation owner edition: nine full lessons, complete examples/solutions, exact and approximate-result checks, 27+27 new-data Practice/Review tasks, live KaTeX/HTML and 20 SVG panels. Five confirmed source SVG viewport defects fixed. Preserved all historical questions and progress. Deployment is explicitly out of scope for this request. [Evidence](fp2-differentiation-owner-v1-20261206.md).

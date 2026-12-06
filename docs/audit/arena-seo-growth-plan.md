@@ -182,3 +182,7 @@ Preserve the five historical canonical topic URLs; add five substantively differ
 ## 2026-12-06 — FP2 Differential Equations owner review
 
 Differential Equations keeps the existing chapter and five canonical topic URLs, adding seven substantive lessons. All twelve descriptions stay within 160 characters. The complete formula reference remains selectable HTML/KaTeX inside the mixed lesson, with stacked mobile tables; it is not a separate thin page. Canonicals and metadata pass at desktop/mobile widths. All twelve A4 routes and private archive surfaces remain noindex; notes also render without JavaScript. No production publication, indexing submission or traffic claim. [Evidence](fp2-ode-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differentiation owner review
+
+Differentiation retains the chapter URL and six original canonical lesson URLs, adding three substantive lessons for inverse derivatives and the two advanced series methods. Nine individual descriptions remain within 160 characters. Desktop/mobile canonicals pass; A4 routes remain noindex and notes work without JavaScript. No archive/AI exposure, production publication, indexing submission or invented traffic result. [Evidence](fp2-differentiation-owner-v1-20261206.md).

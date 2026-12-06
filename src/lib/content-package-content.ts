@@ -31,6 +31,7 @@ import fp2ComplexLearningV1 from "../../content/original/9231-fp2/complex-learni
 import fp2Complex from "../../content/original/9231-fp2/complex-v1.json";
 import fp2IntegrationLearningV1 from "../../content/original/9231-fp2/integration-learning-v1.json";
 import fp2Integration from "../../content/original/9231-fp2/integration-v1.json";
+import fp2DifferentiationLearningV1 from "../../content/original/9231-fp2/differentiation-learning-v1.json";
 import fp2Differentiation from "../../content/original/9231-fp2/differentiation-v1.json";
 import polarLearningV1 from "../../content/original/9231-fp1/polar-learning-v1.json";
 import polar from "../../content/original/9231-fp1/polar-v1.json";
@@ -214,6 +215,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
   reviseLearningChapter(fp2Complex, fp2ComplexLearningV1),
   reviseLearningChapter(fp2Ode, fp2OdeLearningV1),
+  reviseLearningChapter(fp2Differentiation, fp2DifferentiationLearningV1),
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),

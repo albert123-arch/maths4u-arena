@@ -1,0 +1,3174 @@
+{
+  "version": "1.1.0",
+  "preserveRetiredProgress": true,
+  "sourceMarkdownSha256": "c3e002697d94b66c80f22c7cc386d106bcd47e6c37378d9aabcc6f6762632891",
+  "lessons": [
+    {
+      "key": "implicit",
+      "id": "fp2_differentiation_implicit",
+      "title": "Implicit differentiation and product rules",
+      "summary": "Differentiate implicit curves using chain and product rules. Find exact tangent gradients and normals with worked Cambridge 9231 FP2 examples.",
+      "objective": "Differentiate an equation without isolating $y$ first; use the product and chain rules and interpret the resulting gradient.",
+      "before": "<p>You should be able to use the 9709 product, quotient and chain rules, differentiate \\(e^{u}\\), \\(\\ln u\\) and trigonometric functions, find first derivatives of implicit and parametric curves, and use binomial expansions. From Chapter 1 recall hyperbolic definitions, identities, inverse functions and their domains. Trigonometric arguments are in radians unless stated otherwise.</p>",
+      "ideas": "<p>You should be able to use the 9709 product, quotient and chain rules, differentiate \\(e^{u}\\), \\(\\ln u\\) and trigonometric functions, find first derivatives of implicit and parametric curves, and use binomial expansions. From Chapter 1 recall hyperbolic definitions, identities, inverse functions and their domains. Trigonometric arguments are in radians unless stated otherwise.</p><p><strong>Learning goals.</strong> Differentiate an equation without isolating \\(y\\) first; use the product and chain rules and interpret the resulting gradient.</p><p>An implicit relation describes \\(x\\) and \\(y\\) together. For example, \\(x^2+4y^2=4\\) describes an ellipse; a single function \\(y=f(x)\\) cannot represent its entire curve. On a differentiable local branch, treat \\(y\\) as a function of \\(x\\) and write \\(y'=\\frac{\\mathrm dy}{\\mathrm dx}\\). The derivative of \\(y\\) is \\(y'\\), not 1, because the independent variable is \\(x\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Expression</th><th scope=\"col\">Derivative with respect to \\(x\\)</th></tr></thead><tbody><tr><td>\\(y^m\\)</td><td>\\(my^{m-1}y'\\)</td></tr><tr><td>\\(e^y\\)</td><td>\\(e^y y'\\)</td></tr><tr><td>\\(\\ln y\\) (\\(y>0\\))</td><td>\\(\\frac{y'}{y}\\)</td></tr><tr><td>\\(\\sin(x+y)\\)</td><td>\\(\\cos(x+y)(1+y')\\)</td></tr><tr><td>\\(xy^2\\)</td><td>\\(y^2+2xyy'\\)</td></tr></tbody></table></div><p>Begin by differentiating both sides. Collect all terms containing \\(y'\\), factor out \\(y'\\) and divide only where its coefficient is nonzero. To find a numerical derivative, substitute the point after differentiation; it may not be necessary to isolate \\(y'\\) symbolically first.</p><p>Group \\(uvw\\) as \\((uv)w\\) and apply the product rule twice:</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}(uvw)=(u'v+uv')w+uvw'=u'vw+uv'w+uvw'.\\]</p><p>This is especially useful in second differentiation, when factors such as \\(x^2\\), \\(y\\) and \\(y'\\) appear together. For example,</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}(x^2yy')=2xyy'+x^2(y')^2+x^2yy''.\\]</p><p>The third factor differentiates to \\(y''\\), not \\((y')^2\\).</p><p>Keep the equation containing the first derivative before rearranging it. It will often be the simplest starting point for a second derivative in Lesson 3.2.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/implicit_tangent.svg\" width=\"281\" height=\"241\" alt=\"The tangent and normal to an implicit curve at the same point.\"><figcaption><p>The tangent and normal to an implicit curve at the same point.</p></figcaption></figure>",
+      "method": "<p>Differentiate the whole relation, treating y as a function of x. Collect the derivative terms, check the divisor, then evaluate or write the required tangent and normal.</p>",
+      "mistakes": [
+        "\nDo not replace the stated expression by the stated expression alone: the derivative is the stated expression. Every variable factor must be differentiated.\n",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.1.1 · Use the product rule before collecting terms",
+          "question": "<p>The curve satisfies \\(xy^2+y=e^{2x}\\). Find \\(\\frac{\\mathrm dy}{\\mathrm dx}\\) in terms of \\(x\\) and \\(y\\), and determine the gradient at \\((0,1)\\).</p>",
+          "solution": "<p>Differentiate both sides, keeping \\(y\\) dependent on \\(x\\):</p><p>\\[y^2+2xyy'+y'=2e^{2x}.\\]</p><p>Collect the derivative terms: \\((1+2xy)y'=2e^{2x}-y^2\\). Thus</p><p>\\[\\boxed{y'=\\frac{2e^{2x}-y^2}{1+2xy}}.\\]</p><p>At \\((0,1)\\) the original equation holds and \\(1+2xy=1\\). Substitution gives \\(y'=2-1=1\\). The tangent is \\(y-1=x\\).</p>",
+          "verification": "DIFF-V2-L01-E1"
+        },
+        {
+          "title": "3.1.2 · Find a tangent and a normal",
+          "question": "<p>The point \\(P(1,2)\\) lies on \\(x^2+xy+2y^2=11\\). Obtain equations of the tangent and normal at \\(P\\).</p>",
+          "solution": "<p>Differentiate: \\(2x+y+xy'+4yy'=0\\). At \\(P\\),</p><p>\\[4+9y'=0\\quad\\Rightarrow\\quad y'=-\\frac49.\\]</p><p>Use the point and gradient to write the tangent. The normal has gradient \\(\\frac94\\) (negative reciprocal).</p><p>\\[\\boxed{y-2=-\\frac49(x-1)},\\qquad \\boxed{y-2=\\frac94(x-1)}.\\]</p><p>The tangent is determined by the local slope; the normal is perpendicular to it.</p>",
+          "verification": "DIFF-V2-L01-E2"
+        },
+        {
+          "title": "3.1.3 · Keep all three factors",
+          "question": "<p>For \\(xe^y=x+1\\) with \\(x>0\\), show that its second differentiation leads to an equation involving \\(y''\\) and \\((y')^2\\), without using the quotient rule.</p>",
+          "solution": "<p>Differentiate the relation once:</p><p>\\[e^y+xe^y y'=1.\\]</p><p>The second term has three factors. Differentiating again gives</p><p>\\[e^y y'+e^y y'+xe^y(y')^2+xe^y y''=0.\\]</p><p>Since \\(e^y>0\\), divide by it and collect terms:</p><p>\\[\\boxed{xy''+x(y')^2+2y'=0}.\\]</p><p>This relation is ready to be used in the next lesson. If \\(y'\\) has already been found, substitute it only at the end.</p>",
+          "verification": "DIFF-V2-L01-E3"
+        }
+      ]
+    },
+    {
+      "key": "geometry",
+      "id": "fp2_differentiation_geometry",
+      "title": "Second derivatives of implicit functions",
+      "summary": "Find second implicit derivatives, keep product-rule terms and classify stationary points with complete Cambridge 9231 FP2 practice.",
+      "objective": "Obtain a general second derivative, evaluate it at a given point and use its sign to classify a stationary point.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>The second derivative is \\(y''=\\frac{\\mathrm d}{\\mathrm dx}(y')\\). If the first derivative is a simple expression, differentiate it directly. If it is a complicated quotient, return to the equation obtained after the first differentiation, and differentiate that equation again. This often avoids a large quotient rule.</p><p>For example, if \\(y^2=4x+1\\), then \\(2yy'=4\\). Differentiate this relation again:</p><p>\\[2(y')^2+2yy''=0,\\qquad y''=-\\frac{(y')^2}{y}=-\\frac{4}{y^3}.\\]</p><p>The last form uses the first derivative \\(y'=\\frac2y\\). Notice that the derivative of \\(yy'\\) has two terms. The formula applies only on a differentiable branch with \\(y\\ne0\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Efficient method</th></tr></thead><tbody><tr><td>Find \\(y''\\) in terms of \\(x,y\\)</td><td>Differentiate the first relation; isolate \\(y''\\); replace \\(y'\\) using the first derivative.</td></tr><tr><td>Find \\(y''\\) at a point</td><td>Find \\(y'\\) there; differentiate the general relation again; substitute the point and the known \\(y'\\).</td></tr><tr><td>Determine the nature of a stationary point</td><td>Show \\(y'=0\\) first, then evaluate \\(y''\\).</td></tr></tbody></table></div><p>A positive second derivative at a stationary point indicates a local minimum; a negative value indicates a local maximum. If it is zero, the test is inconclusive: investigate the sign of \\(y'\\) on either side if needed.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/implicit_stationary.svg\" width=\"324\" height=\"219\" alt=\"A horizontal tangent at a local maximum; the sign of the second derivative classifies the point.\"><figcaption><p>A horizontal tangent at a local maximum; the sign of the second derivative classifies the point.</p></figcaption></figure>",
+      "method": "<p>Keep the first differentiated relation. Differentiate every factor again, then either eliminate the first derivative or substitute the point and its known slope. Establish stationarity before classifying.</p>",
+      "mistakes": [
+        "The derivative of $yy\\prime$ is $(y\\prime)^2+yy\\prime\\prime$.",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.2.1 · Evaluate without a complicated quotient",
+          "question": "<p>For \\(x^2+xy+y^2=7\\), find the exact value of \\(y''\\) at \\((1,2)\\).</p>",
+          "solution": "<p>First differentiate:</p><p>\\[2x+y+(x+2y)y'=0.\\]</p><p>At \\((1,2)\\), \\(4+5y'=0\\), so \\(y'=-\\frac45\\). Differentiate the general equation again before substituting the point:</p><p>\\[2+y'+(1+2y')y'+(x+2y)y''=0.\\]</p><p>Therefore \\((x+2y)y''+2(y')^2+2y'+2=0\\). At the point,</p><p>\\[5y''+\\frac{32}{25}-\\frac85+2=0.\\]</p><p>Thus \\(5y''=-\\frac{42}{25}\\) and \\(\\boxed{y''=-\\frac{42}{125}}\\).</p>",
+          "verification": "DIFF-V2-L02-E1"
+        },
+        {
+          "title": "3.2.2 · Obtain a general expression",
+          "question": "<p>The curve is given by \\(\\ln(x+y)=2y\\). Find \\(y'\\) and show that \\(y''=-\\frac{4(x+y)}{[2(x+y)-1]^3}\\), where the derivatives exist.</p>",
+          "solution": "<p>The logarithm requires \\(x+y>0\\). Differentiating and multiplying by \\(x+y\\) gives</p><p>\\[1+y'=2(x+y)y',\\qquad [2(x+y)-1]y'=1.\\]</p><p>Hence \\(y'=\\frac1{2(x+y)-1}\\). Now differentiate the product relation:</p><p>\\[2(1+y')y'+[2(x+y)-1]y''=0.\\]</p><p>Let \\(s=x+y\\) temporarily. Since \\(y'=\\frac1{2s-1}\\), we have \\(1+y'=\\frac{2s}{2s-1}\\). Substitution gives</p><p>\\[y''=-\\frac{2(1+y')y'}{2s-1}=-\\frac{4s}{(2s-1)^3}.\\]</p><p>Replace \\(s\\) by \\(x+y\\) to obtain the required result. The denominator cannot vanish on the differentiable branch. At \\((1,0)\\), for example, \\(y'=1\\) and \\(y''=-4\\).</p>",
+          "verification": "DIFF-V2-L02-E2"
+        },
+        {
+          "title": "3.2.3 · Classify a turning point",
+          "question": "<p>Show that the curve \\(x^2+2xy+3y^2=2\\) has a stationary point at \\((-1,1)\\) and determine its nature.</p>",
+          "solution": "<p>The point satisfies the equation. Differentiate and divide by 2:</p><p>\\[x+y+(x+3y)y'=0.\\]</p><p>At \\((-1,1)\\), \\(0+2y'=0\\), so \\(y'=0\\). Differentiate the general relation:</p><p>\\[1+2y'+3(y')^2+(x+3y)y''=0.\\]</p><p>At the stationary point, \\(1+2y''=0\\), so \\(y''=-\\frac12<0\\). Therefore \\((-1,1)\\) is a local maximum point.</p>",
+          "verification": "DIFF-V2-L02-E3"
+        }
+      ]
+    },
+    {
+      "key": "parametric",
+      "id": "fp2_differentiation_parametric",
+      "title": "Parametric differentiation and stationary points",
+      "summary": "Find parametric first and second derivatives, stationary coordinates and excluded parameter values for Cambridge 9231 Further Pure Mathematics 2.",
+      "objective": "Derive first and second derivatives for parametric curves; use exact coordinates and investigate stationary points and excluded parameter values.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>Let \\(x=f(t)\\) and \\(y=g(t)\\). As \\(t\\) varies, a point moves along a curve. The slope measures a change in \\(y\\) relative to a change in \\(x\\), not relative to the parameter. The chain rule gives</p><p>\\[\\frac{\\mathrm dy}{\\mathrm dt}=\\frac{\\mathrm dy}{\\mathrm dx}\\frac{\\mathrm dx}{\\mathrm dt},\\qquad \\frac{\\mathrm dy}{\\mathrm dx}=\\frac{\\frac{\\mathrm dy}{\\mathrm dt}}{\\frac{\\mathrm dx}{\\mathrm dt}}.\\]</p><p>The first derivative is usually a function of \\(t\\). To differentiate again with respect to \\(x\\), first differentiate it with respect to \\(t\\), then divide again by \\(\\frac{\\mathrm dx}{\\mathrm dt}\\):</p><p>\\[\\boxed{\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)}{\\frac{\\mathrm dx}{\\mathrm dt}}}.\\]</p><p>In solutions, \\(x_t\\) and \\(y_t\\) denote \\(\\frac{\\mathrm dx}{\\mathrm dt}\\) and \\(\\frac{\\mathrm dy}{\\mathrm dt}\\). Both rules are valid where \\(\\frac{\\mathrm dx}{\\mathrm dt}\\ne0\\). If it is zero, a vertical tangent may occur (when \\(\\frac{\\mathrm dy}{\\mathrm dt}\\ne0\\)). If both derivatives vanish, investigate separately; do not simply cancel the common zero and claim the original formula is defined there.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/parameter_trace.svg\" width=\"471\" height=\"219\" alt=\"The parameter identifies the point; the direction of the tangent depends on both component derivatives.\"><figcaption><p>The parameter identifies the point; the direction of the tangent depends on both component derivatives.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/param_log.svg\" width=\"470\" height=\"190\" alt=\"The minimum corresponds to the allowed parameter value t = 2.\"><figcaption><p>The minimum corresponds to the allowed parameter value t = 2.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/param_trig.svg\" width=\"471\" height=\"190\" alt=\"All three stationary points lie on the permitted parameter interval.\"><figcaption><p>All three stationary points lie on the permitted parameter interval.</p></figcaption></figure>",
+      "method": "<p>Find both component derivatives. Divide to find the slope; differentiate it with respect to t and divide by the component x derivative again. Check domains and convert stationary parameters to coordinates.</p>",
+      "mistakes": [
+        "\nthe stated expression is not the stated expression. The conversion from the stated expression to the stated expression must be made a second time.\n",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.3.1 · Differentiate and divide twice",
+          "question": "<p>A curve has parametric equations \\(x=t^2+t\\), \\(y=t^3\\), for \\(t>0\\). Find both derivatives in terms of \\(t\\).</p>",
+          "solution": "<p>Differentiate the component equations: \\(\\frac{\\mathrm dx}{\\mathrm dt}=2t+1\\) and \\(\\frac{\\mathrm dy}{\\mathrm dt}=3t^2\\). Hence</p><p>\\[\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3t^2}{2t+1}.\\]</p><p>Use the quotient rule with respect to \\(t\\):</p><p>\\[\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{3t^2}{2t+1}\\right)=\\frac{6t(2t+1)-6t^2}{(2t+1)^2}=\\frac{6t(t+1)}{(2t+1)^2}.\\]</p><p>Convert back to a derivative with respect to \\(x\\) by dividing by \\(2t+1\\):</p><p>\\[\\boxed{\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{6t(t+1)}{(2t+1)^3}}.\\]</p><p>All factors are positive for \\(t>0\\), so the curve is concave upwards there.</p>",
+          "verification": "DIFF-V2-L03-E1"
+        },
+        {
+          "title": "3.3.2 · Use a logarithmic parameter",
+          "question": "<p>Given \\(x=\\ln(1+t)\\), \\(y=t^2-4t\\) for \\(t>-1\\), find the stationary point and determine its nature.</p>",
+          "solution": "<p>Here \\(\\frac{\\mathrm dx}{\\mathrm dt}=\\frac1{1+t}>0\\) and \\(\\frac{\\mathrm dy}{\\mathrm dt}=2t-4\\), so \\(y'=(2t-4)(1+t)\\). It vanishes only at \\(t=2\\) in the stated domain. The coordinates are \\((\\ln3,-4)\\).</p><p>Differentiate the expression for \\(y'\\) with respect to \\(t\\):</p><p>\\[\\frac{\\mathrm d}{\\mathrm dt}[(2t-4)(1+t)]=4t-2.\\]</p><p>Thus \\(y''=(4t-2)(1+t)\\) and at \\(t=2\\) it is \\(18>0\\). The point \\((\\ln3,-4)\\) is a local minimum. Notice that \\(t=-1\\) is outside the domain and cannot give a stationary point.</p>",
+          "verification": "DIFF-V2-L03-E2"
+        },
+        {
+          "title": "3.3.3 · Find every stationary point on a trigonometric branch",
+          "question": "<p>For \\(x=\\sin t\\), \\(y=\\cos3t\\), \\(-\\frac\\pi2<t<\\frac\\pi2\\), find all stationary points and classify them.</p>",
+          "solution": "<p>Since \\(\\frac{\\mathrm dx}{\\mathrm dt}=\\cos t>0\\) in the interval,</p><p>\\[y'=-\\frac{3\\sin3t}{\\cos t}.\\]</p><p>Setting \\(\\sin3t=0\\) gives \\(t=-\\frac\\pi3,0,\\frac\\pi3\\). Now differentiate the quotient, then divide by \\(\\cos t\\):</p><p>\\[y''=\\frac{-9\\cos3t\\cos t-3\\sin3t\\sin t}{\\cos^3t}.\\]</p><p>At a stationary point \\(\\sin3t=0\\), so \\(y''=-\\frac{9\\cos3t}{\\cos^2t}\\). At \\(t=0\\), \\(y''=-9\\); at \\(t=\\pm\\frac\\pi3\\), \\(y''=36\\). Therefore \\((0,1)\\) is a local maximum and \\((\\pm\\frac{\\sqrt3}{2},-1)\\) are local minima. The domain excludes the two endpoints.</p>",
+          "verification": "DIFF-V2-L03-E3"
+        }
+      ]
+    },
+    {
+      "key": "functions",
+      "id": "fp2_differentiation_functions",
+      "title": "Differentiating hyperbolic functions",
+      "summary": "Derive hyperbolic derivative rules from exponentials and identities. Apply product and chain rules in Cambridge 9231 FP2.",
+      "objective": "Derive the six derivative rules, apply chain and product rules, and simplify answers using hyperbolic identities.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>Recall \\(\\sinh x=\\frac12(e^x-e^{-x})\\) and \\(\\cosh x=\\frac12(e^x+e^{-x})\\). Differentiating the definitions shows that</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\sinh x=\\frac12(e^x+e^{-x})=\\cosh x,\\]</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\cosh x=\\frac12(e^x-e^{-x})=\\sinh x.\\]</p><p>Unlike the circular cosine, the derivative of \\(\\cosh x\\) has no minus sign. For \\(\\tanh x=\\frac{\\sinh x}{\\cosh x}\\), use the quotient rule and the identity \\(\\cosh^2x-\\sinh^2x=1\\):</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\tanh x=\\frac{\\cosh^2x-\\sinh^2x}{\\cosh^2x}=\\operatorname{sech}^2x.\\]</p><p>Use the same ideas rather than memorising an unrelated set of formulas. As \\(\\operatorname{sech} x=(\\cosh x)^{-1}\\), the chain rule gives</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\operatorname{sech} x=-\\frac{\\sinh x}{\\cosh^2x}=-\\operatorname{sech} x\\tanh x.\\]</p><p>Similarly, using \\(\\operatorname{cosech} x=(\\sinh x)^{-1}\\), we obtain</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\operatorname{cosech} x=-\\frac{\\cosh x}{\\sinh^2x}=-\\operatorname{cosech} x\\coth x.\\]</p><p>Finally, \\(\\coth x=\\frac{\\cosh x}{\\sinh x}\\), so</p><p>\\[\\frac{\\mathrm d}{\\mathrm dx}\\coth x=\\frac{\\sinh^2x-\\cosh^2x}{\\sinh^2x}=-\\operatorname{cosech}^2x.\\]</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Derivative</th><th scope=\"col\">In MF19?</th></tr></thead><tbody><tr><td>\\(\\sinh x\\)</td><td>\\(\\cosh x\\)</td><td>Yes</td></tr><tr><td>\\(\\cosh x\\)</td><td>\\(\\sinh x\\)</td><td>Yes</td></tr><tr><td>\\(\\tanh x\\)</td><td>\\(\\operatorname{sech}^2x\\)</td><td>Yes</td></tr><tr><td>\\(\\operatorname{sech} x\\)</td><td>\\(-\\operatorname{sech} x\\tanh x\\)</td><td>Derive</td></tr><tr><td>\\(\\operatorname{cosech} x\\)</td><td>\\(-\\operatorname{cosech} x\\coth x\\)</td><td>Derive</td></tr><tr><td>\\(\\coth x\\)</td><td>\\(-\\operatorname{cosech}^2x\\)</td><td>Derive</td></tr></tbody></table></div><p>The last two functions are undefined at \\(x=0\\). For a composite function, replace the argument by \\(u\\) and multiply by \\(u'\\); for example \\(\\frac{\\mathrm d}{\\mathrm dx}\\tanh(3x)=3\\operatorname{sech}^2(3x)\\).</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/hyper_derivative_pairs-panel-1.svg\" width=\"333\" height=\"211\" alt=\"Blue: original function. Orange: its derivative, positive for all real x. - panel 1\"><figcaption><p>Blue: original function. Orange: its derivative, positive for all real x.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/hyper_derivative_pairs-panel-2.svg\" width=\"333\" height=\"211\" alt=\"Blue: original function. Orange: its derivative, positive for all real x. - panel 2\"><figcaption><p>Blue: original function. Orange: its derivative, positive for all real x.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/log_cosh.svg\" width=\"471\" height=\"190\" alt=\"The gradient changes from negative to positive, and the second derivative is positive throughout.\"><figcaption><p>The gradient changes from negative to positive, and the second derivative is positive throughout.</p></figcaption></figure>",
+      "method": "<p>Derive the basic hyperbolic rules from exponentials and identities. Apply every product and chain factor. Simplify identities before another differentiation or a sign argument.</p>",
+      "mistakes": [
+        "Differentiate the two exponential terms in the definition of cosh, including the inner minus sign.",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.4.1 · Combine the product rule and a reciprocal derivative",
+          "question": "<p>Given \\(y=3x\\operatorname{sech}(2x)\\), show that \\(y'=3\\operatorname{sech}(2x)[1-2x\\tanh(2x)]\\).</p>",
+          "solution": "<p>Differentiate \\(3x\\) and \\(\\operatorname{sech}(2x)\\) separately. The inner derivative of \\(2x\\) is 2.</p><p>\\[y'=3\\operatorname{sech}(2x)-6x\\operatorname{sech}(2x)\\tanh(2x).\\]</p><p>Factor out \\(3\\operatorname{sech}(2x)\\):</p><p>\\[\\boxed{y'=3\\operatorname{sech}(2x)[1-2x\\tanh(2x)]}.\\]</p><p>At \\(x=0\\), \\(y'=3\\), which also agrees with the fact that \\(\\operatorname{sech}(0)=1\\).</p>",
+          "verification": "DIFF-V2-L04-E1"
+        },
+        {
+          "title": "3.4.2 · Prove a minimum without solving a complicated equation",
+          "question": "<p>The curve \\(y=\\ln(\\cosh3x)\\) has a stationary point. Find its coordinates and prove that it is the only stationary point and is a minimum.</p>",
+          "solution": "<p>Since \\(\\cosh3x\\ge1\\), the logarithm is defined for every real \\(x\\). By the chain rule,</p><p>\\[y'=\\frac{3\\sinh3x}{\\cosh3x}=3\\tanh3x.\\]</p><p>The only zero of \\(\\tanh3x\\) is \\(x=0\\). At \\(x=0\\), \\(y=\\ln1=0\\). A second differentiation gives</p><p>\\[y''=9\\operatorname{sech}^2(3x)>0.\\]</p><p>Hence \\((0,0)\\) is the only stationary point, a minimum. Since \\(y\\ge0\\) throughout the domain, it is also the global minimum.</p>",
+          "verification": "DIFF-V2-L04-E2"
+        },
+        {
+          "title": "3.4.3 · Simplify before differentiating again",
+          "question": "<p>For \\(y=\\sinh^2(2x)\\), obtain the first and second derivatives in terms of hyperbolic functions of \\(4x\\).</p>",
+          "solution": "<p>Differentiate the square using the chain rule twice:</p><p>\\[y'=4\\sinh(2x)\\cosh(2x)=2\\sinh(4x).\\]</p><p>The double-angle identity has simplified a product to one function. Now differentiate the simplified expression:</p><p>\\[\\boxed{y''=8\\cosh(4x)}.\\]</p><p>Equivalently, start from \\(\\sinh^2(2x)=\\frac12(\\cosh4x-1)\\) and differentiate twice. Both methods give the same result.</p>",
+          "verification": "DIFF-V2-L04-E3"
+        }
+      ]
+    },
+    {
+      "key": "inverse_functions",
+      "id": "fp2_differentiation_inverse_functions",
+      "title": "Differentiating inverse functions",
+      "summary": "Derive inverse trigonometric and hyperbolic derivatives, choose principal branches and state finite-derivative domains for Cambridge 9231 FP2.",
+      "objective": "Find and justify derivatives of inverse trigonometric and hyperbolic functions, including the correct branch and chain factor.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>The superscript \\(-1\\) denotes an inverse function here, not a reciprocal. For example, \\(y=\\sin^{-1}x\\) means \\(\\sin y=x\\) with \\(-\\frac\\pi2\\le y\\le\\frac\\pi2\\). Differentiate this relation and use the principal range to choose the correct sign when taking square roots.</p><p>For arcsine, \\(\\cos y\\,y'=1\\) and \\(\\cos y=\\sqrt{1-\\sin^2y}=\\sqrt{1-x^2}\\) on the principal branch. Thus \\(y'=\\frac1{\\sqrt{1-x^2}}\\) for \\(-1<x<1\\).</p><p>For arccosine, \\(\\cos y=x\\), \\(0\\le y\\le\\pi\\). Then \\(-\\sin y\\,y'=1\\) and \\(\\sin y=\\sqrt{1-x^2}\\), giving \\(y'=-\\frac1{\\sqrt{1-x^2}}\\) in the interior of the domain.</p><p>For arctangent, \\(\\tan y=x\\) gives \\(\\sec^2y\\,y'=1\\); use \\(\\sec^2y=1+\\tan^2y\\) to obtain \\(y'=\\frac1{1+x^2}\\) for all real \\(x\\).</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/inverse_trig-panel-1.svg\" width=\"257\" height=\"219\" alt=\"The principal inverse branches fix the sign of the derivative; arcsine increases and arccosine decreases. - panel 1\"><figcaption><p>The principal inverse branches fix the sign of the derivative; arcsine increases and arccosine decreases.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/inverse_trig-panel-2.svg\" width=\"257\" height=\"219\" alt=\"The principal inverse branches fix the sign of the derivative; arcsine increases and arccosine decreases. - panel 2\"><figcaption><p>The principal inverse branches fix the sign of the derivative; arcsine increases and arccosine decreases.</p></figcaption></figure><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Inverse relation</th><th scope=\"col\">Differentiated equation and identity</th></tr></thead><tbody><tr><td>\\(\\sinh y=x\\)</td><td>\\(\\cosh y\\,y'=1\\); \\(\\cosh y=\\sqrt{1+x^2}>0\\)</td></tr><tr><td>\\(\\cosh y=x\\), \\(y\\ge0\\)</td><td>\\(\\sinh y\\,y'=1\\); \\(\\sinh y=\\sqrt{x^2-1}\\)</td></tr><tr><td>\\(\\tanh y=x\\)</td><td>\\(\\operatorname{sech}^2y\\,y'=1\\); \\(\\operatorname{sech}^2y=1-x^2\\)</td></tr></tbody></table></div><p>The derivative of \\(\\cosh^{-1}x\\) is finite only for \\(x>1\\), although the function is defined at \\(x=1\\). For \\(\\tanh^{-1}x\\) both the function and its derivative require \\(|x|<1\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Derivative</th><th scope=\"col\">Domain of derivative</th></tr></thead><tbody><tr><td>\\(\\sin^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{1-x^2}}\\)</td><td>\\(-1<x<1\\)</td></tr><tr><td>\\(\\cos^{-1}x\\)</td><td>\\(-\\frac1{\\sqrt{1-x^2}}\\)</td><td>\\(-1<x<1\\)</td></tr><tr><td>\\(\\tan^{-1}x\\)</td><td>\\(\\frac1{1+x^2}\\)</td><td>\\(x\\in\\mathbb R\\)</td></tr><tr><td>\\(\\sinh^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{1+x^2}}\\)</td><td>\\(x\\in\\mathbb R\\)</td></tr><tr><td>\\(\\cosh^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{x^2-1}}\\)</td><td>\\(x>1\\)</td></tr><tr><td>\\(\\tanh^{-1}x\\)</td><td>\\(\\frac1{1-x^2}\\)</td><td>\\(-1<x<1\\)</td></tr></tbody></table></div><p>All six are provided in MF19 (arctangent in the Pure Mathematics section). However, you may be asked to establish them or to adapt the method to an unfamiliar inverse function. A composite argument must be differentiated separately.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/inverse_hyp.svg\" width=\"237\" height=\"241\" alt=\"The inverse of cosh x uses the non-negative x branch; the inverse has a vertical tangent direction at its endpoint.\"><figcaption><p>The inverse of cosh x uses the non-negative x branch; the inverse has a vertical tangent direction at its endpoint.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/inverse_sech.svg\" width=\"234\" height=\"241\" alt=\"The inverse of sech on its decreasing positive branch is decreasing.\"><figcaption><p>The inverse of sech on its decreasing positive branch is decreasing.</p></figcaption></figure>",
+      "method": "<p>Reverse the inverse relation. Differentiate implicitly, choose the square-root sign from the principal branch and include the inner derivative. State where the derivative is real and finite.</p>",
+      "mistakes": [
+        "\nthe stated expression is not the stated expression. Also, the stated expression, not the stated expression.\n",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.5.1 · Derive the same inverse derivative in two ways",
+          "question": "<p>Show that \\(\\frac{\\mathrm d}{\\mathrm dx}\\cosh^{-1}x=\\frac1{\\sqrt{x^2-1}}\\) for \\(x>1\\), (i) using implicit differentiation, and (ii) using its logarithmic form.</p>",
+          "solution": "<p><strong>(i) Implicit route.</strong> Let \\(y=\\cosh^{-1}x\\) on the principal branch. Then \\(\\cosh y=x\\) and \\(\\sinh y\\,y'=1\\). Since \\(x>1\\), \\(y>0\\) and \\(\\sinh y>0\\). The fundamental identity gives</p><p>\\[\\sinh y=\\sqrt{\\cosh^2y-1}=\\sqrt{x^2-1}.\\]</p><p>Thus \\(y'=\\frac1{\\sqrt{x^2-1}}\\).</p><p><strong>(ii) Logarithmic route.</strong> Use \\(y=\\ln(x+\\sqrt{x^2-1})\\). The derivative of the inner expression is \\(1+\\frac{x}{\\sqrt{x^2-1}}\\). Hence</p><p>\\[y'=\\frac{1+\\frac{x}{\\sqrt{x^2-1}}}{x+\\sqrt{x^2-1}}=\\frac{\\sqrt{x^2-1}+x}{\\sqrt{x^2-1}(x+\\sqrt{x^2-1})}=\\frac1{\\sqrt{x^2-1}}.\\]</p><p>Both methods give the same result; the first is usually shorter.</p>",
+          "verification": "DIFF-V2-L05-E1"
+        },
+        {
+          "title": "3.5.2 · Second derivative of a product",
+          "question": "<p>For \\(y=x\\sinh^{-1}(2x)\\), find \\(y'\\) and show that \\(y''=\\frac{4+8x^2}{(1+4x^2)^{\\frac{3}{2}}}\\).</p>",
+          "solution": "<p>Apply the product and chain rules:</p><p>\\[y'=\\sinh^{-1}(2x)+\\frac{2x}{\\sqrt{1+4x^2}}.\\]</p><p>Differentiate again, using the power form of the second term:</p><p>\\[y''=\\frac2{\\sqrt{1+4x^2}}+\\frac2{\\sqrt{1+4x^2}}-\\frac{8x^2}{(1+4x^2)^{\\frac{3}{2}}}.\\]</p><p>Write all terms over the common denominator:</p><p>\\[y''=\\frac{4(1+4x^2)-8x^2}{(1+4x^2)^{\\frac{3}{2}}}=\\boxed{\\frac{4+8x^2}{(1+4x^2)^{\\frac{3}{2}}}}.\\]</p>",
+          "verification": "DIFF-V2-L05-E2"
+        },
+        {
+          "title": "3.5.3 · Transfer the method to an unfamiliar inverse",
+          "question": "<p>Define \\(y=\\operatorname{sech}^{-1}t\\) using the branch \\(y\\ge0\\), for \\(0<t<1\\). Establish its derivative and find the gradient at \\(t=\\frac35\\).</p>",
+          "solution": "<p>The inverse relation is \\(\\operatorname{sech} y=t\\). By implicit differentiation,</p><p>\\[-\\operatorname{sech} y\\tanh y\\frac{\\mathrm dy}{\\mathrm dt}=1.\\]</p><p>For the stated domain, \\(y>0\\) and \\(\\tanh y>0\\). Using \\(\\tanh^2y=1-\\operatorname{sech}^2y\\), we get \\(\\tanh y=\\sqrt{1-t^2}\\). Therefore</p><p>\\[\\boxed{\\frac{\\mathrm dy}{\\mathrm dt}=-\\frac1{t\\sqrt{1-t^2}}}.\\]</p><p>At \\(t=\\frac35\\), \\(\\sqrt{1-t^2}=\\frac45\\), so the derivative is \\(-\\frac{25}{12}\\). This is an application of the general method, not a new formula to memorise.</p>",
+          "verification": "DIFF-V2-L05-E3"
+        }
+      ]
+    },
+    {
+      "key": "maclaurin",
+      "id": "fp2_differentiation_maclaurin",
+      "title": "Deriving Maclaurin series",
+      "summary": "Build Maclaurin polynomials from derivative values and factorials. Count non-zero terms and make careful estimates in Cambridge 9231 FP2.",
+      "objective": "Construct a Maclaurin expansion using successive derivatives, distinguish term-count and order requirements, and use a polynomial to estimate function values.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>Near \\(x=0\\), a polynomial can match a function's value, gradient and successive derivatives. Suppose \\(f(x)\\) has a Maclaurin expansion beginning</p><p>\\[f(x)=a_0+a_1x+a_2x^2+a_3x^3+\\cdots.\\]</p><p>Set \\(x=0\\) to find \\(a_0=f(0)\\). Differentiate and set \\(x=0\\) to get \\(a_1=f'(0)\\); differentiate twice to get \\(2a_2=f''(0)\\); differentiate three times to get \\(6a_3=f'''(0)\\). This leads to the MF19 result</p><p>\\[\\boxed{f(x)=f(0)+xf'(0)+\\frac{x^2}{2!}f''(0)+\\frac{x^3}{3!}f'''(0)+\\cdots}.\\]</p><p>Here \\(n!\\) is the product of the positive integers up to \\(n\\), and \\(0!=1\\). The coefficient of \\(x^n\\) is \\(\\frac{f^{(n)}(0)}{n!}\\). You are not required to derive a general coefficient formula for an arbitrary function.</p><p>The finite sum is a Maclaurin polynomial, so an estimate made by evaluating it should use \\(\\approx\\), not exact equality. A series written with dots represents the omitted higher-degree terms. In this chapter we use expansions near zero where the functions are smooth and the series represent them; we do not need a general convergence proof.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mac_exp.svg\" width=\"471\" height=\"190\" alt=\"Near the origin the linear, quadratic and cubic polynomials increasingly match the exponential curve.\"><figcaption><p>Near the origin the linear, quadratic and cubic polynomials increasingly match the exponential curve.</p></figcaption></figure><ul><li><em>Up to and including the term in \\(x^4\\)</em> means keep powers at most four, including the constant term if nonzero.</li><li><em>First three non-zero terms</em> means keep differentiating until three nonzero coefficients have been found, even if their powers are not consecutive.</li></ul><p>An even function has only even powers in its Maclaurin expansion; an odd function has only odd powers. Use symmetry to check your answer, but if the question asks you to derive the series by differentiation, show the necessary derivative values.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mac_cosh.svg\" width=\"471\" height=\"190\" alt=\"A fourth-degree approximation includes the first three non-zero terms of this even function.\"><figcaption><p>A fourth-degree approximation includes the first three non-zero terms of this even function.</p></figcaption></figure>",
+      "method": "<p>List derivative values at zero. Divide each by its order factorial, retain the requested degree or number of non-zero terms, then use approximate equality for estimates.</p>",
+      "mistakes": [
+        "\nIf the stated expression, the coefficient of the stated expression is the stated expression, not 8. A zero derivative does not count as a non-zero term.\n",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.6.1 · Derive an expansion using derivatives",
+          "question": "<p>Find the Maclaurin expansion of \\(f(x)=\\frac1{1+2x}\\) up to and including \\(x^3\\), using differentiation.</p>",
+          "solution": "<p>Write \\(f(x)=(1+2x)^{-1}\\) and differentiate successively, each time retaining the factor 2 from the chain rule.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Derivative</th><th scope=\"col\">Expression</th><th scope=\"col\">Value at zero</th></tr></thead><tbody><tr><td>\\(f\\)</td><td>\\((1+2x)^{-1}\\)</td><td>1</td></tr><tr><td>\\(f'\\)</td><td>\\(-2(1+2x)^{-2}\\)</td><td>\\(-2\\)</td></tr><tr><td>\\(f''\\)</td><td>\\(8(1+2x)^{-3}\\)</td><td>8</td></tr><tr><td>\\(f'''\\)</td><td>\\(-48(1+2x)^{-4}\\)</td><td>\\(-48\\)</td></tr></tbody></table></div><p>Substitute into the Maclaurin formula:</p><p>\\[f(x)=1-2x+\\frac{8x^2}{2!}-\\frac{48x^3}{3!}+\\cdots\\]</p><p>\\[\\boxed{f(x)=1-2x+4x^2-8x^3+\\cdots}.\\]</p><p>As a check, multiplying by \\(1+2x\\) cancels every nonconstant term through degree three. This series is valid for \\(|2x|<1\\).</p>",
+          "verification": "DIFF-V2-L06-E1"
+        },
+        {
+          "title": "3.6.2 · Differentiate a product systematically",
+          "question": "<p>Obtain the first three non-zero terms of the Maclaurin series of \\(f(x)=e^{2x}\\sin x\\) using derivatives at zero.</p>",
+          "solution": "<p>Repeated product differentiation gives</p><p>\\[\\begin{aligned}f'(x)&=e^{2x}(2\\sin x+\\cos x),\\\\ f''(x)&=e^{2x}(3\\sin x+4\\cos x),\\\\ f'''(x)&=e^{2x}(2\\sin x+11\\cos x).\\end{aligned}\\]</p><p>At zero, \\(f(0)=0\\), \\(f'(0)=1\\), \\(f''(0)=4\\) and \\(f'''(0)=11\\). Therefore</p><p>\\[\\boxed{e^{2x}\\sin x=x+2x^2+\\frac{11}{6}x^3+\\cdots}.\\]</p><p>The constant is zero; the three nonzero terms have degrees 1, 2 and 3. Use a table of derivative values to avoid losing factors.</p>",
+          "verification": "DIFF-V2-L06-E2"
+        },
+        {
+          "title": "3.6.3 · Recognise zero derivatives and estimate a value",
+          "question": "<p>Using differentiation, find the first three non-zero terms of the expansion of \\(\\cosh2x\\). Hence estimate \\(\\cosh(0.2)\\).</p>",
+          "solution": "<p>Let \\(f(x)=\\cosh2x\\). Then \\(f'(x)=2\\sinh2x\\), \\(f''(x)=4\\cosh2x\\), \\(f'''(x)=8\\sinh2x\\) and \\(f^{(4)}(x)=16\\cosh2x\\).</p><p>At zero the values are \\(1,0,4,0,16\\). Therefore</p><p>\\[\\boxed{\\cosh2x=1+2x^2+\\frac23x^4+\\cdots}.\\]</p><p>Set \\(x=0.1\\) (so that \\(2x=0.2\\)):</p><p>\\[\\cosh(0.2)\\approx1+2(0.1)^2+\\frac23(0.1)^4\\approx1.020066667.\\]</p><p>This is an approximation from the three-term polynomial, not a claim that the true value is correct to every printed digit. The next term is positive and small, as expected for a hyperbolic cosine.</p>",
+          "verification": "DIFF-V2-L06-E3"
+        }
+      ]
+    },
+    {
+      "key": "standard_expansions",
+      "id": "fp2_differentiation_standard_expansions",
+      "title": "Using and manipulating standard expansions",
+      "summary": "Use standard Maclaurin expansions: substitute, multiply, divide and integrate to the required degree in Cambridge 9231 FP2.",
+      "objective": "Select appropriate MF19 expansions, substitute arguments, multiply and divide series to the required order, and obtain a new series by differentiation or integration.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>If a question says <em>using standard expansions</em>, use the formula sheet rather than repeatedly differentiating a complicated function. If it specifically says <em>by differentiation</em>, show the derivatives and their values. In either case, keep enough terms to reach the requested degree.</p><p><strong>MF19 provides the following eight standard expansions.</strong> The first few terms are reproduced here as a working reference; the intervals below are those of the full series, not a guarantee of numerical accuracy for a short polynomial.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Expansion near zero</th><th scope=\"col\">Validity of series</th></tr></thead><tbody><tr><td>\\(e^x\\)</td><td>\\(1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots\\)</td><td>All real \\(x\\)</td></tr><tr><td>\\(\\ln(1+x)\\)</td><td>\\(x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\cdots\\)</td><td>\\(-1<x\\le1\\)</td></tr><tr><td>\\(\\sin x\\)</td><td>\\(x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots\\)</td><td>All real \\(x\\)</td></tr><tr><td>\\(\\cos x\\)</td><td>\\(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots\\)</td><td>All real \\(x\\)</td></tr><tr><td>\\(\\tan^{-1}x\\)</td><td>\\(x-\\frac{x^3}{3}+\\frac{x^5}{5}-\\cdots\\)</td><td>\\(-1\\le x\\le1\\)</td></tr><tr><td>\\(\\sinh x\\)</td><td>\\(x+\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\cdots\\)</td><td>All real \\(x\\)</td></tr><tr><td>\\(\\cosh x\\)</td><td>\\(1+\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\cdots\\)</td><td>All real \\(x\\)</td></tr><tr><td>\\(\\tanh^{-1}x\\)</td><td>\\(x+\\frac{x^3}{3}+\\frac{x^5}{5}+\\cdots\\)</td><td>\\(-1<x<1\\)</td></tr></tbody></table></div><p>For composite functions, substitute the whole argument into the standard expansion, then retain the necessary powers. For example, to expand \\(\\cos(x^2)\\) through \\(x^4\\), the first two terms of cosine are enough: \\(1-\\frac{x^4}{2}+\\cdots\\). Do not include \\(x^8\\) in a fourth-degree polynomial.</p><p>For a product, add the degrees of the factors. For a quotient with a nonzero denominator at zero, assume an unknown polynomial and compare coefficients after multiplying by the denominator. This is often simpler than repeated quotient differentiation. The binomial expansion from 9709 is also available when the expression has a suitable form.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mac_product.svg\" width=\"471\" height=\"190\" alt=\"The cubic polynomial matches the function locally; farther from zero it is only an approximation.\"><figcaption><p>The cubic polynomial matches the function locally; farther from zero it is only an approximation.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mac_logcosh.svg\" width=\"471\" height=\"190\" alt=\"The integrated sixth-degree polynomial and the original function near zero.\"><figcaption><p>The integrated sixth-degree polynomial and the original function near zero.</p></figcaption></figure>",
+      "method": "<p>Choose a suitable standard expansion. Substitute the whole argument, count output degrees, compare coefficients when dividing and determine any integration constant from the original function.</p>",
+      "mistakes": [
+        "Degrees add in a product. The cubic exponential term times the linear sine term first has degree four.",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.7.1 · Use a shifted logarithm for an exact coefficient and estimate",
+          "question": "<p>Obtain the expansion of \\(\\ln(3+2x)\\) through \\(x^3\\). Hence estimate \\(\\ln(3.06)\\) in terms of \\(\\ln 3\\) and a decimal correction.</p>",
+          "solution": "<p>Extract the constant factor inside the logarithm:</p><p>\\[\\ln(3+2x)=\\ln3+\\ln\\left(1+\\frac{2x}{3}\\right).\\]</p><p>The expansion of \\(\\ln(1+u)\\) is available in MF19. Use \\(u=\\frac{2x}{3}\\):</p><p>\\[\\boxed{\\ln(3+2x)=\\ln3+\\frac23x-\\frac29x^2+\\frac8{81}x^3+\\cdots}.\\]</p><p>For \\(3+2x=3.06\\), \\(x=0.03\\), so \\(u=0.02\\). The correction is</p><p>\\[0.02-\\frac{(0.02)^2}{2}+\\frac{(0.02)^3}{3}=0.019802666\\ldots.\\]</p><p>Thus \\(\\ln(3.06)\\approx\\ln3+0.019802667\\). This is the estimated correction from the cubic polynomial. It is not an assertion of nine-place accuracy for the exact value.</p>",
+          "verification": "DIFF-V2-L07-E1"
+        },
+        {
+          "title": "3.7.2 · Find the required coefficient of a product",
+          "question": "<p>Find the Maclaurin expansion of \\(e^x\\cos(2x)\\) through \\(x^3\\).</p>",
+          "solution": "<p>Use two standard series, retaining the necessary powers:</p><p>\\[e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+\\cdots,\\] \\[\\cos(2x)=1-2x^2+\\cdots.\\]</p><p>Multiply, considering each output degree in turn:</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Power</th><th scope=\"col\">Contributions</th><th scope=\"col\">Coefficient</th></tr></thead><tbody><tr><td>\\(x^0\\)</td><td>\\(1\\cdot1\\)</td><td>\\(1\\)</td></tr><tr><td>\\(x^1\\)</td><td>\\(x\\cdot1\\)</td><td>\\(1\\)</td></tr><tr><td>\\(x^2\\)</td><td>\\(\\frac12x^2-2x^2\\)</td><td>\\(-\\frac32\\)</td></tr><tr><td>\\(x^3\\)</td><td>\\(\\frac16x^3-2x^3\\)</td><td>\\(-\\frac{11}{6}\\)</td></tr></tbody></table></div><p>Therefore</p><p>\\[\\boxed{e^x\\cos(2x)=1+x-\\frac32x^2-\\frac{11}{6}x^3+\\cdots}.\\]</p><p>Only terms whose degrees sum to at most three contribute. In particular, the omitted cosine term of degree four cannot change any of these coefficients.</p>",
+          "verification": "DIFF-V2-L07-E2"
+        },
+        {
+          "title": "3.7.3 · Obtain a quotient by matching coefficients",
+          "question": "<p>Using the expansions of \\(\\sinh x\\) and \\(\\cosh x\\), find the first three non-zero terms of \\(\\tanh x\\).</p>",
+          "solution": "<p>As \\(\\tanh x\\) is odd, write \\(\\tanh x=ax+bx^3+cx^5+\\cdots\\). Multiply by \\(\\cosh x\\) to obtain \\(\\sinh x\\):</p><p>\\[\\left(ax+bx^3+cx^5+\\cdots\\right)\\left(1+\\frac{x^2}{2}+\\frac{x^4}{24}+\\cdots\\right)=x+\\frac{x^3}{6}+\\frac{x^5}{120}+\\cdots.\\]</p><p>Comparing coefficients gives</p><p>\\[a=1,\\qquad b+\\frac a2=\\frac16,\\] \\[c+\\frac b2+\\frac a{24}=\\frac1{120}.\\]</p><p>Hence \\(b=-\\frac13\\) and \\(c=\\frac{2}{15}\\). Therefore</p><p>\\[\\boxed{\\tanh x=x-\\frac{x^3}{3}+\\frac{2x^5}{15}+\\cdots}.\\]</p><p>Notice the alternating signs, in contrast to the supplied expansion of \\(\\tanh^{-1}x\\). There is no need to memorise this extra expansion.</p>",
+          "verification": "DIFF-V2-L07-E3"
+        }
+      ]
+    },
+    {
+      "key": "implicit_series",
+      "id": "fp2_differentiation_implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation",
+      "summary": "Use successive implicit differentiation to build local Maclaurin expansions, retaining branch conditions and factorials in Cambridge 9231 FP2.",
+      "objective": "Use a differential relation to obtain the derivative values at zero efficiently; handle higher derivatives and implicit branches.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter.</p>",
+      "ideas": "<p>Some functions are easier to differentiate after the first derivative has been rewritten in terms of the original function. The syllabus explicitly includes successive implicit differentiation. For example, for \\(y=\\tan x\\),</p><p>\\[y'=\\sec^2x=1+y^2.\\]</p><p>Repeatedly differentiate this relation, applying the product rule. A useful procedure is to find \\(y(0)\\) first, write general expressions for successive derivatives, and only then evaluate at zero. You may also rewrite each derivative in terms of \\(y\\) if that makes the next differentiation simpler.</p><p>For a curve given implicitly by an equation in \\(x,y\\), begin at the specified branch, obtain a relation for \\(y'\\), and repeat. Avoid replacing a variable expression by its value at zero before taking the next derivative. The coefficient of \\(x^r\\) is always \\(\\frac{y^{(r)}(0)}{r!}\\).</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mac_tan.svg\" width=\"471\" height=\"190\" alt=\"The third- and fifth-degree approximations to tan x on an interval around zero.\"><figcaption><p>The third- and fifth-degree approximations to tan x on an interval around zero.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/implicit_branch.svg\" width=\"471\" height=\"190\" alt=\"Two distinct branches; the approximation is to the branch through (0, 1), not the lower branch.\"><figcaption><p>Two distinct branches; the approximation is to the branch through (0, 1), not the lower branch.</p></figcaption></figure>",
+      "method": "<p>Find the stated branch at zero. Differentiate the variable relation before substituting, record each new derivative value and divide by factorials. Continue past zero coefficients if more non-zero terms are needed.</p>",
+      "mistakes": [
+        "\nDo not confuse the stated expression (the fourth derivative) with the stated expression (the fourth power). In a relation such as the stated expression, differentiating the stated expression gives the stated expression.\n",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.8.1 · Use the differential relation for tangent",
+          "question": "<p>Given \\(y=\\tan x\\), show that \\(y''=2y+2y^3\\). Hence obtain the first three non-zero terms of its Maclaurin expansion.</p>",
+          "solution": "<p>Use \\(1+\\tan^2x=\\sec^2x\\) to write \\(y'=1+y^2\\). Differentiate:</p><p>\\[y''=2yy'=2y(1+y^2)=2y+2y^3.\\]</p><p>Continue using \\(y'=1+y^2\\) to simplify:</p><p>\\[y'''=(2+6y^2)y'=2+8y^2+6y^4,\\] \\[y^{(4)}=(16y+24y^3)y',\\] \\[y^{(5)}=(16+72y^2)(y')^2+(16y+24y^3)y''.\\]</p><p>At \\(x=0\\), \\(y=0\\) and \\(y'=1\\). Thus the following values are obtained:</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Order</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th></tr></thead><tbody><tr><td>Value at zero</td><td>0</td><td>1</td><td>0</td><td>2</td><td>0</td><td>16</td></tr></tbody></table></div><p>Substitute in the Maclaurin formula:</p><p>\\[\\boxed{\\tan x=x+\\frac{x^3}{3}+\\frac{2x^5}{15}+\\cdots}.\\]</p><p>The first three non-zero terms require the fifth derivative, not just the third.</p>",
+          "verification": "DIFF-V2-L08-E1"
+        },
+        {
+          "title": "3.8.2 · Differentiate a relation containing x and y",
+          "question": "<p>The implicit curve \\(y^2+xy=1\\) passes through \\((0,1)\\). Obtain the Maclaurin series of this branch through \\(x^3\\).</p>",
+          "solution": "<p>Start with \\(y(0)=1\\). Differentiating gives</p><p>\\[2yy'+y+xy'=0,\\quad (2y+x)y'+y=0.\\]</p><p>At zero, \\(2y'+1=0\\), so \\(y'(0)=-\\frac12\\). Differentiate the general equation again:</p><p>\\[(2y+x)y''+2(y')^2+2y'=0.\\]</p><p>At zero, \\(2y''+\\frac12-1=0\\), hence \\(y''(0)=\\frac14\\).</p><p>One more differentiation gives</p><p>\\[(2y+x)y'''+(6y'+3)y''=0.\\]</p><p>Since \\(6y'(0)+3=0\\), we get \\(y'''(0)=0\\). Therefore</p><p>\\[\\boxed{y=1-\\frac x2+\\frac{x^2}{8}+0x^3+\\cdots}.\\]</p><p>The other branch has \\(y(0)=-1\\) and is a different function. The given point determines which expansion is required.</p>",
+          "verification": "DIFF-V2-L08-E2"
+        },
+        {
+          "title": "3.8.3 · Use an exponential relation for successive derivatives",
+          "question": "<p>Given \\(y=\\ln(1+2x)\\), use \\(y'=2e^{-y}\\) to find the first four non-zero terms of its Maclaurin expansion.</p>",
+          "solution": "<p>Since \\(e^y=1+2x\\), differentiation gives \\(e^yy'=2\\) and \\(y'=2e^{-y}\\). Repeated differentiation, substituting the first derivative each time, gives</p><p>\\[y''=-2e^{-y}y'=-4e^{-2y},\\] \\[y'''=8e^{-2y}y'=16e^{-3y},\\] \\[y^{(4)}=-48e^{-3y}y'=-96e^{-4y}.\\]</p><p>At \\(x=0\\), \\(y=0\\). The first four derivative values are \\(2,-4,16,-96\\), so</p><p>\\[\\boxed{y=2x-2x^2+\\frac83x^3-4x^4+\\cdots}.\\]</p><p>The result agrees with the standard logarithmic expansion but the question specifies the differential relation, so the working above is needed.</p>",
+          "verification": "DIFF-V2-L08-E3"
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "id": "fp2_differentiation_mixed",
+      "title": "Mixed examination problems",
+      "summary": "Connect implicit, parametric and inverse derivatives with Maclaurin series in linked Cambridge 9231 FP2 questions, with complete worked solutions.",
+      "objective": "Choose suitable methods independently, combine previous results with later parts, and produce a complete exact argument.",
+      "before": "<p>Use the preceding derivative methods and 9709 P3 algebra. Preserved mixed examination tasks may combine this lesson with later methods from the chapter. The authored differential-equation problems Q2, Q13, Q26, Q34, Q39, Q44 and Q62 need later FP2 linear differential-equation methods. Q60, Q65 and Q77 need integration and, where supplied, the arc-length formula. Attempt those after learning the stated methods.</p>",
+      "ideas": "<p>Read the mathematical demand in each part. A request to <strong>show that</strong> gives a target, not permission to quote it without working. <strong>Hence</strong> asks you to use a previous result. <strong>Find the exact value</strong> requires exact algebra until the final answer. In a Maclaurin question, underline the requested degree or number of non-zero terms before starting.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Starting information</th><th scope=\"col\">First action</th></tr></thead><tbody><tr><td>A relation involving \\(x\\) and \\(y\\)</td><td>Differentiate both sides; retain the derivative equation.</td></tr><tr><td>\\(x\\) and \\(y\\) expressed in \\(t\\)</td><td>Find both component derivatives; use the chain rule twice if necessary.</td></tr><tr><td>An inverse function</td><td>Reverse the relation or use an established logarithmic form.</td></tr><tr><td>A request for a local expansion</td><td>Decide whether derivatives, MF19 expansions, or a derivative relation are most efficient.</td></tr></tbody></table></div><p>The following examples model linked Paper 2 tasks. The suggested marks in the independent questions indicate the amount of working expected; they are not official mark schemes.</p><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mixed_implicit.svg\" width=\"321\" height=\"226\" alt=\"The implicit curve and the horizontal tangent and vertical normal at P.\"><figcaption><p>The implicit curve and the horizontal tangent and vertical normal at P.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-differentiation-v1/mixed_param.svg\" width=\"471\" height=\"190\" alt=\"The parametric curve is the Cartesian curve y = sinh² x, with its minimum at the origin.\"><figcaption><p>The parametric curve is the Cartesian curve y = sinh² x, with its minimum at the origin.</p></figcaption></figure><p>Refer to the official formula list in the 2026–2027 syllabus, printed pages 33, 35 and 36. The following formulas are the ones relevant to this chapter.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">First derivative</th></tr></thead><tbody><tr><td>\\(\\sinh x\\)</td><td>\\(\\cosh x\\)</td></tr><tr><td>\\(\\cosh x\\)</td><td>\\(\\sinh x\\)</td></tr><tr><td>\\(\\tanh x\\)</td><td>\\(\\operatorname{sech}^2x\\)</td></tr><tr><td>\\(\\sin^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{1-x^2}}\\)</td></tr><tr><td>\\(\\cos^{-1}x\\)</td><td>\\(-\\frac1{\\sqrt{1-x^2}}\\)</td></tr><tr><td>\\(\\sinh^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{1+x^2}}\\)</td></tr><tr><td>\\(\\cosh^{-1}x\\)</td><td>\\(\\frac1{\\sqrt{x^2-1}}\\)</td></tr><tr><td>\\(\\tanh^{-1}x\\)</td><td>\\(\\frac1{1-x^2}\\)</td></tr><tr><td>\\(\\tan^{-1}x\\) (Pure Mathematics)</td><td>\\(\\frac1{1+x^2}\\)</td></tr></tbody></table></div><p>The usual product and quotient rules and first parametric derivative are in MF19 (Pure Mathematics, p. 33). The Maclaurin formula and the eight standard expansions listed in Lesson 3.7 are given on p. 35:</p><p>\\[f(x)=f(0)+xf'(0)+\\frac{x^2}{2!}f''(0)+\\frac{x^3}{3!}f'''(0)+\\cdots.\\]</p><p>\\[\\begin{aligned}(\\operatorname{sech} x)'&=-\\operatorname{sech} x\\tanh x,\\\\ (\\operatorname{cosech} x)'&=-\\operatorname{cosech} x\\coth x,\\\\ (\\coth x)'&=-\\operatorname{cosech}^2x.\\end{aligned}\\]</p><p>For parametric curves, where \\(\\frac{\\mathrm dx}{\\mathrm dt}\\ne0\\),</p><p>\\[y'=\\frac{\\frac{\\mathrm dy}{\\mathrm dt}}{\\frac{\\mathrm dx}{\\mathrm dt}},\\qquad y''=\\frac{\\frac{\\mathrm d}{\\mathrm dt}(y')}{\\frac{\\mathrm dx}{\\mathrm dt}}.\\]</p><p>The second-derivative formula is derived from the chain rule, not separately printed in MF19. For implicit curves, differentiate the first derivative relation before substituting a point. Remember</p><p>\\[(uvw)'=u'vw+uv'w+uvw',\\qquad (yy')'=(y')^2+yy''.\\]</p><p>Check the chain factors and signs, verify the point or parameter, and differentiate the general relation before evaluating it. For series, choose a suitable method and distinguish the number of non-zero terms from the requested degree. Use \\(\\approx\\) for estimates.</p><p><strong>Scope:</strong> Only Maclaurin expansions near zero and the first few terms are required. General coefficients, Taylor expansions about other points, formal remainder estimates and convergence proofs are excluded. Short-series integration is used here to obtain related expansions, not to teach the Chapter 4 integration syllabus.</p>",
+      "method": "<p>Read every demand and restriction. Select implicit, parametric, inverse or series methods, connect earlier parts, keep exact working and verify both the original branch and the requested degree.</p>",
+      "mistakes": [
+        "Arccosine has a non-zero constant term at zero; count it before choosing the required degree.",
+        "Apply each chain or product rule before substituting a point.",
+        "A checked final result does not establish a complete proof or sketch."
+      ],
+      "examples": [
+        {
+          "title": "3.9.1 · Investigate the implicit curve at a specified point",
+          "question": "<p>The curve \\(C\\) is defined by \\(x^2+2xy+4y^2=12\\).</p><p>(a) Show that \\(P(-2,2)\\) is a stationary point of \\(y\\) on \\(C\\).</p><p>(b) Determine the nature of \\(P\\).</p><p>(c) Find the equation of the normal at \\(P\\).</p>",
+          "solution": "<p><strong>(a)</strong> Substitution gives \\(4-8+16=12\\), so \\(P\\) is on the curve. Differentiating and dividing by 2 gives</p><p>\\[x+y+(x+4y)y'=0.\\]</p><p>At \\(P\\), \\(0+6y'=0\\), so \\(y'=0\\).</p><p><strong>(b)</strong> Differentiate the general relation:</p><p>\\[1+2y'+4(y')^2+(x+4y)y''=0.\\]</p><p>At \\(P\\), \\(1+6y''=0\\), hence \\(y''=-\\frac16<0\\); \\(P\\) is a local maximum.</p><p><strong>(c)</strong> The tangent is horizontal (\\(y=2\\)), so the normal is vertical: \\(\\boxed{x=-2}\\).</p>",
+          "verification": "DIFF-V2-L09-E1"
+        },
+        {
+          "title": "3.9.2 · Connect an inverse derivative to a parametric curve",
+          "question": "<p>The curve has parametric equations \\(x=\\sinh^{-1}t\\), \\(y=t^2\\), for all real \\(t\\).</p><p>(a) Find \\(\\frac{\\mathrm dy}{\\mathrm dx}\\) in terms of \\(t\\).</p><p>(b) Show that \\(\\frac{\\mathrm d^2y}{\\mathrm dx^2}=2+4t^2\\).</p><p>(c) Hence state the nature and coordinates of the stationary point, and find a Cartesian equation of the curve.</p>",
+          "solution": "<p><strong>(a)</strong> \\(\\frac{\\mathrm dx}{\\mathrm dt}=\\frac1{\\sqrt{1+t^2}}\\) and \\(\\frac{\\mathrm dy}{\\mathrm dt}=2t\\), so</p><p>\\[y'=2t\\sqrt{1+t^2}.\\]</p><p><strong>(b)</strong> Differentiate with respect to \\(t\\):</p><p>\\[\\frac{\\mathrm d y'}{\\mathrm dt}=2\\sqrt{1+t^2}+\\frac{2t^2}{\\sqrt{1+t^2}}.\\]</p><p>Divide by \\(\\frac{\\mathrm dx}{\\mathrm dt}\\) to obtain \\(y''=2(1+t^2)+2t^2=2+4t^2\\).</p><p><strong>(c)</strong> The first derivative vanishes only when \\(t=0\\), giving \\((0,0)\\). There \\(y''=2>0\\), so the point is a minimum. As \\(t=\\sinh x\\), the Cartesian equation is \\(\\boxed{y=\\sinh^2x}\\).</p>",
+          "verification": "DIFF-V2-L09-E2"
+        },
+        {
+          "title": "3.9.3 · Use earlier differentiation in a series problem",
+          "question": "<p>Let \\(f(x)=\\ln(1+\\sin x)\\) for \\(x\\) near zero.</p><p>(a) Show that \\((1+\\sin x)f'(x)=\\cos x\\).</p><p>(b) Use the Maclaurin expansions of sine and cosine and your result to find the expansion of \\(f'(x)\\) through \\(x^2\\).</p><p>(c) Hence obtain the expansion of \\(f(x)\\) through \\(x^3\\).</p>",
+          "solution": "<p><strong>(a)</strong> By the chain rule, \\(f'(x)=\\frac{\\cos x}{1+\\sin x}\\), giving the required relation.</p><p><strong>(b)</strong> Let \\(f'(x)=a+bx+cx^2+\\cdots\\). Through degree two,</p><p>\\[(1+x+\\cdots)(a+bx+cx^2+\\cdots)=1-\\frac{x^2}{2}+\\cdots.\\]</p><p>Compare coefficients: \\(a=1\\), \\(a+b=0\\) and \\(b+c=-\\frac12\\). Therefore \\(b=-1\\) and \\(c=\\frac12\\), so</p><p>\\[f'(x)=1-x+\\frac{x^2}{2}+\\cdots.\\]</p><p><strong>(c)</strong> Integrate, using \\(f(0)=\\ln1=0\\):</p><p>\\[\\boxed{f(x)=x-\\frac{x^2}{2}+\\frac{x^3}{6}+\\cdots}.\\]</p><p>This agrees with substituting the sine expansion directly into the expansion of \\(\\ln(1+u)\\).</p>",
+          "verification": "DIFF-V2-L09-E3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9231-DIFF-V2-L01-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F01",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 1",
+      "collection": "short",
+      "prompt_html": "<p>The ellipse \\(x^{2} + 2 y^{2}=6\\) passes through P(2,1). Derive its first derivative, then find its tangent and normal at P.</p>",
+      "answer_html": "<p>Tangent gradient: \\(-1\\)</p><p>Tangent equation: \\(x + y - 3=0\\)</p><p>Normal equation: \\(- x + y + 1=0\\)</p>",
+      "solution_html": "<p>Differentiate to obtain \\(2x+4 yy\\prime=0\\), so \\(y\\prime=- \\dfrac{x}{2 y}\\). At P the gradient is \\(-1\\). Use the point-gradient form for the tangent: \\(y-1=-1(x-2)\\). The normal gradient is the negative reciprocal \\(1\\), giving \\(y-1=1(x-2)\\).</p><p>Tangent gradient: \\(-1\\)</p><p>Tangent equation: \\(x + y - 3=0\\)</p><p>Normal equation: \\(- x + y + 1=0\\)</p>",
+      "hint_html": "<p>Derive the slope first and use the same point for both lines.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "tangent",
+          "label": "Tangent equation",
+          "type": "equation",
+          "expected": "x + y - 3",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "normal",
+          "label": "Normal equation",
+          "type": "equation",
+          "expected": "-x + y + 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent equation</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Normal equation</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L01-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F01",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 1",
+      "collection": "variant",
+      "prompt_html": "<p>The ellipse \\(x^{2} + 4 y^{2}=8\\) passes through P(2,1). Derive its first derivative, then find its tangent and normal at P.</p>",
+      "answer_html": "<p>Tangent gradient: \\(- \\dfrac{1}{2}\\)</p><p>Tangent equation: \\(\\dfrac{x}{2} + y - 2=0\\)</p><p>Normal equation: \\(- 2 x + y + 3=0\\)</p>",
+      "solution_html": "<p>Differentiate to obtain \\(2x+8 yy\\prime=0\\), so \\(y\\prime=- \\dfrac{x}{4 y}\\). At P the gradient is \\(- \\dfrac{1}{2}\\). Use the point-gradient form for the tangent: \\(y-1=- \\dfrac{1}{2}(x-2)\\). The normal gradient is the negative reciprocal \\(2\\), giving \\(y-1=2(x-2)\\).</p><p>Tangent gradient: \\(- \\dfrac{1}{2}\\)</p><p>Tangent equation: \\(\\dfrac{x}{2} + y - 2=0\\)</p><p>Normal equation: \\(- 2 x + y + 3=0\\)</p>",
+      "hint_html": "<p>Derive the slope first and use the same point for both lines.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "tangent",
+          "label": "Tangent equation",
+          "type": "equation",
+          "expected": "x/2 + y - 2",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "key": "normal",
+          "label": "Normal equation",
+          "type": "equation",
+          "expected": "-2*x + y + 3",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent equation</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Normal equation</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L01-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F02",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 2",
+      "collection": "short",
+      "prompt_html": "<p>The curve \\(x y^{2} + 2 y=2 e^{x}\\) passes through (0,1). Find its exact tangent gradient and equation there.</p>",
+      "answer_html": "<p>Tangent gradient: \\(\\dfrac{1}{2}\\)</p><p>Tangent equation: \\(- \\dfrac{x}{2} + y - 1=0\\)</p>",
+      "solution_html": "<p>The derivative relation is \\(y^2+2xyy\\prime+2y\\prime=2 e^{x}\\). At (0,1), \\(1+2y\\prime=2\\), so \\(y\\prime=\\dfrac{1}{2}\\). Thus the tangent is \\(y-1=\\dfrac{x}{2}\\).</p><p>Tangent gradient: \\(\\dfrac{1}{2}\\)</p><p>Tangent equation: \\(- \\dfrac{x}{2} + y - 1=0\\)</p>",
+      "hint_html": "<p>Differentiate xy squared as a product; its first term remains even when x is zero.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "tangent",
+          "label": "Tangent equation",
+          "type": "equation",
+          "expected": "-x/2 + y - 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent equation</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L01-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F02",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 2",
+      "collection": "variant",
+      "prompt_html": "<p>The curve \\(x y^{2} + 3 y=3 e^{2 x}\\) passes through (0,1). Find its exact tangent gradient and equation there.</p>",
+      "answer_html": "<p>Tangent gradient: \\(\\dfrac{5}{3}\\)</p><p>Tangent equation: \\(- \\dfrac{5 x}{3} + y - 1=0\\)</p>",
+      "solution_html": "<p>The derivative relation is \\(y^2+2xyy\\prime+3y\\prime=6 e^{2 x}\\). At (0,1), \\(1+3y\\prime=6\\), so \\(y\\prime=\\dfrac{5}{3}\\). Thus the tangent is \\(y-1=\\dfrac{5 x}{3}\\).</p><p>Tangent gradient: \\(\\dfrac{5}{3}\\)</p><p>Tangent equation: \\(- \\dfrac{5 x}{3} + y - 1=0\\)</p>",
+      "hint_html": "<p>Differentiate xy squared as a product; its first term remains even when x is zero.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "5/3"
+        },
+        {
+          "key": "tangent",
+          "label": "Tangent equation",
+          "type": "equation",
+          "expected": "-5*x/3 + y - 1",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent equation</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L01-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F03",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 3",
+      "collection": "short",
+      "prompt_html": "<p>The curve \\(ax^2+xy+2 y^{2}=5\\) contains (1,1). Find a, and then the tangent gradient there.</p>",
+      "answer_html": "<p>Parameter a: \\(2\\)</p><p>Tangent gradient: \\(-1\\)</p>",
+      "solution_html": "<p>The point gives \\(a+1+2=5\\), hence \\(a=2\\). Differentiating gives \\(2ax+y+(x+4 y)y\\prime=0\\). At (1,1), the gradient is \\(-\\frac{5}{5}=-1\\).</p><p>Parameter a: \\(2\\)</p><p>Tangent gradient: \\(-1\\)</p>",
+      "hint_html": "<p>Use the point condition before replacing the parameter in the derivative equation.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "Parameter a",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "-1"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Parameter a</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L01-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L01-F03",
+      "lesson": "implicit",
+      "title": "Implicit differentiation and product rules · 3",
+      "collection": "variant",
+      "prompt_html": "<p>The curve \\(ax^2+xy+y^{2}=5\\) contains (1,1). Find a, and then the tangent gradient there.</p>",
+      "answer_html": "<p>Parameter a: \\(3\\)</p><p>Tangent gradient: \\(- \\dfrac{7}{3}\\)</p>",
+      "solution_html": "<p>The point gives \\(a+1+1=5\\), hence \\(a=3\\). Differentiating gives \\(2ax+y+(x+2 y)y\\prime=0\\). At (1,1), the gradient is \\(-\\frac{7}{3}=- \\dfrac{7}{3}\\).</p><p>Parameter a: \\(3\\)</p><p>Tangent gradient: \\(- \\dfrac{7}{3}\\)</p>",
+      "hint_html": "<p>Use the point condition before replacing the parameter in the derivative equation.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "Parameter a",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "gradient",
+          "label": "Tangent gradient",
+          "type": "number",
+          "expected": "-7/3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Parameter a</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Tangent gradient</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L01-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F01",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find the exact first and second derivatives of \\(x^{2} + 2 y^{2}=6\\) at (2,1).</p>",
+      "answer_html": "<p>First derivative: \\(-1\\)</p><p>Second derivative: \\(- \\dfrac{3}{2}\\)</p>",
+      "solution_html": "<p>First, \\(x+2 yy\\prime=0\\), giving \\(y\\prime=-1\\) at the point. Differentiate the general relation: \\(1+2(y\\prime)^2+2 yy\\prime\\prime=0\\). Substitution gives \\(y\\prime\\prime=-\\frac{1+2(-1)^2}{2}=- \\dfrac{3}{2}\\).</p><p>First derivative: \\(-1\\)</p><p>Second derivative: \\(- \\dfrac{3}{2}\\)</p>",
+      "hint_html": "<p>Keep the variable relation for the second differentiation; y times its first derivative is a product.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative",
+          "type": "number",
+          "expected": "-3/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F01",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find the exact first and second derivatives of \\(x^{2} + 3 y^{2}=7\\) at (2,1).</p>",
+      "answer_html": "<p>First derivative: \\(- \\dfrac{2}{3}\\)</p><p>Second derivative: \\(- \\dfrac{7}{9}\\)</p>",
+      "solution_html": "<p>First, \\(x+3 yy\\prime=0\\), giving \\(y\\prime=- \\dfrac{2}{3}\\) at the point. Differentiate the general relation: \\(1+3(y\\prime)^2+3 yy\\prime\\prime=0\\). Substitution gives \\(y\\prime\\prime=-\\frac{1+3(- \\dfrac{2}{3})^2}{3}=- \\dfrac{7}{9}\\).</p><p>First derivative: \\(- \\dfrac{2}{3}\\)</p><p>Second derivative: \\(- \\dfrac{7}{9}\\)</p>",
+      "hint_html": "<p>Keep the variable relation for the second differentiation; y times its first derivative is a product.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative",
+          "type": "number",
+          "expected": "-2/3"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative",
+          "type": "number",
+          "expected": "-7/9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F02",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 2",
+      "collection": "short",
+      "prompt_html": "<p>The curve \\(2 x y + e^{y}=x + 1\\) passes through the origin. Determine its tangent gradient and second derivative there.</p>",
+      "answer_html": "<p>First derivative at the origin: \\(1\\)</p><p>Second derivative at the origin: \\(-5\\)</p>",
+      "solution_html": "<p>Differentiate: \\((e^y+2 x)y\\prime+2 y=1\\). At the origin, \\(y\\prime=1\\). Differentiating again gives \\((e^y+2 x)y\\prime\\prime+e^y(y\\prime)^2+4y\\prime=0\\). Hence \\(y\\prime\\prime=-(1)^2-4(1)=-5\\).</p><p>First derivative at the origin: \\(1\\)</p><p>Second derivative at the origin: \\(-5\\)</p>",
+      "hint_html": "<p>The second derivative includes one exponential square term and two contributions from the xy product.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at the origin",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at the origin",
+          "type": "number",
+          "expected": "-5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at the origin</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at the origin</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F02",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 2",
+      "collection": "variant",
+      "prompt_html": "<p>The curve \\(3 x y + e^{y}=2 x + 1\\) passes through the origin. Determine its tangent gradient and second derivative there.</p>",
+      "answer_html": "<p>First derivative at the origin: \\(2\\)</p><p>Second derivative at the origin: \\(-16\\)</p>",
+      "solution_html": "<p>Differentiate: \\((e^y+3 x)y\\prime+3 y=2\\). At the origin, \\(y\\prime=2\\). Differentiating again gives \\((e^y+3 x)y\\prime\\prime+e^y(y\\prime)^2+6y\\prime=0\\). Hence \\(y\\prime\\prime=-(2)^2-6(2)=-16\\).</p><p>First derivative at the origin: \\(2\\)</p><p>Second derivative at the origin: \\(-16\\)</p>",
+      "hint_html": "<p>The second derivative includes one exponential square term and two contributions from the xy product.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at the origin",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at the origin",
+          "type": "number",
+          "expected": "-16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at the origin</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at the origin</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F03",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find and classify both stationary points on \\(x^{2} + 2 x y + 2 y^{2}=4\\).</p>",
+      "answer_html": "<p>x-coordinate of maximum: \\(-2\\)</p><p>y-coordinate of maximum: \\(2\\)</p><p>Second derivative at maximum: \\(- \\dfrac{1}{2}\\)</p><p>x-coordinate of minimum: \\(2\\)</p><p>y-coordinate of minimum: \\(-2\\)</p><p>Second derivative at minimum: \\(\\dfrac{1}{2}\\)</p>",
+      "solution_html": "<p>The first derivative relation, after division by 2, is \\(x+y+(x+2 y)y\\prime=0\\). At a stationary point \\(x=-y\\); substituting gives \\(1y^2=4\\), so \\(y=\\pm 2\\). A further differentiation gives \\(1+2y\\prime+2(y\\prime)^2+(x+2 y)y\\prime\\prime=0\\). At the upper point the second derivative is \\(- \\dfrac{1}{2}<0\\), so \\((-2,2)\\) is a maximum. At \\((2,-2)\\) it is \\(\\dfrac{1}{2}>0\\), a minimum.</p><p>x-coordinate of maximum: \\(-2\\)</p><p>y-coordinate of maximum: \\(2\\)</p><p>Second derivative at maximum: \\(- \\dfrac{1}{2}\\)</p><p>x-coordinate of minimum: \\(2\\)</p><p>y-coordinate of minimum: \\(-2\\)</p><p>Second derivative at minimum: \\(\\dfrac{1}{2}\\)</p>",
+      "hint_html": "<p>Set the first derivative equal to zero with a nonzero denominator, then use the curve equation and the second relation.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "max_x",
+          "label": "x-coordinate of maximum",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "max_y",
+          "label": "y-coordinate of maximum",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "max_q",
+          "label": "Second derivative at maximum",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "min_x",
+          "label": "x-coordinate of minimum",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "min_y",
+          "label": "y-coordinate of minimum",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "min_q",
+          "label": "Second derivative at minimum",
+          "type": "number",
+          "expected": "1/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at minimum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L02-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L02-F03",
+      "lesson": "geometry",
+      "title": "Second derivatives of implicit functions · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find and classify both stationary points on \\(x^{2} + 2 x y + 3 y^{2}=18\\).</p>",
+      "answer_html": "<p>x-coordinate of maximum: \\(-3\\)</p><p>y-coordinate of maximum: \\(3\\)</p><p>Second derivative at maximum: \\(- \\dfrac{1}{6}\\)</p><p>x-coordinate of minimum: \\(3\\)</p><p>y-coordinate of minimum: \\(-3\\)</p><p>Second derivative at minimum: \\(\\dfrac{1}{6}\\)</p>",
+      "solution_html": "<p>The first derivative relation, after division by 2, is \\(x+y+(x+3 y)y\\prime=0\\). At a stationary point \\(x=-y\\); substituting gives \\(2y^2=18\\), so \\(y=\\pm 3\\). A further differentiation gives \\(1+2y\\prime+3(y\\prime)^2+(x+3 y)y\\prime\\prime=0\\). At the upper point the second derivative is \\(- \\dfrac{1}{6}<0\\), so \\((-3,3)\\) is a maximum. At \\((3,-3)\\) it is \\(\\dfrac{1}{6}>0\\), a minimum.</p><p>x-coordinate of maximum: \\(-3\\)</p><p>y-coordinate of maximum: \\(3\\)</p><p>Second derivative at maximum: \\(- \\dfrac{1}{6}\\)</p><p>x-coordinate of minimum: \\(3\\)</p><p>y-coordinate of minimum: \\(-3\\)</p><p>Second derivative at minimum: \\(\\dfrac{1}{6}\\)</p>",
+      "hint_html": "<p>Set the first derivative equal to zero with a nonzero denominator, then use the curve equation and the second relation.</p>",
+      "marks": 6,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "max_x",
+          "label": "x-coordinate of maximum",
+          "type": "number",
+          "expected": "-3"
+        },
+        {
+          "key": "max_y",
+          "label": "y-coordinate of maximum",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "max_q",
+          "label": "Second derivative at maximum",
+          "type": "number",
+          "expected": "-1/6"
+        },
+        {
+          "key": "min_x",
+          "label": "x-coordinate of minimum",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "min_y",
+          "label": "y-coordinate of minimum",
+          "type": "number",
+          "expected": "-3"
+        },
+        {
+          "key": "min_q",
+          "label": "Second derivative at minimum",
+          "type": "number",
+          "expected": "1/6"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at minimum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L02-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F01",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(x=2 t^{2} + 1\\), \\(y=t^{3} - 3 t\\), t positive, obtain the first and second derivatives in terms of t.</p>",
+      "answer_html": "<p>First derivative in t: \\(\\dfrac{3 t^{2} - 3}{4 t}\\)</p><p>Second derivative in t: \\(\\dfrac{3 t^{2} + 3}{16 t^{3}}\\)</p>",
+      "solution_html": "<p>The component derivatives are \\(x_t=4 t\\) and \\(y_t=3 t^{2} - 3\\). Divide to get \\(y\\prime=\\dfrac{3 t^{2} - 3}{4 t}\\). Differentiating this with respect to t gives \\(\\dfrac{3}{2} - \\dfrac{3 t^{2} - 3}{4 t^{2}}\\). Divide again by \\(4 t\\), giving \\(y\\prime\\prime=\\dfrac{3 t^{2} + 3}{16 t^{3}}\\). The positive restriction ensures neither division uses a zero component derivative.</p><p>First derivative in t: \\(\\dfrac{3 t^{2} - 3}{4 t}\\)</p><p>Second derivative in t: \\(\\dfrac{3 t^{2} + 3}{16 t^{3}}\\)</p>",
+      "hint_html": "<p>A second derivative with respect to x requires the second division by the derivative of x.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative in t",
+          "type": "expression",
+          "expected": "(3*t^2 - 3)/(4*t)",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "second",
+          "label": "Second derivative in t",
+          "type": "expression",
+          "expected": "(3*t^2 + 3)/(16*t^3)",
+          "variables": [
+            "t"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative in t</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative in t</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F01",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(x=3 t^{2} + 2\\), \\(y=t^{3} - 6 t\\), t positive, obtain the first and second derivatives in terms of t.</p>",
+      "answer_html": "<p>First derivative in t: \\(\\dfrac{3 t^{2} - 6}{6 t}\\)</p><p>Second derivative in t: \\(\\dfrac{3 t^{2} + 6}{36 t^{3}}\\)</p>",
+      "solution_html": "<p>The component derivatives are \\(x_t=6 t\\) and \\(y_t=3 t^{2} - 6\\). Divide to get \\(y\\prime=\\dfrac{3 t^{2} - 6}{6 t}\\). Differentiating this with respect to t gives \\(1 - \\dfrac{3 t^{2} - 6}{6 t^{2}}\\). Divide again by \\(6 t\\), giving \\(y\\prime\\prime=\\dfrac{3 t^{2} + 6}{36 t^{3}}\\). The positive restriction ensures neither division uses a zero component derivative.</p><p>First derivative in t: \\(\\dfrac{3 t^{2} - 6}{6 t}\\)</p><p>Second derivative in t: \\(\\dfrac{3 t^{2} + 6}{36 t^{3}}\\)</p>",
+      "hint_html": "<p>A second derivative with respect to x requires the second division by the derivative of x.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative in t",
+          "type": "expression",
+          "expected": "(3*t^2 - 6)/(6*t)",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "second",
+          "label": "Second derivative in t",
+          "type": "expression",
+          "expected": "(3*t^2 + 6)/(36*t^3)",
+          "variables": [
+            "t"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative in t</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative in t</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F02",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 2",
+      "collection": "short",
+      "prompt_html": "<p>For \\(x=e^{2 t}\\), \\(y=t^{2} + 2 t\\), find both derivatives at t = 0.</p>",
+      "answer_html": "<p>First derivative at t = 0: \\(1\\)</p><p>Second derivative at t = 0: \\(- \\dfrac{1}{2}\\)</p>",
+      "solution_html": "<p>First find \\(y\\prime=\\left(t + 1\\right) e^{- 2 t}\\). Its derivative with respect to t must be divided by \\(2 e^{2 t}\\), giving \\(y\\prime\\prime=\\left(- t - \\dfrac{1}{2}\\right) e^{- 4 t}\\). Only now substitute t = 0 to obtain \\(1\\) and \\(- \\dfrac{1}{2}\\).</p><p>First derivative at t = 0: \\(1\\)</p><p>Second derivative at t = 0: \\(- \\dfrac{1}{2}\\)</p>",
+      "hint_html": "<p>Differentiate the whole exponential factor in the first slope before the second conversion.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at t = 0",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at t = 0",
+          "type": "number",
+          "expected": "-1/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at t = 0</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at t = 0</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F02",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 2",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(x=e^{3 t}\\), \\(y=t^{2} + t\\), find both derivatives at t = 0.</p>",
+      "answer_html": "<p>First derivative at t = 0: \\(\\dfrac{1}{3}\\)</p><p>Second derivative at t = 0: \\(- \\dfrac{1}{9}\\)</p>",
+      "solution_html": "<p>First find \\(y\\prime=\\dfrac{\\left(2 t + 1\\right) e^{- 3 t}}{3}\\). Its derivative with respect to t must be divided by \\(3 e^{3 t}\\), giving \\(y\\prime\\prime=\\dfrac{\\left(- 6 t - 1\\right) e^{- 6 t}}{9}\\). Only now substitute t = 0 to obtain \\(\\dfrac{1}{3}\\) and \\(- \\dfrac{1}{9}\\).</p><p>First derivative at t = 0: \\(\\dfrac{1}{3}\\)</p><p>Second derivative at t = 0: \\(- \\dfrac{1}{9}\\)</p>",
+      "hint_html": "<p>Differentiate the whole exponential factor in the first slope before the second conversion.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at t = 0",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at t = 0",
+          "type": "number",
+          "expected": "-1/9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at t = 0</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at t = 0</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F03",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 3",
+      "collection": "short",
+      "prompt_html": "<p>Locate and classify both stationary points of \\(x=3 t + 2\\), \\(y=t^{3} - 3 t\\).</p>",
+      "answer_html": "<p>x-coordinate of maximum: \\(-1\\)</p><p>y-coordinate of maximum: \\(2\\)</p><p>x-coordinate of minimum: \\(5\\)</p><p>y-coordinate of minimum: \\(-2\\)</p>",
+      "solution_html": "<p>As \\(x_t=3>0\\), stationary points occur where \\(3t^2-3=0\\), so \\(t=\\pm 1\\). The second derivative is \\(\\dfrac{2 t}{3}\\): negative at t = -1 and positive at t = 1. Substitute into both component equations to obtain maximum \\((-1,2)\\) and minimum \\((5,-2)\\).</p><p>x-coordinate of maximum: \\(-1\\)</p><p>y-coordinate of maximum: \\(2\\)</p><p>x-coordinate of minimum: \\(5\\)</p><p>y-coordinate of minimum: \\(-2\\)</p>",
+      "hint_html": "<p>The stationary parameter is not the Cartesian x-coordinate; substitute into both equations.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "max_x",
+          "label": "x-coordinate of maximum",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "max_y",
+          "label": "y-coordinate of maximum",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "min_x",
+          "label": "x-coordinate of minimum",
+          "type": "number",
+          "expected": "5"
+        },
+        {
+          "key": "min_y",
+          "label": "y-coordinate of minimum",
+          "type": "number",
+          "expected": "-2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of minimum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L03-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L03-F03",
+      "lesson": "parametric",
+      "title": "Parametric differentiation and stationary points · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Locate and classify both stationary points of \\(x=2 t + 3\\), \\(y=t^{3} - 12 t\\).</p>",
+      "answer_html": "<p>x-coordinate of maximum: \\(-1\\)</p><p>y-coordinate of maximum: \\(16\\)</p><p>x-coordinate of minimum: \\(7\\)</p><p>y-coordinate of minimum: \\(-16\\)</p>",
+      "solution_html": "<p>As \\(x_t=2>0\\), stationary points occur where \\(3t^2-12=0\\), so \\(t=\\pm 2\\). The second derivative is \\(\\dfrac{3 t}{2}\\): negative at t = -2 and positive at t = 2. Substitute into both component equations to obtain maximum \\((-1,16)\\) and minimum \\((7,-16)\\).</p><p>x-coordinate of maximum: \\(-1\\)</p><p>y-coordinate of maximum: \\(16\\)</p><p>x-coordinate of minimum: \\(7\\)</p><p>y-coordinate of minimum: \\(-16\\)</p>",
+      "hint_html": "<p>The stationary parameter is not the Cartesian x-coordinate; substitute into both equations.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "max_x",
+          "label": "x-coordinate of maximum",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "max_y",
+          "label": "y-coordinate of maximum",
+          "type": "number",
+          "expected": "16"
+        },
+        {
+          "key": "min_x",
+          "label": "x-coordinate of minimum",
+          "type": "number",
+          "expected": "7"
+        },
+        {
+          "key": "min_y",
+          "label": "y-coordinate of minimum",
+          "type": "number",
+          "expected": "-16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of maximum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: x-coordinate of minimum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: y-coordinate of minimum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L03-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F01",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(y=2 \\sinh{\\left(2 x \\right)} + 3 \\cosh{\\left(2 x \\right)}\\), find the first and second derivatives at zero.</p>",
+      "answer_html": "<p>First derivative at zero: \\(4\\)</p><p>Second derivative at zero: \\(12\\)</p>",
+      "solution_html": "<p>The chain rule gives \\(y\\prime=6 \\sinh{\\left(2 x \\right)} + 4 \\cosh{\\left(2 x \\right)}\\) and \\(y\\prime\\prime=4 \\left(2 \\sinh{\\left(2 x \\right)} + 3 \\cosh{\\left(2 x \\right)}\\right)\\). Use sinh(0) = 0 and cosh(0) = 1, giving \\(4\\) and \\(12\\) respectively.</p><p>First derivative at zero: \\(4\\)</p><p>Second derivative at zero: \\(12\\)</p>",
+      "hint_html": "<p>The factor from the inner argument appears again on the second differentiation.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "12"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F01",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(y=3 \\sinh{\\left(3 x \\right)} + 2 \\cosh{\\left(3 x \\right)}\\), find the first and second derivatives at zero.</p>",
+      "answer_html": "<p>First derivative at zero: \\(9\\)</p><p>Second derivative at zero: \\(18\\)</p>",
+      "solution_html": "<p>The chain rule gives \\(y\\prime=6 \\sinh{\\left(3 x \\right)} + 9 \\cosh{\\left(3 x \\right)}\\) and \\(y\\prime\\prime=9 \\left(3 \\sinh{\\left(3 x \\right)} + 2 \\cosh{\\left(3 x \\right)}\\right)\\). Use sinh(0) = 0 and cosh(0) = 1, giving \\(9\\) and \\(18\\) respectively.</p><p>First derivative at zero: \\(9\\)</p><p>Second derivative at zero: \\(18\\)</p>",
+      "hint_html": "<p>The factor from the inner argument appears again on the second differentiation.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "9"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "18"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F02",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 2",
+      "collection": "short",
+      "prompt_html": "<p>Differentiate \\(y=2 x \\sinh{\\left(x \\right)}\\) and find its second derivative at zero.</p>",
+      "answer_html": "<p>Complete first derivative: <p>\\(2 x \\cosh{\\left(x \\right)} + 2 \\sinh{\\left(x \\right)}\\)</p></p><p>Second derivative at zero: \\(4\\)</p>",
+      "solution_html": "<p>The product rule gives \\[y\\prime=2 x \\cosh{\\left(x \\right)} + 2 \\sinh{\\left(x \\right)}.\\] Differentiate both terms: \\[y\\prime\\prime=2 \\left(x \\sinh{\\left(x \\right)} + 2 \\cosh{\\left(x \\right)}\\right).\\] At zero, the term containing x vanishes and the two remaining cosh terms add to \\(4\\).</p><p>Complete first derivative: <p>\\(2 x \\cosh{\\left(x \\right)} + 2 \\sinh{\\left(x \\right)}\\)</p></p><p>Second derivative at zero: \\(4\\)</p>",
+      "hint_html": "<p>Keep both product-rule terms on each differentiation.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "Complete first derivative",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "<p>\\(2 x \\cosh{\\left(x \\right)} + 2 \\sinh{\\left(x \\right)}\\)</p>",
+            "1": "<p>\\(2 x \\cosh{\\left(x \\right)}\\)</p>",
+            "2": "<p>\\(- 2 x \\cosh{\\left(x \\right)} + 2 \\sinh{\\left(x \\right)}\\)</p>"
+          }
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete first derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F02",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Differentiate \\(y=3 x \\sinh{\\left(2 x \\right)}\\) and find its second derivative at zero.</p>",
+      "answer_html": "<p>Complete first derivative: <p>\\(6 x \\cosh{\\left(2 x \\right)} + 3 \\sinh{\\left(2 x \\right)}\\)</p></p><p>Second derivative at zero: \\(12\\)</p>",
+      "solution_html": "<p>The product rule gives \\[y\\prime=6 x \\cosh{\\left(2 x \\right)} + 3 \\sinh{\\left(2 x \\right)}.\\] Differentiate both terms: \\[y\\prime\\prime=12 \\left(x \\sinh{\\left(2 x \\right)} + \\cosh{\\left(2 x \\right)}\\right).\\] At zero, the term containing x vanishes and the two remaining cosh terms add to \\(12\\).</p><p>Complete first derivative: <p>\\(6 x \\cosh{\\left(2 x \\right)} + 3 \\sinh{\\left(2 x \\right)}\\)</p></p><p>Second derivative at zero: \\(12\\)</p>",
+      "hint_html": "<p>Keep both product-rule terms on each differentiation.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "Complete first derivative",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "<p>\\(6 x \\cosh{\\left(2 x \\right)} + 3 \\sinh{\\left(2 x \\right)}\\)</p>",
+            "1": "<p>\\(6 x \\cosh{\\left(2 x \\right)}\\)</p>",
+            "2": "<p>\\(3 x \\cosh{\\left(2 x \\right)} + 3 \\sinh{\\left(2 x \\right)}\\)</p>"
+          }
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "12"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete first derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F03",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find the exact global minimum of \\(y=6 \\sinh{\\left(x \\right)} + 10 \\cosh{\\left(x \\right)}\\) and the x-coordinate where it occurs. Justify that it is a global minimum.</p>",
+      "answer_html": "<p>Minimising x-coordinate: \\(- \\log{\\left(2 \\right)}\\)</p><p>Minimum value: \\(8\\)</p>",
+      "solution_html": "<p>The derivative equation is \\(10 \\sinh{\\left(x \\right)} + 6 \\cosh{\\left(x \\right)}=0\\). In exponential form this is \\(8 e^{x}=2 e^{- x}\\), so \\(x=- \\log{\\left(2 \\right)}\\). Substitution gives \\(y=8\\). The original function is \\(8 e^{x} + 2 e^{- x}\\), with both coefficients positive; it tends to infinity at both ends and its second derivative equals y, which is positive. Therefore the stationary value is the unique global minimum.</p><p>Minimising x-coordinate: \\(- \\log{\\left(2 \\right)}\\)</p><p>Minimum value: \\(8\\)</p>",
+      "hint_html": "<p>Use exponential definitions to solve the derivative equation, then justify the sign globally.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "x",
+          "label": "Minimising x-coordinate",
+          "type": "number",
+          "expected": "-ln(2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "minimum",
+          "label": "Minimum value",
+          "type": "number",
+          "expected": "8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimising x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L04-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L04-F03",
+      "lesson": "functions",
+      "title": "Differentiating hyperbolic functions · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find the exact global minimum of \\(y=7 \\sinh{\\left(x \\right)} + 25 \\cosh{\\left(x \\right)}\\) and the x-coordinate where it occurs. Justify that it is a global minimum.</p>",
+      "answer_html": "<p>Minimising x-coordinate: \\(\\log{\\left(\\dfrac{3}{4} \\right)}\\)</p><p>Minimum value: \\(24\\)</p>",
+      "solution_html": "<p>The derivative equation is \\(25 \\sinh{\\left(x \\right)} + 7 \\cosh{\\left(x \\right)}=0\\). In exponential form this is \\(16 e^{x}=9 e^{- x}\\), so \\(x=\\log{\\left(\\dfrac{3}{4} \\right)}\\). Substitution gives \\(y=24\\). The original function is \\(16 e^{x} + 9 e^{- x}\\), with both coefficients positive; it tends to infinity at both ends and its second derivative equals y, which is positive. Therefore the stationary value is the unique global minimum.</p><p>Minimising x-coordinate: \\(\\log{\\left(\\dfrac{3}{4} \\right)}\\)</p><p>Minimum value: \\(24\\)</p>",
+      "hint_html": "<p>Use exponential definitions to solve the derivative equation, then justify the sign globally.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "x",
+          "label": "Minimising x-coordinate",
+          "type": "number",
+          "expected": "ln(3/4)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "minimum",
+          "label": "Minimum value",
+          "type": "number",
+          "expected": "24"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimising x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L04-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F01",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 1",
+      "collection": "short",
+      "prompt_html": "<p>Derive the first derivative of \\(y=\\sinh^{-1}(2 x)\\) from its inverse relation, then find its gradient at zero.</p>",
+      "answer_html": "<p>First derivative: <p>\\(\\dfrac{2}{\\sqrt{4 x^{2} + 1}}\\)</p></p><p>Gradient at zero: \\(2\\)</p>",
+      "solution_html": "<p>The inverse relation is \\(\\sinh y=2 x\\), so \\(\\cosh y\\,y\\prime=2\\). Since \\(\\cosh y=\\sqrt{1+4 x^{2}}>0\\), \\[y\\prime=\\dfrac{2}{\\sqrt{4 x^{2} + 1}}.\\] Its value at zero is \\(2\\).</p><p>First derivative: <p>\\(\\dfrac{2}{\\sqrt{4 x^{2} + 1}}\\)</p></p><p>Gradient at zero: \\(2\\)</p>",
+      "hint_html": "<p>The positive hyperbolic cosine fixes the square-root sign.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "<p>\\(\\dfrac{2}{\\sqrt{1 - 4 x^{2}}}\\)</p>",
+            "1": "<p>\\(\\dfrac{2}{\\sqrt{4 x^{2} + 1}}\\)</p>",
+            "2": "<p>\\(\\dfrac{1}{\\sqrt{4 x^{2} + 1}}\\)</p>"
+          }
+        },
+        {
+          "key": "gradient",
+          "label": "Gradient at zero",
+          "type": "number",
+          "expected": "2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Gradient at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F01",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Derive the first derivative of \\(y=\\sinh^{-1}(4 x)\\) from its inverse relation, then find its gradient at zero.</p>",
+      "answer_html": "<p>First derivative: <p>\\(\\dfrac{4}{\\sqrt{16 x^{2} + 1}}\\)</p></p><p>Gradient at zero: \\(4\\)</p>",
+      "solution_html": "<p>The inverse relation is \\(\\sinh y=4 x\\), so \\(\\cosh y\\,y\\prime=4\\). Since \\(\\cosh y=\\sqrt{1+16 x^{2}}>0\\), \\[y\\prime=\\dfrac{4}{\\sqrt{16 x^{2} + 1}}.\\] Its value at zero is \\(4\\).</p><p>First derivative: <p>\\(\\dfrac{4}{\\sqrt{16 x^{2} + 1}}\\)</p></p><p>Gradient at zero: \\(4\\)</p>",
+      "hint_html": "<p>The positive hyperbolic cosine fixes the square-root sign.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "<p>\\(\\dfrac{1}{\\sqrt{16 x^{2} + 1}}\\)</p>",
+            "1": "<p>\\(\\dfrac{4}{\\sqrt{1 - 16 x^{2}}}\\)</p>",
+            "2": "<p>\\(\\dfrac{4}{\\sqrt{16 x^{2} + 1}}\\)</p>"
+          }
+        },
+        {
+          "key": "gradient",
+          "label": "Gradient at zero",
+          "type": "number",
+          "expected": "4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Gradient at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F02",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find the derivative of \\(y=3\\sin^{-1}(2 x)\\) and the real interval on which that derivative is finite.</p>",
+      "answer_html": "<p>Numerator A in the derivative: \\(6\\)</p><p>Finite-derivative interval: \\(\\left(- \\dfrac{1}{2},\\dfrac{1}{2}\\right)\\)</p>",
+      "solution_html": "<p>Use the inverse sine derivative and the inner factor 2: \\[y\\prime=\\dfrac{6}{\\sqrt{1 - 4 x^{2}}}.\\] The denominator must be positive, so \\(|2 x|<1\\), giving \\(-\\dfrac{1}{2}<x<\\dfrac{1}{2}\\). The function exists at the endpoints, but its finite derivative does not.</p><p>Numerator A in the derivative: \\(6\\)</p><p>Finite-derivative interval: \\(\\left(- \\dfrac{1}{2},\\dfrac{1}{2}\\right)\\)</p>",
+      "hint_html": "<p>Use a strict inequality for the domain of a finite derivative, rather than the closed domain of the function.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "A",
+          "label": "Numerator A in the derivative",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "domain",
+          "label": "Finite-derivative interval",
+          "type": "set",
+          "expected": "(-1/2,1/2)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Numerator A in the derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Finite-derivative interval</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F02",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find the derivative of \\(y=2\\sin^{-1}(3 x)\\) and the real interval on which that derivative is finite.</p>",
+      "answer_html": "<p>Numerator A in the derivative: \\(6\\)</p><p>Finite-derivative interval: \\(\\left(- \\dfrac{1}{3},\\dfrac{1}{3}\\right)\\)</p>",
+      "solution_html": "<p>Use the inverse sine derivative and the inner factor 3: \\[y\\prime=\\dfrac{6}{\\sqrt{1 - 9 x^{2}}}.\\] The denominator must be positive, so \\(|3 x|<1\\), giving \\(-\\dfrac{1}{3}<x<\\dfrac{1}{3}\\). The function exists at the endpoints, but its finite derivative does not.</p><p>Numerator A in the derivative: \\(6\\)</p><p>Finite-derivative interval: \\(\\left(- \\dfrac{1}{3},\\dfrac{1}{3}\\right)\\)</p>",
+      "hint_html": "<p>Use a strict inequality for the domain of a finite derivative, rather than the closed domain of the function.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "A",
+          "label": "Numerator A in the derivative",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "domain",
+          "label": "Finite-derivative interval",
+          "type": "set",
+          "expected": "(-1/3,1/3)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Numerator A in the derivative</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Finite-derivative interval</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F03",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(y=\\tanh^{-1}(2 x)\\), obtain its first and second derivatives and evaluate both at \\(x=\\dfrac{1}{4}\\).</p>",
+      "answer_html": "<p>First derivative at the given x: \\(\\dfrac{8}{3}\\)</p><p>Second derivative at the given x: \\(\\dfrac{64}{9}\\)</p>",
+      "solution_html": "<p>The first derivative is \\(\\dfrac{2}{1 - 4 x^{2}}\\). Differentiate its denominator to obtain \\(y\\prime\\prime=\\dfrac{16 x}{\\left(4 x^{2} - 1\\right)^{2}}\\). The given point lies strictly inside \\(|2 x|<1\\). Substitution gives \\(\\dfrac{8}{3}\\) and \\(\\dfrac{64}{9}\\).</p><p>First derivative at the given x: \\(\\dfrac{8}{3}\\)</p><p>Second derivative at the given x: \\(\\dfrac{64}{9}\\)</p>",
+      "hint_html": "<p>Retain the squared denominator on the second differentiation and check the point is inside the real domain.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at the given x",
+          "type": "number",
+          "expected": "8/3"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at the given x",
+          "type": "number",
+          "expected": "64/9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at the given x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at the given x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L05-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L05-F03",
+      "lesson": "inverse_functions",
+      "title": "Differentiating inverse functions · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(y=\\tanh^{-1}(3 x)\\), obtain its first and second derivatives and evaluate both at \\(x=\\dfrac{1}{6}\\).</p>",
+      "answer_html": "<p>First derivative at the given x: \\(4\\)</p><p>Second derivative at the given x: \\(16\\)</p>",
+      "solution_html": "<p>The first derivative is \\(\\dfrac{3}{1 - 9 x^{2}}\\). Differentiate its denominator to obtain \\(y\\prime\\prime=\\dfrac{54 x}{\\left(9 x^{2} - 1\\right)^{2}}\\). The given point lies strictly inside \\(|3 x|<1\\). Substitution gives \\(4\\) and \\(16\\).</p><p>First derivative at the given x: \\(4\\)</p><p>Second derivative at the given x: \\(16\\)</p>",
+      "hint_html": "<p>Retain the squared denominator on the second differentiation and check the point is inside the real domain.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at the given x",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at the given x",
+          "type": "number",
+          "expected": "16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at the given x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at the given x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L05-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F01",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 1",
+      "collection": "short",
+      "prompt_html": "<p>Derive the Maclaurin polynomial of \\(e^{2 x}\\) through degree three by differentiation. State the third derivative at zero.</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(\\dfrac{4 x^{3}}{3} + 2 x^{2} + 2 x + 1\\)</p><p>Third derivative at zero: \\(8\\)</p>",
+      "solution_html": "<p>The successive derivative values at zero are \\(1,2,4,8\\). Divide by \\(0!,1!,2!,3!\\) respectively to obtain \\[P_3(x)=\\dfrac{4 x^{3}}{3} + 2 x^{2} + 2 x + 1.\\] The third derivative value is \\(8\\); its coefficient is \\(\\dfrac{4}{3}\\).</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{4 x^{3}}{3} + 2 x^{2} + 2 x + 1\\)</p><p>Third derivative at zero: \\(8\\)</p>",
+      "hint_html": "<p>The coefficient of x cubed is not the third derivative itself.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "4*x^3/3 + 2*x^2 + 2*x + 1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F01",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Derive the Maclaurin polynomial of \\(e^{- 2 x}\\) through degree three by differentiation. State the third derivative at zero.</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(- \\dfrac{4 x^{3}}{3} + 2 x^{2} - 2 x + 1\\)</p><p>Third derivative at zero: \\(-8\\)</p>",
+      "solution_html": "<p>The successive derivative values at zero are \\(1,-2,4,-8\\). Divide by \\(0!,1!,2!,3!\\) respectively to obtain \\[P_3(x)=- \\dfrac{4 x^{3}}{3} + 2 x^{2} - 2 x + 1.\\] The third derivative value is \\(-8\\); its coefficient is \\(- \\dfrac{4}{3}\\).</p><p>Cubic Maclaurin polynomial: \\(- \\dfrac{4 x^{3}}{3} + 2 x^{2} - 2 x + 1\\)</p><p>Third derivative at zero: \\(-8\\)</p>",
+      "hint_html": "<p>The coefficient of x cubed is not the third derivative itself.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-4*x^3/3 + 2*x^2 - 2*x + 1",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "-8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F02",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find the first three non-zero Maclaurin terms of \\(2 \\cosh{\\left(2 x \\right)}\\) by differentiation, and give the fourth derivative at zero.</p>",
+      "answer_html": "<p>First three non-zero terms: \\(\\dfrac{4 x^{4}}{3} + 4 x^{2} + 2\\)</p><p>Fourth derivative at zero: \\(32\\)</p>",
+      "solution_html": "<p>The function is even. Its value, second derivative and fourth derivative at zero are \\(2,8,32\\), while the odd derivative values vanish. Hence \\[P_4(x)=\\dfrac{4 x^{4}}{3} + 4 x^{2} + 2.\\] All three non-zero terms are required.</p><p>First three non-zero terms: \\(\\dfrac{4 x^{4}}{3} + 4 x^{2} + 2\\)</p><p>Fourth derivative at zero: \\(32\\)</p>",
+      "hint_html": "<p>Continue to the fourth derivative; zero odd values do not count as non-zero terms.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "First three non-zero terms",
+          "type": "polynomial",
+          "expected": "4*x^4/3 + 4*x^2 + 2",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "fourth",
+          "label": "Fourth derivative at zero",
+          "type": "number",
+          "expected": "32"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First three non-zero terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Fourth derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F02",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find the first three non-zero Maclaurin terms of \\(3 \\cosh{\\left(x \\right)}\\) by differentiation, and give the fourth derivative at zero.</p>",
+      "answer_html": "<p>First three non-zero terms: \\(\\dfrac{x^{4}}{8} + \\dfrac{3 x^{2}}{2} + 3\\)</p><p>Fourth derivative at zero: \\(3\\)</p>",
+      "solution_html": "<p>The function is even. Its value, second derivative and fourth derivative at zero are \\(3,3,3\\), while the odd derivative values vanish. Hence \\[P_4(x)=\\dfrac{x^{4}}{8} + \\dfrac{3 x^{2}}{2} + 3.\\] All three non-zero terms are required.</p><p>First three non-zero terms: \\(\\dfrac{x^{4}}{8} + \\dfrac{3 x^{2}}{2} + 3\\)</p><p>Fourth derivative at zero: \\(3\\)</p>",
+      "hint_html": "<p>Continue to the fourth derivative; zero odd values do not count as non-zero terms.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "First three non-zero terms",
+          "type": "polynomial",
+          "expected": "x^4/8 + 3*x^2/2 + 3",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "fourth",
+          "label": "Fourth derivative at zero",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First three non-zero terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Fourth derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F03",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use derivatives at zero to expand \\(\\ln(2 x + 1)\\) through degree three. State the third derivative value.</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(\\dfrac{8 x^{3}}{3} - 2 x^{2} + 2 x\\)</p><p>Third derivative at zero: \\(16\\)</p>",
+      "solution_html": "<p>The first three derivatives at zero are \\(2,-4,16\\). The value at zero is 0. Insert these into the Maclaurin formula to obtain \\[P_3(x)=\\dfrac{8 x^{3}}{3} - 2 x^{2} + 2 x.\\] The expansion is used near zero on the real logarithmic branch.</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{8 x^{3}}{3} - 2 x^{2} + 2 x\\)</p><p>Third derivative at zero: \\(16\\)</p>",
+      "hint_html": "<p>Differentiate the whole inner argument at each step and divide the third derivative by 6.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "8*x^3/3 - 2*x^2 + 2*x",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L06-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L06-F03",
+      "lesson": "maclaurin",
+      "title": "Deriving Maclaurin series · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use derivatives at zero to expand \\(\\ln(1 - x)\\) through degree three. State the third derivative value.</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(- \\dfrac{x^{3}}{3} - \\dfrac{x^{2}}{2} - x\\)</p><p>Third derivative at zero: \\(-2\\)</p>",
+      "solution_html": "<p>The first three derivatives at zero are \\(-1,-1,-2\\). The value at zero is 0. Insert these into the Maclaurin formula to obtain \\[P_3(x)=- \\dfrac{x^{3}}{3} - \\dfrac{x^{2}}{2} - x.\\] The expansion is used near zero on the real logarithmic branch.</p><p>Cubic Maclaurin polynomial: \\(- \\dfrac{x^{3}}{3} - \\dfrac{x^{2}}{2} - x\\)</p><p>Third derivative at zero: \\(-2\\)</p>",
+      "hint_html": "<p>Differentiate the whole inner argument at each step and divide the third derivative by 6.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-x^3/3 - x^2/2 - x",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "-2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L06-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F01",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 1",
+      "collection": "short",
+      "prompt_html": "<p>Using standard expansions, find the cubic Maclaurin polynomial of \\(\\dfrac{e^{x}}{2 x + 1}\\).</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(- \\dfrac{29 x^{3}}{6} + \\dfrac{5 x^{2}}{2} - x + 1\\)</p>",
+      "solution_html": "<p>Use \\(e^{x}=1+x+\\dfrac{x^{2}}{2}+\\dfrac{x^{3}}{6}+\\cdots\\) and the geometric expansion of the reciprocal. Multiply and collect degrees at most three to obtain \\[P_3(x)=- \\dfrac{29 x^{3}}{6} + \\dfrac{5 x^{2}}{2} - x + 1.\\] The reciprocal series requires \\(|2 x|<1\\).</p><p>Cubic Maclaurin polynomial: \\(- \\dfrac{29 x^{3}}{6} + \\dfrac{5 x^{2}}{2} - x + 1\\)</p>",
+      "hint_html": "<p>The degree-three output includes products of degrees (0,3), (1,2), (2,1) and (3,0).</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-29*x^3/6 + 5*x^2/2 - x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F01",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Using standard expansions, find the cubic Maclaurin polynomial of \\(\\dfrac{e^{3 x}}{x + 1}\\).</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(2 x^{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1\\)</p>",
+      "solution_html": "<p>Use \\(e^{3 x}=1+3 x+\\dfrac{9 x^{2}}{2}+\\dfrac{9 x^{3}}{2}+\\cdots\\) and the geometric expansion of the reciprocal. Multiply and collect degrees at most three to obtain \\[P_3(x)=2 x^{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1.\\] The reciprocal series requires \\(|x|<1\\).</p><p>Cubic Maclaurin polynomial: \\(2 x^{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1\\)</p>",
+      "hint_html": "<p>The degree-three output includes products of degrees (0,3), (1,2), (2,1) and (3,0).</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "2*x^3 + 5*x^2/2 + 2*x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F02",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 2",
+      "collection": "short",
+      "prompt_html": "<p>Obtain the Maclaurin polynomial of \\(y=\\ln(\\cosh(x))+x^{2}\\) through degree four, by expanding and integrating its derivative.</p>",
+      "answer_html": "<p>Quartic Maclaurin polynomial: \\(- \\dfrac{x^{4}}{12} + \\dfrac{3 x^{2}}{2}\\)</p>",
+      "solution_html": "<p>The derivative is \\(2 x + \\tanh{\\left(x \\right)}\\). Use \\(\\tanh u=u-\\frac{u^3}{3}+\\cdots\\) with the whole argument, then integrate: \\[P_4(x)=- \\dfrac{x^{4}}{12} + \\dfrac{3 x^{2}}{2}.\\] The constant is zero because the original function is zero at x = 0.</p><p>Quartic Maclaurin polynomial: \\(- \\dfrac{x^{4}}{12} + \\dfrac{3 x^{2}}{2}\\)</p>",
+      "hint_html": "<p>Expand the derivative through degree three, then integrate and determine the constant.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Quartic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-x^4/12 + 3*x^2/2",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Quartic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F02",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Obtain the Maclaurin polynomial of \\(y=\\ln(\\cosh(2 x))+2 x^{2}\\) through degree four, by expanding and integrating its derivative.</p>",
+      "answer_html": "<p>Quartic Maclaurin polynomial: \\(- \\dfrac{4 x^{4}}{3} + 4 x^{2}\\)</p>",
+      "solution_html": "<p>The derivative is \\(4 x + 2 \\tanh{\\left(2 x \\right)}\\). Use \\(\\tanh u=u-\\frac{u^3}{3}+\\cdots\\) with the whole argument, then integrate: \\[P_4(x)=- \\dfrac{4 x^{4}}{3} + 4 x^{2}.\\] The constant is zero because the original function is zero at x = 0.</p><p>Quartic Maclaurin polynomial: \\(- \\dfrac{4 x^{4}}{3} + 4 x^{2}\\)</p>",
+      "hint_html": "<p>Expand the derivative through degree three, then integrate and determine the constant.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Quartic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-4*x^4/3 + 4*x^2",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Quartic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F03",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 3",
+      "collection": "short",
+      "prompt_html": "<p>Find the Maclaurin polynomial of \\(e^{x}\\sin(2 x)\\) through degree five. Show the degree-five contributions separately.</p>",
+      "answer_html": "<p>Maclaurin polynomial through degree five: \\(- \\dfrac{19 x^{5}}{60} - x^{4} - \\dfrac{x^{3}}{3} + 2 x^{2} + 2 x\\)</p>",
+      "solution_html": "<p>Use the exponential through degree four and sine through degree five. The coefficient of degree five is \\(\\frac{2}{24}-\\frac{8}{12}+\\frac{32}{120}=- \\dfrac{19}{60}\\). Collecting the lower degrees too gives \\[P_5(x)=- \\dfrac{19 x^{5}}{60} - x^{4} - \\dfrac{x^{3}}{3} + 2 x^{2} + 2 x.\\]</p><p>Maclaurin polynomial through degree five: \\(- \\dfrac{19 x^{5}}{60} - x^{4} - \\dfrac{x^{3}}{3} + 2 x^{2} + 2 x\\)</p>",
+      "hint_html": "<p>Because sine has zero constant, an exponential term of degree five first contributes at degree six.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Maclaurin polynomial through degree five",
+          "type": "polynomial",
+          "expected": "-19*x^5/60 - x^4 - x^3/3 + 2*x^2 + 2*x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Maclaurin polynomial through degree five</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L07-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L07-F03",
+      "lesson": "standard_expansions",
+      "title": "Using and manipulating standard expansions · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Find the Maclaurin polynomial of \\(e^{2 x}\\sin(x)\\) through degree five. Show the degree-five contributions separately.</p>",
+      "answer_html": "<p>Maclaurin polynomial through degree five: \\(\\dfrac{41 x^{5}}{120} + x^{4} + \\dfrac{11 x^{3}}{6} + 2 x^{2} + x\\)</p>",
+      "solution_html": "<p>Use the exponential through degree four and sine through degree five. The coefficient of degree five is \\(\\frac{16}{24}-\\frac{4}{12}+\\frac{1}{120}=\\dfrac{41}{120}\\). Collecting the lower degrees too gives \\[P_5(x)=\\dfrac{41 x^{5}}{120} + x^{4} + \\dfrac{11 x^{3}}{6} + 2 x^{2} + x.\\]</p><p>Maclaurin polynomial through degree five: \\(\\dfrac{41 x^{5}}{120} + x^{4} + \\dfrac{11 x^{3}}{6} + 2 x^{2} + x\\)</p>",
+      "hint_html": "<p>Because sine has zero constant, an exponential term of degree five first contributes at degree six.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Maclaurin polynomial through degree five",
+          "type": "polynomial",
+          "expected": "41*x^5/120 + x^4 + 11*x^3/6 + 2*x^2 + x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Maclaurin polynomial through degree five</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L07-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F01",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 1",
+      "collection": "short",
+      "prompt_html": "<p>A function satisfies \\(y\\prime=1+3 y^{2}\\) and y(0) = 0. Use successive differentiation to obtain its first three non-zero Maclaurin terms.</p>",
+      "answer_html": "<p>Third derivative at zero: \\(6\\)</p><p>Fifth derivative at zero: \\(144\\)</p><p>First three non-zero terms: \\(\\dfrac{6 x^{5}}{5} + x^{3} + x\\)</p>",
+      "solution_html": "<p>Differentiate the relation: \\(y\\prime\\prime=6yy\\prime\\). Differentiate again to obtain \\(y\\prime\\prime\\prime=6[(y\\prime)^2+yy\\prime\\prime]\\). At zero the values through order three are \\(0,1,0,6\\). The next relations are \\(y^{(4)}=18y\\prime y\\prime\\prime+6yy\\prime\\prime\\prime\\) and \\(y^{(5)}=18(y\\prime\\prime)^2+24y\\prime y\\prime\\prime\\prime+6yy^{(4)}\\). At zero the fourth derivative vanishes and the fifth is \\(144\\). Divide the third and fifth derivative values by 6 and 120 to obtain \\[y=\\dfrac{6 x^{5}}{5} + x^{3} + x+\\cdots.\\]</p><p>Third derivative at zero: \\(6\\)</p><p>Fifth derivative at zero: \\(144\\)</p><p>First three non-zero terms: \\(\\dfrac{6 x^{5}}{5} + x^{3} + x\\)</p>",
+      "hint_html": "<p>Differentiate the variable relation first, and evaluate at zero afterwards.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "fifth",
+          "label": "Fifth derivative at zero",
+          "type": "number",
+          "expected": "144"
+        },
+        {
+          "key": "polynomial",
+          "label": "First three non-zero terms",
+          "type": "polynomial",
+          "expected": "6*x^5/5 + x^3 + x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Fifth derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First three non-zero terms</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F01",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 1",
+      "collection": "variant",
+      "prompt_html": "<p>A function satisfies \\(y\\prime=1+4 y^{2}\\) and y(0) = 0. Use successive differentiation to obtain its first three non-zero Maclaurin terms.</p>",
+      "answer_html": "<p>Third derivative at zero: \\(8\\)</p><p>Fifth derivative at zero: \\(256\\)</p><p>First three non-zero terms: \\(\\dfrac{32 x^{5}}{15} + \\dfrac{4 x^{3}}{3} + x\\)</p>",
+      "solution_html": "<p>Differentiate the relation: \\(y\\prime\\prime=8yy\\prime\\). Differentiate again to obtain \\(y\\prime\\prime\\prime=8[(y\\prime)^2+yy\\prime\\prime]\\). At zero the values through order three are \\(0,1,0,8\\). The next relations are \\(y^{(4)}=24y\\prime y\\prime\\prime+8yy\\prime\\prime\\prime\\) and \\(y^{(5)}=24(y\\prime\\prime)^2+32y\\prime y\\prime\\prime\\prime+8yy^{(4)}\\). At zero the fourth derivative vanishes and the fifth is \\(256\\). Divide the third and fifth derivative values by 6 and 120 to obtain \\[y=\\dfrac{32 x^{5}}{15} + \\dfrac{4 x^{3}}{3} + x+\\cdots.\\]</p><p>Third derivative at zero: \\(8\\)</p><p>Fifth derivative at zero: \\(256\\)</p><p>First three non-zero terms: \\(\\dfrac{32 x^{5}}{15} + \\dfrac{4 x^{3}}{3} + x\\)</p>",
+      "hint_html": "<p>Differentiate the variable relation first, and evaluate at zero afterwards.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "8"
+        },
+        {
+          "key": "fifth",
+          "label": "Fifth derivative at zero",
+          "type": "number",
+          "expected": "256"
+        },
+        {
+          "key": "polynomial",
+          "label": "First three non-zero terms",
+          "type": "polynomial",
+          "expected": "32*x^5/15 + 4*x^3/3 + x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Fifth derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First three non-zero terms</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F02",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 2",
+      "collection": "short",
+      "prompt_html": "<p>The branch of \\(y+xy^2=x^{2} + 2 x\\) through the origin is considered. Obtain its Maclaurin polynomial through degree three by implicit differentiation.</p>",
+      "answer_html": "<p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(2\\)</p><p>Third derivative at zero: \\(-24\\)</p><p>Cubic Maclaurin polynomial: \\(- 4 x^{3} + x^{2} + 2 x\\)</p>",
+      "solution_html": "<p>The first relation is \\((1+2xy)y\\prime+y^2=2 x + 2\\). A second differentiation gives \\((1+2xy)y\\prime\\prime+4yy\\prime+2x(y\\prime)^2=2\\). At the origin these give \\(y\\prime=2\\) and \\(y\\prime\\prime=2\\). Differentiating once more and then substituting gives \\(y\\prime\\prime\\prime=-6(y\\prime)^2=-24\\). Hence \\[P_3(x)=- 4 x^{3} + x^{2} + 2 x.\\]</p><p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(2\\)</p><p>Third derivative at zero: \\(-24\\)</p><p>Cubic Maclaurin polynomial: \\(- 4 x^{3} + x^{2} + 2 x\\)</p>",
+      "hint_html": "<p>The coefficient of the cubic is the third derivative divided by 6; the terms containing x disappear only after differentiation.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "-24"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-4*x^3 + x^2 + 2*x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F02",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 2",
+      "collection": "variant",
+      "prompt_html": "<p>The branch of \\(y+xy^2=3 x^{2} + x\\) through the origin is considered. Obtain its Maclaurin polynomial through degree three by implicit differentiation.</p>",
+      "answer_html": "<p>First derivative at zero: \\(1\\)</p><p>Second derivative at zero: \\(6\\)</p><p>Third derivative at zero: \\(-6\\)</p><p>Cubic Maclaurin polynomial: \\(- x^{3} + 3 x^{2} + x\\)</p>",
+      "solution_html": "<p>The first relation is \\((1+2xy)y\\prime+y^2=6 x + 1\\). A second differentiation gives \\((1+2xy)y\\prime\\prime+4yy\\prime+2x(y\\prime)^2=6\\). At the origin these give \\(y\\prime=1\\) and \\(y\\prime\\prime=6\\). Differentiating once more and then substituting gives \\(y\\prime\\prime\\prime=-6(y\\prime)^2=-6\\). Hence \\[P_3(x)=- x^{3} + 3 x^{2} + x.\\]</p><p>First derivative at zero: \\(1\\)</p><p>Second derivative at zero: \\(6\\)</p><p>Third derivative at zero: \\(-6\\)</p><p>Cubic Maclaurin polynomial: \\(- x^{3} + 3 x^{2} + x\\)</p>",
+      "hint_html": "<p>The coefficient of the cubic is the third derivative divided by 6; the terms containing x disappear only after differentiation.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "-6"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-x^3 + 3*x^2 + x",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F03",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 3",
+      "collection": "short",
+      "prompt_html": "<p>A function satisfies \\(y\\prime=x+y\\) and y(0) = 2. Use the relation to obtain the cubic Maclaurin polynomial, without solving the differential equation.</p>",
+      "answer_html": "<p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(3\\)</p><p>Third derivative at zero: \\(3\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{x^{3}}{2} + \\dfrac{3 x^{2}}{2} + 2 x + 2\\)</p>",
+      "solution_html": "<p>At zero the first derivative is \\(2\\). Differentiating the variable relation gives \\(y\\prime\\prime=1+1y\\prime\\) and \\(y\\prime\\prime\\prime=1y\\prime\\prime\\). Their values at zero are \\(3\\) and \\(3\\). Thus \\[P_3(x)=\\dfrac{x^{3}}{2} + \\dfrac{3 x^{2}}{2} + 2 x + 2.\\] No integration is needed.</p><p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(3\\)</p><p>Third derivative at zero: \\(3\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{x^{3}}{2} + \\dfrac{3 x^{2}}{2} + 2 x + 2\\)</p>",
+      "hint_html": "<p>Evaluate each newly differentiated relation in turn, rather than differentiating a numerical derivative value.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "x^3/2 + 3*x^2/2 + 2*x + 2",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L08-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L08-F03",
+      "lesson": "implicit_series",
+      "title": "Maclaurin series by successive implicit differentiation · 3",
+      "collection": "variant",
+      "prompt_html": "<p>A function satisfies \\(y\\prime=x+2 y\\) and y(0) = 1. Use the relation to obtain the cubic Maclaurin polynomial, without solving the differential equation.</p>",
+      "answer_html": "<p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(5\\)</p><p>Third derivative at zero: \\(10\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{5 x^{3}}{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1\\)</p>",
+      "solution_html": "<p>At zero the first derivative is \\(2\\). Differentiating the variable relation gives \\(y\\prime\\prime=1+2y\\prime\\) and \\(y\\prime\\prime\\prime=2y\\prime\\prime\\). Their values at zero are \\(5\\) and \\(10\\). Thus \\[P_3(x)=\\dfrac{5 x^{3}}{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1.\\] No integration is needed.</p><p>First derivative at zero: \\(2\\)</p><p>Second derivative at zero: \\(5\\)</p><p>Third derivative at zero: \\(10\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{5 x^{3}}{3} + \\dfrac{5 x^{2}}{2} + 2 x + 1\\)</p>",
+      "hint_html": "<p>Evaluate each newly differentiated relation in turn, rather than differentiating a numerical derivative value.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "5"
+        },
+        {
+          "key": "third",
+          "label": "Third derivative at zero",
+          "type": "number",
+          "expected": "10"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "5*x^3/3 + 5*x^2/2 + 2*x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Third derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L08-V03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-P01",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "short",
+      "prompt_html": "<p>The branch of \\(y^2+x y=3 x + 1\\) with y(0) = 1 is considered. Find its first two derivatives at zero and its cubic Maclaurin polynomial.</p>",
+      "answer_html": "<p>First derivative at zero: \\(1\\)</p><p>Second derivative at zero: \\(-2\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{3 x^{3}}{2} - x^{2} + x + 1\\)</p>",
+      "solution_html": "<p>Differentiate to obtain \\((2y+x)y\\prime+y=3\\). The next relation is \\((2y+x)y\\prime\\prime+2(y\\prime)^2+2y\\prime=0\\). Differentiate it to obtain \\((2y+x)y\\prime\\prime\\prime+(6y\\prime+3)y\\prime\\prime=0\\). The derivative values at zero are \\(1,1,-2,9\\). Divide by the corresponding factorials to obtain \\[P_3(x)=\\dfrac{3 x^{3}}{2} - x^{2} + x + 1.\\] The branch condition selects the positive square root locally.</p><p>First derivative at zero: \\(1\\)</p><p>Second derivative at zero: \\(-2\\)</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{3 x^{3}}{2} - x^{2} + x + 1\\)</p>",
+      "hint_html": "<p>Use the branch condition before evaluating derivatives, and retain the product-rule terms on the next differentiations.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "3*x^3/2 - x^2 + x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-P01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-V01",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "variant",
+      "prompt_html": "<p>The branch of \\(y^2+3 x y=x + 1\\) with y(0) = 1 is considered. Find its first two derivatives at zero and its cubic Maclaurin polynomial.</p>",
+      "answer_html": "<p>First derivative at zero: \\(-1\\)</p><p>Second derivative at zero: \\(2\\)</p><p>Cubic Maclaurin polynomial: \\(- \\dfrac{x^{3}}{2} + x^{2} - x + 1\\)</p>",
+      "solution_html": "<p>Differentiate to obtain \\((2y+3 x)y\\prime+3 y=1\\). The next relation is \\((2y+3 x)y\\prime\\prime+2(y\\prime)^2+6y\\prime=0\\). Differentiate it to obtain \\((2y+3 x)y\\prime\\prime\\prime+(6y\\prime+9)y\\prime\\prime=0\\). The derivative values at zero are \\(1,-1,2,-3\\). Divide by the corresponding factorials to obtain \\[P_3(x)=- \\dfrac{x^{3}}{2} + x^{2} - x + 1.\\] The branch condition selects the positive square root locally.</p><p>First derivative at zero: \\(-1\\)</p><p>Second derivative at zero: \\(2\\)</p><p>Cubic Maclaurin polynomial: \\(- \\dfrac{x^{3}}{2} + x^{2} - x + 1\\)</p>",
+      "hint_html": "<p>Use the branch condition before evaluating derivatives, and retain the product-rule terms on the next differentiations.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "first",
+          "label": "First derivative at zero",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "second",
+          "label": "Second derivative at zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "-x^3/2 + x^2 - x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Second derivative at zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-V01"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-P02",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "short",
+      "prompt_html": "<p>A curve has \\(x=\\sinh t\\), \\(y=\\cosh t+2 t\\). Eliminate t, then obtain its Maclaurin polynomial in x through degree three.</p>",
+      "answer_html": "<p>Cartesian expression for y: <p>\\(\\sqrt{x^{2} + 1} + 2 \\operatorname{asinh}{\\left(x \\right)}\\)</p></p><p>Cubic Maclaurin polynomial in x: \\(- \\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + 2 x + 1\\)</p>",
+      "solution_html": "<p>Invert \\(x=\\sinh t\\) to obtain \\(t=\\sinh^{-1}x\\). Since cosh(t) is positive, \\(\\cosh t=\\sqrt{1+x^2}\\). Therefore \\(y=\\sqrt{x^{2} + 1} + 2 \\operatorname{asinh}{\\left(x \\right)}\\). Use the binomial and inverse hyperbolic sine expansions to obtain \\[P_3(x)=- \\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + 2 x + 1.\\]</p><p>Cartesian expression for y: <p>\\(\\sqrt{x^{2} + 1} + 2 \\operatorname{asinh}{\\left(x \\right)}\\)</p></p><p>Cubic Maclaurin polynomial in x: \\(- \\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + 2 x + 1\\)</p>",
+      "hint_html": "<p>The identity determines cosh(t) with the positive square root on the whole real parameter range.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "cartesian",
+          "label": "Cartesian expression for y",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "<p>\\(\\sqrt{1 - x^{2}} + 2 \\operatorname{asinh}{\\left(x \\right)}\\)</p>",
+            "1": "<p>\\(\\sqrt{x^{2} + 1} + 2 \\operatorname{acosh}{\\left(x \\right)}\\)</p>",
+            "2": "<p>\\(\\sqrt{x^{2} + 1} + 2 \\operatorname{asinh}{\\left(x \\right)}\\)</p>"
+          }
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial in x",
+          "type": "polynomial",
+          "expected": "-x^3/3 + x^2/2 + 2*x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cartesian expression for y</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial in x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-P02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-V02",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "variant",
+      "prompt_html": "<p>A curve has \\(x=\\sinh t\\), \\(y=\\cosh t+3 t\\). Eliminate t, then obtain its Maclaurin polynomial in x through degree three.</p>",
+      "answer_html": "<p>Cartesian expression for y: <p>\\(\\sqrt{x^{2} + 1} + 3 \\operatorname{asinh}{\\left(x \\right)}\\)</p></p><p>Cubic Maclaurin polynomial in x: \\(- \\dfrac{x^{3}}{2} + \\dfrac{x^{2}}{2} + 3 x + 1\\)</p>",
+      "solution_html": "<p>Invert \\(x=\\sinh t\\) to obtain \\(t=\\sinh^{-1}x\\). Since cosh(t) is positive, \\(\\cosh t=\\sqrt{1+x^2}\\). Therefore \\(y=\\sqrt{x^{2} + 1} + 3 \\operatorname{asinh}{\\left(x \\right)}\\). Use the binomial and inverse hyperbolic sine expansions to obtain \\[P_3(x)=- \\dfrac{x^{3}}{2} + \\dfrac{x^{2}}{2} + 3 x + 1.\\]</p><p>Cartesian expression for y: <p>\\(\\sqrt{x^{2} + 1} + 3 \\operatorname{asinh}{\\left(x \\right)}\\)</p></p><p>Cubic Maclaurin polynomial in x: \\(- \\dfrac{x^{3}}{2} + \\dfrac{x^{2}}{2} + 3 x + 1\\)</p>",
+      "hint_html": "<p>The identity determines cosh(t) with the positive square root on the whole real parameter range.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "cartesian",
+          "label": "Cartesian expression for y",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "<p>\\(\\sqrt{1 - x^{2}} + 3 \\operatorname{asinh}{\\left(x \\right)}\\)</p>",
+            "1": "<p>\\(\\sqrt{x^{2} + 1} + 3 \\operatorname{acosh}{\\left(x \\right)}\\)</p>",
+            "2": "<p>\\(\\sqrt{x^{2} + 1} + 3 \\operatorname{asinh}{\\left(x \\right)}\\)</p>"
+          }
+        },
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial in x",
+          "type": "polynomial",
+          "expected": "-x^3/2 + x^2/2 + 3*x + 1",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cartesian expression for y</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial in x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-V02"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-P03",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "short",
+      "prompt_html": "<p>Expand \\(f(x)=e^{x}\\ln(x + 1)\\) through degree three. Hence find \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)-x}{x^2}\\).</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(\\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + x\\)</p><p>Exact limit: \\(\\dfrac{1}{2}\\)</p>",
+      "solution_html": "<p>Multiply the exponential and logarithmic expansions, retaining degrees at most three: \\[f(x)=\\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + x+\\cdots.\\] Subtract the linear term and divide by x squared. The constant remaining is the quadratic coefficient \\(\\dfrac{1}{2}\\), while the higher-degree terms tend to zero. Thus the limit is \\(\\dfrac{1}{2}\\).</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{x^{3}}{3} + \\dfrac{x^{2}}{2} + x\\)</p><p>Exact limit: \\(\\dfrac{1}{2}\\)</p>",
+      "hint_html": "<p>After subtraction and division, identify the surviving constant; a numerical substitution at zero would give an undefined quotient.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "x^3/3 + x^2/2 + x",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Exact limit",
+          "type": "number",
+          "expected": "1/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact limit</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-P03"
+    },
+    {
+      "id": "M4U-9231-DIFF-V2-L09-V03",
+      "family_uid": "M4U-9231-DIFF-V2-L09-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Expand \\(f(x)=e^{2 x}\\ln(x + 1)\\) through degree three. Hence find \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)-x}{x^2}\\).</p>",
+      "answer_html": "<p>Cubic Maclaurin polynomial: \\(\\dfrac{4 x^{3}}{3} + \\dfrac{3 x^{2}}{2} + x\\)</p><p>Exact limit: \\(\\dfrac{3}{2}\\)</p>",
+      "solution_html": "<p>Multiply the exponential and logarithmic expansions, retaining degrees at most three: \\[f(x)=\\dfrac{4 x^{3}}{3} + \\dfrac{3 x^{2}}{2} + x+\\cdots.\\] Subtract the linear term and divide by x squared. The constant remaining is the quadratic coefficient \\(\\dfrac{3}{2}\\), while the higher-degree terms tend to zero. Thus the limit is \\(\\dfrac{3}{2}\\).</p><p>Cubic Maclaurin polynomial: \\(\\dfrac{4 x^{3}}{3} + \\dfrac{3 x^{2}}{2} + x\\)</p><p>Exact limit: \\(\\dfrac{3}{2}\\)</p>",
+      "hint_html": "<p>After subtraction and division, identify the surviving constant; a numerical substitution at zero would give an undefined quotient.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Cubic Maclaurin polynomial",
+          "type": "polynomial",
+          "expected": "4*x^3/3 + 3*x^2/2 + x",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "limit",
+          "label": "Exact limit",
+          "type": "number",
+          "expected": "3/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Cubic Maclaurin polynomial</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact limit</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-DIFF-V2-L09-V03"
+    }
+  ],
+  "retiredQuestions": [
+    "M4U-9231-FDIFF-I11",
+    "M4U-9231-FDIFF-I12",
+    "M4U-9231-FDIFF-I21",
+    "M4U-9231-FDIFF-I22",
+    "M4U-9231-FDIFF-I31",
+    "M4U-9231-FDIFF-I32",
+    "M4U-9231-FDIFF-P11",
+    "M4U-9231-FDIFF-P12",
+    "M4U-9231-FDIFF-P21",
+    "M4U-9231-FDIFF-P22",
+    "M4U-9231-FDIFF-P31",
+    "M4U-9231-FDIFF-P32",
+    "M4U-9231-FDIFF-H11",
+    "M4U-9231-FDIFF-H12",
+    "M4U-9231-FDIFF-H21",
+    "M4U-9231-FDIFF-H22",
+    "M4U-9231-FDIFF-H31",
+    "M4U-9231-FDIFF-H32",
+    "M4U-9231-FDIFF-G11",
+    "M4U-9231-FDIFF-G12",
+    "M4U-9231-FDIFF-G21",
+    "M4U-9231-FDIFF-G22",
+    "M4U-9231-FDIFF-G31",
+    "M4U-9231-FDIFF-G32",
+    "M4U-9231-FDIFF-M11",
+    "M4U-9231-FDIFF-M12",
+    "M4U-9231-FDIFF-M21",
+    "M4U-9231-FDIFF-M22",
+    "M4U-9231-FDIFF-M31",
+    "M4U-9231-FDIFF-M32",
+    "M4U-9231-FDIFF-X11",
+    "M4U-9231-FDIFF-X12",
+    "M4U-9231-FDIFF-X21",
+    "M4U-9231-FDIFF-X22",
+    "M4U-9231-FDIFF-X31",
+    "M4U-9231-FDIFF-X32",
+    "M4U-9231-FDIFF-I41",
+    "M4U-9231-FDIFF-I42",
+    "M4U-9231-FDIFF-P41",
+    "M4U-9231-FDIFF-P42",
+    "M4U-9231-FDIFF-H41",
+    "M4U-9231-FDIFF-H42",
+    "M4U-9231-FDIFF-G41",
+    "M4U-9231-FDIFF-G42",
+    "M4U-9231-FDIFF-M41",
+    "M4U-9231-FDIFF-M42",
+    "M4U-9231-FDIFF-X41",
+    "M4U-9231-FDIFF-X42"
+  ]
+}

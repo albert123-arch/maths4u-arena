@@ -341,3 +341,7 @@ Local edition 1.1.0 over baseline 1.0.1: twelve full lessons, forty examples, 11
 ## 6 December 2026 — FP2 publication and mobile table follow-up
 
 Published the five owner editions at package version 1.1.0 after Linux CI and a fresh Arena backup. Reproduced and corrected the Hyperbolic comparison-table cell spacing at 375 px without reducing formula or text size; 1280 px presentation remains unchanged. Scope, exact dry-run counts and verification limits: fp2-owner-release-20261206.md. Private release evidence remains under .local/fp2-owner-release-20261206.
+
+## 2026-12-06 — FP2 Differentiation owner review
+
+Local package 1.1.0 over baseline 1.0.1: nine lessons, 29 examples, 85 source forms and 27+27 new teaching tasks. Guarded QA import creates 54, skips 77 authored questions, reversibly retires 48 teaching tasks and updates zero old questions. All 125 old records and 21 protected table hashes verified; replay writes nothing. All 37 selected tests, focused lint, TypeScript and the final Node 22 Webpack build/artifact audit pass. All 85 source forms, 54 API task flows, 18 desktop/mobile lesson runs, 20 served SVG hashes and nine one-page A4 sheets pass; notes also render without JavaScript. Commit: the local implementation commit containing this entry. No push/deploy. [Evidence](fp2-differentiation-owner-v1-20261206.md).

@@ -55,6 +55,8 @@ jobs:
         run: npx tsx --test tests/admin-overview-model.test.ts tests/task-reports-model.test.ts
       - name: Validate content package schema and complete-answer projections
         run: npx tsx --test tests/content-packages.test.ts tests/content-rational.test.ts tests/content-series.test.ts tests/content-matrices.test.ts tests/content-polar.test.ts tests/content-vectors.test.ts tests/content-induction.test.ts tests/content-stats-crv.test.ts tests/content-stats-inference.test.ts tests/content-stats-chi2.test.ts tests/content-stats-nonparam.test.ts tests/content-stats-pgf.test.ts tests/content-fp2-hyperbolic.test.ts tests/content-fp2-matrices2.test.ts tests/content-fp2-differentiation.test.ts tests/content-fp2-integration.test.ts tests/content-fp2-complex.test.ts tests/content-fp2-ode.test.ts tests/content-mechanics-projectiles.test.ts tests/content-mechanics-equilibrium.test.ts tests/content-mechanics-circular.test.ts tests/content-mechanics-hooke.test.ts tests/content-mechanics-variable.test.ts tests/content-mechanics-momentum.test.ts tests/exact-pi.test.ts tests/question-layout.test.ts tests/course-tree.test.ts tests/course-tree-chapter-revisions.test.ts tests/further-seo.test.ts
+      - name: Check owner-reviewed FP2 Differentiation and historical compatibility
+        run: npx tsx --test tests/differentiation-learning-v1.test.ts
       - name: Check owner-reviewed FP1 learning editions and exact answers
         run: npx tsx --test tests/roots-learning-v3.test.ts tests/rational-learning-v2.test.ts tests/rational-domain-revision.test.ts tests/summation-learning-v2.test.ts tests/matrices1-learning-v1.test.ts tests/polar-learning-v1.test.ts tests/vectors-learning-v1.test.ts tests/induction-learning-v2.test.ts tests/spatial-vector-answer.test.ts tests/exact-constant-answer.test.ts tests/matrix-answer.test.ts tests/rational-function-answer.test.ts
       - name: Check teacher self-service authoring boundaries
@@ -80,6 +82,8 @@ jobs:
           python3 scripts/content/verify-fp2-hyperbolic.py --report /tmp/arena-c5-fp2-hyperbolic-maths.json
           python3 scripts/content/verify-fp2-matrices2.py --report /tmp/arena-c5-fp2-matrices2-maths.json
           python3 scripts/content/verify-fp2-differentiation.py --report /tmp/arena-c5-fp2-differentiation-maths.json
+          python3 scripts/content/prepare-fp2-differentiation-v1.py
+          git diff --exit-code -- content/original/9231-fp2/differentiation-learning-v1.json content/original/9231-fp2/differentiation-study-v1.json content/original/9231-fp2/differentiation-learning-v1-verification.json
           python3 scripts/content/verify-fp2-integration.py --report /tmp/arena-c5-fp2-integration-maths.json
           python3 scripts/content/verify-fp2-complex.py --report /tmp/arena-c5-fp2-complex-maths.json
           python3 scripts/content/verify-fp2-ode.py --report /tmp/arena-c5-fp2-ode-maths.json

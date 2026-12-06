@@ -210,3 +210,7 @@ Confirmed scope gap: the baseline five-topic teaching edition is shorter than th
 ## 2026-12-06 — FP2 Differential Equations owner review
 
 FP2 Differential Equations owner edition implemented locally: twelve full lessons, forty worked examples, 114 source checks, 36+36 fresh tasks and twelve A4 sheets. Confirmed corrections: undefined reciprocal-tangent notation at the supplied pi/2 initial point, two lost product parentheses, three clipped SVG edge strokes and two narrow-screen formula-reference tables. All are fixed and verified. Preserve all 69 authored exams, five existing topic URLs, the private archive and progress. Production-build desktop/mobile, API, print and protected-data checks pass. No push/deploy. [Evidence](fp2-ode-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differentiation owner review
+
+Confirmed local gap: FP2 Differentiation still had six teaching lessons. Implemented the complete nine-lesson owner edition, retaining all 29 examples and 85 source checkpoints. Corrected five clipped SVG drawing viewports and matched every A4 illustration to its example. Preserve all 77 authored examination tasks, six existing URLs, the private archive and stored progress. [Evidence](fp2-differentiation-owner-v1-20261206.md).

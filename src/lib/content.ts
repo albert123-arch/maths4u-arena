@@ -142,7 +142,7 @@ export function renderContent(raw: string, anonymousImages = false) {
     allowedSchemes: [], allowProtocolRelative: false,
     transformTags: {
       img: (tagName, attribs) => {
-        if (/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1)\//.test(attribs.src ?? "")) {
+        if (/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1|differentiation-v1)\//.test(attribs.src ?? "")) {
           const width = Number(attribs.width), height = Number(attribs.height);
           if (width > 0 && width < 400 && height > 0) {
             const readableWidth = Math.min(400, Math.floor(600 * width / height));
@@ -169,7 +169,7 @@ export function renderContent(raw: string, anonymousImages = false) {
       !/^\/assets\/study\/(?:0580|0606)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/0862\/stage-[789]\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp1-rational-v2\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
-      !/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1)\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
+      !/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1|differentiation-v1)\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/(?:fp1-matrices1-v1|fp1-polar-v1|fp1-vectors-v1|fp1-induction-v2)\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       frame.attribs.src !== "/assets/study/9231/fp1_polar_sketches/independent-cardioid-sketch.svg" &&
       !/^\/assets\/original\/(quadratics\/(factorisation-roots|vertex-and-axis|square-sketch|restricted-domain|discriminant-root-cases|parabola-line-intersections|inequality-sign-interval|inequality-domain-overlap|simultaneous-matching-pairs|simultaneous-tangency-cases)|coordinate-geometry\/(segment|perpendicular|line-intercepts|circle|line-circle)|circular-measure\/(radian|arc-length|sector-area|segment|annular-sector|composite-boundary|overlapping-circles)|trigonometry\/(unit-circle|wave-graphs|tangent-graph|sine-solutions|identity-triangle|quadratic-levels|cosine-levels)|series\/(arithmetic-terms|geometric-terms|partial-sums|arithmetic-condition|geometric-condition|rebound-heights)|binomial-expansion\/(pascal-triangle|term-index|laurent-powers|coefficient-pairs|parameter-branches|approximation-error)|differentiation\/(secant-to-tangent|tangent-normal|stationary-sign-chart|stationary-inflection|related-rates|optimisation-interval)|integration\/(family-of-curves|initial-condition|signed-area|between-curves|disk-volume|accumulation)|s1-central-tendency\/(raw-centres|modal-density|weighted-means)|s1-variation\/(equal-centres|pooled-spread|percentiles)|s1-probability\/(sample-grid|venn-regions|mixture-tree)|s1-counting\/(block-orders|available-gaps|group-swap)|s1-distributions\/(probability-bars|sum-grid|stopping-positions)|s1-binomial-geometric\/(binomial-counts|first-success|stopped-tree)|s1-normal\/(normal-region|normal-quantile|continuity-strip)|s1-representation\/(histogram|cumulative|boxplot)|cross-topic-revision\/(restricted-inverse|shared-tangent|distance-squared|sector-segment|coefficient-ratio-tail|area-washers))\.svg$/.test(frame.attribs.src || ""),
