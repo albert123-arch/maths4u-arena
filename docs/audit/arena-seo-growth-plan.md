@@ -190,3 +190,8 @@ Differentiation retains the chapter URL and six original canonical lesson URLs, 
 ## 2026-12-06 — FS continuous-variable learning edition
 
 Five existing lesson routes remain and five coherent substantive lessons are added within the existing chapter URL. All ten local canonical/description checks pass; descriptions are at most 160 characters. A4 query views remain noindex. Existing archive exclusion is unchanged. No indexing submission or traffic claim is made. [Evidence](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-06 — FS inference learning edition
+
+Retain the existing chapter URL and six canonical lesson URLs; add six substantive sampling/hypothesis/pooling/inverse-interval/model-selection/mixed topics. Individual descriptions stay within 160 characters. The complete formula reference stays inside the mixed lesson as selectable KaTeX/HTML. Existing canonical and A4 noindex rules are reused; no archive, AI or query-state exposure is introduced. No production publication, indexing submission or analytics claim. [Verification status](fs-inference-owner-v1-20261206.md).

@@ -246,3 +246,8 @@ Owner Chapter03 MD/ZIP agree; all 38 source PDF pages reviewed. Retain 29 worked
 ## 2026-12-06 — 9231 CRV reviewed manuscript
 
 All 39 worked examples and 86 source exercises independently recalculated; all source text, solutions, probability gaps, exterior CDF branches, quantile order and simple multiple inverse branches retained. All 59 source PDF pages visually checked. Derived notation corrections are recorded without changing the owner's source. Formulae/steps are KaTeX, tables HTML and geometry native SVG. 30 Practice + 30 Review partners and ten matching one-page A4 sheets verified. See [review ledger](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-06 — 9231 Inferential statistics reviewed manuscript
+
+All 62 source PDF pages rendered/visually reviewed; complete manuscript and solution appendix checked. All 42 worked examples (38 numerical, four reasoning), 102 exercises (83 numerical, 19 conceptual), twelve checkpoints and 72 fresh tasks retained. Independent numerical fixtures and explicit reasoning-review entries distinguish mathematical checks from answer-key replay. Pooled, paired, known-variance/large-sample normal models and intervals follow Cambridge 9231 section 4.2/MF19. SME resources serve as clarity benchmarks only; AP unpooled/conservative-df rules are not imported. Corrected interval half-width and explicit trailing zeroes only in derived content. Formulae/steps are KaTeX, tables HTML, geometry native SVG. [Source hashes and ledger](fs-inference-owner-v1-20261206.md).

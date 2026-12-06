@@ -349,3 +349,8 @@ Local package 1.1.0 over baseline 1.0.1: nine lessons, 29 examples, 85 source fo
 ## 2026-12-06 — FS Continuous random variables owner review
 
 Local 1.1.0 over corrected 1.0.2: ten lessons, 39 examples, 96 source forms and 30+30 new training tasks. QA: 60 creates, 38 authored skips, 40 reversible teaching retirements and zero old-task updates; all 78 old records and 21 protected table hashes verified. 58 selected tests, lint, types, Webpack build, 60 API flows, 20 desktop/mobile lesson runs, 46 served SVG hashes and ten one-page A4 outputs pass. Exact log products/ratios and exact constants in explicitly approximate fields are supported without relaxing exact-only fields. No push/deploy. [Full report](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-06 — FS Inferential statistics owner review
+
+Local 1.1.0 over baseline 1.0.0: twelve full lessons, 42 examples, 114 source forms, 36 Practice and 36 fresh Review tasks. Guarded loopback QA import creates 72, skips 67 authored questions, reversibly retires 48 teaching identities and updates zero old tasks. All 115 old import/task/version records and 21 protected table hashes preserved; replay writes nothing. Three inset-tail omissions fixed without changing CRV's committed generated output. Selected 63 tests, lint, types, full build/artifact audit, 72 API flows, 24 desktop/mobile lesson runs, all 34 served SVG hashes and twelve one-page A4 outputs pass. Final preview reflects the A4/prompt-only refinements; all question keys are unchanged. Outcomes recorded in the [full report](fs-inference-owner-v1-20261206.md). Commit: containing local implementation commit. No push/deploy.

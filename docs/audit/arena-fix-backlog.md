@@ -239,3 +239,8 @@ DONE locally — FP2 Differentiation owner edition: nine full lessons, complete 
 - Owner content update: all 10 supplied lessons, 96 source forms, 30+30 fresh practice tasks and 10 A4 sheets implemented and verified at 1280/375 px.
 - Preservation: 38 authored exams unchanged; only 40 teaching tasks reversibly retired, with old versions/progress retained.
 - Publication is outside this local stage. Evidence and reproducible checks: [FS-CRV report](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-06 — FS-INF owner update (complete locally)
+
+Implemented locally: /courses/maths4u-9231-statistics/chapters/inferential-statistics. Full twelve-lesson manuscript, meaningful staged checks, complete written solutions and twelve A4 sheets replace only the former teaching edition. Source-box tail omission fixed and regression-tested. Explicit three-significant-figure and MF19-table precision policies preserve separate method/decision checks. All 67 authored exams unchanged; only 48 training identities retire reversibly. All source checks, 24 desktop/mobile runs, 72 API flows, twelve one-page A4 sheets and preservation verification pass: [FS-INF report](fs-inference-owner-v1-20261206.md). No push/deploy.

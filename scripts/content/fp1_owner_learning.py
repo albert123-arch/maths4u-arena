@@ -180,11 +180,16 @@ def build(config):
    head,raw=seg[1],seg[2].strip();im=re.fullmatch(r'__INSET(\d+)__',head)
    if im:
     tone,name,body=fences[int(im[1])]
-    if name=='Stop and Think':stop=checkpoint(n,'stop',body,config['stops'][n],lesson['stopSolution'],'Stop and Think');continue
+    if name=='Stop and Think':
+     stop=checkpoint(n,'stop',body,config['stops'][n],lesson['stopSolution'],'Stop and Think')
+     if config.get('preserveInsetTail')and raw:blocks.append(dict(kind='text',html=convert(raw)))
+     continue
     kind='mistake'if 'mistake'in name.lower()else'tip'if 'Exam tip'in name else'key'
     if kind=='mistake':mistakes.append(re.sub(r'\$[^$]+\$','the stated expression',body))
     if kind=='tip':tip=convert(body)
     blocks.append(dict(kind=kind,html=convert(body)))
+    # A source box may be followed by ordinary prose or a graph before the next heading.
+    if config.get('preserveInsetTail')and raw:blocks.append(dict(kind='text',html=convert(raw)))
    elif head.startswith('Worked Example'):
     label,etitle=head.split(':',1);q,steps=config.get('workedParser',worked)(raw);assert steps,(n,head)
     examples.append(dict(title=label.replace('Worked Example ','')+' · '+etitle.strip(),question=convert(q),solution=[convert(s)for s in steps]));blocks.append(dict(kind='example',index=len(examples)-1))

@@ -218,3 +218,8 @@ Confirmed local gap: FP2 Differentiation still had six teaching lessons. Impleme
 ## 2026-12-06 — FS continuous variables owner edition
 
 Implemented the supplied full 10-lesson edition locally. Confirmed defects fixed: exact nonlinear log keys previously failed, three-significant-figure display 1.3 lacked the final zero, and one integrand needed grouping. All 38 authored exams, historical CDF corrections, private archive and progress retained. See [scope and evidence](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-06 — FS Inferential statistics owner edition
+
+Complete twelve-lesson owner edition implemented locally. Confirmed medium-impact converter defect: ordinary prose and graphs after MF19 inset boxes were lost; an opt-in fix preserves all three affected tails and leaves the committed CRV output identical. All 42 examples, 114 source forms, 36+36 new Practice/Review tasks and 34 native SVG diagrams retained. Preserved all 67 authored examination tasks, old editions, private archive and progress. Final verification tracked in the [chapter report](fs-inference-owner-v1-20261206.md). Commit: containing local implementation commit.
