@@ -86,6 +86,11 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
   if (f.type === "approximate") return { en: "Round as requested in the label, or enter your calculator value. Decimal or fraction input is accepted.", ru: "Округлите как указано в подписи или введите значение калькулятора. Можно ввести десятичное число или дробь.", placeholder: "0.6827" };
   if (f.type === "choice") return { en: "Choose one option. Explain your reasoning on paper.", ru: "Выберите один вариант. Объясните рассуждение на бумаге.", placeholder: "" };
   if (f.type === "integers") return { en: "List every integer in braces, for example {1, 2, 3}; use empty if there are none.", ru: "Перечислите все целые числа в фигурных скобках, например {1, 2, 3}; если их нет, введите empty.", placeholder: "{1, 2, 3}" };
+  if (f.type === "pairs" && f.complex) return {
+    en: "Give a Cartesian complex value, for example 2 + 3i or (sqrt(3) + i)/4. Separate all roots with semicolons. Use exact values.",
+    ru: "Введите комплексное число, например 2 + 3i или (sqrt(3) + i)/4. Все корни разделяйте точкой с запятой. Нужны точные значения.",
+    placeholder: "2 + 3i",
+  };
   if (f.type === "pairs" && f.vectorComponents) return {
     en: "Enter the horizontal and vertical components in order, or use i and j.",
     ru: "Введите горизонтальную и вертикальную компоненты по порядку или используйте i и j.",

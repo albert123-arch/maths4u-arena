@@ -357,6 +357,28 @@ function pairsKey(raw: string, dimension = 2, coordinates = false) {
   });
   return JSON.stringify([...new Set(pairs)].sort());
 }
+/** Cartesian complex values opt in per immutable field; coordinate checks stay unchanged. */
+function complexKey(raw: string) {
+  if (raw.length > 400) return fail();
+  const input = raw.trim().replace(/^\{([\s\S]*)\}$/, "$1").replace(/\b(?:or|and)\b/gi, ";").replace(/(?:\+\/-|\\pm)/g, "±");
+  // Retain the earlier ordered (real, imaginary) input as an equivalent form.
+  try { return pairsKey(input); } catch { /* A Cartesian expression is parsed below. */ }
+  const values = split(input, ";").flatMap(part => split(part, ",")).flatMap(part => {
+    part = part.trim().replace(/^[a-z](?:_?\d+)?\s*=\s*/i, "");
+    if ((part.match(/±/g)?.length ?? 0) > 1) return fail();
+    return part.includes("±") ? [part.replace("±", "+"), part.replace("±", "-")] : [part];
+  });
+  const valuesKey = values.map(value => {
+    const components: Poly[] = [new Map(), new Map()];
+    for (const [degree, coefficient] of poly(value, ["i"])) {
+      const power = degree % 7, axis = power % 2, sign = power % 4 >= 2 ? -BigInt(1) : BigInt(1);
+      components[axis] = padd(components[axis], new Map([[degree - power, coefficient]]), sign);
+    }
+    return components.map(p => JSON.stringify([...p].sort(([a],[b]) => a-b).map(([degree, terms]) => [degree, [...terms].sort(([a],[b]) => a-b).map(([d,[n,q]]) => [d,n.toString(),q.toString()])]))).join("|");
+  });
+  return JSON.stringify([...new Set(valuesKey)].sort());
+}
+
 function poly(raw: string, variables: string[] = []): Poly { return new Map(polynomialKey(raw, variables).map(([power,terms])=>[power,new Map(terms.map(([d,n,q])=>[d,rat(BigInt(n),BigInt(q))]))])); }
 function same(a: Poly,b: Poly) { return padd(a,b,-BigInt(1)).size === 0; }
 function proportional(a: Poly,b: Poly) {
@@ -365,7 +387,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -700,7 +722,13 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
       : input;
     return answerSetKey(field, values, prompt) === answerSetKey(field, expected, prompt);
   }
-  if (field.type === "pairs") return pairsKey(input, field.dimension, isCoordinateField(field)) === pairsKey(expected, field.dimension);
+  if (field.type === "pairs") {
+    if (field.complex) {
+      if (field.dimension !== 2 || field.variables?.length || field.form) return fail();
+      return complexKey(input) === complexKey(expected);
+    }
+    return pairsKey(input, field.dimension, isCoordinateField(field)) === pairsKey(expected, field.dimension);
+  }
   if (field.type === "equation") {
     const variables = field.variables ?? [];
     if (!proportional(equation(input, variables), equation(expected, variables))) return false;

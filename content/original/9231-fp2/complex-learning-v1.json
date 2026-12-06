@@ -1,0 +1,3333 @@
+{
+  "version": "1.1.0",
+  "preserveRetiredProgress": true,
+  "sourceMarkdownSha256": "7b16d3a27a9ff985920727d0ffb100fdef1a6fe370ea1e99ef04a13305aa9768",
+  "lessons": [
+    {
+      "key": "powers",
+      "id": "fp2_complex_powers",
+      "title": "De Moivre's theorem",
+      "summary": "Use de Moivre’s theorem for integer powers, reciprocals and geometric rotations, with proof and exact checks for Cambridge 9231 FP2.",
+      "objective": "Explain the geometry of multiplication and division; prove the theorem; evaluate positive and negative integer powers.",
+      "before": "<p>Recall 9709 P3 Cartesian and exponential forms, conjugates and modulus; review binomial expansion and geometric sums.</p>",
+      "ideas": "<p>Recall from 9709 Pure Mathematics 3: \\(i^2=-1\\), conjugates, the modulus and argument of \\(a+ib\\), rectangular and modulus-argument forms, and multiplication and division of complex numbers. Recall the binomial theorem, geometric series and compound-angle formulae from 9709. All angles are in radians unless stated otherwise. Use exact answers unless an accuracy is specified. The principal argument is taken in \\((-\\pi,\\pi]\\); equivalent arguments differing by \\(2\\pi\\) describe the same point.</p><p>Write \\(z=a+ib=R(\\cos\\theta+i\\sin\\theta)=Re^{i\\theta}\\), where \\(R=|z|=\\sqrt{a^2+b^2}\\) and \\(\\theta\\) is an argument. The exponential notation means \\(e^{i\\theta}=\\cos\\theta+i\\sin\\theta\\). Use the correct quadrant when recovering the argument. The argument of zero is undefined.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Operation</th><th scope=\"col\">Modulus</th><th scope=\"col\">Argument (modulo \\(2\\pi\\))</th></tr></thead><tbody><tr><td>\\(z_1z_2\\)</td><td>\\(R_1R_2\\)</td><td>\\(\\theta_1+\\theta_2\\)</td></tr><tr><td>\\(\\frac{z_1}{z_2}\\), \\(z_2\\ne0\\)</td><td>\\(\\frac{R_1}{R_2}\\)</td><td>\\(\\theta_1-\\theta_2\\)</td></tr><tr><td>\\(\\overline z\\)</td><td>\\(R\\)</td><td>\\(-\\theta\\)</td></tr><tr><td>\\(\\frac1z\\), \\(z\\ne0\\)</td><td>\\(\\frac1R\\)</td><td>\\(-\\theta\\)</td></tr></tbody></table></div><p>The product rule follows by multiplying the brackets and using the addition identities. Multiplication by a fixed complex number therefore combines an enlargement centred at the origin with a rotation. Division reverses this effect.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/multiply.svg\" width=\"242\" height=\"234\" alt=\"Multiplying by a unit complex number rotates a vector without changing its modulus.\"><figcaption><p>Multiplying by a unit complex number rotates a vector without changing its modulus.</p></figcaption></figure><p>For integer \\(n\\), \\[[R(\\cos\\theta+i\\sin\\theta)]^n=R^n(\\cos n\\theta+i\\sin n\\theta).\\] For negative \\(n\\), require \\(R>0\\). For \\(n=0\\) and \\(z\\ne0\\), the result is 1.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/power8.svg\" width=\"294\" height=\"234\" alt=\"The argument of the eighth power is equivalent to -23. The modulus changes from 2 to 256; the directions here are normalised.\"><figcaption><p>The argument of the eighth power is equivalent to \\(-\\tfrac{2\\pi}{3}\\). The modulus changes from 2 to 256; the directions here are normalised.</p></figcaption></figure>",
+      "method": "<p>Find modulus and an argument with the correct quadrant. Raise the modulus and multiply the argument. Reduce the angle only after the power. Convert to the requested form and show every proof step.</p>",
+      "mistakes": [
+        "\nThe principal argument of the stated expression is not always the stated expression as a literal real number. Reduce it modulo the stated expression if the question asks for the principal argument. Do not apply the integer-power rule to fractional powers without finding all branches.\n",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.1.1 · Prove the result for positive integers",
+          "question": "<p>Prove de Moivre's theorem for all positive integers \\(n\\) by mathematical induction.</p>",
+          "solution": "<p>Let \\(P_n\\) be \\((\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta\\).</p><p><strong>Base case.</strong> For \\(n=1\\), both sides are \\(\\cos\\theta+i\\sin\\theta\\).</p><p><strong>Hypothesis.</strong> Assume \\(P_k\\) for an arbitrary positive integer \\(k\\). Then</p><p>\\[\\begin{aligned}\n(\\cos\\theta+i\\sin\\theta)^{k+1}\n&=(\\cos k\\theta+i\\sin k\\theta)(\\cos\\theta+i\\sin\\theta)\\\\\n&=\\cos k\\theta\\cos\\theta-\\sin k\\theta\\sin\\theta\\\\\n&\\quad+i(\\sin k\\theta\\cos\\theta+\\cos k\\theta\\sin\\theta)\\\\\n&=\\cos((k+1)\\theta)+i\\sin((k+1)\\theta).\n\\end{aligned}\\]</p><p>Thus \\(P_k\\Rightarrow P_{k+1}\\). By induction, \\(P_n\\) holds for every positive integer \\(n\\). For negative powers, take the reciprocal: \\((e^{i\\theta})^{-m}=e^{-im\\theta}\\) for positive integer \\(m\\). Multiplying by the real modulus factor gives the full theorem.</p>",
+          "verification": "CPX-V2-L01-E1"
+        },
+        {
+          "title": "5.1.2 · Choose modulus-argument form first",
+          "question": "<p>Find \\((1-\\sqrt3 i)^8\\) in Cartesian form, giving an exact answer.</p>",
+          "solution": "<p>The number lies in quadrant IV: \\(1-\\sqrt3 i=2e^{-\\tfrac{i\\pi}{3}}\\). Hence \\[(1-\\sqrt3 i)^8=256e^{-\\tfrac{8i\\pi}{3}}=256e^{-\\tfrac{2i\\pi}{3}}.\\] Thus \\(\\boxed{-128-128\\sqrt3 i}\\). Reducing the argument before evaluating the trigonometric functions avoids unnecessary arithmetic.</p>",
+          "verification": "CPX-V2-L01-E2"
+        },
+        {
+          "title": "5.1.3 · Negative powers and a quotient",
+          "question": "<p>Let \\(u=2e^{\\tfrac{i\\pi}{6}}\\) and \\(v=4e^{-\\tfrac{i\\pi}{3}}\\). Express \\(\\frac{u^{-3}}{v^2}\\) in the form \\(a+ib\\).</p>",
+          "solution": "<p>Use the power and quotient rules separately. \\[\\frac{u^{-3}}{v^2}=\\frac{2^{-3}}{4^2}e^{i(-\\tfrac{3\\pi}{6}+\\tfrac{2\\pi}{3})}=\\frac1{128}e^{\\tfrac{i\\pi}{6}}.\\] Therefore \\(\\boxed{\\frac{\\sqrt3+i}{256}}\\). The small modulus is consistent with taking a reciprocal power and dividing by a number of modulus 16.</p>",
+          "verification": "CPX-V2-L01-E3"
+        }
+      ]
+    },
+    {
+      "key": "roots",
+      "id": "fp2_complex_roots",
+      "title": "Complex roots and rational powers",
+      "summary": "Find every complex root and rational power, including negative exponents and translated root polygons, for Cambridge 9231 FP2.",
+      "objective": "Find all roots of a non-zero complex number, including positive and negative rational powers; interpret their spacing and arguments.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>If \\(z^q=W=Re^{i\\alpha}\\) with \\(R>0\\) and positive integer \\(q\\), write \\(z=\\rho e^{i\\phi}\\). Equality of complex numbers gives \\(\\rho^q=R\\) and \\(q\\phi=\\alpha+2k\\pi\\). Hence \\[\\boxed{z_k=R^{\\frac1q}e^{i\\frac{\\alpha+2k\\pi}{q}},\\quad k=0,1,\\ldots,q-1.}\\] These are \\(q\\) distinct roots on a circle of radius \\(R^{\\frac1q}\\), with successive arguments differing by \\(\\frac{2\\pi}{q}\\). The case \\(W=0\\) gives just the root 0 (multiplicity \\(q\\)).</p><p>To find all values of \\(W^{\\frac pq}\\), take \\(p,q\\) coprime, \\(q>0\\), and solve \\(z^q=W^p\\); equivalently raise each \\(q\\)th root of \\(W\\) to the integer power \\(p\\). For \\(p<0\\) require \\(W\\ne0\\); for \\(W=0\\) and \\(p>0\\) the only value is 0. The expression denotes all possible values here unless the question specifies a principal value. A single principal value uses the specified principal argument of \\(W\\) in the exponent. Reducing the fraction avoids duplicate values. This is an algebraic treatment; complex logarithm theory is not required.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/root_spacing.svg\" width=\"242\" height=\"234\" alt=\"Each fifth root is separated from the next by 25. The argument of the first root is one fifth of the original argument.\"><figcaption><p>Each fifth root is separated from the next by \\(\\tfrac{2\\pi}{5}\\). The argument of the first root is one fifth of the original argument.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/four_negative.svg\" width=\"239\" height=\"231\" alt=\"The four roots of -81 form a square of circumradius 3.\"><figcaption><p>The four roots of \\(-81\\) form a square of circumradius 3.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/negative_rational.svg\" width=\"259\" height=\"231\" alt=\"The four values have small modulus 18 but the same angular spacing as fourth roots of a negative real number.\"><figcaption><p>The four values have small modulus \\(\\frac18\\) but the same angular spacing as fourth roots of a negative real number.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/translated_triangle.svg\" width=\"248\" height=\"240\" alt=\"The roots are translated from a triangle centred at the origin to one centred at 2-i.\"><figcaption><p>The roots are translated from a triangle centred at the origin to one centred at \\(2-i\\).</p></figcaption></figure>",
+      "method": "<p>Reduce a rational exponent first. Form the polynomial equation, use all arguments and list distinct roots. Check the requested branch convention, then interpret the root polygon.</p>",
+      "mistakes": [
+        "Reduce the rational exponent to lowest terms before counting roots of a nonzero complex value.",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.2.1 · List all roots and reduce arguments",
+          "question": "<p>Solve \\(z^4=-81\\), giving the solutions in exponential and Cartesian form.</p>",
+          "solution": "<p>\\(-81=81e^{i(\\pi+2k\\pi)}\\), hence \\(z=3e^{i(\\frac\\pi4+\\frac{k\\pi}2)}\\) for \\(k=0,1,2,3\\). The principal arguments are \\(\\frac\\pi4,\\frac{3\\pi}4,-\\frac{3\\pi}4,-\\frac\\pi4\\).</p><p>The Cartesian forms are \\(\\frac{3\\sqrt2}{2}(1+i)\\), \\(\\frac{3\\sqrt2}{2}(-1+i)\\), \\(\\frac{3\\sqrt2}{2}(-1-i)\\) and \\(\\frac{3\\sqrt2}{2}(1-i)\\). Every root has modulus 3 and their fourth powers have argument \\(\\pi\\) modulo \\(2\\pi\\).</p>",
+          "verification": "CPX-V2-L02-E1"
+        },
+        {
+          "title": "5.2.2 · A positive rational power",
+          "question": "<p>Find all values of \\((8i)^{\\frac23}\\) in Cartesian form.</p>",
+          "solution": "<p>Let \\(w=(8i)^{\\frac23}\\). Then \\(w^3=(8i)^2=-64\\). Thus \\[w=4e^{i\\frac{\\pi+2k\\pi}{3}},\\qquad k=0,1,2.\\] The three arguments are \\(\\frac\\pi3,\\pi,\\frac{5\\pi}3\\). Hence \\(\\boxed{2+2\\sqrt3 i,\\ -4,\\ 2-2\\sqrt3 i}\\). In this calculation the principal fractional-power value (using \\(\\arg(8i)=\\frac\\pi2\\)) is the first one.</p>",
+          "verification": "CPX-V2-L02-E2"
+        },
+        {
+          "title": "5.2.3 · A negative rational power",
+          "question": "<p>Find all values of \\((16e^{\\tfrac{i\\pi}{3}})^{-\\frac34}\\). State the common modulus and angular separation.</p>",
+          "solution": "<p>Let \\(w\\) denote a value. Then \\(w^4=16^{-3}e^{-i\\pi}=-\\frac1{4096}\\). Therefore \\[\\boxed{w=\\frac18 e^{i(-\\frac\\pi4+\\frac{k\\pi}2)},\\quad k=0,1,2,3.}\\] The modulus is \\(\\frac18\\) and successive roots are separated by \\(\\frac\\pi2\\). Notice that the negative exponent affects both the modulus and angle.</p>",
+          "verification": "CPX-V2-L02-E3"
+        }
+      ]
+    },
+    {
+      "key": "angles",
+      "id": "fp2_complex_angles",
+      "title": "Multiple-angle identities",
+      "summary": "Derive multiple-angle identities by complex binomial expansion, with exact coefficients and denominator restrictions for 9231 FP2.",
+      "objective": "Expand the correct complex power, compare real and imaginary parts, and express multiple-angle ratios using the fundamental angle.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>Let \\(c=\\cos\\theta\\), \\(s=\\sin\\theta\\) and \\(z=c+is\\). By de Moivre, \\(z^n=\\cos n\\theta+i\\sin n\\theta\\). Expand \\((c+is)^n\\) using the binomial theorem. The powers of \\(i\\) repeat: \\(1,i,-1,-i,1,\\ldots\\). The even-indexed terms are real, the odd-indexed terms imaginary. Comparing the two components gives identities for \\(\\cos n\\theta\\) and \\(\\sin n\\theta\\).</p><p>Use \\(s^2=1-c^2\\) for expressions in cosine alone, or \\(c^2=1-s^2\\) for sine alone. If the parity of the angle requires a remaining factor of \\(c\\) or \\(s\\), keep that factor rather than replacing it with an unjustified square root. For tangent divide imaginary by real and then divide numerator and denominator by \\(c^n\\) where \\(c\\ne0\\). For cotangent reverse this ratio and divide by \\(s^n\\). Work on the common domain where the displayed ratios exist.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Binomial term</th><th scope=\"col\">Contribution</th></tr></thead><tbody><tr><td>\\(c^4\\)</td><td>real: \\(c^4\\)</td></tr><tr><td>\\(4c^3is\\)</td><td>imaginary coefficient: \\(4c^3s\\)</td></tr><tr><td>\\(6c^2i^2s^2\\)</td><td>real: \\(-6c^2s^2\\)</td></tr><tr><td>\\(4ci^3s^3\\)</td><td>imaginary coefficient: \\(-4cs^3\\)</td></tr><tr><td>\\(i^4s^4\\)</td><td>real: \\(s^4\\)</td></tr></tbody></table></div><p>Thus \\(\\cos4\\theta=c^4-6c^2s^2+s^4\\) and \\(\\sin4\\theta=4c^3s-4cs^3\\).</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/sin5_poly.svg\" width=\"462\" height=\"198\" alt=\"The polynomial expression in  agrees with 5 across the whole interval.\"><figcaption><p>The polynomial expression in \\(\\sin\\theta\\) agrees with \\(\\sin5\\theta\\) across the whole interval.</p></figcaption></figure>",
+      "method": "<p>Expand the complex power with its binomial coefficients and i signs. Take the correct component, eliminate the unwanted squared ratio and state all denominator restrictions.</p>",
+      "mistakes": [
+        "\nThe imaginary part of the stated expression is the real number the stated expression, not the stated expression. When comparing imaginary parts, drop the common factor the stated expression. Keep the alternating signs from the stated expression.\n",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.3.1 · Compare both components",
+          "question": "<p>Use de Moivre's theorem to express \\(\\cos4\\theta\\) in powers of \\(\\cos\\theta\\) and \\(\\sin4\\theta\\) as a product involving \\(\\sin\\theta\\) and \\(\\cos\\theta\\).</p>",
+          "solution": "<p>\\[\\begin{aligned}\n\\cos4\\theta+i\\sin4\\theta&=(c+is)^4\\\\\n&=c^4+4ic^3s-6c^2s^2-4ics^3+s^4.\n\\end{aligned}\\] Comparing real parts and using \\(s^2=1-c^2\\), \\[c^4-6c^2(1-c^2)+(1-c^2)^2=8c^4-8c^2+1.\\] Comparing imaginary parts gives \\(4c^3s-4cs^3=4cs(c^2-s^2)\\). Thus \\[\\boxed{\\cos4\\theta=8\\cos^4\\theta-8\\cos^2\\theta+1},\\] \\[\\boxed{\\sin4\\theta=4\\sin\\theta\\cos\\theta(1-2\\sin^2\\theta)}.\\] Check at \\(\\theta=0\\): real part 1, imaginary part 0.</p>",
+          "verification": "CPX-V2-L03-E1"
+        },
+        {
+          "title": "5.3.2 · A high odd power",
+          "question": "<p>Find \\(\\sin5\\theta\\) as a polynomial in \\(\\sin\\theta\\).</p>",
+          "solution": "<p>\\[\\begin{aligned}\n(c+is)^5={}&c^5+5ic^4s-10c^3s^2\\\\\n&-10ic^2s^3+5cs^4+is^5.\n\\end{aligned}\\] The imaginary coefficient is \\(5c^4s-10c^2s^3+s^5\\). Replace every even power of \\(c\\): \\[5(1-s^2)^2s-10(1-s^2)s^3+s^5=5s-20s^3+16s^5.\\] Hence \\(\\boxed{\\sin5\\theta=16\\sin^5\\theta-20\\sin^3\\theta+5\\sin\\theta}\\). This is not an expression for \\(\\sin^5\\theta\\) in terms of multiple angles; Lesson 5.5 treats that reverse task.</p>",
+          "verification": "CPX-V2-L03-E2"
+        },
+        {
+          "title": "5.3.3 · Derive a tangent identity",
+          "question": "<p>Show that, where both sides are defined, \\[\\tan3\\theta=\\frac{3t-t^3}{1-3t^2},\\qquad t=\\tan\\theta.\\]</p>",
+          "solution": "<p>\\[(c+is)^3=c^3-3cs^2+i(3c^2s-s^3).\\] The real part is \\(\\cos3\\theta\\) and the imaginary coefficient is \\(\\sin3\\theta\\). Therefore \\[\\tan3\\theta=\\frac{3c^2s-s^3}{c^3-3cs^2}.\\] Divide both numerator and denominator by \\(c^3\\), obtaining the stated result. Here \\(c\\ne0\\) and \\(1-3t^2\\ne0\\), the latter condition ensuring \\(\\cos3\\theta\\ne0\\).</p>",
+          "verification": "CPX-V2-L03-E3"
+        }
+      ]
+    },
+    {
+      "key": "polynomials",
+      "id": "fp2_complex_polynomials",
+      "title": "Solving polynomial equations",
+      "summary": "Solve polynomial equations through one-to-one trigonometric substitutions, counting every root and checking restrictions for 9231 FP2.",
+      "objective": "Use a multiple-angle identity in reverse, track domains and all distinct solutions, and deduce exact values from polynomial roots.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>A polynomial built from a multiple-angle identity can be solved by a trigonometric substitution. The variable is often \\(\\sin\\theta\\), \\(\\cos\\theta\\), \\(\\tan\\theta\\), \\(\\cot\\theta\\), \\(\\sec\\theta\\) or \\(\\operatorname{cosec}\\theta\\). First identify the identity and rearrange the equation. Then choose an angle interval on which the substitution represents each allowed real input once.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Substitution</th><th scope=\"col\">Convenient interval</th><th scope=\"col\">Real values represented</th></tr></thead><tbody><tr><td>\\(x=\\cos\\theta\\)</td><td>\\(0\\le\\theta\\le\\pi\\)</td><td>\\(-1\\le x\\le1\\)</td></tr><tr><td>\\(x=\\sin\\theta\\)</td><td>\\(-\\frac\\pi2\\le\\theta\\le\\frac\\pi2\\)</td><td>\\(-1\\le x\\le1\\)</td></tr><tr><td>\\(x=\\tan\\theta\\)</td><td>\\(-\\frac\\pi2<\\theta<\\frac\\pi2\\)</td><td>all real \\(x\\)</td></tr><tr><td>\\(x=\\cot\\theta\\)</td><td>\\(0<\\theta<\\pi\\)</td><td>all real \\(x\\)</td></tr><tr><td>\\(x=\\sec\\theta\\)</td><td>\\([0,\\pi]\\setminus\\{\\frac\\pi2\\}\\)</td><td>\\(|x|\\ge1\\)</td></tr></tbody></table></div><p>If the substitution does not represent all real numbers, establish that all roots required by the question are found, for example by obtaining as many distinct roots as the polynomial degree. Never divide by an expression that could be zero without checking that case. In particular, if a rational identity is used, verify that its denominator is not zero for the roots you list.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/tan_domain.svg\" width=\"464\" height=\"200\" alt=\"On its principal open interval, tangent represents each real input once.\"><figcaption><p>On its principal open interval, tangent represents each real input once.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/tan3_solutions.svg\" width=\"464\" height=\"200\" alt=\"Three intersections with the level 1 on the one-to-one interval for x=. Dashed lines are asymptotes of 3.\"><figcaption><p>Three intersections with the level 1 on the one-to-one interval for \\(x=\\tan\\theta\\). Dashed lines are asymptotes of \\(\\tan3\\theta\\).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/cos5_roots.svg\" width=\"481\" height=\"195\" alt=\"Five zeros of 5 on [0,]. The middle one gives the factor c, not the quartic.\"><figcaption><p>Five zeros of \\(\\cos5\\theta\\) on \\([0,\\pi]\\). The middle one gives the factor \\(c\\), not the quartic.</p></figcaption></figure>",
+      "method": "<p>Recognise a multiple-angle polynomial. Choose a one-to-one trigonometric branch, solve every allowed angle and check excluded denominators. Use the degree to prove completeness.</p>",
+      "mistakes": [
+        "Trace which factor vanished before transferring an angle to the target polynomial.",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.4.1 · Recognise the triple-angle equation",
+          "question": "<p>By considering \\(\\tan3\\theta\\), find all roots of \\(x^3-3x^2-3x+1=0\\) in exact trigonometric form.</p>",
+          "solution": "<p>The equation is equivalent to \\(3x-x^3=1-3x^2\\). If \\(1-3x^2=0\\), the left side equals \\(\\frac83x\\ne0\\), so no root is lost by division. Let \\(x=\\tan\\theta\\) with \\(-\\frac\\pi2<\\theta<\\frac\\pi2\\). Lesson 5.3 gives \\[\\frac{3x-x^3}{1-3x^2}=1\\quad\\Longrightarrow\\quad\\tan3\\theta=1.\\] Thus \\(3\\theta=\\frac\\pi4+k\\pi\\), so \\(\\theta=\\frac\\pi{12}+\\frac{k\\pi}3\\). In the stated interval the three angles are \\(-\\frac\\pi4,\\frac\\pi{12},\\frac{5\\pi}{12}\\).</p><p>The roots are \\(\\boxed{-1,\\ \\tan\\frac\\pi{12},\\ \\tan\\frac{5\\pi}{12}}\\). The three values are distinct; a cubic can have no more. Using the subtraction and addition formulae they are \\(-1,2-\\sqrt3,2+\\sqrt3\\).</p>",
+          "verification": "CPX-V2-L04-E1"
+        },
+        {
+          "title": "5.4.2 · A polynomial built from an odd multiple angle",
+          "question": "<p>Use \\(\\cos5\\theta\\) to find the four roots of \\(16x^4-20x^2+5=0\\). Hence find \\(\\cos^2\\frac\\pi{10}\\cos^2\\frac{3\\pi}{10}\\).</p>",
+          "solution": "<p>From the fifth power of \\(c+is\\), \\[\\cos5\\theta=c(16c^4-20c^2+5).\\] Set \\(c=\\cos\\theta\\). The equation \\(\\cos5\\theta=0\\) for \\(0\\le\\theta\\le\\pi\\) gives \\[\\theta=\\frac\\pi{10},\\frac{3\\pi}{10},\\frac\\pi2,\\frac{7\\pi}{10},\\frac{9\\pi}{10}.\\] The middle angle gives \\(c=0\\), which is not a root of the quartic (constant term 5). The other four give distinct roots \\(\\boxed{\\pm\\cos\\frac\\pi{10},\\ \\pm\\cos\\frac{3\\pi}{10}}\\). Since the degree is four these are all roots.</p><p>The squares of the two positive roots are the roots of \\(16u^2-20u+5=0\\). By the product of roots, \\[\\boxed{\\cos^2\\frac\\pi{10}\\cos^2\\frac{3\\pi}{10}=\\frac5{16}}.\\]</p>",
+          "verification": "CPX-V2-L04-E2"
+        },
+        {
+          "title": "5.4.3 · Use a reciprocal-ratio substitution",
+          "question": "<p>Find all roots of \\(x^3+6x^2-8=0\\) using the identity for \\(\\sec3\\theta\\). Give answers as exact secants.</p>",
+          "solution": "<p>Rearrange \\(x^3=2(4-3x^2)\\). A zero denominator \\(4-3x^2=0\\) would also require \\(x^3=0\\), which is impossible. With \\(x=\\sec\\theta\\), the identity gives \\(\\sec3\\theta=2\\), so \\(\\cos3\\theta=\\frac12\\).</p><p>On \\(0\\le\\theta\\le\\pi\\), the solutions of this trigonometric equation are \\(\\theta=\\frac\\pi9,\\frac{5\\pi}9,\\frac{7\\pi}9\\). All are valid for secant. Therefore the roots are \\[\\boxed{\\sec\\frac\\pi9,\\quad\\sec\\frac{5\\pi}9,\\quad\\sec\\frac{7\\pi}9}.\\] They are three distinct roots of a cubic, proving completeness even though secant does not represent values with \\(|x|<1\\).</p>",
+          "verification": "CPX-V2-L04-E3"
+        }
+      ]
+    },
+    {
+      "key": "harmonics",
+      "id": "fp2_complex_harmonics",
+      "title": "Powers of sine and cosine",
+      "summary": "Express powers of sine and cosine in multiple angles, pair reciprocal powers and integrate exactly for Cambridge 9231 FP2.",
+      "objective": "Turn powers into sums of multiple angles by expanding and pairing opposite powers; apply the resulting identities to integration.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>Here the question starts with \\(\\cos^n\\theta\\) or \\(\\sin^n\\theta\\), not \\(\\cos n\\theta\\) or \\(\\sin n\\theta\\). Put \\(z=e^{i\\theta}\\), so \\(|z|=1\\) and \\(z^{-1}=\\overline z\\). Adding and subtracting conjugates gives \\[z+\\frac1z=2\\cos\\theta,\\qquad z-\\frac1z=2i\\sin\\theta.\\] For every positive integer \\(k\\), \\[z^k+\\frac1{z^k}=2\\cos k\\theta,\\qquad z^k-\\frac1{z^k}=2i\\sin k\\theta.\\] Raise the first pair of identities to the required power, write out the complete binomial expansion, then pair \\(z^k\\) with \\(z^{-k}\\). Equal-sign pairs become cosines; opposite-sign pairs become sines. A middle constant term occurs only for even powers. Retain \\((2i)^n\\) until the sign or factor \\(i\\) has been evaluated correctly.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Terms to pair</th><th scope=\"col\">Live algebra</th></tr></thead><tbody><tr><td>sixth powers</td><td>\\(z^6+z^{-6}=2\\cos6\\theta\\)</td></tr><tr><td>fourth powers</td><td>\\(-6(z^4+z^{-4})=-12\\cos4\\theta\\)</td></tr><tr><td>second powers</td><td>\\(15(z^2+z^{-2})=30\\cos2\\theta\\)</td></tr><tr><td>middle term</td><td>\\(-20\\)</td></tr></tbody></table></div><p>Since \\((2i)^6=-64\\), divide the paired expression by \\(-64\\) to obtain \\(\\sin^6\\theta\\).</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/sin6_harmonic.svg\" width=\"460\" height=\"198\" alt=\"The original sine power and its multiple-angle expression coincide; their constant term controls the integral over a full period.\"><figcaption><p>The original sine power and its multiple-angle expression coincide; their constant term controls the integral over a full period.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/sine_cube_area.svg\" width=\"460\" height=\"198\" alt=\"The shaded area is evaluated using a sum of simple sine terms.\"><figcaption><p>The shaded area is evaluated using a sum of simple sine terms.</p></figcaption></figure>",
+      "method": "<p>Write sine or cosine using z and its reciprocal. Expand, pair equal and opposite powers and divide by the entire real or imaginary factor. Integrate every harmonic with its endpoint conditions.</p>",
+      "mistakes": [
+        "\nFor the stated expression, the stated expression, not the stated expression. For odd sine powers the opposite signs must be grouped as differences. A quick check at the stated expression or the stated expression catches many sign errors, but it is not a proof.\n",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.5.1 · An odd cosine power",
+          "question": "<p>Using complex numbers, express \\(\\cos^5\\theta\\) as a linear combination of cosines of multiple angles.</p>",
+          "solution": "<p>\\[32\\cos^5\\theta=\\left(z+\\frac1z\\right)^5\\] \\[=z^5+5z^3+10z+\\frac{10}{z}+\\frac5{z^3}+\\frac1{z^5}.\\] Pair opposite powers: \\[\\begin{aligned}\n32\\cos^5\\theta={}&\\left(z^5+\\frac1{z^5}\\right)+5\\left(z^3+\\frac1{z^3}\\right)\\\\\n&+10\\left(z+\\frac1z\\right)\\\\\n={}&2\\cos5\\theta+10\\cos3\\theta+20\\cos\\theta.\n\\end{aligned}\\] Thus \\(\\boxed{\\cos^5\\theta=\\frac{\\cos5\\theta+5\\cos3\\theta+10\\cos\\theta}{16}}\\). At \\(\\theta=0\\) the numerator is 16, as required.</p>",
+          "verification": "CPX-V2-L05-E1"
+        },
+        {
+          "title": "5.5.2 · An even sine power: keep the sign of i",
+          "question": "<p>Show that \\[\\sin^6\\theta=\\frac{10-15\\cos2\\theta+6\\cos4\\theta-\\cos6\\theta}{32}.\\]</p>",
+          "solution": "<p>Start with \\((2i\\sin\\theta)^6=-64\\sin^6\\theta\\). Then \\[\\begin{aligned}\n-64\\sin^6\\theta&=\\left(z-\\frac1z\\right)^6\\\\\n&=z^6-6z^4+15z^2-20\\\\\n&\\quad+\\frac{15}{z^2}-\\frac6{z^4}+\\frac1{z^6}\\\\\n&=\\left(z^6+\\frac1{z^6}\\right)-6\\left(z^4+\\frac1{z^4}\\right)\\\\\n&\\quad+15\\left(z^2+\\frac1{z^2}\\right)-20\\\\\n&=2\\cos6\\theta-12\\cos4\\theta+30\\cos2\\theta-20.\n\\end{aligned}\\] Divide by \\(-64\\) to obtain the required expression. At \\(\\theta=0\\) it gives 0; at \\(\\theta=\\frac\\pi2\\) it gives 1.</p>",
+          "verification": "CPX-V2-L05-E2"
+        },
+        {
+          "title": "5.5.3 · An odd sine power and exact integration",
+          "question": "<p>Using complex numbers, express \\(\\sin^3 x\\) in terms of \\(\\sin x\\) and \\(\\sin3x\\), then evaluate the following integral exactly:</p><p>\\[\\int_0^{\\tfrac{\\pi}{3}}\\sin^3 x\\,\\mathrm dx.\\]</p>",
+          "solution": "<p>With \\(z=e^{ix}\\), \\[\\begin{aligned}\n-8i\\sin^3x&=\\left(z-\\frac1z\\right)^3\\\\\n&=z^3-3z+\\frac3z-\\frac1{z^3}\\\\\n&=\\left(z^3-\\frac1{z^3}\\right)-3\\left(z-\\frac1z\\right)\\\\\n&=2i\\sin3x-6i\\sin x.\n\\end{aligned}\\] Thus \\(\\sin^3x=\\frac{3\\sin x-\\sin3x}{4}\\). The integral is \\[\\left[-\\frac34\\cos x+\\frac1{12}\\cos3x\\right]_0^{\\tfrac{\\pi}{3}}=\\boxed{\\frac5{24}}.\\]</p>",
+          "verification": "CPX-V2-L05-E3"
+        }
+      ]
+    },
+    {
+      "key": "unity",
+      "id": "fp2_complex_unity",
+      "title": "Roots of unity and their applications",
+      "summary": "Use roots of unity for modular powers, real factors, root polygons and exact trigonometric values in Cambridge 9231 FP2.",
+      "objective": "Use the geometry and algebra of roots of unity, pair conjugates to factor polynomials, and deduce exact trigonometric values.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>For integer \\(n>1\\), choose \\(\\omega=e^{\\tfrac{2\\pi i}{n}}\\). All roots of \\(z^n=1\\) are \\[1,\\omega,\\omega^2,\\ldots,\\omega^{n-1}.\\] They form a regular \\(n\\)-gon of circumradius 1. Multiplication by \\(\\omega\\) rotates the polygon by one vertex; powers of \\(\\omega\\) may be reduced modulo \\(n\\). Since \\(\\omega\\ne1\\), the finite geometric sum gives \\[1+\\omega+\\cdots+\\omega^{n-1}=\\frac{1-\\omega^n}{1-\\omega}=0.\\] This is also the sum of the roots of \\(z^n-1\\), by the coefficient of \\(z^{n-1}\\). Geometrically their vectors cancel. More generally for a positive or negative integer \\(m\\) (or \\(m=0\\)), \\[\\sum_{r=0}^{n-1}\\omega^{mr}=\\begin{cases}n,&n\\mid m,\\\\0,&n\\nmid m.\\end{cases}\\] If \\(n\\mid m\\), the ratio is 1 and every term is 1; otherwise apply the geometric formula. The sum is not always zero when powers of roots are being summed.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_three_five-panel-1.svg\" width=\"237\" height=\"229\" alt=\"Cube and fifth roots of unity: both polygons are centred at the origin. - panel 1\"><figcaption><p>Cube and fifth roots of unity: both polygons are centred at the origin.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_three_five-panel-2.svg\" width=\"237\" height=\"229\" alt=\"Cube and fifth roots of unity: both polygons are centred at the origin. - panel 2\"><figcaption><p>Cube and fifth roots of unity: both polygons are centred at the origin.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_seven.svg\" width=\"248\" height=\"240\" alt=\"Multiplying repeatedly by ^3 visits all seven vertices, not just three of them.\"><figcaption><p>Multiplying repeatedly by \\(\\omega^3\\) visits all seven vertices, not just three of them.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_eight.svg\" width=\"251\" height=\"242\" alt=\"The three non-real conjugate pairs give three quadratic factors; the two real roots give linear factors.\"><figcaption><p>The three non-real conjugate pairs give three quadratic factors; the two real roots give linear factors.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_five_projection.svg\" width=\"248\" height=\"240\" alt=\"The real coordinates of the two conjugate pairs of fifth roots are the two cosine values.\"><figcaption><p>The real coordinates of the two conjugate pairs of fifth roots are the two cosine values.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/unity_hex_chord.svg\" width=\"245\" height=\"237\" alt=\"The alternate vertices form an equilateral triangle inside the root hexagon.\"><figcaption><p>The alternate vertices form an equilateral triangle inside the root hexagon.</p></figcaption></figure>",
+      "method": "<p>Reduce modular powers. Check whether the actual ratio equals 1. Use the complete root sum and group conjugates for real factors, exact values or polygon geometry.</p>",
+      "mistakes": [
+        "Check the actual geometric ratio. If it is 1, count the original terms directly.",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.6.1 · Use modular powers",
+          "question": "<p>Let \\(\\omega=e^{\\tfrac{2\\pi i}{7}}\\). Simplify \\(\\omega^{16}+\\omega^{-5}+\\omega^{23}\\). Then evaluate \\(\\sum_{r=0}^6\\omega^{3r}\\).</p>",
+          "solution": "<p>Since \\(\\omega^7=1\\), all three exponents are congruent to 2 modulo 7: \\(16=14+2\\), \\(-5=-7+2\\), \\(23=21+2\\). Therefore the first expression is \\(\\boxed{3\\omega^2}\\).</p><p>For the sum, the ratio is \\(\\omega^3\\ne1\\) and \\((\\omega^3)^7=1\\), so the sum is \\(\\boxed{0}\\). It visits the seven roots in a different order.</p>",
+          "verification": "CPX-V2-L06-E1"
+        },
+        {
+          "title": "5.6.2 · Pair conjugates to obtain real factors",
+          "question": "<p>Factorise \\(z^8-1\\) completely into linear and real quadratic factors.</p>",
+          "solution": "<p>The roots are \\(e^{\\tfrac{ik\\pi}{4}}\\) for \\(k=0,\\ldots,7\\). Real roots are \\(1,-1\\). For a non-real conjugate pair \\(e^{i\\theta},e^{-i\\theta}\\), \\[\\begin{aligned}\n(z-e^{i\\theta})(z-e^{-i\\theta})&=z^2-z(e^{i\\theta}+e^{-i\\theta})+1\\\\\n&=z^2-2z\\cos\\theta+1.\n\\end{aligned}\\] The three pairs use angles \\(\\frac\\pi4,\\frac\\pi2,\\frac{3\\pi}4\\). Hence \\[\\boxed{(z-1)(z+1)(z^2-\\sqrt2z+1)(z^2+1)(z^2+\\sqrt2z+1)}.\\] The degrees sum to eight and all factors are monic.</p>",
+          "verification": "CPX-V2-L06-E2"
+        },
+        {
+          "title": "5.6.3 · Obtain an exact cosine",
+          "question": "<p>Let \\(\\omega=e^{\\tfrac{2\\pi i}{5}}\\). Show that \\(u=\\omega+\\omega^{-1}\\) satisfies \\(u^2+u-1=0\\). Hence determine the exact value of \\(\\cos\\frac{2\\pi}5\\).</p>",
+          "solution": "<p>From \\(1+\\omega+\\omega^2+\\omega^3+\\omega^4=0\\) and \\(\\omega^5=1\\), \\[1+(\\omega+\\omega^{-1})+(\\omega^2+\\omega^{-2})=0.\\] Squaring \\(u=\\omega+\\omega^{-1}\\) gives \\(u^2=\\omega^2+2+\\omega^{-2}\\), so the equation becomes \\(1+u+u^2-2=0\\). Hence \\[u=\\frac{-1\\pm\\sqrt5}{2}.\\] Since \\(u=2\\cos\\frac{2\\pi}5>0\\) (the angle is in the first quadrant), choose the positive value. Thus \\[\\boxed{\\cos\\frac{2\\pi}5=\\frac{\\sqrt5-1}{4}}.\\] The negative solution corresponds to \\(2\\cos\\frac{4\\pi}5\\).</p>",
+          "verification": "CPX-V2-L06-E3"
+        }
+      ]
+    },
+    {
+      "key": "sums",
+      "id": "fp2_complex_sums",
+      "title": "Finite complex summations",
+      "summary": "Derive finite trigonometric sums with C + iS, including shifted indices, weighted ratios and exceptional cases for 9231 FP2.",
+      "objective": "Build a complex geometric series, find a symbolic sum in terms of $n$ and $\\theta$, and handle exceptional ratios and changed indices.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>When \\(C\\) and \\(S\\) are corresponding cosine and sine sums, combine them as one complex expression using \\(\\cos\\phi+i\\sin\\phi=e^{i\\phi}\\). For example, with \\(z=e^{i\\theta}\\), \\[C+iS=\\sum_{r=0}^{n-1}z^r=\\frac{1-z^n}{1-z}\\quad(z\\ne1).\\] Do not replace \\(\\sum\\cos r\\theta\\) by a geometric series directly: the cosine terms do not usually have a constant ratio. The complex terms do.</p><p>Two useful rearrangements turn the quotient into a usable expression: \\[e^{iA}-e^{iB}=2i e^{i\\frac{A+B}{2}}\\sin\\frac{A-B}{2},\\] \\[e^{iA}+e^{iB}=2e^{i\\frac{A+B}{2}}\\cos\\frac{A-B}{2}.\\] They follow by factoring out the mean exponential. For a denominator such as \\(1-ae^{i\\theta}\\) with real \\(a\\ne1\\), multiply numerator and denominator by its conjugate instead. This makes the denominator real: \\((1-ae^{i\\theta})(1-ae^{-i\\theta})=1-2a\\cos\\theta+a^2\\).</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/chord_factor.svg\" width=\"245\" height=\"237\" alt=\"The difference of two unit complex numbers is a chord vector: its direction is a right-angle rotation of the mean direction (with signed sine factor).\"><figcaption><p>The difference of two unit complex numbers is a chord vector: its direction is a right-angle rotation of the mean direction (with signed sine factor).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/finite_path.svg\" width=\"263\" height=\"242\" alt=\"The sum of four unit vectors at successive angles: the endpoint has real coordinate C and imaginary coordinate S.\"><figcaption><p>The sum of four unit vectors at successive angles: the endpoint has real coordinate \\(C\\) and imaginary coordinate \\(S\\).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/six_cancel.svg\" width=\"314\" height=\"237\" alt=\"One full cycle of the sixth roots sums to zero. Removing the first term leaves its negative.\"><figcaption><p>One full cycle of the sixth roots sums to zero. Removing the first term leaves its negative.</p></figcaption></figure>",
+      "method": "<p>Combine matching cosine and sine sums. Identify the first term, ratio and count. Simplify the complex GP by mean-exponential factors or conjugation, then take components. Handle ratio 1 directly.</p>",
+      "mistakes": [
+        "\nFrom the stated expression to the stated expression there are the stated expression terms. If the common ratio is 1, the geometric fraction is invalid; use the original terms. For a complex quotient, simplify the whole quotient before taking the real or imaginary part.\n",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.7.1 · Derive both symbolic sums",
+          "question": "<p>Let \\(C=\\sum_{r=1}^n\\cos r\\theta\\) and \\(S=\\sum_{r=1}^n\\sin r\\theta\\). Obtain expressions for \\(C\\) and \\(S\\) when \\(\\theta\\) is not a multiple of \\(2\\pi\\). State the remaining case.</p>",
+          "solution": "<p>Put \\(z=e^{i\\theta}\\). The first term of the complex GP is \\(z\\), not 1, so \\[C+iS=z+z^2+\\cdots+z^n=\\frac{z(1-z^n)}{1-z}.\\] Substitute the exponential form and factor the mean exponential from each difference: \\[\\begin{aligned}\nC+iS&=e^{i\\theta}\\frac{1-e^{in\\theta}}{1-e^{i\\theta}}\\\\\n&=e^{i\\theta}\\frac{-2i e^{\\tfrac{in\\theta}{2}}\\sin\\frac{n\\theta}2}{-2i e^{\\tfrac{i\\theta}{2}}\\sin\\frac\\theta2}\\\\\n&=\\frac{\\sin\\frac{n\\theta}2}{\\sin\\frac\\theta2}e^{i\\frac{(n+1)\\theta}{2}}.\n\\end{aligned}\\] Equating real and imaginary parts gives \\[\\boxed{C=\\frac{\\sin\\frac{n\\theta}2\\cos\\frac{(n+1)\\theta}2}{\\sin\\frac\\theta2}},\\] \\[\\boxed{S=\\frac{\\sin\\frac{n\\theta}2\\sin\\frac{(n+1)\\theta}2}{\\sin\\frac\\theta2}}.\\] When \\(\\theta=2k\\pi\\), the complex ratio is 1; directly \\(C=n\\), \\(S=0\\). These formulas need not be memorised: construct them from the GP.</p>",
+          "verification": "CPX-V2-L07-E1"
+        },
+        {
+          "title": "5.7.2 · Odd indices: use the correct ratio",
+          "question": "<p>Show that \\[\\sum_{r=1}^n\\sin(2r-1)\\theta=\\frac{\\sin^2 n\\theta}{\\sin\\theta},\\quad \\sin\\theta\\ne0.\\]</p>",
+          "solution": "<p>The complex sum is \\(z+z^3+\\cdots+z^{2n-1}\\). It has \\(n\\) terms, first term \\(z\\) and ratio \\(z^2\\). Hence \\[\\begin{aligned}\nC+iS&=\\frac{z(1-z^{2n})}{1-z^2}\\\\\n&=e^{i\\theta}\\frac{-2i e^{in\\theta}\\sin n\\theta}{-2i e^{i\\theta}\\sin\\theta}\\\\\n&=\\frac{\\sin n\\theta}{\\sin\\theta}(\\cos n\\theta+i\\sin n\\theta).\n\\end{aligned}\\] The imaginary part is the required \\(\\frac{\\sin^2 n\\theta}{\\sin\\theta}\\). If \\(\\sin\\theta=0\\), the original sine sum is 0 and the cosine sum equals \\(n\\cos\\theta\\).</p>",
+          "verification": "CPX-V2-L07-E2"
+        },
+        {
+          "title": "5.7.3 · A weighted geometric sum with a real denominator",
+          "question": "<p>Find an expression for \\(\\displaystyle\\sum_{r=0}^{n-1}2^r\\cos r\\theta\\) in terms of \\(n\\) and \\(\\theta\\).</p>",
+          "solution": "<p>Let \\(z=e^{i\\theta}\\) and combine the cosine sum with the corresponding sine sum. Then \\[C+iS=\\frac{1-2^n e^{in\\theta}}{1-2e^{i\\theta}}.\\] The ratio cannot equal 1 since its modulus is 2. Multiply numerator and denominator by \\(1-2e^{-i\\theta}\\): \\[C+iS=\\frac{1-2e^{-i\\theta}-2^ne^{in\\theta}+2^{n+1}e^{i(n-1)\\theta}}{5-4\\cos\\theta}.\\] Therefore \\[\\boxed{C=\\frac{1-2\\cos\\theta-2^n\\cos n\\theta+2^{n+1}\\cos(n-1)\\theta}{5-4\\cos\\theta}}.\\] Check \\(n=1\\): the expression becomes 1, matching its only term.</p>",
+          "verification": "CPX-V2-L07-E3"
+        }
+      ]
+    },
+    {
+      "key": "infinite",
+      "id": "fp2_complex_infinite",
+      "title": "Infinite complex summations",
+      "summary": "Check convergence and evaluate infinite complex sums, with later indices and exact parameters, for Cambridge 9231 FP2.",
+      "objective": "Establish convergence of a complex geometric series, extract real and imaginary parts, and use exact infinite sums.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>For real \\(a\\) and \\(z=e^{i\\theta}\\), the ratio \\(az\\) has modulus \\(|a|\\). The finite sum tends to an infinite sum when \\(|a|<1\\) because \\((az)^n\\to0\\). Thus \\[\\begin{aligned}\nC+iS&=\\sum_{r=0}^{\\infty}a^re^{ir\\theta}=\\frac1{1-ae^{i\\theta}}\\\\\n&=\\frac{1-ae^{-i\\theta}}{1-2a\\cos\\theta+a^2}.\n\\end{aligned}\\] The real and imaginary parts are respectively \\[C=\\frac{1-a\\cos\\theta}{1-2a\\cos\\theta+a^2},\\qquad S=\\frac{a\\sin\\theta}{1-2a\\cos\\theta+a^2}.\\] If the sum begins at \\(r=1\\), subtract 1 from \\(C\\); \\(S\\) is unchanged. If \\(a\\) is negative, keep the sign in both numerator and denominator. A complex geometric series with modulus at least 1 cannot converge unless its first term is zero; individual real or imaginary sums can have special zero cases. Always use the convergence condition before applying the complex infinite GP formula.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/infinite_spiral.svg\" width=\"252\" height=\"242\" alt=\"Successive partial sums of a complex geometric series with ratio 12e^i3 approach the limiting point.\"><figcaption><p>Successive partial sums of a complex geometric series with ratio \\(\\frac12e^{\\tfrac{i\\pi}{3}}\\) approach the limiting point.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/param_sum.svg\" width=\"450\" height=\"198\" alt=\"For =2, the real part decreases with a on (0,1). The level 45 gives a=12.\"><figcaption><p>For \\(\\theta=\\tfrac{\\pi}{2}\\), the real part decreases with \\(a\\) on \\((0,1)\\). The level \\(\\frac45\\) gives \\(a=\\frac12\\).</p></figcaption></figure>",
+      "method": "<p>Check the complex ratio modulus first. Use the correct starting term over 1 minus the ratio. Rationalise the denominator, extract components and enforce parameter restrictions.</p>",
+      "mistakes": [
+        "For an infinite geometric series, the complex ratio must have modulus less than 1.",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.8.1 · Find a pair of exact sums",
+          "question": "<p>Evaluate \\(\\displaystyle\\sum_{r=0}^{\\infty}\\frac{\\cos(\\tfrac{r\\pi}{3})}{2^r}\\) and \\(\\displaystyle\\sum_{r=0}^{\\infty}\\frac{\\sin(\\tfrac{r\\pi}{3})}{2^r}\\).</p>",
+          "solution": "<p>The ratio has modulus \\(\\frac12<1\\). Using the GP, \\[C+iS=\\frac1{1-\\frac12e^{\\tfrac{i\\pi}{3}}}=\\frac{1-\\frac12e^{-\\tfrac{i\\pi}{3}}}{1-\\cos\\frac\\pi3+\\frac14}.\\] The numerator is \\(\\frac34+\\frac{\\sqrt3}{4}i\\) and the denominator \\(\\frac34\\). Hence \\[\\boxed{C=1,\\qquad S=\\frac{\\sqrt3}{3}}.\\]</p>",
+          "verification": "CPX-V2-L08-E1"
+        },
+        {
+          "title": "5.8.2 · Start at a later index",
+          "question": "<p>Evaluate \\(\\displaystyle\\sum_{r=2}^{\\infty}\\frac{\\cos(\\tfrac{r\\pi}{2})}{3^r}\\) exactly.</p>",
+          "solution": "<p>Let \\(q=\\frac i3\\) with \\(|q|=\\frac13<1\\). The complex sum is \\(\\frac{q^2}{1-q}\\). Multiply by the conjugate: \\[\\frac{-\\frac19}{1-\\frac i3}=\\frac{-\\frac19(1+\\frac i3)}{1+\\frac19}=-\\frac1{10}-\\frac i{30}.\\] The real part is \\(\\boxed{-\\frac1{10}}\\). The first non-zero cosine term at \\(r=2\\) is negative, consistent with the answer.</p>",
+          "verification": "CPX-V2-L08-E2"
+        },
+        {
+          "title": "5.8.3 · Determine a parameter from a sum",
+          "question": "<p>For \\(0<a<1\\), the real part of \\(\\sum_{r=0}^{\\infty}a^r e^{\\tfrac{ir\\pi}{2}}\\) equals \\(\\frac45\\). Find \\(a\\) and the corresponding imaginary part.</p>",
+          "solution": "<p>The ratio is \\(ai\\). As \\(|a|<1\\), the sum is \\[\\frac1{1-ai}=\\frac{1+ai}{1+a^2}.\\] Equating real parts gives \\(\\frac1{1+a^2}=\\frac45\\), so \\(a^2=\\frac14\\). The positive solution is \\(a=\\frac12\\). The imaginary part is \\(\\frac{a}{1+a^2}=\\boxed{\\frac25}\\).</p>",
+          "verification": "CPX-V2-L08-E3"
+        }
+      ]
+    },
+    {
+      "key": "binomial",
+      "id": "fp2_complex_binomial",
+      "title": "Binomial summations",
+      "summary": "Construct binomial trigonometric sums, handle alternating signs and derive finite weighted identities for Cambridge 9231 FP2.",
+      "objective": "Recognise finite sums arising from binomial expansion, simplify a complex binomial base, and use related weighted identities.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<p>A sum containing \\(\\binom nr\\) is usually not a GP. Instead combine the sine and cosine terms into a complex binomial expansion: \\[C+iS=\\sum_{r=0}^n\\binom nr z^r=(1+z)^n,\\quad z=e^{i\\theta}.\\] The essential intermediate step is \\[1+e^{i\\theta}=e^{\\tfrac{i\\theta}{2}}(e^{-\\tfrac{i\\theta}{2}}+e^{\\tfrac{i\\theta}{2}})=2\\cos\\frac\\theta2\\,e^{\\tfrac{i\\theta}{2}}.\\] The coefficient \\(2\\cos\\frac\\theta2\\) is real; it is not necessarily positive if an arbitrary angle is used. It may be raised to an integer power algebraically even if negative or zero. For a negative sign in the binomial use \\[1-e^{i\\theta}=-2i\\sin\\frac\\theta2\\,e^{\\tfrac{i\\theta}{2}}.\\] If the sum starts at \\(r=1\\), remove its \\(r=0\\) contribution. For a weighted sum with an extra \\(r\\), the identity \\(r\\binom nr=n\\binom{n-1}{r-1}\\) or ordinary polynomial differentiation can reduce the problem. This is an application of binomial expansion and calculus from earlier chapters.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/binomial_geometry.svg\" width=\"245\" height=\"237\" alt=\"The sum 1+e^i lies in the mean direction for ||&lt;, with modulus 2(2).\"><figcaption><p>The sum \\(1+e^{i\\theta}\\) lies in the mean direction for \\(|\\theta|<\\pi\\), with modulus \\(2\\cos(\\tfrac{\\theta}{2})\\).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/binomial_minus.svg\" width=\"245\" height=\"237\" alt=\"Subtracting a unit vector gives the complex binomial base 1-e^i3 of modulus 1.\"><figcaption><p>Subtracting a unit vector gives the complex binomial base \\(1-e^{\\tfrac{i\\pi}{3}}\\) of modulus 1.</p></figcaption></figure>",
+      "method": "<p>Recognise binomial coefficients. Build a complex binomial power and factor its base. Account for signs and missing terms. Use a finite polynomial or real-angle derivative for an index weight.</p>",
+      "mistakes": [
+        "\nThe term with the stated expression contributes 1 to an ordinary binomial cosine sum, but 0 to the sine sum. Remove it only when the question starts at 1. For weighted sums, the factor the stated expression makes the zero-index term vanish.\n",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.9.1 · Derive the symbolic binomial sums",
+          "question": "<p>For positive integer \\(n\\), show that \\[\\sum_{r=0}^n\\binom nr\\sin2r\\theta=2^n\\cos^n\\theta\\sin n\\theta.\\] Deduce the corresponding cosine sum.</p>",
+          "solution": "<p>Combine the two sums: \\(C+iS=\\sum_{r=0}^n\\binom nr e^{2ir\\theta}=(1+e^{2i\\theta})^n\\).</p><p>Factor the base before taking its power: \\[1+e^{2i\\theta}=e^{i\\theta}(e^{-i\\theta}+e^{i\\theta})=2\\cos\\theta\\,e^{i\\theta}.\\] Therefore \\[C+iS=2^n\\cos^n\\theta(\\cos n\\theta+i\\sin n\\theta).\\] Equate imaginary and real parts respectively: \\[\\boxed{S=2^n\\cos^n\\theta\\sin n\\theta},\\qquad \\boxed{C=2^n\\cos^n\\theta\\cos n\\theta}.\\] The result remains valid when \\(\\cos\\theta=0\\) because the original binomial base is zero and \\(n>0\\).</p>",
+          "verification": "CPX-V2-L09-E1"
+        },
+        {
+          "title": "5.9.2 · Alternating signs",
+          "question": "<p>Evaluate \\(\\sum_{r=0}^6(-1)^r\\binom6r\\cos\\frac{r\\pi}{3}\\).</p>",
+          "solution": "<p>The complex expression is \\((1-e^{\\tfrac{i\\pi}{3}})^6\\). Now \\[1-e^{\\tfrac{i\\pi}{3}}=1-\\left(\\frac12+\\frac{\\sqrt3}2i\\right)=e^{-\\tfrac{i\\pi}{3}}.\\] Thus the sixth power is \\(e^{-2\\pi i}=1\\). Its real part is \\(\\boxed{1}\\). The imaginary sum is zero.</p>",
+          "verification": "CPX-V2-L09-E2"
+        },
+        {
+          "title": "5.9.3 · An index-weighted binomial sum",
+          "question": "<p>Show that \\[\\sum_{r=1}^n r\\binom nr\\cos r\\theta=n2^{n-1}\\cos^{n-1}\\frac\\theta2\\cos\\frac{(n+1)\\theta}2,\\] for integer \\(n\\ge2\\).</p>",
+          "solution": "<p>Differentiate the finite polynomial \\((1+z)^n=\\sum_{r=0}^n\\binom nr z^r\\) with respect to the formal variable \\(z\\) and multiply by \\(z\\): \\[\\sum_{r=1}^n r\\binom nr z^r=nz(1+z)^{n-1}.\\] This is ordinary polynomial algebra, not complex calculus theory. Put \\(z=e^{i\\theta}\\) and use the half-angle factorisation: \\[\\begin{aligned}\nC+iS&=ne^{i\\theta}(2\\cos\\tfrac\\theta2)^{n-1}e^{\\tfrac{i(n-1)\\theta}{2}}\\\\\n&=n2^{n-1}\\cos^{n-1}\\tfrac\\theta2 e^{\\tfrac{i(n+1)\\theta}{2}}.\n\\end{aligned}\\] Taking the real part gives the required identity. The corresponding sine sum is obtained from the imaginary part.</p>",
+          "verification": "CPX-V2-L09-E3"
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "id": "fp2_complex_mixed",
+      "title": "Mixed examination problems",
+      "summary": "Connect de Moivre, roots, harmonic expansions and complex sums in complete multipart problems with exact answers for Cambridge 9231 FP2.",
+      "objective": "Recognise the structure of a multi-part problem and use the result of an earlier part rather than starting again.",
+      "before": "<p>Use the preceding complex-number lessons and exact notation; show complete written derivations.</p>",
+      "ideas": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Signal in the question</th><th scope=\"col\">First mathematical move</th></tr></thead><tbody><tr><td>A large integer power or division</td><td>Write in modulus-argument form</td></tr><tr><td>All values of a rational power</td><td>Equate moduli and all arguments</td></tr><tr><td>Multiple angle in powers of one ratio</td><td>Expand \\((c+is)^n\\)</td></tr><tr><td>Powers in terms of multiple angles</td><td>Expand \\(z\\pm z^{-1}\\) and pair</td></tr><tr><td>A polynomial built from trig coefficients</td><td>Rearrange and choose a substitution</td></tr><tr><td>Sum of equispaced complex roots</td><td>Use the geometric sum or conjugates</td></tr><tr><td>Sum with an exponential weight</td><td>Build a complex GP</td></tr><tr><td>Sum with binomial coefficients</td><td>Build a complex binomial power</td></tr></tbody></table></div><p>The examiner may combine several of these. Before selecting a method, check the required form of the answer, angular domain, number of solutions, and whether a previous result must be used.</p><figure><img src=\"/assets/study/9231/fp2-complex-v1/tan5_levels.svg\" width=\"464\" height=\"200\" alt=\"The two marked positive angles are zeros of 5. Both lie in the principal interval of tangent.\"><figcaption><p>The two marked positive angles are zeros of \\(\\tan5\\theta\\). Both lie in the principal interval of tangent.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/six_negative.svg\" width=\"239\" height=\"231\" alt=\"The roots of -64 have three conjugate pairs and no real roots.\"><figcaption><p>The roots of \\(-64\\) have three conjugate pairs and no real roots.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fp2-complex-v1/remainder.svg\" width=\"269\" height=\"242\" alt=\"Partial sums for q= i2 approach a fixed limit. The distance to the limit is the modulus of the complex remainder.\"><figcaption><p>Partial sums for \\(q=\\frac i2\\) approach a fixed limit. The distance to the limit is the modulus of the complex remainder.</p></figcaption></figure><p>A result in a <em>Show that</em> question needs an algebraic chain, not numerical verification. A later <em>Hence</em> part should visibly use that chain. In root problems state all distinct values, then justify that the list is complete.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Tool</th><th scope=\"col\">Use in this chapter</th></tr></thead><tbody><tr><td>Finite GP: \\(S_n=\\frac{a(1-r^n)}{1-r}\\), \\(r\\ne1\\)</td><td>Complex finite sums</td></tr><tr><td>Infinite GP: \\(S_\\infty=\\frac{a}{1-r}\\), \\(|r|<1\\)</td><td>Convergent complex sums</td></tr><tr><td>Binomial theorem; \\(\\binom nr=\\frac{n!}{r!(n-r)!}\\)</td><td>Multiple angles, powers, binomial sums</td></tr><tr><td>Compound-angle and double-angle identities</td><td>De Moivre proof; simplification</td></tr><tr><td>Quadratic formula</td><td>Exact trigonometric values from polynomial roots</td></tr></tbody></table></div><p>Use the complex modulus of the ratio when applying the infinite GP. These are supporting formulas; the complex-specific results below are not listed in MF19. If asked to prove or derive a result, show the required derivation even when a supporting formula is supplied.</p><p>\\[e^{i\\theta}=\\cos\\theta+i\\sin\\theta,\\qquad z^n=R^ne^{in\\theta}\\quad(z=Re^{i\\theta}).\\]</p><p>For non-zero \\(z\\) and integer \\(n\\) (positive, negative or zero), multiply arguments and raise the modulus to the power. For positive \\(n\\) know the proof by induction.</p><p>\\[w^q=Re^{i\\alpha}\\quad\\Longrightarrow\\quad w_k=R^{\\frac1q}e^{i\\frac{\\alpha+2k\\pi}{q}},\\quad k=0,\\ldots,q-1.\\]</p><p>For all values of \\(z^{\\frac pq}\\) with \\(p,q\\) coprime and \\(q>0\\), solve \\(w^q=z^p\\). For \\(p<0\\) exclude \\(z=0\\). The \\(q\\) roots are equally spaced. State the principal argument only if requested; equivalent arguments are allowed in exponential form.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Target</th><th scope=\"col\">Start with</th></tr></thead><tbody><tr><td>\\(\\cos n\\theta\\) or \\(\\sin n\\theta\\) in powers</td><td>\\((\\cos\\theta+i\\sin\\theta)^n\\)</td></tr><tr><td>\\(\\tan n\\theta\\) in terms of \\(\\tan\\theta\\)</td><td>Imaginary coefficient divided by real component</td></tr><tr><td>\\(\\cos^n\\theta\\) in multiple angles</td><td>\\((z+z^{-1})^n=2^n\\cos^n\\theta\\)</td></tr><tr><td>\\(\\sin^n\\theta\\) in multiple angles</td><td>\\((z-z^{-1})^n=(2i)^n\\sin^n\\theta\\)</td></tr></tbody></table></div><p>For \\(z=e^{i\\theta}\\), \\(z^k+z^{-k}=2\\cos k\\theta\\) and \\(z^k-z^{-k}=2i\\sin k\\theta\\). Pair the terms explicitly. Take care with \\((2i)^n\\) and the middle constant for even powers.</p><p>For \\(n>1\\), \\(\\omega=e^{\\tfrac{2\\pi i}{n}}\\), all roots are \\(\\omega^k\\), \\(k=0,\\ldots,n-1\\), and their sum is zero. The sum of their \\(m\\)th powers equals \\(n\\) if \\(n\\) divides \\(m\\), and 0 otherwise. Pair conjugates to obtain real factors: \\[(z-e^{i\\theta})(z-e^{-i\\theta})=z^2-2z\\cos\\theta+1.\\]</p><p>\\[\\begin{aligned}\n\\sum_{r=0}^{n-1}z^r&=\\frac{1-z^n}{1-z}\\quad(z\\ne1),\\\\\n\\sum_{r=0}^{\\infty}q^r&=\\frac1{1-q}\\quad(|q|<1),\\\\\n\\sum_{r=0}^n\\binom nr z^r&=(1+z)^n.\n\\end{aligned}\\]</p><p>Useful transformations: \\[1-e^{i\\theta}=-2i\\sin\\frac\\theta2 e^{\\tfrac{i\\theta}{2}},\\qquad 1+e^{i\\theta}=2\\cos\\frac\\theta2 e^{\\tfrac{i\\theta}{2}}.\\]</p><p>Factor the numerator and denominator for unit-modulus geometric ratios. For a weighted ratio, multiply by the conjugate of the denominator. If the ratio equals 1, count the original terms; do not divide by zero. Weighted binomial sums can be obtained from \\(\\sum r\\binom nr z^r=nz(1+z)^{n-1}\\). Real-angle differentiation of a finite sum gives further weighted identities.</p><p>Check all distinct roots and requested forms; check the signs of real and imaginary terms; use the correct starting index and convergence condition; and show the link in every <em>Hence</em> part. Do not memorise a separate high-angle or high-power identity when you can derive it efficiently.</p>",
+      "method": "<p>Read the command and required form. Connect the relevant root, identity, power and sum methods. State all cases, justify completeness and use earlier parts visibly. Check the complex remainder as a distance.</p>",
+      "mistakes": [
+        "Distinguish a multiple angle from a power, and distinguish binomial coefficients from a geometric progression.",
+        "Keep all original angle, nonzero and convergence conditions.",
+        "A checked result supports the full written method; it does not establish a proof by itself."
+      ],
+      "examples": [
+        {
+          "title": "5.10.1 · Derive, then solve and deduce",
+          "question": "<p>(a) Use de Moivre's theorem to establish \\(\\tan5\\theta\\) in terms of \\(t=\\tan\\theta\\). [5]</p><p>(b) Hence show that \\(t=\\tan\\frac\\pi5\\) and \\(t=\\tan\\frac{2\\pi}5\\) satisfy \\(t^4-10t^2+5=0\\). [2]</p><p>(c) Find the exact value of \\(\\tan\\frac\\pi5\\tan\\frac{2\\pi}5\\). [2]</p>",
+          "solution": "<p><strong>(a)</strong> Write \\(c=\\cos\\theta\\), \\(s=\\sin\\theta\\). De Moivre and the binomial theorem give \\[\\begin{aligned}\n\\cos5\\theta+i\\sin5\\theta={}&c^5+5ic^4s-10c^3s^2\\\\\n&-10ic^2s^3+5cs^4+is^5.\n\\end{aligned}\\] Divide the imaginary coefficient by the real component and then divide top and bottom by \\(c^5\\): \\[\\boxed{\\tan5\\theta=\\frac{5t-10t^3+t^5}{1-10t^2+5t^4}}.\\] This holds when the two tangent ratios exist.</p><p><strong>(b)</strong> At \\(\\theta=\\frac\\pi5\\) and \\(\\theta=\\frac{2\\pi}5\\), the multiple angle is \\(\\pi\\) or \\(2\\pi\\). The numerator must vanish, and \\(t\\ne0\\) at both angles. Hence \\(t^4-10t^2+5=0\\); both denominators are non-zero because \\(\\cos5\\theta=\\pm1\\).</p><p><strong>(c)</strong> Their squares are two distinct roots of \\(u^2-10u+5=0\\), so their product is 5. Both tangents are positive. Taking the positive square root gives \\(\\boxed{\\sqrt5}\\).</p>",
+          "verification": "CPX-V2-L10-E1"
+        },
+        {
+          "title": "5.10.2 · Use a root polygon to establish a factorisation",
+          "question": "<p>(a) Solve \\(z^6=-64\\) in exponential form. [3]</p><p>(b) Show that the six roots can be grouped into three conjugate pairs. [2]</p><p>(c) Hence factorise \\(z^6+64\\) into three real monic quadratic factors. [3]</p>",
+          "solution": "<p><strong>(a)</strong> \\(-64=64e^{i(\\pi+2k\\pi)}\\). Thus \\(z=2e^{i(\\tfrac{\\pi}{6}+\\tfrac{k\\pi}{3})}\\), \\(k=0,\\ldots,5\\).</p><p><strong>(b)</strong> The arguments can be arranged as \\(\\pm\\frac\\pi6,\\pm\\frac\\pi2,\\pm\\frac{5\\pi}6\\). Each pair has the same modulus and opposite arguments, so the roots are conjugates.</p><p><strong>(c)</strong> A conjugate pair \\(2e^{\\pm i\\alpha}\\) gives the factor \\(z^2-4z\\cos\\alpha+4\\). Therefore \\[\\boxed{(z^2-2\\sqrt3z+4)(z^2+4)(z^2+2\\sqrt3z+4)}.\\] As a check, multiplying the outer quadratics gives \\((z^2+4)^2-12z^2=z^4-4z^2+16\\). Multiplication by \\(z^2+4\\) gives \\(z^6+64\\).</p>",
+          "verification": "CPX-V2-L10-E2"
+        },
+        {
+          "title": "5.10.3 · Recognise the same complex ratio in two questions",
+          "question": "<p>Let \\(q=\\frac12e^{i\\theta}\\).</p><p>(a) Obtain an expression for the imaginary part of \\(\\sum_{r=0}^{n-1}q^r\\). [5]</p><p>(b) Deduce its limit as \\(n\\to\\infty\\). [2]</p><p>(c) At \\(\\theta=\\frac\\pi2\\), find the least positive integer \\(n\\) for which the magnitude of the error in the complex sum is less than \\(\\frac1{100}\\). [3]</p>",
+          "solution": "<p><strong>(a)</strong> With \\(z=e^{i\\theta}\\) the complex sum is \\(\\frac{1-2^{-n}z^n}{1-\\frac12z}\\). Multiply by \\(1-\\frac12z^{-1}\\): \\[\\frac{1-\\frac12 z^{-1}-2^{-n}z^n+2^{-n-1}z^{n-1}}{\\frac54-\\cos\\theta}.\\] Its imaginary part is \\[\\boxed{\\frac{\\frac12\\sin\\theta-2^{-n}\\sin n\\theta+2^{-n-1}\\sin(n-1)\\theta}{\\frac54-\\cos\\theta}}.\\] <strong>(b)</strong> Since \\(|q|=\\frac12<1\\), the terms multiplied by \\(2^{-n}\\) tend to zero. Limit \\(\\frac{2\\sin\\theta}{5-4\\cos\\theta}\\).</p><p><strong>(c)</strong> The complex remainder is \\(\\frac{q^n}{1-q}\\). At the given angle \\(q=\\frac i2\\), its modulus equals \\(\\frac{2}{\\sqrt5}\\,2^{-n}\\). Require \\(2^n>\\frac{200}{\\sqrt5}\\). Since \\(2^6=64\\) and \\(2^7=128\\), the least value is \\(\\boxed{7}\\).</p>",
+          "verification": "CPX-V2-L10-E3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9231-CPX-V2-L01-P01",
+      "family_uid": "M4U-9231-CPX-V2-L01-F01",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 1",
+      "collection": "short",
+      "prompt_html": "<p>Use de Moivre’s theorem to evaluate \\((1 + i)^{6}\\) exactly in Cartesian form.</p>",
+      "answer_html": "<p>Exact Cartesian value: \\(- 8 i\\)</p>",
+      "solution_html": "<p>The modulus is \\(\\sqrt{2}\\) and a suitable argument is \\(\\dfrac{\\pi}{4}\\). Raise the modulus to \\(6\\) and multiply the argument by \\(6\\). Reduce the resulting argument modulo \\(2\\pi\\), then convert back: \\[(1 + i)^{6}=- 8 i.\\] A negative exponent also takes the reciprocal of the modulus.</p><p>Exact Cartesian value: \\(- 8 i\\)</p>",
+      "hint_html": "<p>Convert to modulus-argument form before taking the power; the exponent acts on both modulus and argument.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact Cartesian value",
+          "type": "pairs",
+          "expected": "-8*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact Cartesian value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L01-V01",
+      "family_uid": "M4U-9231-CPX-V2-L01-F01",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Use de Moivre’s theorem to evaluate \\((\\sqrt{3} - i)^{-4}\\) exactly in Cartesian form.</p>",
+      "answer_html": "<p>Exact Cartesian value: \\(- \\dfrac{1}{32} + \\dfrac{\\sqrt{3} i}{32}\\)</p>",
+      "solution_html": "<p>The modulus is \\(2\\) and a suitable argument is \\(- \\dfrac{\\pi}{6}\\). Raise the modulus to \\(-4\\) and multiply the argument by \\(-4\\). Reduce the resulting argument modulo \\(2\\pi\\), then convert back: \\[(\\sqrt{3} - i)^{-4}=- \\dfrac{1}{32} + \\dfrac{\\sqrt{3} i}{32}.\\] A negative exponent also takes the reciprocal of the modulus.</p><p>Exact Cartesian value: \\(- \\dfrac{1}{32} + \\dfrac{\\sqrt{3} i}{32}\\)</p>",
+      "hint_html": "<p>Convert to modulus-argument form before taking the power; the exponent acts on both modulus and argument.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact Cartesian value",
+          "type": "pairs",
+          "expected": "-1/32 + sqrt(3)*i/32",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact Cartesian value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L01-P02",
+      "family_uid": "M4U-9231-CPX-V2-L01-F02",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 2",
+      "collection": "short",
+      "prompt_html": "<p>Let \\(z=3 + 2 i\\). Explain geometrically why the reciprocal reverses the argument, then find \\(z^{-1}\\) in exact Cartesian form.</p>",
+      "answer_html": "<p>Exact reciprocal: \\(\\dfrac{3}{13} - \\dfrac{2 i}{13}\\)</p>",
+      "solution_html": "<p>Writing \\(z=Re^{i\\alpha}\\) gives \\(z^{-1}=R^{-1}e^{-i\\alpha}\\). Equivalently \\[z^{-1}=\\frac{\\overline z}{z\\overline z}=\\frac{3 - 2 i}{13}=\\dfrac{3}{13} - \\dfrac{2 i}{13}.\\] The reflection and reciprocal scaling have both been included.</p><p>Exact reciprocal: \\(\\dfrac{3}{13} - \\dfrac{2 i}{13}\\)</p>",
+      "hint_html": "<p>The denominator is the squared modulus, a positive real number; preserve the conjugate sign in the numerator.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "inverse",
+          "label": "Exact reciprocal",
+          "type": "pairs",
+          "expected": "3/13 - 2*i/13",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact reciprocal</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L01-V02",
+      "family_uid": "M4U-9231-CPX-V2-L01-F02",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Let \\(z=4 - 3 i\\). Explain geometrically why the reciprocal reverses the argument, then find \\(z^{-1}\\) in exact Cartesian form.</p>",
+      "answer_html": "<p>Exact reciprocal: \\(\\dfrac{4}{25} + \\dfrac{3 i}{25}\\)</p>",
+      "solution_html": "<p>Writing \\(z=Re^{i\\alpha}\\) gives \\(z^{-1}=R^{-1}e^{-i\\alpha}\\). Equivalently \\[z^{-1}=\\frac{\\overline z}{z\\overline z}=\\frac{4 + 3 i}{25}=\\dfrac{4}{25} + \\dfrac{3 i}{25}.\\] The reflection and reciprocal scaling have both been included.</p><p>Exact reciprocal: \\(\\dfrac{4}{25} + \\dfrac{3 i}{25}\\)</p>",
+      "hint_html": "<p>The denominator is the squared modulus, a positive real number; preserve the conjugate sign in the numerator.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "inverse",
+          "label": "Exact reciprocal",
+          "type": "pairs",
+          "expected": "4/25 + 3*i/25",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact reciprocal</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L01-P03",
+      "family_uid": "M4U-9231-CPX-V2-L01-F03",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(z=3e^{i\\dfrac{\\pi}{8}}\\), find the least positive integer \\(m\\) for which \\(z^m\\) is negative real, and give its modulus.</p>",
+      "answer_html": "<p>Least positive m: \\(8\\)</p><p>Modulus of that power: \\(6561\\)</p>",
+      "solution_html": "<p>A negative real value has argument \\((2k+1)\\pi\\). The first positive solution of \\(m(\\dfrac{\\pi}{8})=\\pi\\) is \\(m=8\\). Its modulus is raised to the same power, so \\(|z^m|=3^{8}=6561\\).</p><p>Least positive m: \\(8\\)</p><p>Modulus of that power: \\(6561\\)</p>",
+      "hint_html": "<p>Negative real means an odd multiple of pi, not zero; the modulus remains positive.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "m",
+          "label": "Least positive m",
+          "type": "number",
+          "expected": "8"
+        },
+        {
+          "key": "modulus",
+          "label": "Modulus of that power",
+          "type": "number",
+          "expected": "6561"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive m</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Modulus of that power</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L01-V03",
+      "family_uid": "M4U-9231-CPX-V2-L01-F03",
+      "lesson": "powers",
+      "title": "De Moivre's theorem · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(z=2e^{i\\dfrac{\\pi}{10}}\\), find the least positive integer \\(m\\) for which \\(z^m\\) is negative real, and give its modulus.</p>",
+      "answer_html": "<p>Least positive m: \\(10\\)</p><p>Modulus of that power: \\(1024\\)</p>",
+      "solution_html": "<p>A negative real value has argument \\((2k+1)\\pi\\). The first positive solution of \\(m(\\dfrac{\\pi}{10})=\\pi\\) is \\(m=10\\). Its modulus is raised to the same power, so \\(|z^m|=2^{10}=1024\\).</p><p>Least positive m: \\(10\\)</p><p>Modulus of that power: \\(1024\\)</p>",
+      "hint_html": "<p>Negative real means an odd multiple of pi, not zero; the modulus remains positive.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "m",
+          "label": "Least positive m",
+          "type": "number",
+          "expected": "10"
+        },
+        {
+          "key": "modulus",
+          "label": "Modulus of that power",
+          "type": "number",
+          "expected": "1024"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive m</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Modulus of that power</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L01-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-P01",
+      "family_uid": "M4U-9231-CPX-V2-L02-F01",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find every root of \\(z^{3}=8 i\\) in exponential form and sketch their polygon. Enter the common modulus, first angle in the rule and angular spacing.</p>",
+      "answer_html": "<p>Common modulus: \\(2\\)</p><p>Angle a in z = R exp(i(a + k d)): \\(\\dfrac{\\pi}{6}\\)</p><p>Spacing d: \\(\\dfrac{2 \\pi}{3}\\)</p><p>Number of roots: \\(3\\)</p>",
+      "solution_html": "<p>Write the right side with all arguments \\(\\dfrac{\\pi}{2}+2k\\pi\\). Taking the \\(3\\)th root gives \\[z_k=2e^{i(\\dfrac{\\pi}{6}+\\dfrac{2 \\pi}{3}k)},\\quad k=0,\\ldots,2.\\] The angles are equally spaced and the degree guarantees this list is complete.</p><p>Common modulus: \\(2\\)</p><p>Angle a in z = R exp(i(a + k d)): \\(\\dfrac{\\pi}{6}\\)</p><p>Spacing d: \\(\\dfrac{2 \\pi}{3}\\)</p><p>Number of roots: \\(3\\)</p>",
+      "hint_html": "<p>Divide all arguments by the root degree and take the same root of the modulus.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "radius",
+          "label": "Common modulus",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "first",
+          "label": "Angle a in z = R exp(i(a + k d))",
+          "type": "number",
+          "expected": "pi/6",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing d",
+          "type": "number",
+          "expected": "2*pi/3",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "count",
+          "label": "Number of roots",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common modulus</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Angle a in z = R exp(i(a + k d))</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Spacing d</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-V01",
+      "family_uid": "M4U-9231-CPX-V2-L02-F01",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find every root of \\(z^{4}=-81\\) in exponential form and sketch their polygon. Enter the common modulus, first angle in the rule and angular spacing.</p>",
+      "answer_html": "<p>Common modulus: \\(3\\)</p><p>Angle a in z = R exp(i(a + k d)): \\(\\dfrac{\\pi}{4}\\)</p><p>Spacing d: \\(\\dfrac{\\pi}{2}\\)</p><p>Number of roots: \\(4\\)</p>",
+      "solution_html": "<p>Write the right side with all arguments \\(\\pi+2k\\pi\\). Taking the \\(4\\)th root gives \\[z_k=3e^{i(\\dfrac{\\pi}{4}+\\dfrac{\\pi}{2}k)},\\quad k=0,\\ldots,3.\\] The angles are equally spaced and the degree guarantees this list is complete.</p><p>Common modulus: \\(3\\)</p><p>Angle a in z = R exp(i(a + k d)): \\(\\dfrac{\\pi}{4}\\)</p><p>Spacing d: \\(\\dfrac{\\pi}{2}\\)</p><p>Number of roots: \\(4\\)</p>",
+      "hint_html": "<p>Divide all arguments by the root degree and take the same root of the modulus.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "radius",
+          "label": "Common modulus",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "first",
+          "label": "Angle a in z = R exp(i(a + k d))",
+          "type": "number",
+          "expected": "pi/4",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "spacing",
+          "label": "Spacing d",
+          "type": "number",
+          "expected": "pi/2",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "count",
+          "label": "Number of roots",
+          "type": "number",
+          "expected": "4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common modulus</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Angle a in z = R exp(i(a + k d))</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Spacing d</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-P02",
+      "family_uid": "M4U-9231-CPX-V2-L02-F02",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find all values of \\((8 i)^{-\\dfrac{1}{3}}\\) by solving the corresponding polynomial equation. State the common modulus and number of values.</p>",
+      "answer_html": "<p>Common modulus: \\(\\dfrac{1}{2}\\)</p><p>First angle a in the root rule: \\(- \\dfrac{\\pi}{6}\\)</p><p>Number of values: \\(3\\)</p>",
+      "solution_html": "<p>The rational power means all solutions of \\[w^{3}=\\frac1{8 i}=- \\dfrac{i}{8}.\\] Thus \\[w_k=\\dfrac{1}{2}e^{i(-\\frac{\\pi}{6}+\\frac{2k\\pi}{3})},\\quad k=0,\\ldots,2.\\] The negative exponent makes the modulus smaller, not larger.</p><p>Common modulus: \\(\\dfrac{1}{2}\\)</p><p>First angle a in the root rule: \\(- \\dfrac{\\pi}{6}\\)</p><p>Number of values: \\(3\\)</p>",
+      "hint_html": "<p>First turn the rational power into an equation for w; invert the complex base before taking all roots.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "radius",
+          "label": "Common modulus",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "first",
+          "label": "First angle a in the root rule",
+          "type": "number",
+          "expected": "-pi/6",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "count",
+          "label": "Number of values",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common modulus</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First angle a in the root rule</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of values</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-V02",
+      "family_uid": "M4U-9231-CPX-V2-L02-F02",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find all values of \\((81 i)^{-\\dfrac{1}{4}}\\) by solving the corresponding polynomial equation. State the common modulus and number of values.</p>",
+      "answer_html": "<p>Common modulus: \\(\\dfrac{1}{3}\\)</p><p>First angle a in the root rule: \\(- \\dfrac{\\pi}{8}\\)</p><p>Number of values: \\(4\\)</p>",
+      "solution_html": "<p>The rational power means all solutions of \\[w^{4}=\\frac1{81 i}=- \\dfrac{i}{81}.\\] Thus \\[w_k=\\dfrac{1}{3}e^{i(-\\frac{\\pi}{8}+\\frac{2k\\pi}{4})},\\quad k=0,\\ldots,3.\\] The negative exponent makes the modulus smaller, not larger.</p><p>Common modulus: \\(\\dfrac{1}{3}\\)</p><p>First angle a in the root rule: \\(- \\dfrac{\\pi}{8}\\)</p><p>Number of values: \\(4\\)</p>",
+      "hint_html": "<p>First turn the rational power into an equation for w; invert the complex base before taking all roots.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "radius",
+          "label": "Common modulus",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "first",
+          "label": "First angle a in the root rule",
+          "type": "number",
+          "expected": "-pi/8",
+          "constant": {
+            "kind": "pi"
+          }
+        },
+        {
+          "key": "count",
+          "label": "Number of values",
+          "type": "number",
+          "expected": "4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common modulus</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: First angle a in the root rule</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of values</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-P03",
+      "family_uid": "M4U-9231-CPX-V2-L02-F03",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 3",
+      "collection": "short",
+      "prompt_html": "<p>The roots of \\((z-(1 - 2 i))^4=81\\) form a square. Find its centre, perimeter and area, showing how the fourth roots locate its vertices.</p>",
+      "answer_html": "<p>Complex centre: \\(1 - 2 i\\)</p><p>Perimeter: \\(12 \\sqrt{2}\\)</p><p>Area: \\(18\\)</p>",
+      "solution_html": "<p>The centred vertices are \\(3, 3i,-3,-3i\\). Translate each by \\(1 - 2 i\\). Adjacent vertices are \\(3\\sqrt2\\) apart, giving perimeter \\(12\\sqrt2\\) and area \\((3\\sqrt2)^2=18\\).</p><p>Complex centre: \\(1 - 2 i\\)</p><p>Perimeter: \\(12 \\sqrt{2}\\)</p><p>Area: \\(18\\)</p>",
+      "hint_html": "<p>The equation gives the circumradius, not the side length; translate the roots only after finding the centred square.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "centre",
+          "label": "Complex centre",
+          "type": "pairs",
+          "expected": "1 - 2*i",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "perimeter",
+          "label": "Perimeter",
+          "type": "number",
+          "expected": "12*sqrt(2)"
+        },
+        {
+          "key": "area",
+          "label": "Area",
+          "type": "number",
+          "expected": "18"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complex centre</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Perimeter</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Area</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L02-V03",
+      "family_uid": "M4U-9231-CPX-V2-L02-F03",
+      "lesson": "roots",
+      "title": "Complex roots and rational powers · 3",
+      "collection": "variant",
+      "prompt_html": "<p>The roots of \\((z-(-2 + i))^4=256\\) form a square. Find its centre, perimeter and area, showing how the fourth roots locate its vertices.</p>",
+      "answer_html": "<p>Complex centre: \\(-2 + i\\)</p><p>Perimeter: \\(16 \\sqrt{2}\\)</p><p>Area: \\(32\\)</p>",
+      "solution_html": "<p>The centred vertices are \\(4, 4i,-4,-4i\\). Translate each by \\(-2 + i\\). Adjacent vertices are \\(4\\sqrt2\\) apart, giving perimeter \\(16\\sqrt2\\) and area \\((4\\sqrt2)^2=32\\).</p><p>Complex centre: \\(-2 + i\\)</p><p>Perimeter: \\(16 \\sqrt{2}\\)</p><p>Area: \\(32\\)</p>",
+      "hint_html": "<p>The equation gives the circumradius, not the side length; translate the roots only after finding the centred square.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "centre",
+          "label": "Complex centre",
+          "type": "pairs",
+          "expected": "-2 + i",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "perimeter",
+          "label": "Perimeter",
+          "type": "number",
+          "expected": "16*sqrt(2)"
+        },
+        {
+          "key": "area",
+          "label": "Area",
+          "type": "number",
+          "expected": "32"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complex centre</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Perimeter</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Area</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L02-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-P01",
+      "family_uid": "M4U-9231-CPX-V2-L03-F01",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 1",
+      "collection": "short",
+      "prompt_html": "<p>Derive the triple-angle cosine identity from \\((c+is)^3\\). Hence find \\(\\cos3\\alpha\\) if \\(\\cos\\alpha=\\dfrac{1}{4}\\).</p>",
+      "answer_html": "<p>Polynomial in c = cos(alpha): \\(4 c^{3} - 3 c\\)</p><p>Exact cos(3 alpha): \\(- \\dfrac{11}{16}\\)</p>",
+      "solution_html": "<p>The real component is \\(c^3-3cs^2\\). Replace \\(s^2\\) by \\(1-c^2\\): \\[\\cos3\\alpha=4c^3-3c.\\] Substituting \\(c=\\dfrac{1}{4}\\) gives \\(- \\dfrac{11}{16}\\).</p><p>Polynomial in c = cos(alpha): \\(4 c^{3} - 3 c\\)</p><p>Exact cos(3 alpha): \\(- \\dfrac{11}{16}\\)</p>",
+      "hint_html": "<p>The real component contains the negative binomial term; eliminate sine squared before substituting.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Polynomial in c = cos(alpha)",
+          "type": "polynomial",
+          "expected": "4*c^3 - 3*c",
+          "variables": [
+            "c"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact cos(3 alpha)",
+          "type": "number",
+          "expected": "-11/16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Polynomial in c = cos(alpha)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact cos(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-V01",
+      "family_uid": "M4U-9231-CPX-V2-L03-F01",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Derive the triple-angle cosine identity from \\((c+is)^3\\). Hence find \\(\\cos3\\alpha\\) if \\(\\cos\\alpha=\\dfrac{2}{3}\\).</p>",
+      "answer_html": "<p>Polynomial in c = cos(alpha): \\(4 c^{3} - 3 c\\)</p><p>Exact cos(3 alpha): \\(- \\dfrac{22}{27}\\)</p>",
+      "solution_html": "<p>The real component is \\(c^3-3cs^2\\). Replace \\(s^2\\) by \\(1-c^2\\): \\[\\cos3\\alpha=4c^3-3c.\\] Substituting \\(c=\\dfrac{2}{3}\\) gives \\(- \\dfrac{22}{27}\\).</p><p>Polynomial in c = cos(alpha): \\(4 c^{3} - 3 c\\)</p><p>Exact cos(3 alpha): \\(- \\dfrac{22}{27}\\)</p>",
+      "hint_html": "<p>The real component contains the negative binomial term; eliminate sine squared before substituting.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Polynomial in c = cos(alpha)",
+          "type": "polynomial",
+          "expected": "4*c^3 - 3*c",
+          "variables": [
+            "c"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact cos(3 alpha)",
+          "type": "number",
+          "expected": "-22/27"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Polynomial in c = cos(alpha)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact cos(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-P02",
+      "family_uid": "M4U-9231-CPX-V2-L03-F02",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 2",
+      "collection": "short",
+      "prompt_html": "<p>Use de Moivre’s theorem to derive \\(\\tan3\\alpha\\) in terms of \\(t=\\tan\\alpha\\). Hence find it when \\(t=\\dfrac{1}{2}\\), checking that the denominator is nonzero.</p>",
+      "answer_html": "<p>Derived expression in t: \\(\\dfrac{- t^{3} + 3 t}{1 - 3 t^{2}}\\)</p><p>Exact tan(3 alpha): \\(\\dfrac{11}{2}\\)</p>",
+      "solution_html": "<p>The imaginary coefficient is \\(3c^2s-s^3\\) and the real component is \\(c^3-3cs^2\\). Dividing both by \\(c^3\\) gives \\[\\tan3\\alpha=\\frac{3t-t^3}{1-3t^2}.\\] At \\(t=\\dfrac{1}{2}\\), the denominator is \\(\\dfrac{1}{4}\\ne0\\) and the value is \\(\\dfrac{11}{2}\\).</p><p>Derived expression in t: \\(\\dfrac{- t^{3} + 3 t}{1 - 3 t^{2}}\\)</p><p>Exact tan(3 alpha): \\(\\dfrac{11}{2}\\)</p>",
+      "hint_html": "<p>Take imaginary divided by real, not the reverse; substitute only after checking both tangent ratios exist.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "ratio",
+          "label": "Derived expression in t",
+          "type": "expression",
+          "expected": "(-t^3 + 3*t)/(1 - 3*t^2)",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact tan(3 alpha)",
+          "type": "number",
+          "expected": "11/2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derived expression in t</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact tan(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-V02",
+      "family_uid": "M4U-9231-CPX-V2-L03-F02",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Use de Moivre’s theorem to derive \\(\\tan3\\alpha\\) in terms of \\(t=\\tan\\alpha\\). Hence find it when \\(t=\\dfrac{2}{3}\\), checking that the denominator is nonzero.</p>",
+      "answer_html": "<p>Derived expression in t: \\(\\dfrac{- t^{3} + 3 t}{1 - 3 t^{2}}\\)</p><p>Exact tan(3 alpha): \\(- \\dfrac{46}{9}\\)</p>",
+      "solution_html": "<p>The imaginary coefficient is \\(3c^2s-s^3\\) and the real component is \\(c^3-3cs^2\\). Dividing both by \\(c^3\\) gives \\[\\tan3\\alpha=\\frac{3t-t^3}{1-3t^2}.\\] At \\(t=\\dfrac{2}{3}\\), the denominator is \\(- \\dfrac{1}{3}\\ne0\\) and the value is \\(- \\dfrac{46}{9}\\).</p><p>Derived expression in t: \\(\\dfrac{- t^{3} + 3 t}{1 - 3 t^{2}}\\)</p><p>Exact tan(3 alpha): \\(- \\dfrac{46}{9}\\)</p>",
+      "hint_html": "<p>Take imaginary divided by real, not the reverse; substitute only after checking both tangent ratios exist.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "ratio",
+          "label": "Derived expression in t",
+          "type": "expression",
+          "expected": "(-t^3 + 3*t)/(1 - 3*t^2)",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact tan(3 alpha)",
+          "type": "number",
+          "expected": "-46/9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Derived expression in t</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact tan(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-P03",
+      "family_uid": "M4U-9231-CPX-V2-L03-F03",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 3",
+      "collection": "short",
+      "prompt_html": "<p>Derive the triple-angle sine identity using complex numbers. If \\(\\operatorname{cosec}\\alpha=3\\), calculate \\(\\operatorname{cosec}3\\alpha\\) exactly.</p>",
+      "answer_html": "<p>Polynomial in s = sin(alpha): \\(- 4 s^{3} + 3 s\\)</p><p>Exact cosec(3 alpha): \\(\\dfrac{27}{23}\\)</p>",
+      "solution_html": "<p>Imaginary components give \\(\\sin3\\alpha=3s-4s^3\\). Put \\(s=\\frac1{3}\\) and take the reciprocal: \\[\\operatorname{cosec}3\\alpha=\\frac{27}{23}=\\dfrac{27}{23}.\\] Neither the original sine nor its triple-angle value is zero.</p><p>Polynomial in s = sin(alpha): \\(- 4 s^{3} + 3 s\\)</p><p>Exact cosec(3 alpha): \\(\\dfrac{27}{23}\\)</p>",
+      "hint_html": "<p>Cosecant is the reciprocal of sine; take the reciprocal after the complete triple-angle expression has been evaluated.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Polynomial in s = sin(alpha)",
+          "type": "polynomial",
+          "expected": "-4*s^3 + 3*s",
+          "variables": [
+            "s"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact cosec(3 alpha)",
+          "type": "number",
+          "expected": "27/23"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Polynomial in s = sin(alpha)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact cosec(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L03-V03",
+      "family_uid": "M4U-9231-CPX-V2-L03-F03",
+      "lesson": "angles",
+      "title": "Multiple-angle identities · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Derive the triple-angle sine identity using complex numbers. If \\(\\operatorname{cosec}\\alpha=5\\), calculate \\(\\operatorname{cosec}3\\alpha\\) exactly.</p>",
+      "answer_html": "<p>Polynomial in s = sin(alpha): \\(- 4 s^{3} + 3 s\\)</p><p>Exact cosec(3 alpha): \\(\\dfrac{125}{71}\\)</p>",
+      "solution_html": "<p>Imaginary components give \\(\\sin3\\alpha=3s-4s^3\\). Put \\(s=\\frac1{5}\\) and take the reciprocal: \\[\\operatorname{cosec}3\\alpha=\\frac{125}{71}=\\dfrac{125}{71}.\\] Neither the original sine nor its triple-angle value is zero.</p><p>Polynomial in s = sin(alpha): \\(- 4 s^{3} + 3 s\\)</p><p>Exact cosec(3 alpha): \\(\\dfrac{125}{71}\\)</p>",
+      "hint_html": "<p>Cosecant is the reciprocal of sine; take the reciprocal after the complete triple-angle expression has been evaluated.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Polynomial in s = sin(alpha)",
+          "type": "polynomial",
+          "expected": "-4*s^3 + 3*s",
+          "variables": [
+            "s"
+          ]
+        },
+        {
+          "key": "value",
+          "label": "Exact cosec(3 alpha)",
+          "type": "number",
+          "expected": "125/71"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Polynomial in s = sin(alpha)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact cosec(3 alpha)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L03-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-P01",
+      "family_uid": "M4U-9231-CPX-V2-L04-F01",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Use \\(\\cos3\\theta\\) to find all three real roots of \\(8x^3-6x-1=0\\) in trigonometric form. State their sum and product and justify completeness.</p>",
+      "answer_html": "<p>Number of distinct roots: \\(3\\)</p><p>Sum of roots: \\(0\\)</p><p>Product of roots: \\(\\dfrac{1}{8}\\)</p>",
+      "solution_html": "<p>Put \\(x=\\cos\\theta\\) on \\([0,\\pi]\\). Using \\(\\cos3\\theta=4x^3-3x\\), the equation gives \\(\\cos3\\theta=\\dfrac{1}{2}\\). The angles are \\(\\dfrac{\\pi}{9},\\ \\dfrac{5 \\pi}{9},\\ \\dfrac{7 \\pi}{9}\\). Thus the roots are \\(\\cos(\\dfrac{\\pi}{9}),\\ \\cos(\\dfrac{5 \\pi}{9}),\\ \\cos(\\dfrac{7 \\pi}{9})\\). Cosine is one-to-one on this interval, so they are distinct and exhaust the cubic. Vieta gives sum 0 and product \\(\\dfrac{1}{8}\\).</p><p>Number of distinct roots: \\(3\\)</p><p>Sum of roots: \\(0\\)</p><p>Product of roots: \\(\\dfrac{1}{8}\\)</p>",
+      "hint_html": "<p>Choose a one-to-one cosine interval and count three distinct values; the cubic product has the opposite sign from its constant.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of distinct roots",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "sum",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "1/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-V01",
+      "family_uid": "M4U-9231-CPX-V2-L04-F01",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Use \\(\\cos3\\theta\\) to find all three real roots of \\(8x^3-6x+1=0\\) in trigonometric form. State their sum and product and justify completeness.</p>",
+      "answer_html": "<p>Number of distinct roots: \\(3\\)</p><p>Sum of roots: \\(0\\)</p><p>Product of roots: \\(- \\dfrac{1}{8}\\)</p>",
+      "solution_html": "<p>Put \\(x=\\cos\\theta\\) on \\([0,\\pi]\\). Using \\(\\cos3\\theta=4x^3-3x\\), the equation gives \\(\\cos3\\theta=- \\dfrac{1}{2}\\). The angles are \\(\\dfrac{2 \\pi}{9},\\ \\dfrac{4 \\pi}{9},\\ \\dfrac{8 \\pi}{9}\\). Thus the roots are \\(\\cos(\\dfrac{2 \\pi}{9}),\\ \\cos(\\dfrac{4 \\pi}{9}),\\ \\cos(\\dfrac{8 \\pi}{9})\\). Cosine is one-to-one on this interval, so they are distinct and exhaust the cubic. Vieta gives sum 0 and product \\(- \\dfrac{1}{8}\\).</p><p>Number of distinct roots: \\(3\\)</p><p>Sum of roots: \\(0\\)</p><p>Product of roots: \\(- \\dfrac{1}{8}\\)</p>",
+      "hint_html": "<p>Choose a one-to-one cosine interval and count three distinct values; the cubic product has the opposite sign from its constant.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of distinct roots",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "sum",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-1/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-P02",
+      "family_uid": "M4U-9231-CPX-V2-L04-F02",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Using a fourth-angle identity, show that \\(8x^4-8x^2+\\dfrac{1}{2}=0\\) has four distinct real roots. List them as cosines and deduce their product.</p>",
+      "answer_html": "<p>Number of distinct roots: \\(4\\)</p><p>Product of roots: \\(\\dfrac{1}{16}\\)</p>",
+      "solution_html": "<p>Put \\(x=\\cos\\theta\\) on \\([0,\\pi]\\) and use \\(\\cos4\\theta=8x^4-8x^2+1\\). The equation becomes \\(\\cos4\\theta=\\dfrac{1}{2}\\). Its four angles are \\(\\dfrac{\\pi}{12},\\ \\dfrac{5 \\pi}{12},\\ \\dfrac{7 \\pi}{12},\\ \\dfrac{11 \\pi}{12}\\), giving roots \\(\\cos(\\dfrac{\\pi}{12}),\\ \\cos(\\dfrac{5 \\pi}{12}),\\ \\cos(\\dfrac{7 \\pi}{12}),\\ \\cos(\\dfrac{11 \\pi}{12})\\). They are distinct because cosine is one-to-one on the branch, so they exhaust the degree-four polynomial. Their product is its constant divided by 8: \\(\\dfrac{1}{16}\\).</p><p>Number of distinct roots: \\(4\\)</p><p>Product of roots: \\(\\dfrac{1}{16}\\)</p>",
+      "hint_html": "<p>Solve the multiple-angle equation across the entire one-to-one cosine branch, not only the first quadrant.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of distinct roots",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "1/16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-V02",
+      "family_uid": "M4U-9231-CPX-V2-L04-F02",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Using a fourth-angle identity, show that \\(8x^4-8x^2+\\dfrac{3}{2}=0\\) has four distinct real roots. List them as cosines and deduce their product.</p>",
+      "answer_html": "<p>Number of distinct roots: \\(4\\)</p><p>Product of roots: \\(\\dfrac{3}{16}\\)</p>",
+      "solution_html": "<p>Put \\(x=\\cos\\theta\\) on \\([0,\\pi]\\) and use \\(\\cos4\\theta=8x^4-8x^2+1\\). The equation becomes \\(\\cos4\\theta=- \\dfrac{1}{2}\\). Its four angles are \\(\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{3},\\ \\dfrac{2 \\pi}{3},\\ \\dfrac{5 \\pi}{6}\\), giving roots \\(\\cos(\\dfrac{\\pi}{6}),\\ \\cos(\\dfrac{\\pi}{3}),\\ \\cos(\\dfrac{2 \\pi}{3}),\\ \\cos(\\dfrac{5 \\pi}{6})\\). They are distinct because cosine is one-to-one on the branch, so they exhaust the degree-four polynomial. Their product is its constant divided by 8: \\(\\dfrac{3}{16}\\).</p><p>Number of distinct roots: \\(4\\)</p><p>Product of roots: \\(\\dfrac{3}{16}\\)</p>",
+      "hint_html": "<p>Solve the multiple-angle equation across the entire one-to-one cosine branch, not only the first quadrant.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of distinct roots",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "3/16"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-P03",
+      "family_uid": "M4U-9231-CPX-V2-L04-F03",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use the tangent triple-angle identity to solve \\(x^3-6x^2-3x+2=0\\) in exact trigonometric form. Let \\(\\alpha=\\tan^{-1}2\\). State all root angles, their sum and product.</p>",
+      "answer_html": "<p>Value of tan(3 theta): \\(2\\)</p><p>Sum of roots: \\(6\\)</p><p>Product of roots: \\(-2\\)</p>",
+      "solution_html": "<p>Rearrangement gives \\(3x-x^3=2(1-3x^2)\\), so \\(x=\\tan\\theta\\) gives \\(\\tan3\\theta=2\\). With \\(0<\\alpha<\\frac{\\pi}{2}\\), use \\[\\theta=\\frac{\\alpha+k\\pi}3,\\quad k=-1,0,1.\\] These angles lie in the principal tangent branch. Candidates with \\(1-3x^2=0\\) cannot zero the numerator. Vieta gives sum \\(6\\) and product \\(-2\\).</p><p>Value of tan(3 theta): \\(2\\)</p><p>Sum of roots: \\(6\\)</p><p>Product of roots: \\(-2\\)</p>",
+      "hint_html": "<p>Rearrange into imaginary numerator over real denominator and check the excluded denominator before using the cubic degree.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "target",
+          "label": "Value of tan(3 theta)",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "sum",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "6"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of tan(3 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L04-V03",
+      "family_uid": "M4U-9231-CPX-V2-L04-F03",
+      "lesson": "polynomials",
+      "title": "Solving polynomial equations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use the tangent triple-angle identity to solve \\(x^3-9x^2-3x+3=0\\) in exact trigonometric form. Let \\(\\alpha=\\tan^{-1}3\\). State all root angles, their sum and product.</p>",
+      "answer_html": "<p>Value of tan(3 theta): \\(3\\)</p><p>Sum of roots: \\(9\\)</p><p>Product of roots: \\(-3\\)</p>",
+      "solution_html": "<p>Rearrangement gives \\(3x-x^3=3(1-3x^2)\\), so \\(x=\\tan\\theta\\) gives \\(\\tan3\\theta=3\\). With \\(0<\\alpha<\\frac{\\pi}{2}\\), use \\[\\theta=\\frac{\\alpha+k\\pi}3,\\quad k=-1,0,1.\\] These angles lie in the principal tangent branch. Candidates with \\(1-3x^2=0\\) cannot zero the numerator. Vieta gives sum \\(9\\) and product \\(-3\\).</p><p>Value of tan(3 theta): \\(3\\)</p><p>Sum of roots: \\(9\\)</p><p>Product of roots: \\(-3\\)</p>",
+      "hint_html": "<p>Rearrange into imaginary numerator over real denominator and check the excluded denominator before using the cubic degree.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "target",
+          "label": "Value of tan(3 theta)",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "sum",
+          "label": "Sum of roots",
+          "type": "number",
+          "expected": "9"
+        },
+        {
+          "key": "product",
+          "label": "Product of roots",
+          "type": "number",
+          "expected": "-3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of tan(3 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of roots</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L04-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-P01",
+      "family_uid": "M4U-9231-CPX-V2-L05-F01",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 1",
+      "collection": "short",
+      "prompt_html": "<p>Using complex reciprocal-power pairings, express \\(\\cos^4\\theta\\) in multiple angles and hence evaluate \\(\\int_0^{\\dfrac{\\pi}{3}}\\cos^4\\theta\\,\\mathrm d\\theta\\).</p>",
+      "answer_html": "<p>Constant coefficient: \\(\\dfrac{3}{8}\\)</p><p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{8}\\)</p><p>Exact integral: \\(\\dfrac{7 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}\\)</p>",
+      "solution_html": "<p>Expand \\((z+z^{-1})^4=16\\cos^4\\theta\\) and pair. This gives \\(\\cos^4\\theta=\\frac38+\\frac12\\cos2\\theta+\\frac18\\cos4\\theta\\). Integrate each harmonic: \\[I=\\left[\\frac{3\\theta}8+\\frac{\\sin2\\theta}4+\\frac{\\sin4\\theta}{32}\\right]_0^{\\dfrac{\\pi}{3}}=\\dfrac{7 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}.\\] The nonconstant terms do not both vanish at this endpoint.</p><p>Constant coefficient: \\(\\dfrac{3}{8}\\)</p><p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{8}\\)</p><p>Exact integral: \\(\\dfrac{7 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}\\)</p>",
+      "hint_html": "<p>Retain both sine boundary terms; the special half-period cancellation does not apply at a general angle.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "constant",
+          "label": "Constant coefficient",
+          "type": "number",
+          "expected": "3/8"
+        },
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "1/8"
+        },
+        {
+          "key": "integral",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "7*sqrt(3)/64 + pi/8",
+          "constant": {
+            "kind": "pi"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Constant coefficient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact integral</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-V01",
+      "family_uid": "M4U-9231-CPX-V2-L05-F01",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Using complex reciprocal-power pairings, express \\(\\cos^4\\theta\\) in multiple angles and hence evaluate \\(\\int_0^{\\dfrac{\\pi}{6}}\\cos^4\\theta\\,\\mathrm d\\theta\\).</p>",
+      "answer_html": "<p>Constant coefficient: \\(\\dfrac{3}{8}\\)</p><p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{8}\\)</p><p>Exact integral: \\(\\dfrac{\\pi}{16} + \\dfrac{9 \\sqrt{3}}{64}\\)</p>",
+      "solution_html": "<p>Expand \\((z+z^{-1})^4=16\\cos^4\\theta\\) and pair. This gives \\(\\cos^4\\theta=\\frac38+\\frac12\\cos2\\theta+\\frac18\\cos4\\theta\\). Integrate each harmonic: \\[I=\\left[\\frac{3\\theta}8+\\frac{\\sin2\\theta}4+\\frac{\\sin4\\theta}{32}\\right]_0^{\\dfrac{\\pi}{6}}=\\dfrac{\\pi}{16} + \\dfrac{9 \\sqrt{3}}{64}.\\] The nonconstant terms do not both vanish at this endpoint.</p><p>Constant coefficient: \\(\\dfrac{3}{8}\\)</p><p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{8}\\)</p><p>Exact integral: \\(\\dfrac{\\pi}{16} + \\dfrac{9 \\sqrt{3}}{64}\\)</p>",
+      "hint_html": "<p>Retain both sine boundary terms; the special half-period cancellation does not apply at a general angle.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "constant",
+          "label": "Constant coefficient",
+          "type": "number",
+          "expected": "3/8"
+        },
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "1/8"
+        },
+        {
+          "key": "integral",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "pi/16 + 9*sqrt(3)/64",
+          "constant": {
+            "kind": "pi"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Constant coefficient</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact integral</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-P02",
+      "family_uid": "M4U-9231-CPX-V2-L05-F02",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 2",
+      "collection": "short",
+      "prompt_html": "<p>Derive \\(\\sin^4\\theta\\) using \\((z-z^{-1})^4\\), then evaluate \\(\\int_0^{\\dfrac{\\pi}{4}}\\sin^4\\theta\\,\\mathrm d\\theta\\) exactly.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Exact integral: \\(- \\dfrac{1}{4} + \\dfrac{3 \\pi}{32}\\)</p>",
+      "solution_html": "<p>The divisor \\((2i)^4=16\\). Pair the expansion to obtain \\[\\sin^4\\theta=\\frac38-\\frac12\\cos2\\theta+\\frac18\\cos4\\theta.\\] Thus \\[I=\\left[\\frac{3\\theta}8-\\frac{\\sin2\\theta}4+\\frac{\\sin4\\theta}{32}\\right]_0^{\\dfrac{\\pi}{4}}=- \\dfrac{1}{4} + \\dfrac{3 \\pi}{32}.\\]</p><p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Exact integral: \\(- \\dfrac{1}{4} + \\dfrac{3 \\pi}{32}\\)</p>",
+      "hint_html": "<p>The cosine-second-harmonic term has a negative coefficient; integrate its angle factor as well.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "integral",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "-1/4 + 3*pi/32",
+          "constant": {
+            "kind": "pi"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact integral</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-V02",
+      "family_uid": "M4U-9231-CPX-V2-L05-F02",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Derive \\(\\sin^4\\theta\\) using \\((z-z^{-1})^4\\), then evaluate \\(\\int_0^{\\dfrac{\\pi}{3}}\\sin^4\\theta\\,\\mathrm d\\theta\\) exactly.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Exact integral: \\(- \\dfrac{9 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}\\)</p>",
+      "solution_html": "<p>The divisor \\((2i)^4=16\\). Pair the expansion to obtain \\[\\sin^4\\theta=\\frac38-\\frac12\\cos2\\theta+\\frac18\\cos4\\theta.\\] Thus \\[I=\\left[\\frac{3\\theta}8-\\frac{\\sin2\\theta}4+\\frac{\\sin4\\theta}{32}\\right]_0^{\\dfrac{\\pi}{3}}=- \\dfrac{9 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}.\\]</p><p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Exact integral: \\(- \\dfrac{9 \\sqrt{3}}{64} + \\dfrac{\\pi}{8}\\)</p>",
+      "hint_html": "<p>The cosine-second-harmonic term has a negative coefficient; integrate its angle factor as well.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "integral",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "-9*sqrt(3)/64 + pi/8",
+          "constant": {
+            "kind": "pi"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact integral</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-P03",
+      "family_uid": "M4U-9231-CPX-V2-L05-F03",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use complex-number identities to find the mean value of \\(f(\\theta)=2\\sin^2\\theta\\cos^2\\theta+1\\sin^2\\theta\\) on \\([0,2\\pi]\\). Give the coefficients of its nonconstant harmonics as well.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(- \\dfrac{1}{4}\\)</p><p>Mean value: \\(\\dfrac{3}{4}\\)</p>",
+      "solution_html": "<p>Use \\(\\sin^2\\theta\\cos^2\\theta=\\frac18(1-\\cos4\\theta)\\) and \\(\\sin^2\\theta=\\frac12(1-\\cos2\\theta)\\). Therefore \\[f(\\theta)=\\dfrac{3}{4}-\\dfrac{1}{2}\\cos2\\theta-\\dfrac{1}{4}\\cos4\\theta.\\] Nonconstant harmonics integrate to zero over the full period, leaving mean \\(\\dfrac{3}{4}\\).</p><p>Coefficient of cos(2 theta): \\(- \\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(- \\dfrac{1}{4}\\)</p><p>Mean value: \\(\\dfrac{3}{4}\\)</p>",
+      "hint_html": "<p>A mean divides the integral by the interval length; here it equals the constant harmonic coefficient.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "-1/4"
+        },
+        {
+          "key": "mean",
+          "label": "Mean value",
+          "type": "number",
+          "expected": "3/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Mean value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L05-V03",
+      "family_uid": "M4U-9231-CPX-V2-L05-F03",
+      "lesson": "harmonics",
+      "title": "Powers of sine and cosine · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use complex-number identities to find the mean value of \\(f(\\theta)=3\\sin^2\\theta\\cos^2\\theta+2\\sin^2\\theta\\) on \\([0,2\\pi]\\). Give the coefficients of its nonconstant harmonics as well.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(-1\\)</p><p>Coefficient of cos(4 theta): \\(- \\dfrac{3}{8}\\)</p><p>Mean value: \\(\\dfrac{11}{8}\\)</p>",
+      "solution_html": "<p>Use \\(\\sin^2\\theta\\cos^2\\theta=\\frac18(1-\\cos4\\theta)\\) and \\(\\sin^2\\theta=\\frac12(1-\\cos2\\theta)\\). Therefore \\[f(\\theta)=\\dfrac{11}{8}-1\\cos2\\theta-\\dfrac{3}{8}\\cos4\\theta.\\] Nonconstant harmonics integrate to zero over the full period, leaving mean \\(\\dfrac{11}{8}\\).</p><p>Coefficient of cos(2 theta): \\(-1\\)</p><p>Coefficient of cos(4 theta): \\(- \\dfrac{3}{8}\\)</p><p>Mean value: \\(\\dfrac{11}{8}\\)</p>",
+      "hint_html": "<p>A mean divides the integral by the interval length; here it equals the constant harmonic coefficient.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "-3/8"
+        },
+        {
+          "key": "mean",
+          "label": "Mean value",
+          "type": "number",
+          "expected": "11/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Mean value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L05-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-P01",
+      "family_uid": "M4U-9231-CPX-V2-L06-F01",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 1",
+      "collection": "short",
+      "prompt_html": "<p>Let \\(\\omega=e^{\\frac{2\\pi i}{8}}\\). Simplify \\(\\omega^{17}+\\omega^{-7}\\), and evaluate \\(\\sum_{r=0}^{7}\\omega^{3r}\\). Explain how many distinct vertices the second sequence visits.</p>",
+      "answer_html": "<p>Coefficient of omega in the first result: \\(2\\)</p><p>Exact power sum: \\(0\\)</p><p>Number of distinct vertices: \\(8\\)</p>",
+      "solution_html": "<p>Both exponents are congruent to 1 modulo \\(8\\), so the first result is \\(2\\omega\\). For the second sequence the ratio is \\(\\omega^{3}\\ne1\\) and its \\(8\\)th power is 1, giving sum zero. Its order is \\(\\frac{8}{\\gcd(8,3)}=8\\), so those vertices may be visited more than once.</p><p>Coefficient of omega in the first result: \\(2\\)</p><p>Exact power sum: \\(0\\)</p><p>Number of distinct vertices: \\(8\\)</p>",
+      "hint_html": "<p>A power step need not visit every vertex, although summing a whole number of its cycles still gives zero.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "coefficient",
+          "label": "Coefficient of omega in the first result",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "sum",
+          "label": "Exact power sum",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "vertices",
+          "label": "Number of distinct vertices",
+          "type": "number",
+          "expected": "8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of omega in the first result</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact power sum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct vertices</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-V01",
+      "family_uid": "M4U-9231-CPX-V2-L06-F01",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Let \\(\\omega=e^{\\frac{2\\pi i}{10}}\\). Simplify \\(\\omega^{21}+\\omega^{-9}\\), and evaluate \\(\\sum_{r=0}^{9}\\omega^{2r}\\). Explain how many distinct vertices the second sequence visits.</p>",
+      "answer_html": "<p>Coefficient of omega in the first result: \\(2\\)</p><p>Exact power sum: \\(0\\)</p><p>Number of distinct vertices: \\(5\\)</p>",
+      "solution_html": "<p>Both exponents are congruent to 1 modulo \\(10\\), so the first result is \\(2\\omega\\). For the second sequence the ratio is \\(\\omega^{2}\\ne1\\) and its \\(10\\)th power is 1, giving sum zero. Its order is \\(\\frac{10}{\\gcd(10,2)}=5\\), so those vertices may be visited more than once.</p><p>Coefficient of omega in the first result: \\(2\\)</p><p>Exact power sum: \\(0\\)</p><p>Number of distinct vertices: \\(5\\)</p>",
+      "hint_html": "<p>A power step need not visit every vertex, although summing a whole number of its cycles still gives zero.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "coefficient",
+          "label": "Coefficient of omega in the first result",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "sum",
+          "label": "Exact power sum",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "vertices",
+          "label": "Number of distinct vertices",
+          "type": "number",
+          "expected": "5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of omega in the first result</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact power sum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of distinct vertices</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-P02",
+      "family_uid": "M4U-9231-CPX-V2-L06-F02",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 2",
+      "collection": "short",
+      "prompt_html": "<p>For \\((z-(2 i))^{5}=243\\), show that the roots form a regular polygon. Find the sum of all roots and their common distance from the centre.</p>",
+      "answer_html": "<p>Sum of all roots: \\(10 i\\)</p><p>Common distance: \\(3\\)</p>",
+      "solution_html": "<p>Each root is \\(z_k=2 i+3\\omega^k\\), where \\(\\omega=e^{\\frac{2\\pi i}{5}}\\). The root-of-unity vectors sum to zero; hence \\[\\sum z_k=5(2 i)=10 i.\\] Every centred modulus is \\(3\\).</p><p>Sum of all roots: \\(10 i\\)</p><p>Common distance: \\(3\\)</p>",
+      "hint_html": "<p>Sum the common translation once for each root; the centred vectors cancel.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Sum of all roots",
+          "type": "pairs",
+          "expected": "10*i",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "distance",
+          "label": "Common distance",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of all roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common distance</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-V02",
+      "family_uid": "M4U-9231-CPX-V2-L06-F02",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 2",
+      "collection": "variant",
+      "prompt_html": "<p>For \\((z-(1 - i))^{7}=128\\), show that the roots form a regular polygon. Find the sum of all roots and their common distance from the centre.</p>",
+      "answer_html": "<p>Sum of all roots: \\(7 - 7 i\\)</p><p>Common distance: \\(2\\)</p>",
+      "solution_html": "<p>Each root is \\(z_k=1 - i+2\\omega^k\\), where \\(\\omega=e^{\\frac{2\\pi i}{7}}\\). The root-of-unity vectors sum to zero; hence \\[\\sum z_k=7(1 - i)=7 - 7 i.\\] Every centred modulus is \\(2\\).</p><p>Sum of all roots: \\(7 - 7 i\\)</p><p>Common distance: \\(2\\)</p>",
+      "hint_html": "<p>Sum the common translation once for each root; the centred vectors cancel.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Sum of all roots",
+          "type": "pairs",
+          "expected": "7 - 7*i",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "distance",
+          "label": "Common distance",
+          "type": "number",
+          "expected": "2"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of all roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Common distance</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-P03",
+      "family_uid": "M4U-9231-CPX-V2-L06-F03",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 3",
+      "collection": "short",
+      "prompt_html": "<p>Two conjugate roots have modulus \\(3\\) and arguments \\(\\pm\\dfrac{\\pi}{3}\\). Obtain their monic real quadratic factor and give the product of the two roots.</p>",
+      "answer_html": "<p>Monic quadratic in z: \\(z^{2} - 3 z + 9\\)</p><p>Root product: \\(9\\)</p>",
+      "solution_html": "<p>The root sum is \\(2(3)\\cos(\\dfrac{\\pi}{3})=3\\) and their product is \\(9\\). By the factor theorem \\[\\bigl(z-3e^{i\\dfrac{\\pi}{3}}\\bigr)\\bigl(z-3e^{-i\\dfrac{\\pi}{3}}\\bigr)=z^{2} - 3 z + 9.\\]</p><p>Monic quadratic in z: \\(z^{2} - 3 z + 9\\)</p><p>Root product: \\(9\\)</p>",
+      "hint_html": "<p>The linear coefficient is minus the root sum; the constant is the positive modulus squared.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "factor",
+          "label": "Monic quadratic in z",
+          "type": "polynomial",
+          "expected": "z^2 - 3*z + 9",
+          "variables": [
+            "z"
+          ]
+        },
+        {
+          "key": "product",
+          "label": "Root product",
+          "type": "number",
+          "expected": "9"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Monic quadratic in z</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root product</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L06-V03",
+      "family_uid": "M4U-9231-CPX-V2-L06-F03",
+      "lesson": "unity",
+      "title": "Roots of unity and their applications · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Two conjugate roots have modulus \\(2\\) and arguments \\(\\pm\\dfrac{\\pi}{4}\\). Obtain their monic real quadratic factor and give the product of the two roots.</p>",
+      "answer_html": "<p>Monic quadratic in z: \\(z^{2} - 2 \\sqrt{2} z + 4\\)</p><p>Root product: \\(4\\)</p>",
+      "solution_html": "<p>The root sum is \\(2(2)\\cos(\\dfrac{\\pi}{4})=2 \\sqrt{2}\\) and their product is \\(4\\). By the factor theorem \\[\\bigl(z-2e^{i\\dfrac{\\pi}{4}}\\bigr)\\bigl(z-2e^{-i\\dfrac{\\pi}{4}}\\bigr)=z^{2} - 2 \\sqrt{2} z + 4.\\]</p><p>Monic quadratic in z: \\(z^{2} - 2 \\sqrt{2} z + 4\\)</p><p>Root product: \\(4\\)</p>",
+      "hint_html": "<p>The linear coefficient is minus the root sum; the constant is the positive modulus squared.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "factor",
+          "label": "Monic quadratic in z",
+          "type": "polynomial",
+          "expected": "z^2 - 2*sqrt(2)*z + 4",
+          "variables": [
+            "z"
+          ]
+        },
+        {
+          "key": "product",
+          "label": "Root product",
+          "type": "number",
+          "expected": "4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Monic quadratic in z</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root product</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L06-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-P01",
+      "family_uid": "M4U-9231-CPX-V2-L07-F01",
+      "lesson": "sums",
+      "title": "Finite complex summations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Use one complex geometric progression to evaluate both \\(C=\\sum_{r=1}^{5}\\cos(\\dfrac{\\pi}{3}r)\\) and \\(S=\\sum_{r=1}^{5}\\sin(\\dfrac{\\pi}{3}r)\\).</p>",
+      "answer_html": "<p>Complete value C + iS: \\(-1\\)</p>",
+      "solution_html": "<p>Put \\(q=e^{i\\dfrac{\\pi}{3}}\\). The complex sum begins with \\(q\\) and contains \\(5\\) terms: \\[C+iS=\\frac{q(1-q^{5})}{1-q}=-1.\\] Simplify the entire quotient before extracting its two components.</p><p>Complete value C + iS: \\(-1\\)</p>",
+      "hint_html": "<p>The first index is 1, so the numerator includes q; do not take the real part of numerator and denominator separately.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Complete value C + iS",
+          "type": "pairs",
+          "expected": "-1",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete value C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-V01",
+      "family_uid": "M4U-9231-CPX-V2-L07-F01",
+      "lesson": "sums",
+      "title": "Finite complex summations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Use one complex geometric progression to evaluate both \\(C=\\sum_{r=1}^{4}\\cos(\\dfrac{\\pi}{4}r)\\) and \\(S=\\sum_{r=1}^{4}\\sin(\\dfrac{\\pi}{4}r)\\).</p>",
+      "answer_html": "<p>Complete value C + iS: \\(-1 + i \\left(1 + \\sqrt{2}\\right)\\)</p>",
+      "solution_html": "<p>Put \\(q=e^{i\\dfrac{\\pi}{4}}\\). The complex sum begins with \\(q\\) and contains \\(4\\) terms: \\[C+iS=\\frac{q(1-q^{4})}{1-q}=-1 + i + \\sqrt{2} i.\\] Simplify the entire quotient before extracting its two components.</p><p>Complete value C + iS: \\(-1 + i \\left(1 + \\sqrt{2}\\right)\\)</p>",
+      "hint_html": "<p>The first index is 1, so the numerator includes q; do not take the real part of numerator and denominator separately.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Complete value C + iS",
+          "type": "pairs",
+          "expected": "-1 + i*(1 + sqrt(2))",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete value C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-P02",
+      "family_uid": "M4U-9231-CPX-V2-L07-F02",
+      "lesson": "sums",
+      "title": "Finite complex summations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Using a weighted complex GP, find \\(\\sum_{r=0}^3 2^r\\cos\\frac{r\\pi}2\\) and the corresponding sine sum.</p>",
+      "answer_html": "<p>Complete value C + iS: \\(-3 - 6 i\\)</p>",
+      "solution_html": "<p>The ratio is \\(q=2i\\) and there are four terms. The finite formula has no convergence restriction: \\[C+iS=\\frac{1-(2i)^4}{1-2i}=-3 - 6 i.\\] Check against \\(1+2i-4-8i\\).</p><p>Complete value C + iS: \\(-3 - 6 i\\)</p>",
+      "hint_html": "<p>A finite GP may have ratio modulus greater than one. Keep the constant r = 0 term.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Complete value C + iS",
+          "type": "pairs",
+          "expected": "-3 - 6*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete value C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-V02",
+      "family_uid": "M4U-9231-CPX-V2-L07-F02",
+      "lesson": "sums",
+      "title": "Finite complex summations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Using a weighted complex GP, find \\(\\sum_{r=0}^3 3^r\\cos\\frac{r\\pi}2\\) and the corresponding sine sum.</p>",
+      "answer_html": "<p>Complete value C + iS: \\(-8 - 24 i\\)</p>",
+      "solution_html": "<p>The ratio is \\(q=3i\\) and there are four terms. The finite formula has no convergence restriction: \\[C+iS=\\frac{1-(3i)^4}{1-3i}=-8 - 24 i.\\] Check against \\(1+3i-9-27i\\).</p><p>Complete value C + iS: \\(-8 - 24 i\\)</p>",
+      "hint_html": "<p>A finite GP may have ratio modulus greater than one. Keep the constant r = 0 term.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Complete value C + iS",
+          "type": "pairs",
+          "expected": "-8 - 24*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete value C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-P03",
+      "family_uid": "M4U-9231-CPX-V2-L07-F03",
+      "lesson": "sums",
+      "title": "Finite complex summations · 3",
+      "collection": "short",
+      "prompt_html": "<p>Evaluate the shifted cosine and sine sums represented by \\(T=\\sum_{r=2}^{5}e^{\\dfrac{\\pi}{4}ri}\\) using a GP. State the number of terms.</p>",
+      "answer_html": "<p>Number of terms: \\(4\\)</p><p>Exact T: \\(- \\sqrt{2} - 1 + i\\)</p>",
+      "solution_html": "<p>Write \\(q=e^{i\\dfrac{\\pi}{4}}\\). The first term is \\(q^{2}\\) and there are \\(4\\) terms, so \\[T=\\frac{q^{2}(1-q^{4})}{1-q}=- \\sqrt{2} - 1 + i.\\] Take real and imaginary parts only after simplifying.</p><p>Number of terms: \\(4\\)</p><p>Exact T: \\(- \\sqrt{2} - 1 + i\\)</p>",
+      "hint_html": "<p>From the first index to the last inclusive there is one more term than their difference.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "sum",
+          "label": "Exact T",
+          "type": "pairs",
+          "expected": "-sqrt(2) - 1 + i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact T</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L07-V03",
+      "family_uid": "M4U-9231-CPX-V2-L07-F03",
+      "lesson": "sums",
+      "title": "Finite complex summations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Evaluate the shifted cosine and sine sums represented by \\(T=\\sum_{r=3}^{7}e^{\\dfrac{\\pi}{3}ri}\\) using a GP. State the number of terms.</p>",
+      "answer_html": "<p>Number of terms: \\(5\\)</p><p>Exact T: \\(\\dfrac{1}{2} - \\dfrac{\\sqrt{3} i}{2}\\)</p>",
+      "solution_html": "<p>Write \\(q=e^{i\\dfrac{\\pi}{3}}\\). The first term is \\(q^{3}\\) and there are \\(5\\) terms, so \\[T=\\frac{q^{3}(1-q^{5})}{1-q}=\\dfrac{1}{2} - \\dfrac{\\sqrt{3} i}{2}.\\] Take real and imaginary parts only after simplifying.</p><p>Number of terms: \\(5\\)</p><p>Exact T: \\(\\dfrac{1}{2} - \\dfrac{\\sqrt{3} i}{2}\\)</p>",
+      "hint_html": "<p>From the first index to the last inclusive there is one more term than their difference.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "terms",
+          "label": "Number of terms",
+          "type": "number",
+          "expected": "5"
+        },
+        {
+          "key": "sum",
+          "label": "Exact T",
+          "type": "pairs",
+          "expected": "1/2 - sqrt(3)*i/2",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of terms</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact T</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L07-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-P01",
+      "family_uid": "M4U-9231-CPX-V2-L08-F01",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Find the exact complex sum \\(\\sum_{r=0}^\\infty (\\dfrac{1}{3})^r e^{\\frac{ir\\pi}2}\\), giving the convergence condition before evaluating.</p>",
+      "answer_html": "<p>Modulus of the ratio: \\(\\dfrac{1}{3}\\)</p><p>Exact infinite sum: \\(\\dfrac{9}{10} + \\dfrac{3 i}{10}\\)</p>",
+      "solution_html": "<p>The ratio is \\(q=\\dfrac{1}{3}i\\) with \\(|q|=\\dfrac{1}{3}<1\\). Thus \\[T=\\frac1{1-\\dfrac{1}{3}i}=\\dfrac{9}{10} + \\dfrac{3 i}{10}.\\] The real part includes the zero-index term 1; the sine sum has zero at that index.</p><p>Modulus of the ratio: \\(\\dfrac{1}{3}\\)</p><p>Exact infinite sum: \\(\\dfrac{9}{10} + \\dfrac{3 i}{10}\\)</p>",
+      "hint_html": "<p>Conjugate the full denominator and keep the sign of a in the imaginary component.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "modulus",
+          "label": "Modulus of the ratio",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "sum",
+          "label": "Exact infinite sum",
+          "type": "pairs",
+          "expected": "9/10 + 3*i/10",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Modulus of the ratio</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact infinite sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-V01",
+      "family_uid": "M4U-9231-CPX-V2-L08-F01",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Find the exact complex sum \\(\\sum_{r=0}^\\infty (- \\dfrac{1}{2})^r e^{\\frac{ir\\pi}2}\\), giving the convergence condition before evaluating.</p>",
+      "answer_html": "<p>Modulus of the ratio: \\(\\dfrac{1}{2}\\)</p><p>Exact infinite sum: \\(\\dfrac{4}{5} - \\dfrac{2 i}{5}\\)</p>",
+      "solution_html": "<p>The ratio is \\(q=- \\dfrac{1}{2}i\\) with \\(|q|=\\dfrac{1}{2}<1\\). Thus \\[T=\\frac1{1+ \\dfrac{1}{2}i}=\\dfrac{4}{5} - \\dfrac{2 i}{5}.\\] The real part includes the zero-index term 1; the sine sum has zero at that index.</p><p>Modulus of the ratio: \\(\\dfrac{1}{2}\\)</p><p>Exact infinite sum: \\(\\dfrac{4}{5} - \\dfrac{2 i}{5}\\)</p>",
+      "hint_html": "<p>Conjugate the full denominator and keep the sign of a in the imaginary component.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "modulus",
+          "label": "Modulus of the ratio",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "sum",
+          "label": "Exact infinite sum",
+          "type": "pairs",
+          "expected": "4/5 - 2*i/5",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Modulus of the ratio</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact infinite sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-P02",
+      "family_uid": "M4U-9231-CPX-V2-L08-F02",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Evaluate \\(\\sum_{r=2}^\\infty \\dfrac{1}{2}^r e^{i(\\dfrac{\\pi}{3})r}\\) exactly, including both Cartesian components.</p>",
+      "answer_html": "<p>Exact complex sum: \\(- \\dfrac{1}{4} + \\dfrac{\\sqrt{3} i}{12}\\)</p>",
+      "solution_html": "<p>Here \\(q=\\dfrac{1}{4} + \\dfrac{\\sqrt{3} i}{4}\\) and \\(|q|=\\dfrac{1}{2}<1\\). The first term is \\(q^2\\), so \\[T=\\frac{q^2}{1-q}=- \\dfrac{1}{4} + \\dfrac{\\sqrt{3} i}{12}.\\] The sum from zero would instead have numerator 1; the changed index must be applied before taking components.</p><p>Exact complex sum: \\(- \\dfrac{1}{4} + \\dfrac{\\sqrt{3} i}{12}\\)</p>",
+      "hint_html": "<p>Use q squared in the numerator because the sum begins at r = 2; the denominator still uses the same ratio.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact complex sum",
+          "type": "pairs",
+          "expected": "-1/4 + sqrt(3)*i/12",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact complex sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-V02",
+      "family_uid": "M4U-9231-CPX-V2-L08-F02",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Evaluate \\(\\sum_{r=2}^\\infty \\dfrac{1}{3}^r e^{i(\\dfrac{\\pi}{4})r}\\) exactly, including both Cartesian components.</p>",
+      "answer_html": "<p>Exact complex sum: \\(\\dfrac{1}{-20 + 6 \\sqrt{2}} - \\dfrac{\\left(-3 + \\sqrt{2}\\right) \\left(10 - 3 \\sqrt{2}\\right)}{6 \\left(-10 + 3 \\sqrt{2}\\right)^{2}} + i \\left(\\dfrac{-3 + \\sqrt{2}}{-60 + 18 \\sqrt{2}} + \\dfrac{10 - 3 \\sqrt{2}}{2 \\left(-10 + 3 \\sqrt{2}\\right)^{2}}\\right)\\)</p>",
+      "solution_html": "<p>Here \\(q=\\dfrac{\\sqrt{2}}{6} + \\dfrac{\\sqrt{2} i}{6}\\) and \\(|q|=\\dfrac{1}{3}<1\\). The first term is \\(q^2\\), so \\[T=\\frac{q^2}{1-q}=\\dfrac{3 - 3 i + \\sqrt{2} i}{3 \\left(-10 - 10 i + 3 \\sqrt{2} \\left(1 + i\\right)\\right)}.\\] The sum from zero would instead have numerator 1; the changed index must be applied before taking components.</p><p>Exact complex sum: \\(\\dfrac{1}{-20 + 6 \\sqrt{2}} - \\dfrac{\\left(-3 + \\sqrt{2}\\right) \\left(10 - 3 \\sqrt{2}\\right)}{6 \\left(-10 + 3 \\sqrt{2}\\right)^{2}} + i \\left(\\dfrac{-3 + \\sqrt{2}}{-60 + 18 \\sqrt{2}} + \\dfrac{10 - 3 \\sqrt{2}}{2 \\left(-10 + 3 \\sqrt{2}\\right)^{2}}\\right)\\)</p>",
+      "hint_html": "<p>Use q squared in the numerator because the sum begins at r = 2; the denominator still uses the same ratio.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact complex sum",
+          "type": "pairs",
+          "expected": "1/(2*(-10 + 3*sqrt(2))) - (-3 + sqrt(2))*(10 - 3*sqrt(2))/(6*(-10 + 3*sqrt(2))^2) + i*((-3 + sqrt(2))/(6*(-10 + 3*sqrt(2))) + (10 - 3*sqrt(2))/(2*(-10 + 3*sqrt(2))^2))",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact complex sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-P03",
+      "family_uid": "M4U-9231-CPX-V2-L08-F03",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(0<a<1\\), the real part of \\(\\sum_{r=0}^\\infty a^r e^{\\frac{ir\\pi}2}\\) is \\(\\dfrac{9}{10}\\). Determine a and the imaginary part, justifying the chosen sign.</p>",
+      "answer_html": "<p>Permitted value of a: \\(\\dfrac{1}{3}\\)</p><p>Imaginary part: \\(\\dfrac{3}{10}\\)</p>",
+      "solution_html": "<p>The geometric ratio has modulus \\(a<1\\). Rationalising gives \\(T=\\frac{1+ai}{1+a^2}\\). From \\(\\frac1{1+a^2}=\\dfrac{9}{10}\\), obtain \\(a^2=\\dfrac{1}{9}\\). The stated domain selects \\(a=\\dfrac{1}{3}\\), then \\(\\operatorname{Im}T=\\dfrac{3}{10}\\).</p><p>Permitted value of a: \\(\\dfrac{1}{3}\\)</p><p>Imaginary part: \\(\\dfrac{3}{10}\\)</p>",
+      "hint_html": "<p>Use the original positive-parameter domain to choose the algebraic square-root branch.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "Permitted value of a",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "imaginary",
+          "label": "Imaginary part",
+          "type": "number",
+          "expected": "3/10"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Permitted value of a</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Imaginary part</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L08-V03",
+      "family_uid": "M4U-9231-CPX-V2-L08-F03",
+      "lesson": "infinite",
+      "title": "Infinite complex summations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(0<a<1\\), the real part of \\(\\sum_{r=0}^\\infty a^r e^{\\frac{ir\\pi}2}\\) is \\(\\dfrac{9}{13}\\). Determine a and the imaginary part, justifying the chosen sign.</p>",
+      "answer_html": "<p>Permitted value of a: \\(\\dfrac{2}{3}\\)</p><p>Imaginary part: \\(\\dfrac{6}{13}\\)</p>",
+      "solution_html": "<p>The geometric ratio has modulus \\(a<1\\). Rationalising gives \\(T=\\frac{1+ai}{1+a^2}\\). From \\(\\frac1{1+a^2}=\\dfrac{9}{13}\\), obtain \\(a^2=\\dfrac{4}{9}\\). The stated domain selects \\(a=\\dfrac{2}{3}\\), then \\(\\operatorname{Im}T=\\dfrac{6}{13}\\).</p><p>Permitted value of a: \\(\\dfrac{2}{3}\\)</p><p>Imaginary part: \\(\\dfrac{6}{13}\\)</p>",
+      "hint_html": "<p>Use the original positive-parameter domain to choose the algebraic square-root branch.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "a",
+          "label": "Permitted value of a",
+          "type": "number",
+          "expected": "2/3"
+        },
+        {
+          "key": "imaginary",
+          "label": "Imaginary part",
+          "type": "number",
+          "expected": "6/13"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Permitted value of a</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Imaginary part</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L08-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-P01",
+      "family_uid": "M4U-9231-CPX-V2-L09-F01",
+      "lesson": "binomial",
+      "title": "Binomial summations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Evaluate both binomial sums represented by \\(C+iS=\\sum_{r=0}^{6}\\binom{6}r e^{\\frac{ir\\pi}2}\\) using one complex power.</p>",
+      "answer_html": "<p>Exact C + iS: \\(- 8 i\\)</p>",
+      "solution_html": "<p>The binomial theorem gives \\(C+iS=(1+i)^{6}\\). Its modulus is \\((\\sqrt2)^{6}\\) and argument \\(6\\frac\\pi4\\). De Moivre gives \\[C+iS=- 8 i.\\] The weights are binomial coefficients, so the GP formula does not apply.</p><p>Exact C + iS: \\(- 8 i\\)</p>",
+      "hint_html": "<p>Convert the binomial base 1 + i to exponential form and raise its modulus as well as its argument.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact C + iS",
+          "type": "pairs",
+          "expected": "-8*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-V01",
+      "family_uid": "M4U-9231-CPX-V2-L09-F01",
+      "lesson": "binomial",
+      "title": "Binomial summations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Evaluate both binomial sums represented by \\(C+iS=\\sum_{r=0}^{12}\\binom{12}r e^{\\frac{ir\\pi}2}\\) using one complex power.</p>",
+      "answer_html": "<p>Exact C + iS: \\(-64\\)</p>",
+      "solution_html": "<p>The binomial theorem gives \\(C+iS=(1+i)^{12}\\). Its modulus is \\((\\sqrt2)^{12}\\) and argument \\(12\\frac\\pi4\\). De Moivre gives \\[C+iS=-64.\\] The weights are binomial coefficients, so the GP formula does not apply.</p><p>Exact C + iS: \\(-64\\)</p>",
+      "hint_html": "<p>Convert the binomial base 1 + i to exponential form and raise its modulus as well as its argument.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact C + iS",
+          "type": "pairs",
+          "expected": "-64",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact C + iS</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-P02",
+      "family_uid": "M4U-9231-CPX-V2-L09-F02",
+      "lesson": "binomial",
+      "title": "Binomial summations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Evaluate \\(\\sum_{r=1}^{4}r\\binom{4}r e^{\\frac{ir\\pi}2}\\) by differentiating the finite binomial polynomial. Give both components.</p>",
+      "answer_html": "<p>Exact weighted complex sum: \\(-8 - 8 i\\)</p>",
+      "solution_html": "<p>For a formal variable z, differentiate \\((1+z)^{4}\\) and multiply by z: \\[\\sum r\\binom{4}r z^r=4z(1+z)^{3}.\\] Substitute \\(z=i\\) to obtain \\(-8 - 8 i\\). This is a finite polynomial calculation; no theory of complex differentiation is assumed.</p><p>Exact weighted complex sum: \\(-8 - 8 i\\)</p>",
+      "hint_html": "<p>Differentiating alone lowers every exponent by one, so multiplication by z restores the required index.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact weighted complex sum",
+          "type": "pairs",
+          "expected": "-8 - 8*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact weighted complex sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-V02",
+      "family_uid": "M4U-9231-CPX-V2-L09-F02",
+      "lesson": "binomial",
+      "title": "Binomial summations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Evaluate \\(\\sum_{r=1}^{3}r\\binom{3}r e^{\\frac{ir\\pi}2}\\) by differentiating the finite binomial polynomial. Give both components.</p>",
+      "answer_html": "<p>Exact weighted complex sum: \\(-6\\)</p>",
+      "solution_html": "<p>For a formal variable z, differentiate \\((1+z)^{3}\\) and multiply by z: \\[\\sum r\\binom{3}r z^r=3z(1+z)^{2}.\\] Substitute \\(z=i\\) to obtain \\(-6\\). This is a finite polynomial calculation; no theory of complex differentiation is assumed.</p><p>Exact weighted complex sum: \\(-6\\)</p>",
+      "hint_html": "<p>Differentiating alone lowers every exponent by one, so multiplication by z restores the required index.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact weighted complex sum",
+          "type": "pairs",
+          "expected": "-6",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact weighted complex sum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-P03",
+      "family_uid": "M4U-9231-CPX-V2-L09-F03",
+      "lesson": "binomial",
+      "title": "Binomial summations · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use a complex binomial power to evaluate \\(T=\\sum_{r=2}^{4}\\binom{4}r e^{\\frac{ir\\pi}3}\\) exactly. Give C + iS for the two corresponding trigonometric sums.</p>",
+      "answer_html": "<p>Exact T: \\(- \\dfrac{15}{2} + \\dfrac{5 \\sqrt{3} i}{2}\\)</p>",
+      "solution_html": "<p>Put \\(z=e^{\\frac{i\\pi}3}=\\frac12+\\frac{\\sqrt3}2i\\). The complete power is \\((1+z)^{4}\\); subtract the r = 0 and r = 1 terms: \\[T=(1+z)^{4}-1-4z=- \\dfrac{15}{2} + \\dfrac{5 \\sqrt{3} i}{2}.\\] Both real and imaginary contributions of the omitted terms must be removed.</p><p>Exact T: \\(- \\dfrac{15}{2} + \\dfrac{5 \\sqrt{3} i}{2}\\)</p>",
+      "hint_html": "<p>A later first index changes the sum: remove the constant and the full linear complex term.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact T",
+          "type": "pairs",
+          "expected": "-15/2 + 5*sqrt(3)*i/2",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact T</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L09-V03",
+      "family_uid": "M4U-9231-CPX-V2-L09-F03",
+      "lesson": "binomial",
+      "title": "Binomial summations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use a complex binomial power to evaluate \\(T=\\sum_{r=2}^{5}\\binom{5}r e^{\\frac{ir\\pi}3}\\) exactly. Give C + iS for the two corresponding trigonometric sums.</p>",
+      "answer_html": "<p>Exact T: \\(-17 + 2 \\sqrt{3} i\\)</p>",
+      "solution_html": "<p>Put \\(z=e^{\\frac{i\\pi}3}=\\frac12+\\frac{\\sqrt3}2i\\). The complete power is \\((1+z)^{5}\\); subtract the r = 0 and r = 1 terms: \\[T=(1+z)^{5}-1-5z=-17 + 2 \\sqrt{3} i.\\] Both real and imaginary contributions of the omitted terms must be removed.</p><p>Exact T: \\(-17 + 2 \\sqrt{3} i\\)</p>",
+      "hint_html": "<p>A later first index changes the sum: remove the constant and the full linear complex term.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact T",
+          "type": "pairs",
+          "expected": "-17 + 2*sqrt(3)*i",
+          "dimension": 2,
+          "complex": true
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact T</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L09-V03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-P01",
+      "family_uid": "M4U-9231-CPX-V2-L10-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "short",
+      "prompt_html": "<p>For \\(q=\\dfrac{1}{3}i\\), find the infinite sum, derive the complex remainder after n terms from r = 0, and find the least n making its modulus less than \\(\\dfrac{1}{100}\\).</p>",
+      "answer_html": "<p>Exact infinite sum: \\(\\dfrac{9}{10} + \\dfrac{3 i}{10}\\)</p><p>Least positive n: \\(5\\)</p>",
+      "solution_html": "<p>Since \\(|q|=\\dfrac{1}{3}<1\\), the infinite sum is \\(\\frac1{1-q}=\\dfrac{9}{10} + \\dfrac{3 i}{10}\\). Subtract the finite GP to obtain \\[R_n=\\frac{q^n}{1-q},\\qquad |R_n|=\\frac{(\\dfrac{1}{3})^n}{\\sqrt{\\dfrac{10}{9}}}.\\] Direct comparison gives \\(|R_{4}|\\ge \\dfrac{1}{100}\\) and \\(|R_{5}|<\\dfrac{1}{100}\\), so the least positive integer is \\(5\\).</p><p>Exact infinite sum: \\(\\dfrac{9}{10} + \\dfrac{3 i}{10}\\)</p><p>Least positive n: \\(5\\)</p>",
+      "hint_html": "<p>The error is the modulus of the complex remainder, not just its real or imaginary part.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact infinite sum",
+          "type": "pairs",
+          "expected": "9/10 + 3*i/10",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "n",
+          "label": "Least positive n",
+          "type": "number",
+          "expected": "5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact infinite sum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-P01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-V01",
+      "family_uid": "M4U-9231-CPX-V2-L10-F01",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 1",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(q=\\dfrac{1}{4}i\\), find the infinite sum, derive the complex remainder after n terms from r = 0, and find the least n making its modulus less than \\(\\dfrac{1}{1000}\\).</p>",
+      "answer_html": "<p>Exact infinite sum: \\(\\dfrac{16}{17} + \\dfrac{4 i}{17}\\)</p><p>Least positive n: \\(5\\)</p>",
+      "solution_html": "<p>Since \\(|q|=\\dfrac{1}{4}<1\\), the infinite sum is \\(\\frac1{1-q}=\\dfrac{16}{17} + \\dfrac{4 i}{17}\\). Subtract the finite GP to obtain \\[R_n=\\frac{q^n}{1-q},\\qquad |R_n|=\\frac{(\\dfrac{1}{4})^n}{\\sqrt{\\dfrac{17}{16}}}.\\] Direct comparison gives \\(|R_{4}|\\ge \\dfrac{1}{1000}\\) and \\(|R_{5}|<\\dfrac{1}{1000}\\), so the least positive integer is \\(5\\).</p><p>Exact infinite sum: \\(\\dfrac{16}{17} + \\dfrac{4 i}{17}\\)</p><p>Least positive n: \\(5\\)</p>",
+      "hint_html": "<p>The error is the modulus of the complex remainder, not just its real or imaginary part.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Exact infinite sum",
+          "type": "pairs",
+          "expected": "16/17 + 4*i/17",
+          "dimension": 2,
+          "complex": true
+        },
+        {
+          "key": "n",
+          "label": "Least positive n",
+          "type": "number",
+          "expected": "5"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact infinite sum</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Least positive n</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-V01"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-P02",
+      "family_uid": "M4U-9231-CPX-V2-L10-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "short",
+      "prompt_html": "<p>Let \\(\\omega=e^{\\frac{2\\pi i}{5}}\\) and \\(u=\\omega+\\omega^{-1}\\). Group conjugate pairs in the root sum to derive a monic polynomial in u. Hence find the sum and product of \\(\\cos\\frac{2r\\pi}{5}\\) for \\(r=1,\\ldots,2\\).</p>",
+      "answer_html": "<p>Monic polynomial in u: \\(u^{2} + u - 1\\)</p><p>Sum of the requested cosine values: \\(- \\dfrac{1}{2}\\)</p><p>Product of the requested cosine values: \\(- \\dfrac{1}{4}\\)</p>",
+      "solution_html": "<p>The root sum is zero and its real part is \\(1+2\\sum\\cos\\frac{2r\\pi}{5}=0\\), giving sum \\(-\\frac12\\). Use \\(\\omega^2+\\omega^{-2}=u^2-2\\) to obtain \\(u^{2} + u - 1=0\\). Its 2 roots are twice the requested cosines. Vieta gives their product, then divide by \\(2^{2}\\) to get \\(- \\dfrac{1}{4}\\).</p><p>Monic polynomial in u: \\(u^{2} + u - 1\\)</p><p>Sum of the requested cosine values: \\(- \\dfrac{1}{2}\\)</p><p>Product of the requested cosine values: \\(- \\dfrac{1}{4}\\)</p>",
+      "hint_html": "<p>Keep the factor 2 relating u to a cosine; it affects products once for every root.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Monic polynomial in u",
+          "type": "polynomial",
+          "expected": "u^2 + u - 1",
+          "variables": [
+            "u"
+          ]
+        },
+        {
+          "key": "sum",
+          "label": "Sum of the requested cosine values",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "product",
+          "label": "Product of the requested cosine values",
+          "type": "number",
+          "expected": "-1/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Monic polynomial in u</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of the requested cosine values</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of the requested cosine values</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-P02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-V02",
+      "family_uid": "M4U-9231-CPX-V2-L10-F02",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Let \\(\\omega=e^{\\frac{2\\pi i}{7}}\\) and \\(u=\\omega+\\omega^{-1}\\). Group conjugate pairs in the root sum to derive a monic polynomial in u. Hence find the sum and product of \\(\\cos\\frac{2r\\pi}{7}\\) for \\(r=1,\\ldots,3\\).</p>",
+      "answer_html": "<p>Monic polynomial in u: \\(u^{3} + u^{2} - 2 u - 1\\)</p><p>Sum of the requested cosine values: \\(- \\dfrac{1}{2}\\)</p><p>Product of the requested cosine values: \\(\\dfrac{1}{8}\\)</p>",
+      "solution_html": "<p>The root sum is zero and its real part is \\(1+2\\sum\\cos\\frac{2r\\pi}{7}=0\\), giving sum \\(-\\frac12\\). Use \\(\\omega^2+\\omega^{-2}=u^2-2\\) and \\(\\omega^3+\\omega^{-3}=u^3-3u\\) to obtain \\(u^{3} + u^{2} - 2 u - 1=0\\). Its 3 roots are twice the requested cosines. Vieta gives their product, then divide by \\(2^{3}\\) to get \\(\\dfrac{1}{8}\\).</p><p>Monic polynomial in u: \\(u^{3} + u^{2} - 2 u - 1\\)</p><p>Sum of the requested cosine values: \\(- \\dfrac{1}{2}\\)</p><p>Product of the requested cosine values: \\(\\dfrac{1}{8}\\)</p>",
+      "hint_html": "<p>Keep the factor 2 relating u to a cosine; it affects products once for every root.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "polynomial",
+          "label": "Monic polynomial in u",
+          "type": "polynomial",
+          "expected": "u^3 + u^2 - 2*u - 1",
+          "variables": [
+            "u"
+          ]
+        },
+        {
+          "key": "sum",
+          "label": "Sum of the requested cosine values",
+          "type": "number",
+          "expected": "-1/2"
+        },
+        {
+          "key": "product",
+          "label": "Product of the requested cosine values",
+          "type": "number",
+          "expected": "1/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Monic polynomial in u</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Sum of the requested cosine values</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Product of the requested cosine values</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-V02"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-P03",
+      "family_uid": "M4U-9231-CPX-V2-L10-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use complex reciprocal-power expansions to express \\(f(\\theta)=\\sin^4\\theta+2\\cos^4\\theta\\) in multiple angles. Hence give its mean on \\([0,2\\pi]\\) and justify why a translated function \\(f(\\theta+\\frac\\pi3)\\) has the same mean.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{3}{8}\\)</p><p>Mean value: \\(\\dfrac{9}{8}\\)</p><p>Reason the translated mean is unchanged: <p>Integration over any complete period has the same value.</p></p>",
+      "solution_html": "<p>Expand both fourth powers using \\(z\\pm z^{-1}\\). Combine the constant and harmonic terms: \\[f(\\theta)=\\dfrac{9}{8}+\\dfrac{1}{2}\\cos2\\theta+\\dfrac{3}{8}\\cos4\\theta.\\] Integrating over a complete period cancels both cosine terms. Dividing by \\(2\\pi\\) gives mean \\(\\dfrac{9}{8}\\). Translation changes the starting point of a complete-period integral but not its value.</p><p>Coefficient of cos(2 theta): \\(\\dfrac{1}{2}\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{3}{8}\\)</p><p>Mean value: \\(\\dfrac{9}{8}\\)</p><p>Reason the translated mean is unchanged: <p>Integration over any complete period has the same value.</p></p>",
+      "hint_html": "<p>Derive the harmonic form first; a mean is the integral divided by the interval length, and a full-period translate preserves it.</p>",
+      "marks": 4,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "3/8"
+        },
+        {
+          "key": "mean",
+          "label": "Mean value",
+          "type": "number",
+          "expected": "9/8"
+        },
+        {
+          "key": "reason",
+          "label": "Reason the translated mean is unchanged",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "<p>Integration over any complete period has the same value.</p>",
+            "1": "<p>Translation leaves every individual function value unchanged.</p>",
+            "2": "<p>All cosine terms are zero everywhere.</p>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Mean value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Reason the translated mean is unchanged</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-P03"
+    },
+    {
+      "id": "M4U-9231-CPX-V2-L10-V03",
+      "family_uid": "M4U-9231-CPX-V2-L10-F03",
+      "lesson": "mixed",
+      "title": "Mixed examination problems · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use complex reciprocal-power expansions to express \\(f(\\theta)=\\sin^4\\theta+3\\cos^4\\theta\\) in multiple angles. Hence give its mean on \\([0,2\\pi]\\) and justify why a translated function \\(f(\\theta+\\frac\\pi3)\\) has the same mean.</p>",
+      "answer_html": "<p>Coefficient of cos(2 theta): \\(1\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{2}\\)</p><p>Mean value: \\(\\dfrac{3}{2}\\)</p><p>Reason the translated mean is unchanged: <p>Integration over any complete period has the same value.</p></p>",
+      "solution_html": "<p>Expand both fourth powers using \\(z\\pm z^{-1}\\). Combine the constant and harmonic terms: \\[f(\\theta)=\\dfrac{3}{2}+1\\cos2\\theta+\\dfrac{1}{2}\\cos4\\theta.\\] Integrating over a complete period cancels both cosine terms. Dividing by \\(2\\pi\\) gives mean \\(\\dfrac{3}{2}\\). Translation changes the starting point of a complete-period integral but not its value.</p><p>Coefficient of cos(2 theta): \\(1\\)</p><p>Coefficient of cos(4 theta): \\(\\dfrac{1}{2}\\)</p><p>Mean value: \\(\\dfrac{3}{2}\\)</p><p>Reason the translated mean is unchanged: <p>Integration over any complete period has the same value.</p></p>",
+      "hint_html": "<p>Derive the harmonic form first; a mean is the integral divided by the interval length, and a full-period translate preserves it.</p>",
+      "marks": 4,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "two",
+          "label": "Coefficient of cos(2 theta)",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "four",
+          "label": "Coefficient of cos(4 theta)",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "mean",
+          "label": "Mean value",
+          "type": "number",
+          "expected": "3/2"
+        },
+        {
+          "key": "reason",
+          "label": "Reason the translated mean is unchanged",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "<p>Integration over any complete period has the same value.</p>",
+            "1": "<p>Translation leaves every individual function value unchanged.</p>",
+            "2": "<p>All cosine terms are zero everywhere.</p>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(2 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Coefficient of cos(4 theta)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Mean value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Reason the translated mean is unchanged</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-CPX-V2-L10-V03"
+    }
+  ],
+  "retiredQuestions": [
+    "M4U-9231-FCOM-P11",
+    "M4U-9231-FCOM-P12",
+    "M4U-9231-FCOM-P21",
+    "M4U-9231-FCOM-P22",
+    "M4U-9231-FCOM-P31",
+    "M4U-9231-FCOM-P32",
+    "M4U-9231-FCOM-A11",
+    "M4U-9231-FCOM-A12",
+    "M4U-9231-FCOM-A21",
+    "M4U-9231-FCOM-A22",
+    "M4U-9231-FCOM-A31",
+    "M4U-9231-FCOM-A32",
+    "M4U-9231-FCOM-H11",
+    "M4U-9231-FCOM-H12",
+    "M4U-9231-FCOM-H21",
+    "M4U-9231-FCOM-H22",
+    "M4U-9231-FCOM-H31",
+    "M4U-9231-FCOM-H32",
+    "M4U-9231-FCOM-U11",
+    "M4U-9231-FCOM-U12",
+    "M4U-9231-FCOM-U21",
+    "M4U-9231-FCOM-U22",
+    "M4U-9231-FCOM-U31",
+    "M4U-9231-FCOM-U32",
+    "M4U-9231-FCOM-S11",
+    "M4U-9231-FCOM-S12",
+    "M4U-9231-FCOM-S21",
+    "M4U-9231-FCOM-S22",
+    "M4U-9231-FCOM-S31",
+    "M4U-9231-FCOM-S32",
+    "M4U-9231-FCOM-P41",
+    "M4U-9231-FCOM-P42",
+    "M4U-9231-FCOM-A41",
+    "M4U-9231-FCOM-A42",
+    "M4U-9231-FCOM-H41",
+    "M4U-9231-FCOM-H42",
+    "M4U-9231-FCOM-U41",
+    "M4U-9231-FCOM-U42",
+    "M4U-9231-FCOM-S41",
+    "M4U-9231-FCOM-S42"
+  ]
+}

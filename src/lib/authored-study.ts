@@ -53,7 +53,8 @@ import study9231Fp2Matrices2 from "../../content/original/9231-fp2/matrices2-stu
 import study9231Fp2Differentiation from "../../content/original/9231-fp2/differentiation-study.json";
 import previous9231Fp2Integration from "../../content/original/9231-fp2/integration-study.json";
 import study9231Fp2Integration from "../../content/original/9231-fp2/integration-study-v1.json";
-import study9231Fp2Complex from "../../content/original/9231-fp2/complex-study.json";
+import previous9231Fp2Complex from "../../content/original/9231-fp2/complex-study.json";
+import study9231Fp2Complex from "../../content/original/9231-fp2/complex-study-v1.json";
 import study9231Fp2Ode from "../../content/original/9231-fp2/ode-study.json";
 import study9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study.json";
 import study9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study.json";
@@ -270,6 +271,7 @@ function lessonById(id: string, version?: string) {
   if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp2Hyperbolic, id)) return (previous9231Fp2Hyperbolic as Record<string, AuthoredLesson>)[id];
   if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp2Matrices2, id)) return (previous9231Fp2Matrices2 as Record<string, AuthoredLesson>)[id];
   if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp2Integration, id)) return (previous9231Fp2Integration as Record<string, AuthoredLesson>)[id];
+  if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp2Complex, id)) return (previous9231Fp2Complex as Record<string, AuthoredLesson>)[id];
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -320,7 +322,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     const { key, label, type, variables, dimension, rows, columns, vectorMode, geometry, options, inverseAngle } = field;
     const publicLabel = displayBankFieldLabel(label, key);
     return {
-      key, label: publicLabel, type, variables, dimension, ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
+      key, label: publicLabel, type, variables, dimension, ...(field.complex && { complex: true as const }), ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
       ...(/[\\$]/.test(publicLabel) && { labelHtml: renderContent(publicLabel) }),
       ...(options && { options: displayStudyOptions(options, optionShift) }),
       ...(inverseAngle && { inverseAngle: true }),
@@ -335,7 +337,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -469,7 +471,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

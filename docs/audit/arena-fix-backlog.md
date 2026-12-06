@@ -219,3 +219,8 @@ FP2-MAT2-OWNER-V2 — implemented locally. Preserve baseline 1.0.2 (historical f
 ## 2026-12-06 — FP2 Integration owner review
 
 FP2 Integration: replace the short teaching edition with the complete owner review, preserve 109 authored examination tasks and all archive/history data. Local implementation and isolated replay complete; browser/print verification tracked in the report. [Evidence](fp2-integration-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP2 Complex Numbers owner review
+
+FP2-CPX-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-9231-fp2/chapters/complex-numbers. Medium learner impact: shorter former teaching pathway, missing owner rational-root/infinite/binomial/mixed lessons and awkward Cartesian complex entry. Complete owner pathway now has ten lessons, 96 source checks and 30+30 fresh tasks, with exact opt-in a+bi input. Old five lesson IDs, 59 authored exams, nine assets, old versions and all progress retained; 40 former teaching tasks retire reversibly. Native exporter ordinal typo corrected. No push/deploy. [Verification](fp2-complex-owner-v1-20261206.md).

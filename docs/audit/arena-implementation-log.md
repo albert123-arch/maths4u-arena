@@ -327,3 +327,8 @@ FP2 Matrices 2 v2 local stage: 51 focused tests including sibling/historical reg
 ## 2026-12-06 — FP2 Integration owner review
 
 Integration owner edition v1 added locally over package 1.0.1 as 1.1.0. QA creates 72 teaching tasks, skips all 109 authored exams, retires 48 old training identities reversibly and preserves 21 protected table hashes. Replay writes nothing. All 114 source checks, 72 task API flows, 24 desktop/mobile lesson runs and 12 one-page A4 sheets pass. Thirty focused tests pass. Reader tables and unequal SVG panels have targeted mobile verification. No push/deploy. [Evidence](fp2-integration-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP2 Complex Numbers owner review
+
+Local edition 1.1.0 over baseline 1.0.1: ten full lessons, 38 worked examples, 96 source checkpoints, 30 Practice families and 30 Review variants. Cartesian complex entry is opt-in and exact, with historical coordinate/vector semantics unchanged. Isolated QA: 60 creates, 59 authored skips, 40 reversible teaching retirements, zero old task updates; replay writes nothing. Old versions/mappings and 21 protected table hashes remain unchanged, including after guest browser tests. Forty-five selected tests, focused lint, production build, 60 API flows, 20 desktop/mobile lesson runs and ten one-page A4 outputs pass. Corrected only the owner SVG title's 3th/3rd typo and verified final asset hashes. Commit: local implementation commit containing this entry. No push/deploy. [Full report](fp2-complex-owner-v1-20261206.md).

@@ -229,3 +229,8 @@ FP2 Matrices 2: MD/ZIP bytes agree and 41-page PDF reviewed. All 40 examples and
 ## 2026-12-06 — FP2 Integration owner review
 
 Integration review: 50 PDF pages and complete manuscript checked; 112 independent symbolic checks include all 43 worked examples. Full source statements/solutions retained. Structured final-result checks explicitly require complete written proofs and derivations. [Evidence](fp2-integration-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP2 Complex Numbers owner review
+
+Read the matching manuscript and teacher appendix; rendered/inspected all 43 PDF pages. Retain all 38 worked examples, 20 Your turn and 66 independent exercises, including twelve complete mixed multipart questions. Cambridge 9231 §2.5 is the scope authority; SME de Moivre/applications/roots pages provide explanation benchmarks only. Formulae and two calculation diagrams are real KaTeX/HTML; 27 geometric diagrams become 28 native responsive SVG files. Independent worked-example checks and 70 fresh-task checks supplement full-key tests. Proofs/sketches retain written reasoning and explicit named-result checks. Preserve the authored and private examination banks unchanged. [Source hashes and evidence](fp2-complex-owner-v1-20261206.md).

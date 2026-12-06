@@ -26,6 +26,7 @@ import mechanicsCircular from "../../content/original/9231-mechanics/circular-v1
 import mechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-v1.json";
 import mechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-v1.json";
 import fp2Ode from "../../content/original/9231-fp2/ode-v1.json";
+import fp2ComplexLearningV1 from "../../content/original/9231-fp2/complex-learning-v1.json";
 import fp2Complex from "../../content/original/9231-fp2/complex-v1.json";
 import fp2IntegrationLearningV1 from "../../content/original/9231-fp2/integration-learning-v1.json";
 import fp2Integration from "../../content/original/9231-fp2/integration-v1.json";
@@ -210,6 +211,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(fp2Matrices2, fp2Matrices2LearningV2),
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
+  reviseLearningChapter(fp2Complex, fp2ComplexLearningV1),
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),

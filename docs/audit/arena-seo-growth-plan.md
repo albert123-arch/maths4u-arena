@@ -173,3 +173,8 @@ FP2 Matrices 2: existing course/chapter and seven topic URLs retained; three sub
 ## 2026-12-06 — FP2 Integration owner review
 
 Integration retains the chapter URL and six original lesson URLs; six additional meaningful lessons have individual descriptions of 116–144 characters. No duplicate variant landing pages, no archive/AI exposure and no production publication. Existing canonical/noindex rules reused. [Evidence](fp2-integration-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP2 Complex Numbers owner review
+
+Preserve the five historical canonical topic URLs; add five substantively different topics within the existing complex-numbers chapter. All ten descriptions are 118–136 characters. Canonicals and descriptions verified at desktop/mobile widths, and all ten A4 routes remain noindex. The source formula reference is selectable HTML/KaTeX, not a separate thin page. Existing archive restrictions are unchanged. No publication, indexing submission or traffic claim. [Evidence](fp2-complex-owner-v1-20261206.md).

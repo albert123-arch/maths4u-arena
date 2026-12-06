@@ -201,3 +201,8 @@ Confirmed local update: complete owner FP2 Matrices 2 v2. Ten lessons, 40 worked
 ## 2026-12-06 — FP2 Integration owner review
 
 Integration owner edition implemented locally: all 12 lessons and 43 worked examples retained, 114 source checkpoints, 72 fresh Practice/Review tasks and 45 native SVG panels. Preservation rehearsal and focused tests pass; final browser/print results in the linked report. [Evidence](fp2-integration-owner-v1-20261206.md).
+
+
+## 2026-12-06 — FP2 Complex Numbers owner review
+
+Confirmed scope gap: the baseline five-topic teaching edition is shorter than the owner's ten-lesson review. Replace only its short teaching content with the complete manuscript, native geometry, exact checks, Practice/Review and A4; preserve all 59 authored examination tasks and the private archive. Local implementation verified: 45 selected tests, 60 API flows, 20 desktop/mobile lesson runs, ten one-page A4 sheets and unchanged hashes for 21 QA tables. No live-site writes. [Evidence](fp2-complex-owner-v1-20261206.md).
