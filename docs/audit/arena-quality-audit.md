@@ -162,3 +162,7 @@ The approved notation-only predecessor now resolves for guest imports while reta
 ## 2026-12-06 — FP1 Vectors, local owner edition
 
 Confirmed: the old checker could not accept three-variable plane equations or equivalent complete spatial parametrisations. Added opt-in exact spatial checks and ten complete owner lessons; fixed overlapping source labels and the parallel-line diagram. Source 94 checks, 60 fresh practice tasks, 29 geometry SVGs, ten A4 sheets. Old 84 authored exam objects and 124 task/version records are preserved. Local browser and isolated database checks pass. Publication is held by the owner's latest instruction; Induction waits for a replacement manuscript. Evidence and commit subject: [Vectors stage](fp1-vectors-owner-v1-20261206.md).
+
+## 2026-12-06 — FP1 Induction owner v2, local only
+
+Revised owner source received and fully integrated: eight lessons, 24 worked examples, 74 source checkpoints and 48 fresh practice/review tasks. Corrected three confirmed source slips in divisibility wording and matrix names. Complete proofs remain available separately; named-result checks do not claim to grade the whole argument. Existing design, 30 authored exams, closed archive and prior learner evidence are preserved. Seventy-six focused tests, desktop/mobile flows, one-page A4 checks, production build and isolated preservation pass. [Stage evidence and commit subject](fp1-induction-owner-v2-20261206.md). Publication remains on hold.

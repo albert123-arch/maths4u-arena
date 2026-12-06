@@ -8,6 +8,7 @@ import summationLearningV2 from "../../content/original/9231-fp1/summation-learn
 import summation from "../../content/original/9231-fp1/summation-v1.json";
 import vectorsLearningV1 from "../../content/original/9231-fp1/vectors-learning-v1.json";
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
+import inductionLearningV2 from "../../content/original/9231-fp1/induction-learning-v2.json";
 import induction from "../../content/original/9231-fp1/induction-v1.json";
 import statsCrv from "../../content/original/9231-statistics/crv-v1.json";
 import statsInference from "../../content/original/9231-statistics/inference-v1.json";
@@ -200,14 +201,16 @@ const addmathsPackages = [
   addmathsIntegration,
   addmathsKinematics,
 ];
-const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean }>([
+const inductionNotationRevision = reviseQuestionBank(induction, inductionCurriculum);
+type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean };
+const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),
   reviseLearningChapter(matrices1, matrices1LearningV1),
   reviseLearningChapter(polar, polarLearningV1),
   reviseLearningChapter(vectors, vectorsLearningV1),
-  reviseQuestionBank(induction, inductionCurriculum),
+  reviseLearningChapter(inductionNotationRevision.current, inductionLearningV2),
   reviseQuestionBank(statsCrv, crvCurriculum),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
@@ -223,7 +226,7 @@ const bankRevisions = new Map<string, ReturnType<typeof reviseQuestionBank> & { 
 const rationalLearningRevision=bankRevisions.get("9231-fp1-rational")!;
 const correctedRational=reviseQuestionBank(rationalLearningRevision.current,rationalDomains);
 bankRevisions.set("9231-fp1-rational",{...correctedRational,retired:rationalLearningRevision.retired,preserveRetiredProgress:true});
-const revisionHistory=[...bankRevisions.values(),rationalLearningRevision];
+const revisionHistory: BankRevision[]=[...bankRevisions.values(),rationalLearningRevision,inductionNotationRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

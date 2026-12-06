@@ -81,7 +81,7 @@ def parse_source(text,chapter):
   parsed.append(dict(n=n,title=m[2],main=main,yt=questions(your,'YT '),practice=questions(independent,''),stopSolution=solutions[n,'Stop and Think']))
  return parsed
 
-def parse_review_source(text,chapter):
+def parse_review_source(text,chapter,min_practice=6):
  """Owner review editions with stable Y/P labels and a separate full solution appendix."""
  theory,teachers=text.split('## Teacher solutions and self-assessment',1)
  theory=theory.split('## Revision Sheet',1)[0]
@@ -100,7 +100,7 @@ def parse_review_source(text,chapter):
    for j,e in enumerate(entries):result[int(e[2])]=dict(source=e[1],prompt=body[e.end():entries[j+1].start()if j+1<len(entries)else len(body)].strip().removesuffix('---').strip(),solution=solutions[n,e[1]])
    return result
   parsed.append(dict(n=n,title=m[2],main=main,yt=questions(your,'Y'),practice=questions(independent,'P'),stopSolution=solutions[n,'Stop and Think']))
- assert len(parsed)==len(matches) and all(len(l['yt'])==2 and len(l['practice'])>=6 for l in parsed)
+ assert len(parsed)==len(matches) and all(len(l['yt'])==2 and len(l['practice'])>=min_practice for l in parsed)
  return parsed
 
 def worked_review(raw):

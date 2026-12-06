@@ -6,7 +6,7 @@ import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsFor
 import {packageTask} from "../src/lib/content-packages";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
 import {automaticPoints} from "../src/lib/works";
-const p=contentPackage("9231-fp1-induction");
+const p=contentPackage("9231-fp1-induction","1.0.4");
 
 test("Induction: revision restores every recurrence subscript without changing the frozen tasks",()=>{
  const original=contentPackage(p.key,"1.0.3");
@@ -47,12 +47,12 @@ test("Induction: independently authored identities, complete lessons and origina
 
 test("Induction: complete algebraic steps accept equivalent forms; every missing or wrong field fails",()=>{
  for(const lesson of p.lessons){
-  const topic=packageTopic(lesson.id)!,dto=squarePublicLesson(topic);
+  const topic=packageTopic(lesson.id,"1.0.4")!,dto=squarePublicLesson(topic);
   assert.equal(dto.examples.length,7);assert(dto.study);
   assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   const raw=JSON.stringify(dto);
   for(const hidden of ['"expected"','"ownerProvenance"','"verification"','"sourceSha256"','Maths4U Original'])assert(!raw.includes(hidden),hidden);
-  for(const q of questionsForTopic(lesson.id)){
+  for(const q of questionsForTopic(lesson.id,"1.0.4")){
    assert.equal(squareMarkingRows(q).reduce((a,c)=>a+c.marks,0),q.marks);
    for(const text of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(r=>r.html)])assert(!text.includes("katex-error"),q.id);
    if(!q.fields.length){assert.equal(gradeSquare(q,{}).valid,false);continue;}

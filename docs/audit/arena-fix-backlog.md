@@ -173,3 +173,14 @@ The approved notation-only predecessor now resolves for guest imports while reta
 | FP1-IND-OWNER | Owner intends to remove unnecessary material from Chapter 07 | Pending owner source | Deliberately not replaced; wait for revised file | Current Induction package and lessons unchanged |
 
 Commit subject and details: [Vectors stage](fp1-vectors-owner-v1-20261206.md). Local only; no publication under the superseded authorisation.
+
+## 2026-12-06 — Replacement Induction source completed locally
+
+| Issue | Evidence / impact | Severity | Status and correction | Verification |
+|---|---|---|---|---|
+| FP1-IND-OWNER | New v2 replaces the earlier held manuscript | Medium | Local replacement complete; retain every source part and all authored/private exams | 8 lessons, 24 examples, 74 checks, 48 fresh tasks |
+| FP1-IND-ERRATA | Wrong matrix names in 7.6-P6 / 7.8-P9 and a copied parity sentence in WE7.3.2 | Medium | Correct the new presentation; preserve original source bytes | Symbolic matrix/divisibility checks and focused regressions |
+| FP1-IND-WRITTEN | Numerical checkpoints cannot certify an entire proof | High | Explicit written-proof guidance, separately available full solutions and existing paper-completion controls | Browser verifies no correct grade from paper completion alone |
+| FP1-IND-RELEASE | Owner currently forbids publication | Release constraint | Local commit only; no push/deploy/import | 21 protected snapshots and 70 old records preserved on QA copy |
+
+The earlier pending-source entry is resolved for local implementation only. [Evidence and commit subject](fp1-induction-owner-v2-20261206.md).

@@ -282,3 +282,13 @@ Final artifact gate: the Node 22 production compilation/TypeScript build and pac
 Rebuilt ten FP1 Vectors lessons from Chapter 06 with complete worked examples, 94 source checks, 60 fresh practice/review tasks, 29 reviewed SVGs and ten A4 sheets. Added bounded exact spatial checking and labelled affine answer grids. The isolated rehearsal preserves 21 protected tables and all 124 old question/version records; 84 authored exams are unchanged, 40 old teaching tasks are reversibly retired, zero progress records reset. Desktop/mobile flows, separate help, all source answers, fresh-task API requests, rendering and one-page A4 checks pass. Production build and focused lint pass. Evidence: [Vectors](fp1-vectors-owner-v1-20261206.md).
 
 The owner's later instruction supersedes publication: do not push or update Arena. Proof by induction is intentionally unchanged until a replacement file is supplied. Commit subject: Rebuild FP1 Vectors from owner material with complete spatial answer checks.
+
+## 2026-12-06 — FP1 Induction rebuilt from revised owner v2
+
+Completed eight full lessons from the replacement Chapter 07 v2: all 24 worked examples and 74 source checkpoints, 48 fresh teaching tasks, native sequence SVG, semantic formula tables and eight A4 sheets. Corrected three documented source slips. Checks assess named mathematical results; complete proof comparison remains explicit, with separate worked help and paper-completion controls.
+
+All 30 authored exam objects, immutable 1.0.4/1.0.3 editions and closed archive remain. Only 40 named old teaching identities are reversibly retired. The guarded local rehearsal creates 48, updates 0, skips 30 and resets 0 checks; stale plans fail and repeat import writes zero rows. Final verification preserves 21 protected table hashes and all 70 old question/version records apart from approved retirement metadata.
+
+Seventy-six focused tests, ESLint, Node 22 Webpack/TypeScript/packaging, all 16 desktop/mobile lesson flows, 48-task API checks, additional paper-proof/keyboard/SSR/security checks and eight one-page A4 sheets pass. Regeneration is byte-identical. [Detailed evidence](fp1-induction-owner-v2-20261206.md).
+
+Commit subject: Rebuild FP1 Induction from owner v2 with complete proof checkpoints. Local only: no push, deploy, production import or maths4u.sbs changes. The previous pending-source hold is resolved; the publication hold remains.

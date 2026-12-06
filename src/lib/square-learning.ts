@@ -6,7 +6,7 @@ import { db } from "./prisma";
 import { ensure } from "./errors";
 import { digest, lockUser, transaction, type Actor } from "./security";
 import { taskSchema, createTaskVersion, versionInclude } from "./content";
-import { questionsForTopic, squareQuestion, gradeSquare, squareHelp, squareMarkingRows, questionCriteria, learningTopic, type SourceQuestion } from "./square-content";
+import { usesWrittenPractice, questionsForTopic, squareQuestion, gradeSquare, squareHelp, squareMarkingRows, questionCriteria, learningTopic, type SourceQuestion } from "./square-content";
 import { packageVersionMappings } from "./content-packages";
 import { packageTopic, packageProgressTopic } from "./content-package-content";
 import { taskPermission } from "./catalog";
@@ -106,7 +106,7 @@ export async function helpSquare(input: unknown, topic: QuadraticTopic = quadrat
   const q = squareQuestion(uid, topic.key, topic.version);
   ensure(kind === "hint" || !!access, 403, "CHECK_ANSWER_FIRST");
   ensure(kind === "hint" || access !== "attempt" || (answers && Object.keys(answers).length === q.fields.length && q.fields.every(f => Object.hasOwn(answers,f.key)) && Object.values(answers).some(v => v.trim())), 403, "CHECK_ANSWER_FIRST");
-  ensure(access !== "paper" || q.collection === "exam" || q.collection === "mixed" || /sketch|explain|justify/i.test(q.prompt_html), 400, "INVALID_INPUT");
+  ensure(access !== "paper" || usesWrittenPractice(q), 400, "INVALID_INPUT");
   return kind === "guidance" ? { rows: squareMarkingRows(q), total: q.marks } : { html: await grantPackageHelp(squareHelp(q, kind),mappings.get(uid)!,kind,actor) };
 }
 export async function squareProgress(actor: Actor, topic: QuadraticTopic = quadraticTopic()) {

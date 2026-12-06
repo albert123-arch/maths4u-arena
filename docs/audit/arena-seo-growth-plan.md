@@ -134,3 +134,7 @@ The approved notation-only predecessor now resolves for guest imports while reta
 ## 2026-12-06 — Vectors teaching edition, held locally
 
 Preserve `/courses/maths4u-9231-fp1/chapters/vectors` and all five old lesson URLs. Add five descriptive lesson identities within the same chapter, with unique descriptions below 160 characters, related lesson links and the existing canonical/query-state and noindex A4 policy. Preserve private archive boundaries. This is content readiness, not a traffic result; no production deployment, indexing action or analytics claim. Chapter 07 waits for revised owner material. See [Vectors stage](fp1-vectors-owner-v1-20261206.md).
+
+## 2026-12-06 — Induction v2 local readiness
+
+Preserve the Proof by induction chapter URL and all five existing lesson identities; add three source-specific lessons within the same chapter. All eight topic pages have canonical URLs, unique descriptions within 160 characters, ordered related links and sitemap inclusion. Formulae and explanations are readable in server-rendered notes; A4 query pages remain noindex and the private archive remains denied to guests. Verified on the loopback preview only. No push, indexing submission or traffic claim. [Stage evidence and commit subject](fp1-induction-owner-v2-20261206.md).

@@ -188,3 +188,9 @@ The approved notation-only predecessor now resolves for guest imports while reta
 ## 2026-12-06 — Vectors source review
 
 Chapter 06 now has ten owner lessons, all 30 worked examples, 20 Your Turn, 64 independent tasks, ten reasoning stops, and 30 fresh practice/review pairs. SymPy verifies products, areas, line/plane ranks, intersections, feet, reflections and common perpendiculars. Exact normal signs, alternate anchors/bases, degenerate objects and zero line-plane angles are checked explicitly. Formulae remain KaTeX; geometry alone is SVG. All 84 authored exams and the closed archive are retained. Chapter 07 is on hold for the owner's edited source. See [complete local evidence](fp1-vectors-owner-v1-20261206.md).
+
+## 2026-12-06 — Induction v2 review
+
+Complete owner source: 8 lessons; 24 worked examples; 16 Your Turn, 50 independent tasks and 8 reasoning stops (74 source checkpoints). Practice/review adds 24 primary/fresh pairs. Each proof retains its starting domain, arbitrary hypothesis, forward bridge and conclusion. Source errata are recorded and corrected only in the new presentation; excluded inequality/strong-induction additions are absent. Sequence bounds are distinguished from monotonicity. Matrix order and complete derivative contributions are checked symbolically. KaTeX/HTML carry formulae and tables; one exact-data SVG carries the sequence graph. All 30 authored exams remain unchanged. [Detailed review and commit subject](fp1-induction-owner-v2-20261206.md).
+
+Separate Polar query during this stage: for r = exp(-theta), 0 <= theta <= pi, the correct named results are no pole, maximum radius 1 and maximising angle 0. Entering pi in the last field should be rejected. This mathematical explanation requires no answer-key change.
