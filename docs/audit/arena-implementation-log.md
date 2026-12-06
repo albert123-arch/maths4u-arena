@@ -312,3 +312,8 @@ Completed the local Hostinger readiness-gate correction; 14 HTTP cases pass, 28 
 ## 2026-12-06 — Availability and Hyperbolic publication verified
 
 Published d8beb4a1 and 61728628; Hostinger confirms current successful release, Linux CI 47621924938 is green. Reconciled source pins and applied 8 Hyperbolic support + 3 native-MS revisions; exact readback, 179 public HTTP checks and 24 private support panels pass. Preserved 20 unaffected checksums, all existing bank/source rows, grants, assignments, attempts and progress. Actual ChatGPT tool fetch remains a separately documented limitation. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — FP2 Hyperbolic owner v2
+
+FP2 Hyperbolic v2 local stage completed: 31 focused tests, 48 API task checks, 16 desktop/mobile lesson runs and eight one-page A4 outputs. QA replay writes nothing; 21 protected table hashes unchanged. No push/deploy. Details: fp2-hyperbolic-owner-v2-20261206.md.

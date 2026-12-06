@@ -35,3 +35,9 @@ test("bounded constant parser rejects code, unknown names and pathological input
  assert.throws(()=>checkExact(field("pi",{kind:"pi"}),"pi^30"));
  assert.throws(()=>checkExact(field("exp(1)",{kind:"exp",argument:"1"}),"exp(1000)"));
 });
+
+test("positive conjugate logs and logarithms of radicals agree exactly",()=>{
+ for(const [a,b]of [["-ln(2+sqrt(3))","ln(2-sqrt(3))"],["ln(3)/2","ln(sqrt(3))"],["ln(2)/2-ln(3)","ln(sqrt(2)/3)"],["ln((5-sqrt(17))/4)","-ln((5+sqrt(17))/2)"]])agrees(a,b,{kind:"log"});
+ assert(!checkExact(field("ln(2+sqrt(3))",{kind:"log"}),"ln(2-sqrt(3))"));
+ for(const invalid of ["ln(sqrt(3)-2)","ln(-sqrt(3))","ln(0)"])assert.throws(()=>checkExact(field("ln(3)",{kind:"log"}),invalid));
+});

@@ -15,6 +15,7 @@ import statsInference from "../../content/original/9231-statistics/inference-v1.
 import statsChi2 from "../../content/original/9231-statistics/chi2-v1.0.1.json";
 import statsNonparam from "../../content/original/9231-statistics/nonparam-v1.json";
 import statsPgf from "../../content/original/9231-statistics/pgf-v1.json";
+import fp2HyperbolicLearningV2 from "../../content/original/9231-fp2/hyperbolic-learning-v2.json";
 import fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-v1.json";
 import fp2Matrices2 from "../../content/original/9231-fp2/matrices2-v1.0.1.json";
 import mechanicsVariable from "../../content/original/9231-mechanics/variable-v1.json";
@@ -204,6 +205,7 @@ const addmathsPackages = [
 const inductionNotationRevision = reviseQuestionBank(induction, inductionCurriculum);
 type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean };
 const bankRevisions = new Map<string, BankRevision>([
+  reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(roots, rootsLearningV3),
   reviseLearningChapter(rational, rationalLearningV2),
   reviseLearningChapter(summation, summationLearningV2),

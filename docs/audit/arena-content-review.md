@@ -214,3 +214,8 @@ Ready FP2 Hyperbolic source review remains complete (eight cards and three addit
 ## 2026-12-06 — Availability and Hyperbolic publication verified
 
 Eight reviewed FP2 Hyperbolic cards are published as 11 additive revisions; exact source/mapping and support readback matches. All 24 live Answer/Solution/MS panels, eight HTML marking tables, secure SVG and KaTeX pass. Original bank, canonical source MS and learner data unchanged. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — FP2 Hyperbolic owner v2
+
+FP2 Hyperbolic owner v2: 29 examples, 16 Your turn, 52 independent questions and eight Stop and Think. Symbolic identity/root/branch checks plus full UI/API grading checks. Source PDF and ZIP agree; no confirmed mathematical source erratum.

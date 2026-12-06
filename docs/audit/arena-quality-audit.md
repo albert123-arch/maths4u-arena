@@ -186,3 +186,8 @@ Confirmed high-impact cold-start defect: Hostinger exits idle workers after 300 
 ## 2026-12-06 — Availability and Hyperbolic publication verified
 
 Published source d8beb4a1 plus availability fix 61728628. Hostinger Completed / Current; full Linux CI successful. All 140 chapters pass (179 public HTTP checks); eight private Hyperbolic cards pass 24 support-panel checks. Preserved 20 unaffected hashes and 24 counts. Actual ChatGPT fetch remains unverified and still returns its generic inaccessible result. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — FP2 Hyperbolic owner v2
+
+Confirmed local update: owner FP2 Hyperbolic v2, eight complete lessons and functioning separate self-study help. 76 source checks and 48 new-data tasks verified; all 50 authored exams preserved.

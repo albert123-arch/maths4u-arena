@@ -1,0 +1,3081 @@
+{
+  "version": "1.1.0",
+  "preserveRetiredProgress": true,
+  "sourceMarkdownSha256": "f34c70e6e7ae4b9b1632e63259aeb6f563eb35116679a13ba7463b6b9c0b7eea",
+  "lessons": [
+    {
+      "key": "exponential",
+      "id": "fp2_hyperbolic_exponential",
+      "title": "Exponential definitions and exact values",
+      "summary": "Use exponential definitions to calculate exact hyperbolic values, establish signs and determine reciprocal domains.",
+      "objective": "Define all six hyperbolic functions; connect their exponential and reciprocal forms; evaluate expressions exactly and recognise useful algebraic combinations.",
+      "before": "<p>Use exact fractions, exponentials, logarithms and basic graph transformations.</p>",
+      "ideas": "<p>Recall the index laws \\(e^{a+b}=e^ae^b\\), \\(e^{-x}=\\frac1{e^x}\\) and \\(\\ln(e^x)=x\\). In particular, \\(e^x>0\\) for every real \\(x\\). We will use this restriction whenever an equation becomes quadratic in \\(e^x\\).</p><p>The hyperbolic functions are related to the unit hyperbola \\(X^2-Y^2=1\\), rather than to the unit circle. The parameter \\(x\\) is a real number, not an ordinary angle on the unit circle. These functions are not periodic.</p><p>The two basic definitions are</p><p>\\[\\boxed{\\sinh x=\\frac{e^x-e^{-x}}2,\\qquad \\cosh x=\\frac{e^x+e^{-x}}2.}\\]</p><p>Hyperbolic sine is half the difference of two positive exponentials; hyperbolic cosine is half their sum. At \\(x=0\\) the exponentials are both 1, so \\(\\sinh0=0\\) and \\(\\cosh0=1\\).</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/definitions-panel-1.svg\" alt=\"definitions; panel 1\" width=\"239\" height=\"184\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/definitions-panel-2.svg\" alt=\"definitions; panel 2\" width=\"239\" height=\"184\"></p><p>Adding or subtracting the definitions gives two useful shortcuts:</p><p>\\[\\cosh x+\\sinh x=e^x,\\qquad \\cosh x-\\sinh x=e^{-x}.\\]</p><p>Divide or take reciprocals of the first two definitions. Multiplying the numerator and denominator by \\(e^x\\) is often useful for removing negative powers.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Hyperbolic form</th><th scope=\"col\">Exponential form</th></tr></thead><tbody><tr><td>\\(\\tanh x\\)</td><td>\\(\\dfrac{\\sinh x}{\\cosh x}\\)</td><td>\\(\\dfrac{e^{2x}-1}{e^{2x}+1}\\)</td></tr><tr><td>\\(\\operatorname{sech}x\\)</td><td>\\(\\dfrac1{\\cosh x}\\)</td><td>\\(\\dfrac{2}{e^x+e^{-x}}\\)</td></tr><tr><td>\\(\\operatorname{cosech}x\\)</td><td>\\(\\dfrac1{\\sinh x}\\)</td><td>\\(\\dfrac{2}{e^x-e^{-x}}\\)</td></tr><tr><td>\\(\\coth x\\)</td><td>\\(\\dfrac{\\cosh x}{\\sinh x}\\)</td><td>\\(\\dfrac{e^{2x}+1}{e^{2x}-1}\\)</td></tr></tbody></table></div><p>The last two functions are undefined when \\(x=0\\). The other four are defined for every real \\(x\\). The function \\(\\cosh x\\) is positive, while \\(\\sinh x\\) has the same sign as \\(x\\).</p><p>The exponential definitions are not in MF19. Learn them and derive the other four functions from them. Do not confuse \\(\\operatorname{sech}x\\) with \\(\\cosh^{-1}x\\); the former is a reciprocal, not an inverse function.</p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "Compare signs of the sum and difference of the two positive exponentials.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.1.1 · Exact values from a logarithm",
+          "question": "<p>Given that \\(a=\\ln4\\), find \\(\\sinh a\\), \\(\\cosh a\\) and \\(\\tanh a\\) in exact form.</p>",
+          "solution": "<p>Since \\(e^a=4\\) and \\(e^{-a}=\\frac14\\),</p><p>\\[\\sinh a=\\frac{4-\\frac14}{2}=\\frac{15}{8},\\qquad \\cosh a=\\frac{4+\\frac14}{2}=\\frac{17}{8}.\\]</p><p>Dividing these values gives \\(\\boxed{\\tanh a=\\frac{15}{17}}\\). The common denominator cancels. The positive signs agree with \\(a>0\\).</p>",
+          "verification": "HYP-V2-L01-E1"
+        },
+        {
+          "title": "1.1.2 · Recover a missing value without solving for the argument",
+          "question": "<p>It is given that \\(\\cosh b-\\sinh b=3\\). Determine \\(b\\), and hence find \\(\\operatorname{sech}b\\) and \\(\\coth b\\).</p>",
+          "solution": "<p>The given expression is \\(e^{-b}\\). Hence \\(e^{-b}=3\\) and \\(b=-\\ln3\\).</p><p>Using \\(e^b=\\frac13\\),</p><p>\\[\\cosh b=\\frac{\\frac13+3}{2}=\\frac53,\\qquad \\sinh b=\\frac{\\frac13-3}{2}=-\\frac43.\\]</p><p>Taking the reciprocal and quotient respectively gives</p><p>\\[\\boxed{\\operatorname{sech}b=\\frac35,\\qquad\\coth b=-\\frac54.}\\]</p>",
+          "verification": "HYP-V2-L01-E2"
+        },
+        {
+          "title": "1.1.3 · Derive a useful exponential form",
+          "question": "<p>Starting from the definitions, show that \\(\\displaystyle\\frac{1+\\tanh x}{1-\\tanh x}=e^{2x}\\). Hence determine the exact value of \\(x\\) when \\(\\tanh x=\\frac7{9}\\).</p>",
+          "solution": "<p>For every real \\(x\\), \\(\\tanh x\\) lies strictly between \\(-1\\) and \\(1\\): its exponential form is a difference divided by a positive sum. In particular the denominator below is non-zero.</p><p>\\[\\begin{aligned}\n\\frac{1+\\tanh x}{1-\\tanh x}\n&=\\frac{\\cosh x+\\sinh x}{\\cosh x-\\sinh x}\\\\\n&=\\frac{e^x}{e^{-x}}=e^{2x}.\n\\end{aligned}\\]</p><p>At \\(\\tanh x=\\frac79\\) this gives \\(e^{2x}=\\frac{1+\\frac79}{1-\\frac79}=8\\). Taking natural logarithms yields</p><p>\\[\\boxed{x=\\frac12\\ln8=\\frac32\\ln2.}\\]</p>",
+          "verification": "HYP-V2-L01-E3"
+        }
+      ]
+    },
+    {
+      "key": "graphs",
+      "id": "fp2_hyperbolic_graphs",
+      "title": "Graphs, symmetry and transformations",
+      "summary": "Build hyperbolic sketches from symmetry, intercepts, ranges and asymptotes, including translations and modulus graphs.",
+      "objective": "Sketch all six functions; justify domain, range, asymptotes and symmetry; draw transformed curves and use them to predict the number of solutions.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>For large positive \\(x\\), \\(e^x\\) grows and \\(e^{-x}\\) tends to zero. Both \\(\\sinh x\\) and \\(\\cosh x\\) grow like \\(\\frac12e^x\\). For large negative \\(x\\), \\(\\sinh x\\) becomes large and negative, while \\(\\cosh x\\) becomes large and positive.</p><p>For \\(\\tanh x\\), divide by the dominant exponential:</p><p>\\[\\tanh x=\\frac{e^{2x}-1}{e^{2x}+1}=1-\\frac{2}{e^{2x}+1}.\\]</p><p>The second term tends to zero as \\(x\\to+\\infty\\), so the graph approaches \\(y=1\\) from below. Since tanh is odd, it approaches \\(y=-1\\) from above as \\(x\\to-\\infty\\).</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/basic_graphs-panel-1.svg\" alt=\"basic graphs; panel 1\" width=\"172\" height=\"174\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/basic_graphs-panel-2.svg\" alt=\"basic graphs; panel 2\" width=\"172\" height=\"174\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/basic_graphs-panel-3.svg\" alt=\"basic graphs; panel 3\" width=\"172\" height=\"174\"></p><p>For reciprocal graphs, a zero of the original function gives a vertical asymptote, and very large absolute values of the original function give small reciprocal values. Since \\(\\cosh x\\) never vanishes, sech has no vertical asymptote. Cosech and coth are undefined at zero.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/reciprocal_graphs-panel-1.svg\" alt=\"reciprocal graphs; panel 1\" width=\"172\" height=\"174\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/reciprocal_graphs-panel-2.svg\" alt=\"reciprocal graphs; panel 2\" width=\"172\" height=\"174\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/reciprocal_graphs-panel-3.svg\" alt=\"reciprocal graphs; panel 3\" width=\"172\" height=\"174\"></p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Domain</th><th scope=\"col\">Range</th><th scope=\"col\">Symmetry</th></tr></thead><tbody><tr><td>\\(\\sinh x\\)</td><td>\\(\\mathbb R\\)</td><td>\\(\\mathbb R\\)</td><td>Odd</td></tr><tr><td>\\(\\cosh x\\)</td><td>\\(\\mathbb R\\)</td><td>\\(y\\geq1\\)</td><td>Even</td></tr><tr><td>\\(\\tanh x\\)</td><td>\\(\\mathbb R\\)</td><td>\\(-1<y<1\\)</td><td>Odd</td></tr><tr><td>\\(\\operatorname{sech}x\\)</td><td>\\(\\mathbb R\\)</td><td>\\(0<y\\leq1\\)</td><td>Even</td></tr><tr><td>\\(\\operatorname{cosech}x\\)</td><td>\\(x\\ne0\\)</td><td>\\(y\\ne0\\)</td><td>Odd</td></tr><tr><td>\\(\\coth x\\)</td><td>\\(x\\ne0\\)</td><td>\\(y<-1\\) or \\(y>1\\)</td><td>Odd</td></tr></tbody></table></div><p>Odd functions are symmetric under a half-turn about the origin; even functions are symmetric about the \\(y\\)-axis. For all six curves the domain is understood to consist of real numbers.</p><ol><li>Identify the parent function and its domain and range.</li><li>Locate intercepts and extrema; use a few suitable values if necessary.</li><li>Find the asymptotes and the sides from which the curve approaches them.</li><li>Apply horizontal and vertical transformations, including any modulus.</li><li>Label significant features and draw every permitted branch.</li></ol><p>For \\(|f(x)|\\), keep the part at or above the \\(x\\)-axis and reflect the negative part in that axis. For \\(f(|x|)\\), keep the original right-hand part and reflect it in the \\(y\\)-axis.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/modulus_steps-panel-1.svg\" alt=\"modulus steps; panel 1\" width=\"130\" height=\"167\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/modulus_steps-panel-2.svg\" alt=\"modulus steps; panel 2\" width=\"130\" height=\"167\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/modulus_steps-panel-3.svg\" alt=\"modulus steps; panel 3\" width=\"130\" height=\"167\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/modulus_steps-panel-4.svg\" alt=\"modulus steps; panel 4\" width=\"130\" height=\"167\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/shift_cosech.svg\" alt=\"shift cosech; panel 1\" width=\"391\" height=\"185\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/tanh_shift.svg\" alt=\"tanh shift; panel 1\" width=\"391\" height=\"185\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/abs_coth.svg\" alt=\"abs coth; panel 1\" width=\"391\" height=\"185\"></p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "\nAn asymptote is not necessarily an attained value. For instance the stated expression for every finite real the stated expression, so the stated expression has no real solution. When transforming a graph, transform its asymptotes as well.\n",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.2.1 · Build a modulus graph step by step",
+          "question": "<p>Sketch \\(y=|2\\cosh(x+1)-4|\\). Label the intercepts on the \\(x\\)-axis and the central turning point. State its range.</p>",
+          "solution": "<p>Start with \\(y=\\cosh x\\). Shift left by 1, stretch vertically by factor 2 and then shift down by 4. The resulting curve \\(g(x)=2\\cosh(x+1)-4\\) has minimum \\(-2\\) at \\(x=-1\\) and is symmetric about \\(x=-1\\).</p><p>Its zeros satisfy \\(\\cosh(x+1)=2\\). Set \\(t=e^{x+1}>0\\). Then \\(t+\\frac1t=4\\), or \\(t^2-4t+1=0\\). Thus \\(t=2\\pm\\sqrt3\\). These roots are positive reciprocals of one another, so</p><p>\\[x=-1\\pm\\ln(2+\\sqrt3).\\]</p><p>Finally, reflect the negative portion of \\(g\\) in the \\(x\\)-axis. The centre becomes a local maximum at \\((-1,2)\\), while the two zeros become sharp minima. The range is \\(\\boxed{y\\geq0}\\).</p>",
+          "verification": "HYP-V2-L02-E1"
+        },
+        {
+          "title": "1.2.2 · Transform a reciprocal curve",
+          "question": "<p>The curve \\(C\\) is given by \\(y=2-\\operatorname{cosech}(x+1)\\). Sketch \\(C\\) and state its domain, range and asymptotes.</p>",
+          "solution": "<p>The excluded value is \\(x=-1\\). On either end, cosech tends to zero, so the horizontal asymptote is \\(y=2\\). The vertical asymptote is \\(x=-1\\). To the left of \\(-1\\), \\(\\sinh(x+1)<0\\), hence \\(y>2\\); on the right, \\(y<2\\). As \\(x\\to-1^-\\), \\(y\\to+\\infty\\), and as \\(x\\to-1^+\\), \\(y\\to-\\infty\\).</p><p>At an \\(x\\)-intercept, \\(\\sinh(x+1)=\\frac12\\). Solving using exponentials gives \\(x=\\ln\\left(\\frac{1+\\sqrt5}{2}\\right)-1\\). The \\(y\\)-intercept is \\(2-\\operatorname{cosech}1\\). The range is all real \\(y\\) except 2.</p>",
+          "verification": "HYP-V2-L02-E2"
+        },
+        {
+          "title": "1.2.3 · Count solutions using the range",
+          "question": "<p>Consider \\(1-2\\tanh(2x)=k\\), where \\(k\\) is a constant. Sketch the curve on the left and determine the set of values of \\(k\\) for which the equation has exactly one real solution.</p>",
+          "solution": "<p>The parent tanh curve is increasing from \\(-1\\) to \\(1\\). Stretching the input compresses it horizontally. Multiplication by \\(-2\\) reflects it and stretches it vertically, and adding 1 shifts it up.</p><p>As \\(x\\to-\\infty\\), \\(y\\to3\\) from below; as \\(x\\to+\\infty\\), \\(y\\to-1\\) from above. The curve is strictly decreasing, with \\(y\\)-intercept \\((0,1)\\). It crosses the \\(x\\)-axis when \\(\\tanh(2x)=\\frac12\\), i.e. \\(x=\\frac14\\ln3\\).</p><p>Every horizontal line strictly between the asymptotes intersects once. Hence \\(\\boxed{-1<k<3}\\). For other values there are no solutions.</p>",
+          "verification": "HYP-V2-L02-E3"
+        }
+      ]
+    },
+    {
+      "key": "identities",
+      "id": "fp2_hyperbolic_identities",
+      "title": "Fundamental identities and Osborne’s rule",
+      "summary": "Prove fundamental hyperbolic identities, use signs correctly and apply Osborne’s rule with the original restrictions.",
+      "objective": "Prove identities using the definitions; use the three fundamental relationships to simplify and find exact values; distinguish a mnemonic from a proof.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>From the exponential definitions,</p><p>\\[\\begin{aligned}\n\\cosh^2x-\\sinh^2x\n&=\\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}{4}\\\\\n&=\\frac{4e^xe^{-x}}4=1.\n\\end{aligned}\\]</p><p>Thus \\(\\boxed{\\cosh^2x-\\sinh^2x\\equiv1}\\). This is the hyperbolic version of the familiar circular identity, but the sign is different.</p><p>Divide by \\(\\cosh^2x\\) (which is never zero):</p><p>\\[1-\\tanh^2x=\\operatorname{sech}^2x.\\]</p><p>Divide instead by \\(\\sinh^2x\\), provided \\(x\\ne0\\):</p><p>\\[\\coth^2x-1=\\operatorname{cosech}^2x.\\]</p><p>Use these identities to remove squared terms or to express all functions in terms of one chosen function. If a square root is required, use the sign determined by the domain. For example \\(\\cosh x=\\sqrt{1+\\sinh^2x}\\) for every real \\(x\\); \\(\\sinh x\\) may be negative.</p><p>For standard trigonometric identities, replace circular sine and cosine with their hyperbolic counterparts and reverse the sign of each pair of sine factors. For quotients, first interpret tangent, secant and the other ratios in terms of sine and cosine. This is a useful way to remember identities, not a substitute for proving them. For example, \\(1+\\tan^2x=\\sec^2x\\) becomes \\(1-\\tanh^2x=\\operatorname{sech}^2x\\).</p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "The square-root sign must agree with the argument.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.3.1 · Determine exact values from one ratio",
+          "question": "<p>Given \\(\\tanh a=-\\frac5{13}\\), find \\(\\cosh a\\), \\(\\sinh a\\) and \\(\\operatorname{cosech}a\\).</p>",
+          "solution": "<p>Using the fundamental identity in quotient form,</p><p>\\[\\operatorname{sech}^2a=1-\\frac{25}{169}=\\frac{144}{169}.\\]</p><p>Since sech is positive, \\(\\operatorname{sech}a=\\frac{12}{13}\\) and \\(\\cosh a=\\frac{13}{12}\\). Now \\(\\sinh a=\\tanh a\\cosh a=-\\frac5{12}\\). Therefore \\(\\boxed{\\operatorname{cosech}a=-\\frac{12}{5}}\\).</p>",
+          "verification": "HYP-V2-L03-E1"
+        },
+        {
+          "title": "1.3.2 · Simplify by selecting one representation",
+          "question": "<p>Show that for \\(x\\ne0\\), \\(\\displaystyle\\frac{\\coth x-\\tanh x}{\\operatorname{sech}x\\operatorname{cosech}x}=1\\).</p>",
+          "solution": "<p>Write the numerator in terms of sinh and cosh:</p><p>\\[\\begin{aligned}\n\\coth x-\\tanh x\n&=\\frac{\\cosh x}{\\sinh x}-\\frac{\\sinh x}{\\cosh x}\\\\\n&=\\frac{\\cosh^2x-\\sinh^2x}{\\sinh x\\cosh x}\\\\\n&=\\operatorname{sech}x\\operatorname{cosech}x.\n\\end{aligned}\\]</p><p>The denominator in the question is non-zero for \\(x\\ne0\\). Division therefore gives 1, as required.</p>",
+          "verification": "HYP-V2-L03-E2"
+        },
+        {
+          "title": "1.3.3 · Prove an identity using exponentials",
+          "question": "<p>Starting with the exponential definitions, prove \\(\\cosh^2x+\\sinh^2x=\\frac{e^{2x}+e^{-2x}}2\\). Hence state the result in terms of one hyperbolic function.</p>",
+          "solution": "<p>\\[\\begin{aligned}\n\\cosh^2x+\\sinh^2x\n&=\\frac{(e^x+e^{-x})^2+(e^x-e^{-x})^2}{4}\\\\\n&=\\frac{2e^{2x}+2e^{-2x}}4\\\\\n&=\\frac{e^{2x}+e^{-2x}}2.\n\\end{aligned}\\]</p><p>Recognise the final expression as \\(\\cosh2x\\). Hence \\(\\boxed{\\cosh2x=\\cosh^2x+\\sinh^2x}\\). This is one of the identities given in MF19, but the proof is still required when the question asks for it.</p>",
+          "verification": "HYP-V2-L03-E3"
+        }
+      ]
+    },
+    {
+      "key": "addition",
+      "id": "fp2_hyperbolic_addition",
+      "title": "Addition, double-angle and related identities",
+      "summary": "Derive addition and double-angle identities, then use triple-angle and half-angle results to solve linked problems.",
+      "objective": "Derive and apply the addition, subtraction, double-angle, triple-angle and related identities. Recognise which identity will simplify an unfamiliar expression.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>The identities for sums and differences can be proved directly from the exponential definitions. For example,</p><p>\\[\\begin{aligned}\n\\sinh A\\cosh B+\\cosh A\\sinh B\n&=\\frac{(e^A-e^{-A})(e^B+e^{-B})}{4}\\\\\n&\\quad+\\frac{(e^A+e^{-A})(e^B-e^{-B})}{4}\\\\\n&=\\frac{2e^{A+B}-2e^{-(A+B)}}4\\\\\n&=\\sinh(A+B).\n\\end{aligned}\\]</p><p>The same method gives \\(\\cosh(A+B)=\\cosh A\\cosh B+\\sinh A\\sinh B\\). Replacing \\(B\\) by \\(-B\\) and using even/odd symmetry gives the subtraction identities. In particular,</p><p>\\[\\boxed{\\begin{aligned}\n\\sinh(A\\pm B)&=\\sinh A\\cosh B\\pm\\cosh A\\sinh B,\\\\\n\\cosh(A\\pm B)&=\\cosh A\\cosh B\\pm\\sinh A\\sinh B.\n\\end{aligned}}\\]</p><p>Dividing corresponding expressions and then dividing numerator and denominator by \\(\\cosh A\\cosh B\\) gives</p><p>\\[\\tanh(A\\pm B)=\\frac{\\tanh A\\pm\\tanh B}{1\\pm\\tanh A\\tanh B}.\\]</p><p>Taking \\(A=B=x\\) produces \\(\\sinh2x=2\\sinh x\\cosh x\\) and \\(\\cosh2x=\\cosh^2x+\\sinh^2x\\). The fundamental identity gives two equivalent forms:</p><p>\\[\\boxed{\\cosh2x=2\\cosh^2x-1=1+2\\sinh^2x.}\\]</p><p>The tangent version is \\(\\displaystyle\\tanh2x=\\frac{2\\tanh x}{1+\\tanh^2x}\\).</p><p>Choose the form that matches the rest of the question. For example, if an equation contains only \\(\\cosh x\\) and \\(\\cosh2x\\), replace the latter by \\(2\\cosh^2x-1\\). The equation often becomes quadratic in \\(\\cosh x\\).</p><p>The fundamental identity and the standard sinh and cosh double-angle identities are printed on MF19, p. 35 of the syllabus. The other identities here can be obtained from those results or the exponential definitions. If a question says <em>prove</em>, do not simply quote the result.</p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "Match the other sinh term with the double-angle identity.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.4.1 · Addition formula for cosh from first principles",
+          "question": "<p>Using only exponential definitions, prove \\(\\cosh(A-B)=\\cosh A\\cosh B-\\sinh A\\sinh B\\).</p>",
+          "solution": "<p>Start with the right-hand side:</p><p>\\[\\begin{aligned}\n&\\frac{(e^A+e^{-A})(e^B+e^{-B})}{4}\n-\\frac{(e^A-e^{-A})(e^B-e^{-B})}{4}\\\\\n&=\\frac{2e^{A-B}+2e^{B-A}}4\\\\\n&=\\frac{e^{A-B}+e^{-(A-B)}}2=\\cosh(A-B).\n\\end{aligned}\\]</p><p>The proof works for every real \\(A,B\\); it does not depend on Osborne's rule.</p>",
+          "verification": "HYP-V2-L04-E1"
+        },
+        {
+          "title": "1.4.2 · Triple-angle identity and a linked equation",
+          "question": "<p>(a) Show that \\(\\sinh3x=3\\sinh x+4\\sinh^3x\\).</p><p>(b) Hence solve \\(\\sinh3x=7\\sinh x\\), giving exact logarithmic answers.</p>",
+          "solution": "<p><strong>(a)</strong> Apply the addition identity to \\(3x=2x+x\\):</p><p>\\[\\begin{aligned}\n\\sinh3x&=\\sinh2x\\cosh x+\\cosh2x\\sinh x\\\\\n&=2\\sinh x\\cosh^2x+(1+2\\sinh^2x)\\sinh x\\\\\n&=2\\sinh x(1+\\sinh^2x)+\\sinh x+2\\sinh^3x\\\\\n&=3\\sinh x+4\\sinh^3x.\n\\end{aligned}\\]</p><p><strong>(b)</strong> Substituting this identity gives \\(4\\sinh x(\\sinh^2x-1)=0\\). Hence \\(\\sinh x=0,1,-1\\). Do not divide by \\(\\sinh x\\); that would lose the zero solution.</p><p>For \\(\\sinh x=1\\), set \\(u=e^x>0\\). Then \\(u^2-2u-1=0\\), so \\(u=1+\\sqrt2\\). By odd symmetry, the negative case gives the opposite argument. Therefore</p><p>\\[\\boxed{x=0,\\quad x=\\pm\\ln(1+\\sqrt2).}\\]</p>",
+          "verification": "HYP-V2-L04-E2"
+        },
+        {
+          "title": "1.4.3 · A sum-to-product identity",
+          "question": "<p>Prove that \\(\\cosh A-\\cosh B=2\\sinh\\left(\\frac{A+B}{2}\\right)\\sinh\\left(\\frac{A-B}{2}\\right)\\).</p>",
+          "solution": "<p>Let \\(u=\\frac{A+B}{2}\\) and \\(v=\\frac{A-B}{2}\\). Then \\(A=u+v\\) and \\(B=u-v\\). Using the two addition formulae,</p><p>\\[\\begin{aligned}\n\\cosh A-\\cosh B&=\\cosh(u+v)-\\cosh(u-v)\\\\\n&=(\\cosh u\\cosh v+\\sinh u\\sinh v)\\\\\n&\\quad-(\\cosh u\\cosh v-\\sinh u\\sinh v)\\\\\n&=2\\sinh u\\sinh v.\n\\end{aligned}\\]</p><p>Substitution for \\(u,v\\) completes the proof. This method also gives corresponding identities for sums and differences of sinh and cosh.</p>",
+          "verification": "HYP-V2-L04-E3"
+        }
+      ]
+    },
+    {
+      "key": "equations",
+      "id": "fp2_hyperbolic_equations",
+      "title": "Solving hyperbolic equations",
+      "summary": "Choose an exponential or hyperbolic substitution and retain every admissible root, including parameter cases.",
+      "objective": "Choose between exponential substitution and hyperbolic identities, respect the range of the substitution, and return every real solution in the required exact form.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>There are two common routes. If an equation contains a linear combination of sinh and cosh, write both using exponentials. Set \\(u=e^x\\) with \\(u>0\\); multiply by a suitable power of \\(u\\). If the equation contains a double angle or squared ratio, it may be easier to use identities and set \\(u=\\sinh x\\), \\(u=\\cosh x\\), \\(u=\\tanh x\\) or \\(u=\\operatorname{sech}x\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Substitution</th><th scope=\"col\">Allowed values</th><th scope=\"col\">Recover the argument</th></tr></thead><tbody><tr><td>\\(u=e^x\\)</td><td>\\(u>0\\)</td><td>\\(x=\\ln u\\)</td></tr><tr><td>\\(u=\\sinh x\\)</td><td>All real \\(u\\)</td><td>One real \\(x\\)</td></tr><tr><td>\\(u=\\cosh x\\)</td><td>\\(u\\geq1\\)</td><td>Two opposite arguments if \\(u>1\\); one if \\(u=1\\)</td></tr><tr><td>\\(u=\\tanh x\\)</td><td>\\(-1<u<1\\)</td><td>One real \\(x\\)</td></tr><tr><td>\\(u=\\operatorname{sech}x\\)</td><td>\\(0<u\\leq1\\)</td><td>Use \\(\\cosh x=\\frac1u\\)</td></tr></tbody></table></div><p>After finding an admissible hyperbolic ratio, convert to exponentials if the question asks for logarithmic answers. The inverse logarithmic formulae will be derived in Lesson 1.7. Do not use numerical values until the final requested rounding.</p><p>Use the definitions to remove denominators, but keep their restrictions. For example an equation with coth or cosech cannot have \\(x=0\\) as a solution. When squaring is necessary, check each candidate in the original equation; squaring may introduce extra solutions.</p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "Apply the cosh range before counting original arguments.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.5.1 · A linear combination of sinh and cosh",
+          "question": "<p>Solve \\(5\\cosh x+3\\sinh x=9\\), giving your answers as natural logarithms.</p>",
+          "solution": "<p>Using the definitions and setting \\(u=e^x>0\\),</p><p>\\[\\begin{aligned}\n5\\cosh x+3\\sinh x\n&=\\frac52\\left(u+\\frac1u\\right)+\\frac32\\left(u-\\frac1u\\right)\\\\\n&=4u+\\frac1u.\n\\end{aligned}\\]</p><p>So \\(4u^2-9u+1=0\\) and</p><p>\\[u=\\frac{9\\pm\\sqrt{65}}8.\\]</p><p>Both roots are positive because \\(9>\\sqrt{65}\\). Hence the equation has two real solutions:</p><p>\\[\\boxed{x=\\ln\\left(\\frac{9+\\sqrt{65}}8\\right)\\quad\\text{or}\\quad x=\\ln\\left(\\frac{9-\\sqrt{65}}8\\right).}\\]</p>",
+          "verification": "HYP-V2-L05-E1"
+        },
+        {
+          "title": "1.5.2 · A double-angle equation with an inadmissible root",
+          "question": "<p>Find all real solutions of \\(2\\cosh2x-9\\cosh x+6=0\\).</p>",
+          "solution": "<p>Use \\(\\cosh2x=2\\cosh^2x-1\\). The equation becomes</p><p>\\[4\\cosh^2x-9\\cosh x+4=0.\\]</p><p>Set \\(u=\\cosh x\\geq1\\). Then \\(u=\\frac{9\\pm\\sqrt{17}}8\\). The smaller root is less than 1, so reject it. Let \\(a=\\frac{9+\\sqrt{17}}8>1\\).</p><p>The equation \\(\\cosh x=a\\) becomes \\(e^{2x}-2ae^x+1=0\\), so \\(e^x=a\\pm\\sqrt{a^2-1}\\). Their product is 1, and both are positive. Therefore</p><p>\\[\\boxed{x=\\pm\\ln\\left(a+\\sqrt{a^2-1}\\right),\\quad a=\\frac{9+\\sqrt{17}}8.}\\]</p><p>The same answer may be written as \\(x=\\pm\\cosh^{-1}a\\) if the question permits inverse hyperbolic notation.</p>",
+          "verification": "HYP-V2-L05-E2"
+        },
+        {
+          "title": "1.5.3 · An equation involving reciprocal functions",
+          "question": "<p>Solve \\(2\\coth x-3\\operatorname{cosech}x=2\\) for real \\(x\\). Give your answer in exact form.</p>",
+          "solution": "<p>The domain excludes \\(x=0\\). Replace the reciprocal functions by sinh and cosh:</p><p>\\[\\frac{2\\cosh x-3}{\\sinh x}=2.\\]</p><p>Multiplication by the non-zero denominator gives \\(2(\\cosh x-\\sinh x)=3\\). Since \\(\\cosh x-\\sinh x=e^{-x}\\),</p><p>\\[e^{-x}=\\frac32\\quad\\Longrightarrow\\quad\\boxed{x=-\\ln\\frac32.}\\]</p><p>The solution is not zero, so it lies in the original domain.</p>",
+          "verification": "HYP-V2-L05-E3"
+        }
+      ]
+    },
+    {
+      "key": "inverse",
+      "id": "fp2_hyperbolic_inverse",
+      "title": "Inverse functions and principal branches",
+      "summary": "Use inverse hyperbolic domains, ranges and principal branches to simplify compositions and derive new inverses.",
+      "objective": "Understand and use inverse notation, determine domains and ranges, distinguish an inverse value from an equation with more than one solution, and sketch inverse graphs.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>An inverse function reverses the original mapping. A function must be one-to-one on the chosen domain before it can have an inverse. The graph of \\(f^{-1}\\) is the reflection of the chosen graph of \\(f\\) in \\(y=x\\). The domain and range exchange roles.</p><p>The functions sinh and tanh are strictly increasing on \\(\\mathbb R\\), so their inverses are unique on their full ranges. Cosh is even: \\(\\cosh(-x)=\\cosh x\\). To define its principal inverse we restrict the original domain to \\(x\\geq0\\). That restriction includes zero.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/inverse_graphs-panel-1.svg\" alt=\"inverse graphs; panel 1\" width=\"172\" height=\"181\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/inverse_graphs-panel-2.svg\" alt=\"inverse graphs; panel 2\" width=\"172\" height=\"181\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/inverse_graphs-panel-3.svg\" alt=\"inverse graphs; panel 3\" width=\"172\" height=\"181\"></p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Inverse</th><th scope=\"col\">Definition</th><th scope=\"col\">Domain</th><th scope=\"col\">Range</th></tr></thead><tbody><tr><td>\\(\\sinh^{-1}x\\)</td><td>\\(\\sinh y=x\\)</td><td>\\(\\mathbb R\\)</td><td>\\(\\mathbb R\\)</td></tr><tr><td>\\(\\cosh^{-1}x\\)</td><td>\\(\\cosh y=x\\), \\(y\\geq0\\)</td><td>\\(x\\geq1\\)</td><td>\\(y\\geq0\\)</td></tr><tr><td>\\(\\tanh^{-1}x\\)</td><td>\\(\\tanh y=x\\)</td><td>\\(-1<x<1\\)</td><td>\\(\\mathbb R\\)</td></tr></tbody></table></div><p>The notations \\(\\operatorname{arsinh}x,\\operatorname{arcosh}x,\\operatorname{artanh}x\\) mean the same thing. In these notes we use Cambridge-style superscript \\(-1\\) for inverse functions and explicit fractions for reciprocals.</p><p>The expression \\(\\cosh^{-1}x\\) means the inverse function, whereas \\(\\frac1{\\cosh x}=\\operatorname{sech}x\\). In particular, \\(\\cosh^{-1}1=0\\), but \\(\\operatorname{sech}1\\) is a positive number less than 1.</p><p>A useful application is to derive the inverse of a reciprocal function from a familiar inverse. Restrict sech to arguments \\(y\\geq0\\), just as for cosh. Since \\(\\operatorname{sech}y=x\\) means \\(\\cosh y=\\frac1x\\),</p><p>\\[\\operatorname{sech}^{-1}x=\\cosh^{-1}\\left(\\frac1x\\right),\\qquad 0<x\\leq1.\\]</p><p>Cosech and coth are one-to-one on their full real domains excluding zero; use</p><p>\\[\\operatorname{cosech}^{-1}x=\\sinh^{-1}\\left(\\frac1x\\right),\\qquad x\\ne0,\\]</p><p>\\[\\coth^{-1}x=\\tanh^{-1}\\left(\\frac1x\\right),\\qquad |x|>1.\\]</p><p>These identities avoid the need to memorise more inverse formulae. They are useful for unfamiliar examination questions that ask for a derivation.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/sech_inverse.svg\" alt=\"sech inverse; panel 1\" width=\"391\" height=\"184\"></p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "\nthe stated expression, not always the stated expression. For a real equation the stated expression with the stated expression, the two solutions are the stated expression. The inverse function itself returns only the non-negative argument.\n",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.6.1 · Distinguish an equation from an inverse function",
+          "question": "<p>(a) State the value of \\(\\cosh^{-1}(\\cosh(-4))\\).</p><p>(b) Find all real \\(x\\) satisfying \\(\\cosh x=\\cosh3\\).</p><p>(c) Explain why \\(\\cosh^{-1}(\\frac12)\\) is not real.</p>",
+          "solution": "<p><strong>(a)</strong> By even symmetry, \\(\\cosh(-4)=\\cosh4\\). The principal inverse returns a non-negative value, so the answer is 4.</p><p><strong>(b)</strong> Cosh is strictly increasing on the non-negative half-line and even on the full real line. Therefore \\(x=\\pm3\\).</p><p><strong>(c)</strong> The real range of cosh is \\([1,\\infty)\\), so \\(\\frac12\\) is outside the domain of its inverse.</p>",
+          "verification": "HYP-V2-L06-E1"
+        },
+        {
+          "title": "1.6.2 · Use the inverse definition to simplify a composition",
+          "question": "<p>Find exact values of \\(\\cosh(\\sinh^{-1}(\\frac43))\\) and \\(\\sinh(\\cosh^{-1}(\\frac{13}5))\\).</p>",
+          "solution": "<p>Let \\(u=\\sinh^{-1}(\\frac43)\\). Then \\(\\sinh u=\\frac43\\) and \\(\\cosh u\\) must be positive. Hence</p><p>\\[\\cosh u=\\sqrt{1+\\frac{16}9}=\\frac53.\\]</p><p>Let \\(v=\\cosh^{-1}(\\frac{13}5)\\). Then \\(v\\geq0\\), so \\(\\sinh v\\geq0\\). Thus</p><p>\\[\\sinh v=\\sqrt{\\frac{169}{25}-1}=\\frac{12}5.\\]</p><p>In both parts the sign follows from the function's domain or the principal branch. No logarithmic expansion is needed.</p>",
+          "verification": "HYP-V2-L06-E2"
+        },
+        {
+          "title": "1.6.3 · A derived inverse and its graph",
+          "question": "<p>Let \\(f(x)=\\operatorname{sech}x\\) for \\(x\\geq0\\). Explain why \\(f^{-1}\\) exists, find its domain and range, and sketch it. State \\(f^{-1}(\\frac12)\\) in terms of a principal inverse hyperbolic function.</p>",
+          "solution": "<p>On the chosen domain, cosh increases from 1 without bound. Its reciprocal sech decreases from 1 towards zero, without attaining zero. Thus \\(f\\) is one-to-one, its range is \\((0,1]\\), and the inverse has domain \\((0,1]\\) and range \\([0,\\infty)\\).</p><p>If \\(y=f^{-1}(x)\\) then \\(\\operatorname{sech}y=x\\), so \\(\\cosh y=\\frac1x\\) and \\(y=\\cosh^{-1}(\\frac1x)\\). Its graph decreases from arbitrarily large positive values near \\(x=0^+\\) to \\((1,0)\\), with vertical asymptote \\(x=0\\). Hence \\(\\boxed{f^{-1}(\\frac12)=\\cosh^{-1}2}\\).</p>",
+          "verification": "HYP-V2-L06-E3"
+        }
+      ]
+    },
+    {
+      "key": "logarithms",
+      "id": "fp2_hyperbolic_logarithms",
+      "title": "Deriving logarithmic forms",
+      "summary": "Derive the three logarithmic inverse forms and justify every root, domain and exact logarithmic answer.",
+      "objective": "Derive the three principal logarithmic forms, justify the correct root in each case, obtain reciprocal inverse forms when required, and solve exact equations.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p>",
+      "ideas": "<p>If \\(y=f^{-1}(x)\\), write \\(f(y)=x\\) and use the exponential definition. Let \\(u=e^y\\), so \\(u>0\\). Solve for \\(u\\) and use \\(y=\\ln u\\). Where \\(f\\) is even, use the principal-branch restriction as well: for inverse cosh, \\(y\\geq0\\) means \\(u\\geq1\\).</p><p>The following three logarithmic forms are supplied in MF19:</p><p>\\[\\boxed{\\begin{aligned}\n\\sinh^{-1}x&=\\ln\\left(x+\\sqrt{x^2+1}\\right),\\qquad x\\in\\mathbb R,\\\\\n\\cosh^{-1}x&=\\ln\\left(x+\\sqrt{x^2-1}\\right),\\qquad x\\geq1,\\\\\n\\tanh^{-1}x&=\\frac12\\ln\\left(\\frac{1+x}{1-x}\\right),\\qquad |x|<1.\n\\end{aligned}}\\]</p><p>You must be able to derive them even though they are supplied. We now prove each one. Notice the difference between rejecting a negative exponential root and selecting the branch of an even function.</p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "The smaller exponential root is positive but has a negative logarithm.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.7.1 · Derive the inverse sinh logarithmic form",
+          "question": "<p>Starting with \\(\\sinh y=x\\), show that \\(y=\\ln\\left(x+\\sqrt{x^2+1}\\right)\\). Explain why the other quadratic root must be rejected.</p>",
+          "solution": "<p>Using the definition, \\(2x=e^y-e^{-y}\\). Multiplying by \\(e^y>0\\) gives</p><p>\\[e^{2y}-2xe^y-1=0.\\]</p><p>Completing the square, \\((e^y-x)^2=x^2+1\\), so</p><p>\\[e^y=x\\pm\\sqrt{x^2+1}.\\]</p><p>Since \\(\\sqrt{x^2+1}>|x|\\) for all real \\(x\\), the minus root is negative and the plus root is positive. Only the plus root can equal \\(e^y\\). Taking logarithms gives</p><p>\\[\\boxed{\\sinh^{-1}x=\\ln\\left(x+\\sqrt{x^2+1}\\right).}\\]</p><p>The argument of the logarithm is positive even when \\(x\\) is negative.</p>",
+          "verification": "HYP-V2-L07-E1"
+        },
+        {
+          "title": "1.7.2 · Derive the principal inverse cosh form",
+          "question": "<p>Given that \\(y=\\cosh^{-1}x\\), derive its logarithmic form and account for both roots of the intermediate quadratic.</p>",
+          "solution": "<p>Here \\(x\\geq1\\) and \\(y\\geq0\\). Since \\(2x=e^y+e^{-y}\\),</p><p>\\[e^{2y}-2xe^y+1=0\\quad\\Longrightarrow\\quad e^y=x\\pm\\sqrt{x^2-1}.\\]</p><p>Unlike the inverse sinh case, both roots are positive. Their product is 1. For \\(x>1\\), the smaller root lies strictly between zero and 1, giving a negative value of \\(y\\); the larger is greater than 1. The principal branch requires \\(e^y\\geq1\\), so select the larger root. At \\(x=1\\) both roots equal 1 and give \\(y=0\\).</p><p>\\[\\boxed{\\cosh^{-1}x=\\ln\\left(x+\\sqrt{x^2-1}\\right),\\quad x\\geq1.}\\]</p><p>If solving the full equation \\(\\cosh y=x\\), both arguments must be retained for \\(x>1\\).</p>",
+          "verification": "HYP-V2-L07-E2"
+        },
+        {
+          "title": "1.7.3 · Derive the inverse tanh form",
+          "question": "<p>Given \\(y=\\tanh^{-1}x\\), prove that \\(\\displaystyle y=\\frac12\\ln\\left(\\frac{1+x}{1-x}\\right)\\).</p>",
+          "solution": "<p>The domain is \\(-1<x<1\\). Using \\(\\tanh y=x\\),</p><p>\\[x=\\frac{e^{2y}-1}{e^{2y}+1}.\\]</p><p>Multiply across and collect the terms containing \\(e^{2y}\\):</p><p>\\[e^{2y}(1-x)=1+x,\\qquad e^{2y}=\\frac{1+x}{1-x}.\\]</p><p>Both numerator and denominator are positive on the specified domain. Therefore the logarithm exists and</p><p>\\[\\boxed{y=\\frac12\\ln\\left(\\frac{1+x}{1-x}\\right).}\\]</p>",
+          "verification": "HYP-V2-L07-E3"
+        }
+      ]
+    },
+    {
+      "key": "mixed",
+      "id": "fp2_hyperbolic_mixed",
+      "title": "Inverse identities and mixed examination problems",
+      "summary": "Combine inverse identities, curve intersections and parameter root counts in complete examination-style arguments.",
+      "objective": "Prove identities involving inverse hyperbolic functions; combine graphs, transformations, exponential equations and identities; choose an efficient route without a supplied substitution.",
+      "before": "<p>Use the preceding hyperbolic definitions, identities and their domain restrictions.</p><p>Complete all five preceding lessons. Questions 41–45 are chapter-core review. Questions 46–50 are later-topic extensions: attempt them after differentiation, integration and first-order differential equations. The last two worked examples also need these later prerequisites.</p>",
+      "ideas": "<p>A question may use several parts to lead towards a result. When asked to prove an identity, first inspect its structure: use the exponential definitions for direct proofs, the fundamental identity for squares, and addition formulae for sums of arguments. In an inverse-function identity, consider introducing two arguments and applying a known direct identity; check the branch before applying an inverse.</p><p>For equations, the choice of substitution is a mathematical decision. For a graph question, find the turning points and asymptotes first. For an exact answer, maintain exact fractions and surds until the end.</p><p>Have you shown the required proof rather than merely quoted MF19? Did you state the admissible values after a substitution? Did you keep all distinct real solutions? Did you label the correct transformed asymptotes and intercepts?</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/level_abs.svg\" alt=\"level abs; panel 1\" width=\"391\" height=\"185\"></p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/intersection.svg\" alt=\"intersection; panel 1\" width=\"391\" height=\"184\"></p>",
+      "method": "<ol><li>Identify the function, domain and branch.</li><li>Choose an exact identity, graph feature or algebraic substitution.</li><li>Show the intermediate steps and check every admissible root.</li><li>State the complete result and verify it in the original setting.</li></ol>",
+      "mistakes": [
+        "Equal cosh values permit opposite arguments unless the branch is fixed.",
+        "Retain original domain restrictions before cancelling a factor.",
+        "Checked results support a full written argument; they do not replace it."
+      ],
+      "examples": [
+        {
+          "title": "1.8.1 · An inverse addition identity",
+          "question": "<p>For real \\(a,b\\), prove that</p><p>\\[\\sinh^{-1}a+\\sinh^{-1}b=\\sinh^{-1}\\left(a\\sqrt{1+b^2}+b\\sqrt{1+a^2}\\right).\\]</p><p>Hence evaluate \\(\\sinh^{-1}(\\frac34)+\\sinh^{-1}(\\frac43)\\) as a single logarithm.</p>",
+          "solution": "<p>Let \\(u=\\sinh^{-1}a\\) and \\(v=\\sinh^{-1}b\\). Thus \\(\\sinh u=a\\) and \\(\\sinh v=b\\). Since cosh is positive,</p><p>\\[\\cosh u=\\sqrt{1+a^2},\\quad\\cosh v=\\sqrt{1+b^2}.\\]</p><p>Use the addition formula:</p><p>\\[\\sinh(u+v)=a\\sqrt{1+b^2}+b\\sqrt{1+a^2}.\\]</p><p>Because sinh is one-to-one on all real arguments, applying its inverse gives the required identity. For the numerical case,</p><p>\\[\\frac34\\sqrt{1+\\frac{16}9}+\\frac43\\sqrt{1+\\frac9{16}}\n=\\frac54+\\frac53=\\frac{35}{12}.\\]</p><p>Then</p><p>\\[\\sinh^{-1}\\left(\\frac{35}{12}\\right)=\\ln\\left(\\frac{35+37}{12}\\right)=\\boxed{\\ln6}.\\]</p><p>Check: the two original values are \\(\\ln2\\) and \\(\\ln3\\).</p>",
+          "verification": "HYP-V2-L08-E1"
+        },
+        {
+          "title": "1.8.2 · Use a sketch to count solutions of a modulus equation",
+          "question": "<p>The function \\(f\\) is defined for all real \\(x\\) by \\(f(x)=|2\\cosh x-3|\\).</p><p>(a) Sketch the graph, showing its zeros and central turning point.</p><p>(b) Determine the number of distinct real solutions of \\(f(x)=k\\) for all real \\(k\\).</p>",
+          "solution": "<p><strong>(a)</strong> The curve before reflection has minimum \\(-1\\) at zero. Its zeros satisfy \\(\\cosh x=\\frac32\\), so \\(x=\\pm a\\) where \\(a=\\ln\\left(\\frac{3+\\sqrt5}2\\right)\\). Reflect the negative section; the middle of the curve is a local maximum at \\((0,1)\\).</p><p><strong>(b)</strong> For \\(k<0\\), no solution is possible. For \\(k=0\\), the two minima give two solutions. If \\(0<k<1\\), the line cuts each outer branch and both parts of the middle section: four solutions. At \\(k=1\\) the two middle intersections coalesce at zero; there are three solutions. For \\(k>1\\), only the outer branches remain and there are two solutions.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Value of \\(k\\)</th><th scope=\"col\">Number of distinct real solutions</th></tr></thead><tbody><tr><td>\\(k<0\\)</td><td>0</td></tr><tr><td>\\(k=0\\)</td><td>2</td></tr><tr><td>\\(0<k<1\\)</td><td>4</td></tr><tr><td>\\(k=1\\)</td><td>3</td></tr><tr><td>\\(k>1\\)</td><td>2</td></tr></tbody></table></div>",
+          "verification": "HYP-V2-L08-E2"
+        },
+        {
+          "title": "1.8.3 · Intersections of two hyperbolic curves",
+          "question": "<p>The curves \\(C_1:y=\\cosh x\\) and \\(C_2:y=2+\\sinh x\\) are drawn on the same axes.</p><p>(a) Show that they have exactly one point of intersection.</p><p>(b) Find the exact coordinates of this point.</p>",
+          "solution": "<p>At an intersection, \\(\\cosh x-\\sinh x=2\\). From the exponential definitions, \\(e^{-x}=2\\). The function \\(e^{-x}\\) is one-to-one and positive, so there is exactly one solution, \\(x=-\\ln2\\). Since \\(\\cosh(-\\ln2)=\\frac{\\frac12+2}{2}=\\frac54\\), the point is</p><p>\\[\\boxed{\\left(-\\ln2,\\frac54\\right).}\\]</p>",
+          "verification": "HYP-V2-L08-E3"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "M4U-9231-HYP-V2-L01-P01",
+      "family_uid": "M4U-9231-HYP-V2-L01-F01",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 1",
+      "collection": "short",
+      "prompt_html": "<p>At \\(x=\\ln 3\\), find sinh, cosh, tanh and coth exactly.</p>",
+      "answer_html": "<p>Hyperbolic sine: \\(\\dfrac{4}{3}\\)</p><p>Hyperbolic cosine: \\(\\dfrac{5}{3}\\)</p><p>Hyperbolic tangent: \\(\\dfrac{4}{5}\\)</p><p>Hyperbolic cotangent: \\(\\dfrac{5}{4}\\)</p>",
+      "solution_html": "<p>\\(e^x=3\\) and \\(e^{-x}=1/3\\). Therefore \\(\\sinh x=\\dfrac{4}{3}\\), \\(\\cosh x=\\dfrac{5}{3}\\), \\(\\tanh x=\\dfrac{4}{5}\\), and \\(\\coth x=\\dfrac{5}{4}\\).</p><p>Hyperbolic sine: \\(\\dfrac{4}{3}\\)</p><p>Hyperbolic cosine: \\(\\dfrac{5}{3}\\)</p><p>Hyperbolic tangent: \\(\\dfrac{4}{5}\\)</p><p>Hyperbolic cotangent: \\(\\dfrac{5}{4}\\)</p>",
+      "hint_html": "<p>Use the exponential pair and the two different quotients.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s",
+          "label": "Hyperbolic sine",
+          "type": "number",
+          "expected": "4/3"
+        },
+        {
+          "key": "c",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "5/3"
+        },
+        {
+          "key": "t",
+          "label": "Hyperbolic tangent",
+          "type": "number",
+          "expected": "4/5"
+        },
+        {
+          "key": "q",
+          "label": "Hyperbolic cotangent",
+          "type": "number",
+          "expected": "5/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cotangent</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L01-V01",
+      "family_uid": "M4U-9231-HYP-V2-L01-F01",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 1",
+      "collection": "variant",
+      "prompt_html": "<p>At \\(x=\\ln 6\\), find sinh, cosh, tanh and coth exactly.</p>",
+      "answer_html": "<p>Hyperbolic sine: \\(\\dfrac{35}{12}\\)</p><p>Hyperbolic cosine: \\(\\dfrac{37}{12}\\)</p><p>Hyperbolic tangent: \\(\\dfrac{35}{37}\\)</p><p>Hyperbolic cotangent: \\(\\dfrac{37}{35}\\)</p>",
+      "solution_html": "<p>\\(e^x=6\\) and \\(e^{-x}=1/6\\). Therefore \\(\\sinh x=\\dfrac{35}{12}\\), \\(\\cosh x=\\dfrac{37}{12}\\), \\(\\tanh x=\\dfrac{35}{37}\\), and \\(\\coth x=\\dfrac{37}{35}\\).</p><p>Hyperbolic sine: \\(\\dfrac{35}{12}\\)</p><p>Hyperbolic cosine: \\(\\dfrac{37}{12}\\)</p><p>Hyperbolic tangent: \\(\\dfrac{35}{37}\\)</p><p>Hyperbolic cotangent: \\(\\dfrac{37}{35}\\)</p>",
+      "hint_html": "<p>Use the exponential pair and the two different quotients.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "s",
+          "label": "Hyperbolic sine",
+          "type": "number",
+          "expected": "35/12"
+        },
+        {
+          "key": "c",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "37/12"
+        },
+        {
+          "key": "t",
+          "label": "Hyperbolic tangent",
+          "type": "number",
+          "expected": "35/37"
+        },
+        {
+          "key": "q",
+          "label": "Hyperbolic cotangent",
+          "type": "number",
+          "expected": "37/35"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cotangent</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L01-P02",
+      "family_uid": "M4U-9231-HYP-V2-L01-F02",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 2",
+      "collection": "short",
+      "prompt_html": "<p>Given \\(\\cosh z-\\sinh z=4\\), determine z, sech z and coth z.</p>",
+      "answer_html": "<p>Value of z: \\(- \\log{\\left(4 \\right)}\\)</p><p>Hyperbolic secant: \\(\\dfrac{8}{17}\\)</p><p>Hyperbolic cotangent: \\(- \\dfrac{17}{15}\\)</p>",
+      "solution_html": "<p>The difference equals \\(e^{-z}\\), so \\(z=-\\ln 4\\). Use \\(e^z=1/4\\) to get \\(\\cosh z=\\dfrac{17}{8}\\) and \\(\\sinh z=- \\dfrac{15}{8}\\). The reciprocal and quotient are \\(\\dfrac{8}{17}\\) and \\(- \\dfrac{17}{15}\\).</p><p>Value of z: \\(- \\log{\\left(4 \\right)}\\)</p><p>Hyperbolic secant: \\(\\dfrac{8}{17}\\)</p><p>Hyperbolic cotangent: \\(- \\dfrac{17}{15}\\)</p>",
+      "hint_html": "<p>Recognise exp minus z before finding the other ratios.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "z",
+          "label": "Value of z",
+          "type": "number",
+          "expected": "-ln(4)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "sech",
+          "label": "Hyperbolic secant",
+          "type": "number",
+          "expected": "8/17"
+        },
+        {
+          "key": "coth",
+          "label": "Hyperbolic cotangent",
+          "type": "number",
+          "expected": "-17/15"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of z</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic secant</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cotangent</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L01-V02",
+      "family_uid": "M4U-9231-HYP-V2-L01-F02",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Given \\(\\cosh z-\\sinh z=6\\), determine z, sech z and coth z.</p>",
+      "answer_html": "<p>Value of z: \\(- \\log{\\left(6 \\right)}\\)</p><p>Hyperbolic secant: \\(\\dfrac{12}{37}\\)</p><p>Hyperbolic cotangent: \\(- \\dfrac{37}{35}\\)</p>",
+      "solution_html": "<p>The difference equals \\(e^{-z}\\), so \\(z=-\\ln 6\\). Use \\(e^z=1/6\\) to get \\(\\cosh z=\\dfrac{37}{12}\\) and \\(\\sinh z=- \\dfrac{35}{12}\\). The reciprocal and quotient are \\(\\dfrac{12}{37}\\) and \\(- \\dfrac{37}{35}\\).</p><p>Value of z: \\(- \\log{\\left(6 \\right)}\\)</p><p>Hyperbolic secant: \\(\\dfrac{12}{37}\\)</p><p>Hyperbolic cotangent: \\(- \\dfrac{37}{35}\\)</p>",
+      "hint_html": "<p>Recognise exp minus z before finding the other ratios.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "z",
+          "label": "Value of z",
+          "type": "number",
+          "expected": "-ln(6)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "sech",
+          "label": "Hyperbolic secant",
+          "type": "number",
+          "expected": "12/37"
+        },
+        {
+          "key": "coth",
+          "label": "Hyperbolic cotangent",
+          "type": "number",
+          "expected": "-37/35"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of z</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic secant</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cotangent</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L01-P03",
+      "family_uid": "M4U-9231-HYP-V2-L01-F03",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 3",
+      "collection": "short",
+      "prompt_html": "<p>Given \\(\\tanh a=\\dfrac{7}{25}\\), find cosh a, sinh a and cosech a exactly. Explain the signs.</p>",
+      "answer_html": "<p>Hyperbolic cosine: \\(\\dfrac{25}{24}\\)</p><p>Hyperbolic sine: \\(\\dfrac{7}{24}\\)</p><p>Hyperbolic cosecant: \\(\\dfrac{24}{7}\\)</p>",
+      "solution_html": "<p>\\(\\operatorname{sech}^2a=1-\\tanh^2a=\\dfrac{576}{625}\\). Take the positive root for sech, giving \\(\\cosh a=\\dfrac{25}{24}\\). Multiply by tanh for \\(\\sinh a=\\dfrac{7}{24}\\); invert for \\(\\operatorname{cosech}a=\\dfrac{24}{7}\\).</p><p>Hyperbolic cosine: \\(\\dfrac{25}{24}\\)</p><p>Hyperbolic sine: \\(\\dfrac{7}{24}\\)</p><p>Hyperbolic cosecant: \\(\\dfrac{24}{7}\\)</p>",
+      "hint_html": "<p>Cosh is positive; tanh supplies the sign of sinh.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "25/24"
+        },
+        {
+          "key": "sinh",
+          "label": "Hyperbolic sine",
+          "type": "number",
+          "expected": "7/24"
+        },
+        {
+          "key": "cosech",
+          "label": "Hyperbolic cosecant",
+          "type": "number",
+          "expected": "24/7"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosecant</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L01-V03",
+      "family_uid": "M4U-9231-HYP-V2-L01-F03",
+      "lesson": "exponential",
+      "title": "Exponential definitions and exact values · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Given \\(\\tanh a=- \\dfrac{8}{17}\\), find cosh a, sinh a and cosech a exactly. Explain the signs.</p>",
+      "answer_html": "<p>Hyperbolic cosine: \\(\\dfrac{17}{15}\\)</p><p>Hyperbolic sine: \\(- \\dfrac{8}{15}\\)</p><p>Hyperbolic cosecant: \\(- \\dfrac{15}{8}\\)</p>",
+      "solution_html": "<p>\\(\\operatorname{sech}^2a=1-\\tanh^2a=\\dfrac{225}{289}\\). Take the positive root for sech, giving \\(\\cosh a=\\dfrac{17}{15}\\). Multiply by tanh for \\(\\sinh a=- \\dfrac{8}{15}\\); invert for \\(\\operatorname{cosech}a=- \\dfrac{15}{8}\\).</p><p>Hyperbolic cosine: \\(\\dfrac{17}{15}\\)</p><p>Hyperbolic sine: \\(- \\dfrac{8}{15}\\)</p><p>Hyperbolic cosecant: \\(- \\dfrac{15}{8}\\)</p>",
+      "hint_html": "<p>Cosh is positive; tanh supplies the sign of sinh.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "17/15"
+        },
+        {
+          "key": "sinh",
+          "label": "Hyperbolic sine",
+          "type": "number",
+          "expected": "-8/15"
+        },
+        {
+          "key": "cosech",
+          "label": "Hyperbolic cosecant",
+          "type": "number",
+          "expected": "-15/8"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosecant</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L01-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-P01",
+      "family_uid": "M4U-9231-HYP-V2-L02-F01",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Sketch \\(y=2\\cosh(2(x-(2)))+1\\). State its minimum and complete range.</p>",
+      "answer_html": "<p>Minimum x-coordinate: \\(2\\)</p><p>Minimum y-coordinate: \\(3\\)</p><p>Complete range of y: \\(\\left[3,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The argument vanishes at \\(x=2\\). The cosh minimum 1 becomes 3. Both tails rise without bound; the curve is symmetric about \\(x=2\\). Thus the minimum is \\((2,3)\\) and \\(y\\geq3\\).</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p1-v0.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Minimum x-coordinate: \\(2\\)</p><p>Minimum y-coordinate: \\(3\\)</p><p>Complete range of y: \\(\\left[3,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Transform the parent minimum and line of symmetry.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "x",
+          "label": "Minimum x-coordinate",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "y",
+          "label": "Minimum y-coordinate",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "range",
+          "label": "Complete range of y",
+          "type": "set",
+          "expected": "[3,inf)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum y-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete range of y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-V01",
+      "family_uid": "M4U-9231-HYP-V2-L02-F01",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Sketch \\(y=3\\cosh(1(x-(-1)))+-2\\). State its minimum and complete range.</p>",
+      "answer_html": "<p>Minimum x-coordinate: \\(-1\\)</p><p>Minimum y-coordinate: \\(1\\)</p><p>Complete range of y: \\(\\left[1,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The argument vanishes at \\(x=-1\\). The cosh minimum 1 becomes 1. Both tails rise without bound; the curve is symmetric about \\(x=-1\\). Thus the minimum is \\((-1,1)\\) and \\(y\\geq1\\).</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p1-v1.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Minimum x-coordinate: \\(-1\\)</p><p>Minimum y-coordinate: \\(1\\)</p><p>Complete range of y: \\(\\left[1,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Transform the parent minimum and line of symmetry.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "x",
+          "label": "Minimum x-coordinate",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "y",
+          "label": "Minimum y-coordinate",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "range",
+          "label": "Complete range of y",
+          "type": "set",
+          "expected": "[1,inf)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Minimum y-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete range of y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-P02",
+      "family_uid": "M4U-9231-HYP-V2-L02-F02",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Sketch \\(y=3\\tanh(2(x-(-2)))+1\\). Give its centre, asymptotes and range.</p>",
+      "answer_html": "<p>Centre x-coordinate: \\(-2\\)</p><p>Centre y-coordinate: \\(1\\)</p><p>Lower horizontal asymptote height: \\(-2\\)</p><p>Upper horizontal asymptote height: \\(4\\)</p><p>Complete range of y: \\(\\left(-2,4\\right)\\)</p>",
+      "solution_html": "<p>The centre moves to \\((-2,1)\\). The limiting heights -2 and 4 are never attained. The positive scale factors preserve the increase. Draw the curve through the centre between the two asymptotes.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p2-v0.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Centre x-coordinate: \\(-2\\)</p><p>Centre y-coordinate: \\(1\\)</p><p>Lower horizontal asymptote height: \\(-2\\)</p><p>Upper horizontal asymptote height: \\(4\\)</p><p>Complete range of y: \\(\\left(-2,4\\right)\\)</p>",
+      "hint_html": "<p>Only output scaling and translation change the limiting heights.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "centreX",
+          "label": "Centre x-coordinate",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "centreY",
+          "label": "Centre y-coordinate",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "lower",
+          "label": "Lower horizontal asymptote height",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "upper",
+          "label": "Upper horizontal asymptote height",
+          "type": "number",
+          "expected": "4"
+        },
+        {
+          "key": "range",
+          "label": "Complete range of y",
+          "type": "set",
+          "expected": "(-2,4)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Centre x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Centre y-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Lower horizontal asymptote height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Upper horizontal asymptote height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete range of y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-V02",
+      "family_uid": "M4U-9231-HYP-V2-L02-F02",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Sketch \\(y=2\\tanh(3(x-(1)))+-2\\). Give its centre, asymptotes and range.</p>",
+      "answer_html": "<p>Centre x-coordinate: \\(1\\)</p><p>Centre y-coordinate: \\(-2\\)</p><p>Lower horizontal asymptote height: \\(-4\\)</p><p>Upper horizontal asymptote height: \\(0\\)</p><p>Complete range of y: \\(\\left(-4,0\\right)\\)</p>",
+      "solution_html": "<p>The centre moves to \\((1,-2)\\). The limiting heights -4 and 0 are never attained. The positive scale factors preserve the increase. Draw the curve through the centre between the two asymptotes.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p2-v1.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Centre x-coordinate: \\(1\\)</p><p>Centre y-coordinate: \\(-2\\)</p><p>Lower horizontal asymptote height: \\(-4\\)</p><p>Upper horizontal asymptote height: \\(0\\)</p><p>Complete range of y: \\(\\left(-4,0\\right)\\)</p>",
+      "hint_html": "<p>Only output scaling and translation change the limiting heights.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "centreX",
+          "label": "Centre x-coordinate",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "centreY",
+          "label": "Centre y-coordinate",
+          "type": "number",
+          "expected": "-2"
+        },
+        {
+          "key": "lower",
+          "label": "Lower horizontal asymptote height",
+          "type": "number",
+          "expected": "-4"
+        },
+        {
+          "key": "upper",
+          "label": "Upper horizontal asymptote height",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "range",
+          "label": "Complete range of y",
+          "type": "set",
+          "expected": "(-4,0)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Centre x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Centre y-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Lower horizontal asymptote height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Upper horizontal asymptote height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Complete range of y</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-P03",
+      "family_uid": "M4U-9231-HYP-V2-L02-F03",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 3",
+      "collection": "short",
+      "prompt_html": "<p>Sketch \\(y=|1\\cosh x-4|\\). Determine the k-values for which \\(y=k\\) meets it four times.</p>",
+      "answer_html": "<p>Value of x (negative zero): \\(- \\log{\\left(\\sqrt{15} + 4 \\right)}\\)</p><p>Value of x (positive zero): \\(\\log{\\left(\\sqrt{15} + 4 \\right)}\\)</p><p>Central maximum height: \\(3\\)</p><p>k-values giving four intersections: \\(\\left(0,3\\right)\\)</p>",
+      "solution_html": "<p>Before reflection the minimum is \\(-3\\). The zeros are \\(x=\\pm \\log{\\left(\\sqrt{15} + 4 \\right)}\\). Reflection gives a central maximum at height 3. Precisely \\(0<k<3\\) gives four crossings.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p3-v0.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Value of x (negative zero): \\(- \\log{\\left(\\sqrt{15} + 4 \\right)}\\)</p><p>Value of x (positive zero): \\(\\log{\\left(\\sqrt{15} + 4 \\right)}\\)</p><p>Central maximum height: \\(3\\)</p><p>k-values giving four intersections: \\(\\left(0,3\\right)\\)</p>",
+      "hint_html": "<p>Locate both zeros and the central maximum before counting crossings.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "negative",
+          "label": "Value of x (negative zero)",
+          "type": "number",
+          "expected": "-ln(sqrt(15) + 4)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "positive",
+          "label": "Value of x (positive zero)",
+          "type": "number",
+          "expected": "ln(sqrt(15) + 4)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "peak",
+          "label": "Central maximum height",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "levels",
+          "label": "k-values giving four intersections",
+          "type": "set",
+          "expected": "(0,3)",
+          "variables": [
+            "k"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (negative zero)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (positive zero)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Central maximum height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: k-values giving four intersections</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L02-V03",
+      "family_uid": "M4U-9231-HYP-V2-L02-F03",
+      "lesson": "graphs",
+      "title": "Graphs, symmetry and transformations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Sketch \\(y=|2\\cosh x-5|\\). Determine the k-values for which \\(y=k\\) meets it four times.</p>",
+      "answer_html": "<p>Value of x (negative zero): \\(- \\log{\\left(\\dfrac{\\sqrt{21}}{2} + \\dfrac{5}{2} \\right)}\\)</p><p>Value of x (positive zero): \\(\\log{\\left(\\dfrac{\\sqrt{21}}{2} + \\dfrac{5}{2} \\right)}\\)</p><p>Central maximum height: \\(3\\)</p><p>k-values giving four intersections: \\(\\left(0,3\\right)\\)</p>",
+      "solution_html": "<p>Before reflection the minimum is \\(-3\\). The zeros are \\(x=\\pm \\log{\\left(\\dfrac{\\sqrt{21}}{2} + \\dfrac{5}{2} \\right)}\\). Reflection gives a central maximum at height 3. Precisely \\(0<k<3\\) gives four crossings.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l2-p3-v1.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>Value of x (negative zero): \\(- \\log{\\left(\\dfrac{\\sqrt{21}}{2} + \\dfrac{5}{2} \\right)}\\)</p><p>Value of x (positive zero): \\(\\log{\\left(\\dfrac{\\sqrt{21}}{2} + \\dfrac{5}{2} \\right)}\\)</p><p>Central maximum height: \\(3\\)</p><p>k-values giving four intersections: \\(\\left(0,3\\right)\\)</p>",
+      "hint_html": "<p>Locate both zeros and the central maximum before counting crossings.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "negative",
+          "label": "Value of x (negative zero)",
+          "type": "number",
+          "expected": "-ln(sqrt(21)/2 + 5/2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "positive",
+          "label": "Value of x (positive zero)",
+          "type": "number",
+          "expected": "ln(sqrt(21)/2 + 5/2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "peak",
+          "label": "Central maximum height",
+          "type": "number",
+          "expected": "3"
+        },
+        {
+          "key": "levels",
+          "label": "k-values giving four intersections",
+          "type": "set",
+          "expected": "(0,3)",
+          "variables": [
+            "k"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (negative zero)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (positive zero)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Central maximum height</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: k-values giving four intersections</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L02-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-P01",
+      "family_uid": "M4U-9231-HYP-V2-L03-F01",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 1",
+      "collection": "short",
+      "prompt_html": "<p>Given \\(\\sinh a=- \\dfrac{5}{24}\\), use the fundamental identity to find cosh a, tanh a and sech a, justifying the sign.</p>",
+      "answer_html": "<p>Hyperbolic cosine: \\(\\dfrac{\\sqrt{601}}{24}\\)</p><p>Hyperbolic tangent: \\(- \\dfrac{5 \\sqrt{601}}{601}\\)</p><p>Hyperbolic secant: \\(\\dfrac{24 \\sqrt{601}}{601}\\)</p>",
+      "solution_html": "<p>\\(\\cosh^2a=1+\\sinh^2a=\\dfrac{601}{576}\\). Cosh is positive, so \\(\\cosh a=\\dfrac{\\sqrt{601}}{24}\\). Dividing gives \\(\\tanh a=- \\dfrac{5 \\sqrt{601}}{601}\\); the reciprocal is \\(\\operatorname{sech}a=\\dfrac{24 \\sqrt{601}}{601}\\).</p><p>Hyperbolic cosine: \\(\\dfrac{\\sqrt{601}}{24}\\)</p><p>Hyperbolic tangent: \\(- \\dfrac{5 \\sqrt{601}}{601}\\)</p><p>Hyperbolic secant: \\(\\dfrac{24 \\sqrt{601}}{601}\\)</p>",
+      "hint_html": "<p>A negative sinh does not make cosh negative.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "sqrt(601)/24"
+        },
+        {
+          "key": "tanh",
+          "label": "Hyperbolic tangent",
+          "type": "number",
+          "expected": "-5*sqrt(601)/601"
+        },
+        {
+          "key": "sech",
+          "label": "Hyperbolic secant",
+          "type": "number",
+          "expected": "24*sqrt(601)/601"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic secant</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-V01",
+      "family_uid": "M4U-9231-HYP-V2-L03-F01",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Given \\(\\sinh a=- \\dfrac{7}{12}\\), use the fundamental identity to find cosh a, tanh a and sech a, justifying the sign.</p>",
+      "answer_html": "<p>Hyperbolic cosine: \\(\\dfrac{\\sqrt{193}}{12}\\)</p><p>Hyperbolic tangent: \\(- \\dfrac{7 \\sqrt{193}}{193}\\)</p><p>Hyperbolic secant: \\(\\dfrac{12 \\sqrt{193}}{193}\\)</p>",
+      "solution_html": "<p>\\(\\cosh^2a=1+\\sinh^2a=\\dfrac{193}{144}\\). Cosh is positive, so \\(\\cosh a=\\dfrac{\\sqrt{193}}{12}\\). Dividing gives \\(\\tanh a=- \\dfrac{7 \\sqrt{193}}{193}\\); the reciprocal is \\(\\operatorname{sech}a=\\dfrac{12 \\sqrt{193}}{193}\\).</p><p>Hyperbolic cosine: \\(\\dfrac{\\sqrt{193}}{12}\\)</p><p>Hyperbolic tangent: \\(- \\dfrac{7 \\sqrt{193}}{193}\\)</p><p>Hyperbolic secant: \\(\\dfrac{12 \\sqrt{193}}{193}\\)</p>",
+      "hint_html": "<p>A negative sinh does not make cosh negative.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine",
+          "type": "number",
+          "expected": "sqrt(193)/12"
+        },
+        {
+          "key": "tanh",
+          "label": "Hyperbolic tangent",
+          "type": "number",
+          "expected": "-7*sqrt(193)/193"
+        },
+        {
+          "key": "sech",
+          "label": "Hyperbolic secant",
+          "type": "number",
+          "expected": "12*sqrt(193)/193"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic secant</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-P02",
+      "family_uid": "M4U-9231-HYP-V2-L03-F02",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 2",
+      "collection": "short",
+      "prompt_html": "<p>Prove \\(\\cosh^2(2x)-\\sinh^2(2x)=1\\) from exponentials. Put \\(u=e^{2x}>0\\) and give the expanded numerator over \\(4u^2\\). Justify each step of your argument.</p>",
+      "answer_html": "<p>Expanded numerator in u: \\(4 u^{2}\\)</p><p>Final difference: \\(1\\)</p>",
+      "solution_html": "<p>The numerator is \\((u^2+1)^2-(u^2-1)^2=4u^2\\). Dividing by the non-zero \\(4u^2\\) gives 1. This derives the result without assuming it.</p><p>Expanded numerator in u: \\(4 u^{2}\\)</p><p>Final difference: \\(1\\)</p>",
+      "hint_html": "<p>Expand the difference of squares over the common denominator.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "numerator",
+          "label": "Expanded numerator in u",
+          "type": "polynomial",
+          "expected": "4*u^2",
+          "variables": [
+            "u"
+          ]
+        },
+        {
+          "key": "difference",
+          "label": "Final difference",
+          "type": "number",
+          "expected": "1"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded numerator in u</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Final difference</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-V02",
+      "family_uid": "M4U-9231-HYP-V2-L03-F02",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Prove \\(\\cosh^2(3x)-\\sinh^2(3x)=1\\) from exponentials. Put \\(u=e^{3x}>0\\) and give the expanded numerator over \\(4u^2\\). Justify each step of your argument.</p>",
+      "answer_html": "<p>Expanded numerator in u: \\(4 u^{2}\\)</p><p>Final difference: \\(1\\)</p>",
+      "solution_html": "<p>The numerator is \\((u^2+1)^2-(u^2-1)^2=4u^2\\). Dividing by the non-zero \\(4u^2\\) gives 1. This derives the result without assuming it.</p><p>Expanded numerator in u: \\(4 u^{2}\\)</p><p>Final difference: \\(1\\)</p>",
+      "hint_html": "<p>Expand the difference of squares over the common denominator.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "numerator",
+          "label": "Expanded numerator in u",
+          "type": "polynomial",
+          "expected": "4*u^2",
+          "variables": [
+            "u"
+          ]
+        },
+        {
+          "key": "difference",
+          "label": "Final difference",
+          "type": "number",
+          "expected": "1"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Expanded numerator in u</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Final difference</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-P03",
+      "family_uid": "M4U-9231-HYP-V2-L03-F03",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(x\\ne0\\), prove \\(\\coth^2x-2\\operatorname{cosech}^2x=1-1\\operatorname{cosech}^2x\\). Give the numerator on the left over \\(\\\\sinh^2x\\), writing \\(s=\\\\sinh x\\). Justify each step of your argument.</p>",
+      "answer_html": "<p>Numerator in s after using the fundamental identity: \\(s^{2} - 1\\)</p><p>Excluded argument: \\(0\\)</p>",
+      "solution_html": "<p>\\(\\coth^2x=(1+\\sinh^2x)/\\sinh^2x\\). Subtracting 2 over that denominator gives the numerator \\(s^2-1\\). Split the quotient to finish the identity, retaining the exclusion.</p><p>Numerator in s after using the fundamental identity: \\(s^{2} - 1\\)</p><p>Excluded argument: \\(0\\)</p>",
+      "hint_html": "<p>Replace cosh squared before splitting the quotient.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "numerator",
+          "label": "Numerator in s after using the fundamental identity",
+          "type": "polynomial",
+          "expected": "s^2 - 1",
+          "variables": [
+            "s"
+          ]
+        },
+        {
+          "key": "excluded",
+          "label": "Excluded argument",
+          "type": "number",
+          "expected": "0"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Numerator in s after using the fundamental identity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Excluded argument</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L03-V03",
+      "family_uid": "M4U-9231-HYP-V2-L03-F03",
+      "lesson": "identities",
+      "title": "Fundamental identities and Osborne’s rule · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(x\\ne0\\), prove \\(\\coth^2x-3\\operatorname{cosech}^2x=1-2\\operatorname{cosech}^2x\\). Give the numerator on the left over \\(\\\\sinh^2x\\), writing \\(s=\\\\sinh x\\). Justify each step of your argument.</p>",
+      "answer_html": "<p>Numerator in s after using the fundamental identity: \\(s^{2} - 2\\)</p><p>Excluded argument: \\(0\\)</p>",
+      "solution_html": "<p>\\(\\coth^2x=(1+\\sinh^2x)/\\sinh^2x\\). Subtracting 3 over that denominator gives the numerator \\(s^2-2\\). Split the quotient to finish the identity, retaining the exclusion.</p><p>Numerator in s after using the fundamental identity: \\(s^{2} - 2\\)</p><p>Excluded argument: \\(0\\)</p>",
+      "hint_html": "<p>Replace cosh squared before splitting the quotient.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "numerator",
+          "label": "Numerator in s after using the fundamental identity",
+          "type": "polynomial",
+          "expected": "s^2 - 2",
+          "variables": [
+            "s"
+          ]
+        },
+        {
+          "key": "excluded",
+          "label": "Excluded argument",
+          "type": "number",
+          "expected": "0"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Numerator in s after using the fundamental identity</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Excluded argument</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L03-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-P01",
+      "family_uid": "M4U-9231-HYP-V2-L04-F01",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 1",
+      "collection": "short",
+      "prompt_html": "<p>Given \\(a=\\ln 2\\) and \\(b=\\ln 5\\), use addition identities to find sinh(a+b) and tanh(a-b), exactly.</p>",
+      "answer_html": "<p>Hyperbolic sine of a plus b: \\(\\dfrac{99}{20}\\)</p><p>Hyperbolic tangent of a minus b: \\(- \\dfrac{21}{29}\\)</p>",
+      "solution_html": "<p>Evaluate the exact sinh and cosh pairs from the definitions. Addition gives \\(\\sinh(a+b)=\\sinh a\\cosh b+\\cosh a\\sinh b=\\dfrac{99}{20}\\). The subtraction quotient gives \\(\\tanh(a-b)=- \\dfrac{21}{29}\\). Check independently with \\(e^{a+b}=10\\) and \\(e^{a-b}=\\dfrac{2}{5}\\).</p><p>Hyperbolic sine of a plus b: \\(\\dfrac{99}{20}\\)</p><p>Hyperbolic tangent of a minus b: \\(- \\dfrac{21}{29}\\)</p>",
+      "hint_html": "<p>Subtraction uses one minus the product in its denominator.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Hyperbolic sine of a plus b",
+          "type": "number",
+          "expected": "99/20"
+        },
+        {
+          "key": "difference",
+          "label": "Hyperbolic tangent of a minus b",
+          "type": "number",
+          "expected": "-21/29"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine of a plus b</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent of a minus b</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-V01",
+      "family_uid": "M4U-9231-HYP-V2-L04-F01",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Given \\(a=\\ln 3\\) and \\(b=\\ln 4\\), use addition identities to find sinh(a+b) and tanh(a-b), exactly.</p>",
+      "answer_html": "<p>Hyperbolic sine of a plus b: \\(\\dfrac{143}{24}\\)</p><p>Hyperbolic tangent of a minus b: \\(- \\dfrac{7}{25}\\)</p>",
+      "solution_html": "<p>Evaluate the exact sinh and cosh pairs from the definitions. Addition gives \\(\\sinh(a+b)=\\sinh a\\cosh b+\\cosh a\\sinh b=\\dfrac{143}{24}\\). The subtraction quotient gives \\(\\tanh(a-b)=- \\dfrac{7}{25}\\). Check independently with \\(e^{a+b}=12\\) and \\(e^{a-b}=\\dfrac{3}{4}\\).</p><p>Hyperbolic sine of a plus b: \\(\\dfrac{143}{24}\\)</p><p>Hyperbolic tangent of a minus b: \\(- \\dfrac{7}{25}\\)</p>",
+      "hint_html": "<p>Subtraction uses one minus the product in its denominator.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sum",
+          "label": "Hyperbolic sine of a plus b",
+          "type": "number",
+          "expected": "143/24"
+        },
+        {
+          "key": "difference",
+          "label": "Hyperbolic tangent of a minus b",
+          "type": "number",
+          "expected": "-7/25"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine of a plus b</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic tangent of a minus b</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-P02",
+      "family_uid": "M4U-9231-HYP-V2-L04-F02",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 2",
+      "collection": "short",
+      "prompt_html": "<p>Prove \\(\\sinh3x=3\\sinh x+4\\sinh^3x\\) and hence solve \\(\\sinh3x=19\\sinh x\\). Give all three real solutions. Justify each step of your argument.</p>",
+      "answer_html": "<p>Value of x (negative solution): \\(- \\log{\\left(2 + \\sqrt{5} \\right)}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Value of x (positive solution): \\(\\log{\\left(2 + \\sqrt{5} \\right)}\\)</p>",
+      "solution_html": "<p>Apply addition to \\(2x+x\\) and replace cosh squared by one plus sinh squared. The resulting equation is \\(4\\sinh x(\\sinh^2x-4)=0\\). Thus sinh x is \\(0,\\pm 2\\). Odd symmetry and one-to-one sinh give \\(x=0,\\pm \\log{\\left(2 + \\sqrt{5} \\right)}\\).</p><p>Value of x (negative solution): \\(- \\log{\\left(2 + \\sqrt{5} \\right)}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Value of x (positive solution): \\(\\log{\\left(2 + \\sqrt{5} \\right)}\\)</p>",
+      "hint_html": "<p>Keep the zero factor before dividing by sinh x.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "negative",
+          "label": "Value of x (negative solution)",
+          "type": "number",
+          "expected": "-ln(2 + sqrt(5))",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "zero",
+          "label": "Zero real solution x",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "positive",
+          "label": "Value of x (positive solution)",
+          "type": "number",
+          "expected": "ln(2 + sqrt(5))",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (negative solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Zero real solution x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (positive solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-V02",
+      "family_uid": "M4U-9231-HYP-V2-L04-F02",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Prove \\(\\sinh3x=3\\sinh x+4\\sinh^3x\\) and hence solve \\(\\sinh3x=39\\sinh x\\). Give all three real solutions. Justify each step of your argument.</p>",
+      "answer_html": "<p>Value of x (negative solution): \\(- \\log{\\left(3 + \\sqrt{10} \\right)}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Value of x (positive solution): \\(\\log{\\left(3 + \\sqrt{10} \\right)}\\)</p>",
+      "solution_html": "<p>Apply addition to \\(2x+x\\) and replace cosh squared by one plus sinh squared. The resulting equation is \\(4\\sinh x(\\sinh^2x-9)=0\\). Thus sinh x is \\(0,\\pm 3\\). Odd symmetry and one-to-one sinh give \\(x=0,\\pm \\log{\\left(3 + \\sqrt{10} \\right)}\\).</p><p>Value of x (negative solution): \\(- \\log{\\left(3 + \\sqrt{10} \\right)}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Value of x (positive solution): \\(\\log{\\left(3 + \\sqrt{10} \\right)}\\)</p>",
+      "hint_html": "<p>Keep the zero factor before dividing by sinh x.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "negative",
+          "label": "Value of x (negative solution)",
+          "type": "number",
+          "expected": "-ln(3 + sqrt(10))",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "zero",
+          "label": "Zero real solution x",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "positive",
+          "label": "Value of x (positive solution)",
+          "type": "number",
+          "expected": "ln(3 + sqrt(10))",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (negative solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Zero real solution x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (positive solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-P03",
+      "family_uid": "M4U-9231-HYP-V2-L04-F03",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 3",
+      "collection": "short",
+      "prompt_html": "<p>Use \\(t=\\tanh(x/2)\\) to solve \\(\\sinh x=2(\\cosh x-1)\\). Give all admissible t-values and all real x-values.</p>",
+      "answer_html": "<p>All admissible t-values: \\(\\{0,\\dfrac{1}{2}\\}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Positive real solution x: \\(\\log{\\left(3 \\right)}\\)</p>",
+      "solution_html": "<p>\\(\\sinh x=2t/(1-t^2)\\) and \\(\\cosh x-1=2t^2/(1-t^2)\\). Since \\(|t|<1\\), clear the non-zero denominator to get \\(2t(1-2t)=0\\). The roots \\(0,1/2\\) give \\(x=0\\) and \\(x=\\ln((1+t)/(1-t))=\\log{\\left(3 \\right)}\\).</p><p>All admissible t-values: \\(\\{0,\\dfrac{1}{2}\\}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Positive real solution x: \\(\\log{\\left(3 \\right)}\\)</p>",
+      "hint_html": "<p>Cancel the non-zero denominator, retaining the zero t-root.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "t",
+          "label": "All admissible t-values",
+          "type": "set",
+          "expected": "0,1/2",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "zero",
+          "label": "Zero real solution x",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "positive",
+          "label": "Positive real solution x",
+          "type": "number",
+          "expected": "ln(3)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: All admissible t-values</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Zero real solution x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Positive real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L04-V03",
+      "family_uid": "M4U-9231-HYP-V2-L04-F03",
+      "lesson": "addition",
+      "title": "Addition, double-angle and related identities · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Use \\(t=\\tanh(x/2)\\) to solve \\(\\sinh x=3(\\cosh x-1)\\). Give all admissible t-values and all real x-values.</p>",
+      "answer_html": "<p>All admissible t-values: \\(\\{0,\\dfrac{1}{3}\\}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Positive real solution x: \\(\\log{\\left(2 \\right)}\\)</p>",
+      "solution_html": "<p>\\(\\sinh x=2t/(1-t^2)\\) and \\(\\cosh x-1=2t^2/(1-t^2)\\). Since \\(|t|<1\\), clear the non-zero denominator to get \\(2t(1-3t)=0\\). The roots \\(0,1/3\\) give \\(x=0\\) and \\(x=\\ln((1+t)/(1-t))=\\log{\\left(2 \\right)}\\).</p><p>All admissible t-values: \\(\\{0,\\dfrac{1}{3}\\}\\)</p><p>Zero real solution x: \\(0\\)</p><p>Positive real solution x: \\(\\log{\\left(2 \\right)}\\)</p>",
+      "hint_html": "<p>Cancel the non-zero denominator, retaining the zero t-root.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "t",
+          "label": "All admissible t-values",
+          "type": "set",
+          "expected": "0,1/3",
+          "variables": [
+            "t"
+          ]
+        },
+        {
+          "key": "zero",
+          "label": "Zero real solution x",
+          "type": "number",
+          "expected": "0"
+        },
+        {
+          "key": "positive",
+          "label": "Positive real solution x",
+          "type": "number",
+          "expected": "ln(2)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: All admissible t-values</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Zero real solution x</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Positive real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L04-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-P01",
+      "family_uid": "M4U-9231-HYP-V2-L05-F01",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 1",
+      "collection": "short",
+      "prompt_html": "<p>Solve \\(7\\cosh x-5\\sinh x=5\\), giving every real solution as a logarithm.</p>",
+      "answer_html": "<p>Value of x (smaller real solution): \\(\\log{\\left(2 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(3 \\right)}\\)</p>",
+      "solution_html": "<p>Let \\(u=e^x>0\\). Multiplication by \\(2u\\) gives \\(2 u^{2} - 10 u + 12=0\\). Its roots are \\(2\\) and \\(3\\), both positive. The complete x-values are the logarithms of these two roots.</p><p>Value of x (smaller real solution): \\(\\log{\\left(2 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(3 \\right)}\\)</p>",
+      "hint_html": "<p>Take the logarithm of every positive exponential root.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "smaller",
+          "label": "Value of x (smaller real solution)",
+          "type": "number",
+          "expected": "ln(2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "larger",
+          "label": "Value of x (larger real solution)",
+          "type": "number",
+          "expected": "ln(3)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (smaller real solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (larger real solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-V01",
+      "family_uid": "M4U-9231-HYP-V2-L05-F01",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Solve \\(6\\cosh x-2\\sinh x=9\\), giving every real solution as a logarithm.</p>",
+      "answer_html": "<p>Value of x (smaller real solution): \\(- \\log{\\left(2 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(4 \\right)}\\)</p>",
+      "solution_html": "<p>Let \\(u=e^x>0\\). Multiplication by \\(2u\\) gives \\(4 u^{2} - 18 u + 8=0\\). Its roots are \\(\\dfrac{1}{2}\\) and \\(4\\), both positive. The complete x-values are the logarithms of these two roots.</p><p>Value of x (smaller real solution): \\(- \\log{\\left(2 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(4 \\right)}\\)</p>",
+      "hint_html": "<p>Take the logarithm of every positive exponential root.</p>",
+      "marks": 2,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "smaller",
+          "label": "Value of x (smaller real solution)",
+          "type": "number",
+          "expected": "-ln(2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "larger",
+          "label": "Value of x (larger real solution)",
+          "type": "number",
+          "expected": "ln(4)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (smaller real solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (larger real solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-P02",
+      "family_uid": "M4U-9231-HYP-V2-L05-F02",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 2",
+      "collection": "short",
+      "prompt_html": "<p>Solve \\(3\\tanh^2x+2\\tanh x-1=0\\). State the admissible tanh value and exact x-value.</p>",
+      "answer_html": "<p>Admissible tanh value: \\(\\dfrac{1}{3}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(2 \\right)}}{2}\\)</p>",
+      "solution_html": "<p>For \\(t=\\tanh x\\in(-1,1)\\) the quadratic factors as \\((3t-1)(t+1)=0\\). Reject \\(t=-1\\). The remaining root gives \\(e^{2x}=(1+t)/(1-t)\\) and \\(x=\\dfrac{\\log{\\left(2 \\right)}}{2}\\).</p><p>Admissible tanh value: \\(\\dfrac{1}{3}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(2 \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Reject the unattained endpoint minus one before taking logarithms.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "t",
+          "label": "Admissible tanh value",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(2)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Admissible tanh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-V02",
+      "family_uid": "M4U-9231-HYP-V2-L05-F02",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Solve \\(5\\tanh^2x+2\\tanh x-3=0\\). State the admissible tanh value and exact x-value.</p>",
+      "answer_html": "<p>Admissible tanh value: \\(\\dfrac{3}{5}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(4 \\right)}}{2}\\)</p>",
+      "solution_html": "<p>For \\(t=\\tanh x\\in(-1,1)\\) the quadratic factors as \\((5t-3)(t+1)=0\\). Reject \\(t=-1\\). The remaining root gives \\(e^{2x}=(1+t)/(1-t)\\) and \\(x=\\dfrac{\\log{\\left(4 \\right)}}{2}\\).</p><p>Admissible tanh value: \\(\\dfrac{3}{5}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(4 \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Reject the unattained endpoint minus one before taking logarithms.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "t",
+          "label": "Admissible tanh value",
+          "type": "number",
+          "expected": "3/5"
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(4)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Admissible tanh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-P03",
+      "family_uid": "M4U-9231-HYP-V2-L05-F03",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 3",
+      "collection": "short",
+      "prompt_html": "<p>Solve \\(3\\coth x-5\\operatorname{cosech}x=3\\). State the original real domain.</p>",
+      "answer_html": "<p>Original real domain: \\(\\left(-\\infty,0\\right)\\cup\\left(0,\\infty\\right)\\)</p><p>Real solution x: \\(\\log{\\left(\\dfrac{3}{5} \\right)}\\)</p>",
+      "solution_html": "<p>The original denominator excludes zero. Multiplication by sinh gives \\(3(\\cosh x-\\sinh x)=5\\). Thus \\(e^{-x}=\\dfrac{5}{3}\\) and \\(x=\\log{\\left(\\dfrac{3}{5} \\right)}\\), which is not zero.</p><p>Original real domain: \\(\\left(-\\infty,0\\right)\\cup\\left(0,\\infty\\right)\\)</p><p>Real solution x: \\(\\log{\\left(\\dfrac{3}{5} \\right)}\\)</p>",
+      "hint_html": "<p>Clear the denominator only after recording the exclusion.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Original real domain",
+          "type": "set",
+          "expected": "(-inf,0)U(0,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(3/5)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Original real domain</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L05-V03",
+      "family_uid": "M4U-9231-HYP-V2-L05-F03",
+      "lesson": "equations",
+      "title": "Solving hyperbolic equations · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Solve \\(4\\coth x-7\\operatorname{cosech}x=4\\). State the original real domain.</p>",
+      "answer_html": "<p>Original real domain: \\(\\left(-\\infty,0\\right)\\cup\\left(0,\\infty\\right)\\)</p><p>Real solution x: \\(\\log{\\left(\\dfrac{4}{7} \\right)}\\)</p>",
+      "solution_html": "<p>The original denominator excludes zero. Multiplication by sinh gives \\(4(\\cosh x-\\sinh x)=7\\). Thus \\(e^{-x}=\\dfrac{7}{4}\\) and \\(x=\\log{\\left(\\dfrac{4}{7} \\right)}\\), which is not zero.</p><p>Original real domain: \\(\\left(-\\infty,0\\right)\\cup\\left(0,\\infty\\right)\\)</p><p>Real solution x: \\(\\log{\\left(\\dfrac{4}{7} \\right)}\\)</p>",
+      "hint_html": "<p>Clear the denominator only after recording the exclusion.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "domain",
+          "label": "Original real domain",
+          "type": "set",
+          "expected": "(-inf,0)U(0,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(4/7)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Original real domain</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L05-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-P01",
+      "family_uid": "M4U-9231-HYP-V2-L06-F01",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 1",
+      "collection": "short",
+      "prompt_html": "<p>Restrict \\(f(x)=\\cosh(2x-4)\\) to its increasing branch. State the inverse domain and range, and write the inverse as \\(\\alpha\\cosh^{-1}x+\\beta\\).</p>",
+      "answer_html": "<p>Inverse coefficient alpha: \\(\\dfrac{1}{2}\\)</p><p>Inverse constant beta: \\(2\\)</p><p>Inverse domain: \\(\\left[1,\\infty\\right)\\)</p><p>Inverse range: \\(\\left[2,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The original argument must be non-negative, so \\(x\\geq2\\). The original range is \\([1,\\infty)\\). Solve \\(2y-4=\\cosh^{-1}x\\). The inverse has coefficient \\dfrac{1}{2} and constant 2, and its domain and range exchange the originals.</p><p>Inverse coefficient alpha: \\(\\dfrac{1}{2}\\)</p><p>Inverse constant beta: \\(2\\)</p><p>Inverse domain: \\(\\left[1,\\infty\\right)\\)</p><p>Inverse range: \\(\\left[2,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Select the increasing branch before applying the principal inverse.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "alpha",
+          "label": "Inverse coefficient alpha",
+          "type": "number",
+          "expected": "1/2"
+        },
+        {
+          "key": "beta",
+          "label": "Inverse constant beta",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "domain",
+          "label": "Inverse domain",
+          "type": "set",
+          "expected": "[1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "range",
+          "label": "Inverse range",
+          "type": "set",
+          "expected": "[2,inf)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse coefficient alpha</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse constant beta</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse domain</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse range</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-V01",
+      "family_uid": "M4U-9231-HYP-V2-L06-F01",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Restrict \\(f(x)=\\cosh(3x+3)\\) to its increasing branch. State the inverse domain and range, and write the inverse as \\(\\alpha\\cosh^{-1}x+\\beta\\).</p>",
+      "answer_html": "<p>Inverse coefficient alpha: \\(\\dfrac{1}{3}\\)</p><p>Inverse constant beta: \\(-1\\)</p><p>Inverse domain: \\(\\left[1,\\infty\\right)\\)</p><p>Inverse range: \\(\\left[-1,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The original argument must be non-negative, so \\(x\\geq-1\\). The original range is \\([1,\\infty)\\). Solve \\(3y+3=\\cosh^{-1}x\\). The inverse has coefficient \\dfrac{1}{3} and constant -1, and its domain and range exchange the originals.</p><p>Inverse coefficient alpha: \\(\\dfrac{1}{3}\\)</p><p>Inverse constant beta: \\(-1\\)</p><p>Inverse domain: \\(\\left[1,\\infty\\right)\\)</p><p>Inverse range: \\(\\left[-1,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Select the increasing branch before applying the principal inverse.</p>",
+      "marks": 4,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "alpha",
+          "label": "Inverse coefficient alpha",
+          "type": "number",
+          "expected": "1/3"
+        },
+        {
+          "key": "beta",
+          "label": "Inverse constant beta",
+          "type": "number",
+          "expected": "-1"
+        },
+        {
+          "key": "domain",
+          "label": "Inverse domain",
+          "type": "set",
+          "expected": "[1,inf)",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "range",
+          "label": "Inverse range",
+          "type": "set",
+          "expected": "[-1,inf)",
+          "variables": [
+            "y"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse coefficient alpha</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse constant beta</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse domain</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse range</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-P02",
+      "family_uid": "M4U-9231-HYP-V2-L06-F02",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 2",
+      "collection": "short",
+      "prompt_html": "<p>Find \\(\\cosh(\\tanh^{-1}(\\dfrac{5}{13}))\\) and \\(\\sinh(\\tanh^{-1}(\\dfrac{5}{13}))\\) exactly. Justify both signs.</p>",
+      "answer_html": "<p>Hyperbolic cosine of the inverse: \\(\\dfrac{13}{12}\\)</p><p>Hyperbolic sine of the inverse: \\(\\dfrac{5}{12}\\)</p>",
+      "solution_html": "<p>Let z be the real inverse value. Then \\(\\operatorname{sech}^2z=1-\\dfrac{25}{169}\\). Cosh is positive, so \\(\\cosh z=\\dfrac{13}{12}\\). Multiplying by tanh gives \\(\\sinh z=\\dfrac{5}{12}\\).</p><p>Hyperbolic cosine of the inverse: \\(\\dfrac{13}{12}\\)</p><p>Hyperbolic sine of the inverse: \\(\\dfrac{5}{12}\\)</p>",
+      "hint_html": "<p>Cosh is positive; tanh supplies the sign of sinh.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine of the inverse",
+          "type": "number",
+          "expected": "13/12"
+        },
+        {
+          "key": "sinh",
+          "label": "Hyperbolic sine of the inverse",
+          "type": "number",
+          "expected": "5/12"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine of the inverse</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine of the inverse</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-V02",
+      "family_uid": "M4U-9231-HYP-V2-L06-F02",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Find \\(\\cosh(\\tanh^{-1}(- \\dfrac{7}{25}))\\) and \\(\\sinh(\\tanh^{-1}(- \\dfrac{7}{25}))\\) exactly. Justify both signs.</p>",
+      "answer_html": "<p>Hyperbolic cosine of the inverse: \\(\\dfrac{25}{24}\\)</p><p>Hyperbolic sine of the inverse: \\(- \\dfrac{7}{24}\\)</p>",
+      "solution_html": "<p>Let z be the real inverse value. Then \\(\\operatorname{sech}^2z=1-\\dfrac{49}{625}\\). Cosh is positive, so \\(\\cosh z=\\dfrac{25}{24}\\). Multiplying by tanh gives \\(\\sinh z=- \\dfrac{7}{24}\\).</p><p>Hyperbolic cosine of the inverse: \\(\\dfrac{25}{24}\\)</p><p>Hyperbolic sine of the inverse: \\(- \\dfrac{7}{24}\\)</p>",
+      "hint_html": "<p>Cosh is positive; tanh supplies the sign of sinh.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "cosh",
+          "label": "Hyperbolic cosine of the inverse",
+          "type": "number",
+          "expected": "25/24"
+        },
+        {
+          "key": "sinh",
+          "label": "Hyperbolic sine of the inverse",
+          "type": "number",
+          "expected": "-7/24"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic cosine of the inverse</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Hyperbolic sine of the inverse</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-P03",
+      "family_uid": "M4U-9231-HYP-V2-L06-F03",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 3",
+      "collection": "short",
+      "prompt_html": "<p>For \\(h(x)=3\\cosh^{-1}x+2\\) on its real domain, find the range and inverse. Enter the expression inside cosh in the inverse, as a function of x.</p>",
+      "answer_html": "<p>Range of h: \\(\\left[2,\\infty\\right)\\)</p><p>Argument of cosh in the inverse: \\(\\dfrac{x}{3} - \\dfrac{2}{3}\\)</p><p>Domain of the inverse: \\(\\left[2,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The principal inverse cosh is non-negative, so the range is \\(y\\geq2\\). Reverse the translation before the scale to obtain \\(h^{-1}(x)=\\cosh(\\dfrac{x}{3} - \\dfrac{2}{3})\\), valid for \\(x\\geq2\\).</p><p>Range of h: \\(\\left[2,\\infty\\right)\\)</p><p>Argument of cosh in the inverse: \\(\\dfrac{x}{3} - \\dfrac{2}{3}\\)</p><p>Domain of the inverse: \\(\\left[2,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Reverse the output translation first, and keep the inverse domain.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "range",
+          "label": "Range of h",
+          "type": "set",
+          "expected": "[2,inf)",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "argument",
+          "label": "Argument of cosh in the inverse",
+          "type": "expression",
+          "expected": "x/3 - 2/3",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "domain",
+          "label": "Domain of the inverse",
+          "type": "set",
+          "expected": "[2,inf)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Range of h</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Argument of cosh in the inverse</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain of the inverse</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L06-V03",
+      "family_uid": "M4U-9231-HYP-V2-L06-F03",
+      "lesson": "inverse",
+      "title": "Inverse functions and principal branches · 3",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(h(x)=4\\cosh^{-1}x-1\\) on its real domain, find the range and inverse. Enter the expression inside cosh in the inverse, as a function of x.</p>",
+      "answer_html": "<p>Range of h: \\(\\left[-1,\\infty\\right)\\)</p><p>Argument of cosh in the inverse: \\(\\dfrac{x}{4} + \\dfrac{1}{4}\\)</p><p>Domain of the inverse: \\(\\left[-1,\\infty\\right)\\)</p>",
+      "solution_html": "<p>The principal inverse cosh is non-negative, so the range is \\(y\\geq-1\\). Reverse the translation before the scale to obtain \\(h^{-1}(x)=\\cosh(\\dfrac{x}{4} + \\dfrac{1}{4})\\), valid for \\(x\\geq-1\\).</p><p>Range of h: \\(\\left[-1,\\infty\\right)\\)</p><p>Argument of cosh in the inverse: \\(\\dfrac{x}{4} + \\dfrac{1}{4}\\)</p><p>Domain of the inverse: \\(\\left[-1,\\infty\\right)\\)</p>",
+      "hint_html": "<p>Reverse the output translation first, and keep the inverse domain.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "range",
+          "label": "Range of h",
+          "type": "set",
+          "expected": "[-1,inf)",
+          "variables": [
+            "y"
+          ]
+        },
+        {
+          "key": "argument",
+          "label": "Argument of cosh in the inverse",
+          "type": "expression",
+          "expected": "x/4 + 1/4",
+          "variables": [
+            "x"
+          ]
+        },
+        {
+          "key": "domain",
+          "label": "Domain of the inverse",
+          "type": "set",
+          "expected": "[-1,inf)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Range of h</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Argument of cosh in the inverse</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Domain of the inverse</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L06-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-P01",
+      "family_uid": "M4U-9231-HYP-V2-L07-F01",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 1",
+      "collection": "short",
+      "prompt_html": "<p>Evaluate \\(\\sinh^{-1}(\\dfrac{8}{15})\\), \\(\\cosh^{-1}(\\dfrac{13}{5})\\) and \\(\\tanh^{-1}(\\dfrac{5}{13})\\) as exact logarithms.</p>",
+      "answer_html": "<p>Inverse sinh value: \\(\\log{\\left(\\dfrac{5}{3} \\right)}\\)</p><p>Principal inverse cosh value: \\(\\log{\\left(5 \\right)}\\)</p><p>Inverse tanh value: \\(\\dfrac{\\log{\\left(\\dfrac{9}{4} \\right)}}{2}\\)</p>",
+      "solution_html": "<p>Use the three logarithmic forms with their different radicals and factor one half. Exact simplification gives \\(\\log{\\left(\\dfrac{5}{3} \\right)}\\), \\(\\log{\\left(5 \\right)}\\) and \\(\\dfrac{\\log{\\left(\\dfrac{9}{4} \\right)}}{2}\\). Each original input satisfies the relevant real domain.</p><p>Inverse sinh value: \\(\\log{\\left(\\dfrac{5}{3} \\right)}\\)</p><p>Principal inverse cosh value: \\(\\log{\\left(5 \\right)}\\)</p><p>Inverse tanh value: \\(\\dfrac{\\log{\\left(\\dfrac{9}{4} \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Use plus inside the inverse-sinh radical and minus inside the inverse-cosh radical.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sinh",
+          "label": "Inverse sinh value",
+          "type": "number",
+          "expected": "ln(5/3)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "cosh",
+          "label": "Principal inverse cosh value",
+          "type": "number",
+          "expected": "ln(5)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "tanh",
+          "label": "Inverse tanh value",
+          "type": "number",
+          "expected": "ln(9/4)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse sinh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Principal inverse cosh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse tanh value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-V01",
+      "family_uid": "M4U-9231-HYP-V2-L07-F01",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Evaluate \\(\\sinh^{-1}(\\dfrac{7}{24})\\), \\(\\cosh^{-1}(\\dfrac{17}{8})\\) and \\(\\tanh^{-1}(\\dfrac{8}{17})\\) as exact logarithms.</p>",
+      "answer_html": "<p>Inverse sinh value: \\(\\log{\\left(\\dfrac{4}{3} \\right)}\\)</p><p>Principal inverse cosh value: \\(\\log{\\left(4 \\right)}\\)</p><p>Inverse tanh value: \\(\\dfrac{\\log{\\left(\\dfrac{25}{9} \\right)}}{2}\\)</p>",
+      "solution_html": "<p>Use the three logarithmic forms with their different radicals and factor one half. Exact simplification gives \\(\\log{\\left(\\dfrac{4}{3} \\right)}\\), \\(\\log{\\left(4 \\right)}\\) and \\(\\dfrac{\\log{\\left(\\dfrac{25}{9} \\right)}}{2}\\). Each original input satisfies the relevant real domain.</p><p>Inverse sinh value: \\(\\log{\\left(\\dfrac{4}{3} \\right)}\\)</p><p>Principal inverse cosh value: \\(\\log{\\left(4 \\right)}\\)</p><p>Inverse tanh value: \\(\\dfrac{\\log{\\left(\\dfrac{25}{9} \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Use plus inside the inverse-sinh radical and minus inside the inverse-cosh radical.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "sinh",
+          "label": "Inverse sinh value",
+          "type": "number",
+          "expected": "ln(4/3)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "cosh",
+          "label": "Principal inverse cosh value",
+          "type": "number",
+          "expected": "ln(4)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "tanh",
+          "label": "Inverse tanh value",
+          "type": "number",
+          "expected": "ln(25/9)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse sinh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Principal inverse cosh value</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Inverse tanh value</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-P02",
+      "family_uid": "M4U-9231-HYP-V2-L07-F02",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 2",
+      "collection": "short",
+      "prompt_html": "<p>Solve \\(6\\cosh^2x-13\\cosh x+5=0\\) for every real x. Give exact logarithms.</p>",
+      "answer_html": "<p>Value of x (smaller real solution): \\(- \\log{\\left(3 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(3 \\right)}\\)</p>",
+      "solution_html": "<p>With \\(c=\\cosh x\\geq1\\), factor \\((3c-5)(2c-1)=0\\). Reject \\(c=1/2\\), keep \\(c=\\dfrac{5}{3}\\). Even symmetry and the exponential definition give \\(x=\\pm \\log{\\left(3 \\right)}\\).</p><p>Value of x (smaller real solution): \\(- \\log{\\left(3 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(3 \\right)}\\)</p>",
+      "hint_html": "<p>A positive quadratic root below one is still impossible for cosh.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "smaller",
+          "label": "Value of x (smaller real solution)",
+          "type": "number",
+          "expected": "-ln(3)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "larger",
+          "label": "Value of x (larger real solution)",
+          "type": "number",
+          "expected": "ln(3)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (smaller real solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (larger real solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-V02",
+      "family_uid": "M4U-9231-HYP-V2-L07-F02",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Solve \\(10\\cosh^2x-31\\cosh x+13=0\\) for every real x. Give exact logarithms.</p>",
+      "answer_html": "<p>Value of x (smaller real solution): \\(- \\log{\\left(5 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(5 \\right)}\\)</p>",
+      "solution_html": "<p>With \\(c=\\cosh x\\geq1\\), factor \\((5c-13)(2c-1)=0\\). Reject \\(c=1/2\\), keep \\(c=\\dfrac{13}{5}\\). Even symmetry and the exponential definition give \\(x=\\pm \\log{\\left(5 \\right)}\\).</p><p>Value of x (smaller real solution): \\(- \\log{\\left(5 \\right)}\\)</p><p>Value of x (larger real solution): \\(\\log{\\left(5 \\right)}\\)</p>",
+      "hint_html": "<p>A positive quadratic root below one is still impossible for cosh.</p>",
+      "marks": 2,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "smaller",
+          "label": "Value of x (smaller real solution)",
+          "type": "number",
+          "expected": "-ln(5)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "larger",
+          "label": "Value of x (larger real solution)",
+          "type": "number",
+          "expected": "ln(5)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (smaller real solution)</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Value of x (larger real solution)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-P03",
+      "family_uid": "M4U-9231-HYP-V2-L07-F03",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 3",
+      "collection": "short",
+      "prompt_html": "<p>Prove the inverse-sinh addition identity and hence express \\(\\sinh^{-1}(\\dfrac{3}{4})+\\sinh^{-1}(\\dfrac{12}{5})\\) as a single logarithm. Justify each step of your argument.</p>",
+      "answer_html": "<p>Exact sum as a single logarithm: \\(\\log{\\left(10 \\right)}\\)</p>",
+      "solution_html": "<p>Let u and v be the two real inverse arguments. Use the sinh addition identity and positive cosh square roots. Because sinh is one-to-one, apply inverse sinh. Here the separate values are \\(\\ln 2\\) and \\(\\ln 5\\), so their sum is \\(\\log{\\left(10 \\right)}\\).</p><p>Exact sum as a single logarithm: \\(\\log{\\left(10 \\right)}\\)</p>",
+      "hint_html": "<p>Introduce direct arguments before applying the addition identity.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact sum as a single logarithm",
+          "type": "number",
+          "expected": "ln(10)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact sum as a single logarithm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L07-V03",
+      "family_uid": "M4U-9231-HYP-V2-L07-F03",
+      "lesson": "logarithms",
+      "title": "Deriving logarithmic forms · 3",
+      "collection": "variant",
+      "prompt_html": "<p>Prove the inverse-sinh addition identity and hence express \\(\\sinh^{-1}(\\dfrac{4}{3})+\\sinh^{-1}(\\dfrac{7}{24})\\) as a single logarithm. Justify each step of your argument.</p>",
+      "answer_html": "<p>Exact sum as a single logarithm: \\(\\log{\\left(4 \\right)}\\)</p>",
+      "solution_html": "<p>Let u and v be the two real inverse arguments. Use the sinh addition identity and positive cosh square roots. Because sinh is one-to-one, apply inverse sinh. Here the separate values are \\(\\ln 3\\) and \\(\\ln \\dfrac{4}{3}\\), so their sum is \\(\\log{\\left(4 \\right)}\\).</p><p>Exact sum as a single logarithm: \\(\\log{\\left(4 \\right)}\\)</p>",
+      "hint_html": "<p>Introduce direct arguments before applying the addition identity.</p>",
+      "marks": 1,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact sum as a single logarithm",
+          "type": "number",
+          "expected": "ln(4)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Exact sum as a single logarithm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L07-V03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-P01",
+      "family_uid": "M4U-9231-HYP-V2-L08-F01",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 1",
+      "collection": "short",
+      "prompt_html": "<p>Sketch \\(y=|2\\cosh x-5|\\). State k-values giving four roots and the counts at k = 0 and k = 3.</p>",
+      "answer_html": "<p>k-values giving four distinct roots: \\(\\left(0,3\\right)\\)</p><p>Root count at level zero: \\(2\\)</p><p>Root count at the central-maximum level: \\(3\\)</p>",
+      "solution_html": "<p>Before reflection the minimum is \\(-3\\). It becomes a central maximum of height 3 and two sharp minima at zero. Levels inside \\((0,3)\\) give four crossings. Zero gives two; the central-maximum level gives three, counting the middle point once.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l8-p1-v0.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>k-values giving four distinct roots: \\(\\left(0,3\\right)\\)</p><p>Root count at level zero: \\(2\\)</p><p>Root count at the central-maximum level: \\(3\\)</p>",
+      "hint_html": "<p>Count the central tangency only once at its critical height.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "levels",
+          "label": "k-values giving four distinct roots",
+          "type": "set",
+          "expected": "(0,3)",
+          "variables": [
+            "k"
+          ]
+        },
+        {
+          "key": "zero",
+          "label": "Root count at level zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "peak",
+          "label": "Root count at the central-maximum level",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: k-values giving four distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root count at level zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root count at the central-maximum level</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-P01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-V01",
+      "family_uid": "M4U-9231-HYP-V2-L08-F01",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 1",
+      "collection": "variant",
+      "prompt_html": "<p>Sketch \\(y=|3\\cosh x-7|\\). State k-values giving four roots and the counts at k = 0 and k = 4.</p>",
+      "answer_html": "<p>k-values giving four distinct roots: \\(\\left(0,4\\right)\\)</p><p>Root count at level zero: \\(2\\)</p><p>Root count at the central-maximum level: \\(3\\)</p>",
+      "solution_html": "<p>Before reflection the minimum is \\(-4\\). It becomes a central maximum of height 4 and two sharp minima at zero. Levels inside \\((0,4)\\) give four crossings. Zero gives two; the central-maximum level gives three, counting the middle point once.</p><p><img src=\"/assets/study/9231/fp2-hyperbolic-v2/fresh-l8-p1-v1.svg\" alt=\"Model sketch with marked extrema or zeros; orange dashed lines indicate asymptotes or a comparison level.\" width=\"580\" height=\"380\"></p><p>k-values giving four distinct roots: \\(\\left(0,4\\right)\\)</p><p>Root count at level zero: \\(2\\)</p><p>Root count at the central-maximum level: \\(3\\)</p>",
+      "hint_html": "<p>Count the central tangency only once at its critical height.</p>",
+      "marks": 3,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "levels",
+          "label": "k-values giving four distinct roots",
+          "type": "set",
+          "expected": "(0,4)",
+          "variables": [
+            "k"
+          ]
+        },
+        {
+          "key": "zero",
+          "label": "Root count at level zero",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "peak",
+          "label": "Root count at the central-maximum level",
+          "type": "number",
+          "expected": "3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: k-values giving four distinct roots</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root count at level zero</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Root count at the central-maximum level</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-V01"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-P02",
+      "family_uid": "M4U-9231-HYP-V2-L08-F02",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 2",
+      "collection": "short",
+      "prompt_html": "<p>Without differentiation, find the only k for which \\(4\\cosh x+1\\sinh x=k\\) has exactly one real solution. Find that solution and justify uniqueness.</p>",
+      "answer_html": "<p>Only admissible level k: \\(\\sqrt{15}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(\\dfrac{3}{5} \\right)}}{2}\\)</p>",
+      "solution_html": "<p>Put \\(u=e^x>0\\). The expression is \\(Au+B/u\\) with \\(A=\\dfrac{5}{2}\\), \\(B=\\dfrac{3}{2}\\). A non-negative square gives the unique minimum \\(2\\sqrt{AB}=\\sqrt{15}\\). Equality requires \\(u^2=B/A\\), giving \\(x=\\dfrac{\\log{\\left(\\dfrac{3}{5} \\right)}}{2}\\). Higher levels give two positive roots, lower levels none.</p><p>Only admissible level k: \\(\\sqrt{15}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(\\dfrac{3}{5} \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Use positivity in addition to a zero discriminant.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "k",
+          "label": "Only admissible level k",
+          "type": "number",
+          "expected": "sqrt(15)"
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(3/5)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Only admissible level k</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-P02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-V02",
+      "family_uid": "M4U-9231-HYP-V2-L08-F02",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 2",
+      "collection": "variant",
+      "prompt_html": "<p>Without differentiation, find the only k for which \\(5\\cosh x+2\\sinh x=k\\) has exactly one real solution. Find that solution and justify uniqueness.</p>",
+      "answer_html": "<p>Only admissible level k: \\(\\sqrt{21}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(\\dfrac{3}{7} \\right)}}{2}\\)</p>",
+      "solution_html": "<p>Put \\(u=e^x>0\\). The expression is \\(Au+B/u\\) with \\(A=\\dfrac{7}{2}\\), \\(B=\\dfrac{3}{2}\\). A non-negative square gives the unique minimum \\(2\\sqrt{AB}=\\sqrt{21}\\). Equality requires \\(u^2=B/A\\), giving \\(x=\\dfrac{\\log{\\left(\\dfrac{3}{7} \\right)}}{2}\\). Higher levels give two positive roots, lower levels none.</p><p>Only admissible level k: \\(\\sqrt{21}\\)</p><p>Real solution x: \\(\\dfrac{\\log{\\left(\\dfrac{3}{7} \\right)}}{2}\\)</p>",
+      "hint_html": "<p>Use positivity in addition to a zero discriminant.</p>",
+      "marks": 2,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "k",
+          "label": "Only admissible level k",
+          "type": "number",
+          "expected": "sqrt(21)"
+        },
+        {
+          "key": "x",
+          "label": "Real solution x",
+          "type": "number",
+          "expected": "ln(3/7)/2",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Only admissible level k</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Real solution x</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-V02"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-P03",
+      "family_uid": "M4U-9231-HYP-V2-L08-F03",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 3",
+      "collection": "short",
+      "prompt_html": "<p>The curves \\(y=1\\cosh x\\) and \\(y=3\\sinh x-1\\) intersect. Show that there is exactly one intersection and find its exact coordinates. Justify each step of your argument.</p>",
+      "answer_html": "<p>Number of intersections: \\(1\\)</p><p>Intersection x-coordinate: \\(\\log{\\left(2 \\right)}\\)</p><p>Intersection y-coordinate: \\(\\dfrac{5}{4}\\)</p>",
+      "solution_html": "<p>Let \\(u=e^x>0\\). Equality becomes \\(- 2 u^{2} + 2 u + 4=0\\). The product of roots is negative, so exactly one is positive. It is \\(u=2\\), giving \\(x=\\ln 2\\) and \\(y=\\dfrac{5}{4}\\). This proves uniqueness as well as locating the point.</p><p>Number of intersections: \\(1\\)</p><p>Intersection x-coordinate: \\(\\log{\\left(2 \\right)}\\)</p><p>Intersection y-coordinate: \\(\\dfrac{5}{4}\\)</p>",
+      "hint_html": "<p>Count positive exponential roots, not all quadratic roots.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of intersections",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "x",
+          "label": "Intersection x-coordinate",
+          "type": "number",
+          "expected": "ln(2)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "y",
+          "label": "Intersection y-coordinate",
+          "type": "number",
+          "expected": "5/4"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of intersections</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Intersection x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Intersection y-coordinate</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-P03"
+    },
+    {
+      "id": "M4U-9231-HYP-V2-L08-V03",
+      "family_uid": "M4U-9231-HYP-V2-L08-F03",
+      "lesson": "mixed",
+      "title": "Inverse identities and mixed examination problems · 3",
+      "collection": "variant",
+      "prompt_html": "<p>The curves \\(y=2\\cosh x\\) and \\(y=4\\sinh x-2\\) intersect. Show that there is exactly one intersection and find its exact coordinates. Justify each step of your argument.</p>",
+      "answer_html": "<p>Number of intersections: \\(1\\)</p><p>Intersection x-coordinate: \\(\\log{\\left(3 \\right)}\\)</p><p>Intersection y-coordinate: \\(\\dfrac{10}{3}\\)</p>",
+      "solution_html": "<p>Let \\(u=e^x>0\\). Equality becomes \\(- 2 u^{2} + 4 u + 6=0\\). The product of roots is negative, so exactly one is positive. It is \\(u=3\\), giving \\(x=\\ln 3\\) and \\(y=\\dfrac{10}{3}\\). This proves uniqueness as well as locating the point.</p><p>Number of intersections: \\(1\\)</p><p>Intersection x-coordinate: \\(\\log{\\left(3 \\right)}\\)</p><p>Intersection y-coordinate: \\(\\dfrac{10}{3}\\)</p>",
+      "hint_html": "<p>Count positive exponential roots, not all quadratic roots.</p>",
+      "marks": 3,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "count",
+          "label": "Number of intersections",
+          "type": "number",
+          "expected": "1"
+        },
+        {
+          "key": "x",
+          "label": "Intersection x-coordinate",
+          "type": "number",
+          "expected": "ln(3)",
+          "constant": {
+            "kind": "log"
+          }
+        },
+        {
+          "key": "y",
+          "label": "Intersection y-coordinate",
+          "type": "number",
+          "expected": "10/3"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Number of intersections</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Intersection x-coordinate</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct checked result: Intersection y-coordinate</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "M4U-9231-HYP-V2-L08-V03"
+    }
+  ],
+  "retiredQuestions": [
+    "M4U-9231-HYP-E11",
+    "M4U-9231-HYP-E12",
+    "M4U-9231-HYP-E21",
+    "M4U-9231-HYP-E22",
+    "M4U-9231-HYP-E31",
+    "M4U-9231-HYP-E32",
+    "M4U-9231-HYP-G11",
+    "M4U-9231-HYP-G12",
+    "M4U-9231-HYP-G21",
+    "M4U-9231-HYP-G22",
+    "M4U-9231-HYP-G31",
+    "M4U-9231-HYP-G32",
+    "M4U-9231-HYP-H11",
+    "M4U-9231-HYP-H12",
+    "M4U-9231-HYP-H21",
+    "M4U-9231-HYP-H22",
+    "M4U-9231-HYP-H31",
+    "M4U-9231-HYP-H32",
+    "M4U-9231-HYP-V11",
+    "M4U-9231-HYP-V12",
+    "M4U-9231-HYP-V21",
+    "M4U-9231-HYP-V22",
+    "M4U-9231-HYP-V31",
+    "M4U-9231-HYP-V32",
+    "M4U-9231-HYP-L11",
+    "M4U-9231-HYP-L12",
+    "M4U-9231-HYP-L21",
+    "M4U-9231-HYP-L22",
+    "M4U-9231-HYP-L31",
+    "M4U-9231-HYP-L32",
+    "M4U-9231-HYP-M11",
+    "M4U-9231-HYP-M12",
+    "M4U-9231-HYP-M21",
+    "M4U-9231-HYP-M22",
+    "M4U-9231-HYP-M31",
+    "M4U-9231-HYP-M32",
+    "M4U-9231-HYP-E41",
+    "M4U-9231-HYP-E42",
+    "M4U-9231-HYP-G41",
+    "M4U-9231-HYP-G42",
+    "M4U-9231-HYP-H41",
+    "M4U-9231-HYP-H42",
+    "M4U-9231-HYP-V41",
+    "M4U-9231-HYP-V42",
+    "M4U-9231-HYP-L41",
+    "M4U-9231-HYP-L42",
+    "M4U-9231-HYP-M41",
+    "M4U-9231-HYP-M42"
+  ]
+}

@@ -1,4 +1,4 @@
-"""Shared, deterministic conversion of owner-reviewed FP1 chapter manuscripts.
+"""Shared, deterministic conversion of owner-reviewed Further Mathematics chapter manuscripts.
 Formulae remain TeX; source tables become HTML, and geometry uses reviewed SVG.
 """
 from pathlib import Path
@@ -160,7 +160,7 @@ def answer_html(fs):
  return ''.join(out)
 
 def build(config):
- parsed=config['parsed'];cells=config['cells'];study={};lessons=[];questions=[];coverage=[];exreport=[];prefix=config['prefix'];images=config.get('images',{})
+ parsed=config['parsed'];cells=config['cells'];study={};lessons=[];questions=[];coverage=[];exreport=[];prefix=config['prefix'];images=config.get('images',{});course=config.get('courseKey','maths4u-9231-fp1')
  def convert(raw):return md(raw,images)
  def checkpoint(n,key,prompt,fs,solution,title):
   assert fs and len(fs)<=12 and len({f['key']for f in fs})==len(fs),(n,key)
@@ -172,6 +172,10 @@ def build(config):
   goals=re.search(r'\*\*Learning goals\.\*\*\s*(.+)',main)[1];fences=[]
   def inset(m):fences.append((m[1],m[2],m[3]));return '\n\n### __INSET'+str(len(fences)-1)+'__\n\n'
   main=re.sub(r'::: \{\.([a-z]+) title="([^"]+)"\}\n(.*?)\n:::',inset,main,flags=re.S);blocks=[];examples=[];stop=None;tip=None;mistakes=[]
+  if config.get('preservePreamble'):
+   preamble=re.split(r'^### ',main,maxsplit=1,flags=re.M)[0]
+   preamble=re.sub(r'\*\*Learning goals\.\*\*[^\n]*','',preamble).strip()
+   if preamble:blocks.append(dict(kind='text',html=convert(preamble)))
   for seg in re.finditer(r'^### ([^\n]+)\n(.*?)(?=^### |\Z)',main,re.M|re.S):
    head,raw=seg[1],seg[2].strip();im=re.fullmatch(r'__INSET(\d+)__',head)
    if im:
@@ -202,7 +206,7 @@ def build(config):
    dict(id='understand-'+config['edition'],label='Understand and try',title=config['headings'][idx][0],minutes=12,level='core',intro=convert(goals),blocks=firstblocks),
    dict(id='reason-'+config['edition'],label='Examples and decisions',title=config['headings'][idx][1],minutes=18,level='core',intro=convert('Pause before each solution. Predict the next step, then compare it with your own working.'),blocks=applyblocks),
    dict(id='independent-'+config['edition'],label='Independent practice',title='Can I apply this independently?',minutes=25 if n==len(parsed)else 20,level='core',intro=convert('Work through the questions in order, including the remaining independent questions below. Use Practice for new data and Review to return to the skills later.'),blocks=independent[:2])
-   ],examples=examples,extraPractice=independent[2:],glossary=[dict(term=t,definition=convert(d))for t,d in config['terms'][idx]],revision=dict(body=convert(config['revision'][idx]),checks=convert(config['revisionChecks'][idx]),examTip=tip or convert(config['hints'][idx])),related=[dict(title=config['title']+': all lessons',href='/courses/maths4u-9231-fp1/chapters/'+config['base']['chapter']['slug'])]+([dict(title=parsed[n]['title'],href='/courses/maths4u-9231-fp1/topics/'+config['ids'][n])]if n<len(parsed)else[]))
+   ],examples=examples,extraPractice=independent[2:],glossary=[dict(term=t,definition=convert(d))for t,d in config['terms'][idx]],revision=dict(body=convert(config['revision'][idx]),checks=convert(config['revisionChecks'][idx]),examTip=tip or convert(config['hints'][idx])),related=[dict(title=config['title']+': all lessons',href='/courses/'+course+'/chapters/'+config['base']['chapter']['slug'])]+([dict(title=parsed[n]['title'],href='/courses/'+course+'/topics/'+config['ids'][n])]if n<len(parsed)else[]))
   while len(mistakes)<3:mistakes.append(config['mistakes'][idx][len(mistakes)])
   lessons.append(dict(key=key,id=lid,title=title,summary=config['descriptions'][idx],objective=goals,before=convert(config['prerequisites'][idx]),ideas=''.join(b['html']for b in blocks if b['kind']in ['text','key']),method=convert(config['methods'][idx]),mistakes=mistakes[:4],examples=[dict(title=e['title'],question=e['question'],solution=''.join(e['solution']),verification=f'{config["code"]}-L{n:02d}-E{j+1}')for j,e in enumerate(examples[:3])]))
   for j in range(1,4):

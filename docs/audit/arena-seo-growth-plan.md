@@ -158,3 +158,8 @@ Reliability first: avoid serving cold-start 503 JSON to public lesson visitors/c
 ## 2026-12-06 — Availability and Hyperbolic publication verified
 
 Availability release live: all 140 public chapter pages and 14 representative lessons return valid 200 HTML; robots/sitemap are reachable. Actual ChatGPT fetch still reports an inaccessible URL, so bot reachability from OpenAI IPs is not claimed. No indexing, protection or archive-access rules are changed. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — FP2 Hyperbolic owner v2
+
+FP2 Hyperbolic owner v2: original course/chapter URLs and six topic URLs retained; two new substantive topics, descriptions <=160 characters. Application/notes stay version pinned until package publication. No analytics or live indexing claims.

@@ -571,14 +571,31 @@ function sameExactConstant(actual:string,expected:string,descriptor:ExactConstan
  function lplus(a:Logs,b:Logs,sign=BigInt(1)):Logs{const c=new Map(a);for(const[k,v]of b){const t=radd(c.get(k)??[BigInt(0),BigInt(1)],[sign*v[0],v[1]]);if(t[0])c.set(k,t);else c.delete(k);}if(c.size>30)fail();return c;}
  function scale(a:Logs,v:Rat):Logs{return new Map([...a].map(([k,t])=>[k,rmul(t,v)]).filter(([,t])=>(t as Rat)[0]) as [string,Rat][]);}
  function scalarLog(a:Logs):Rat{if([...a.keys()].some(k=>k!=="constant"))return fail();return a.get("constant")??[BigInt(0),BigInt(1)];}
- function logArg(n:ConstantAst):Logs {
-  const raw=constantAstText(n),v=poly(raw);if(numeric(raw)<=0)fail();
-  const simple=[...v.keys()].every(k=>k===0)&&[...(v.get(0)??new Map()).keys()].every(k=>k===1);
-  if(simple){const [a,b]=(v.get(0)??new Map()).get(1)??[BigInt(0),BigInt(1)];if(a>BigInt(1000000)||b>BigInt(1000000))fail();const out:Logs=new Map();
-   function factor(v:bigint,sign:bigint){for(let p=BigInt(2);p*p<=v;p++){let count=BigInt(0);while(v%p===BigInt(0)){v/=p;count++;}if(count){const k="ln:"+p,t=radd(out.get(k)??[BigInt(0),BigInt(1)],[count*sign,BigInt(1)]);if(t[0])out.set(k,t);else out.delete(k);}}if(v>BigInt(1)){const k="ln:"+v,t=radd(out.get(k)??[BigInt(0),BigInt(1)],[sign,BigInt(1)]);if(t[0])out.set(k,t);else out.delete(k);}}
-   factor(a,BigInt(1));factor(b,-BigInt(1));return out;
+ function rationalLogs([a,b]:Rat):Logs {
+  if(a<=BigInt(0)||a>BigInt(1000000)||b>BigInt(1000000))fail();
+  const out:Logs=new Map();
+  function factor(value:bigint,sign:bigint){
+   for(let p=BigInt(2);p*p<=value;p++){let count=BigInt(0);while(value%p===BigInt(0)){value/=p;count++;}if(count)out.set("ln:"+p,[count*sign,BigInt(1)]);}
+   if(value>BigInt(1))out.set("ln:"+value,[sign,BigInt(1)]);
   }
-  return new Map([["ln:"+JSON.stringify(polynomialKey(raw)),[BigInt(1),BigInt(1)]]]);
+  // Combine numerator and denominator prime factors before returning.
+  factor(a,BigInt(1));const numerator=new Map(out);out.clear();factor(b,BigInt(1));
+  return lplus(numerator,out,-BigInt(1));
+ }
+ function logArg(n:ConstantAst):Logs {
+  const raw=constantAstText(n),polynomial=poly(raw);if(numeric(raw)<=0)fail();
+  if([...polynomial.keys()].some(k=>k!==0))return new Map([["ln:"+JSON.stringify(polynomialKey(raw)),[BigInt(1),BigInt(1)]]]);
+  const value=pscalar(polynomial);
+  // Exact extraction of a single positive radical: log(r sqrt(d)).
+  if(value.size===1){
+   const [d,r]=[...value][0];
+   return lplus(rationalLogs(r),scale(rationalLogs([BigInt(d),BigInt(1)]),[BigInt(1),BigInt(2)]));
+  }
+  // Algebraic conjugates often represent reciprocal positive arguments.
+  // Use exact scalar inversion, never approximate numerical equivalence.
+  const key=(v:Scalar)=>JSON.stringify([...v].sort(([a],[b])=>a-b).map(([d,[a,b]])=>[d,String(a),String(b)]));
+  const direct=key(value),reciprocal=key(inv(value));
+  return new Map([["ln:"+(direct<reciprocal?direct:reciprocal),[direct<reciprocal?BigInt(1):-BigInt(1),BigInt(1)]]]);
  }
  function logs(n:ConstantAst):Logs {
   if(++operations>500)fail();

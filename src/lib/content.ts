@@ -17,11 +17,12 @@ import { archiveWhere, hiddenMaterial } from "./content-access";
 import { quarantineImportedTask } from "./import-content-policy";
 import { canUseTeacherLibrary } from "./teacher-account-model";
 import fractionDisplay from "../../content/original/9709-p1/fraction-display.json";
+import hyperbolicMathDisplay from "../../content/original/9231-fp2/hyperbolic-math-display-v2.json";
 import rationalMathDisplay from "../../content/original/9231-fp1/rational-math-display-v2.json";
 import bankNotation from "../../content/original/reviewed-bank-notation.json";
 import { projectAttachedSolutionImages } from "./solution-image-display";
 
-const reviewedFractions: Readonly<Record<string, string>> = { ...fractionDisplay.formulas, ...rationalMathDisplay };
+const reviewedFractions: Readonly<Record<string, string>> = { ...fractionDisplay.formulas, ...rationalMathDisplay, ...hyperbolicMathDisplay };
 const reviewedFractionProse = Object.entries(fractionDisplay.prose);
 const reviewedBankProse: Readonly<Record<string, string>> = bankNotation.prose;
 const reviewedBankLabels: Readonly<Record<string, string>> = bankNotation.labels;
@@ -39,7 +40,14 @@ function showThreeFigures(raw: string, prefix: string, digits: string, suffix: s
   return prefix + mantissa + "\\times10^{" + Number(exponent) + "}" + suffix;
 }
 
-export function displayBankFieldLabel(label: string) {
+export function displayBankFieldLabel(label: string, key?: string) {
+  const vector = /^vector([123])$/.exec(key ?? "");
+  if (vector && label.startsWith("Non-zero eigenvector for eigenvalue ")) {
+    return "Non-zero eigenvector paired with your " + ["first", "second", "third"][Number(vector[1])-1] + " eigenvalue";
+  }
+  if (label.startsWith("Diagonal E matching eigenvectors for A eigenvalues ")) {
+    return "Diagonal E matching your original A eigenvectors, in increasing original eigenvalue order";
+  }
   return Object.hasOwn(reviewedBankLabels, label) ? reviewedBankLabels[label] : label;
 }
 
@@ -153,6 +161,7 @@ export function renderContent(raw: string, anonymousImages = false) {
       !/^\/assets\/study\/(?:0580|0606)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/0862\/stage-[789]\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp1-rational-v2\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
+      !/^\/assets\/study\/9231\/fp2-(?:hyperbolic|matrices2)-v2\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/(?:fp1-matrices1-v1|fp1-polar-v1|fp1-vectors-v1|fp1-induction-v2)\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       frame.attribs.src !== "/assets/study/9231/fp1_polar_sketches/independent-cardioid-sketch.svg" &&
       !/^\/assets\/original\/(quadratics\/(factorisation-roots|vertex-and-axis|square-sketch|restricted-domain|discriminant-root-cases|parabola-line-intersections|inequality-sign-interval|inequality-domain-overlap|simultaneous-matching-pairs|simultaneous-tangency-cases)|coordinate-geometry\/(segment|perpendicular|line-intercepts|circle|line-circle)|circular-measure\/(radian|arc-length|sector-area|segment|annular-sector|composite-boundary|overlapping-circles)|trigonometry\/(unit-circle|wave-graphs|tangent-graph|sine-solutions|identity-triangle|quadratic-levels|cosine-levels)|series\/(arithmetic-terms|geometric-terms|partial-sums|arithmetic-condition|geometric-condition|rebound-heights)|binomial-expansion\/(pascal-triangle|term-index|laurent-powers|coefficient-pairs|parameter-branches|approximation-error)|differentiation\/(secant-to-tangent|tangent-normal|stationary-sign-chart|stationary-inflection|related-rates|optimisation-interval)|integration\/(family-of-curves|initial-condition|signed-area|between-curves|disk-volume|accumulation)|s1-central-tendency\/(raw-centres|modal-density|weighted-means)|s1-variation\/(equal-centres|pooled-spread|percentiles)|s1-probability\/(sample-grid|venn-regions|mixture-tree)|s1-counting\/(block-orders|available-gaps|group-swap)|s1-distributions\/(probability-bars|sum-grid|stopping-positions)|s1-binomial-geometric\/(binomial-counts|first-success|stopped-tree)|s1-normal\/(normal-region|normal-quantile|continuity-strip)|s1-representation\/(histogram|cumulative|boxplot)|cross-topic-revision\/(restricted-inverse|shared-tangent|distance-squared|sector-segment|coefficient-ratio-tail|area-washers))\.svg$/.test(frame.attribs.src || ""),

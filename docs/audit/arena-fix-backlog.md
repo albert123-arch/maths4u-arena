@@ -204,3 +204,8 @@ Availability: implement cold-start page waiting (complete locally); publish read
 ## 2026-12-06 — Availability and Hyperbolic publication verified
 
 Cold-start correction and ready FP2 Hyperbolic support: published and verified. No confirmed course-page defect remains in the 140-chapter HTTP sweep. Open observation: actual ChatGPT fetch service cannot access Arena despite permitted robots and successful local-network bot-identifier requests; no confirmed IP/WAF cause. Keep private archive restrictions intact. [Evidence](arena-availability-20261206.md).
+
+
+## 2026-12-06 — FP2 Hyperbolic owner v2
+
+FP2-HYP-OWNER-V2 — implemented locally. All requested source exercises, native SVG, exact equivalent logs, review and A4 verified. No deployment pending within this local-only task.
