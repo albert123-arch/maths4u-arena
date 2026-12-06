@@ -196,3 +196,8 @@ Confirmed local update: owner FP2 Hyperbolic v2, eight complete lessons and func
 ## 2026-12-06 — FP2 Matrices 2 owner v2
 
 Confirmed local update: complete owner FP2 Matrices 2 v2. Ten lessons, 40 worked examples, 107 source checks and 60 fresh practice/variant tasks. Two-dimensional eigendirections accept every nonzero multiple. All 70 existing authored exams remain unchanged.
+
+
+## 2026-12-06 — FP2 Integration owner review
+
+Integration owner edition implemented locally: all 12 lessons and 43 worked examples retained, 114 source checkpoints, 72 fresh Practice/Review tasks and 45 native SVG panels. Preservation rehearsal and focused tests pass; final browser/print results in the linked report. [Evidence](fp2-integration-owner-v1-20261206.md).

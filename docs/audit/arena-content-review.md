@@ -224,3 +224,8 @@ FP2 Hyperbolic owner v2: 29 examples, 16 Your turn, 52 independent questions and
 ## 2026-12-06 — FP2 Matrices 2 owner v2
 
 FP2 Matrices 2: MD/ZIP bytes agree and 41-page PDF reviewed. All 40 examples and 107 source exercises retained; complete solutions checked with independent symbolic system/eigenvector/power/inverse calculations. Twelve native geometry panels; calculation diagrams are KaTeX/HTML. No confirmed source mathematical erratum.
+
+
+## 2026-12-06 — FP2 Integration owner review
+
+Integration review: 50 PDF pages and complete manuscript checked; 112 independent symbolic checks include all 43 worked examples. Full source statements/solutions retained. Structured final-result checks explicitly require complete written proofs and derivations. [Evidence](fp2-integration-owner-v1-20261206.md).

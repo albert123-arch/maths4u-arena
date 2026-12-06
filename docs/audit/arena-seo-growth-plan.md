@@ -168,3 +168,8 @@ FP2 Hyperbolic owner v2: original course/chapter URLs and six topic URLs retaine
 ## 2026-12-06 — FP2 Matrices 2 owner v2
 
 FP2 Matrices 2: existing course/chapter and seven topic URLs retained; three substantive topics added. Descriptions stay within 160 characters. No thin duplicated landing pages or query-state indexing added. No production analytics/indexing claims.
+
+
+## 2026-12-06 — FP2 Integration owner review
+
+Integration retains the chapter URL and six original lesson URLs; six additional meaningful lessons have individual descriptions of 116–144 characters. No duplicate variant landing pages, no archive/AI exposure and no production publication. Existing canonical/noindex rules reused. [Evidence](fp2-integration-owner-v1-20261206.md).

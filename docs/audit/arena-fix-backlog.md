@@ -214,3 +214,8 @@ FP2-HYP-OWNER-V2 — implemented locally. All requested source exercises, native
 ## 2026-12-06 — FP2 Matrices 2 owner v2
 
 FP2-MAT2-OWNER-V2 — implemented locally. Preserve baseline 1.0.2 (historical filename v1.0.1), seven old lesson IDs, 70 authored exams and all progress. Only 56 former teaching tasks retired reversibly. No push/deploy.
+
+
+## 2026-12-06 — FP2 Integration owner review
+
+FP2 Integration: replace the short teaching edition with the complete owner review, preserve 109 authored examination tasks and all archive/history data. Local implementation and isolated replay complete; browser/print verification tracked in the report. [Evidence](fp2-integration-owner-v1-20261206.md).
