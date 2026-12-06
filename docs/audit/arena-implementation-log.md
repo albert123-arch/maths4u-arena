@@ -302,3 +302,8 @@ Pushed 9d6bf917 and 55e2db48 to main; Hostinger completed the source deployment 
 ## 2026-12-06 — FP2 Hyperbolic archive, local only
 
 Completed FP2 Hyperbolic archive review: eight cards, 17 answer groups, eight already typed MS rechecked and three separate typography corrections. Added exact native-HTML/PDF/page proof and responsive Partial Marks support. Twenty-four unit tests, two isolated integrations, eight built-app API cases, 24 offline responsive card cases and Node 22 build pass. Bank and progress retained; no push/deploy. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+
+
+## 2026-12-06 — Hostinger cold-start availability
+
+Completed the local Hostinger readiness-gate correction; 14 HTTP cases pass, 28 archive/startup/diagnostic cases pass (one POSIX case deferred to Linux), focused lint and standalone artifact inclusion/audit pass. Fresh protected-state backup and 21 live table checksums recorded. Ready source predecessor d8beb4a1; deployment and separate ChatGPT recheck are next. [Evidence](arena-availability-20261206.md). Commit subject: Hold first Arena page requests through Hostinger cold startup.

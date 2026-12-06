@@ -204,3 +204,8 @@ Vectors: ten lessons, 94 source checkpoints and 60 fresh teaching tasks. Inducti
 ## 2026-12-06 — FP2 Hyperbolic archive, local only
 
 Reviewed all eight Hyperbolic cards and eight native text MS against complete original pages, including shared /21 and /23 Q7. Thirty-seven exact mathematical checks pass. Five displayed native MS are unchanged; all eight source originals remain stored. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+
+
+## 2026-12-06 — Hostinger cold-start availability
+
+Ready FP2 Hyperbolic source review remains complete (eight cards and three additive native-MS corrections). The current availability correction changes no teaching/question content, source IDs or answer checking. Publication requires source/parent reconciliation and bank/progress preservation readback. [Availability evidence](arena-availability-20261206.md).

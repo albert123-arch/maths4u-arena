@@ -176,3 +176,8 @@ Published the reviewed FP1 Vectors and revised Induction editions under the owne
 ## 2026-12-06 — FP2 Hyperbolic archive, local only
 
 Confirmed and fixed locally: incomplete whole-question FP2 Hyperbolic support, three printed-source MS typography defects and the unrecognised Partial Marks heading. Eight cards now have 17 complete answer groups and source-compared native MS. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+
+
+## 2026-12-06 — Hostinger cold-start availability
+
+Confirmed high-impact cold-start defect: Hostinger exits idle workers after 300 seconds and the old gate returns bare 503 JSON to the first page. Added bounded safe-page waiting and retryable HTML fallback; API/write readiness remains closed. Fourteen HTTP regressions, focused startup/archive tests and standalone artifact validation pass. [Evidence](arena-availability-20261206.md). Actual ChatGPT tool access is a separate unresolved observation pending post-release verification.

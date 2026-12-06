@@ -50,7 +50,7 @@ test("Hostinger package includes its runtime and excludes local configuration an
   await assertInternalSymlinks(builtArtifact);
   const files = await walk(builtArtifact);
   for (const required of [
-    "server.js", "next-server.cjs", "runtime/setup.cjs", "runtime/prisma.config.ts",
+    "server.js", "next-server.cjs", "readiness-gate.cjs", "runtime/setup.cjs", "runtime/prisma.config.ts",
     "runtime/prisma-child.cjs", "runtime/diagnostics.cjs",
     "prisma/schema.prisma", "prisma/migrations/migration_lock.toml",
     "node_modules/prisma/build/index.js", "node_modules/next/package.json",

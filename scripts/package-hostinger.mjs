@@ -20,6 +20,7 @@ for (const name of [".next", "public", "content"]) {
 }
 fs.copyFileSync("scripts/hostinger/next-server.cjs", path.join(output, "next-server.cjs"));
 fs.copyFileSync("scripts/hostinger/server.js", path.join(output, "server.js"));
+fs.copyFileSync("scripts/hostinger/readiness-gate.cjs", path.join(output, "readiness-gate.cjs"));
 fs.mkdirSync(path.join(output, "runtime"));
 fs.copyFileSync("scripts/hostinger/prisma.config.ts", path.join(output, "runtime/prisma.config.ts"));
 fs.copyFileSync("scripts/hostinger/prisma-child.cjs", path.join(output, "runtime/prisma-child.cjs"));

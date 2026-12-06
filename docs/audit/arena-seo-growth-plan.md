@@ -148,3 +148,8 @@ Production spot/sweep evidence for these 18 FP1 lessons: canonical URLs and uniq
 ## 2026-12-06 — FP2 Hyperbolic archive, local only
 
 Hyperbolic archive work stays local and restricted. Guest/no-grant/wrong-syllabus/expired/revoked requests remain denied with no-store/noindex headers. No examination content or source PDF enters public indexed material. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+
+
+## 2026-12-06 — Hostinger cold-start availability
+
+Reliability first: avoid serving cold-start 503 JSON to public lesson visitors/crawlers. Hold safe page requests briefly; timed-out startup fallback remains 503/no-store/noindex with Retry-After. Do not index the temporary page or private archive. Actual ChatGPT fetch failure is not explained by robots and is not claimed fixed from a spoofed UA. [Evidence](arena-availability-20261206.md).

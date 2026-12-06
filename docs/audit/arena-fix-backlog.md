@@ -194,3 +194,8 @@ Resolved the medium-impact gap between the locally reviewed owner editions and t
 ## 2026-12-06 — FP2 Hyperbolic archive, local only
 
 Completed local first FP2 archive chapter Hyperbolic functions. Added eight answer/solution revisions and three opt-in, exact-source-pinned native MS corrections; no underlying bank changes. Later production publication requires separate owner approval. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.
+
+
+## 2026-12-06 — Hostinger cold-start availability
+
+Availability: implement cold-start page waiting (complete locally); publish ready d8beb4a1 and wrapper fix, verify Hostinger/live first-request behavior and preservation (in progress). Investigate actual ChatGPT-fetch access separately; user-agent requests are 200 and robots permits public lessons, so no security rule change is justified. [Evidence](arena-availability-20261206.md).

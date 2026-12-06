@@ -46,7 +46,7 @@ jobs:
       - name: Type check
         run: npm run typecheck
       - name: Check restricted archive access, assets and content import
-        run: npx tsx --test tests/exam-archive-backend.test.ts tests/exam-archive-internal-import.test.ts
+        run: npx tsx --test tests/exam-archive-backend.test.ts tests/exam-archive-internal-import.test.ts tests/exam-archive-support.test.ts tests/exam-archive-mark-schemes.test.mts tests/exam-archive-native-ms.test.mts tests/exam-archive-ms-layout.test.ts
       - name: Check student dashboard model
         run: npx tsx --test tests/student-dashboard-model.test.ts
       - name: Check teacher dashboard model
@@ -104,7 +104,7 @@ jobs:
       - name: Check consent and public-only analytics
         run: node --test tests/platform-statistics.test.mjs
       - name: Check safe startup diagnostics
-        run: npx tsx --test tests/hostinger-diagnostics.test.ts tests/hostinger-runtime.test.ts tests/image-previews.test.ts tests/bank-materials.test.ts tests/request-diagnostic.test.ts tests/transport-response.test.ts tests/bank-upload-queue.test.ts tests/presentation-url.test.ts
+        run: npx tsx --test tests/hostinger-diagnostics.test.ts tests/hostinger-runtime.test.ts tests/hostinger-readiness.test.mjs tests/image-previews.test.ts tests/bank-materials.test.ts tests/request-diagnostic.test.ts tests/transport-response.test.ts tests/bank-upload-queue.test.ts tests/presentation-url.test.ts
       - name: Check Release D bundle, mathematics and provenance guards
         run: npx tsx --test tests/release-d.test.ts tests/content-origin.test.ts tests/content-stage6b.test.ts tests/square-learning.test.ts tests/quadratics-learning.test.ts tests/view-lens.test.ts
       - name: Verify populated database migration and pilot publication
