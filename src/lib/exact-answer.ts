@@ -1,6 +1,6 @@
 /** Bounded exact algebra for independent practice; never eval user input. */
 import { isCoordinateField, normaliseAnswerLabel, rangeOutputs, scalarLabels, setSymbol } from "./answer-notation";
-import { constantAst, constantAstText, type ConstantAst } from "./exact-expression-ast";
+import { approximateConstantValue, constantAst, constantAstText, type ConstantAst } from "./exact-expression-ast";
 import { matrixCells } from "./matrix-answer";
 import { sameRationalFunction } from "./rational-function-answer";
 type Rat = [bigint, bigint];
@@ -630,8 +630,47 @@ function sameExactConstant(actual:string,expected:string,descriptor:ExactConstan
   }
   const r=fractionOf(n);return r[0]?new Map([["constant",r]]):new Map();
  }
+
+ // Exact rational expressions in logarithms are needed for reciprocal variances
+ // and ratios of quantiles. Use prime-normalised log atoms, never float equality.
+ // Older linear-log fields retain their original accepted grammar.
+ type LP=Map<string,Rat>;type LR={n:LP;d:LP};
+ const lOne=():LP=>new Map([["[]",[BigInt(1),BigInt(1)]]]);
+ function lpAdd(a:LP,b:LP,sign=BigInt(1)):LP {
+  const c=new Map(a);for(const[k,v]of b){const q=radd(c.get(k)??[BigInt(0),BigInt(1)],[sign*v[0],v[1]]);if(q[0])c.set(k,q);else c.delete(k);}if(c.size>25)fail();return c;
+ }
+ function lpTimes(a:LP,b:LP):LP {
+  let c:LP=new Map();
+  for(const[k,u]of a)for(const[j,v]of b){
+   const atoms:string[]=[...JSON.parse(k),...JSON.parse(j)];if(atoms.length>12||new Set(atoms).size>6)fail();
+   c=lpAdd(c,new Map([[JSON.stringify(atoms.sort()),rmul(u,v)]]));
+  }return c;
+ }
+ function lrCombine(a:LR,b:LR,op:string):LR {
+  if(op==="/"){if(!b.n.size)fail();return{n:lpTimes(a.n,b.d),d:lpTimes(a.d,b.n)};}
+  if(op==="*")return{n:lpTimes(a.n,b.n),d:lpTimes(a.d,b.d)};
+  return{n:lpAdd(lpTimes(a.n,b.d),lpTimes(b.n,a.d),op==="-"?-BigInt(1):BigInt(1)),d:lpTimes(a.d,b.d)};
+ }
+ function lr(n:ConstantAst):LR {
+  if(++operations>500)fail();
+  if(n.kind==="negative")return lrCombine({n:new Map([["[]",[-BigInt(1),BigInt(1)]]]),d:lOne()},lr(n.value),"*");
+  if(n.kind==="call"&&n.name==="ln"){
+   const terms=logArg(n.argument);return{n:new Map([...terms].map(([key,r])=>[JSON.stringify(key==="constant"?[]:[key]),r])),d:lOne()};
+  }
+  if(n.kind==="binary"){
+   if(n.op!=="^")return lrCombine(lr(n.left),lr(n.right),n.op);
+   const power=rational(fractionOf(n.right));if(!Number.isInteger(power)||Math.abs(power)>6)fail();
+   let base=lr(n.left);if(power<0){if(!base.n.size)fail();base={n:base.d,d:base.n};}
+   let out:LR={n:lOne(),d:lOne()};for(let i=0;i<Math.abs(power);i++)out=lrCombine(out,base,"*");return out;
+  }
+  const q=fractionOf(n);return{n:q[0]?new Map([["[]",q]]):new Map(),d:lOne()};
+ }
  const a=constantAst(actual),b=constantAst(expected);
- if(descriptor.kind==="log")return !lplus(logs(a),logs(b),-BigInt(1)).size;
+ if(descriptor.kind==="log"){
+  let expectedLinear:Logs|undefined;try{expectedLinear=logs(b);}catch{/* The immutable key may require products or ratios. */}
+  if(expectedLinear)return !lplus(logs(a),expectedLinear,-BigInt(1)).size;
+  const u=lr(a),v=lr(b);return !lpAdd(lpTimes(u.n,v.d),lpTimes(v.n,u.d),-BigInt(1)).size;
+ }
  const u=rf(a),v=rf(b);return !plus(times(u.n,v.d),times(v.n,u.d),-BigInt(1)).size;
 }
 
@@ -647,7 +686,10 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     if(!Number.isFinite(target)||!Number.isFinite(tolerance)||tolerance<=0||tolerance>1||field.variables?.length||field.form)fail();
     for(const value of [field.minimum,field.maximum])if(value!==undefined&&!Number.isFinite(value))fail();
     if(field.minimum!==undefined&&target<field.minimum||field.maximum!==undefined&&target>field.maximum||field.minimum!==undefined&&field.maximum!==undefined&&field.minimum>field.maximum)fail();
-    const raw=input.trim().replace(/[−–]/g,"-"),actual=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw)?Number(raw):numeric(raw);
+    const raw=input.trim().replace(/[−–]/g,"-");
+    let actual:number;
+    if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw))actual=Number(raw);
+    else {try{actual=numeric(raw);}catch{actual=approximateConstantValue(raw);}}
     if(!Number.isFinite(actual)||field.minimum!==undefined&&actual<field.minimum||field.maximum!==undefined&&actual>field.maximum)return false;
     return Math.abs(actual-target)<=tolerance+8*Number.EPSILON*Math.max(1,Math.abs(actual),Math.abs(target));
   }

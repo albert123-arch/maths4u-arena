@@ -232,3 +232,10 @@ FP2-ODE-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-923
 ## 2026-12-06 — FP2 Differentiation owner review
 
 DONE locally — FP2 Differentiation owner edition: nine full lessons, complete examples/solutions, exact and approximate-result checks, 27+27 new-data Practice/Review tasks, live KaTeX/HTML and 20 SVG panels. Five confirmed source SVG viewport defects fixed. Preserved all historical questions and progress. Deployment is explicitly out of scope for this request. [Evidence](fp2-differentiation-owner-v1-20261206.md).
+
+## 2026-12-06 — FS-CRV owner update (complete locally)
+
+- High student impact, confirmed: exact reciprocal variances and log-ratio medians could not be checked. Bounded symbolic support implemented; historic linear-log rules preserved and regression-tested.
+- Owner content update: all 10 supplied lessons, 96 source forms, 30+30 fresh practice tasks and 10 A4 sheets implemented and verified at 1280/375 px.
+- Preservation: 38 authored exams unchanged; only 40 teaching tasks reversibly retired, with old versions/progress retained.
+- Publication is outside this local stage. Evidence and reproducible checks: [FS-CRV report](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.

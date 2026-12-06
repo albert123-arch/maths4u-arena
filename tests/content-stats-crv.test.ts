@@ -6,7 +6,7 @@ import {packageTask} from "../src/lib/content-packages";
 import {readPackageAssets} from "../src/lib/content-package-assets";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
 import {automaticPoints} from "../src/lib/works";
-const p=contentPackage("9231-stats-crv");
+const p=contentPackage("9231-stats-crv","1.0.2");
 test("Further Statistics: all 38 owner tasks, 119 parts, five lessons and 16 solution-only figures",async()=>{
  const written=p.questions.filter(q=>q.collection==="exam");assert.equal(written.length,38);assert.equal(written.reduce((sum,q)=>sum+q.parts.length,0),119);
  assert.equal(written.reduce((sum,q)=>sum+q.marks,0),343);assert.equal(written.filter(q=>q.provenance).length,38);
@@ -28,11 +28,11 @@ test("Further Statistics: complete quantiles, coefficients, rational density and
 });
 test("Further Statistics: every complete key, field omission, rendering, rubric and review family",()=>{
  for(const l of p.lessons){
-  const topic=packageTopic(l.id)!,dto=squarePublicLesson(topic);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
+  const topic=packageTopic(l.id,p.version)!,dto=squarePublicLesson(topic);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);
   assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   const raw=JSON.stringify(dto);for(const hidden of ['"expected"','"original_uid"','"ownerProvenance"','"verification"','Maths4U Original'])assert(!raw.includes(hidden),hidden);
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution])])assert(!text.includes("katex-error"),l.id);
-  for(const q of questionsForTopic(l.id)){
+  for(const q of questionsForTopic(l.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,c)=>sum+c.marks,0),q.marks);
    for(const value of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(c=>c.html)])assert(!value.includes("katex-error"),q.id);
    assert(!q.prompt_html.includes("/api/files/"));

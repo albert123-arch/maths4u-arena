@@ -41,7 +41,7 @@ test("the 9231 normal approximations are required and MF19 practice checks both 
 });
 
 test("the CDF corrections preserve the preceding bank and render less-than-or-equal in every repaired solution", () => {
-  const revision = bankRevision("9231-stats-crv")!;
+  const revision = bankRevision("9231-stats-crv","1.0.2")!;
   assert.equal(revision.changed.size, 9);
   assert.deepEqual(revision.current.questions.map(q => q.id), revision.previous.questions.map(q => q.id));
   for (const original of revision.changed.values()) {
@@ -53,7 +53,7 @@ test("the CDF corrections preserve the preceding bank and render less-than-or-eq
     assert.doesNotMatch(rendered, /katex-error/);
     assert.match(rendered, /≤/);
   }
-  const rendered = studyLayout("stats_crv_piecewise")!.examples.flatMap(example => example.steps).join("");
+  const rendered = studyLayout("stats_crv_piecewise","1.0.2")!.examples.flatMap(example => example.steps).join("");
   assert.match(rendered, /X\\le y/);
   assert.doesNotMatch(rendered, /katex-error/);
 });

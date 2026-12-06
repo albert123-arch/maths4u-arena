@@ -186,3 +186,7 @@ Differential Equations keeps the existing chapter and five canonical topic URLs,
 ## 2026-12-06 — FP2 Differentiation owner review
 
 Differentiation retains the chapter URL and six original canonical lesson URLs, adding three substantive lessons for inverse derivatives and the two advanced series methods. Nine individual descriptions remain within 160 characters. Desktop/mobile canonicals pass; A4 routes remain noindex and notes work without JavaScript. No archive/AI exposure, production publication, indexing submission or invented traffic result. [Evidence](fp2-differentiation-owner-v1-20261206.md).
+
+## 2026-12-06 — FS continuous-variable learning edition
+
+Five existing lesson routes remain and five coherent substantive lessons are added within the existing chapter URL. All ten local canonical/description checks pass; descriptions are at most 160 characters. A4 query views remain noindex. Existing archive exclusion is unchanged. No indexing submission or traffic claim is made. [Evidence](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.

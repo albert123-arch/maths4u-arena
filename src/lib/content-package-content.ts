@@ -10,6 +10,7 @@ import vectorsLearningV1 from "../../content/original/9231-fp1/vectors-learning-
 import vectors from "../../content/original/9231-fp1/vectors-v1.json";
 import inductionLearningV2 from "../../content/original/9231-fp1/induction-learning-v2.json";
 import induction from "../../content/original/9231-fp1/induction-v1.json";
+import statsCrvLearningV1 from "../../content/original/9231-statistics/crv-learning-v1.json";
 import statsCrv from "../../content/original/9231-statistics/crv-v1.json";
 import statsInference from "../../content/original/9231-statistics/inference-v1.json";
 import statsChi2 from "../../content/original/9231-statistics/chi2-v1.0.1.json";
@@ -207,6 +208,7 @@ const addmathsPackages = [
   addmathsIntegration,
   addmathsKinematics,
 ];
+const crvCurriculumRevision = reviseQuestionBank(statsCrv, crvCurriculum);
 const inductionNotationRevision = reviseQuestionBank(induction, inductionCurriculum);
 type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean };
 const bankRevisions = new Map<string, BankRevision>([
@@ -223,7 +225,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(polar, polarLearningV1),
   reviseLearningChapter(vectors, vectorsLearningV1),
   reviseLearningChapter(inductionNotationRevision.current, inductionLearningV2),
-  reviseQuestionBank(statsCrv, crvCurriculum),
+  reviseLearningChapter(crvCurriculumRevision.current, statsCrvLearningV1),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),
@@ -238,7 +240,7 @@ const bankRevisions = new Map<string, BankRevision>([
 const rationalLearningRevision=bankRevisions.get("9231-fp1-rational")!;
 const correctedRational=reviseQuestionBank(rationalLearningRevision.current,rationalDomains);
 bankRevisions.set("9231-fp1-rational",{...correctedRational,retired:rationalLearningRevision.retired,preserveRetiredProgress:true});
-const revisionHistory: BankRevision[]=[...bankRevisions.values(),rationalLearningRevision,inductionNotationRevision];
+const revisionHistory: BankRevision[]=[...bankRevisions.values(),rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

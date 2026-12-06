@@ -46,3 +46,32 @@ export function constantAstText(n:ConstantAst):string {
  if(n.kind==="call")return n.name+"("+constantAstText(n.argument)+")";
  return "("+constantAstText(n.left)+n.op+constantAstText(n.right)+")";
 }
+
+
+/** Finite real scalar evaluation for explicitly approximate answer fields only.
+ * Reuses the bounded constant grammar; there are no variables or executable calls.
+ * Exact answer descriptors continue to use symbolic equivalence.
+ */
+export function approximateConstantValue(raw:string):number {
+ const walk=(n:ConstantAst,depth=0):number=>{
+  if(depth>48)return invalid();
+  let value:number;
+  if(n.kind==="number")value=Number(n.value);
+  else if(n.kind==="name")value=n.value==="pi"?Math.PI:Math.E;
+  else if(n.kind==="negative")value=-walk(n.value,depth+1);
+  else if(n.kind==="call"){
+   const a=walk(n.argument,depth+1);
+   if(n.name==="sqrt"){if(a<0)return invalid();value=Math.sqrt(a);}
+   else if(n.name==="ln"){if(a<=0)return invalid();value=Math.log(a);}
+   else {if(Math.abs(a)>100)return invalid();value=Math.exp(a);}
+  }else{
+   const a=walk(n.left,depth+1),b=walk(n.right,depth+1);
+   if(n.op==="+")value=a+b;else if(n.op==="-")value=a-b;else if(n.op==="*")value=a*b;
+   else if(n.op==="/"){if(b===0)return invalid();value=a/b;}
+   else {if(Math.abs(b)>64||a<0&&!Number.isInteger(b))return invalid();value=Math.pow(a,b);}
+  }
+  if(!Number.isFinite(value)||Math.abs(value)>1e100)return invalid();
+  return value;
+ };
+ return walk(constantAst(raw));
+}

@@ -242,3 +242,7 @@ Reviewed the complete matching MD/ZIP and all 55 PDF pages. Retain forty worked 
 ## 2026-12-06 — FP2 Differentiation owner review
 
 Owner Chapter03 MD/ZIP agree; all 38 source PDF pages reviewed. Retain 29 worked examples, 18 Your turn, 58 independent questions and nine Stop and Think. Independent symbolic ledger contains 328 assertions covering every example, all 76 source exercises and all 54 fresh tasks. Cambridge 9231 section 2.3/MF19 define scope; SME implicit, parametric, inverse, hyperbolic and series explanations were checked as benchmarks only. No confirmed source mathematical erratum. Formulas remain KaTeX, tables HTML, and geometric figures SVG. [Evidence](fp2-differentiation-owner-v1-20261206.md).
+
+## 2026-12-06 — 9231 CRV reviewed manuscript
+
+All 39 worked examples and 86 source exercises independently recalculated; all source text, solutions, probability gaps, exterior CDF branches, quantile order and simple multiple inverse branches retained. All 59 source PDF pages visually checked. Derived notation corrections are recorded without changing the owner's source. Formulae/steps are KaTeX, tables HTML and geometry native SVG. 30 Practice + 30 Review partners and ten matching one-page A4 sheets verified. See [review ledger](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.

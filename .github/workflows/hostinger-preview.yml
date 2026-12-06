@@ -55,6 +55,8 @@ jobs:
         run: npx tsx --test tests/admin-overview-model.test.ts tests/task-reports-model.test.ts
       - name: Validate content package schema and complete-answer projections
         run: npx tsx --test tests/content-packages.test.ts tests/content-rational.test.ts tests/content-series.test.ts tests/content-matrices.test.ts tests/content-polar.test.ts tests/content-vectors.test.ts tests/content-induction.test.ts tests/content-stats-crv.test.ts tests/content-stats-inference.test.ts tests/content-stats-chi2.test.ts tests/content-stats-nonparam.test.ts tests/content-stats-pgf.test.ts tests/content-fp2-hyperbolic.test.ts tests/content-fp2-matrices2.test.ts tests/content-fp2-differentiation.test.ts tests/content-fp2-integration.test.ts tests/content-fp2-complex.test.ts tests/content-fp2-ode.test.ts tests/content-mechanics-projectiles.test.ts tests/content-mechanics-equilibrium.test.ts tests/content-mechanics-circular.test.ts tests/content-mechanics-hooke.test.ts tests/content-mechanics-variable.test.ts tests/content-mechanics-momentum.test.ts tests/exact-pi.test.ts tests/question-layout.test.ts tests/course-tree.test.ts tests/course-tree-chapter-revisions.test.ts tests/further-seo.test.ts
+      - name: Check owner-reviewed Further Statistics CRV and bounded approximate constants
+        run: npx tsx --test tests/crv-learning-v1.test.ts tests/approximate-constant-answer.test.ts
       - name: Check owner-reviewed FP2 Differentiation and historical compatibility
         run: npx tsx --test tests/differentiation-learning-v1.test.ts
       - name: Check owner-reviewed FP1 learning editions and exact answers
@@ -74,6 +76,8 @@ jobs:
           python3 scripts/content/verify-fp1-polar.py --report /tmp/arena-c2-polar-maths.json
           python3 scripts/content/verify-fp1-vectors.py --report /tmp/arena-c2-vectors-maths.json
           python3 scripts/content/verify-fp1-induction.py --report /tmp/arena-c3-induction-maths.json
+          python3 scripts/content/prepare-fs-crv-v1.py
+          git diff --exit-code -- content/original/9231-statistics/crv-learning-v1.json content/original/9231-statistics/crv-study-v1.json content/original/9231-statistics/crv-learning-v1-verification.json
           python3 scripts/content/verify-stats-crv.py --report /tmp/arena-c5-crv-maths.json
           python3 scripts/content/verify-stats-inference.py --report /tmp/arena-c5-inference-maths.json
           python3 scripts/content/verify-stats-chi2.py --report /tmp/arena-c5-chi2-maths.json

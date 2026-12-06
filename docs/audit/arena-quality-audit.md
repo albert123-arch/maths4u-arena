@@ -214,3 +214,7 @@ FP2 Differential Equations owner edition implemented locally: twelve full lesson
 ## 2026-12-06 — FP2 Differentiation owner review
 
 Confirmed local gap: FP2 Differentiation still had six teaching lessons. Implemented the complete nine-lesson owner edition, retaining all 29 examples and 85 source checkpoints. Corrected five clipped SVG drawing viewports and matched every A4 illustration to its example. Preserve all 77 authored examination tasks, six existing URLs, the private archive and stored progress. [Evidence](fp2-differentiation-owner-v1-20261206.md).
+
+## 2026-12-06 — FS continuous variables owner edition
+
+Implemented the supplied full 10-lesson edition locally. Confirmed defects fixed: exact nonlinear log keys previously failed, three-significant-figure display 1.3 lacked the final zero, and one integrand needed grouping. All 38 authored exams, historical CDF corrections, private archive and progress retained. See [scope and evidence](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.

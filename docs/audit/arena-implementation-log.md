@@ -345,3 +345,7 @@ Published the five owner editions at package version 1.1.0 after Linux CI and a 
 ## 2026-12-06 — FP2 Differentiation owner review
 
 Local package 1.1.0 over baseline 1.0.1: nine lessons, 29 examples, 85 source forms and 27+27 new teaching tasks. Guarded QA import creates 54, skips 77 authored questions, reversibly retires 48 teaching tasks and updates zero old questions. All 125 old records and 21 protected table hashes verified; replay writes nothing. All 37 selected tests, focused lint, TypeScript and the final Node 22 Webpack build/artifact audit pass. All 85 source forms, 54 API task flows, 18 desktop/mobile lesson runs, 20 served SVG hashes and nine one-page A4 sheets pass; notes also render without JavaScript. Commit: the local implementation commit containing this entry. No push/deploy. [Evidence](fp2-differentiation-owner-v1-20261206.md).
+
+## 2026-12-06 — FS Continuous random variables owner review
+
+Local 1.1.0 over corrected 1.0.2: ten lessons, 39 examples, 96 source forms and 30+30 new training tasks. QA: 60 creates, 38 authored skips, 40 reversible teaching retirements and zero old-task updates; all 78 old records and 21 protected table hashes verified. 58 selected tests, lint, types, Webpack build, 60 API flows, 20 desktop/mobile lesson runs, 46 served SVG hashes and ten one-page A4 outputs pass. Exact log products/ratios and exact constants in explicitly approximate fields are supported without relaxing exact-only fields. No push/deploy. [Full report](fs-crv-owner-v1-20261206.md). Commit: containing local implementation commit.
