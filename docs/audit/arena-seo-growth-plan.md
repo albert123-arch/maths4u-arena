@@ -178,3 +178,7 @@ Integration retains the chapter URL and six original lesson URLs; six additional
 ## 2026-12-06 — FP2 Complex Numbers owner review
 
 Preserve the five historical canonical topic URLs; add five substantively different topics within the existing complex-numbers chapter. All ten descriptions are 118–136 characters. Canonicals and descriptions verified at desktop/mobile widths, and all ten A4 routes remain noindex. The source formula reference is selectable HTML/KaTeX, not a separate thin page. Existing archive restrictions are unchanged. No publication, indexing submission or traffic claim. [Evidence](fp2-complex-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differential Equations owner review
+
+Differential Equations keeps the existing chapter and five canonical topic URLs, adding seven substantive lessons. All twelve descriptions stay within 160 characters. The complete formula reference remains selectable HTML/KaTeX inside the mixed lesson, with stacked mobile tables; it is not a separate thin page. Canonicals and metadata pass at desktop/mobile widths. All twelve A4 routes and private archive surfaces remain noindex; notes also render without JavaScript. No production publication, indexing submission or traffic claim. [Evidence](fp2-ode-owner-v1-20261206.md).

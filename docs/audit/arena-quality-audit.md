@@ -206,3 +206,7 @@ Integration owner edition implemented locally: all 12 lessons and 43 worked exam
 ## 2026-12-06 — FP2 Complex Numbers owner review
 
 Confirmed scope gap: the baseline five-topic teaching edition is shorter than the owner's ten-lesson review. Replace only its short teaching content with the complete manuscript, native geometry, exact checks, Practice/Review and A4; preserve all 59 authored examination tasks and the private archive. Local implementation verified: 45 selected tests, 60 API flows, 20 desktop/mobile lesson runs, ten one-page A4 sheets and unchanged hashes for 21 QA tables. No live-site writes. [Evidence](fp2-complex-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differential Equations owner review
+
+FP2 Differential Equations owner edition implemented locally: twelve full lessons, forty worked examples, 114 source checks, 36+36 fresh tasks and twelve A4 sheets. Confirmed corrections: undefined reciprocal-tangent notation at the supplied pi/2 initial point, two lost product parentheses, three clipped SVG edge strokes and two narrow-screen formula-reference tables. All are fixed and verified. Preserve all 69 authored exams, five existing topic URLs, the private archive and progress. Production-build desktop/mobile, API, print and protected-data checks pass. No push/deploy. [Evidence](fp2-ode-owner-v1-20261206.md).

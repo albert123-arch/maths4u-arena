@@ -29,7 +29,7 @@ type Criterion = { marks: number; code: string; description_html: string; guidan
 export type SourceQuestion = { id: string; family_uid: string; title: string; collection: string; prompt_html: string; hint_html: string; solution_html: string; answer_html: string; marks: number; difficulty: number; variant_index?: number; revisedBank?: boolean; fields: ExactField[]; precisionPolicy?: LessonPrecision; marking_criteria?: Criterion[]; parts?: { label: string; marking_criteria: Criterion[] }[]; provenance?: { type: string; past_paper_reference: unknown } };
 /** Named proof checkpoints do not replace the complete written argument. */
 export function usesWrittenPractice(q: Pick<SourceQuestion,"id"|"collection"|"prompt_html">) {
-  return q.collection === "exam" || q.collection === "mixed" || /sketch|explain|justify/i.test(q.prompt_html) || (q.id.startsWith("M4U-9231-IND-V2-") || q.id.startsWith("M4U-9231-INT-V2-") && /derive|recurrence|by parts/i.test(q.prompt_html) || q.id.startsWith("M4U-9231-CPX-V2-") && /derive|de Moivre|show that|express|using complex|using.*pairing/i.test(q.prompt_html));
+  return q.collection === "exam" || q.collection === "mixed" || /sketch|explain|justify/i.test(q.prompt_html) || (q.id.startsWith("M4U-9231-ODE-V2-") || q.id.startsWith("M4U-9231-IND-V2-") || q.id.startsWith("M4U-9231-INT-V2-") && /derive|recurrence|by parts/i.test(q.prompt_html) || q.id.startsWith("M4U-9231-CPX-V2-") && /derive|de Moivre|show that|express|using complex|using.*pairing/i.test(q.prompt_html));
 }
 
 export function questionCriteria(q: SourceQuestion) { return q.marking_criteria ?? q.parts?.flatMap(p=>p.marking_criteria.map(c=>({...c,code:p.label + " · " + c.code}))) ?? []; }

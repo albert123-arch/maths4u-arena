@@ -224,3 +224,7 @@ FP2 Integration: replace the short teaching edition with the complete owner revi
 ## 2026-12-06 — FP2 Complex Numbers owner review
 
 FP2-CPX-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-9231-fp2/chapters/complex-numbers. Medium learner impact: shorter former teaching pathway, missing owner rational-root/infinite/binomial/mixed lessons and awkward Cartesian complex entry. Complete owner pathway now has ten lessons, 96 source checks and 30+30 fresh tasks, with exact opt-in a+bi input. Old five lesson IDs, 59 authored exams, nine assets, old versions and all progress retained; 40 former teaching tasks retire reversibly. Native exporter ordinal typo corrected. No push/deploy. [Verification](fp2-complex-owner-v1-20261206.md).
+
+## 2026-12-06 — FP2 Differential Equations owner review
+
+FP2-ODE-OWNER-V1 — implemented and verified locally. URL: /courses/maths4u-9231-fp2/chapters/differential-equations. Medium learner impact: shortened former pathway replaced with the complete twelve-lesson owner edition; incorrect intermediate product notation and phone table overflow corrected. Exact equivalent exponential/log answers and full solution controls verified. All 69 authored exams and 21 protected QA table hashes unchanged; 40 old teaching identities retire reversibly. No unresolved confirmed defect remains within this chapter stage. Publication remains outside this local-only task. [Verification](fp2-ode-owner-v1-20261206.md).
