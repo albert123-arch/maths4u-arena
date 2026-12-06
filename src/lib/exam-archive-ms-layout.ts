@@ -10,7 +10,7 @@ const names: Record<Column, string> = { question: "Question", commentary: "Comme
 const columns: Record<string, Column> = {
   question: "question", qu: "question", quno: "question", qnpart: "question", qn: "question",
   commentary: "commentary", solution: "answer", answer: "answer", marks: "marks",
-  partmark: "part-total", partmarks: "part-total", total: "total", guidance: "guidance",
+  partmark: "part-total", partmarks: "part-total", partialmarks: "marks", total: "total", guidance: "guidance",
 };
 const isElement = (node: Node): node is Element => node.type === "tag";
 function element(html: string) { return findAll(() => true, parseDocument(html).children)[0]; }

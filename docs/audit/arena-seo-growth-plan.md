@@ -143,3 +143,8 @@ Preserve the Proof by induction chapter URL and all five existing lesson identit
 ## 2026-12-06 — FP1 Vectors and Induction published
 
 Production spot/sweep evidence for these 18 FP1 lessons: canonical URLs and unique descriptions within 160 characters are present, and all 18 A4 query pages remain noindex. Private archive guest access remains denied. No indexing, traffic or engagement improvement is claimed. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
+
+
+## 2026-12-06 — FP2 Hyperbolic archive, local only
+
+Hyperbolic archive work stays local and restricted. Guest/no-grant/wrong-syllabus/expired/revoked requests remain denied with no-store/noindex headers. No examination content or source PDF enters public indexed material. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.

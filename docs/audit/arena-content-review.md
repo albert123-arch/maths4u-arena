@@ -199,3 +199,8 @@ Separate Polar query during this stage: for r = exp(-theta), 0 <= theta <= pi, t
 ## 2026-12-06 — FP1 Vectors and Induction published
 
 Vectors: ten lessons, 94 source checkpoints and 60 fresh teaching tasks. Induction: eight lessons, 74 source checkpoints and 48 fresh teaching tasks. Live checks confirm correct keys, worked help and all 30 reviewed SVG hashes. The 114 authored examination objects and private archive remain intact. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
+
+
+## 2026-12-06 — FP2 Hyperbolic archive, local only
+
+Reviewed all eight Hyperbolic cards and eight native text MS against complete original pages, including shared /21 and /23 Q7. Thirty-seven exact mathematical checks pass. Five displayed native MS are unchanged; all eight source originals remain stored. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.

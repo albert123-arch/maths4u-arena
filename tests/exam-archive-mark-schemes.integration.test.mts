@@ -61,6 +61,15 @@ test("source-checked MS append atomically without changing answers, sources, nat
     await assert.rejects(importArchiveMarkSchemes(client, pack, roots, "0".repeat(64)), /MS_PLAN_CHANGED/);
     const stale = structuredClone(pack); stale.questions[0].sourceHash = "0".repeat(64);
     await rejected(stale, /MS_SOURCE_CHANGED/);
+    const native = pack.questions.find(q => q.evidence.nativeSourceHtmlHash);
+    if (native) {
+      const changedPin = structuredClone(pack);
+      changedPin.questions.find(q => q.questionId === native.questionId)!.evidence.nativeSourceHtmlHash = "0".repeat(64);
+      await rejected(changedPin, /MS_NATIVE_SOURCE_CHANGED/);
+      const changedPages = structuredClone(pack);
+      changedPages.questions.find(q => q.questionId === native.questionId)!.evidence.sourcePdf.checkedPages = [];
+      await rejected(changedPages, /MS_NATIVE_SOURCE_CHANGED/);
+    }
     const parent = structuredClone(pack); parent.questions[0].expectedSupportHash = "0".repeat(64);
     await rejected(parent, /MS_SUPPORT_CHANGED/);
     const file = structuredClone(pack); file.questions[0].evidence.sourceAssets[0].sha256 = "0".repeat(64);

@@ -189,3 +189,8 @@ The earlier pending-source entry is resolved for local implementation only. [Evi
 ## 2026-12-06 — FP1 Vectors and Induction published
 
 Resolved the medium-impact gap between the locally reviewed owner editions and the live FP1 Vectors/Induction chapters. Both guarded packages are now Published at 1.1.0; repeat plans are ALREADY_APPLIED. No change to unrelated backlog priorities. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
+
+
+## 2026-12-06 — FP2 Hyperbolic archive, local only
+
+Completed local first FP2 archive chapter Hyperbolic functions. Added eight answer/solution revisions and three opt-in, exact-source-pinned native MS corrections; no underlying bank changes. Later production publication requires separate owner approval. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.

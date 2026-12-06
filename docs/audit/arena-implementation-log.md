@@ -297,3 +297,8 @@ Commit subject: Rebuild FP1 Induction from owner v2 with complete proof checkpoi
 ## 2026-12-06 — FP1 Vectors and Induction published
 
 Pushed 9d6bf917 and 55e2db48 to main; Hostinger completed the source deployment at 11:10 Asia/Tashkent. Applied the two guarded 1.1.0 packages: 108 new teaching identities, 114 authored exam objects unchanged, 80 old teaching identities reversibly retired, zero progress resets. All 20 unaffected protected table hashes and all 13 backup StudyCheckEvidence rows match; additional genuine Polar activity is retained. Linux CI and live 36 browser flows pass. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
+
+
+## 2026-12-06 — FP2 Hyperbolic archive, local only
+
+Completed FP2 Hyperbolic archive review: eight cards, 17 answer groups, eight already typed MS rechecked and three separate typography corrections. Added exact native-HTML/PDF/page proof and responsive Partial Marks support. Twenty-four unit tests, two isolated integrations, eight built-app API cases, 24 offline responsive card cases and Node 22 build pass. Bank and progress retained; no push/deploy. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.

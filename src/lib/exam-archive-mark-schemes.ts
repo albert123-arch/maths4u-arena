@@ -18,13 +18,15 @@ const evidence = z.object({
   rowCount: z.number().int().min(1).max(500),
   maximumMarks: z.number().int().min(1).max(100),
   partTotals: z.record(z.string().min(1).max(40), z.number().int().min(1).max(100)),
-  sourceAssets: z.array(assetEvidence).min(1).max(20),
+  sourceAssets: z.array(assetEvidence).max(20),
+  nativeSourceHtmlHash: hash.optional(),
   sourcePdf: fileEvidence.extend({
     localPath: z.string().min(1).max(1000),
     checkedPages: z.array(z.number().int().min(1).max(1000)).max(30),
   }).strict(),
   sourceNotes: z.array(z.string().min(1).max(1500)).max(20),
-}).strict();
+}).strict().refine(value => value.sourceAssets.length > 0 || value.nativeSourceHtmlHash !== undefined,
+  "An MS review requires source assets or an exact native-MS source pin.");
 
 type Element = ReturnType<typeof parseDocument>["children"][number];
 function isTag(node: Element): node is ReturnType<typeof findAll>[number] { return node.type === "tag"; }
@@ -90,6 +92,28 @@ export const archiveMarkSchemePackSchema = z.object({
     "Question identities must be unique."),
 }).strict();
 export type ArchiveMarkSchemePack = z.infer<typeof archiveMarkSchemePackSchema>;
+
+const nativeMS = z.object({
+  format: z.literal("verified-html"), html: z.string().min(1),
+  original: z.object({ "mark-scheme": z.object({ sha256: hash, document: z.string().min(1),
+    pages: z.array(z.number().int().positive()).min(1).max(30) }) }),
+});
+
+/** A native correction must identify both the exact stored HTML and its original PDF/pages. */
+export function nativeMarkSchemeForReview(schemes: unknown, proof: z.infer<typeof evidence>, pdfName: string) {
+  if (!proof.nativeSourceHtmlHash || !Array.isArray(schemes)) return null;
+  for (const item of schemes) {
+    const parsed = nativeMS.safeParse(item);
+    if (!parsed.success) continue;
+    const row = parsed.data, source = row.original["mark-scheme"];
+    if (archiveMarkSchemeHtmlHash(row.html) === proof.nativeSourceHtmlHash
+        && source.sha256 === proof.sourcePdf.sha256 && source.document.toLowerCase() === pdfName.toLowerCase()
+        && source.pages.length === proof.sourcePdf.checkedPages.length
+        && source.pages.every((page, index) => page === proof.sourcePdf.checkedPages[index])) return row.html;
+  }
+  return null;
+}
+
 
 export function archiveMarkSchemeHtmlHash(value: string) {
   return createHash("sha256").update(value, "utf8").digest("hex");

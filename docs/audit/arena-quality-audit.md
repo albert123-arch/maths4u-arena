@@ -171,3 +171,8 @@ Revised owner source received and fully integrated: eight lessons, 24 worked exa
 ## 2026-12-06 — FP1 Vectors and Induction published
 
 Published the reviewed FP1 Vectors and revised Induction editions under the owner’s latest instruction. All 18 lessons and 18 A4 pages pass live desktop/mobile checks; 168 source checks and 108 practice keys pass. No confirmed release defect remains in this scope. [Publication evidence](fp1-vectors-induction-publication-20261206.md). Source commit: 55e2db48 (Vectors: 9d6bf917).
+
+
+## 2026-12-06 — FP2 Hyperbolic archive, local only
+
+Confirmed and fixed locally: incomplete whole-question FP2 Hyperbolic support, three printed-source MS typography defects and the unrecognised Partial Marks heading. Eight cards now have 17 complete answer groups and source-compared native MS. [Evidence](arena-fp2-hyperbolic-functions-20261206.md). Commit subject: Review FP2 Hyperbolic functions and verify native mark schemes.

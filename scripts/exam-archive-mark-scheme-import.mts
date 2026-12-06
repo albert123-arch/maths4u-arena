@@ -5,7 +5,7 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { db } from "../src/lib/prisma";
 import type { Prisma } from "../src/generated/prisma/client";
-import { archiveMarkSchemePackSchema, archiveMarkSchemeHtmlHash, reviewedMarkSchemeTranscription,
+import { archiveMarkSchemePackSchema, archiveMarkSchemeHtmlHash, reviewedMarkSchemeTranscription, nativeMarkSchemeForReview,
   type ArchiveMarkSchemePack } from "../src/lib/exam-archive-mark-schemes";
 import { archiveSupportHash, archiveSupportSourceHash } from "../src/lib/exam-archive-support";
 import { localArchiveSupportClient } from "./exam-archive-support-import.mjs";
@@ -84,14 +84,16 @@ export async function importArchiveMarkSchemes(client: Client, input: unknown, r
         const name = paper.syllabus + "_" + session + String(paper.year).slice(-2) + "_ms_" + paper.paperCode + ".pdf";
         return !!session && pdfNames.get(row.questionId) === name;
       })) throw new Error("MS_PAPER_MISMATCH");
+      const native = nativeMarkSchemeForReview(source.markSchemes, row.evidence, pdfNames.get(row.questionId)!);
+      if (row.evidence.nativeSourceHtmlHash !== undefined && !native) throw new Error("MS_NATIVE_SOURCE_CHANGED");
       const previousReview = previous.review && typeof previous.review === "object" && !Array.isArray(previous.review) ? previous.review : {};
       checkArchiveDiagramReferences([row.markSchemeHtml], source.images, previousReview.diagrams);
       const proof = reviewedMarkSchemeTranscription(previous);
       const entryHash = archiveSupportHash(row);
       if (proof?.batch === pack.key && proof.entryHash === entryHash) { existing++; continue; }
       if (previous.contentHash !== row.expectedSupportHash) throw new Error("MS_SUPPORT_CHANGED");
-      // Adding MS cannot replace an already typed MS through this workflow.
-      if (previous.markSchemeHtml && !proof) throw new Error("MS_ALREADY_TYPED");
+      // Native corrections require the stored HTML/PDF/page proof above; ordinary imports still cannot replace typed MS.
+      if (previous.markSchemeHtml && !proof && (!native || previous.markSchemeHtml !== native)) throw new Error("MS_ALREADY_TYPED");
       if (!previous.answerHtml || !previous.solutionHtml) throw new Error("MS_SUPPORT_REVIEW_REQUIRED");
       const transcription = {
         format: "verified-ms-transcription-v1", batch: pack.key, entryHash,
