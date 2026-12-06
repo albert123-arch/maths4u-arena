@@ -57,7 +57,7 @@ test('only the approved notation correction retains prior Normal checks and gues
  const topic=packageTopic(p.lessons[0].id)!;assert.deepEqual(topic.compatibleVersions,['1.0.0']);
  const q=p.questions.find(q=>q.collection==='short')!;
  const events=[{eventKey:'old-normal',uid:q.id,answers:{sd:'4',z:'1',probability:'.1587'},helpUsed:false,at:1000,result:{eventKey:'old-normal',uid:q.id,family:q.family_uid,correct:true,helpUsed:false,at:1000}}];
- const raw=JSON.stringify({version:'1.0.0',events}),restored=readSquareDevice(raw,topic);assert.deepEqual(restored.events,events);assert.equal(restored.version,'1.0.1');assert.equal(JSON.parse(raw).version,'1.0.0');
+ const raw=JSON.stringify({version:'1.0.0',events}),restored=readSquareDevice(raw,topic);assert.deepEqual(restored.events,events.map(event=>({...event,contentVersion:'1.0.0'})));assert.deepEqual(readSquareDevice(JSON.stringify(restored),topic),restored);assert.equal(restored.version,'1.0.1');assert.equal(JSON.parse(raw).version,'1.0.0');
  for(const change of [(c:typeof p)=>{c.questions[0].fields[0].expected='999';},(c:typeof p)=>{c.questions[0].prompt_html+='<p>A different question.</p>';},(c:typeof p)=>{c.version='1.0.2';}]){const c=structuredClone(p);change(c);assert.deepEqual(notationProgressPolicy(c),[]);}
  assert(p.lessons[1].examples[3].solution.includes(String.raw`\mu+\sigma z_a`));
 });

@@ -295,6 +295,19 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
   }
 }
+/** Resolve guest evidence through exact editions or a fingerprint-approved notation-only predecessor.
+ * The original evidence version is retained; public lesson routing stays exact. */
+export function packageProgressTopic(key:string, contentVersion:string) {
+  const exact=packageTopic(key,contentVersion);
+  if(exact)return {topic:exact,contentVersion};
+  const latest=packageTopic(key);
+  if(!latest?.packageKey)return;
+  for(const pack of contentPackageVersions(latest.packageKey)) {
+    if(!notationProgressPolicy(pack).some(revision=>revision.fromVersion===contentVersion))continue;
+    const topic=packageTopic(key,pack.version);
+    if(topic)return {topic,contentVersion};
+  }
+}
 export function packageQuestions(key:string, version?: string) {
   const t=packageTopic(key,version);if(!t)return undefined;
   const p=contentPackage(t.packageKey!,t.version),l=p.lessons.find(l=>l.id===key)!;

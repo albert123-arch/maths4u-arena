@@ -28,7 +28,8 @@ test("compatible guest checks keep chronology, mastery and ownership markers wit
   const original = JSON.stringify({ version: "1.0.0", events });
   const result = readSquareDevice(original, topic);
   assert.equal(result.version, "1.0.1");
-  assert.deepEqual(result.events, events);
+  assert.deepEqual(result.events, events.map(event => ({ ...event, contentVersion: "1.0.0" })));
+  assert.deepEqual(readSquareDevice(JSON.stringify(result), topic), result);
   assert.deepEqual(squareSnapshot(result.events.map(e => e.result)), squareSnapshot(events.map(e => e.result)));
   assert.equal(JSON.parse(original).version, "1.0.0");
   assert.throws(() => readSquareDevice(original, { version: "1.0.1" }), /not been replaced/);

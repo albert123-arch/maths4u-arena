@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {contentPackage,contentPackageVersions,packageTopic,questionPackageVersion} from '../src/lib/content-package-content';
+import {contentPackage,contentPackageVersions,packageTopic,packageProgressTopic,questionPackageVersion} from '../src/lib/content-package-content';
 import {gradeSquare} from '../src/lib/square-content';import {renderContent} from '../src/lib/content';
 import correction from '../content/original/9231-fp1/rational-domains-v1.1.1.json';
 import {publishedPackage} from '../src/lib/public-learning-topic';import {packageFingerprint,packageTask,matchesPackageMember} from '../src/lib/content-packages';
@@ -32,4 +32,22 @@ test('retired historical imports must still match an exact approved task and ver
  assert(!matchesPackageMember({...record,task:{versions:[{id:'unapproved-version'}]}},members));
  assert(!matchesPackageMember({...record,legacyId:'unknown-uid'},members));
  assert(!matchesPackageMember({...record,task:{versions:[]}},members));
+});
+
+
+test('guest evidence resolves approved notation-only predecessors without relabelling or opening public versions',()=>{
+ for(const id of ['orig_9709_p3_de_separation','fp1_rational_asymptotes']) {
+  assert.equal(packageTopic(id,'1.0.0'),undefined,'public version lookup stays strict');
+  const source=packageProgressTopic(id,'1.0.0');assert(source);
+  assert.equal(source.contentVersion,'1.0.0');assert.equal(source.topic.version,'1.0.1');
+  assert.equal(packageProgressTopic(id,'0.0.0'),undefined);
+ }
+ const source=packageProgressTopic('fp1_rational_asymptotes','1.1.0')!;
+ assert.equal(source.topic.version,'1.1.0');assert.equal(source.contentVersion,'1.1.0');
+ assert.equal(packageProgressTopic('not-a-lesson','1.0.0'),undefined);
+ assert.equal(packageProgressTopic('fp1_rational_introduction','1.0.0'),undefined,'a newly introduced lesson has no old guest version');
+ const event={uid:'stored',answers:{x:'1'},result:{uid:'stored',family:'family',correct:true,helpUsed:false,at:10}};
+ const device=readSquareDevice(JSON.stringify({version:'1.0.0',events:[event]}),{version:'1.0.1',compatibleVersions:['1.0.0']});
+ assert.equal(device.events[0].contentVersion,'1.0.0');
+ assert.deepEqual(readSquareDevice(JSON.stringify(device),{version:'1.0.1',compatibleVersions:['1.0.0']}),device);
 });

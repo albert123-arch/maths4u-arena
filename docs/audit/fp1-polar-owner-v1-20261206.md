@@ -75,3 +75,20 @@ Fresh pre-patch backup: arena-before-fp1-rational-domains-20261206.sql.gz, 44,86
 The final native in-app browser sweep passed all 37 lessons at both 1280 and 375 px (74 flows). Each flow checked one source checkpoint, worked help, one primary Practice task, a distinct fresh variant and Review. All 206 lesson-image occurrences loaded at each width; no KaTeX errors, duplicate IDs, dangling aria-controls or horizontal page overflow were found. The browser was verified to be a guest, and the final console-error log was empty. A4 printing was already verified locally for all 37 one-page revision sheets. No maths4u.sbs changes were made.
 
 CI follow-up: the historical Statistics guest-progress test still expected an old 1.0.0 event to be relabelled 1.0.1. Update that expectation to preserve the actual stored version, and verify both repeated migration and an explicitly stored old event. This follows the reviewed multi-edition import implementation; it changes no runtime code, question content, descriptors, IDs or production records.
+
+
+## 2026-12-06 — Original guest-version imports
+
+Confirmed preservation defect: the multi-edition importer accepted complete saved editions, but could not resolve an older notation-only version that had an approved receipt and no separate runtime catalogue. Preserve the stored version for all compatible guest records, including notation-only editions. Resolve grading through either the exact immutable edition or an explicitly approved notation predecessor; map the original task version only through the existing receipt/fingerprint/task-ID/source-UID aliases. Public version lookup stays exact. Missing receipts and unknown versions are denied.
+
+The importer retains the original content version, task version, result and chronology, rather than relabelling the event or regrading an old Rational domain with the new key. Repeated imports are idempotent. Current answers, course URLs, question identities, authored exams, archive access and task contents are unchanged.
+
+Verification: 54 owner-edition and progress regressions pass, including newly introduced lessons with no historical evidence, approved notation-only sources, unknown versions, repeated storage migration and ownership markers. On the guarded loopback QA schema, an FP2 1.0.0 result and a Rational 1.1.0 result both import against their original task version and timestamp, repeat without duplicates, and reject an unknown source version. Both fixtures remove only their own temporary learner/checks and restore all 21 protected table hashes. Reports: .local/fp1-polar-learning-v1/legacy-guest-preservation.json and historical-domain-import.json.
+
+The complete Linux release run for 0e4ae90d is SUCCESS (47584088581); its Hostinger build 01a24898-f92d-71ba-a563-d4b439682f0e completed at 04:49 Asia/Tashkent. All 37 public lesson and A4 HTTP checks, 127 SVGs, eight corrected domain checks, 24 help responses and the guest archive denial pass. This follow-up changes only the historical progress adapter and its regression expectations; it requires no content re-import or production data migration.
+
+
+Final guest-reader regression gate: all 54 owner-edition/progress tests plus all 17 0606-bank and S1-Normal reader tests pass (71 total). Historical storage remains unmodified, returned events retain their original version and ownership markers, and a second read is idempotent. TypeScript and focused ESLint pass. Production compilation succeeds; the same compiled output is packaged with the installed npm CLI because the first manual build invocation lacked npm_execpath. No source rebuild or dependency-version change is needed for that packaging invocation.
+
+
+Final artifact gate: the Node 22 production compilation/TypeScript build and packaging completed successfully. The artifact audit checked 33,447 files and found no local environment files, test fixtures or detected credentials. Commit subject: Preserve approved notation-era guest imports across FP1 releases. No content or database re-import is required.

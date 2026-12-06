@@ -124,3 +124,8 @@ Local verification: 35 focused regression tests pass. Semantic validation checks
 ## 2026-12-06 — FP1 live public rendering verification
 
 All 37 published lesson flows retain their canonical URLs. Formula rendering, images, IDs, ARIA targets and layouts were checked at 1280/375 px. Revision endpoints remain noindex in local HTTP tests. No analytics improvement is claimed; maths4u.sbs is unchanged. See [publication evidence](fp1-polar-owner-v1-20261206.md).
+
+
+### 2026-12-06 — Legacy guest-import preservation
+
+The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).

@@ -156,3 +156,8 @@ Local verification: 35 focused regression tests pass. Semantic validation checks
 ## 2026-12-06 — FP1 publication gate completed
 
 DONE: publish owner-reviewed chapters 2-5; correct eight Rational practice domains; retain original IDs, authored exams, private archive and progress. DONE: 37 lessons at 1280/375 px. CI follow-up replaces the obsolete historical-progress assertion; no runtime changes. See [publication evidence](fp1-polar-owner-v1-20261206.md).
+
+
+### 2026-12-06 — Legacy guest-import preservation
+
+The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).

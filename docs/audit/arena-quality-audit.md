@@ -152,3 +152,8 @@ Local verification: 35 focused regression tests pass. Semantic validation checks
 ## 2026-12-06 — FP1 owner editions published and verified
 
 All four reviewed editions are published: Rational 1.1.1; Summation, Matrices and Polar 1.1.0. Confirmed eight-pole-domain erratum corrected in immutable versions. All 74 native live desktop/mobile flows pass; all 21 protected row counts remain unchanged. See [publication evidence](fp1-polar-owner-v1-20261206.md).
+
+
+### 2026-12-06 — Legacy guest-import preservation
+
+The approved notation-only predecessor now resolves for guest imports while retaining the original version, task ID, date and result. Unknown versions or missing receipt aliases remain denied; public URLs and content are unchanged. Fifty-four focused regressions and two real loopback import fixtures pass, with all 21 protected hashes restored. Full predecessor CI 47584088581 is successful. See [verification](fp1-polar-owner-v1-20261206.md).

@@ -258,3 +258,20 @@ Erratum final local gate: all 74 desktop/mobile flows pass with current Rational
 ## 2026-12-06 — FP1 owner-edition publication verified
 
 Hostinger d5150ff0 completed at 04:24 Asia/Tashkent; Rational 1.1.1 imported as 0 new identities, 8 new versions and 107 skips, then ALREADY_APPLIED with 115 skips. The other three editions remain Published. All 74 native live flows pass; 206 lesson-image occurrences load per width, console errors zero. The 21 protected production table counts remain identical after guest testing. The historical guest-version regression now preserves 1.0.0 and checks repeated migration; 65 release regressions and 6 consent checks pass locally (one test intentionally skipped). See [publication evidence](fp1-polar-owner-v1-20261206.md).
+
+
+## 2026-12-06 — Original guest-version imports
+
+Confirmed preservation defect: the multi-edition importer accepted complete saved editions, but could not resolve an older notation-only version that had an approved receipt and no separate runtime catalogue. Preserve the stored version for all compatible guest records, including notation-only editions. Resolve grading through either the exact immutable edition or an explicitly approved notation predecessor; map the original task version only through the existing receipt/fingerprint/task-ID/source-UID aliases. Public version lookup stays exact. Missing receipts and unknown versions are denied.
+
+The importer retains the original content version, task version, result and chronology, rather than relabelling the event or regrading an old Rational domain with the new key. Repeated imports are idempotent. Current answers, course URLs, question identities, authored exams, archive access and task contents are unchanged.
+
+Verification: 54 owner-edition and progress regressions pass, including newly introduced lessons with no historical evidence, approved notation-only sources, unknown versions, repeated storage migration and ownership markers. On the guarded loopback QA schema, an FP2 1.0.0 result and a Rational 1.1.0 result both import against their original task version and timestamp, repeat without duplicates, and reject an unknown source version. Both fixtures remove only their own temporary learner/checks and restore all 21 protected table hashes. Reports: .local/fp1-polar-learning-v1/legacy-guest-preservation.json and historical-domain-import.json.
+
+The complete Linux release run for 0e4ae90d is SUCCESS (47584088581); its Hostinger build 01a24898-f92d-71ba-a563-d4b439682f0e completed at 04:49 Asia/Tashkent. All 37 public lesson and A4 HTTP checks, 127 SVGs, eight corrected domain checks, 24 help responses and the guest archive denial pass. This follow-up changes only the historical progress adapter and its regression expectations; it requires no content re-import or production data migration.
+
+
+Final guest-reader regression gate: all 54 owner-edition/progress tests plus all 17 0606-bank and S1-Normal reader tests pass (71 total). Historical storage remains unmodified, returned events retain their original version and ownership markers, and a second read is idempotent. TypeScript and focused ESLint pass. Production compilation succeeds; the same compiled output is packaged with the installed npm CLI because the first manual build invocation lacked npm_execpath. No source rebuild or dependency-version change is needed for that packaging invocation.
+
+
+Final artifact gate: the Node 22 production compilation/TypeScript build and packaging completed successfully. The artifact audit checked 33,447 files and found no local environment files, test fixtures or detected credentials. Commit subject: Preserve approved notation-era guest imports across FP1 releases. No content or database re-import is required.
