@@ -209,3 +209,8 @@ Cold-start correction and ready FP2 Hyperbolic support: published and verified. 
 ## 2026-12-06 — FP2 Hyperbolic owner v2
 
 FP2-HYP-OWNER-V2 — implemented locally. All requested source exercises, native SVG, exact equivalent logs, review and A4 verified. No deployment pending within this local-only task.
+
+
+## 2026-12-06 — FP2 Matrices 2 owner v2
+
+FP2-MAT2-OWNER-V2 — implemented locally. Preserve baseline 1.0.2 (historical filename v1.0.1), seven old lesson IDs, 70 authored exams and all progress. Only 56 former teaching tasks retired reversibly. No push/deploy.

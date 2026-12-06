@@ -317,3 +317,8 @@ Published d8beb4a1 and 61728628; Hostinger confirms current successful release, 
 ## 2026-12-06 — FP2 Hyperbolic owner v2
 
 FP2 Hyperbolic v2 local stage completed: 31 focused tests, 48 API task checks, 16 desktop/mobile lesson runs and eight one-page A4 outputs. QA replay writes nothing; 21 protected table hashes unchanged. No push/deploy. Details: fp2-hyperbolic-owner-v2-20261206.md.
+
+
+## 2026-12-06 — FP2 Matrices 2 owner v2
+
+FP2 Matrices 2 v2 local stage: 51 focused tests including sibling/historical regressions, 60 API task checks, 20 desktop/mobile lesson runs and ten one-page A4 outputs. QA replay writes nothing; 21 protected table hashes and all old task versions unchanged. No push/deploy. Details: fp2-matrices2-owner-v2-20261206.md.

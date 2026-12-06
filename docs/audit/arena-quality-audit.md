@@ -191,3 +191,8 @@ Published source d8beb4a1 plus availability fix 61728628. Hostinger Completed / 
 ## 2026-12-06 — FP2 Hyperbolic owner v2
 
 Confirmed local update: owner FP2 Hyperbolic v2, eight complete lessons and functioning separate self-study help. 76 source checks and 48 new-data tasks verified; all 50 authored exams preserved.
+
+
+## 2026-12-06 — FP2 Matrices 2 owner v2
+
+Confirmed local update: complete owner FP2 Matrices 2 v2. Ten lessons, 40 worked examples, 107 source checks and 60 fresh practice/variant tasks. Two-dimensional eigendirections accept every nonzero multiple. All 70 existing authored exams remain unchanged.

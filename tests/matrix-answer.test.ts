@@ -20,3 +20,11 @@ test("a nonzero null-product question accepts any valid witness, not just the su
  assert(!checkExact(f,"0,0;0,0"));assert(!checkExact(f,"1,0;0,1"));
  assert(contentPackages.length>20,"existing package descriptors still validate");
 });
+
+test("two- and three-dimensional vector tuples paste as full columns and reject incomplete tuples",()=>{
+ assert.deepEqual(matrixCells("(3,-3)",2,1),[["3"],["-3"]]);
+ assert.equal(matrixText(matrixCells("(-2,-2)",2,1)),"-2;-2");
+ assert.deepEqual(matrixCells("(1,2,3)",3,1),[["1"],["2"],["3"]]);
+ assert.throws(()=>matrixCells("(1,2,3)",2,1));
+ assert.throws(()=>matrixCells("(1,)",2,1));
+});

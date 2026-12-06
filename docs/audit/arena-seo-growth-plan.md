@@ -163,3 +163,8 @@ Availability release live: all 140 public chapter pages and 14 representative le
 ## 2026-12-06 — FP2 Hyperbolic owner v2
 
 FP2 Hyperbolic owner v2: original course/chapter URLs and six topic URLs retained; two new substantive topics, descriptions <=160 characters. Application/notes stay version pinned until package publication. No analytics or live indexing claims.
+
+
+## 2026-12-06 — FP2 Matrices 2 owner v2
+
+FP2 Matrices 2: existing course/chapter and seven topic URLs retained; three substantive topics added. Descriptions stay within 160 characters. No thin duplicated landing pages or query-state indexing added. No production analytics/indexing claims.

@@ -648,7 +648,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
       return !zero(normal)&&!zero(cross(b,c))&&!dot(normal,delta).size&&!dot(normal,b).size&&!dot(normal,c).size;
     }
     if(field.vectorMode) {
-      if(field.rows!==3||field.columns!==1||field.variables?.length)return fail();
+      if(![2,3].includes(field.rows)||field.columns!==1||field.variables?.length)return fail();
       const actual=cells.map(row=>poly(row[0])),reference=expected.map(row=>poly(row[0]));
       if(!actual.some(v=>v.size)||!reference.some(v=>v.size))return false;
       if(!actual.every((value,i)=>reference.every((ref,j)=>same(pmul(value,ref),pmul(actual[j],reference[i])))))return false;

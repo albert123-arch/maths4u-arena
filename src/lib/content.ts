@@ -141,6 +141,13 @@ export function renderContent(raw: string, anonymousImages = false) {
     allowedSchemes: [], allowProtocolRelative: false,
     transformTags: {
       img: (tagName, attribs) => {
+        if (/^\/assets\/study\/9231\/fp2-(?:hyperbolic|matrices2)-v2\//.test(attribs.src ?? "")) {
+          const width = Number(attribs.width), height = Number(attribs.height);
+          if (width > 0 && width < 400 && height > 0) {
+            const readableWidth = Math.min(400, Math.floor(600 * width / height));
+            if (readableWidth > width) attribs = {...attribs, width: String(readableWidth), height: String(Math.round(height * readableWidth / width))};
+          }
+        }
         // Imported descriptions may contain the paper reference. Omit them in live assessments.
         if (anonymousImages) return { tagName, attribs: { ...attribs, alt: "" } };
         if (!attribs.alt?.includes(prefix)) return { tagName, attribs };
@@ -213,7 +220,12 @@ export function publicVersion(v: Version, lang: string, solutions = false, revea
       const pt = localized(p.texts, lang);
       const plainAnswer = p.kind === "NUMERIC" ? String(p.numericAnswer) : p.acceptedAnswers.map(a => a.value).join(" / ");
       const answer = pt.answer || plainAnswer.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-      return { id: p.id, kind: p.kind, maxPoints: p.maxPoints, prompt: render(pt.prompt),
+      // This reviewed teaching family stores the full marking labels privately.
+      // Its assignment input must not disclose an as-yet unknown eigenvalue.
+      const prompt = v.sourceUid?.startsWith("M4U-9231-MAT2-V2-")
+        ? pt.prompt.replace(/^<p>Non-zero eigenvector for eigenvalue [-+()0-9/.*a-z ]+<\/p>$/, "<p>Non-zero corresponding eigenvector, paired with the preceding eigenvalue</p>")
+        : pt.prompt;
+      return { id: p.id, kind: p.kind, maxPoints: p.maxPoints, prompt: render(prompt),
         ...(p.kind === "NUMERIC" && isPure1ShortUid(v.sourceUid) ? {answerFormat:"number-or-fraction" as const} : {}),
         ...(show("answer") ? { answer: render(answer) } : {}), ...(show("markScheme") ? { rubric: render(pt.rubric) } : {}),
         ...(show("markScheme") ? {markScheme:render(pt.markScheme ?? ""),markSchemeText:render(pt.markSchemeText ?? ""),markSchemeSource:anonymousTitle === undefined ? pt.markSchemeSource : undefined,markSchemeStatus:internalEditorial ? pt.markSchemeStatus : undefined} : {}),

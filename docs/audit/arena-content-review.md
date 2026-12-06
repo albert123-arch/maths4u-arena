@@ -219,3 +219,8 @@ Eight reviewed FP2 Hyperbolic cards are published as 11 additive revisions; exac
 ## 2026-12-06 — FP2 Hyperbolic owner v2
 
 FP2 Hyperbolic owner v2: 29 examples, 16 Your turn, 52 independent questions and eight Stop and Think. Symbolic identity/root/branch checks plus full UI/API grading checks. Source PDF and ZIP agree; no confirmed mathematical source erratum.
+
+
+## 2026-12-06 — FP2 Matrices 2 owner v2
+
+FP2 Matrices 2: MD/ZIP bytes agree and 41-page PDF reviewed. All 40 examples and 107 source exercises retained; complete solutions checked with independent symbolic system/eigenvector/power/inverse calculations. Twelve native geometry panels; calculation diagrams are KaTeX/HTML. No confirmed source mathematical erratum.

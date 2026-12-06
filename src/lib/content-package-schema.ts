@@ -8,7 +8,7 @@ const field = z.object({ key: z.string().regex(/^[a-zA-Z0-9_-]{1,50}$/), label: 
   if(f.constant&&(f.type!=="number"||typeof f.expected!=="string"||f.variables?.length||f.form))c.addIssue({code:"custom",message:"Exact constants require one exact scalar field"});
   if(f.dimension!==undefined&&f.type!=="pairs")c.addIssue({code:"custom",message:"A coordinate dimension requires a point field"});
   if(f.geometry&&(f.type!=="matrix"||f.rows!==3||f.columns!==(f.geometry==="line"?2:3)||f.variables?.length||f.vectorMode||f.left_zero!==undefined))c.addIssue({code:"custom",message:"An affine line or plane requires constant position/direction columns"});
-  if(f.vectorMode&&(f.type!=="matrix"||f.rows!==3||f.columns!==1||f.variables?.length||f.left_zero!==undefined))c.addIssue({code:"custom",message:"Vector equivalence requires an exact constant 3 by 1 column"});
+  if(f.vectorMode&&(f.type!=="matrix"||![2,3].includes(f.rows??0)||f.columns!==1||f.variables?.length||f.left_zero!==undefined))c.addIssue({code:"custom",message:"Vector equivalence requires an exact constant 2 or 3 by 1 column"});
   if(f.type==="matrix") {
     if(typeof f.expected!=="string"||!f.rows||!f.columns||(f.variables?.length??0)>1||f.form)c.addIssue({code:"custom",message:"Matrix fields need an ordered shape and at most one symbolic variable"});
     if(f.left_zero!==undefined&&(f.rows!==2||f.columns!==2||f.variables?.length))c.addIssue({code:"custom",message:"A null-product witness must be a constant 2 by 2 matrix"});

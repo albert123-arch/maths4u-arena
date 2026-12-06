@@ -48,7 +48,8 @@ import previous9231Fp1Induction from "../../content/original/9231-fp1/induction-
 import rawStudy9231Fp1Induction from "../../content/original/9231-fp1/induction-study-v2.json";
 import previous9231Fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-study.json";
 import study9231Fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-study-v2.json";
-import study9231Fp2Matrices2 from "../../content/original/9231-fp2/matrices2-study.json";
+import previous9231Fp2Matrices2 from "../../content/original/9231-fp2/matrices2-study.json";
+import study9231Fp2Matrices2 from "../../content/original/9231-fp2/matrices2-study-v2.json";
 import study9231Fp2Differentiation from "../../content/original/9231-fp2/differentiation-study.json";
 import study9231Fp2Integration from "../../content/original/9231-fp2/integration-study.json";
 import study9231Fp2Complex from "../../content/original/9231-fp2/complex-study.json";
@@ -126,7 +127,7 @@ import igcseFourOperations from "../../content/original/0580/four-operations-stu
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-study.json";
 import igcseOrdering from "../../content/original/0580/ordering-study.json";
 import { z } from "zod";
-import { renderContent } from "./content";
+import { displayBankFieldLabel, renderContent } from "./content";
 import { monicEquationFeedback, checkExact, checkExactInverseAngle, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isRoundedNumberAnswer, AnswerVariableError, type ExactField, type InverseAngle } from "./exact-answer";
 import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
@@ -266,6 +267,7 @@ function lessonById(id: string, version?: string) {
   if (version === "1.0.0" && Object.hasOwn(study9231Fp1Vectors, id)) return (previous9231Fp1Vectors as Record<string, AuthoredLesson>)[id];
   if (version && /^1\.0\.[34]$/.test(version) && Object.hasOwn(study9231Fp1Induction, id)) return (previous9231Fp1Induction as Record<string, AuthoredLesson>)[id];
   if (version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231Fp2Hyperbolic, id)) return (previous9231Fp2Hyperbolic as Record<string, AuthoredLesson>)[id];
+  if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp2Matrices2, id)) return (previous9231Fp2Matrices2 as Record<string, AuthoredLesson>)[id];
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
@@ -314,9 +316,10 @@ function displayStudyOptions(options: Record<string, string>, shift: number) {
 function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, optionShift = 0): { kind: "check" } & StudyCheck {
   const fields = authoredFields(check).map(field => {
     const { key, label, type, variables, dimension, rows, columns, vectorMode, geometry, options, inverseAngle } = field;
+    const publicLabel = displayBankFieldLabel(label, key);
     return {
-      key, label, type, variables, dimension, ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
-      ...(/[\\$]/.test(label) && { labelHtml: renderContent(label) }),
+      key, label: publicLabel, type, variables, dimension, ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
+      ...(/[\\$]/.test(publicLabel) && { labelHtml: renderContent(publicLabel) }),
       ...(options && { options: displayStudyOptions(options, optionShift) }),
       ...(inverseAngle && { inverseAngle: true }),
       ...lessonAnswerPrecision(policy, check.id, field, check.prompt),
@@ -330,7 +333,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -464,7 +467,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);
