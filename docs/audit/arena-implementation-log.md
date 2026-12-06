@@ -336,3 +336,8 @@ Local edition 1.1.0 over baseline 1.0.1: ten full lessons, 38 worked examples, 9
 ## 2026-12-06 — FP2 Differential Equations owner review
 
 Local edition 1.1.0 over baseline 1.0.1: twelve full lessons, forty examples, 114 source checkpoints, 36 Practice families and 36 fresh Review variants. QA creates 72 tasks, skips all 69 authored exams, retires 40 teaching tasks reversibly and performs zero old-task updates. Replay writes nothing; historical versions/mappings and 21 protected table hashes remain unchanged. Fifty-nine distinct selected tests, focused lint, Node 22 production build/artifact audit, 72 API flows, 24 desktop/mobile lesson runs and twelve one-page A4 outputs pass. Corrected source product notation and padded three SVG viewports; final mobile reference tables retain every case without horizontal clipping. Commit: local implementation commit containing this entry. No push/deploy. [Full report](fp2-ode-owner-v1-20261206.md).
+
+
+## 6 December 2026 — FP2 publication and mobile table follow-up
+
+Published the five owner editions at package version 1.1.0 after Linux CI and a fresh Arena backup. Reproduced and corrected the Hyperbolic comparison-table cell spacing at 375 px without reducing formula or text size; 1280 px presentation remains unchanged. Scope, exact dry-run counts and verification limits: fp2-owner-release-20261206.md. Private release evidence remains under .local/fp2-owner-release-20261206.
