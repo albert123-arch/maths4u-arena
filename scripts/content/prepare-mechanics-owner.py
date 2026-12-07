@@ -80,7 +80,7 @@ def lesson(chapter,n,old_study):
  stop=check('stop',stop_match[1],data['stop'],'Use the signed model and the stated event.',stop_match[2],'Stop and Think')
  turns=[]
  for m in re.finditer(r'\*\*Your Turn (\d+)\.\*\* (.+)',raw):
-  i=int(m[1])-1;prompt=m[2].split('**Answer:**')[0].split('**Hint:**')[0].strip();solution=data['yt_solutions'][i]if 'yt_solutions'in data else m[2].split('**Answer:**')[1].strip();hint=m[2].split('**Hint:**')[1].split('**Answer:**')[0].strip()if'**Hint:**'in m[2]else data.get('method','Choose axes, draw the model and apply the relevant equation.');turns.append(check('your-turn-'+str(i+1),prompt,data['yt'][i],hint,solution,'Your turn '+str(i+1)))
+  i=int(m[1])-1;prompt=m[2].split('**Answer:**')[0].split('**Hint:**')[0].strip();solution=data['yt_solutions'][i]if 'yt_solutions'in data else m[2].split('**Answer:**')[1].strip();hint=m[2].split('**Hint:**')[1].split('**Answer:**')[0].strip()if'**Hint:**'in m[2]else data.get('method','Choose axes, draw the model and apply the relevant equation.');hint=data.get('yt_hints',[hint,hint])[i];turns.append(check('your-turn-'+str(i+1),prompt,data['yt'][i],hint,solution,'Your turn '+str(i+1)))
  assert len(turns)==2
  main=raw[:stop_match.start()];tokens=list(re.finditer(r'^## ([^\n]+)\n',main,re.M));blocks=[];examples=[]
  for i,t in enumerate(tokens):
@@ -101,7 +101,7 @@ def lesson(chapter,n,old_study):
  if data.get('explorer'):sections[0]['blocks'].insert(-1,dict(kind='mechanics',id=f'fm-{chapter}-v1-l{n:02d}-explorer',chapter=chapter,exploration=data['explorer']))
  for extra in data.get('extra_explorers',[]):sections[1]['blocks'].insert(0,dict(kind='mechanics',id=f'fm-{chapter}-v1-l{n:02d}-'+extra,chapter=chapter,exploration=extra))
  revision=dict(body=convert(data['revision'])+next(iter(images.values()),''),checks=convert(data['revision_check']),examTip=convert(tip))
- study=dict(updatedOn='2026-12-08',description=(title+' with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.')[:160],sections=sections,glossary=[dict(term=k,definition=convert(v))for k,v in data['glossary']],examples=examples,revision=revision,previousChecks=[b for sec in old.get('sections',[])for b in sec['blocks']if b['kind']=='check']+old.get('extraPractice',[]))
+ study=dict(updatedOn='2026-12-07',description=(title+' with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.')[:160],sections=sections,glossary=[dict(term=k,definition=convert(v))for k,v in data['glossary']],examples=examples,revision=revision,previousChecks=[b for sec in old.get('sections',[])for b in sec['blocks']if b['kind']=='check']+old.get('extraPractice',[]))
  packaged=dict(key=key,id=ident,title=title,summary=goal,objective=goal,before=convert(before),ideas=''.join(b['html']for b in blocks if 'html'in b),method=convert(data.get('method','Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.')),mistakes=[mistake,'Check the sign convention and units.','Reject a root outside the physical model.'],examples=[dict(title=e['title'],question=e['question'],solution=''.join(e['solution']),verification=f'fm-{chapter}-v1-l{n:02d}-example-{j+1}')for j,e in enumerate(examples[:4])])
  return study,packaged,ledger,images
 

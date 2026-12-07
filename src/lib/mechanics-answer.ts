@@ -33,7 +33,9 @@ function rounded(target:number,raw:string,precision:"3sf"|"1dp"){
  if(places>15)return false;const power=precision==="1dp"?-places:Math.floor(Math.log10(magnitude))-places+1;
  const coefficient=magnitude/10**power;const answer=Number(`${Math.sign(target)*Math.floor(coefficient+.5+coefficient*Number.EPSILON)}e${power}`);
  // A trailing zero is optional (45 and 45.0 denote the same degree angle).
- const minimum=precision==="1dp"?Number((Math.round((target+Number.EPSILON)*10)/10).toFixed(1)):Number(target.toPrecision(3));
+ const minimumPower=precision==="1dp"?-1:Math.floor(Math.log10(magnitude))-2;
+ const minimumCoefficient=magnitude/10**minimumPower;
+ const minimum=Number(`${Math.sign(target)*Math.floor(minimumCoefficient+.5+minimumCoefficient*Number.EPSILON)}e${minimumPower}`);
  return close(value,answer)||close(value,minimum);
 }
 /** Convert bounded rational syntax to a numerator and denominator; compare exact

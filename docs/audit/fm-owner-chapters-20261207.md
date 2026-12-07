@@ -62,4 +62,11 @@ Keep the preceding source/study editions and immutable versions available. Rehea
 
 - Equilibrium lesson 8: Both candidate limits, reaction location, external-force moments and simultaneous onset verified independently. Native drawing freezes at first loss of static feasibility. Twenty-one focused tests pass. 235 additions plus 80 retained = 315 questions.
 
-- Equilibrium lesson 9: All three complete exam-style worked examples retain their parts and authored method guidance. Added inverse-density, full-support intervals, composite stability and both final Your turn checks; all 15 entry diagnostics have separate solutions. Total 260 new plus 80 preserved = 340 questions, 61 new SVGs, 28 worked examples and nine native explorations. Twenty-six focused and historical tests pass. Full localhost/browser/database/build gates follow; no deployment.
+- Equilibrium lesson 9: All three complete exam-style worked examples retain their parts and authored method guidance. Added inverse-density, full-support intervals, composite stability and both final Your turn checks; all 15 entry diagnostics have separate solutions. Total 260 new plus 80 preserved = 340 questions, 61 new SVGs, 27 worked examples and nine native explorations. Twenty-six focused and historical tests pass. Full localhost/browser/database/build gates follow; no deployment.
+
+
+## Native integration corrections before final gate
+
+The first full Equilibrium API pass found a malformed hidden Your turn solution: a slash denominator containing an ungrouped bar accent became invalid TeX. It now uses explicit grouped fractions; native regression checks every hidden solution for KaTeX errors, not merely the presence of mathematical HTML. Native browser QA exposed an SVG title whose two JSX children caused React hydration failure and duplicate head IDs. The title now has a single string child. Added symmetric negative half-rounding tests, typed controls for solid/pivot selection, compact checkbox styling and individual Your turn hints.
+
+The workstation also injects a Kaspersky script into HTTP browser pages. QA isolates that external head node in its own temporary browser context, without changing antivirus settings or app code. Test navigation keeps the actual loopback response (synthetic route fulfilment can trigger Chrome local-network access protection). Local dev hit its memory restart threshold; final app flows use the production build on loopback. No live-site or production write is part of this work.

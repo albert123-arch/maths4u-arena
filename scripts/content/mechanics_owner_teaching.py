@@ -329,4 +329,27 @@ TEACHING['equilibrium',9]=dict(stop=[choice('decision','Can the body stay static
 2. Find $G$ using MF19 and one reference axis.
 3. Resolve forces and take moments; use $AG$ vertical for free suspension.
 4. Test $|F|\leq\mu R$, $R\geq0$, support position and any positive-parameter conditions.
-For a cylinder of height $4r$ plus an equal-density hemisphere, $G=131r/56$ from the free base. Candidate toppling satisfies $\tan\alpha_t=56/131$, so $\alpha_t=23.1^\circ$. With $\mu=0.5$, the sliding candidate is $26.6^\circ$: toppling is first.''',revision_check=r'An 8 m beam, W=120 N, supports x=2,6 and P=200 N has $R_B=50s-40$, $R_A=360-50s$. The complete feasible range is $0.8\leq s\leq7.2$ m.',yt_solutions=[r'Cancel $\rho\pi r^3$. The cylinder mass is 2 at $r$ and hemisphere mass $2/3$ at $19r/8$. Thus $\bar z=(2+(2/3)(19/8))/(8/3)r=43r/32$. At candidate tipping, $\tan\alpha=r/\bar z=32/43$, hence $36.7^\circ$.',r'The full square has mass proxy $16a^2$ at $(2a,2a)$ and the removed square proxy $-4a^2$ at $(3a,3a)$. Both centroid coordinates are $(32-12)a/12=5a/3$. From the suspension point the offsets are $5a/3$ across and $7a/3$ down, so $\theta=\tan^{-1}(5/7)=35.5^\circ$.'])
+For a cylinder of height $4r$ plus an equal-density hemisphere, $G=131r/56$ from the free base. Candidate toppling satisfies $\tan\alpha_t=56/131$, so $\alpha_t=23.1^\circ$. With $\mu=0.5$, the sliding candidate is $26.6^\circ$: toppling is first.''',revision_check=r'An 8 m beam, W=120 N, supports x=2,6 and P=200 N has $R_B=50s-40$, $R_A=360-50s$. The complete feasible range is $0.8\leq s\leq7.2$ m.',yt_solutions=[r'Cancel $\rho\pi r^3$. The cylinder mass is 2 at $r$ and hemisphere mass $2/3$ at $19r/8$. Thus $\bar z=(2+(2/3)(19/8))/(8/3)r=43r/32$. At candidate tipping, $\tan\alpha=\frac{r}{\bar z}=\frac{32}{43}$, hence $36.7^\circ$.',r'The full square has mass proxy $16a^2$ at $(2a,2a)$ and the removed square proxy $-4a^2$ at $(3a,3a)$. Both centroid coordinates are $(32-12)a/12=5a/3$. From the suspension point the offsets are $5a/3$ across and $7a/3$ down, so $\theta=\tan^{-1}(5/7)=35.5^\circ$.'])
+
+# Per-check guidance precedes the full derivation; no generic repeated hint.
+_PROJECTILE_HINTS=[
+ ('Use H=h+u_y t-5t^2 for height, then combine both velocity components for speed.','The angle is from the upward vertical: the horizontal component uses sine.'),
+ ('Set the height equal to zero for the nonzero landing time; then use the same time horizontally.','At the greatest height only the vertical velocity vanishes.'),
+ ('Match the coefficient of x with tan(theta) and of x² with g/(2u_x²).','Substitute the specified horizontal position into the trajectory; do not treat it as time.'),
+ ('Set k=tan(theta) and solve the resulting quadratic, keeping both admissible roots.','Use y and v_y at the stated time to reconstruct the signed vertical launch component.'),
+ ('The required downward vertical component is negative; use v_y=u_y-gt.','Differentiate the trajectory for the velocity gradient at the stated x.'),
+ ('Find the height at the wall and set it equal to its top to find the boundary speed.','Intersect the trajectory with the sloping surface and discard the launch root.'),
+ ('Use time from each particle’s own launch and compare both coordinates.','Keep the horizontal component unchanged; reverse and scale only the vertical component.'),
+ ('Use energy to find the release speed, then resolve its launch direction before free flight.','A downward release has negative vertical velocity; greatest height may occur at release.')]
+_EQ_HINTS=[
+ ('Use xFy-yFx, with anticlockwise positive.','Use vertical force balance to find the downward force, then moments to locate it.'),
+ ('Take moments about the hinge first; then resolve horizontally and vertically.','Find the right reaction about x=0, then test the sign of the left reaction.'),
+ ('Use lengths 4 and 3 as relative masses and each straight section’s midpoint.','Combine the rod’s mass at its midpoint with the particle at the right endpoint.'),
+ ('Split into a 6 by 2 rectangle and the upper triangle; use area-weighted centres.','Subtract the hole’s mass and moment from those of the full disk, with one origin.'),
+ ('Use the joint as zero, positive into the cone: the hemisphere centre has negative coordinate.','Use pyramid volume Ah/3 and the MF19 centroid measured from the base.'),
+ ('Measure the centre’s horizontal and downward offsets from the upper-left corner.','The cone centre is h/4 from its base; compare that axial offset with the radial offset.'),
+ ('Take moments about the foot; minimum friction coefficient is required friction divided by floor normal.','Write signed friction as 20-P and bound its magnitude by mu R.'),
+ ('Use the solid hemisphere centre height 3r/8 above its plane face, not r/2.','Compare the horizontal pushing force at toppling with the candidate sliding force mu W.'),
+ ('Find the common-axis centroid first, then compare its height with the support radius.','Use signed areas to find G, then form the triangle from the specified suspension corner.')]
+for chapter,hints in [('projectiles',_PROJECTILE_HINTS),('equilibrium',_EQ_HINTS)]:
+ for n,values in enumerate(hints,1):TEACHING[chapter,n]['yt_hints']=values
