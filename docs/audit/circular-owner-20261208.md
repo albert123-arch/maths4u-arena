@@ -32,3 +32,7 @@ For each lesson: verify source examples/conditions independently; preserve and a
 | 10 | Exam modelling | Changed radius, inverse readings; optional impacts |
 
 Rollback: keep 1.0.1 source/study and exact stored versions. Local import must create additions only, skip all 103 old questions, update/retire zero and replay ALREADY_APPLIED. Any future release needs separate owner approval and the normal production backup procedure.
+
+## Lesson stages
+
+1. Angular motion: complete source example, two independently recomputed supplemental examples, Stop & Think, source Your Turn and fresh independent check, SVG, native angular explorer and A4. Added 21 source questions; all 103 old questions unchanged (124 total at this stage). Seventeen focused native/historical/model/SSR tests, TypeScript and focused ESLint pass. New rad/s, Hz and N/kg support is opt-in to physical descriptors. Corrected source double-escaped command names during native rendering only; raw source stays untouched.

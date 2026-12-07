@@ -4,7 +4,7 @@ import equilibrium from '../../content/original/9231-mechanics/equilibrium-prese
 type Replacement={original:string;html:string};
 type PresentedQuestion={id:string;answer_html:string;solution_html:string;parts?:{marking_criteria:{description_html:string}[]}[]};
 const replacements:Record<string,Replacement[]>={...projectiles,...equilibrium};
-export function mechanicsOwnerQuestion(id:string){return /^(?:prj9231|eqb9231)-(?:mc|short|written)-\d{3}$/.test(id);}
+export function mechanicsOwnerQuestion(id:string){return /^(?:prj9231|eqb9231|cm9231)-(?:mc|short|written)-\d{3}$/.test(id);}
 export function mechanicsOwnerPresentation<T extends PresentedQuestion>(q:T):T{
  const entries=replacements[q.id];if(!entries)return q;
  const replace=(html:string,inline=false)=>entries.reduce((value,r)=>value.replaceAll(inline?r.original.replace(/^<p>|<\/p>$/g,''):r.original,inline?r.html.replace(/^<p>|<\/p>$/g,''):r.html),html);

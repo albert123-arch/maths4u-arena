@@ -1,0 +1,1113 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "preserveRetiredProgress": true,
+  "practicePool": true,
+  "retiredQuestions": [],
+  "lessons": [
+    {
+      "key": "angular",
+      "id": "fm_circular_angular",
+      "title": "Angular speed and radial acceleration",
+      "summary": "Interpret angular speed, convert between period, frequency and speed, identify acceleration and distinguish the radial resultant from individual forces.",
+      "objective": "Interpret angular speed, convert between period, frequency and speed, identify acceleration and distinguish the radial resultant from individual forces.",
+      "before": "<p>Recall radians, resolving forces and F=ma. Optional entry checks identify gaps without locking the lesson.</p>",
+      "ideas": "<p>A particle moving around a circle of fixed radius \\(r\\) has arc displacement \\(s=r\\theta\\) when \\(\\theta\\) is in radians. For uniform motion, \\(\\theta=\\omega t\\) (measured from the initial position); hence \\(v=r\\omega\\). One revolution covers \\(2\\pi\\) radians. The period \\(P\\) is time per revolution; frequency \\(f=\\frac{1}{P}\\) is revolutions per second. For \\(n\\) revolutions per minute, \\(\\omega=\\frac{2\\pi n}{60}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/01-angular.svg\" width=\"240\" height=\"178\" alt=\"The velocity is tangent; radial acceleration points to O.\"><figcaption>The velocity is tangent; radial acceleration points to O.</figcaption></figure><p>Even at constant speed, velocity changes because its direction changes. The inward acceleration is \\(a_r=\\frac{v^2}{r}=r\\omega^2\\). In a vertical circle the speed can change too; in this chapter we use the radial equation and energy to handle that change. A force diagram shows real forces (weight, tension, reaction, friction). It does <strong>not</strong> include an extra force labelled \\(\\frac{mv^2}{r}\\).</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
+      "mistakes": [
+        "Do not insert degrees per second into $v=r\\omega$ or add a fictitious centripetal force to an inertial force diagram.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1A — revolutions and force",
+          "question": "<p>A 0.4 kg particle moves around a horizontal circle of radius 1.5 m on a smooth table, held by a taut string attached to the centre. It makes 30 revolutions per minute. Find the period, linear speed and tension.</p>",
+          "solution": "<p>\\[\\omega=\\frac{30(2\\pi)}{60}=\\pi,\\quad P=2\\ \\mathrm{s},\\quad v=1.5\\pi\\ \\mathrm{m\\,s^{-1}}.\\]</p><p>Vertically \\(R=mg=4\\) N. Inward, \\(T=mr\\omega^2=0.6\\pi^2=5.92\\) N. The weight does not contribute to the radial equation for this horizontal path.</p>",
+          "verification": "fm-circular-v1-l01-example-1"
+        },
+        {
+          "title": "Worked example 1B — reconstruct the radius",
+          "question": "<p>A particle has speed \\(12\\) m/s and inward acceleration \\(18\\) m/s². Find its radius, angular speed and period.</p>",
+          "solution": "<p>\\(a_r=\\frac{v^2}{r}\\), so \\(r=\\frac{144}{18}=8\\) m.</p><p>\\(\\omega=\\frac{v}{r}=\\frac{3}{2}\\) rad/s; hence \\(P=\\frac{2\\pi}{\\omega}=\\frac{4\\pi}{3}\\) s. Check \\(r\\omega^2=18\\).</p>",
+          "verification": "fm-circular-v1-l01-example-2"
+        },
+        {
+          "title": "Worked example 1C — period and a real force",
+          "question": "<p>A \\(1.2\\) kg particle circles on a smooth horizontal table at radius \\(0.8\\) m, held by a taut central string. Its period is \\(\\frac{\\pi}{2}\\) s. Find its frequency, speed and tension.</p>",
+          "solution": "<p>\\(f=\\frac{1}{P}=\\frac{2}{\\pi}\\) Hz and \\(\\omega=\\frac{2\\pi}{P}=4\\) rad/s.</p><p>\\(v=r\\omega=\\frac{16}{5}\\) m/s. Vertical equilibrium gives \\(R=mg=12\\) N.</p><p>Inward \\(T=mr\\omega^2=(\\frac{6}{5})(\\frac{4}{5})(16)=\\frac{384}{25}\\) N. The resultant is this actual tension, not a second added force.</p>",
+          "verification": "fm-circular-v1-l01-example-3"
+        }
+      ]
+    },
+    {
+      "key": "horizontal",
+      "id": "fm_circular_horizontal",
+      "title": "Horizontal circles and radial acceleration",
+      "summary": "Connect angular speed to the actual inward resultant, including friction and smooth-surface normals.",
+      "objective": "Convert angular speed and period, resolve the inward forces and check every contact or friction bound.",
+      "before": "<p>Review radians, resolving forces and Newton’s second law. The <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_contacts\">contact-force lesson</a> explains normals and friction. A particle can accelerate even when its speed is constant.</p>",
+      "ideas": "<h3>Direction changes while speed stays constant</h3><p>For uniform motion on a circle of radius r, a turn through an angle in radians covers arc length r times that angle. Dividing by the elapsed time gives v=rω. Over a small turn, the equal-length velocity vectors form a similar triangle to the radius vectors. The velocity change divided by the elapsed time tends towards vω, directed towards the centre. Thus</p>\\[\\begin{gathered}v=r\\omega\\\\a_r=\\frac{v^2}{r}=r\\omega^2\\end{gathered}\\]<p>The inward acceleration is not an extra force. It is produced by the inward resultant of the real forces: tension, friction, normal reaction or their components. Use the actual circle radius, which need not be a string length or a sphere radius.</p><h3>Period and revolutions per minute</h3>\\[\\begin{gathered}P=\\frac{2\\pi}{\\omega}\\\\\\omega=\\frac{2\\pi n}{60}\\quad(n\\text{ in rpm})\\end{gathered}\\]<p>Angular speed is measured in radians per second. Period is time for one revolution, not the number of revolutions per second. Circular motion at constant speed has no tangential acceleration; non-uniform tangential dynamics is not needed in this chapter.</p><h3>Draw forces before choosing an equation</h3>\\[\\begin{gathered}\\sum F_{\\rm inward}=\\frac{mv^2}{r}\\end{gathered}\\]<p>On a horizontal table, weight and vertical support can balance while horizontal tension or friction accelerates the particle. A stationary hanging counterweight has tension equal to its weight, but this equality is invalid if it accelerates. Two forces can oppose each other radially; use their signed resultant.</p><h3>Friction provides a bound</h3>\\[\\begin{gathered}|F|\\le\\mu N,\\qquad N\\ge0\\end{gathered}\\]<p>Find the friction required for the stated motion, then compare it with the available bound. On a flat turntable with no other vertical forces, N=mg. A sloping string changes N, so using μmg automatically can be wrong. Equality is justified at impending slip or when finding the minimum coefficient.</p><h3>A horizontal circle inside a smooth bowl</h3><p>Let the bowl radius be a, the height above its bottom h, and the downward distance from its centre z=a−h. Geometry gives r²=a²−z². The normal points towards the sphere centre, not towards the horizontal circle centre. Resolve it vertically and horizontally:</p>\\[\\begin{gathered}N\\frac za=mg\\\\N\\frac ra=mr\\omega^2\\\\\\omega^2=\\frac gz,\\qquad N=\\frac{mga}{z}\\end{gathered}\\]<p>These formulas require a genuine horizontal circle with 0&lt;h&lt;a and positive normal reaction. The centre of the horizontal orbit lies on the vertical axis at the particle’s height.</p>",
+      "method": "<ol><li>Find the circle centre, actual radius and relevant height geometry.</li><li>Convert rpm or period to radians per second.</li><li>Draw the real forces and resolve vertically and inward.</li><li>Use the inward resultant equal to mv²/r, rather than adding a new force.</li><li>Check normal signs, friction bounds, units and the stated steady-motion assumptions.</li></ol>",
+      "mistakes": [
+        "Constant speed does not mean zero acceleration.",
+        "Do not add a separate centripetal force to a force diagram.",
+        "A sloping string length is not the horizontal circle radius.",
+        "Convert minutes to seconds before using rpm.",
+        "Friction is at its maximum only in a specified limiting state."
+      ],
+      "examples": [
+        {
+          "title": "1 · One revolution connects three quantities",
+          "question": "<p>A particle travels in a horizontal circle of radius \\(\\frac35\\) m at 30 revolutions per minute. Find its angular speed, speed, inward acceleration and period.</p>",
+          "solution": "\\[\\begin{gathered}\\omega=\\frac{2\\pi(30)}{60}=\\pi\\\\v=\\frac{3\\pi}{5}\\\\a_r=\\frac{3\\pi^2}{5}\\\\P=2\\end{gathered}\\]<p>The units are rad s⁻¹, m s⁻¹, m s⁻² and s respectively. The acceleration points inward even though the speed is unchanged.</p>",
+          "verification": "MCIRC-E-H1"
+        },
+        {
+          "title": "2 · The coefficient needed on a turntable",
+          "question": "<p>A 2 kg particle rests on a rough horizontal turntable, 0.8 m from its axis, and moves at 2 m s⁻¹ without slipping. Take \\(g=10\\) m s⁻². Find the required friction and the least possible coefficient.</p>",
+          "solution": "\\[\\begin{gathered}N=20\\\\F=\\frac{2(2^2)}{4/5}=10\\\\\\mu_{\\min}=\\frac{10}{20}=\\frac12\\end{gathered}\\]<p>Static friction is inward. Coefficients greater than one half also permit this motion; equality is needed only for the least coefficient.</p>",
+          "verification": "MCIRC-E-H2"
+        },
+        {
+          "title": "3 · The orbit radius differs from the bowl radius",
+          "question": "<p>A particle moves in a horizontal circle inside a smooth hemispherical bowl of radius a, at height \\(\\frac a3\\) above the bottom. Find its circle radius, angular speed and normal reaction.</p>",
+          "solution": "\\[\\begin{gathered}z=\\frac{2a}3\\\\r=\\sqrt{a^2-z^2}=\\frac{\\sqrt5}{3}a\\\\\\omega^2=\\frac{3g}{2a}\\\\N=\\frac32mg\\end{gathered}\\]<p>The vertical component of the normal supports the weight. Its horizontal component supplies the radial acceleration around the vertical axis.</p>",
+          "verification": "MCIRC-E-H3"
+        },
+        {
+          "title": "4 · A stationary counterweight sets the tension",
+          "question": "<p>A 2 kg particle on a smooth table describes a circle of radius \\(\\frac34\\) m. Its string passes through a smooth hole to a stationary 3 kg counterweight. Take \\(g=10\\) m s⁻². Find the angular speed and the rotation rate in rpm.</p>",
+          "solution": "\\[\\begin{gathered}T=30\\\\30=2\\left(\\frac34\\right)\\omega^2\\\\\\omega=2\\sqrt5\\\\n=\\frac{60\\sqrt5}{\\pi}\\end{gathered}\\]<p>The counterweight is stationary, so its forces balance. The tabletop particle is accelerating horizontally, so its forces do not balance in that direction.</p>",
+          "verification": "MCIRC-E-H4"
+        }
+      ]
+    },
+    {
+      "key": "conical",
+      "id": "fm_circular_conical",
+      "title": "Conical pendulums, linked strings and elastic constraints",
+      "summary": "Resolve the three-dimensional geometry into vertical balance and horizontal radial motion.",
+      "objective": "Determine radii, tensions and angular speeds, checking that every string is stretched and can pull.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_horizontal\">horizontal radial dynamics</a>. Review right-triangle geometry and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_contacts\">Hooke’s law for a light elastic string</a>. Elastic questions are cross-topic applications: the necessary law is also stated here.</p>",
+      "ideas": "<h3>A conical pendulum has no vertical acceleration</h3><p>For a particle of mass m attached by a taut string of length ℓ, let θ be its angle to the downward vertical. The particle moves steadily in a horizontal circle of radius r=ℓ sinθ, while its depth below the pivot is ℓ cosθ. Resolve the same tension in two directions:</p>\\[\\begin{gathered}T\\cos\\theta=mg\\\\T\\sin\\theta=mr\\omega^2\\\\T=m\\ell\\omega^2\\\\\\omega^2=\\frac{g}{\\ell\\cos\\theta}\\end{gathered}\\]<p>The cancellation of sinθ assumes a nonzero radius. Vertical hanging is not itself a nonzero circular orbit. For a taut ordinary string, 0&lt;θ&lt;π/2. Tension exceeds mg and the orbit radius is smaller than the string length.</p><h3>Normals and additional strings change the equations</h3><p>For a particle inside a cone whose generator makes angle α with the vertical, the inward normal has vertical component N sinα and horizontal component N cosα. Add any string force with its actual direction. With no other force apart from weight, N sinα=mg and N cosα=mrω². Use the cone geometry r=h tanα to relate radius to height.</p><h3>Linked particles need separate force diagrams</h3><p>A shared light string over a smooth guide has a common tension, but different particles can have different orbit radii, angular speeds and masses. For successive strings, the lower particle pulls the upper one outwards and downwards. Write both particles’ equations, rather than applying a single-pendulum formula to each without accounting for the connecting force.</p><h3>Two strings can produce an inward sum</h3><p>When a particle is joined to fixed points above and below its horizontal orbit, both strings pull inwards. Their vertical components oppose each other. Solve the vertical difference and radial sum, then check both tensions are non-negative. A negative lower tension means that string cannot remain taut.</p><h3>An elastic length is an unknown</h3>\\[\\begin{gathered}T=\\lambda\\frac{\\ell-\\ell_0}{\\ell_0}\\end{gathered}\\]<p>Here ℓ₀ is natural length and λ is modulus, measured in units of force. For a conical elastic string, combine this law with T=mℓω² and T cosθ=mg. Find ℓ first, then the angle and radius. Reject any result with negative extension, cosθ outside its physical interval or an inconsistent hanging length.</p>",
+      "method": "<ol><li>Identify the vertical axis and express each radius and depth geometrically.</li><li>Draw a separate force diagram for each connected particle.</li><li>Resolve vertically using zero acceleration and horizontally towards its own circle centre.</li><li>Add any fixed-length, common-tension or elastic law constraints.</li><li>Check all tensions, extensions, angles and unused geometric restrictions.</li></ol>",
+      "mistakes": [
+        "The angle to the vertical and the angle to the horizontal are complementary.",
+        "The inward force is not the full tension when the string is sloping.",
+        "A common string tension does not imply equal angular speeds.",
+        "Use natural length in the denominator of Hooke’s law.",
+        "Negative tension is not a permissible compression force in a string."
+      ],
+      "examples": [
+        {
+          "title": "1 · Geometry before the angular speed",
+          "question": "<p>A conical pendulum has length \\(13a\\), and its string makes angle θ with the vertical, where \\(\\cos\\theta=\\frac{12}{13}\\). Find its circle radius, tension, angular speed and speed squared.</p>",
+          "solution": "\\[\\begin{gathered}r=5a,\\qquad T=\\frac{13}{12}mg\\\\\\omega^2=\\frac{g}{12a}\\\\v^2=\\frac{25}{12}ag\\end{gathered}\\]<p>The depth is 12a but the orbit radius is 5a. Neither can be replaced by the full length 13a in the radial acceleration.</p>",
+          "verification": "MCIRC-E-C1"
+        },
+        {
+          "title": "2 · A horizontal orbit inside a cone",
+          "question": "<p>A particle circles inside a fixed smooth cone at height h above its vertex. The generator makes angle α with the upward axis, with \\(\\tan\\alpha=\\frac43\\). There are no strings. Find the normal reaction and angular speed.</p>",
+          "solution": "\\[\\begin{gathered}r=\\frac43h\\\\\\frac45N=mg,\\qquad N=\\frac54mg\\\\\\frac35N=mr\\omega^2\\\\\\omega^2=\\frac{9g}{16h}\\end{gathered}\\]<p>The normal is perpendicular to the generator. Its vertical and inward components use sine and cosine respectively, because α is measured from the axis.</p>",
+          "verification": "MCIRC-E-C2"
+        },
+        {
+          "title": "3 · Find the stretched length first",
+          "question": "<p>A light elastic string has natural length \\(2a\\) and modulus \\(4mg\\). A particle of mass m forms a conical pendulum with angular speed \\(\\sqrt{\\frac ga}\\). Find the stretched length, extension, tension and radius.</p>",
+          "solution": "\\[\\begin{gathered}T=m\\ell\\omega^2=\\frac{mg\\ell}{a}\\\\T=4mg\\frac{\\ell-2a}{2a}\\\\\\ell=4a,\\qquad e=2a,\\qquad T=4mg\\\\\\cos\\theta=\\frac14\\\\r=\\ell\\sin\\theta=\\sqrt{15}a\\end{gathered}\\]<p>The resulting angle is real and acute, and the extension is positive. Using natural length as the orbit radius would satisfy neither geometry nor the force equations.</p>",
+          "verification": "MCIRC-E-C3"
+        },
+        {
+          "title": "4 · Both strings must remain taut",
+          "question": "<p>A particle of mass m is joined by two strings, each of length \\(5a\\), to points \\(8a\\) apart on a vertical axis. It circles in the mid-plane with angular speed \\(\\sqrt{\\frac ga}\\). Find both tensions.</p>",
+          "solution": "\\[\\begin{gathered}r=3a\\\\\\frac45(T_U-T_L)=mg\\\\\\frac35(T_U+T_L)=3mg\\\\T_U=\\frac{25}8mg,\\qquad T_L=\\frac{15}8mg\\end{gathered}\\]<p>Both tensions are positive. Each horizontal component is inward, while their vertical components have opposite signs.</p>",
+          "verification": "MCIRC-E-C4"
+        }
+      ]
+    },
+    {
+      "key": "vertical",
+      "id": "fm_circular_vertical",
+      "title": "Vertical circles: energy and signed radial forces",
+      "summary": "Use one height convention to link speed, tension, reaction and complete-circle conditions.",
+      "objective": "Combine energy with the signed radial equation, and distinguish strings, one-sided surfaces and bilateral guides.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_horizontal\">radial force models</a>. Review conservation of mechanical energy for smooth motion with a fixed centre: tension or a smooth guide force is perpendicular to the instantaneous motion and does no work.</p>",
+      "ideas": "<h3>Choose height and angle explicitly</h3><p>Use upward height y from the centre of a circle of radius a. A point at angle θ to the upward vertical has y=a cosθ; an angle φ to the downward vertical gives y=−a cosφ. This convention prevents the same cosine sign being used on both halves of a diagram.</p><h3>Energy determines speed, not the radial force</h3>\\[\\begin{gathered}v^2=u^2+2g(y_0-y)\\end{gathered}\\]<p>This follows by equating one half mv² plus mgy at the two points. It applies while the same smooth fixed constraint holds. An impact or an external release can start a new stage; conservation of energy alone cannot determine the impulse in an inelastic collision.</p><h3>Resolve towards the centre</h3><p>For a tension T, or inward reaction N from an inside surface, weight has inward component mgy/a. Therefore</p>\\[\\begin{gathered}T+\\frac{mgy}{a}=\\frac{mv^2}{a}\\\\T=\\frac{mv^2}{a}-\\frac{mgy}{a}\\end{gathered}\\]<p>The same expression gives an inward signed reaction for a bead threaded on a wire. A negative value then means an outward reaction, which the wire can supply. An ordinary string and a one-sided inner surface cannot supply a negative value.</p><h3>A useful dimensionless energy constant</h3>\\[\\begin{gathered}K=\\frac{u^2}{ag}+\\frac{2y_0}{a}\\\\\\frac{v^2}{ag}=K-\\frac{2y}{a}\\\\\\frac{T}{mg}=K-\\frac{3y}{a}\\end{gathered}\\]<p>These are derived shortcuts, not new physical laws. They apply to one fixed radius and one energy stage. At the bottom, tension is (K+3)mg; at the top it is (K−3)mg. The greatest and least tensions differ by 6mg whenever a complete string circle is possible.</p><h3>Reaching the top and keeping a constraint are different tests</h3><p>For a string or inside one-sided surface, the limiting complete-circle condition is K≥3: the top speed squared is at least ag and the top tension is non-negative. From the bottom this becomes u²≥5ag. Equality allows zero tension at the top instant. A rigid light rod or threaded wire can sustain an outward radial force, so this string criterion must not be imposed on it. Check positive speed all the way round; a zero-speed unstable top state is not an ordinary completed revolution.</p><h3>Change of centre starts a new geometry</h3><p>If a string catches a smooth peg with no impulsive change of tangential speed, the new radius and centre must be used immediately afterwards. The speed is continuous, but the tension generally jumps because v²/r changes. Recompute the complete-circle condition using the new radius.</p>",
+      "method": "<ol><li>Fix an upward height origin and identify the direction of the radial component of weight.</li><li>Use energy to express speed at each requested point.</li><li>Apply the inward signed force equation with the actual radius.</li><li>For a complete orbit, check the whole arc, especially the top and bottom.</li><li>For rods or wires, interpret a negative signed reaction correctly; for pegs, reset the centre.</li></ol>",
+      "mistakes": [
+        "Energy gives speed but does not by itself give tension.",
+        "The weight component changes sign between the upper and lower halves.",
+        "Positive speed does not guarantee a taut string.",
+        "A threaded wire can push outwards; a string cannot.",
+        "After a peg catches, the speed can stay continuous while tension jumps."
+      ],
+      "examples": [
+        {
+          "title": "1 · The top has a smaller force as well as a smaller speed",
+          "question": "<p>A particle starts from the bottom of a vertical circle of radius a with speed \\(\\sqrt{8ag}\\), attached by a string. Find its top speed, greatest tension and least tension.</p>",
+          "solution": "\\[\\begin{gathered}K=8-2=6\\\\v_{\\rm top}^2=(6-2)ag=4ag\\\\T_{\\max}=9mg,\\qquad T_{\\min}=3mg\\end{gathered}\\]<p>The minimum tension is positive, so the string stays taut throughout. The difference in tensions is 6mg, not the difference in kinetic energies.</p>",
+          "verification": "MCIRC-E-V1"
+        },
+        {
+          "title": "2 · Opposite ends of an inclined diameter",
+          "question": "<p>At a lower point A, \\(y_A=-\\frac35a\\), a string-constrained particle has speed \\(\\sqrt{6ag}\\). B is diametrically opposite A. Find its speed squared at B and \\(T_A:T_B\\), and check a complete turn is possible.</p>",
+          "solution": "\\[\\begin{gathered}K=6-\\frac65=\\frac{24}5\\\\v_B^2=\\left(\\frac{24}5-\\frac65\\right)ag=\\frac{18}5ag\\\\T_A=\\frac{33}5mg,\\qquad T_B=3mg\\\\T_A:T_B=11:5\\\\T_{\\rm top}=\\frac95mg\\gt0\\end{gathered}\\]<p>The speed difference uses the full height rise 6a/5. The radial weight components have opposite signs at the two endpoints.</p>",
+          "verification": "MCIRC-E-V2"
+        },
+        {
+          "title": "3 · A complete interval under a force cap",
+          "question": "<p>At height \\(\\frac a2\\) above the centre, a particle has speed u. It must complete a string-constrained circle, allowing the limiting zero top tension, while the tension must never exceed \\(9mg\\). Find the complete interval for \\(\\frac{u^2}{ag}\\).</p>",
+          "solution": "\\[\\begin{gathered}K=\\frac{u^2}{ag}+1\\\\K\\ge3,\\qquad K+3\\le9\\\\2\\le\\frac{u^2}{ag}\\le5\\end{gathered}\\]<p>Both boundaries are included. The lower one tests the top; the upper one tests the bottom. Checking only the starting tension would miss the largest force.</p>",
+          "verification": "MCIRC-E-V3"
+        },
+        {
+          "title": "4 · A threaded wire can reverse its reaction",
+          "question": "<p>A bead is threaded on a smooth vertical circular wire. Its bottom speed squared is \\(\\frac92ag\\). Find the speed squared and signed inward reaction at \\(y=\\frac9{10}a\\). Can it complete the circle?</p>",
+          "solution": "\\[\\begin{gathered}K=\\frac92-2=\\frac52\\\\v^2=\\left(\\frac52-\\frac95\\right)ag=\\frac7{10}ag\\\\R_{\\rm inward}=\\left(\\frac52-\\frac{27}{10}\\right)mg=-\\frac15mg\\\\v_{\\rm top}^2=\\frac12ag\\gt0\\end{gathered}\\]<p>The reaction is outward with magnitude mg/5. A threaded wire can supply it, and the speed stays positive. A one-sided inner surface or a string would lose its constraint before reaching this point.</p>",
+          "verification": "MCIRC-E-V4"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "id": "fm_circular_contact",
+      "title": "Slack strings, turning points and loss of contact",
+      "summary": "Decide which event is reached first, with the correct sign for the surface reaction.",
+      "objective": "Locate and justify a first loss-of-constraint event, including cases where a turning point prevents it.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_vertical\">energy and signed radial forces</a>. Distinguish an inner shell, an outer surface and a threaded wire. A vanishing force is an event condition, not permission to continue using circular equations afterwards.</p>",
+      "ideas": "<h3>An ordinary string cannot push</h3><p>While taut, the string force is inward. Use T≥0 along the actual path. On an upper ascent, the first possible slack point satisfies T=0, giving</p>\\[\\begin{gathered}\\frac{y_s}{a}=\\frac K3\\\\v_s^2=g y_s\\end{gathered}\\]<p>The point must lie on the circle, have a real positive speed, and be reached before any turning point or earlier loss event. An algebraic cosine outside [−1,1] describes no point on the circle. A zero tension only at the top in the K=3 limiting case does not imply a finite projectile interval.</p><h3>Speed can vanish before tension does</h3><p>Energy gives a candidate turning height y/a=K/2. If K&lt;0 for an upward string launch from the lower half, this lower-half turning point is reached before the formal T=0 height K/3. At the turn the tension is −Kmg/2&gt;0, so the particle reverses while the string stays taut. If 0&lt;K&lt;3 and the initial state permits ascent, loss occurs on the upper half with positive speed. Boundary cases must be analysed directly.</p><h3>Outside a sphere, the normal points outwards</h3><p>On the exterior, weight acts partly inwards but the surface normal acts outwards. With upward centre height y and the same energy constant K,</p>\\[\\begin{gathered}\\frac{mgy}{a}-N=\\frac{mv^2}{a}\\\\\\frac N{mg}=\\frac{3y}{a}-K\\end{gathered}\\]<p>For a top launch with speed u, K=u²/(ag)+2. Initial contact needs u²≤ag. During descent the normal decreases; at first loss y/a=K/3 and v²=gy. A launch faster than √(ag) is not an initially surface-following motion. A non-top start needs its own initial contact check.</p><h3>Check the full arc, not only the event equation</h3><p>For an inner constraint on ascent, T or N decreases as y increases. For an outer surface on descent, N decreases as y decreases. These monotonic relations help establish the first zero. Verify that all earlier points have a physically admissible force and non-negative speed.</p><h3>After the constraint disappears</h3><p>The particle starts free motion with the same position and tangent velocity. Its acceleration then is gravity alone; it no longer has acceleration v²/a towards the old centre. A string can become taut again or a particle can meet a surface again, so check which free-flight event occurs first.</p>",
+      "method": "<ol><li>Write the valid circular energy and signed radial-force equations.</li><li>Find candidate zero-force and zero-speed events.</li><li>Check geometric domains and the order in which the particle reaches them.</li><li>Confirm positive force on the preceding arc and interpret limiting top states separately.</li><li>At genuine release, retain the tangent velocity and begin a free-flight model.</li></ol>",
+      "mistakes": [
+        "A negative calculated tension does not describe a compressive string.",
+        "Do not continue circular equations through a projectile interval.",
+        "For an outer surface, the normal is outward.",
+        "A formal zero-force point can lie beyond a turning point.",
+        "Always verify initial contact before calculating a later loss point."
+      ],
+      "examples": [
+        {
+          "title": "1 · Slackening before a complete turn",
+          "question": "<p>A particle starts at the bottom of a string circle with speed \\(2\\sqrt{ag}\\). Find the first slack point, its speed squared and the initial tension.</p>",
+          "solution": "\\[\\begin{gathered}K=4-2=2\\\\\\frac{y_s}{a}=\\frac23\\\\v_s^2=\\frac23ag\\\\T_0=5mg\\end{gathered}\\]<p>On ascent, tension decreases from 5mg to zero. The release speed is positive and the height is below the top; the string does not complete the circle.</p>",
+          "verification": "MCIRC-E-L1"
+        },
+        {
+          "title": "2 · An exterior surface has the opposite normal sign",
+          "question": "<p>A particle is projected horizontally from the top of a smooth sphere with speed \\(\\sqrt{\\frac{ag}5}\\). Find the initial normal reaction, loss angle cosine to the upward vertical and speed squared at loss.</p>",
+          "solution": "\\[\\begin{gathered}K=\\frac15+2=\\frac{11}5\\\\N_0=\\left(3-\\frac{11}5\\right)mg=\\frac45mg\\\\\\cos\\theta=\\frac{11}{15}\\\\v_s^2=\\frac{11}{15}ag\\end{gathered}\\]<p>The initial normal is positive. As the particle descends, the exterior reaction falls to its first zero at this angle.</p>",
+          "verification": "MCIRC-E-L2"
+        },
+        {
+          "title": "3 · A turning point blocks a formal slack point",
+          "question": "<p>A particle starts at the bottom of a string circle with speed \\(\\sqrt{\\frac32ag}\\). Does it reach the height predicted by setting the tension to zero?</p>",
+          "solution": "\\[\\begin{gathered}K=\\frac32-2=-\\frac12\\\\\\frac{y_{\\rm turn}}a=\\frac K2=-\\frac14\\\\T_{\\rm turn}=-\\frac K2mg=\\frac14mg\\\\\\frac{y_{T=0}}a=\\frac K3=-\\frac16\\end{gathered}\\]<p>During ascent it reaches −a/4 first, where its speed is zero and the tension is still positive. It turns back; the higher formal zero-tension point is never reached.</p>",
+          "verification": "MCIRC-E-L3"
+        },
+        {
+          "title": "4 · Work backwards from a required loss point",
+          "question": "<p>A particle starts at a lower point with cosine \\(\\frac12\\) to the downward vertical. Choose its upward tangential launch speed u so it first loses tension at cosine \\(\\frac45\\) to the upward vertical. Find \\(u^2\\) and the initial tension.</p>",
+          "solution": "\\[\\begin{gathered}K=3\\left(\\frac45\\right)=\\frac{12}5\\\\\\frac{u^2}{ag}=K+1=\\frac{17}5\\\\\\frac{T_0}{mg}=K+\\frac32=\\frac{39}{10}\\end{gathered}\\]<p>The required release has positive speed. Tension decreases with height from its positive initial value, so this is its first zero; K is below the complete-circle threshold 3.</p>",
+          "verification": "MCIRC-E-L4"
+        }
+      ]
+    },
+    {
+      "key": "stages",
+      "id": "fm_circular_stages",
+      "title": "Release, impacts and changes of centre",
+      "summary": "Join circular stages to projectile motion or collision equations without carrying an invalid law across the event.",
+      "objective": "Transfer position and tangent velocity accurately between stages, and use the correct impulse and energy laws.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_contact\">first release events</a> and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_projectiles_components\">projectile components</a>. Three written questions use direct collisions: momentum and Newton’s restitution law are stated below. Do not assume that kinetic energy survives an inelastic collision.</p>",
+      "ideas": "<h3>Release preserves the tangent velocity</h3><p>At a right-hand point (x,y) of a circle of radius a, anticlockwise motion has tangent velocity (−vy/a, vx/a), where v is the speed. Clockwise motion reverses both signs. Here the v in each component is the scalar speed, not a component label. Derive the direction from the diagram rather than memorising a sign.</p>\\[\\begin{gathered}(u_x,u_y)=\\left(-\\frac{vy}{a},\\frac{vx}{a}\\right)\\\\X=x+u_x t\\\\Y=y+u_y t-\\frac12gt^2\\end{gathered}\\]<p>The free-flight clock starts at release. At maximum height, vertical velocity is zero while the horizontal velocity generally remains nonzero. Use y+u_y²/(2g) only if the particle is initially rising and no earlier contact interrupts the flight.</p><h3>Ground impact and the first return to a surface</h3><p>For a sphere resting on the ground, ground level is Y=−a relative to its centre, not Y=0. For a return to a circular surface, solve X²+Y²=a² and exclude the release root t=0. Verify there is no earlier positive contact and select the first admissible event. The radial equation from the previous stage is no longer valid in flight.</p><h3>Collision equations start a new energy stage</h3><p>For a direct impact along a common tangent, use signed velocities in one fixed direction. If the tension impulse has no component along that tangent, total momentum in that direction is conserved. For a rear particle approaching a stationary front particle,</p>\\[\\begin{gathered}m_1U=m_1V_1+m_2V_2\\\\V_2-V_1=eU,\\qquad 0\\le e\\le1\\end{gathered}\\]<p>Restitution compares relative separation speed with relative approach speed. Kinetic energy is conserved for e=1; it decreases for an inelastic impact. For coalescence both particles have the same final velocity. Apply smooth circular energy separately before and after the impact using the appropriate moving mass and speed.</p><h3>A smooth peg changes the radius</h3><p>When a string catches a peg, the new centre and shortened radius alter the radial acceleration. If the tangent is unchanged and the ideal catch causes no speed impulse, speed is continuous. Compute the tension on each side of the event using its own radius and radial weight component. Test any proposed complete turn about the new centre separately.</p><h3>Keep one timeline</h3><p>State which clock and centre are used, label quantities immediately before and after each event, and check physical conditions on every stage. If a quadratic flight equation has two positive roots, the relevant root is not automatically the larger one: the preceding geometry decides.</p>",
+      "method": "<ol><li>Finish the first circular stage up to the first valid event.</li><li>Record the event position and signed tangent components.</li><li>Use projectile equations, impulse equations or a new circle as appropriate.</li><li>Restart energy with the new speed, centre, radius and moving mass.</li><li>Check event order, contact conditions, physical roots and every requested output.</li></ol>",
+      "mistakes": [
+        "The launch direction after release is tangent, not radial.",
+        "Ground level for a sphere resting on the ground is one radius below its centre.",
+        "Do not conserve kinetic energy across an inelastic impact.",
+        "Use signed rebound velocity in momentum and restitution equations.",
+        "A peg can change tension without changing instantaneous speed."
+      ],
+      "examples": [
+        {
+          "title": "1 · A tangent release followed by a highest point",
+          "question": "<p>A particle loses contact with the inside of a circle at its upper-right point with \\(y=\\frac a2\\), while rising anticlockwise. Its release speed is \\(\\sqrt{\\frac{ag}2}\\). Find the signed velocity components and greatest height above the centre, before any further contact.</p>",
+          "solution": "\\[\\begin{gathered}x=\\frac{\\sqrt3}2a\\\\u_x=-\\sqrt{\\frac{ag}{8}},\\qquad u_y=\\sqrt{\\frac{3ag}{8}}\\\\Y_{\\max}=\\frac a2+\\frac{u_y^2}{2g}=\\frac{11}{16}a\\end{gathered}\\]<p>The velocity points upwards and leftwards. The inward release condition v²=gy is satisfied. The apex occurs before the next circular contact; maximum height does not mean zero total speed.</p>",
+          "verification": "MCIRC-E-S1"
+        },
+        {
+          "title": "2 · The ground lies below the sphere centre",
+          "question": "<p>A particle leaves the upper-right exterior of a smooth sphere at \\(y=\\frac a2\\), moving downwards with speed \\(\\sqrt{\\frac{ag}2}\\). The sphere rests on horizontal ground. Find the time from release to impact and the horizontal ground distance from the vertical axis.</p>",
+          "solution": "\\[\\begin{gathered}x_0=\\frac{\\sqrt3}2a,\\qquad y_0=\\frac a2\\\\u_x=\\frac{\\sqrt2}4\\sqrt{ag}\\\\u_y=-\\frac{\\sqrt6}4\\sqrt{ag}\\\\-a=\\frac a2-\\frac{\\sqrt{6ag}}4t-\\frac12gt^2\\\\t=\\frac{\\sqrt6}2\\sqrt{\\frac ag}\\\\X=\\frac{3\\sqrt3}4a\\end{gathered}\\]<p>The other flight-time root is negative. On the outgoing flight the particle stays outside the sphere until it reaches the ground. Setting the target height to zero would stop the calculation at centre level.</p>",
+          "verification": "MCIRC-E-S2"
+        },
+        {
+          "title": "3 · Rebound, then test the new circle",
+          "question": "<p>A particle P of mass m reaches the bottom of its string circle with rightward speed \\(4\\sqrt{ag}\\). It collides elastically with a stationary particle Q of mass \\(3m\\), directly along the horizontal tangent. Find both signed final velocities and P’s first loss-of-tension height.</p>",
+          "solution": "\\[\\begin{gathered}4\\sqrt{ag}=V_P+3V_Q\\\\V_Q-V_P=4\\sqrt{ag}\\\\V_P=-2\\sqrt{ag},\\qquad V_Q=2\\sqrt{ag}\\\\K_P=4-2=2,\\qquad y_s=\\frac23a\\end{gathered}\\]<p>P rebounds to the left but has the same post-impact speed magnitude 2√(ag). The impact is elastic, so its total kinetic energy check agrees. P then ascends with a new energy constant and cannot complete the string circle.</p>",
+          "verification": "MCIRC-E-S3"
+        },
+        {
+          "title": "4 · A peg makes the force jump",
+          "question": "<p>A particle reaches the bottom of a string circle of radius a with speed \\(2\\sqrt{ag}\\). The string catches a smooth peg a/3 below the old centre, with no instantaneous speed change. Find the tension just before and after, and test a complete turn about the peg.</p>",
+          "solution": "\\[\\begin{gathered}b=\\frac23a\\\\T_-=m\\frac{4ag}{a}+mg=5mg\\\\T_+=m\\frac{4ag}{2a/3}+mg=7mg\\\\v_{\\rm new\\ top}^2=4ag-4gb=\\frac43ag\\\\T_{\\rm new\\ top}=mg\\gt0\\end{gathered}\\]<p>The tangential speed is continuous but the radial acceleration is larger immediately after the catch. The new top tension is positive, so the shortened string permits a complete turn.</p>",
+          "verification": "MCIRC-E-S4"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cm9231-mc-001",
+      "family_uid": "fm-circular-l1-mc-rpm-conversion",
+      "lesson": "angular",
+      "title": "Rpm conversion",
+      "collection": "short",
+      "prompt_html": "<p>A particle completes n revolutions in t seconds. What is its angular speed?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\frac{2\\pi n}{t}\\)</p>",
+      "solution_html": "<p>One revolution is \\(2\\pi\\) radians.</p><p>\\(\\frac{2\\pi n}{t}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{2\\pi n}{t}\\)",
+            "1": "\\(\\frac{360n}{t}\\)",
+            "2": "\\(\\frac{2\\pi t}{n}\\)",
+            "3": "\\(\\frac{n}{t}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2\\pi n}{t}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-001"
+    },
+    {
+      "id": "cm9231-mc-002",
+      "family_uid": "fm-circular-l1-mc-rpm-conversion",
+      "lesson": "angular",
+      "title": "Rpm conversion",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{6}{5}\\) kg moves at constant speed on a smooth horizontal table in a circle of radius \\(4\\) m. A taut central string holds it in the path. It makes 24 revolutions per minute. Find the tension. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve inward, using \\(T=mr\\omega^2\\).</p>",
+      "answer_html": "<p>30.3 N</p>",
+      "solution_html": "<p>\\(T=\\frac{6}{5}(4)(\\frac{4 \\pi}{5})^2=\\frac{384 \\pi^{2}}{125}\\) N.</p><p>30.3 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "919 N",
+            "1": "15.2 N",
+            "2": "60.6 N",
+            "3": "30.3 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 30.3 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-002"
+    },
+    {
+      "id": "cm9231-short-001",
+      "family_uid": "fm-circular-l1-short-rpm-conversion",
+      "lesson": "angular",
+      "title": "Rpm conversion",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{5}\\) kg moves at constant speed on a smooth horizontal table in a circle of radius \\(\\frac{5}{2}\\) m. A taut central string holds it in the path. It makes 15 revolutions per minute. Find its linear speed.</p>",
+      "hint_html": "<p>Use \\(v=r\\omega\\).</p>",
+      "answer_html": "<p>\\(\\frac{5 \\pi}{4}\\) m/s</p>",
+      "solution_html": "<p>\\(\\omega=\\frac{2\\pi(15)}{60}=\\frac{\\pi}{2}\\).</p><p>\\(v=\\frac{5}{2}(\\frac{\\pi}{2})=\\frac{5 \\pi}{4}\\).</p><p>\\(\\frac{5 \\pi}{4}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*pi/4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*pi/4",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 \\pi}{4}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-001"
+    },
+    {
+      "id": "cm9231-short-002",
+      "family_uid": "fm-circular-l1-short-rpm-conversion",
+      "lesson": "angular",
+      "title": "Rpm conversion",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{4}{5}\\) kg moves at constant speed on a smooth horizontal table in a circle of radius \\(3\\) m. A taut central string holds it in the path. It makes 18 revolutions per minute. Find the tension.</p>",
+      "hint_html": "<p>Resolve inward, using \\(T=mr\\omega^2\\).</p>",
+      "answer_html": "<p>\\(\\frac{108 \\pi^{2}}{125}\\) N</p>",
+      "solution_html": "<p>\\(\\omega=\\frac{2\\pi(18)}{60}=\\frac{3 \\pi}{5}\\).</p><p>\\(v=3(\\frac{3 \\pi}{5})=\\frac{9 \\pi}{5}\\).</p><p>\\(T=\\frac{4}{5}(3)(\\frac{3 \\pi}{5})^2=\\frac{108 \\pi^{2}}{125}\\) N.</p><p>\\(\\frac{108 \\pi^{2}}{125}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "108*pi**2/125",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "108*pi**2/125",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{108 \\pi^{2}}{125}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-002"
+    },
+    {
+      "id": "cm9231-short-003",
+      "family_uid": "fm-circular-l1-short-rpm-conversion",
+      "lesson": "angular",
+      "title": "Rpm conversion",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg moves at constant speed on a smooth horizontal table in a circle of radius \\(\\frac{7}{2}\\) m. A taut central string holds it in the path. It makes 21 revolutions per minute. Find its angular speed.</p>",
+      "hint_html": "<p>Convert rpm to rad/s.</p>",
+      "answer_html": "<p>\\(\\frac{7 \\pi}{10}\\) rad/s</p>",
+      "solution_html": "<p>\\(\\omega=\\frac{2\\pi(21)}{60}=\\frac{7 \\pi}{10}\\).</p><p>\\(\\frac{7 \\pi}{10}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "7*pi/10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "7*pi/10",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{7 \\pi}{10}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-003"
+    },
+    {
+      "id": "cm9231-mc-003",
+      "family_uid": "fm-circular-l1-mc-period-and-frequency",
+      "lesson": "angular",
+      "title": "Period and frequency",
+      "collection": "short",
+      "prompt_html": "<p>Which quantity is the reciprocal of the period?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Frequency</p>",
+      "solution_html": "<p>Frequency is measured in revolutions per second.</p><p>Frequency</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "Frequency",
+            "1": "Radius",
+            "2": "Linear speed",
+            "3": "Angular speed"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Frequency</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-003"
+    },
+    {
+      "id": "cm9231-mc-004",
+      "family_uid": "fm-circular-l1-mc-period-and-frequency",
+      "lesson": "angular",
+      "title": "Period and frequency",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels uniformly around a horizontal circle of radius \\(\\frac{7}{2}\\) m, completing each revolution in \\(\\frac{9}{2}\\) s. Find the radial acceleration. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p>6.82 m/s^2</p>",
+      "solution_html": "<p>\\(a_r=\\frac{v^2}{r}=\\frac{56 \\pi^{2}}{81}\\).</p><p>6.82 m/s^2</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "13.6 m/s^2",
+            "1": "6.82 m/s^2",
+            "2": "46.6 m/s^2",
+            "3": "3.41 m/s^2"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 6.82 m/s^2</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-004"
+    },
+    {
+      "id": "cm9231-short-004",
+      "family_uid": "fm-circular-l1-short-period-and-frequency",
+      "lesson": "angular",
+      "title": "Period and frequency",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels uniformly around a horizontal circle of radius \\(2\\) m, completing each revolution in \\(3\\) s. Find the radial acceleration.</p>",
+      "hint_html": "<p>Use \\(\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p>\\(\\frac{8 \\pi^{2}}{9}\\) m/s^2</p>",
+      "solution_html": "<p>\\(f=\\frac{1}{P}=\\frac{1}{3}\\) Hz.</p><p>\\(v=\\frac{2\\pi r}{P}=\\frac{4 \\pi}{3}\\).</p><p>\\(a_r=\\frac{v^2}{r}=\\frac{8 \\pi^{2}}{9}\\).</p><p>\\(\\frac{8 \\pi^{2}}{9}\\) m/s^2</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8*pi**2/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8*pi**2/9",
+            "precision": "3sf",
+            "unit": "m/s^2"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{8 \\pi^{2}}{9}\\) m/s^2</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-004"
+    },
+    {
+      "id": "cm9231-short-005",
+      "family_uid": "fm-circular-l1-short-period-and-frequency",
+      "lesson": "angular",
+      "title": "Period and frequency",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels uniformly around a horizontal circle of radius \\(\\frac{5}{2}\\) m, completing each revolution in \\(\\frac{7}{2}\\) s. Find the frequency.</p>",
+      "hint_html": "<p>Take the reciprocal of the period.</p>",
+      "answer_html": "<p>\\(\\frac{2}{7}\\) Hz</p>",
+      "solution_html": "<p>\\(f=\\frac{1}{P}=\\frac{2}{7}\\) Hz.</p><p>\\(\\frac{2}{7}\\) Hz</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2/7",
+            "precision": "3sf",
+            "unit": "Hz"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2}{7}\\) Hz</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-005"
+    },
+    {
+      "id": "cm9231-short-006",
+      "family_uid": "fm-circular-l1-short-period-and-frequency",
+      "lesson": "angular",
+      "title": "Period and frequency",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels uniformly around a horizontal circle of radius \\(3\\) m, completing each revolution in \\(4\\) s. Find the speed.</p>",
+      "hint_html": "<p>Use circumference divided by period.</p>",
+      "answer_html": "<p>\\(\\frac{3 \\pi}{2}\\) m/s</p>",
+      "solution_html": "<p>\\(f=\\frac{1}{P}=\\frac{1}{4}\\) Hz.</p><p>\\(v=\\frac{2\\pi r}{P}=\\frac{3 \\pi}{2}\\).</p><p>\\(\\frac{3 \\pi}{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3*pi/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3*pi/2",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3 \\pi}{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-006"
+    },
+    {
+      "id": "cm9231-mc-005",
+      "family_uid": "fm-circular-l1-mc-inverse-radius",
+      "lesson": "angular",
+      "title": "Inverse radius",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels at constant speed on a circle. What changes?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>The direction of its velocity</p>",
+      "solution_html": "<p>Velocity is a vector; a change of direction is acceleration.</p><p>The direction of its velocity</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "The direction of its velocity",
+            "1": "The radius of the circle",
+            "2": "Its mass",
+            "3": "Its speed"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The direction of its velocity</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-005"
+    },
+    {
+      "id": "cm9231-mc-006",
+      "family_uid": "fm-circular-l1-mc-inverse-radius",
+      "lesson": "angular",
+      "title": "Inverse radius",
+      "collection": "variant",
+      "prompt_html": "<p>A particle moves with constant speed 9 m/s and inward acceleration 7 m/s² in a horizontal circle. Find the time for one revolution. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(\\frac{2\\pi}{\\omega}\\).</p>",
+      "answer_html": "<p>8.08 s</p>",
+      "solution_html": "<p>\\(P=\\frac{2\\pi}{\\frac{7}{9}}=\\frac{18 \\pi}{7}\\).</p><p>8.08 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "16.2 s",
+            "1": "8.08 s",
+            "2": "65.3 s",
+            "3": "4.04 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 8.08 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-006"
+    },
+    {
+      "id": "cm9231-short-007",
+      "family_uid": "fm-circular-l1-short-inverse-radius",
+      "lesson": "angular",
+      "title": "Inverse radius",
+      "collection": "short",
+      "prompt_html": "<p>A particle moves with constant speed 6 m/s and inward acceleration 4 m/s² in a horizontal circle. Find the radius.</p>",
+      "hint_html": "<p>Rearrange \\(a_r=\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p>\\(9\\) m</p>",
+      "solution_html": "<p>\\(r=\\frac{6^2}{4}=9\\) m.</p><p>\\(9\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "9",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(9\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-007"
+    },
+    {
+      "id": "cm9231-short-008",
+      "family_uid": "fm-circular-l1-short-inverse-radius",
+      "lesson": "angular",
+      "title": "Inverse radius",
+      "collection": "variant",
+      "prompt_html": "<p>A particle moves with constant speed 7 m/s and inward acceleration 5 m/s² in a horizontal circle. Find the angular speed.</p>",
+      "hint_html": "<p>Use \\(a_r=v\\omega\\).</p>",
+      "answer_html": "<p>\\(\\frac{5}{7}\\) rad/s</p>",
+      "solution_html": "<p>\\(r=\\frac{7^2}{5}=\\frac{49}{5}\\) m.</p><p>\\(\\omega=\\frac{5}{7}=\\frac{5}{7}\\).</p><p>\\(\\frac{5}{7}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5/7",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5}{7}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-008"
+    },
+    {
+      "id": "cm9231-short-009",
+      "family_uid": "fm-circular-l1-short-inverse-radius",
+      "lesson": "angular",
+      "title": "Inverse radius",
+      "collection": "variant",
+      "prompt_html": "<p>A particle moves with constant speed 8 m/s and inward acceleration 6 m/s² in a horizontal circle. Find the time for one revolution.</p>",
+      "hint_html": "<p>Use \\(\\frac{2\\pi}{\\omega}\\).</p>",
+      "answer_html": "<p>\\(\\frac{8 \\pi}{3}\\) s</p>",
+      "solution_html": "<p>\\(r=\\frac{8^2}{6}=\\frac{32}{3}\\) m.</p><p>\\(\\omega=\\frac{6}{8}=\\frac{3}{4}\\).</p><p>\\(P=\\frac{2\\pi}{\\frac{3}{4}}=\\frac{8 \\pi}{3}\\).</p><p>\\(\\frac{8 \\pi}{3}\\) s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8*pi/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8*pi/3",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{8 \\pi}{3}\\) s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-009"
+    },
+    {
+      "id": "cm9231-mc-007",
+      "family_uid": "fm-circular-l1-mc-compare-orbits",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "short",
+      "prompt_html": "<p>Two particles have the same linear speed. B has twice the radius of A. What is the ratio of their radial accelerations B:A?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\frac{1}{2}\\)</p>",
+      "solution_html": "<p>At equal speed, \\(a_r\\) is inversely proportional to radius.</p><p>\\(\\frac{1}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{1}{2}\\)",
+            "1": "\\(4\\)",
+            "2": "\\(2\\)",
+            "3": "\\(1\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-007"
+    },
+    {
+      "id": "cm9231-mc-008",
+      "family_uid": "fm-circular-l1-mc-compare-orbits",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "variant",
+      "prompt_html": "<p>Particles A and B, each of mass \\(2\\) kg, rotate with the same angular speed \\(\\frac{7}{2}\\) rad/s in separate horizontal circles. A has radius \\(3\\) m and B has radius 6 times that of A. If A and B instead have equal linear speeds, find the ratio of their radial accelerations B:A. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(a_r=\\frac{v^2}{r}\\) for equal speeds.</p>",
+      "answer_html": "<p>0.167</p>",
+      "solution_html": "<p>\\(\\frac{a_B}{a_A}=\\frac{r_A}{r_B}=\\frac{1}{6}\\).</p><p>0.167</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "0.0278",
+            "1": "0.333",
+            "2": "0.167",
+            "3": "0.0833"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.167</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-008"
+    },
+    {
+      "id": "cm9231-short-010",
+      "family_uid": "fm-circular-l1-short-compare-orbits",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "short",
+      "prompt_html": "<p>Particles A and B, each of mass \\(1\\) kg, rotate with the same angular speed \\(2\\) rad/s in separate horizontal circles. A has radius \\(\\frac{3}{2}\\) m and B has radius 3 times that of A. Find the inward resultant force on B.</p>",
+      "hint_html": "<p>Use the radius of B in \\(mr\\omega^2\\).</p>",
+      "answer_html": "<p>\\(18\\) N</p>",
+      "solution_html": "<p>\\(\\frac{v_B}{v_A}=\\frac{r_B}{r_A}=3\\).</p><p>\\(F_B=(1)(3)(\\frac{3}{2})(2)^2=18\\).</p><p>\\(18\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(18\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-010"
+    },
+    {
+      "id": "cm9231-short-011",
+      "family_uid": "fm-circular-l1-short-compare-orbits",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "variant",
+      "prompt_html": "<p>Particles A and B, each of mass \\(\\frac{4}{3}\\) kg, rotate with the same angular speed \\(\\frac{5}{2}\\) rad/s in separate horizontal circles. A has radius \\(2\\) m and B has radius 4 times that of A. If A and B instead have equal linear speeds, find the ratio of their radial accelerations B:A.</p>",
+      "hint_html": "<p>Use \\(a_r=\\frac{v^2}{r}\\) for equal speeds.</p>",
+      "answer_html": "<p>\\(\\frac{1}{4}\\)</p>",
+      "solution_html": "<p>\\(\\frac{v_B}{v_A}=\\frac{r_B}{r_A}=4\\).</p><p>\\(F_B=(\\frac{4}{3})(4)(2)(\\frac{5}{2})^2=\\frac{200}{3}\\).</p><p>\\(\\frac{a_B}{a_A}=\\frac{r_A}{r_B}=\\frac{1}{4}\\).</p><p>\\(\\frac{1}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1/4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1/4",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-011"
+    },
+    {
+      "id": "cm9231-short-012",
+      "family_uid": "fm-circular-l1-short-compare-orbits",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "variant",
+      "prompt_html": "<p>Particles A and B, each of mass \\(\\frac{5}{3}\\) kg, rotate with the same angular speed \\(3\\) rad/s in separate horizontal circles. A has radius \\(\\frac{5}{2}\\) m and B has radius 5 times that of A. Find the ratio of the speed of B to the speed of A.</p>",
+      "hint_html": "<p>Use \\(v=r\\omega\\).</p>",
+      "answer_html": "<p>\\(5\\)</p>",
+      "solution_html": "<p>\\(\\frac{v_B}{v_A}=\\frac{r_B}{r_A}=5\\).</p><p>\\(5\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-012"
+    },
+    {
+      "id": "cm9231-written-001",
+      "family_uid": "cm9231-written-001",
+      "lesson": "angular",
+      "title": "Compare orbits",
+      "collection": "exam",
+      "prompt_html": "<p>Particles A and B, each of mass \\(\\frac{2}{3}\\) kg, rotate with the same angular speed \\(\\frac{3}{2}\\) rad/s in separate horizontal circles. A has radius \\(1\\) m and B has radius 2 times that of A.</p><ol class=\"exam-parts\"><li><p>Find the ratio of the speed of B to the speed of A.</p> <span>[1]</span></li><li><p>Find the inward resultant force on B.</p> <span>[2]</span></li><li><p>If A and B instead have equal linear speeds, find the ratio of their radial accelerations B:A.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-001.svg\" width=\"440\" height=\"240\" alt=\"compare orbits schematic; refer to the written data for dimensions.\"><figcaption>compare orbits schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use \\(v=r\\omega\\). (b) Use the radius of B in \\(mr\\omega^2\\). (c) Use \\(a_r=\\frac{v^2}{r}\\) for equal speeds.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(2\\)</p><p><strong>(b)</strong></p><p>\\(3\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{1}{2}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{v_B}{v_A}=\\frac{r_B}{r_A}=2\\).</p><p>\\(2\\)</p><h3>Part (b)</h3><p>\\(F_B=(\\frac{2}{3})(2)(1)(\\frac{3}{2})^2=3\\).</p><p>\\(3\\) N</p><h3>Part (c)</h3><p>\\(\\frac{a_B}{a_A}=\\frac{r_A}{r_B}=\\frac{1}{2}\\).</p><p>\\(\\frac{1}{2}\\)</p>",
+      "marks": 4,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(2\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the radius of B in \\(mr\\omega^2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(3\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(\\frac{1}{2}\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-001"
+    }
+  ]
+}

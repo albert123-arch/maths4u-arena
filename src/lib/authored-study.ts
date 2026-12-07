@@ -62,7 +62,8 @@ import previous9231MechanicsProjectiles from "../../content/original/9231-mechan
 import study9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study-v1.json";
 import previous9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study.json";
 import study9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study-v1.json";
-import study9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study.json";
+import previous9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study.json";
+import study9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study-v1.json";
 import study9231MechanicsHooke from "../../content/original/9231-mechanics/hooke-study.json";
 import study9231MechanicsVariable from "../../content/original/9231-mechanics/variable-study.json";
 import study9231MechanicsMomentum from "../../content/original/9231-mechanics/momentum-study.json";
@@ -261,6 +262,7 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
 function lessonById(id: string, version?: string) {
+  if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231MechanicsCircular,id))return (previous9231MechanicsCircular as Record<string,AuthoredLesson>)[id];
   // An application release must not activate a new teaching edition ahead of
   // its fingerprint-approved database package. Historical task keys stay pinned.
   if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231MechanicsEquilibrium,id))return (previous9231MechanicsEquilibrium as Record<string,AuthoredLesson>)[id];
@@ -356,7 +358,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -490,7 +492,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

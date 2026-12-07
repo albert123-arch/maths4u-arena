@@ -16,6 +16,7 @@ import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
 import styles from "./lesson-study.module.css";
 
+const CircularExplorer = dynamic(()=>import("./circular-explorer"));
 const EquilibriumExplorer = dynamic(()=>import("./equilibrium-explorer"));
 const ProjectilesExplorer = dynamic(()=>import("./projectiles-explorer"));
 const PgfExplorer = dynamic(()=>import("./pgf-explorer"));
@@ -172,7 +173,7 @@ function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlo
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
     case "mechanics":
-      return block.chapter==="equilibrium"?<EquilibriumExplorer key={block.id} exploration={block.exploration}/>:<ProjectilesExplorer key={block.id} exploration={block.exploration}/>;
+      return block.chapter==="circular"?<CircularExplorer key={block.id} exploration={block.exploration}/>:block.chapter==="equilibrium"?<EquilibriumExplorer key={block.id} exploration={block.exploration}/>:<ProjectilesExplorer key={block.id} exploration={block.exploration}/>;
     case "exploration":
       return <PgfExplorer exploration={block.exploration} moments={block.moments} />;
     case "check":

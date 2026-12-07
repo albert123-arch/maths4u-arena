@@ -28,6 +28,7 @@ import fp2Matrices2 from "../../content/original/9231-fp2/matrices2-v1.0.1.json"
 import mechanicsVariable from "../../content/original/9231-mechanics/variable-v1.json";
 import mechanicsMomentum from "../../content/original/9231-mechanics/momentum-v1.json";
 import mechanicsHooke from "../../content/original/9231-mechanics/hooke-v1.json";
+import mechanicsCircularLearningV1 from "../../content/original/9231-mechanics/circular-learning-v1.json";
 import mechanicsCircular from "../../content/original/9231-mechanics/circular-v1.json";
 import mechanicsEquilibriumLearningV1 from "../../content/original/9231-mechanics/equilibrium-learning-v1.json";
 import mechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-v1.json";
@@ -221,6 +222,7 @@ type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: Readonly
 const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
+  reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),
   reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(fp2Matrices2, fp2Matrices2LearningV2),
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
@@ -347,7 +349,7 @@ export function packageQuestions(key:string, version?: string) {
   const questions=p.questions.filter(q=>q.lesson===l.key);
   // Keep canonical versions/assignments intact; new learners start with the
   // methods taught in the new mechanics sequence, before the retained hybrids.
-  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium"].includes(p.key)?bankRevision(p.key,p.version):undefined;
+  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular"].includes(p.key)?bankRevision(p.key,p.version):undefined;
   if(mechanicsRevision){const earlier=new Set(mechanicsRevision.previous.questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
   return questions.map(original=>{
     const q=mechanicsOwnerPresentation(original);
