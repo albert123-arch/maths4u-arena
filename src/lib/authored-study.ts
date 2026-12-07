@@ -60,7 +60,8 @@ import previous9231Fp2Ode from "../../content/original/9231-fp2/ode-study.json";
 import study9231Fp2Ode from "../../content/original/9231-fp2/ode-study-v1.json";
 import previous9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study.json";
 import study9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study-v1.json";
-import study9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study.json";
+import previous9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study.json";
+import study9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study-v1.json";
 import study9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study.json";
 import study9231MechanicsHooke from "../../content/original/9231-mechanics/hooke-study.json";
 import study9231MechanicsVariable from "../../content/original/9231-mechanics/variable-study.json";
@@ -262,6 +263,7 @@ const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "s
 function lessonById(id: string, version?: string) {
   // An application release must not activate a new teaching edition ahead of
   // its fingerprint-approved database package. Historical task keys stay pinned.
+  if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231MechanicsEquilibrium,id))return (previous9231MechanicsEquilibrium as Record<string,AuthoredLesson>)[id];
   if(version === "1.0.0" && Object.hasOwn(study9231MechanicsProjectiles,id))return (previous9231MechanicsProjectiles as Record<string,AuthoredLesson>)[id];
   if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp1Roots, id)) {
     return (previous9231Fp1Roots as Record<string, AuthoredLesson>)[id];

@@ -98,6 +98,11 @@ def verify_teaching(chapter,n):
   assert 64-30==34 and S.Rational(3,2)+S.Rational(34,80)==S.Rational(77,40)
   assert S.sqrt(2*10*5)==10 and 12*(2*S.Rational(1,2)*10/10)==12
   return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=10)
+ if (chapter,n)==('equilibrium',1):
+  assert 3*8-2*6==12 and -15*S.Rational(8,10)==-12
+  assert 2*(-7)-3*4==-26 and (12+18)==30 and S.Rational(18*5,30)==3
+  assert 5*12*S.sin(S.pi/6)==30
+  return dict(sourceExamples=2,additionalExamples=1,stop=1,yourTurns=2,independentAssertions=6)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -215,3 +220,15 @@ These are optional cross-topic applications, not new independent requirements of
  prerequisite='Optional cross-topic work: complete work and energy, vertical circular motion and smooth impacts in Momentum. Review why tension is non-negative. This lesson does not gate completion of the six core projectile lessons.',
  mistake='Do not use circular acceleration after the string detaches, or projectile equations while a track supplies a force. Transfer the state at the event, then select the new model.'
 )
+
+TEACHING['equilibrium',1]=dict(
+ stop=[choice('decision','Can a force far from the pivot have zero moment?','Yes: its line of action can pass through the pivot.','No: moment always increases with distance.')],
+ yt=[[numeric('moment','Signed moment, anticlockwise positive','-26','N m')],[numeric('force','Downward force','30','N'),numeric('position','Position x from the left end','3','m')]],
+ glossary=[('Rigid body','An extended body whose shape does not change in the model.'),('Line of action','The straight line along which a force acts.'),('Moment arm','The perpendicular distance from the pivot to the line of action.'),('Couple','Equal opposite parallel forces on different lines, with a nonzero turning effect.'),('Unilateral contact','A surface can push, but cannot pull the body towards itself.')],
+ prerequisite='Resolve forces into signed horizontal and vertical components. Recall perpendicular distance, sine and the difference between mass and weight.',explorer='moment',
+ revision=r'''## Balance forces and turning effects
+$$\sum F_x=0,\quad\sum F_y=0,\quad\sum M_O=0,\qquad M_O=xF_y-yF_x.$$
+Choose anticlockwise positive. A force through the pivot has zero moment. A smooth hinge supplies two force components, not a resisting couple. Weight acts vertically through $G$.
+**Example.** At $(3,2)$ m, force $(6,8)$ N has moment $24-12=12$ N m anticlockwise. Zero resultant force alone does not establish equilibrium.''',revision_check='At $(2,3)$ m a force $(4,-7)$ N has moment $-26$ N m. Check both perpendicular arms.',
+ extra_example=(r'A force of 12 N acts at $30^\circ$ above a horizontal rod, 5 m from the pivot. Find its moment.',[r'The vertical component is $12\sin30^\circ=6$ N. The horizontal component passes through the pivot.',r'The signed anticlockwise moment is $5(6)=30$ N m. Equivalently use $12(5\sin30^\circ)$.']),
+ yt_solutions=[r'$M=2(-7)-3(4)=-26$ N m. The negative sign means clockwise.',r'Vertical balance requires $P=12+18=30$ N. About the left end, $30x=18(5)$, so $x=3$ m. Both force and moment balance hold.'])

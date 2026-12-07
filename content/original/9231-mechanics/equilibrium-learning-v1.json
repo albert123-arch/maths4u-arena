@@ -1,0 +1,1263 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "preserveRetiredProgress": true,
+  "practicePool": true,
+  "retiredQuestions": [],
+  "lessons": [
+    {
+      "key": "moments",
+      "id": "fm_equilibrium_moments",
+      "title": "Moments and equilibrium conditions",
+      "summary": "Identify forces on a rigid body, calculate signed moments, choose an efficient pivot and test both conditions of equilibrium.",
+      "objective": "Identify forces on a rigid body, calculate signed moments, choose an efficient pivot and test both conditions of equilibrium.",
+      "before": "<p>Resolve forces into signed horizontal and vertical components. Recall perpendicular distance, sine and the difference between mass and weight.</p>",
+      "ideas": "<p>A particle has no size in the model. A rigid body has size but does not deform. The weight \\(W=mg\\) of a body in a uniform gravitational field acts vertically downwards through its centre of mass \\(G\\). A uniform body has a centre of mass on each line or plane of symmetry.</p><p>A force has a turning effect about a point \\(O\\). Its moment has magnitude \\(Fd\\), where \\(d\\) is the <strong>perpendicular</strong> distance from \\(O\\) to the line of action. The unit is \\(\\mathrm{N\\,m}\\). A force whose line of action passes through \\(O\\) has zero moment about \\(O\\), even when the force is large.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/01-moments.svg\" width=\"547\" height=\"228\" alt=\"Moment arms and a balanced force system.\"><figcaption>Moment arms and a balanced force system.</figcaption></figure><p>Choose anticlockwise as positive. A force \\(\\mathbf F=(F_x,F_y)\\) at displacement \\((x,y)\\) from \\(O\\) has signed moment</p><p>\\[M_O=xF_y-yF_x.\\]</p><p>This is just the sum of the two perpendicular turning effects; vector products are not required. Alternatively use \\(Fd\\) with the correct sign. If a force acts at angle \\(\\phi\\) to the line from \\(O\\) to its application point, the magnitude is \\(rF|\\sin\\phi|\\).</p><p>For a single rigid body acted on by coplanar forces, all three conditions are necessary and sufficient for static balance:</p><p>\\[\\sum F_x=0,\\qquad \\sum F_y=0,\\qquad \\sum M_O=0.\\]</p><p>Use any convenient point \\(O\\). Taking moments about a point through which unknown forces act eliminates those forces from that equation. The force equations are still needed. The static model also requires physical contact and friction constraints to hold; the algebra alone does not guarantee a feasible contact.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Contact or model</th><th scope=\"col\">Force to draw</th></tr></thead><tbody><tr><td>Smooth surface</td><td>Normal reaction, perpendicular to surface</td></tr><tr><td>Rough surface</td><td>Normal reaction and tangential friction</td></tr><tr><td>Smooth hinge</td><td>Two unknown reaction components, no resisting couple</td></tr><tr><td>Light taut string</td><td>Tension towards the other end of the string</td></tr><tr><td>Uniform rod</td><td>Weight at midpoint (unless described as light)</td></tr></tbody></table></div><p><strong>Free-body diagram routine.</strong> Isolate the body. Draw each external force once, at its correct point or line of action. Mark axes, angles, lengths and \\(G\\). Do not draw internal joint forces within a single rigid assembly. If a friction direction is uncertain, assume one direction and interpret the sign after solving.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "Do not use a distance along the rod when the force is oblique without resolving the force or finding the perpendicular distance.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — resolve a moment",
+          "question": "<p>A force has components 6 N to the right and 8 N upwards at the point \\((3,2)\\) m. Find its moment about the origin.</p>",
+          "solution": "<p>The upward component produces \\(3(8)=24\\) N m anticlockwise; the horizontal component produces \\(2(6)=12\\) N m clockwise.</p><p>The resultant moment is \\(24-12=12\\) N m anticlockwise. Notice that the distance \\(\\sqrt{13}\\) m is not the perpendicular moment arm.</p>",
+          "verification": "fm-equilibrium-v1-l01-example-1"
+        },
+        {
+          "title": "Worked example 2 — equal forces, different lines of action",
+          "question": "<p>Two vertical forces of 15 N act on a horizontal light rod. The left force acts upwards and the right force acts downwards, 0.8 m away. Is this sufficient for equilibrium?</p>",
+          "solution": "<p>The resultant force is zero.</p><p>Taking moments about the left end gives \\(M=-15(0.8)=-12\\) N m.</p><p>So the body is not in equilibrium; a clockwise turning effect remains.</p><p>The result is the same about any point because the resultant force is zero.</p>",
+          "verification": "fm-equilibrium-v1-l01-example-2"
+        },
+        {
+          "title": "Worked example 3 — check the physical event",
+          "question": "<p>A force of 12 N acts at \\(30^\\circ\\) above a horizontal rod, 5 m from the pivot. Find its moment.</p>",
+          "solution": "<p>The vertical component is \\(12\\sin30^\\circ=6\\) N. The horizontal component passes through the pivot.</p><p>The signed anticlockwise moment is \\(5(6)=30\\) N m. Equivalently use \\(12(5\\sin30^\\circ)\\).</p>",
+          "verification": "fm-equilibrium-v1-l01-example-3"
+        }
+      ]
+    },
+    {
+      "key": "laminas",
+      "id": "fm_equilibrium_laminas",
+      "title": "Plane laminas, suspension and toppling",
+      "summary": "Use signed areas for the centre, then test its line of weight against the support.",
+      "objective": "Find centres of composite laminas and complete equilibrium ranges for suspension, tilting and cut shapes.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments\">moments and weighted centres</a>. Review <a href=\"/courses/maths4u-9709-p1/topics/orig_quadratics_inequalities\">quadratic inequalities</a>. Uniform lamina means constant mass per unit area, not necessarily equal masses for unequal pieces.</p>",
+      "ideas": "<h3>Areas can stand in for masses only under a common density</h3><p>A rectangle has its centre at its geometric centre; a uniform triangle has the average of its three vertex coordinates. For a composite uniform lamina, replace mass by area in the first-moment equations. A removed piece contributes negative area and negative first moment.</p>\\[\\begin{gathered}\\bar x=\\frac{A_0x_0-A_hx_h}{A_0-A_h}\\\\\\bar y=\\frac{A_0y_0-A_hy_h}{A_0-A_h}\\end{gathered}\\]<p>Choose disjoint pieces, or explicitly subtract overlaps. Keep the remaining area positive. A similar planar piece scaled by \\(q\\) has area scaled by \\(q^2\\), not \\(q\\). For a wire frame use line masses instead of filled-in areas.</p><h3>A named angle requires the correct reference line</h3><p>When suspended from \\(S\\), the vector from S to the centre of mass becomes vertically downward. The angle between a body side and the vertical is therefore the angle between that side and the S-to-centre line in the original diagram. Use the correct opposite and adjacent distances, including their signs when deciding the orientation.</p><h3>Toppling is a support-boundary condition</h3><p>On a horizontal supporting segment, the vertical projection of the centre must lie within the segment. At an endpoint the object is in limiting equilibrium. If a corner has been removed, the surviving base may be shorter than the original width.</p><h3>Tilting changes the projection, not the body-fixed centre</h3><p>Let the base run from downhill coordinate \\(0\\) to uphill coordinate \\(b\\), and let the centre have body-fixed coordinates \\((\\bar x,\\bar y)\\), with \\(\\bar y&gt;0\\). If the base rises to the right at angle \\(\\alpha\\), the weight line intersects it at</p>\\[\\begin{gathered}s=\\bar x-\\bar y\\tan\\alpha\\\\0\\le s\\le b\\end{gathered}\\]<p>At downhill toppling, \\(\\tan\\alpha_T=\\bar x/\\bar y\\). A different supporting edge or tilt direction changes the geometry. Do not use a radius or half-width without identifying the actual pivot.</p><h3>Sliding can happen before toppling</h3><p>When weight and the plane contact are the only external forces, the required friction-to-normal ratio is \\(\\tan\\alpha\\). Thus no sliding requires \\(\\tan\\alpha\\le\\mu\\). Compare this threshold with the toppling threshold. Saying “friction is sufficient” is an assumption; otherwise check it.</p>",
+      "method": "<ol><li>Select body-fixed axes and disjoint positive and removed pieces.</li><li>Calculate both first moments using area or the actual masses.</li><li>For hanging, compare the suspension-to-centre line with the named side.</li><li>For standing or tilting, locate the weight-line projection on the actual base.</li><li>Intersect geometric, positivity, friction and endpoint conditions.</li></ol>",
+      "mistakes": [
+        "A hole subtracts both mass and first moment.",
+        "The centre of a triangle is not generally halfway up its height.",
+        "The suspension angle to one side may be complementary to another named angle.",
+        "Toppling depends on the surviving support, not the outline before cutting.",
+        "Check sliding separately before claiming that a toppling threshold is reached."
+      ],
+      "examples": [
+        {
+          "title": "1 · An off-centre rectangular hole",
+          "question": "<p>A uniform \\(6\\) cm by \\(4\\) cm rectangle occupies \\(0\\le x\\le6,\\ 0\\le y\\le4\\). A \\(2\\) cm by \\(2\\) cm rectangle centred at \\((4,2)\\) is removed. Find the remaining centre of mass.</p>",
+          "solution": "\\[\\begin{gathered}A=24-4=20\\\\20\\bar x=24(3)-4(4)=56\\\\20\\bar y=24(2)-4(2)=40\\\\G=\\left(\\frac{14}5,2\\right)\\end{gathered}\\]<p>The hole is to the right of the original centre, so the remaining centre moves left. The horizontal symmetry through y=2 is preserved.</p>",
+          "verification": "MEQU-E-L1"
+        },
+        {
+          "title": "2 · Read the suspension angle from the geometry",
+          "question": "<p>A uniform lamina is formed from the triangle with vertices \\((0,0),(6,0),(6,3)\\) and the rectangle \\(6\\le x\\le8,\\ 0\\le y\\le3\\). It is held rigidly as one body and suspended from \\(S=(0,3)\\). Find its centre and the tangent of the angle between the originally downward side from S to the origin and the downward vertical.</p>",
+          "solution": "\\[\\begin{gathered}A_1=9,\\quad G_1=(4,1)\\\\A_2=6,\\quad G_2=\\left(7,\\frac32\\right)\\\\\\bar x=\\frac{9(4)+6(7)}{15}=\\frac{26}5\\\\\\bar y=\\frac{9(1)+6(3/2)}{15}=\\frac65\\\\G=\\left(\\frac{26}5,\\frac65\\right)\\\\\\tan\\phi=\\frac{26/5}{3-6/5}=\\frac{26}9\\end{gathered}\\]<p>The two pieces share their vertical joining edge. The vertical separation is measured from S, not from the original horizontal axis.</p>",
+          "verification": "MEQU-E-L2"
+        },
+        {
+          "title": "3 · Compare sliding with toppling",
+          "question": "<p>A uniform rectangular frame of mass m has a base from \\((0,0)\\) to \\((4,0)\\) and centre \\((2,3)\\). A particle of mass \\(\\frac m2\\) is fixed at \\((4,3)\\). The base is tilted upwards to the right, with friction coefficient \\(\\frac12\\). Which limit is reached first?</p>",
+          "solution": "\\[\\begin{gathered}\\bar x=\\frac{2+4/2}{1+1/2}=\\frac83,\\qquad\\bar y=3\\\\\\tan\\alpha_T=\\frac{8}{9}\\\\\\tan\\alpha_S=\\frac12\\lt\\frac89\\end{gathered}\\]<p>Sliding occurs first. The toppling calculation assumed contact could hold without sliding; the stated friction is not enough to reach that inclination.</p>",
+          "verification": "MEQU-E-L3"
+        },
+        {
+          "title": "4 · A complete range after a corner is cut away",
+          "question": "<p>From a uniform square \\(0\\le x,y\\le6\\), remove the triangle with vertices \\((0,0),(h,0),(0,6)\\), where \\(0\\lt h\\lt6\\). The remainder stands on the surviving bottom segment \\(h\\le x\\le6\\). Find the complete allowed h-range, including limiting equilibrium.</p>",
+          "solution": "\\[\\begin{gathered}A=36-3h\\\\\\bar x=\\frac{108-h^2}{36-3h}\\\\\\bar x\\ge h\\quad\\Longleftrightarrow\\quad h^2-18h+54\\ge0\\\\h=9\\pm3\\sqrt3\\\\0\\lt h\\le9-3\\sqrt3\\end{gathered}\\]<p>The upper condition \\(\\bar x\\le6\\) holds throughout the original geometric domain: \\(h^2-18h+108\\gt0\\). The smaller boundary is where the weight line reaches the newly cut base endpoint.</p>",
+          "verification": "MEQU-E-L4"
+        }
+      ]
+    },
+    {
+      "key": "solids",
+      "id": "fm_equilibrium_solids",
+      "title": "Composite solids, cavities and shells",
+      "summary": "Use volumes or surface areas consistently, and measure every centre from one reference.",
+      "objective": "Calculate centres of three-dimensional bodies and apply the correct suspension or toppling geometry.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_laminas\">signed first moments and toppling</a>. Review volumes, surface areas and similarity. Standard cone and hemisphere centre formulas may be used when stated; deriving them by integration is not required here.</p>",
+      "ideas": "<h3>Use the right physical measure</h3><p>For uniform solids of the same density, masses are proportional to volumes. For thin uniform shells of the same surface density, masses are proportional to material surface areas. An axial drawing shows geometry; its areas are not the masses of the three-dimensional components. Different densities must remain as factors.</p><h3>Standard centres and a common axial coordinate</h3><p>For a uniform cylinder the centre is halfway along its height. A solid cone of height h has its centre h/4 from the base, or 3h/4 from the vertex. A solid hemisphere of radius R has its centre 3R/8 from its plane face; a thin hemispherical shell has its centre R/2 from that face. These refer to different physical objects.</p>\\[\\begin{gathered}\\bar z=\\frac{\\sum m_i z_i}{\\sum m_i}\\end{gathered}\\]<p>Convert every quoted distance to the same origin and direction before combining it. A cone added above a cylinder has its centre above their joining plane, not above the cylinder's lower base by h/4 alone.</p><h3>Cavities and frusta</h3><p>A cavity subtracts mass and its own first moment. A blind bore has the centre of the removed cylinder at half its depth from the opening. A frustum can be treated as a larger cone minus a smaller similar cone. Use the cube of the linear scale factor for the solid-cone mass ratio.</p><h3>Count the shell surfaces actually present</h3><p>List lateral surfaces and each included end face separately. A circular joining face contributes mass only if the question retains it. A hemisphere's curved shell area is not its solid volume. The shell examples below state whether a hidden joining face exists.</p><h3>Equilibrium requires the right geometric projection</h3><p>For an axisymmetric body with centre height d above a circular base of radius R on a rough incline, downhill toppling occurs at \\(d\\tan\\alpha=R\\). Friction must also prevent sliding. When hanging from a rim point, use the centre's signed distance from the plane containing that rim. A curved contact can require a vertical through the contact point instead; the circular-base rule is not universal.</p>",
+      "method": "<ol><li>List real material components and removed regions with their density factors.</li><li>Choose one reference plane and write every component centre in that coordinate.</li><li>Use volume for solids and material area for shells.</li><li>Apply signed first moments and verify the remaining mass is positive.</li><li>Use the actual suspension point or support geometry and retain every admissible parameter root.</li></ol>",
+      "mistakes": [
+        "An axial cross-sectional area does not weight the masses of solid components.",
+        "A cone centre quoted from the vertex differs from the one quoted from its base.",
+        "A blind bore is not a hole through the full height.",
+        "A closed cylinder has end faces; an open joining rim does not create a new face.",
+        "A real algebraic root must still satisfy cavity-fit and geometric conditions."
+      ],
+      "examples": [
+        {
+          "title": "1 · A cone above a cylinder",
+          "question": "<p>A solid cylinder of radius 2 cm and height 6 cm carries a coaxial solid cone of the same radius and height 3 cm. Both have the same density. Use the cone centre at one quarter of its height above its base. Find the combined centre height and the toppling inclination on a sufficiently rough plane.</p>",
+          "solution": "\\[\\begin{gathered}V_{\\rm cyl}=24\\pi,\\quad z_{\\rm cyl}=3\\\\V_{\\rm cone}=4\\pi,\\quad z_{\\rm cone}=6+\\frac34=\\frac{27}4\\\\\\bar z=\\frac{24(3)+4(27/4)}{28}=\\frac{99}{28}\\\\\\tan\\alpha_T=\\frac2{\\bar z}=\\frac{56}{99}\\end{gathered}\\]<p>The common density and π cancel. The cone centre must include the height of the cylinder underneath it.</p>",
+          "verification": "MEQU-E-S1"
+        },
+        {
+          "title": "2 · A blind bore measured from the top",
+          "question": "<p>A cylinder of radius 3 cm and height 8 cm has a coaxial blind cylindrical bore of radius 1 cm and depth 4 cm, opening at the top. Find the remaining centre height above the base and its distance below the top.</p>",
+          "solution": "\\[\\begin{gathered}V_0=72\\pi,\\quad z_0=4\\\\V_h=4\\pi,\\quad z_h=8-\\frac42=6\\\\\\bar z=\\frac{72(4)-4(6)}{68}=\\frac{66}{17}\\\\d=8-\\bar z=\\frac{70}{17}\\end{gathered}\\]<p>The removed material is above the original centre, so the remaining centre moves down. Its distance below the top consequently increases.</p>",
+          "verification": "MEQU-E-S2"
+        },
+        {
+          "title": "3 · A frustum from two similar cones",
+          "question": "<p>A uniform solid frustum has lower radius \\(3r\\), upper radius r and height h. Find its centre height from the lower face. If \\(h=\\frac{13r}3\\) and it hangs from a lower rim point, find the tangent of the angle between a base diameter through that point and the downward vertical.</p>",
+          "solution": "\\[\\begin{gathered}H_{\\rm large}=\\frac32h,\\qquad H_{\\rm small}=\\frac12h\\\\m_{\\rm large}:m_{\\rm small}=27:1\\\\z_{\\rm large}=\\frac38h,\\qquad z_{\\rm small}=h+\\frac18h\\\\\\bar z=\\frac{27(3h/8)-9h/8}{26}=\\frac9{26}h\\\\\\tan\\phi=\\frac{\\bar z}{3r}=\\frac12\\end{gathered}\\]<p>The subtracted cone centre is measured from the lower face too. In the suspension calculation the horizontal offset is a radius, not a diameter.</p>",
+          "verification": "MEQU-E-S3"
+        },
+        {
+          "title": "4 · An open joining rim is not an extra disc",
+          "question": "<p>A thin cylindrical shell of radius a and height h has a lower circular face but no top face. A thin hemispherical cap of radius a joins its top rim; there is no internal circular face. All surfaces have the same mass per unit area. Use the cap centre a/2 above its plane face. Find the combined centre and the h-range for equilibrium on a rough incline with \\(\\tan\\alpha=\\frac12\\), assuming sliding is prevented.</p>",
+          "solution": "\\[\\begin{gathered}A_{\\rm side}=2\\pi ah,\\quad A_{\\rm bottom}=\\pi a^2\\\\A_{\\rm cap}=2\\pi a^2\\\\\\bar z=\\frac{ah^2+2a^2h+a^3}{2ah+3a^2}\\\\\\bar z=\\frac{(h+a)^2}{2h+3a}\\\\\\frac12\\bar z\\le a\\quad\\Longleftrightarrow\\quad h^2-2ah-5a^2\\le0\\\\0\\lt h\\le(1+\\sqrt6)a\\end{gathered}\\]<p>The top rim has no circular disc, so adding one would change both total mass and first moment. The upper endpoint is included because limiting toppling is allowed.</p>",
+          "verification": "MEQU-E-S4"
+        }
+      ]
+    },
+    {
+      "key": "contacts",
+      "id": "fm_equilibrium_contacts",
+      "title": "Contact forces, friction and linked constraints",
+      "summary": "Find the required forces before imposing friction limits or an elastic-string law.",
+      "objective": "Construct complete force-and-moment models and check all contact, friction and extension conditions.",
+      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments\">moments and reactions</a> and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_laminas\">centres and toppling</a>. Three written applications also use Hooke’s law, a later-topic prerequisite stated below. No dynamics of rotation or moment of inertia is needed in this chapter.</p>",
+      "ideas": "<h3>Draw a separate force at every contact</h3><p>A smooth plane supplies a force perpendicular to its surface. A smooth peg against a straight rod pushes perpendicular to the rod. A smooth circular surface pushes along its contact normal, through the circle centre. A hinge can have two components; a taut string pulls along its own length. Use the actual geometry to determine these directions.</p><h3>Friction is an inequality except at a specified limit</h3>\\[\\begin{gathered}|F|\\le\\mu N,\\qquad N\\ge0\\end{gathered}\\]<p>The sign of F comes from the tendency to slip or from the equilibrium equations. In limiting equilibrium, use equality with the specified impending-motion direction. At two rough contacts, each friction force has its own normal and coefficient; do not mix the two ratios. A coefficient need not be less than one unless the question says so.</p><h3>Moments, then force balance, then physical checks</h3><p>Choose a moment point that removes as many unknown reactions as possible. Resolve forces in convenient perpendicular directions and solve. Only after that compare the required friction with its allowed maximum, check normals are non-negative, and ensure a contact point lies on the actual rod or segment. Do not assume that friction always acts towards a wall.</p><h3>When a string is elastic</h3><p>For a light elastic string of natural length \\(\\ell_0\\), extended length \\(\\ell&gt;\\ell_0\\) and modulus \\(\\lambda\\),</p>\\[\\begin{gathered}T=\\lambda\\frac{\\ell-\\ell_0}{\\ell_0}\\end{gathered}\\]<p>Determine the equilibrium tension from moments and force balance, then use the actual extension in Hooke's law. Modulus has units of force. A string cannot provide compressive tension. With a rough ring, analyse the ring separately as well as the attached rod; their external forces are not identical.</p><h3>Curved bodies still need moment balance</h3><p>At a circular contact the normal passes through the centre, so its moment about the centre is zero. Tangential friction and a string attached elsewhere can still have nonzero moments. A horizontal pulling force does not automatically act through the centre. Check all signed lever arms before resolving parallel and perpendicular to an incline.</p><h3>Compare all possible failure boundaries</h3><p>A mathematically solved force system may still require a negative normal, a slack string or excessive friction. A contact can be lost before another friction limit is reached. Report the whole allowed parameter interval by intersecting every relevant condition.</p>",
+      "method": "<ol><li>Identify each contact normal, friction direction, hinge component and string force.</li><li>Write moment and force equations for the chosen body; separate connected bodies when needed.</li><li>Apply limiting friction only where the problem specifies the limit.</li><li>Use Hooke’s law only after finding the tension and actual extension.</li><li>Check all normals, friction bounds, geometry and parameter domains.</li></ol>",
+      "mistakes": [
+        "A smooth peg reaction is perpendicular to the contacting rod, not necessarily vertical.",
+        "Friction is not automatically at its maximum in ordinary equilibrium.",
+        "Each contact has its own normal reaction in the friction ratio.",
+        "Use extension divided by natural length, not total string length, in Hooke’s law.",
+        "A force through one moment point can still affect the force-balance equations."
+      ],
+      "examples": [
+        {
+          "title": "1 · A smooth wall and a rough floor",
+          "question": "<p>A uniform ladder of weight 100 N rests against a smooth vertical wall. Its inclination has \\(\\tan\\theta=\\frac34\\). Find the wall reaction, floor normal, required friction and least floor coefficient.</p>",
+          "solution": "\\[\\begin{gathered}R_B(L\\sin\\theta)=100\\left(\\frac L2\\cos\\theta\\right)\\\\R_B=\\frac{100}{2\\tan\\theta}=\\frac{200}3\\\\N=100,\\quad F=\\frac{200}3,\\quad\\mu_{\\min}=\\frac23\\end{gathered}\\]<p>The wall pushes away from itself, so floor friction acts towards it in this particular configuration. Equality in the friction law describes the least possible coefficient, not every equilibrium coefficient.</p>",
+          "verification": "MEQU-E-C1"
+        },
+        {
+          "title": "2 · A peg gives a different friction direction",
+          "question": "<p>A uniform rod of length \\(5a\\) and weight W rises to the right with \\(\\tan\\theta=\\frac43\\). Its lower end rests on rough horizontal ground. A smooth peg at distance \\(3a\\) along the rod pushes perpendicular to it, upwards-left. Find the peg reaction, floor normal, friction and least coefficient.</p>",
+          "solution": "\\[\\begin{gathered}3aR=W\\left(\\frac{5a}{2}\\right)\\frac35,\\qquad R=\\frac W2\\\\F=\\frac45R=\\frac25W\\quad\\text{rightwards}\\\\N=W-\\frac35R=\\frac7{10}W\\\\\\mu_{\\min}=\\frac FN=\\frac47\\end{gathered}\\]<p>The peg has a leftward component, so the floor friction here acts rightwards. All normal reactions are positive.</p>",
+          "verification": "MEQU-E-C2"
+        },
+        {
+          "title": "3 · Equilibrium tension before the elastic law",
+          "question": "<p>A horizontal rod of length \\(6a\\) and weight W is hinged at its left end. A cable runs from the right end to a wall point \\(8a\\) above the hinge. A load \\(\\frac W2\\) acts \\(4a\\) from the hinge. The cable is an elastic string of natural length \\(8a\\). Find T, both hinge components and its modulus.</p>",
+          "solution": "\\[\\begin{gathered}6a\\left(\\frac45T\\right)=3aW+4a\\left(\\frac W2\\right)\\\\T=\\frac{25}{24}W\\\\H=\\frac35T=\\frac58W\\\\V=\\frac32W-\\frac45T=\\frac23W\\\\\\ell=10a,\\qquad\\lambda=T\\frac{8a}{2a}=\\frac{25}6W\\end{gathered}\\]<p>The current length is obtained from the 6–8–10 triangle. Tension comes from equilibrium; the modulus then follows from the positive extension.</p>",
+          "verification": "MEQU-E-C3"
+        },
+        {
+          "title": "4 · A circular contact still has a friction moment",
+          "question": "<p>A thin ring of radius a and weight W rests on a rough plane rising rightwards with \\(\\tan\\alpha=\\frac34\\). A horizontal string pulls rightwards at the point whose radius is parallel to the plane on the upslope side. Find the tension and the coefficient at limiting equilibrium.</p>",
+          "solution": "\\[\\begin{gathered}\\sin\\alpha=\\frac35,\\qquad\\cos\\alpha=\\frac45\\\\aF=aT\\sin\\alpha\\\\T\\cos\\alpha+F=W\\sin\\alpha\\\\T=\\frac37W,\\quad F=\\frac9{35}W\\\\N=W\\cos\\alpha+T\\sin\\alpha=\\frac{37}{35}W\\\\\\mu=\\frac9{37}\\end{gathered}\\]<p>The normal passes through the ring centre, but the friction and off-centre string do not. Friction acts upslope in this configuration; its moment is essential.</p>",
+          "verification": "MEQU-E-C4"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "eqb9231-mc-001",
+      "family_uid": "fm-equilibrium-l1-mc-conceptual-reasoning",
+      "lesson": "moments",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>A force line of action passes through O. What is its moment about O?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Zero</p>",
+      "solution_html": "<p>The perpendicular moment arm is zero.</p><p>Zero</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Force times distance to application point",
+            "1": "Equal to the force",
+            "2": "Always clockwise",
+            "3": "Zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-001"
+    },
+    {
+      "id": "eqb9231-mc-002",
+      "family_uid": "fm-equilibrium-l1-mc-conceptual-reasoning",
+      "lesson": "moments",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Net force on a rigid body is zero. What more is required for equilibrium?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Net moment is zero</p>",
+      "solution_html": "<p>A nonzero couple can rotate a rigid body even with zero net force.</p><p>Net moment is zero</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "All forces act at one point",
+            "1": "All forces are vertical",
+            "2": "Every individual force is zero",
+            "3": "Net moment is zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Net moment is zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-002"
+    },
+    {
+      "id": "eqb9231-mc-003",
+      "family_uid": "fm-equilibrium-l1-mc-conceptual-reasoning",
+      "lesson": "moments",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Which unit is used for a moment of a force?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>N m</p>",
+      "solution_html": "<p>Moment is force times perpendicular distance.</p><p>N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "kg m",
+            "1": "N",
+            "2": "N/m",
+            "3": "N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-003"
+    },
+    {
+      "id": "eqb9231-written-001",
+      "family_uid": "eqb9231-written-001",
+      "lesson": "moments",
+      "title": "Resolved moment",
+      "collection": "exam",
+      "prompt_html": "<p>A force with components \\(\\left( -9, \\  -8\\right)\\) N acts at \\(\\left( 5, \\  1\\right)\\) m relative to O. Take rightwards and upwards as positive and anticlockwise moments as positive.</p><ol class=\"exam-parts\"><li><p>Find the signed moment about O.</p> <span>[2]</span></li><li><p>Find the magnitude of the force.</p> <span>[2]</span></li><li><p>Find the perpendicular distance from O to its line of action.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-001.svg\" width=\"333\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(-31\\) N m</p><p><strong>(b)</strong></p><p>\\(\\sqrt{145}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{31 \\sqrt{145}}{145}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(M_O=5(-8)-1(-9)=-31\\). Therefore \\(-31\\) N m.</p><p>\\(-31\\) N m</p><h3>Part (b)</h3><p>Use \\(F^2=(-9)^2+(-8)^2\\). Therefore \\(\\sqrt{145}\\) N.</p><p>\\(\\sqrt{145}\\) N</p><h3>Part (c)</h3><p>\\(d=\\frac{|M_O|}{F}=\\frac{31}{\\sqrt{145}}\\). Therefore \\(\\frac{31 \\sqrt{145}}{145}\\) m.</p><p>\\(\\frac{31 \\sqrt{145}}{145}\\) m</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(xF_y-yF_x\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-31\\) N m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply Pythagoras.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{145}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(d=\\frac{|M|}{F}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{31 \\sqrt{145}}{145}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-001"
+    },
+    {
+      "id": "eqb9231-written-002",
+      "family_uid": "eqb9231-written-002",
+      "lesson": "moments",
+      "title": "Oblique lever",
+      "collection": "exam",
+      "prompt_html": "<p>A light horizontal rod extends 8 m to the right of pivot O. At its right end a force of 24 N is applied at \\(30^\\circ\\) above the rightward horizontal. A vertical downwards force P is applied halfway along the rod.</p><ol class=\"exam-parts\"><li><p>Find the moment of the oblique force about O (anticlockwise positive).</p> <span>[2]</span></li><li><p>Find P for zero total moment about O.</p> <span>[2]</span></li><li><p>Find the horizontal component of the pivot reaction for equilibrium, taking right as positive.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-002.svg\" width=\"324\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(96\\) N m</p><p><strong>(b)</strong></p><p>\\(24\\) N</p><p><strong>(c)</strong></p><p>\\(- 12 \\sqrt{3}\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(M=8\\times 24\\sin 30^\\circ\\). Therefore \\(96\\) N m.</p><p>\\(96\\) N m</p><h3>Part (b)</h3><p>\\(P(4)=96\\). Therefore \\(24\\) N.</p><p>\\(24\\) N</p><h3>Part (c)</h3><p>\\(H_x+24\\cos30^\\circ=0\\). Therefore \\(- 12 \\sqrt{3}\\) N.</p><p>\\(- 12 \\sqrt{3}\\) N</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve the force perpendicular to the rod.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(96\\) N m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Balance clockwise and anticlockwise moments.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(24\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve horizontally.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(- 12 \\sqrt{3}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-002"
+    },
+    {
+      "id": "eqb9231-written-003",
+      "family_uid": "eqb9231-written-003",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "exam",
+      "prompt_html": "<p>Two upward vertical forces of 30 N and 40 N act at the left and right ends of a light horizontal rod of length 9 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><ol class=\"exam-parts\"><li><p>Find P.</p> <span>[2]</span></li><li><p>Find x.</p> <span>[2]</span></li><li><p>If the downward force is moved to the left end without changing its magnitude, is the rod still in equilibrium?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-003.svg\" width=\"261\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(70\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{36}{7}\\) m</p><p><strong>(c)</strong></p><p>No</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(P=30+40\\). Therefore \\(70\\) N.</p><p>\\(70\\) N</p><h3>Part (b)</h3><p>\\((70)x=40(9)\\) by taking moments about the left end. Therefore \\(\\frac{36}{7}\\) m.</p><p>\\(\\frac{36}{7}\\) m</p><h3>Part (c)</h3><p>The resultant force remains zero, but the moment about the left end becomes 360 N m anticlockwise. Therefore No.</p><p>No</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(70\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Balance moments about the left end.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{36}{7}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The resultant force remains zero, but the moment about the left end becomes 360 N m anticlockwise. No</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-003"
+    },
+    {
+      "id": "eqb9231-written-004",
+      "family_uid": "eqb9231-written-004",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "exam",
+      "prompt_html": "<p>On a horizontal rigid body a force of 8 N acts vertically upwards at x=0 and an equal force acts downwards at x=7 m. Moments anticlockwise are positive.</p><ol class=\"exam-parts\"><li><p>Find the resultant vertical force.</p> <span>[1]</span></li><li><p>Find the signed total moment about x=0.</p> <span>[2]</span></li><li><p>Find the signed total moment about x=8 m.</p> <span>[2]</span></li><li><p>Is the body in equilibrium under these two forces?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-004.svg\" width=\"283\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(0\\) N</p><p><strong>(b)</strong></p><p>\\(-56\\) N m</p><p><strong>(c)</strong></p><p>\\(-56\\) N m</p><p><strong>(d)</strong></p><p>No</p>",
+      "solution_html": "<h3>Part (a)</h3><p>The two equal forces have opposite signs. Therefore \\(0\\) N.</p><p>\\(0\\) N</p><h3>Part (b)</h3><p>\\(M=-8(7)\\). Therefore \\(-56\\) N m.</p><p>\\(-56\\) N m</p><h3>Part (c)</h3><p>\\(M=-8(8)+8(1)\\). Therefore \\(-56\\) N m.</p><p>\\(-56\\) N m</p><h3>Part (d)</h3><p>A nonzero total moment remains. Therefore No.</p><p>No</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The two equal forces have opposite signs. \\(0\\) N</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments of both forces.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-56\\) N m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use signed moment arms; the total is independent of reference because net force is zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-56\\) N m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>A nonzero total moment remains. No</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-004"
+    },
+    {
+      "id": "eqb9231-short-001",
+      "family_uid": "fm-equilibrium-l1-short-oblique-lever",
+      "lesson": "moments",
+      "title": "Oblique lever",
+      "collection": "short",
+      "prompt_html": "<p>A light horizontal rod extends 2 m to the right of pivot O. At its right end a force of 18 N is applied at \\(30^\\circ\\) above the rightward horizontal. A vertical downwards force P is applied halfway along the rod.</p><p>Find P for zero total moment about O.</p>",
+      "hint_html": "<p>Balance clockwise and anticlockwise moments.</p>",
+      "answer_html": "<p>\\(18\\) N</p>",
+      "solution_html": "<p>\\(P(1)=18\\). Therefore \\(18\\) N.</p><p>\\(18\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(18\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-001"
+    },
+    {
+      "id": "eqb9231-short-002",
+      "family_uid": "fm-equilibrium-l1-short-balanced-forces",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "short",
+      "prompt_html": "<p>Two upward vertical forces of 15 N and 35 N act at the left and right ends of a light horizontal rod of length 5 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><p>Find P.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(50\\) N</p>",
+      "solution_html": "<p>\\(P=15+35\\). Therefore \\(50\\) N.</p><p>\\(50\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "50",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "50",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(50\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-002"
+    },
+    {
+      "id": "eqb9231-short-003",
+      "family_uid": "fm-equilibrium-l1-short-opposite-parallel-forces",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "short",
+      "prompt_html": "<p>On a horizontal rigid body a force of 16 N acts vertically upwards at x=0 and an equal force acts downwards at x=2 m. Moments anticlockwise are positive.</p><p>Find the resultant vertical force.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\) N</p>",
+      "solution_html": "<p>The two equal forces have opposite signs. Therefore \\(0\\) N.</p><p>\\(0\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "0",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-003"
+    },
+    {
+      "id": "eqb9231-short-004",
+      "family_uid": "fm-equilibrium-l1-short-resolved-moment",
+      "lesson": "moments",
+      "title": "Resolved moment",
+      "collection": "short",
+      "prompt_html": "<p>A force with components \\(\\left( 4, \\  10\\right)\\) N acts at \\(\\left( 6, \\  4\\right)\\) m relative to O. Take rightwards and upwards as positive and anticlockwise moments as positive.</p><p>Find the signed moment about O.</p>",
+      "hint_html": "<p>Use \\(xF_y-yF_x\\).</p>",
+      "answer_html": "<p>\\(44\\) N m</p>",
+      "solution_html": "<p>\\(M_O=6(10)-4(4)=44\\). Therefore \\(44\\) N m.</p><p>\\(44\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "44",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "44",
+            "precision": "3sf",
+            "unit": "N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(44\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-004"
+    },
+    {
+      "id": "eqb9231-short-005",
+      "family_uid": "fm-equilibrium-l1-short-oblique-lever",
+      "lesson": "moments",
+      "title": "Oblique lever",
+      "collection": "variant",
+      "prompt_html": "<p>A light horizontal rod extends 6 m to the right of pivot O. At its right end a force of 18 N is applied at \\(60^\\circ\\) above the rightward horizontal. A vertical downwards force P is applied halfway along the rod.</p><p>Find P for zero total moment about O.</p>",
+      "hint_html": "<p>Balance clockwise and anticlockwise moments.</p>",
+      "answer_html": "<p>\\(18 \\sqrt{3}\\) N</p>",
+      "solution_html": "<p>\\(P(3)=54 \\sqrt{3}\\). Therefore \\(18 \\sqrt{3}\\) N.</p><p>\\(18 \\sqrt{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18*sqrt(3)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18*sqrt(3)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(18 \\sqrt{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-005"
+    },
+    {
+      "id": "eqb9231-short-006",
+      "family_uid": "fm-equilibrium-l1-short-balanced-forces",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "variant",
+      "prompt_html": "<p>Two upward vertical forces of 12 N and 21 N act at the left and right ends of a light horizontal rod of length 5 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><p>Find P.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(33\\) N</p>",
+      "solution_html": "<p>\\(P=12+21\\). Therefore \\(33\\) N.</p><p>\\(33\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "33",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "33",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(33\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-006"
+    },
+    {
+      "id": "eqb9231-short-007",
+      "family_uid": "fm-equilibrium-l1-short-opposite-parallel-forces",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "variant",
+      "prompt_html": "<p>On a horizontal rigid body a force of 16 N acts vertically upwards at x=0 and an equal force acts downwards at x=3 m. Moments anticlockwise are positive.</p><p>Find the signed total moment about x=4 m.</p>",
+      "hint_html": "<p>Use signed moment arms; the total is independent of reference because net force is zero.</p>",
+      "answer_html": "<p>\\(-48\\) N m</p>",
+      "solution_html": "<p>\\(M=-16(4)+16(1)\\). Therefore \\(-48\\) N m.</p><p>\\(-48\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-48",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-48",
+            "precision": "3sf",
+            "unit": "N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-48\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-007"
+    },
+    {
+      "id": "eqb9231-short-008",
+      "family_uid": "fm-equilibrium-l1-short-resolved-moment",
+      "lesson": "moments",
+      "title": "Resolved moment",
+      "collection": "variant",
+      "prompt_html": "<p>A force with components \\(\\left( 7, \\  13\\right)\\) N acts at \\(\\left( 2, \\  1\\right)\\) m relative to O. Take rightwards and upwards as positive and anticlockwise moments as positive.</p><p>Find the signed moment about O.</p>",
+      "hint_html": "<p>Use \\(xF_y-yF_x\\).</p>",
+      "answer_html": "<p>\\(19\\) N m</p>",
+      "solution_html": "<p>\\(M_O=2(13)-1(7)=19\\). Therefore \\(19\\) N m.</p><p>\\(19\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "19",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "19",
+            "precision": "3sf",
+            "unit": "N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(19\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-008"
+    },
+    {
+      "id": "eqb9231-short-009",
+      "family_uid": "fm-equilibrium-l1-short-oblique-lever",
+      "lesson": "moments",
+      "title": "Oblique lever",
+      "collection": "variant",
+      "prompt_html": "<p>A light horizontal rod extends 4 m to the right of pivot O. At its right end a force of 18 N is applied at \\(45^\\circ\\) above the rightward horizontal. A vertical downwards force P is applied halfway along the rod.</p><p>Find the horizontal component of the pivot reaction for equilibrium, taking right as positive.</p>",
+      "hint_html": "<p>Resolve horizontally.</p>",
+      "answer_html": "<p>\\(- 9 \\sqrt{2}\\) N</p>",
+      "solution_html": "<p>\\(H_x+18\\cos45^\\circ=0\\). Therefore \\(- 9 \\sqrt{2}\\) N.</p><p>\\(- 9 \\sqrt{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-9*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-9*sqrt(2)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(- 9 \\sqrt{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-009"
+    },
+    {
+      "id": "eqb9231-short-010",
+      "family_uid": "fm-equilibrium-l1-short-balanced-forces",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "variant",
+      "prompt_html": "<p>Two upward vertical forces of 15 N and 18 N act at the left and right ends of a light horizontal rod of length 8 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><p>Find x.</p>",
+      "hint_html": "<p>Balance moments about the left end.</p>",
+      "answer_html": "<p>\\(\\frac{48}{11}\\) m</p>",
+      "solution_html": "<p>\\((33)x=18(8)\\) by taking moments about the left end. Therefore \\(\\frac{48}{11}\\) m.</p><p>\\(\\frac{48}{11}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "48/11",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "48/11",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{48}{11}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-010"
+    },
+    {
+      "id": "eqb9231-short-011",
+      "family_uid": "fm-equilibrium-l1-short-opposite-parallel-forces",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "variant",
+      "prompt_html": "<p>On a horizontal rigid body a force of 12 N acts vertically upwards at x=0 and an equal force acts downwards at x=7 m. Moments anticlockwise are positive.</p><p>Find the signed total moment about x=9 m.</p>",
+      "hint_html": "<p>Use signed moment arms; the total is independent of reference because net force is zero.</p>",
+      "answer_html": "<p>\\(-84\\) N m</p>",
+      "solution_html": "<p>\\(M=-12(9)+12(2)\\). Therefore \\(-84\\) N m.</p><p>\\(-84\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-84",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-84",
+            "precision": "3sf",
+            "unit": "N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-84\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-011"
+    },
+    {
+      "id": "eqb9231-short-012",
+      "family_uid": "fm-equilibrium-l1-short-resolved-moment",
+      "lesson": "moments",
+      "title": "Resolved moment",
+      "collection": "variant",
+      "prompt_html": "<p>A force with components \\(\\left( -9, \\  -5\\right)\\) N acts at \\(\\left( 3, \\  2\\right)\\) m relative to O. Take rightwards and upwards as positive and anticlockwise moments as positive.</p><p>Find the magnitude of the force.</p>",
+      "hint_html": "<p>Apply Pythagoras.</p>",
+      "answer_html": "<p>\\(\\sqrt{106}\\) N</p>",
+      "solution_html": "<p>Use \\(F^2=(-9)^2+(-5)^2\\). Therefore \\(\\sqrt{106}\\) N.</p><p>\\(\\sqrt{106}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(106)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(106)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\sqrt{106}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-012"
+    },
+    {
+      "id": "eqb9231-mc-004",
+      "family_uid": "fm-equilibrium-l1-mc-balanced-forces",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "short",
+      "prompt_html": "<p>Two upward vertical forces of 30 N and 40 N act at the left and right ends of a light horizontal rod of length 5 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><p>Find P.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(70\\) N</p>",
+      "solution_html": "<p>\\(P=30+40\\). Therefore \\(70\\) N.</p><p>\\(70\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(35\\) N",
+            "1": "\\(140\\) N",
+            "2": "\\(70\\) N",
+            "3": "\\(-70\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(70\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-004"
+    },
+    {
+      "id": "eqb9231-mc-005",
+      "family_uid": "fm-equilibrium-l1-mc-opposite-parallel-forces",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "short",
+      "prompt_html": "<p>On a horizontal rigid body a force of 22 N acts vertically upwards at x=0 and an equal force acts downwards at x=5 m. Moments anticlockwise are positive.</p><p>Find the signed total moment about x=7 m.</p>",
+      "hint_html": "<p>Use signed moment arms; the total is independent of reference because net force is zero.</p>",
+      "answer_html": "<p>\\(-110\\) N m</p>",
+      "solution_html": "<p>\\(M=-22(7)+22(2)\\). Therefore \\(-110\\) N m.</p><p>\\(-110\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(110\\) N m",
+            "1": "\\(-220\\) N m",
+            "2": "\\(-110\\) N m",
+            "3": "\\(-55\\) N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-110\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-005"
+    },
+    {
+      "id": "eqb9231-mc-006",
+      "family_uid": "fm-equilibrium-l1-mc-resolved-moment",
+      "lesson": "moments",
+      "title": "Resolved moment",
+      "collection": "short",
+      "prompt_html": "<p>A force with components \\(\\left( 4, \\  10\\right)\\) N acts at \\(\\left( 2, \\  4\\right)\\) m relative to O. Take rightwards and upwards as positive and anticlockwise moments as positive.</p><p>Find the magnitude of the force.</p>",
+      "hint_html": "<p>Apply Pythagoras.</p>",
+      "answer_html": "<p>\\(2 \\sqrt{29}\\) N</p>",
+      "solution_html": "<p>Use \\(F^2=(4)^2+(10)^2\\). Therefore \\(2 \\sqrt{29}\\) N.</p><p>\\(2 \\sqrt{29}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\sqrt{29}\\) N",
+            "1": "\\(- 2 \\sqrt{29}\\) N",
+            "2": "\\(4 \\sqrt{29}\\) N",
+            "3": "\\(2 \\sqrt{29}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{29}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-006"
+    },
+    {
+      "id": "eqb9231-mc-007",
+      "family_uid": "fm-equilibrium-l1-mc-oblique-lever",
+      "lesson": "moments",
+      "title": "Oblique lever",
+      "collection": "short",
+      "prompt_html": "<p>A light horizontal rod extends 3 m to the right of pivot O. At its right end a force of 12 N is applied at \\(30^\\circ\\) above the rightward horizontal. A vertical downwards force P is applied halfway along the rod.</p><p>Find the moment of the oblique force about O (anticlockwise positive).</p>",
+      "hint_html": "<p>Resolve the force perpendicular to the rod.</p>",
+      "answer_html": "<p>\\(18\\) N m</p>",
+      "solution_html": "<p>\\(M=3\\times 12\\sin 30^\\circ\\). Therefore \\(18\\) N m.</p><p>\\(18\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(18\\) N m",
+            "1": "\\(9\\) N m",
+            "2": "\\(18 \\sqrt{3}\\) N m",
+            "3": "\\(36\\) N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(18\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-007"
+    },
+    {
+      "id": "eqb9231-mc-008",
+      "family_uid": "fm-equilibrium-l1-mc-balanced-forces",
+      "lesson": "moments",
+      "title": "Balanced forces",
+      "collection": "variant",
+      "prompt_html": "<p>Two upward vertical forces of 24 N and 40 N act at the left and right ends of a light horizontal rod of length 9 m. A downward vertical force P at distance x from the left end keeps the rod in equilibrium.</p><p>Find x.</p>",
+      "hint_html": "<p>Balance moments about the left end.</p>",
+      "answer_html": "<p>\\(\\frac{45}{8}\\) m</p>",
+      "solution_html": "<p>\\((64)x=40(9)\\) by taking moments about the left end. Therefore \\(\\frac{45}{8}\\) m.</p><p>\\(\\frac{45}{8}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{27}{8}\\) m",
+            "1": "\\(\\frac{45}{8}\\) m",
+            "2": "\\(\\frac{9}{2}\\) m",
+            "3": "\\(\\frac{45}{4}\\) m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{45}{8}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-008"
+    },
+    {
+      "id": "eqb9231-mc-009",
+      "family_uid": "fm-equilibrium-l1-mc-opposite-parallel-forces",
+      "lesson": "moments",
+      "title": "Opposite parallel forces",
+      "collection": "variant",
+      "prompt_html": "<p>On a horizontal rigid body a force of 16 N acts vertically upwards at x=0 and an equal force acts downwards at x=7 m. Moments anticlockwise are positive.</p><p>Find the signed total moment about x=9 m.</p>",
+      "hint_html": "<p>Use signed moment arms; the total is independent of reference because net force is zero.</p>",
+      "answer_html": "<p>\\(-112\\) N m</p>",
+      "solution_html": "<p>\\(M=-16(9)+16(2)\\). Therefore \\(-112\\) N m.</p><p>\\(-112\\) N m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(-56\\) N m",
+            "1": "\\(-224\\) N m",
+            "2": "\\(-112\\) N m",
+            "3": "\\(112\\) N m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-112\\) N m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-009"
+    }
+  ]
+}
