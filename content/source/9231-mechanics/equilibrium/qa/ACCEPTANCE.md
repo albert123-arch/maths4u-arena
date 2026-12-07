@@ -1,0 +1,15 @@
+# Acceptance criteria — 9231 §3.2
+
+- [ ] Record pre-change chapter map, all old topic/question IDs and progress state; map old lesson routes and preserve access and progress.
+- [ ] Coverage: moment of force, weight at G, symmetry, triangular lamina and all MF19 centroids, composite body as particles, force and moment equilibrium, single rigid body with sliding/toppling. No required integration proofs or 3D vector mechanics.
+- [ ] Core concepts appear in teaching before assessment: hinge reaction components, arc/sector distinction, signed masses/coordinates, density types, suspension from an arbitrary pivot, limits of friction and normal reaction location.
+- [ ] For each Worked Example, recalculate all results, redraw the diagram from its geometry and verify angle reference, physical contact, line of action and units. Check formulae match MF19 (half-angle in radians, cone/pyramid centroid reference).
+- [ ] Each question independently understandable; no reliance on unseen prior question. Preserve full multipart structure, authored method/accuracy marks and justification. If diagram required, add an accurate accessible diagram before publishing.
+- [ ] Numeric/symbolic answer regressions: 2*a/(pi+2) vs 2*a/(2+pi); exact 1/3 vs 0.333; 18.435 degrees vs 18.4 degrees; reject 18.4 rad; negative component -4 vs positive 4; pair (3*a/2,5*a/4) vs swapped coordinates; equivalent radical; intervals with equality at limiting condition; simultaneous limits distinguished from sliding and toppling alone.
+- [ ] Verify angle-to-horizontal vs angle-to-vertical and full vs half central angle. Do not accept a complementary angle unless the question explicitly allows it.
+- [ ] Check hole geometry: removed shape is contained, no overlapping signed regions unless intentional inclusion/exclusion; denominator strictly positive. Different densities applied to correct dimension (line/area/volume/surface).
+- [ ] Friction: ordinary equilibrium uses |F|≤μR; tension and unilateral reactions nonnegative; F direction opposes impending relative slip; no automatic equality at both contacts. For toppling, reaction at edge, not zero total R. Check both ends of support when forces may reverse. Distinguish simultaneous thresholds from predicting post-limit dynamics.
+- [ ] Preview: responsive SVG, readable labels, keyboard-operable sliders/selects, valid geometry, no NaN/Infinity; actual values and drawings derived from same data. Stop at first limit, not a dynamic simulation.
+- [ ] Native rendering: equations, aligned working, subscripts, fractions, exact pi/radicals, hints and answers, mobile at 360 px, desktop, dark/light themes, no horizontal page overflow.
+- [ ] Run local QA, native unit/integration tests, sample every question family through production checker; manually review all authored mark schemes. Verify no unsupported claim of automated method marking.
+- [ ] Deduplicate against existing bank; report final counts by lesson/mode, coverage and known limitations. Rollback plan before deployment.

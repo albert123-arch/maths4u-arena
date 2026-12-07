@@ -1,0 +1,31 @@
+# Further Mechanics owner chapters: Projectiles and Equilibrium
+
+Date: 7 December 2026. Local integration only. No push, deployment or production writes.
+
+## Stage 0 — inventory and acceptance
+
+Read both supplied README.md and qa/ACCEPTANCE.md completely. The packages are intermediate authoring schemas, not native imports. Their exact source inputs and QA are retained under content/source/9231-mechanics (PDF review copies and redundant combined/bank-review documents stay in the owner directory). Only reviewed SVG geometry and the native public lesson DTO may reach learner pages; parameters, keys, source metadata and marking criteria stay behind their existing reveals.
+
+Source baseline: .local/fm-owner-20261207/baseline-source.json. Projectiles 1.0.0 has 3 stable lessons and 51 questions (24 automatic, 27 written). Equilibrium 1.0.1 has 4 stable lessons and 80 questions (32 automatic, 48 written). Preserve all 131 existing questions verbatim and add immutable 1.1.0 editions. Preserve all 7 old topic IDs, routes, assignments and progress aliases. No retirement or progress reset is authorised.
+
+The official [9231 syllabus 2026–2027](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf), verified 7 December 2026, is Version 5. Projectiles README's Version 3 attribution is stale. Printed page 24 specifies sections 3.1 and 3.2. [MF19 page 7](https://www.cambridgeinternational.org/Images/417318-list-of-formulae-and-statistical-tables.pdf) supplies the standard centroids. No bounding-parabola teaching, required centroid integration proof or 3D vector mechanics is introduced. Projectile lessons 7–8 are explicitly optional cross-topic work with prerequisites, separate from section 3.1 mastery.
+
+Provided mathematical QA baseline: Projectiles 1,890 assertions passed; Equilibrium 2,869 assertions passed, including 325 independently model-derived answers. These do not replace review of lesson examples, mark criteria, native checking or physical validity.
+
+## Execution order
+
+Complete one lesson, its mathematics, native rendering/checking, illustration and explorer tests before the next. Record the local commit for each independently verified stage in Git history.
+
+1. Projectiles: components; flight events; Cartesian trajectories; inverse angles/speed; direction/perpendicular impact; obstacles/inclines; meetings/rebounds (optional); combined mechanics (optional).
+2. Projectiles full bank/deduplication and chapter acceptance gate.
+3. Equilibrium: moments; beams/hinges; wires/arcs; laminas/sectors; solids; suspension; friction inequalities; sliding/toppling; combined modelling.
+4. Equilibrium full bank/deduplication and chapter acceptance gate.
+5. Final source QA, exact/symbolic/rounded checker contracts, hidden-answer tests, all native regression tests, Webpack build and isolated database import/replay/progress preservation. Desktop/mobile (360/1280), dark/light, keyboard and A4 review. Report actual question counts, all syllabus outcomes and remaining limitations.
+
+## Release and rollback
+
+Keep the preceding source/study editions and immutable versions available. Rehearse only in the existing loopback test database with an exact database-name allowlist and a protected-table baseline. Dry run must update zero existing questions and retire none; replay must be ALREADY_APPLIED with zero writes. Production remains unchanged. A later explicit release requires a fresh production backup and owner instruction. No changes to maths4u.sbs.
+
+## Stage log
+
+- Stage 0: package contracts, repository architecture, source hashes and native identity baseline recorded; supplied mathematical checks passed. Available storage before work: C 40.52 GiB, D 92.23 GiB. No application copy created.
