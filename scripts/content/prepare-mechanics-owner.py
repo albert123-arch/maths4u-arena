@@ -40,7 +40,7 @@ def spec(a):
   return dict(kind='pair',items=[dict(kind='symbolic',expected=v,variables=sorted(str(s)for s in S.sympify(v).free_symbols),unit=unit)if S.sympify(v).free_symbols else dict(kind='scalar',expected=v,precision='exact'if a.get('exact_required')else'3sf',unit=unit)for v in a['expressions']])
  if typ=='interval':
   endpoint=lambda v:spec(v)if isinstance(v,dict)else dict(kind='scalar',expected=v,unit=unit,precision='exact')
-  return dict(kind='interval',lower=endpoint(a['lower']),upper=endpoint(a['upper']),lowerInclusive=a['lower_inclusive'],upperInclusive=a['upper_inclusive'],variable=a.get('variable','x'))
+  return dict(kind='interval',lower=endpoint(a['lower']),upper=endpoint(a['upper']),lowerInclusive=a['lower_inclusive'],upperInclusive=a['upper_inclusive'],variable=a.get('variable','theta'if endpoint(a['lower'])['unit']=='degree'else'u'if endpoint(a['lower'])['unit']=='m/s'else'x'))
  raise ValueError(('Manual answer cannot be automatically marked',a))
 def answer_field(a,key='value',label='Requested result'):
  m=spec(a);kind=m['kind'];expected=m.get('expected')
@@ -76,7 +76,7 @@ def lesson(chapter,n,old_study):
  stop=check('stop',stop_match[1],data['stop'],'Use the signed model and the stated event.',stop_match[2],'Stop and Think')
  turns=[]
  for m in re.finditer(r'\*\*Your Turn (\d+)\.\*\* (.+)',raw):
-  i=int(m[1])-1;prompt=m[2].split('**Answer:**')[0].split('**Hint:**')[0].strip();solution=m[2].split('**Answer:**')[1].strip();hint=m[2].split('**Hint:**')[1].split('**Answer:**')[0].strip()if'**Hint:**'in m[2]else data.get('method','Choose axes, draw the model and apply the relevant equation.');turns.append(check('your-turn-'+str(i+1),prompt,data['yt'][i],hint,solution,'Your turn '+str(i+1)))
+  i=int(m[1])-1;prompt=m[2].split('**Answer:**')[0].split('**Hint:**')[0].strip();solution=data['yt_solutions'][i]if 'yt_solutions'in data else m[2].split('**Answer:**')[1].strip();hint=m[2].split('**Hint:**')[1].split('**Answer:**')[0].strip()if'**Hint:**'in m[2]else data.get('method','Choose axes, draw the model and apply the relevant equation.');turns.append(check('your-turn-'+str(i+1),prompt,data['yt'][i],hint,solution,'Your turn '+str(i+1)))
  assert len(turns)==2
  main=raw[:stop_match.start()];tokens=list(re.finditer(r'^## ([^\n]+)\n',main,re.M));blocks=[];examples=[]
  for i,t in enumerate(tokens):

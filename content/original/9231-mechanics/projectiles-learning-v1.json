@@ -181,6 +181,41 @@
       ]
     },
     {
+      "key": "constraints",
+      "id": "fm_projectiles_constraints",
+      "title": "Targets, obstacles and inclined planes",
+      "summary": "Translate clearance and landing conditions into equations/inequalities, solve a fixed-angle minimum-speed problem, handle inclined surfaces and reject invalid intersections.",
+      "objective": "Translate clearance and landing conditions into equations/inequalities, solve a fixed-angle minimum-speed problem, handle inclined surfaces and reject invalid intersections.",
+      "before": "<p>Complete Cartesian trajectories, unknown-angle quadratics and direction conditions. Recall inequality endpoints, positive-time roots and the actual extent of a wall or slope.</p>",
+      "ideas": "<p>During free flight the trajectory remains \\(H=h+x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\). A wall at \\(x=d\\) of height \\(w\\) is cleared when \\(H(d)>w\\); \"just clears\" is modelled by equality, and \"at least as high as\" by \\(\\ge\\). The projectile must still be airborne at the wall. A finite-width obstacle requires checking its whole relevant interval; endpoints suffice for a concave quadratic over a horizontal-top interval, if the interval lies in the flight.</p><p>For fixed angle, clearing a wall requires</p><p>\\[u^2\\ge \\frac{gd^2}{2\\cos^2\\theta\\,(h+d\\tan\\theta-w)},\\]</p><p>when equality is permitted and the denominator is positive. If \\(h+d\\tan\\theta\\le w\\), no finite speed can reach the wall top along that fixed launch direction. For a fixed speed and variable angle, solve the resulting quadratic inequality in \\(k=\\tan\\theta\\) for the given wall point; no bounding parabola is needed.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/06-obstacle.svg\" width=\"569\" height=\"237\" alt=\"Wall clearance and physical intersection with a rising plane.\"><figcaption>Wall clearance and physical intersection with a rising plane.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "A root of the line-intersection equation is not enough. Check positive time, the surface extent and whether another impact happens earlier.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — fixed angle minimum speed",
+          "question": "<p>A ball is projected from ground at \\(45^\\circ\\). A thin wall of height 4 m is 12 m away. Find the least speed for which the ball reaches the top of the wall or higher.</p>",
+          "solution": "<p>Set \\(y(12)=4\\): \\(4=12-\\frac{10(12)^2}{u^2}\\).</p><p>Hence \\(u^2=180\\), so \\(u\\ge6\\sqrt{5}\\,\\mathrm{m\\,s^{-1}}\\). Increasing speed makes the negative quadratic term smaller.</p><p>At the threshold the projectile is still above ground; for strict clearance the inequality would be strict.</p>",
+          "verification": "fm-projectiles-v1-l06-example-1"
+        },
+        {
+          "title": "Worked example 2 — landing on a slope",
+          "question": "<p>A particle starts at the foot of an upward slope \\(y=\\frac{x}{2}\\), with components \\((12,18)\\). Find where it lands on the slope and its direction at impact.</p>",
+          "solution": "<p>The path is \\(y=\\frac32x-\\frac5{144}x^2\\). Set it equal to \\(\\frac{x}{2}\\): \\(x(1-\\frac{5x}{144})=0\\). Discard launch, so \\(x=\\frac{144}{5}\\), \\(y=\\frac{72}{5}\\) m. Time \\(=\\frac{x}{12}=\\frac{12}{5}\\) s. Velocity components \\((12,-6)\\) give \\(26.6^\\circ\\) below horizontal. Distance along the slope from launch is \\(\\sqrt{x^2+y^2}=\\frac{72\\sqrt{5}}{5}\\) m, which is not the horizontal displacement.</p>",
+          "verification": "fm-projectiles-v1-l06-example-2"
+        },
+        {
+          "title": "Worked example 3 — a range of projection angles",
+          "question": "<p>A particle is projected at 20 m/s from horizontal ground. For what upward projection angles is it at least 10 m high at \\(x=20\\) m?</p>",
+          "solution": "<p>\\(20k-5(1+k^2)\\ge10\\) gives \\(k^2-4k+3\\le0\\).</p><p>The roots are 1 and 3; since the quadratic opens upward, \\(1\\le k\\le3\\). Thus \\(45^\\circ\\le\\theta\\le\\tan^{-1}3\\) (approximately \\(71.6^\\circ\\)). All these trajectories are above the floor at the wall.</p>",
+          "verification": "fm-projectiles-v1-l06-example-3"
+        }
+      ]
+    },
+    {
       "key": "stages",
       "id": "fm_projectiles_stages",
       "title": "Meetings, rebounds and release into free flight",
@@ -8372,6 +8407,1854 @@
         }
       ],
       "verification": "prj9231-written-042"
+    },
+    {
+      "id": "prj9231-mc-048",
+      "family_uid": "fm-projectiles-l6-mc-conceptual-reasoning",
+      "lesson": "constraints",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>At fixed upward projection angle, the threshold wall-clearing speed is obtained by setting which condition?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>Trajectory height at the wall equals the wall height</p>",
+      "solution_html": "<p>Just reaching the wall top imposes a position equality at its horizontal coordinate.</p><p>Trajectory height at the wall equals the wall height</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Maximum height equals wall height regardless of wall location",
+            "1": "Flight time is zero",
+            "2": "Horizontal velocity is zero",
+            "3": "Trajectory height at the wall equals the wall height"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Trajectory height at the wall equals the wall height</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-048"
+    },
+    {
+      "id": "prj9231-mc-049",
+      "family_uid": "fm-projectiles-l6-mc-conceptual-reasoning",
+      "lesson": "constraints",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A concave-down projectile trajectory passes above both ends of a flat-topped obstacle. What follows?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>It stays above the obstacle over the full interval</p>",
+      "solution_html": "<p>A concave-down graph lies above its chord over the interval.</p><p>It stays above the obstacle over the full interval</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "It stays above the obstacle over the full interval",
+            "1": "It must dip below the top between the ends",
+            "2": "No inference is possible",
+            "3": "Only its maximum determines clearance"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It stays above the obstacle over the full interval</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-049"
+    },
+    {
+      "id": "prj9231-mc-050",
+      "family_uid": "fm-projectiles-l6-mc-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "short",
+      "prompt_html": "<p>A thin wall of height 11 m stands 18 m from a launch point on level ground. A particle is projected towards it at 55° above horizontal. Find the least launch speed for the particle to reach the wall top or higher.</p>",
+      "hint_html": "<p>Use equality at the threshold, with positive denominator.</p>",
+      "answer_html": "<p>18.3 m/s</p>",
+      "solution_html": "<p>Set \\(y(18)=11\\): \\(u^2=\\frac{5(18)^2}{\\cos^255^\\circ(18\\tan55^\\circ-11)}\\). Thus \\(u=18.3\\) m/s. Greater speed increases the height at the wall.</p><p>18.3 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "25.9 m/s",
+            "1": "10.5 m/s",
+            "2": "18.3 m/s",
+            "3": "9.15 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.3 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-050"
+    },
+    {
+      "id": "prj9231-mc-051",
+      "family_uid": "fm-projectiles-l6-mc-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from level ground at speed 25 m/s. A thin wall of height 11.8 m is 18 m away. The upward angle may vary. Find the interval of allowable projection angles, including the endpoints.</p>",
+      "hint_html": "<p>Solve between the two roots and convert to degrees.</p>",
+      "answer_html": "<p>[42.7, 80.6]°</p>",
+      "solution_html": "<p>\\(y=18k-(\\frac{5\\cdot18^2}{25^2})(1+k^2)\\ge 11.8\\). Thus \\((\\frac{5\\cdot18^2}{25^2})k^2-18k+(11.8+\\frac{5\\cdot18^2}{25^2})\\le0\\).</p><p>The two roots are \\(k=0.9219559568\\) and \\(6.022488488\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(42.7^\\circ\\le\\theta\\le80.6^\\circ\\) (endpoints rounded).</p><p>[42.7, 80.6]°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "[42.7°, 61.6°]",
+            "1": "[42.7°, 80.6°]",
+            "2": "[9.4°, 47.3°]",
+            "3": "[61.6°, 80.6°]"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: [42.7, 80.6]°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-051"
+    },
+    {
+      "id": "prj9231-mc-052",
+      "family_uid": "fm-projectiles-l6-mc-landing-on-rising-slope",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "short",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.5x\\). Its initial components are (15, 20) m/s. The slope extends indefinitely to the right. Find the distance measured along the slope to the landing point.</p>",
+      "hint_html": "<p>Distinguish horizontal and along-slope distances.</p>",
+      "answer_html": "<p>41.9 m</p>",
+      "solution_html": "<p>At intersection, \\(20t-5t^2=0.5(15t)\\). Discard \\(t=0\\); \\(t=\\frac{(20-0.5\\cdot15)}{5}=2.5\\) s.</p><p>\\(x=15T=37.5\\), \\(y=0.5x=18.8\\). Distance along slope \\(=\\sqrt{x^2+y^2}=41.9\\) m.</p><p>41.9 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "56.2 m",
+            "1": "37.5 m",
+            "2": "41.9 m",
+            "3": "18.8 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 41.9 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-052"
+    },
+    {
+      "id": "prj9231-mc-053",
+      "family_uid": "fm-projectiles-l6-mc-landing-zone-speed-interval",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 34° above horizontal. It must land between 23 m and 35 m from the launch point, inclusive. For the least allowed speed, find the greatest height.</p>",
+      "hint_html": "<p>Use the lower speed bound in the height formula.</p>",
+      "answer_html": "<p>3.88 m</p>",
+      "solution_html": "<p>\\(R=\\frac{u^2\\sin(68^\\circ)}{10}\\). Require \\(23\\le R\\le35\\); solve for positive \\(u\\) to give \\(15.8\\le u\\le19.4\\) m/s (rounded endpoints).</p><p>\\(H=\\frac{u_1^2\\sin^234^\\circ}{20}=3.88\\) m.</p><p>3.88 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "23 m",
+            "1": "35 m",
+            "2": "7.76 m",
+            "3": "3.88 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.88 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-053"
+    },
+    {
+      "id": "prj9231-mc-054",
+      "family_uid": "fm-projectiles-l6-mc-finite-width-obstacle",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(10\\) and \\(18\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(7\\le x\\le 15\\) m and has height 9.65 m. Find the minimum vertical clearance over the entire obstacle.</p>",
+      "hint_html": "<p>Use concavity, not the maximum height.</p>",
+      "answer_html": "<p>0.5 m</p>",
+      "solution_html": "<p>\\(t_1=\\frac{7}{10}=0.7\\), \\(t_2=\\frac{15}{10}=1.5\\). Substitute into \\(y=18t-5t^2\\) to obtain \\(10.2\\) and \\(15.8\\) m.</p><p>The trajectory is concave down, so its minimum on this closed interval occurs at an endpoint. Clearance \\(=\\min(10.15,15.75)-9.65=0.5\\) m.</p><p>0.5 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "9.65 m",
+            "1": "0.5 m",
+            "2": "6.55 m",
+            "3": "6.1 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.5 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-054"
+    },
+    {
+      "id": "prj9231-mc-055",
+      "family_uid": "fm-projectiles-l6-mc-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wall of height 7 m stands 29 m from a launch point on level ground. A particle is projected towards it at 30° above horizontal. Find the least launch speed for the particle to reach the wall top or higher.</p>",
+      "hint_html": "<p>Use equality at the threshold, with positive denominator.</p>",
+      "answer_html": "<p>24 m/s</p>",
+      "solution_html": "<p>Set \\(y(29)=7\\): \\(u^2=\\frac{5(29)^2}{\\cos^230^\\circ(29\\tan30^\\circ-7)}\\). Thus \\(u=24\\) m/s. Greater speed increases the height at the wall.</p><p>24 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "24 m/s",
+            "1": "20.8 m/s",
+            "2": "12 m/s",
+            "3": "33.9 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 24 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-055"
+    },
+    {
+      "id": "prj9231-mc-056",
+      "family_uid": "fm-projectiles-l6-mc-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from level ground at speed 20 m/s. A thin wall of height 7.8 m is 14 m away. The upward angle may vary. Find the interval of allowable projection angles, including the endpoints.</p>",
+      "hint_html": "<p>Solve between the two roots and convert to degrees.</p>",
+      "answer_html": "<p>[40.8, 78.4]°</p>",
+      "solution_html": "<p>\\(y=14k-(\\frac{5\\cdot14^2}{20^2})(1+k^2)\\ge 7.8\\). Thus \\((\\frac{5\\cdot14^2}{20^2})k^2-14k+(7.8+\\frac{5\\cdot14^2}{20^2})\\le0\\).</p><p>The two roots are \\(k=0.8622514223\\) and \\(4.852034292\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(40.8^\\circ\\le\\theta\\le78.4^\\circ\\) (endpoints rounded).</p><p>[40.8, 78.4]°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "[40.8°, 59.6°]",
+            "1": "[59.6°, 78.4°]",
+            "2": "[40.8°, 78.4°]",
+            "3": "[11.6°, 49.2°]"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: [40.8, 78.4]°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-056"
+    },
+    {
+      "id": "prj9231-mc-057",
+      "family_uid": "fm-projectiles-l6-mc-landing-on-rising-slope",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "variant",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.5x\\). Its initial components are (12, 23) m/s. The slope extends indefinitely to the right. Find the nonzero time when it meets the slope.</p>",
+      "hint_html": "<p>Equate the vertical displacement to slope height at the same x.</p>",
+      "answer_html": "<p>3.4 s</p>",
+      "solution_html": "<p>At intersection, \\(23t-5t^2=0.5(12t)\\). Discard \\(t=0\\); \\(t=\\frac{(23-0.5\\cdot12)}{5}=3.4\\) s.</p><p>3.4 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "2.3 s",
+            "1": "3.4 s",
+            "2": "4.6 s",
+            "3": "1.7 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.4 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-057"
+    },
+    {
+      "id": "prj9231-short-080",
+      "family_uid": "fm-projectiles-l6-short-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "short",
+      "prompt_html": "<p>A thin wall of height 10 m stands 20 m from a launch point on level ground. A particle is projected towards it at 50° above horizontal. Find the least launch speed for the particle to reach the wall top or higher.</p>",
+      "hint_html": "<p>Use equality at the threshold, with positive denominator.</p>",
+      "answer_html": "<p>18.7 m/s</p>",
+      "solution_html": "<p>Set \\(y(20)=10\\): \\(u^2=\\frac{5(20)^2}{\\cos^250^\\circ(20\\tan50^\\circ-10)}\\). Thus \\(u=18.7\\) m/s. Greater speed increases the height at the wall.</p><p>18.7 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18.70496033522744",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18.70496033522744",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-080"
+    },
+    {
+      "id": "prj9231-short-081",
+      "family_uid": "fm-projectiles-l6-short-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from level ground at speed 18 m/s. A thin wall of height 8.5 m is 11 m away. The upward angle may vary. Find the interval of allowable projection angles, including the endpoints.</p>",
+      "hint_html": "<p>Solve between the two roots and convert to degrees.</p>",
+      "answer_html": "<p>[49.7, 78.0]°</p>",
+      "solution_html": "<p>\\(y=11k-(\\frac{5\\cdot11^2}{18^2})(1+k^2)\\ge 8.5\\). Thus \\((\\frac{5\\cdot11^2}{18^2})k^2-11k+(8.5+\\frac{5\\cdot11^2}{18^2})\\le0\\).</p><p>The two roots are \\(k=1.178073329\\) and \\(4.712835762\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(49.7^\\circ\\le\\theta\\le78.0^\\circ\\) (endpoints rounded).</p><p>[49.7, 78.0]°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[49.673951057110436,78.02028940957875]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "49.673951057110436",
+              "precision": "1dp",
+              "unit": "degree"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "78.02028940957875",
+              "precision": "1dp",
+              "unit": "degree"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "theta"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: [49.7, 78.0]°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-081"
+    },
+    {
+      "id": "prj9231-short-082",
+      "family_uid": "fm-projectiles-l6-short-landing-on-rising-slope",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "short",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.4x\\). Its initial components are (8, 25) m/s. The slope extends indefinitely to the right. Find the nonzero time when it meets the slope.</p>",
+      "hint_html": "<p>Equate the vertical displacement to slope height at the same x.</p>",
+      "answer_html": "<p>4.36 s</p>",
+      "solution_html": "<p>At intersection, \\(25t-5t^2=0.4(8t)\\). Discard \\(t=0\\); \\(t=\\frac{(25-0.4\\cdot8)}{5}=4.36\\) s.</p><p>4.36 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.36",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.36",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.36 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-082"
+    },
+    {
+      "id": "prj9231-short-083",
+      "family_uid": "fm-projectiles-l6-short-landing-zone-speed-interval",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 50° above horizontal. It must land between 22 m and 32 m from the launch point, inclusive. Find the allowable interval of initial speeds.</p>",
+      "hint_html": "<p>Use monotonicity of range in the positive speed at fixed angle.</p>",
+      "answer_html": "<p>[14.9, 18] m/s</p>",
+      "solution_html": "<p>\\(R=\\frac{u^2\\sin(100^\\circ)}{10}\\). Require \\(22\\le R\\le32\\); solve for positive \\(u\\) to give \\(14.9\\le u\\le18\\) m/s (rounded endpoints).</p><p>[14.9, 18] m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[14.9463659333921,18.025995556513333]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "14.9463659333921",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "18.025995556513333",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "u"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: [14.9, 18] m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-083"
+    },
+    {
+      "id": "prj9231-short-084",
+      "family_uid": "fm-projectiles-l6-short-finite-width-obstacle",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(23\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(6.6\\le x\\le 13.2\\) m and has height 11 m. Find the heights of the unobstructed trajectory at the two ends of the obstacle.</p>",
+      "hint_html": "<p>Evaluate at both endpoints using the same trajectory.</p>",
+      "answer_html": "<p>near end = 12 m; far end = 20.4 m</p>",
+      "solution_html": "<p>\\(t_1=\\frac{6.6}{11}=0.6\\), \\(t_2=\\frac{13.2}{11}=1.2\\). Substitute into \\(y=23t-5t^2\\) to obtain \\(12\\) and \\(20.4\\) m.</p><p>near end = 12 m; far end = 20.4 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(12.0,20.4)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "12.0",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "20.4",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: near end = 12 m; far end = 20.4 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-084"
+    },
+    {
+      "id": "prj9231-short-085",
+      "family_uid": "fm-projectiles-l6-short-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wall of height 5 m stands 22 m from a launch point on level ground. A particle is projected towards it at 30° above horizontal. At this threshold speed, find the time at which the ball reaches the wall.</p>",
+      "hint_html": "<p>Use the constant horizontal speed.</p>",
+      "answer_html": "<p>1.24 s</p>",
+      "solution_html": "<p>Set \\(y(22)=5\\): \\(u^2=\\frac{5(22)^2}{\\cos^230^\\circ(22\\tan30^\\circ-5)}\\). Thus \\(u=20.5\\) m/s. Greater speed increases the height at the wall.</p><p>\\(t=\\frac{22}{u\\cos30^\\circ}=1.24\\) s.</p><p>1.24 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.2411048241121105",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.2411048241121105",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.24 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-085"
+    },
+    {
+      "id": "prj9231-short-086",
+      "family_uid": "fm-projectiles-l6-short-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from level ground at speed 22 m/s. A thin wall of height 12.9 m is 16 m away. The upward angle may vary. Find the range corresponding to the smaller limiting angle (the angle at which the ball just reaches the wall top).</p>",
+      "hint_html": "<p>Use the range formula for the smaller root.</p>",
+      "answer_html": "<p>47.5 m</p>",
+      "solution_html": "<p>\\(y=16k-(\\frac{5\\cdot16^2}{22^2})(1+k^2)\\ge 12.9\\). Thus \\((\\frac{5\\cdot16^2}{22^2})k^2-16k+(12.9+\\frac{5\\cdot16^2}{22^2})\\le0\\).</p><p>The two roots are \\(k=1.215908377\\) and \\(4.834091623\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(50.6^\\circ\\le\\theta\\le78.3^\\circ\\) (endpoints rounded).</p><p>\\(R=\\frac{22^2\\sin(2\\theta_1)}{10}=47.5\\) m with unrounded angle.</p><p>47.5 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "47.4896526489006",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "47.4896526489006",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 47.5 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-086"
+    },
+    {
+      "id": "prj9231-short-087",
+      "family_uid": "fm-projectiles-l6-short-landing-on-rising-slope",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "variant",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.4x\\). Its initial components are (11, 17) m/s. The slope extends indefinitely to the right. Find the distance measured along the slope to the landing point.</p>",
+      "hint_html": "<p>Distinguish horizontal and along-slope distances.</p>",
+      "answer_html": "<p>29.9 m</p>",
+      "solution_html": "<p>At intersection, \\(17t-5t^2=0.4(11t)\\). Discard \\(t=0\\); \\(t=\\frac{(17-0.4\\cdot11)}{5}=2.52\\) s.</p><p>\\(x=11T=27.7\\), \\(y=0.4x=11.1\\). Distance along slope \\(=\\sqrt{x^2+y^2}=29.9\\) m.</p><p>29.9 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "29.855353690753688",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "29.855353690753688",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 29.9 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-087"
+    },
+    {
+      "id": "prj9231-short-088",
+      "family_uid": "fm-projectiles-l6-short-landing-zone-speed-interval",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 39° above horizontal. It must land between 18 m and 27 m from the launch point, inclusive. For the least allowed speed, find the greatest height.</p>",
+      "hint_html": "<p>Use the lower speed bound in the height formula.</p>",
+      "answer_html": "<p>3.64 m</p>",
+      "solution_html": "<p>\\(R=\\frac{u^2\\sin(78^\\circ)}{10}\\). Require \\(18\\le R\\le27\\); solve for positive \\(u\\) to give \\(13.6\\le u\\le16.6\\) m/s (rounded endpoints).</p><p>\\(H=\\frac{u_1^2\\sin^239^\\circ}{20}=3.64\\) m.</p><p>3.64 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3.6440281493775317",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3.6440281493775317",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.64 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-088"
+    },
+    {
+      "id": "prj9231-short-089",
+      "family_uid": "fm-projectiles-l6-short-finite-width-obstacle",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(28\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(6.6\\le x\\le 17.6\\) m and has height 13.5 m. Find the minimum vertical clearance over the entire obstacle.</p>",
+      "hint_html": "<p>Use concavity, not the maximum height.</p>",
+      "answer_html": "<p>1.5 m</p>",
+      "solution_html": "<p>\\(t_1=\\frac{6.6}{11}=0.6\\), \\(t_2=\\frac{17.6}{11}=1.6\\). Substitute into \\(y=28t-5t^2\\) to obtain \\(15\\) and \\(32\\) m.</p><p>The trajectory is concave down, so its minimum on this closed interval occurs at an endpoint. Clearance \\(=\\min(15,32)-13.5=1.5\\) m.</p><p>1.5 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.5",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.5 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-089"
+    },
+    {
+      "id": "prj9231-short-090",
+      "family_uid": "fm-projectiles-l6-short-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wall of height 4 m stands 16 m from a launch point on level ground. A particle is projected towards it at 30° above horizontal. Find the least launch speed for the particle to reach the wall top or higher.</p>",
+      "hint_html": "<p>Use equality at the threshold, with positive denominator.</p>",
+      "answer_html": "<p>18.1 m/s</p>",
+      "solution_html": "<p>Set \\(y(16)=4\\): \\(u^2=\\frac{5(16)^2}{\\cos^230^\\circ(16\\tan30^\\circ-4)}\\). Thus \\(u=18.1\\) m/s. Greater speed increases the height at the wall.</p><p>18.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18.05128032589141",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18.05128032589141",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-090"
+    },
+    {
+      "id": "prj9231-short-091",
+      "family_uid": "fm-projectiles-l6-short-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from level ground at speed 24 m/s. A thin wall of height 15.5 m is 19 m away. The upward angle may vary. Find the interval of allowable projection angles, including the endpoints.</p>",
+      "hint_html": "<p>Solve between the two roots and convert to degrees.</p>",
+      "answer_html": "<p>[50.9, 78.3]°</p>",
+      "solution_html": "<p>\\(y=19k-(\\frac{5\\cdot19^2}{24^2})(1+k^2)\\ge 15.5\\). Thus \\((\\frac{5\\cdot19^2}{24^2})k^2-19k+(15.5+\\frac{5\\cdot19^2}{24^2})\\le0\\).</p><p>The two roots are \\(k=1.230409736\\) and \\(4.832748158\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(50.9^\\circ\\le\\theta\\le78.3^\\circ\\) (endpoints rounded).</p><p>[50.9, 78.3]°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[50.89794913462872,78.30925437033913]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "50.89794913462872",
+              "precision": "1dp",
+              "unit": "degree"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "78.30925437033913",
+              "precision": "1dp",
+              "unit": "degree"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "theta"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: [50.9, 78.3]°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-091"
+    },
+    {
+      "id": "prj9231-short-092",
+      "family_uid": "fm-projectiles-l6-short-landing-on-rising-slope",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "variant",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.75x\\). Its initial components are (10, 20) m/s. The slope extends indefinitely to the right. Find the signed direction angle of velocity relative to horizontal at impact (positive above horizontal).</p>",
+      "hint_html": "<p>Use velocity components at the physical landing time.</p>",
+      "answer_html": "<p>-26.6°</p>",
+      "solution_html": "<p>At intersection, \\(20t-5t^2=0.75(10t)\\). Discard \\(t=0\\); \\(t=\\frac{(20-0.75\\cdot10)}{5}=2.5\\) s.</p><p>\\(v_y=20-10T=-5\\); \\(\\beta=\\tan^{-1}(\\frac{v_y}{10})=-26.6^\\circ\\).</p><p>-26.6°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-26.56505117707799",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-26.56505117707799",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: -26.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-092"
+    },
+    {
+      "id": "prj9231-short-093",
+      "family_uid": "fm-projectiles-l6-short-landing-zone-speed-interval",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 36° above horizontal. It must land between 35 m and 49 m from the launch point, inclusive. For the largest allowed speed, find the time of flight.</p>",
+      "hint_html": "<p>Use the upper speed bound in the equal-level flight time.</p>",
+      "answer_html": "<p>2.67 s</p>",
+      "solution_html": "<p>\\(R=\\frac{u^2\\sin(72^\\circ)}{10}\\). Require \\(35\\le R\\le49\\); solve for positive \\(u\\) to give \\(19.2\\le u\\le22.7\\) m/s (rounded endpoints).</p><p>\\(T=\\frac{2u_2\\sin36^\\circ}{10}=2.67\\) s.</p><p>2.67 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.6683546942737086",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.6683546942737086",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.67 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-093"
+    },
+    {
+      "id": "prj9231-short-094",
+      "family_uid": "fm-projectiles-l6-short-finite-width-obstacle",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(15\\) and \\(28\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(12\\le x\\le 27\\) m and has height 18.2 m. Find the heights of the unobstructed trajectory at the two ends of the obstacle.</p>",
+      "hint_html": "<p>Evaluate at both endpoints using the same trajectory.</p>",
+      "answer_html": "<p>near end = 19.2 m; far end = 34.2 m</p>",
+      "solution_html": "<p>\\(t_1=\\frac{12}{15}=0.8\\), \\(t_2=\\frac{27}{15}=1.8\\). Substitute into \\(y=28t-5t^2\\) to obtain \\(19.2\\) and \\(34.2\\) m.</p><p>near end = 19.2 m; far end = 34.2 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(19.200000000000003,34.2)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "19.200000000000003",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "34.2",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: near end = 19.2 m; far end = 34.2 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-094"
+    },
+    {
+      "id": "prj9231-short-095",
+      "family_uid": "fm-projectiles-l6-short-minimum-speed-fixed-angle-wall",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wall of height 17 m stands 28 m from a launch point on level ground. A particle is projected towards it at 55° above horizontal. At this threshold speed, find the time at which the ball reaches the wall.</p>",
+      "hint_html": "<p>Use the constant horizontal speed.</p>",
+      "answer_html": "<p>2.14 s</p>",
+      "solution_html": "<p>Set \\(y(28)=17\\): \\(u^2=\\frac{5(28)^2}{\\cos^255^\\circ(28\\tan55^\\circ-17)}\\). Thus \\(u=22.8\\) m/s. Greater speed increases the height at the wall.</p><p>\\(t=\\frac{28}{u\\cos55^\\circ}=2.14\\) s.</p><p>2.14 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.1442082076505167",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.1442082076505167",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.14 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-095"
+    },
+    {
+      "id": "prj9231-short-096",
+      "family_uid": "fm-projectiles-l6-short-fixed-speed-clearance-interval",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from level ground at speed 30 m/s. A thin wall of height 19.2 m is 12 m away. The upward angle may vary. Find the range corresponding to the smaller limiting angle (the angle at which the ball just reaches the wall top).</p>",
+      "hint_html": "<p>Use the range formula for the smaller root.</p>",
+      "answer_html": "<p>74 m</p>",
+      "solution_html": "<p>\\(y=12k-(\\frac{5\\cdot12^2}{30^2})(1+k^2)\\ge 19.2\\). Thus \\((\\frac{5\\cdot12^2}{30^2})k^2-12k+(19.2+\\frac{5\\cdot12^2}{30^2})\\le0\\).</p><p>The two roots are \\(k=1.909830056\\) and \\(13.09016994\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(62.4^\\circ\\le\\theta\\le85.6^\\circ\\) (endpoints rounded).</p><p>\\(R=\\frac{30^2\\sin(2\\theta_1)}{10}=74\\) m with unrounded angle.</p><p>74 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "73.96945587640167",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "73.96945587640167",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 74 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-096"
+    },
+    {
+      "id": "prj9231-written-043",
+      "family_uid": "prj9231-written-043",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "exam",
+      "prompt_html": "<p>A thin wall of height 5 m stands 14 m from a launch point on level ground. A particle is projected towards it at 40° above horizontal.</p><ol class=\"exam-parts\"><li><p>Find the least launch speed for the particle to reach the wall top or higher.</p> <span>[3]</span></li><li><p>At this threshold speed, find the time at which the ball reaches the wall.</p> <span>[2]</span></li><li><p>Explain what changes if the ball must strictly clear the wall.</p> <span>[1]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>15.7 m/s</p><p><strong>(b)</strong></p><p>1.16 s</p><p><strong>(c)</strong></p><p>The speed must be strictly greater than the threshold.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Set \\(y(14)=5\\): \\(u^2=\\frac{5(14)^2}{\\cos^240^\\circ(14\\tan40^\\circ-5)}\\). Thus \\(u=15.7\\) m/s. Greater speed increases the height at the wall.</p><p>15.7 m/s</p><h3>Part (b)</h3><p>\\(t=\\frac{14}{u\\cos40^\\circ}=1.16\\) s.</p><p>1.16 s</p><h3>Part (c)</h3><p>Equality gives the wall-top point exactly. Strict clearance requires \\(y(d)>w\\) and therefore speed strictly greater than the calculated threshold.</p><p>The speed must be strictly greater than the threshold.</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use equality at the threshold, with positive denominator.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 15.7 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the constant horizontal speed.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.16 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Distinguish equality from strict inequality.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-043"
+    },
+    {
+      "id": "prj9231-written-044",
+      "family_uid": "prj9231-written-044",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected from level ground at speed 24 m/s. A thin wall of height 8.9 m is 12 m away. The upward angle may vary.</p><ol class=\"exam-parts\"><li><p>Write a quadratic inequality in \\(k=\\tan\\theta\\) expressing that the ball reaches the top or higher.</p> <span>[3]</span></li><li><p>Find the interval of allowable projection angles, including the endpoints.</p> <span>[4]</span></li><li><p>Find the range corresponding to the smaller limiting angle (the angle at which the ball just reaches the wall top).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>(1.25)k² - 12k + (10.15) ≤ 0 (or equivalent)</p><p><strong>(b)</strong></p><p>[43.1, 83.4]°</p><p><strong>(c)</strong></p><p>57.5 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(y=12k-(\\frac{5\\cdot12^2}{24^2})(1+k^2)\\ge 8.9\\). Thus \\((\\frac{5\\cdot12^2}{24^2})k^2-12k+(8.9+\\frac{5\\cdot12^2}{24^2})\\le0\\).</p><p>(1.25)k² - 12k + (10.15) ≤ 0 (or equivalent)</p><h3>Part (b)</h3><p>The two roots are \\(k=0.9373584168\\) and \\(8.662641583\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(43.1^\\circ\\le\\theta\\le83.4^\\circ\\) (endpoints rounded).</p><p>[43.1, 83.4]°</p><h3>Part (c)</h3><p>\\(R=\\frac{24^2\\sin(2\\theta_1)}{10}=57.5\\) m with unrounded angle.</p><p>57.5 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Translate clearance into a quadratic inequality.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain (1.25)k² - 12k + (10.15) ≤ 0 (or equivalent); accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve between the two roots and convert to degrees.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain [43.1, 83.4]°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the range formula for the smaller root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 57.5 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-044"
+    },
+    {
+      "id": "prj9231-written-045",
+      "family_uid": "prj9231-written-045",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "exam",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.25x\\). Its initial components are (17, 19) m/s. The slope extends indefinitely to the right.</p><ol class=\"exam-parts\"><li><p>Find the nonzero time when it meets the slope.</p> <span>[3]</span></li><li><p>Find the distance measured along the slope to the landing point.</p> <span>[3]</span></li><li><p>Find the signed direction angle of velocity relative to horizontal at impact (positive above horizontal).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.95 s</p><p><strong>(b)</strong></p><p>51.7 m</p><p><strong>(c)</strong></p><p>-31.7°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>At intersection, \\(19t-5t^2=0.25(17t)\\). Discard \\(t=0\\); \\(t=\\frac{(19-0.25\\cdot17)}{5}=2.95\\) s.</p><p>2.95 s</p><h3>Part (b)</h3><p>\\(x=17T=50.2\\), \\(y=0.25x=12.5\\). Distance along slope \\(=\\sqrt{x^2+y^2}=51.7\\) m.</p><p>51.7 m</p><h3>Part (c)</h3><p>\\(v_y=19-10T=-10.5\\); \\(\\beta=\\tan^{-1}(\\frac{v_y}{17})=-31.7^\\circ\\).</p><p>-31.7°</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equate the vertical displacement to slope height at the same x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.95 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Distinguish horizontal and along-slope distances.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 51.7 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use velocity components at the physical landing time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain -31.7°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-045"
+    },
+    {
+      "id": "prj9231-written-046",
+      "family_uid": "prj9231-written-046",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 57° above horizontal. It must land between 15 m and 31 m from the launch point, inclusive.</p><ol class=\"exam-parts\"><li><p>Find the allowable interval of initial speeds.</p> <span>[4]</span></li><li><p>For the least allowed speed, find the greatest height.</p> <span>[2]</span></li><li><p>For the largest allowed speed, find the time of flight.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>[12.8, 18.4] m/s</p><p><strong>(b)</strong></p><p>5.77 m</p><p><strong>(c)</strong></p><p>3.09 s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=\\frac{u^2\\sin(114^\\circ)}{10}\\). Require \\(15\\le R\\le31\\); solve for positive \\(u\\) to give \\(12.8\\le u\\le18.4\\) m/s (rounded endpoints).</p><p>[12.8, 18.4] m/s</p><h3>Part (b)</h3><p>\\(H=\\frac{u_1^2\\sin^257^\\circ}{20}=5.77\\) m.</p><p>5.77 m</p><h3>Part (c)</h3><p>\\(T=\\frac{2u_2\\sin57^\\circ}{10}=3.09\\) s.</p><p>3.09 s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use monotonicity of range in the positive speed at fixed angle.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain [12.8, 18.4] m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the lower speed bound in the height formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 5.77 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the upper speed bound in the equal-level flight time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.09 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-046"
+    },
+    {
+      "id": "prj9231-written-047",
+      "family_uid": "prj9231-written-047",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(17\\) and \\(19\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(11.9\\le x\\le 22.1\\) m and has height 9.85 m.</p><ol class=\"exam-parts\"><li><p>Find the heights of the unobstructed trajectory at the two ends of the obstacle.</p> <span>[3]</span></li><li><p>Find the minimum vertical clearance over the entire obstacle.</p> <span>[3]</span></li><li><p>Explain whether the projectile clears the whole obstacle.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>near end = 10.8 m; far end = 16.2 m</p><p><strong>(b)</strong></p><p>1 m</p><p><strong>(c)</strong></p><p>Yes; the minimum clearance is strictly positive.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(t_1=\\frac{11.9}{17}=0.7\\), \\(t_2=\\frac{22.1}{17}=1.3\\). Substitute into \\(y=19t-5t^2\\) to obtain \\(10.8\\) and \\(16.2\\) m.</p><p>near end = 10.8 m; far end = 16.2 m</p><h3>Part (b)</h3><p>The trajectory is concave down, so its minimum on this closed interval occurs at an endpoint. Clearance \\(=\\min(10.85,16.25)-9.85=1\\) m.</p><p>1 m</p><h3>Part (c)</h3><p>Both endpoint heights exceed the obstacle top. A concave quadratic lies above the chord joining its endpoints, so the entire trajectory segment lies above the obstacle.</p><p>Yes; the minimum clearance is strictly positive.</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate at both endpoints using the same trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain near end = 10.8 m; far end = 16.2 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use concavity, not the maximum height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the minimum clearance and justify the interval argument.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain Yes; the minimum clearance is strictly positive.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-047"
+    },
+    {
+      "id": "prj9231-written-048",
+      "family_uid": "prj9231-written-048",
+      "lesson": "constraints",
+      "title": "Minimum speed fixed angle wall",
+      "collection": "exam",
+      "prompt_html": "<p>A thin wall of height 6 m stands 15 m from a launch point on level ground. A particle is projected towards it at 45° above horizontal.</p><ol class=\"exam-parts\"><li><p>Find the least launch speed for the particle to reach the wall top or higher.</p> <span>[3]</span></li><li><p>At this threshold speed, find the time at which the ball reaches the wall.</p> <span>[2]</span></li><li><p>Explain what changes if the ball must strictly clear the wall.</p> <span>[1]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>15.8 m/s</p><p><strong>(b)</strong></p><p>1.34 s</p><p><strong>(c)</strong></p><p>The speed must be strictly greater than the threshold.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Set \\(y(15)=6\\): \\(u^2=\\frac{5(15)^2}{\\cos^245^\\circ(15\\tan45^\\circ-6)}\\). Thus \\(u=15.8\\) m/s. Greater speed increases the height at the wall.</p><p>15.8 m/s</p><h3>Part (b)</h3><p>\\(t=\\frac{15}{u\\cos45^\\circ}=1.34\\) s.</p><p>1.34 s</p><h3>Part (c)</h3><p>Equality gives the wall-top point exactly. Strict clearance requires \\(y(d)>w\\) and therefore speed strictly greater than the calculated threshold.</p><p>The speed must be strictly greater than the threshold.</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use equality at the threshold, with positive denominator.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 15.8 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the constant horizontal speed.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.34 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Distinguish equality from strict inequality.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-048"
+    },
+    {
+      "id": "prj9231-written-049",
+      "family_uid": "prj9231-written-049",
+      "lesson": "constraints",
+      "title": "Fixed speed clearance interval",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected from level ground at speed 28 m/s. A thin wall of height 23.2 m is 11 m away. The upward angle may vary.</p><ol class=\"exam-parts\"><li><p>Write a quadratic inequality in \\(k=\\tan\\theta\\) expressing that the ball reaches the top or higher.</p> <span>[3]</span></li><li><p>Find the interval of allowable projection angles, including the endpoints.</p> <span>[4]</span></li><li><p>Find the range corresponding to the smaller limiting angle (the angle at which the ball just reaches the wall top).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>(0.7716836735)k² - 11k + (23.97168367) ≤ 0 (or equivalent)</p><p><strong>(b)</strong></p><p>[69.6, 85.1]°</p><p><strong>(c)</strong></p><p>51.3 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(y=11k-(\\frac{5\\cdot11^2}{28^2})(1+k^2)\\ge 23.2\\). Thus \\((\\frac{5\\cdot11^2}{28^2})k^2-11k+(23.2+\\frac{5\\cdot11^2}{28^2})\\le0\\).</p><p>(0.7716836735)k² - 11k + (23.97168367) ≤ 0 (or equivalent)</p><h3>Part (b)</h3><p>The two roots are \\(k=2.684989047\\) and \\(11.56955641\\). The quadratic opens upwards, so \\(k\\) lies between the roots. Taking inverse tangent gives \\(69.6^\\circ\\le\\theta\\le85.1^\\circ\\) (endpoints rounded).</p><p>[69.6, 85.1]°</p><h3>Part (c)</h3><p>\\(R=\\frac{28^2\\sin(2\\theta_1)}{10}=51.3\\) m with unrounded angle.</p><p>51.3 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Translate clearance into a quadratic inequality.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain (0.7716836735)k² - 11k + (23.97168367) ≤ 0 (or equivalent); accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve between the two roots and convert to degrees.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain [69.6, 85.1]°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the range formula for the smaller root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 51.3 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-049"
+    },
+    {
+      "id": "prj9231-written-050",
+      "family_uid": "prj9231-written-050",
+      "lesson": "constraints",
+      "title": "Landing on rising slope",
+      "collection": "exam",
+      "prompt_html": "<p>A particle starts at the foot of a rising slope whose equation is \\(y=0.5x\\). Its initial components are (9, 21) m/s. The slope extends indefinitely to the right.</p><ol class=\"exam-parts\"><li><p>Find the nonzero time when it meets the slope.</p> <span>[3]</span></li><li><p>Find the distance measured along the slope to the landing point.</p> <span>[3]</span></li><li><p>Find the signed direction angle of velocity relative to horizontal at impact (positive above horizontal).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>3.3 s</p><p><strong>(b)</strong></p><p>33.2 m</p><p><strong>(c)</strong></p><p>-53.1°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>At intersection, \\(21t-5t^2=0.5(9t)\\). Discard \\(t=0\\); \\(t=\\frac{(21-0.5\\cdot9)}{5}=3.3\\) s.</p><p>3.3 s</p><h3>Part (b)</h3><p>\\(x=9T=29.7\\), \\(y=0.5x=14.8\\). Distance along slope \\(=\\sqrt{x^2+y^2}=33.2\\) m.</p><p>33.2 m</p><h3>Part (c)</h3><p>\\(v_y=21-10T=-12\\); \\(\\beta=\\tan^{-1}(\\frac{v_y}{9})=-53.1^\\circ\\).</p><p>-53.1°</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equate the vertical displacement to slope height at the same x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.3 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Distinguish horizontal and along-slope distances.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 33.2 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use velocity components at the physical landing time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain -53.1°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-050"
+    },
+    {
+      "id": "prj9231-written-051",
+      "family_uid": "prj9231-written-051",
+      "lesson": "constraints",
+      "title": "Landing zone speed interval",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected from ground at a fixed angle of 28° above horizontal. It must land between 31 m and 43 m from the launch point, inclusive.</p><ol class=\"exam-parts\"><li><p>Find the allowable interval of initial speeds.</p> <span>[4]</span></li><li><p>For the least allowed speed, find the greatest height.</p> <span>[2]</span></li><li><p>For the largest allowed speed, find the time of flight.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>[19.3, 22.8] m/s</p><p><strong>(b)</strong></p><p>4.12 m</p><p><strong>(c)</strong></p><p>2.14 s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=\\frac{u^2\\sin(56^\\circ)}{10}\\). Require \\(31\\le R\\le43\\); solve for positive \\(u\\) to give \\(19.3\\le u\\le22.8\\) m/s (rounded endpoints).</p><p>[19.3, 22.8] m/s</p><h3>Part (b)</h3><p>\\(H=\\frac{u_1^2\\sin^228^\\circ}{20}=4.12\\) m.</p><p>4.12 m</p><h3>Part (c)</h3><p>\\(T=\\frac{2u_2\\sin28^\\circ}{10}=2.14\\) s.</p><p>2.14 s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use monotonicity of range in the positive speed at fixed angle.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain [19.3, 22.8] m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the lower speed bound in the height formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 4.12 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the upper speed bound in the equal-level flight time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.14 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-051"
+    },
+    {
+      "id": "prj9231-written-052",
+      "family_uid": "prj9231-written-052",
+      "lesson": "constraints",
+      "title": "Finite width obstacle",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(17\\) and \\(25\\) m/s, respectively. A flat-topped obstacle occupies the interval \\(11.9\\le x\\le 22.1\\) m and has height 14.55 m.</p><ol class=\"exam-parts\"><li><p>Find the heights of the unobstructed trajectory at the two ends of the obstacle.</p> <span>[3]</span></li><li><p>Find the minimum vertical clearance over the entire obstacle.</p> <span>[3]</span></li><li><p>Explain whether the projectile clears the whole obstacle.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>near end = 15.1 m; far end = 24 m</p><p><strong>(b)</strong></p><p>0.5 m</p><p><strong>(c)</strong></p><p>Yes; the minimum clearance is strictly positive.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(t_1=\\frac{11.9}{17}=0.7\\), \\(t_2=\\frac{22.1}{17}=1.3\\). Substitute into \\(y=25t-5t^2\\) to obtain \\(15.1\\) and \\(24\\) m.</p><p>near end = 15.1 m; far end = 24 m</p><h3>Part (b)</h3><p>The trajectory is concave down, so its minimum on this closed interval occurs at an endpoint. Clearance \\(=\\min(15.05,24.05)-14.55=0.5\\) m.</p><p>0.5 m</p><h3>Part (c)</h3><p>Both endpoint heights exceed the obstacle top. A concave quadratic lies above the chord joining its endpoints, so the entire trajectory segment lies above the obstacle.</p><p>Yes; the minimum clearance is strictly positive.</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate at both endpoints using the same trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain near end = 15.1 m; far end = 24 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use concavity, not the maximum height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.5 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the minimum clearance and justify the interval argument.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain Yes; the minimum clearance is strictly positive.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-052"
     }
   ]
 }

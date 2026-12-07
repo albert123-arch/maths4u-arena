@@ -42,3 +42,20 @@ export function projectilePerpendicularImpact(ux:number,uy:number,slope:number){
  if(foot<0||other>1e-9&&other<time-1e-9)return undefined;
  return {flight,time,point:p,foot,slope};
 }
+
+export function projectileWall(speed:number,angle:number,distance:number,wallHeight:number,launchHeight=0){
+ if(![distance,wallHeight].every(Number.isFinite)||distance<=0||wallHeight<0)throw Error("Use a positive wall distance and non-negative wall height.");
+ const flight=projectileFlight(speed,angle,launchHeight),arrival=flight.ux>0?distance/flight.ux:Infinity;
+ const reaches=Number.isFinite(arrival)&&arrival<=flight.time+1e-9,point=reaches?projectilePoint(flight,arrival):undefined,clearance=point?point.y-wallHeight:undefined;
+ const blocked=point!==undefined&&clearance!<=1e-9;return {flight,arrival:reaches?arrival:undefined,point,clearance,blocked,stopTime:blocked?arrival:flight.time};
+}
+export function projectileIncline(ux:number,uy:number,slope:number){
+ if(![ux,uy,slope].every(Number.isFinite)||ux<=0||slope<0)throw Error("Use a positive horizontal component and a non-negative rising gradient.");
+ const flight=projectileFlight(Math.hypot(ux,uy),Math.atan2(uy,ux)*180/Math.PI),time=2*(uy-slope*ux)/projectileGravity;
+ if(time<=1e-10)return undefined;const p=projectilePoint(flight,time);return {flight,time,point:p,slope,distanceAlong:Math.hypot(p.x,p.y)};
+}
+export function projectileWallThreshold(angle:number,distance:number,wallHeight:number,launchHeight=0){
+ if(![angle,distance,wallHeight,launchHeight].every(Number.isFinite)||angle<=-90||angle>=90||distance<=0||wallHeight<0||launchHeight<0)throw Error("Check the fixed-angle wall data.");
+ const a=angle*Math.PI/180,vertical=launchHeight+distance*Math.tan(a)-wallHeight;
+ if(vertical<=0)return undefined;return Math.sqrt(projectileGravity*distance**2/(2*Math.cos(a)**2*vertical));
+}

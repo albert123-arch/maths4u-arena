@@ -73,6 +73,14 @@ def verify_teaching(chapter,n):
   x=S.symbols('x');assert S.solve(2*x-x*x/20-x+15,x)==[-10,30]
   assert S.Rational(16+12,10)==S.Rational(14,5) and S.Rational(4,5)-S.Rational(4,100)*30==-S.Rational(2,5)
   return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=9)
+ if (chapter,n)==('projectiles',6):
+  assert S.Rational(10*12**2,2*S.Rational(1,2)*(12-4))==180
+  t=S.Rational(12,5);assert 18*t-5*t*t==S.Rational(1,2)*12*t and 18-10*t==-6
+  assert S.sqrt((12*t)**2+(6*t)**2)==72*S.sqrt(5)/5
+  k=S.symbols('k');assert S.solve(k*k-4*k+3,k)==[1,3]
+  assert S.sqrt(S.Rational(10*18**2,18-6))==3*S.sqrt(30)
+  assert 15*2-5*4==S.Rational(1,2)*10*2
+  return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=7)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -136,3 +144,26 @@ A surface of nonzero gradient $m$ has perpendicular velocity gradient $-1/m$. Ch
  explorer='direction',extra_explorers=['perpendicular'],prerequisite='Recall the Cartesian trajectory, differentiation of a quadratic, perpendicular gradients and signed velocity components.',
  mistake='The line from launch to the particle is not its direction of motion. Find the tangent or the instantaneous velocity before using a parallel or perpendicular condition.'
 )
+
+TEACHING['projectiles',6]=dict(
+ stop=[choice('decision','Does an intersection at negative time represent a physical impact?', 'No: it is before launch.', 'Yes: negative time means descent.', 'Yes: every root is an impact.', 'Only if horizontal velocity is positive.')],
+ yt=[[numeric('speed','Minimum initial speed','3*sqrt(30)','m/s')],[numeric('time','Time of slope impact','2','s'),numeric('distance','Horizontal distance at impact','20','m')]],
+ glossary=[('Clearance','The height above an obstacle, using a common height reference.'),('Just clears','A threshold modelled by equality; strict clearance needs a strict inequality.'),('Admissible interval','All parameter values meeting both algebraic and physical restrictions.'),('Inclined plane','A straight support surface whose gradient is fixed.'),('First impact','The earliest positive intersection on the actual surface.')],
+ revision=r'''## Convert the wording to a constraint
+At a wall $x=d$, compare the actual height $H(d)$ with its top $w$. Use $>$ for strict clearance and $\geq$ when equality is allowed. Check that the projectile reaches the wall before ground impact.
+For a fixed launch angle, if $h+d\tan\theta-w>0$,
+$$u^2\geq\frac{gd^2}{2\cos^2\theta(h+d\tan\theta-w)}.$$
+**Example.** From ground at $45^\circ$, a wall $(12,4)$ requires $u\geq6\sqrt5$.
+For a rising plane $y=mx$ from launch, solve the intersection; do not count launch time. With components $(12,18)$ and $m=1/2$, $t=12/5$, $(x,y)=(144/5,72/5)$.''',
+ revision_check=r'At speed $20$, being at least $10$ m high at $x=20$ gives $1\leq\tan\theta\leq3$, including both endpoints.',
+ explorer='wall',extra_explorers=['incline'],prerequisite='Complete Cartesian trajectories, unknown-angle quadratics and direction conditions. Recall inequality endpoints, positive-time roots and the actual extent of a wall or slope.',
+ mistake='A root of the line-intersection equation is not enough. Check positive time, the surface extent and whether another impact happens earlier.'
+)
+
+# Complete self-study reasoning, not merely the manuscript's compact answer key.
+TEACHING['projectiles',1]['yt_solutions']=[r'$H=7+12(0.6)-5(0.6)^2=12.4$ m. The velocity is $(8,12-10(0.6))=(8,6)$ m/s, so $v=\sqrt{8^2+6^2}=10$ m/s.',r'The angle is to the vertical, so $u_x=20\sin30^\circ=10$ and $u_y=20\cos30^\circ=10\sqrt3$ m/s. Both components are positive.']
+TEACHING['projectiles',2]['yt_solutions']=[r'This is an upward equal-level flight. Discard the launch root: $T=2u_y/g=2$ s. Then $R=u_xT=36$ m. At $v_y=0$ the height is $u_y^2/(2g)=5$ m.',r'Solve $20-5t^2=0$ to obtain $t=2$ s. Then $v_y=-20$ m/s, so impact speed is $\sqrt{9^2+20^2}=\sqrt{481}\approx21.9$ m/s. Range is $9(2)=18$ m.']
+TEACHING['projectiles',3]['yt_solutions']=[r'Compare $C=0.02=1/50$ with $g/(2u_x^2)$. Thus $u_x=\sqrt{10/(2/50)}=5\sqrt{10}$ m/s and $u_y=0.5u_x=5\sqrt{10}/2$ m/s.',r'At $x=12$, $t=x/u_x=1.2$ s. Hence $y=15(1.2)-5(1.2)^2=10.8$ m. The ground impact is at $t=3$, so the marker is reached in flight.']
+TEACHING['projectiles',4]['yt_solutions']=[r'Set $k=\tan\theta$. Here $a=10(20)^2/(2(20)^2)=5$, so $5k^2-20k+15=0$. Factor to get $(k-1)(k-3)=0$. Thus $\theta=45.0^\circ$ or $\tan^{-1}3\approx71.6^\circ$. Both angles are upward and reach the positive-height target before landing.',r'Horizontal motion gives $u_x=36/3=12$ m/s. Equal-level vertical motion gives $u_y=gT/2=15$ m/s. Thus $u=\sqrt{12^2+15^2}=3\sqrt{41}\approx19.2$ m/s and $\theta=\tan^{-1}(15/12)\approx51.3^\circ$.']
+TEACHING['projectiles',5]['yt_solutions']=[r'Below horizontal means negative vertical velocity. At $45^\circ$ below, $v_y=-v_x=-12$ m/s. Solve $16-10t=-12$ to get $t=2.8$ s. The equal-level landing time is $3.2$ s, so the event is physical.',r'The tangent gradient at $x=30$ is $dy/dx=0.8-0.04(30)=-0.4$. Therefore the signed direction is $\tan^{-1}(-0.4)\approx-21.8^\circ$, or $21.8^\circ$ below horizontal.']
+TEACHING['projectiles',6]['yt_solutions']=[r'At the threshold $6=18-10(18)^2/u^2$. Hence $u^2=3240/12=270$, so the minimum positive speed is $u=3\sqrt{30}\approx16.4$ m/s. Equality is allowed by "reach height".',r'At impact on $y=x/2$, use $15t-5t^2=(10t)/2$. This gives $5t(2-t)=0$. Discard launch time; $t=2$ s and $x=10(2)=20$ m.']

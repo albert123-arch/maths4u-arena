@@ -70,7 +70,7 @@
               }
             ],
             "hint": "<p>Add the launch height only to the vertical displacement.</p>",
-            "solution": "<p>\\(H=12.4\\) m; \\(v=10\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "solution": "<p>\\(H=7+12(0.6)-5(0.6)^2=12.4\\) m. The velocity is \\((8,12-10(0.6))=(8,6)\\) m/s, so \\(v=\\sqrt{8^2+6^2}=10\\) m/s.</p>"
           }
         ]
       },
@@ -164,7 +164,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(10\\) and \\(10\\sqrt{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "solution": "<p>The angle is to the vertical, so \\(u_x=20\\sin30^\\circ=10\\) and \\(u_y=20\\cos30^\\circ=10\\sqrt{3}\\) m/s. Both components are positive.</p>"
           }
         ]
       }
@@ -637,7 +637,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(5\\sqrt{10}\\) and \\((\\frac{5}{2})\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "solution": "<p>Compare \\(C=0.02=\\frac{1}{50}\\) with \\(\\frac{g}{2u_x^2}\\). Thus \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{50}}}=5\\sqrt{10}\\) m/s and \\(u_y=0.5u_x=\\frac{5\\sqrt{10}}{2}\\) m/s.</p>"
           }
         ]
       },
@@ -724,7 +724,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(10.8\\) m.</p>"
+            "solution": "<p>At \\(x=12\\), \\(t=\\frac{x}{u_x}=1.2\\) s. Hence \\(y=15(1.2)-5(1.2)^2=10.8\\) m. The ground impact is at \\(t=3\\), so the marker is reached in flight.</p>"
           }
         ]
       }
@@ -1720,7 +1720,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>2 s, 36 m, 5 m.</p>"
+            "solution": "<p>This is an upward equal-level flight. Discard the launch root: \\(T=\\frac{2u_y}{g}=2\\) s. Then \\(R=u_xT=36\\) m. At \\(v_y=0\\) the height is \\(\\frac{u_y^2}{2g}=5\\) m.</p>"
           }
         ]
       },
@@ -1814,7 +1814,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(\\sqrt{481}=21.9\\,\\mathrm{m\\,s^{-1}}\\); 18 m.</p>"
+            "solution": "<p>Solve \\(20-5t^2=0\\) to obtain \\(t=2\\) s. Then \\(v_y=-20\\) m/s, so impact speed is \\(\\sqrt{9^2+20^2}=\\sqrt{481}\\approx21.9\\) m/s. Range is \\(9(2)=18\\) m.</p>"
           }
         ]
       }
@@ -1941,7 +1941,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(45.0^\\circ\\) and \\(71.6^\\circ\\).</p>"
+            "solution": "<p>Set \\(k=\\tan\\theta\\). Here \\(a=\\frac{10(20)^2}{2(20)^2}=5\\), so \\(5k^2-20k+15=0\\). Factor to get \\((k-1)(k-3)=0\\). Thus \\(\\theta=45.0^\\circ\\) or \\(\\tan^{-1}3\\approx71.6^\\circ\\). Both angles are upward and reach the positive-height target before landing.</p>"
           }
         ]
       },
@@ -2035,7 +2035,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(3\\sqrt{41}=19.2\\,\\mathrm{m\\,s^{-1}}\\); \\(51.3^\\circ\\).</p>"
+            "solution": "<p>Horizontal motion gives \\(u_x=\\frac{36}{3}=12\\) m/s. Equal-level vertical motion gives \\(u_y=\\frac{gT}{2}=15\\) m/s. Thus \\(u=\\sqrt{12^2+15^2}=3\\sqrt{41}\\approx19.2\\) m/s and \\(\\theta=\\tan^{-1}(\\frac{15}{12})\\approx51.3^\\circ\\).</p>"
           }
         ]
       }
@@ -2150,7 +2150,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(2.8\\) s (before the same-level landing at 3.2 s).</p>"
+            "solution": "<p>Below horizontal means negative vertical velocity. At \\(45^\\circ\\) below, \\(v_y=-v_x=-12\\) m/s. Solve \\(16-10t=-12\\) to get \\(t=2.8\\) s. The equal-level landing time is \\(3.2\\) s, so the event is physical.</p>"
           }
         ]
       },
@@ -2238,7 +2238,7 @@
               }
             ],
             "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
-            "solution": "<p>\\(21.8^\\circ\\) below horizontal.</p>"
+            "solution": "<p>The tangent gradient at \\(x=30\\) is \\(\\frac{dy}{dx}=0.8-0.04(30)=-0.4\\). Therefore the signed direction is \\(\\tan^{-1}(-0.4)\\approx-21.8^\\circ\\), or \\(21.8^\\circ\\) below horizontal.</p>"
           }
         ]
       }
@@ -2300,6 +2300,219 @@
       "body": "<h2>Use velocity at the event</h2><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\frac{u_y-gt}{u_x}.\\] For \\(y=Ax-Cx^2\\), the tangent gradient is \\(A-2Cx\\). The chord gradient \\(\\frac{y}{x}\\) is a different quantity. <strong>Example.</strong> For \\(y=x-\\frac{x^2}{30}\\) at \\(x=20\\), \\(u_x=5\\sqrt{6}\\), gradient \\(-\\frac{1}{3}\\) and speed \\(\\frac{5\\sqrt{60}}{3}\\). Direction is \\(18.4^\\circ\\) below horizontal. A surface of nonzero gradient \\(m\\) has perpendicular velocity gradient \\(-\\frac{1}{m}\\). Check both its position and direction and stop at the first intersection.</p>",
       "checks": "<p>For \\((u_x,u_y)=(10,20)\\), normal impact on \\(y=x-15\\) occurs at \\(t=3\\), point \\((30,15)\\) and direction \\(45^\\circ\\) below horizontal.</p>",
       "examTip": "<p>A perpendicular-impact problem needs both the position equation (intersection) and the direction condition (normal to the surface).</p>"
+    },
+    "previousChecks": []
+  },
+  "fm_projectiles_constraints": {
+    "updatedOn": "2026-12-07",
+    "description": "Targets, obstacles and inclined planes with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Translate clearance and landing conditions into equations/inequalities, solve a fixed-angle minimum-speed problem, handle inclined surfaces and reject invalid intersections.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Complete Cartesian trajectories, unknown-angle quadratics and direction conditions. Recall inequality endpoints, positive-time roots and the actual extent of a wall or slope.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>During free flight the trajectory remains \\(H=h+x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\). A wall at \\(x=d\\) of height \\(w\\) is cleared when \\(H(d)>w\\); \"just clears\" is modelled by equality, and \"at least as high as\" by \\(\\ge\\). The projectile must still be airborne at the wall. A finite-width obstacle requires checking its whole relevant interval; endpoints suffice for a concave quadratic over a horizontal-top interval, if the interval lies in the flight.</p><p>For fixed angle, clearing a wall requires</p><p>\\[u^2\\ge \\frac{gd^2}{2\\cos^2\\theta\\,(h+d\\tan\\theta-w)},\\]</p><p>when equality is permitted and the denominator is positive. If \\(h+d\\tan\\theta\\le w\\), no finite speed can reach the wall top along that fixed launch direction. For a fixed speed and variable angle, solve the resulting quadratic inequality in \\(k=\\tan\\theta\\) for the given wall point; no bounding parabola is needed.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/06-obstacle.svg\" width=\"569\" height=\"237\" alt=\"Wall clearance and physical intersection with a rising plane.\"><figcaption>Wall clearance and physical intersection with a rising plane.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l06-explorer",
+            "chapter": "projectiles",
+            "exploration": "wall"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l06-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>At \\(45^\\circ\\) from ground, find the minimum speed to reach height 6 m at horizontal distance 18 m.</p>",
+            "fields": [
+              {
+                "key": "speed",
+                "label": "Minimum initial speed",
+                "type": "number",
+                "expected": "3*sqrt(30)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "3*sqrt(30)",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>At the threshold \\(6=18-\\frac{10(18)^2}{u^2}\\). Hence \\(u^2=\\frac{3240}{12}=270\\), so the minimum positive speed is \\(u=3\\sqrt{30}\\approx16.4\\) m/s. Equality is allowed by \"reach height\".</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l06-incline",
+            "chapter": "projectiles",
+            "exploration": "incline"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A root of the line-intersection equation is not enough. Check positive time, the surface extent and whether another impact happens earlier.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l06-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If a calculated intersection with a line has \\(t<0\\), does it describe a real impact?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Does an intersection at negative time represent a physical impact?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Only if horizontal velocity is positive.",
+                  "1": "No: it is before launch.",
+                  "2": "Yes: negative time means descent.",
+                  "3": "Yes: every root is an impact."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>No. The mathematical trajectory can be extended beyond the flight, but the particle cannot be at the point before launch.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Label reference heights and horizontal distances. For a barrier, check the earliest positive intersection within the actual extent of the surface.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l06-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Components \\((10,15)\\), slope \\(y=\\frac{x}{2}\\) through the origin. Find time of impact and horizontal distance.</p>",
+            "fields": [
+              {
+                "key": "time",
+                "label": "Time of slope impact",
+                "type": "number",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              },
+              {
+                "key": "distance",
+                "label": "Horizontal distance at impact",
+                "type": "number",
+                "expected": "20",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "20",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>At impact on \\(y=\\frac{x}{2}\\), use \\(15t-5t^2=\\frac{(10t)}{2}\\). This gives \\(5t(2-t)=0\\). Discard launch time; \\(t=2\\) s and \\(x=10(2)=20\\) m.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Clearance",
+        "definition": "<p>The height above an obstacle, using a common height reference.</p>"
+      },
+      {
+        "term": "Just clears",
+        "definition": "<p>A threshold modelled by equality; strict clearance needs a strict inequality.</p>"
+      },
+      {
+        "term": "Admissible interval",
+        "definition": "<p>All parameter values meeting both algebraic and physical restrictions.</p>"
+      },
+      {
+        "term": "Inclined plane",
+        "definition": "<p>A straight support surface whose gradient is fixed.</p>"
+      },
+      {
+        "term": "First impact",
+        "definition": "<p>The earliest positive intersection on the actual surface.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — fixed angle minimum speed",
+        "question": "<p>A ball is projected from ground at \\(45^\\circ\\). A thin wall of height 4 m is 12 m away. Find the least speed for which the ball reaches the top of the wall or higher.</p>",
+        "solution": [
+          "<p>Set \\(y(12)=4\\): \\(4=12-\\frac{10(12)^2}{u^2}\\).</p>",
+          "<p>Hence \\(u^2=180\\), so \\(u\\ge6\\sqrt{5}\\,\\mathrm{m\\,s^{-1}}\\). Increasing speed makes the negative quadratic term smaller.</p>",
+          "<p>At the threshold the projectile is still above ground; for strict clearance the inequality would be strict.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — landing on a slope",
+        "question": "<p>A particle starts at the foot of an upward slope \\(y=\\frac{x}{2}\\), with components \\((12,18)\\). Find where it lands on the slope and its direction at impact.</p>",
+        "solution": [
+          "<p>The path is \\(y=\\frac32x-\\frac5{144}x^2\\). Set it equal to \\(\\frac{x}{2}\\): \\(x(1-\\frac{5x}{144})=0\\). Discard launch, so \\(x=\\frac{144}{5}\\), \\(y=\\frac{72}{5}\\) m. Time \\(=\\frac{x}{12}=\\frac{12}{5}\\) s. Velocity components \\((12,-6)\\) give \\(26.6^\\circ\\) below horizontal. Distance along the slope from launch is \\(\\sqrt{x^2+y^2}=\\frac{72\\sqrt{5}}{5}\\) m, which is not the horizontal displacement.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — a range of projection angles",
+        "question": "<p>A particle is projected at 20 m/s from horizontal ground. For what upward projection angles is it at least 10 m high at \\(x=20\\) m?</p>",
+        "solution": [
+          "<p>\\(20k-5(1+k^2)\\ge10\\) gives \\(k^2-4k+3\\le0\\).</p>",
+          "<p>The roots are 1 and 3; since the quadratic opens upward, \\(1\\le k\\le3\\). Thus \\(45^\\circ\\le\\theta\\le\\tan^{-1}3\\) (approximately \\(71.6^\\circ\\)). All these trajectories are above the floor at the wall.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Convert the wording to a constraint</h2><p>At a wall \\(x=d\\), compare the actual height \\(H(d)\\) with its top \\(w\\). Use \\(>\\) for strict clearance and \\(\\geq\\) when equality is allowed. Check that the projectile reaches the wall before ground impact. For a fixed launch angle, if \\(h+d\\tan\\theta-w>0\\), \\[u^2\\geq\\frac{gd^2}{2\\cos^2\\theta(h+d\\tan\\theta-w)}.\\] <strong>Example.</strong> From ground at \\(45^\\circ\\), a wall \\((12,4)\\) requires \\(u\\geq6\\sqrt{5}\\). For a rising plane \\(y=mx\\) from launch, solve the intersection; do not count launch time. With components \\((12,18)\\) and \\(m=\\frac{1}{2}\\), \\(t=\\frac{12}{5}\\), \\((x,y)=(\\frac{144}{5},\\frac{72}{5})\\).</p>",
+      "checks": "<p>At speed \\(20\\), being at least \\(10\\) m high at \\(x=20\\) gives \\(1\\leq\\tan\\theta\\leq3\\), including both endpoints.</p>",
+      "examTip": "<p>Label reference heights and horizontal distances. For a barrier, check the earliest positive intersection within the actual extent of the surface.</p>"
     },
     "previousChecks": []
   }
