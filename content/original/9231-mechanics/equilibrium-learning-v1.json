@@ -113,43 +113,35 @@
     {
       "key": "laminas",
       "id": "fm_equilibrium_laminas",
-      "title": "Plane laminas, suspension and toppling",
-      "summary": "Use signed areas for the centre, then test its line of weight against the support.",
-      "objective": "Find centres of composite laminas and complete equilibrium ranges for suspension, tilting and cut shapes.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments\">moments and weighted centres</a>. Review <a href=\"/courses/maths4u-9709-p1/topics/orig_quadratics_inequalities\">quadratic inequalities</a>. Uniform lamina means constant mass per unit area, not necessarily equal masses for unequal pieces.</p>",
-      "ideas": "<h3>Areas can stand in for masses only under a common density</h3><p>A rectangle has its centre at its geometric centre; a uniform triangle has the average of its three vertex coordinates. For a composite uniform lamina, replace mass by area in the first-moment equations. A removed piece contributes negative area and negative first moment.</p>\\[\\begin{gathered}\\bar x=\\frac{A_0x_0-A_hx_h}{A_0-A_h}\\\\\\bar y=\\frac{A_0y_0-A_hy_h}{A_0-A_h}\\end{gathered}\\]<p>Choose disjoint pieces, or explicitly subtract overlaps. Keep the remaining area positive. A similar planar piece scaled by \\(q\\) has area scaled by \\(q^2\\), not \\(q\\). For a wire frame use line masses instead of filled-in areas.</p><h3>A named angle requires the correct reference line</h3><p>When suspended from \\(S\\), the vector from S to the centre of mass becomes vertically downward. The angle between a body side and the vertical is therefore the angle between that side and the S-to-centre line in the original diagram. Use the correct opposite and adjacent distances, including their signs when deciding the orientation.</p><h3>Toppling is a support-boundary condition</h3><p>On a horizontal supporting segment, the vertical projection of the centre must lie within the segment. At an endpoint the object is in limiting equilibrium. If a corner has been removed, the surviving base may be shorter than the original width.</p><h3>Tilting changes the projection, not the body-fixed centre</h3><p>Let the base run from downhill coordinate \\(0\\) to uphill coordinate \\(b\\), and let the centre have body-fixed coordinates \\((\\bar x,\\bar y)\\), with \\(\\bar y&gt;0\\). If the base rises to the right at angle \\(\\alpha\\), the weight line intersects it at</p>\\[\\begin{gathered}s=\\bar x-\\bar y\\tan\\alpha\\\\0\\le s\\le b\\end{gathered}\\]<p>At downhill toppling, \\(\\tan\\alpha_T=\\bar x/\\bar y\\). A different supporting edge or tilt direction changes the geometry. Do not use a radius or half-width without identifying the actual pivot.</p><h3>Sliding can happen before toppling</h3><p>When weight and the plane contact are the only external forces, the required friction-to-normal ratio is \\(\\tan\\alpha\\). Thus no sliding requires \\(\\tan\\alpha\\le\\mu\\). Compare this threshold with the toppling threshold. Saying “friction is sufficient” is an assumption; otherwise check it.</p>",
-      "method": "<ol><li>Select body-fixed axes and disjoint positive and removed pieces.</li><li>Calculate both first moments using area or the actual masses.</li><li>For hanging, compare the suspension-to-centre line with the named side.</li><li>For standing or tilting, locate the weight-line projection on the actual base.</li><li>Intersect geometric, positivity, friction and endpoint conditions.</li></ol>",
+      "title": "Centres of mass of composite laminas",
+      "summary": "Choose standard lamina centroids, use signed area moments, handle different surface densities, and determine unknown dimensions from centroid conditions.",
+      "objective": "Choose standard lamina centroids, use signed area moments, handle different surface densities, and determine unknown dimensions from centroid conditions.",
+      "before": "<p>Use common-origin weighted coordinates, triangle area and circular-sector radian formulae. Distinguish a filled sector from a curved wire.</p>",
+      "ideas": "<p>A uniform lamina is thin and has constant mass per unit area \\(\\sigma\\). Its mass is \\(\\sigma A\\). Use the weighted-average formula from Lesson 3 with masses \\(\\sigma_i A_i\\). For a triangle with vertices \\((x_i,y_i)\\) the centre is the coordinate mean of its three vertices; equivalently it is two-thirds along a median from the vertex. A rectangle or disk has its centre at the intersection of its symmetry lines.</p><p>For a sector of radius \\(r\\) and total central angle \\(2\\alpha\\) radians, MF19 gives the centroid along its angle bisector:</p><p>\\[OG=\\frac{2r\\sin\\alpha}{3\\alpha},\\qquad A=r^2\\alpha.\\]</p><p>For a semicircular lamina the distance from the circle centre is \\(\\frac{4r}{3\\pi}\\). For a quarter disk in the first quadrant its coordinates are \\((\\frac{4r}{3\\pi},\\frac{4r}{3\\pi})\\). The arc and the sector have different centroids.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/04-laminas.svg\" width=\"315\" height=\"258\" alt=\"Signed-area method: subtract a contained square from a rectangle.\"><figcaption>Signed-area method: subtract a contained square from a rectangle.</figcaption></figure><p>A hole contributes <strong>negative</strong> mass and negative first moments. Its coordinates still refer to the common origin. The total remaining mass must be positive. Do not double-count overlapping removed pieces.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
-        "A hole subtracts both mass and first moment.",
-        "The centre of a triangle is not generally halfway up its height.",
-        "The suspension angle to one side may be complementary to another named angle.",
-        "Toppling depends on the surviving support, not the outline before cutting.",
-        "Check sliding separately before claiming that a toppling threshold is reached."
+        "The sign of the mass removed and the sign of its coordinate are separate. If a hole is on the negative side, its negative mass multiplied by its negative coordinate gives a positive moment.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
       ],
       "examples": [
         {
-          "title": "1 · An off-centre rectangular hole",
-          "question": "<p>A uniform \\(6\\) cm by \\(4\\) cm rectangle occupies \\(0\\le x\\le6,\\ 0\\le y\\le4\\). A \\(2\\) cm by \\(2\\) cm rectangle centred at \\((4,2)\\) is removed. Find the remaining centre of mass.</p>",
-          "solution": "\\[\\begin{gathered}A=24-4=20\\\\20\\bar x=24(3)-4(4)=56\\\\20\\bar y=24(2)-4(2)=40\\\\G=\\left(\\frac{14}5,2\\right)\\end{gathered}\\]<p>The hole is to the right of the original centre, so the remaining centre moves left. The horizontal symmetry through y=2 is preserved.</p>",
-          "verification": "MEQU-E-L1"
+          "title": "Worked example 1 — rectangular lamina with a hole",
+          "question": "<p>A uniform \\(10\\times8\\) cm rectangle occupies \\(0\\leq x\\leq10\\), \\(0\\leq y\\leq8\\). A square of side 2 cm centred at \\((8,6)\\) is removed. The hole is entirely contained in the rectangle.</p>",
+          "solution": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Signed area</th><th scope=\"col\">\\(x_i\\)</th><th scope=\"col\">\\(y_i\\)</th><th scope=\"col\">\\(A_ix_i\\)</th><th scope=\"col\">\\(A_iy_i\\)</th></tr></thead><tbody><tr><td>Rectangle</td><td>80</td><td>5</td><td>4</td><td>400</td><td>320</td></tr><tr><td>Hole</td><td>-4</td><td>8</td><td>6</td><td>-32</td><td>-24</td></tr><tr><td>Remaining</td><td>76</td><td></td><td></td><td>368</td><td>296</td></tr></tbody></table></div><p>\\[G=\\left(\\frac{92}{19},\\frac{74}{19}\\right)\\text{ cm}.\\]</p><p>Both coordinates decrease, as expected when material is removed above and to the right of the original centroid.</p>",
+          "verification": "fm-equilibrium-v1-l04-example-1"
         },
         {
-          "title": "2 · Read the suspension angle from the geometry",
-          "question": "<p>A uniform lamina is formed from the triangle with vertices \\((0,0),(6,0),(6,3)\\) and the rectangle \\(6\\le x\\le8,\\ 0\\le y\\le3\\). It is held rigidly as one body and suspended from \\(S=(0,3)\\). Find its centre and the tangent of the angle between the originally downward side from S to the origin and the downward vertical.</p>",
-          "solution": "\\[\\begin{gathered}A_1=9,\\quad G_1=(4,1)\\\\A_2=6,\\quad G_2=\\left(7,\\frac32\\right)\\\\\\bar x=\\frac{9(4)+6(7)}{15}=\\frac{26}5\\\\\\bar y=\\frac{9(1)+6(3/2)}{15}=\\frac65\\\\G=\\left(\\frac{26}5,\\frac65\\right)\\\\\\tan\\phi=\\frac{26/5}{3-6/5}=\\frac{26}9\\end{gathered}\\]<p>The two pieces share their vertical joining edge. The vertical separation is measured from S, not from the original horizontal axis.</p>",
-          "verification": "MEQU-E-L2"
+          "title": "Worked example 2 — rectangular lamina joined to a semicircle",
+          "question": "<p>A rectangle occupies \\(0\\leq x\\leq6\\), \\(0\\leq y\\leq4\\) cm. A right-facing semicircle of radius 2 cm is joined along its right-hand edge. Uniform density is the same throughout. By symmetry \\(\\bar y=2\\). The parts have areas \\(24\\) and \\(2\\pi\\), with \\(x\\)-coordinates \\(3\\) and \\(6+\\frac{8}{3\\pi}\\) respectively. Therefore</p>",
+          "solution": "<p>\\[\\bar x=\\frac{72+12\\pi+\\frac{16}{3}}{24+2\\pi}\\approx3.80\\text{ cm}.\\]</p><p>Notice the offset of 6 cm between the origin and the semicircle centre.</p>",
+          "verification": "fm-equilibrium-v1-l04-example-2"
         },
         {
-          "title": "3 · Compare sliding with toppling",
-          "question": "<p>A uniform rectangular frame of mass m has a base from \\((0,0)\\) to \\((4,0)\\) and centre \\((2,3)\\). A particle of mass \\(\\frac m2\\) is fixed at \\((4,3)\\). The base is tilted upwards to the right, with friction coefficient \\(\\frac12\\). Which limit is reached first?</p>",
-          "solution": "\\[\\begin{gathered}\\bar x=\\frac{2+4/2}{1+1/2}=\\frac83,\\qquad\\bar y=3\\\\\\tan\\alpha_T=\\frac{8}{9}\\\\\\tan\\alpha_S=\\frac12\\lt\\frac89\\end{gathered}\\]<p>Sliding occurs first. The toppling calculation assumed contact could hold without sliding; the stated friction is not enough to reach that inclination.</p>",
-          "verification": "MEQU-E-L3"
-        },
-        {
-          "title": "4 · A complete range after a corner is cut away",
-          "question": "<p>From a uniform square \\(0\\le x,y\\le6\\), remove the triangle with vertices \\((0,0),(h,0),(0,6)\\), where \\(0\\lt h\\lt6\\). The remainder stands on the surviving bottom segment \\(h\\le x\\le6\\). Find the complete allowed h-range, including limiting equilibrium.</p>",
-          "solution": "\\[\\begin{gathered}A=36-3h\\\\\\bar x=\\frac{108-h^2}{36-3h}\\\\\\bar x\\ge h\\quad\\Longleftrightarrow\\quad h^2-18h+54\\ge0\\\\h=9\\pm3\\sqrt3\\\\0\\lt h\\le9-3\\sqrt3\\end{gathered}\\]<p>The upper condition \\(\\bar x\\le6\\) holds throughout the original geometric domain: \\(h^2-18h+108\\gt0\\). The smaller boundary is where the weight line reaches the newly cut base endpoint.</p>",
-          "verification": "MEQU-E-L4"
+          "title": "Worked example 3 — inverse density",
+          "question": "<p>Two rectangles share an edge at \\(x=4\\) cm. The left occupies \\(0\\leq x\\leq4\\), \\(0\\leq y\\leq2\\) and has density \\(\\sigma\\). The right occupies \\(4\\leq x\\leq6\\), \\(0\\leq y\\leq2\\) and has density \\(k\\sigma\\). Find \\(k\\) if \\(\\bar x=4\\).</p>",
+          "solution": "<p>\\[4(8+4k)=8(2)+4k(5),\\quad k=4.\\]</p><p>The denser small rectangle balances the larger rectangle's first moment about the joint. \\(k>0\\), so the result is physically admissible.</p>",
+          "verification": "fm-equilibrium-v1-l04-example-3"
         }
       ]
     },
@@ -3865,6 +3857,1415 @@
         }
       ],
       "verification": "eqb9231-mc-027"
+    },
+    {
+      "id": "eqb9231-mc-028",
+      "family_uid": "fm-equilibrium-l4-mc-conceptual-reasoning",
+      "lesson": "laminas",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>When subtracting a hole with negative x-coordinate, what is the sign of its contribution to the x first moment?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Positive</p>",
+      "solution_html": "<p>Negative signed mass multiplied by negative coordinate is positive.</p><p>Positive</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Negative",
+            "1": "Undefined",
+            "2": "Zero in all cases",
+            "3": "Positive"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Positive</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-028"
+    },
+    {
+      "id": "eqb9231-mc-029",
+      "family_uid": "fm-equilibrium-l4-mc-conceptual-reasoning",
+      "lesson": "laminas",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A sector subtends 120° at its centre. What angle is used as α in the MF19 formula?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>π/3 radians</p>",
+      "solution_html": "<p>α is half the central angle, measured in radians.</p><p>π/3 radians</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "π/3 radians",
+            "1": "120 radians",
+            "2": "60 radians",
+            "3": "2π/3 radians"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: π/3 radians</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-029"
+    },
+    {
+      "id": "eqb9231-mc-030",
+      "family_uid": "fm-equilibrium-l4-mc-conceptual-reasoning",
+      "lesson": "laminas",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Two laminas have different area densities. What should be used as weights in their centroid calculation?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Density × area</p>",
+      "solution_html": "<p>The weights are masses, so both density and area matter.</p><p>Density × area</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "Density × area",
+            "1": "Density only",
+            "2": "Perimeter",
+            "3": "Area only"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Density × area</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-030"
+    },
+    {
+      "id": "eqb9231-written-016",
+      "family_uid": "eqb9231-written-016",
+      "lesson": "laminas",
+      "title": "Rectangular hole",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular lamina occupies \\(0\\leq x\\leq 16,0\\leq y\\leq 8\\) (cm). A square of side 2 cm, centred at \\(\\left( 14, \\  6\\right)\\), with sides parallel to the axes, is removed.</p><ol class=\"exam-parts\"><li><p>Find the remaining area.</p> <span>[2]</span></li><li><p>Find the coordinates of the centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-016.svg\" width=\"391\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(124\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\left( \\frac{242}{31}, \\  \\frac{122}{31}\\right)\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A=16(8)-2^2\\). Therefore \\(124\\) cm².</p><p>\\(124\\) cm²</p><h3>Part (b)</h3><p>The signed areas are 128 and -4; their centres are \\(\\left( 8, \\  4\\right)\\) and \\(\\left( 14, \\  6\\right)\\). Divide the two signed first moments by 124. Therefore \\(\\left( \\frac{242}{31}, \\  \\frac{122}{31}\\right)\\) cm.</p><p>\\(\\left( \\frac{242}{31}, \\  \\frac{122}{31}\\right)\\) cm</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the hole area.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(124\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centres of original and removed laminas.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use negative area for the hole.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{242}{31}, \\  \\frac{122}{31}\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-016"
+    },
+    {
+      "id": "eqb9231-written-017",
+      "family_uid": "eqb9231-written-017",
+      "lesson": "laminas",
+      "title": "Disk offset hole",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform circular lamina of radius 5 cm has its centre at the origin. A circular hole of radius 1 cm centred at (3,1) cm is removed.</p><ol class=\"exam-parts\"><li><p>Find the area of material remaining exactly.</p> <span>[2]</span></li><li><p>Find the coordinates of the centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-017.svg\" width=\"224\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(24 \\pi\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\left( - \\frac{1}{8}, \\  - \\frac{1}{24}\\right)\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A=\\pi(5^2-1^2)\\). Therefore \\(24 \\pi\\) cm².</p><p>\\(24 \\pi\\) cm²</p><h3>Part (b)</h3><p>Cancel common \\(\\pi\\sigma\\). The mass proxies are 25 and -1 at (0,0) and (3,1). Thus \\(\\bar x=-\\frac{1(3)}{24}\\) and \\(\\bar y=-\\frac{1(1)}{24}\\). Therefore \\(\\left( - \\frac{1}{8}, \\  - \\frac{1}{24}\\right)\\) cm.</p><p>\\(\\left( - \\frac{1}{8}, \\  - \\frac{1}{24}\\right)\\) cm</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the two disk areas.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(24 \\pi\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct signed mass proxies and centre positions.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use signed moments of the two disks.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( - \\frac{1}{8}, \\  - \\frac{1}{24}\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-017"
+    },
+    {
+      "id": "eqb9231-written-018",
+      "family_uid": "eqb9231-written-018",
+      "lesson": "laminas",
+      "title": "Trapezium",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform trapezium-shaped lamina has vertices (0,0), (4,0), (4,1), (0,5) in centimetres.</p><ol class=\"exam-parts\"><li><p>Find its area.</p> <span>[2]</span></li><li><p>Find its centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-018.svg\" width=\"195\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(12\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\left( \\frac{14}{9}, \\  \\frac{31}{18}\\right)\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Split at \\(y=1\\): rectangle area 4, triangle area \\(8\\). Therefore \\(12\\) cm².</p><p>\\(12\\) cm²</p><h3>Part (b)</h3><p>Rectangle centre \\(\\left( 2, \\  \\frac{1}{2}\\right)\\); triangle centre \\(\\left( \\frac{4}{3}, \\  \\frac{7}{3}\\right)\\); use areas 4, \\(8\\) in the weighted means. Therefore \\(\\left( \\frac{14}{9}, \\  \\frac{31}{18}\\right)\\) cm.</p><p>\\(\\left( \\frac{14}{9}, \\  \\frac{31}{18}\\right)\\) cm</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide into a rectangle and right triangle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(12\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct triangle centroid.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the triangle vertex mean and common axes.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{14}{9}, \\  \\frac{31}{18}\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-018"
+    },
+    {
+      "id": "eqb9231-written-019",
+      "family_uid": "eqb9231-written-019",
+      "lesson": "laminas",
+      "title": "Rectangle semicircle",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 6 a,0\\leq y\\leq 4 a\\). A semicircular lamina of radius \\(2 a\\) is attached to its right edge, bulging to the right. Both have the same area density; a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the total area in terms of a.</p> <span>[2]</span></li><li><p>Find the x-coordinate of the centre of mass, exactly.</p> <span>[2]</span></li><li><p>Find the y-coordinate of the centre of mass.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-019.svg\" width=\"347\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(2 a^{2} \\left(\\pi + 12\\right)\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{2 a \\left(9 \\pi + 58\\right)}{3 \\left(\\pi + 12\\right)}\\)</p><p><strong>(c)</strong></p><p>\\(2 a\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Rectangle area \\(24 a^{2}\\), semicircle area \\(2 \\pi a^{2}\\). Therefore \\(2 a^{2} \\left(\\pi + 12\\right)\\).</p><p>\\(2 a^{2} \\left(\\pi + 12\\right)\\)</p><h3>Part (b)</h3><p>The two centroid x-coordinates are \\(3 a\\) and \\(\\frac{8 a}{3 \\pi} + 6 a\\). Weight by areas \\(24 a^{2}\\) and \\(2 \\pi a^{2}\\). Therefore \\(\\frac{2 a \\left(9 \\pi + 58\\right)}{3 \\left(\\pi + 12\\right)}\\).</p><p>\\(\\frac{2 a \\left(9 \\pi + 58\\right)}{3 \\left(\\pi + 12\\right)}\\)</p><h3>Part (c)</h3><p>Symmetry about the common horizontal centreline. Therefore \\(2 a\\).</p><p>\\(2 a\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the area of a half disk.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 a^{2} \\left(\\pi + 12\\right)\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the semicircular lamina centroid, offset by the rectangle width.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{2 a \\left(9 \\pi + 58\\right)}{3 \\left(\\pi + 12\\right)}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Symmetry about the common horizontal centreline. \\(2 a\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-019"
+    },
+    {
+      "id": "eqb9231-written-020",
+      "family_uid": "eqb9231-written-020",
+      "lesson": "laminas",
+      "title": "Sector lamina",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform sector lamina of radius 4 cm has full central angle \\(90^\\circ\\). Its centre O is the origin and its symmetry bisector is the positive x-axis.</p><ol class=\"exam-parts\"><li><p>Find the area exactly.</p> <span>[2]</span></li><li><p>Find OG exactly.</p> <span>[2]</span></li><li><p>Find the y-coordinate.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-020.svg\" width=\"155\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(4 \\pi\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\frac{16 \\sqrt{2}}{3 \\pi}\\) cm</p><p><strong>(c)</strong></p><p>\\(0\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A=r^2\\alpha\\) where \\(\\alpha=\\frac{\\pi}{4}\\). Therefore \\(4 \\pi\\) cm².</p><p>\\(4 \\pi\\) cm²</p><h3>Part (b)</h3><p>\\(OG=\\frac{2r\\sin\\alpha}{3\\alpha}\\) with \\(r=4\\) and \\(\\alpha=\\frac{\\pi}{4}\\). Therefore \\(\\frac{16 \\sqrt{2}}{3 \\pi}\\) cm.</p><p>\\(\\frac{16 \\sqrt{2}}{3 \\pi}\\) cm</p><h3>Part (c)</h3><p>Use symmetry. Therefore \\(0\\) cm.</p><p>\\(0\\) cm</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use half the full central angle in radians.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(4 \\pi\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the sector formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{16 \\sqrt{2}}{3 \\pi}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use symmetry. \\(0\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-020"
+    },
+    {
+      "id": "eqb9231-written-021",
+      "family_uid": "eqb9231-written-021",
+      "lesson": "laminas",
+      "title": "Lamina inverse density",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangle of width 3 cm and height 3 cm is joined at its right vertical edge to a rectangle of width 3 cm and the same height. Their densities per unit area are σ and kσ, respectively. The combined centre of mass is on the common edge.</p><ol class=\"exam-parts\"><li><p>Find k exactly.</p> <span>[3]</span></li><li><p>Find the ratio of the right rectangle mass to the left rectangle mass.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-021.svg\" width=\"304\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(1\\)</p><p><strong>(b)</strong></p><p>\\(1\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>About the join, left mass proxy 9 at distance \\(\\frac{3}{2}\\); right proxy \\(9k\\) at distance \\(\\frac{3}{2}\\). Equate the opposite moments. Therefore \\(1\\).</p><p>\\(1\\)</p><h3>Part (b)</h3><p>\\(\\frac{m_R}{m_L}=\\frac{k(3)}{3}\\). Therefore \\(1\\).</p><p>\\(1\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct component centroid offsets and masses.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Balance first moments about the shared edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(1\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use density multiplied by area.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(1\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-021"
+    },
+    {
+      "id": "eqb9231-written-022",
+      "family_uid": "eqb9231-written-022",
+      "lesson": "laminas",
+      "title": "Rectangular hole",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular lamina occupies \\(0\\leq x\\leq 14,0\\leq y\\leq 10\\) (cm). A square of side 2 cm, centred at \\(\\left( 12, \\  8\\right)\\), with sides parallel to the axes, is removed.</p><ol class=\"exam-parts\"><li><p>Find the remaining area.</p> <span>[2]</span></li><li><p>Find the coordinates of the centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-022.svg\" width=\"278\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(136\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\left( \\frac{233}{34}, \\  \\frac{167}{34}\\right)\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A=14(10)-2^2\\). Therefore \\(136\\) cm².</p><p>\\(136\\) cm²</p><h3>Part (b)</h3><p>The signed areas are 140 and -4; their centres are \\(\\left( 7, \\  5\\right)\\) and \\(\\left( 12, \\  8\\right)\\). Divide the two signed first moments by 136. Therefore \\(\\left( \\frac{233}{34}, \\  \\frac{167}{34}\\right)\\) cm.</p><p>\\(\\left( \\frac{233}{34}, \\  \\frac{167}{34}\\right)\\) cm</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the hole area.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(136\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centres of original and removed laminas.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use negative area for the hole.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{233}{34}, \\  \\frac{167}{34}\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-022"
+    },
+    {
+      "id": "eqb9231-short-041",
+      "family_uid": "fm-equilibrium-l4-short-disk-offset-hole",
+      "lesson": "laminas",
+      "title": "Disk offset hole",
+      "collection": "short",
+      "prompt_html": "<p>A uniform circular lamina of radius 5 cm has its centre at the origin. A circular hole of radius 2 cm centred at (2,1) cm is removed.</p><p>Find the area of material remaining exactly.</p>",
+      "hint_html": "<p>Subtract the two disk areas.</p>",
+      "answer_html": "<p>\\(21 \\pi\\) cm²</p>",
+      "solution_html": "<p>\\(A=\\pi(5^2-2^2)\\). Therefore \\(21 \\pi\\) cm².</p><p>\\(21 \\pi\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "21*pi",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "21*pi",
+            "variables": [],
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(21 \\pi\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-041"
+    },
+    {
+      "id": "eqb9231-short-042",
+      "family_uid": "fm-equilibrium-l4-short-trapezium",
+      "lesson": "laminas",
+      "title": "Trapezium",
+      "collection": "short",
+      "prompt_html": "<p>A uniform trapezium-shaped lamina has vertices (0,0), (4,0), (4,3), (0,4) in centimetres.</p><p>Find its area.</p>",
+      "hint_html": "<p>Divide into a rectangle and right triangle.</p>",
+      "answer_html": "<p>\\(14\\) cm²</p>",
+      "solution_html": "<p>Split at \\(y=3\\): rectangle area 12, triangle area \\(2\\). Therefore \\(14\\) cm².</p><p>\\(14\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "14",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "14",
+            "precision": "3sf",
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(14\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-042"
+    },
+    {
+      "id": "eqb9231-short-043",
+      "family_uid": "fm-equilibrium-l4-short-rectangle-semicircle",
+      "lesson": "laminas",
+      "title": "Rectangle semicircle",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 15 a,0\\leq y\\leq 6 a\\). A semicircular lamina of radius \\(3 a\\) is attached to its right edge, bulging to the right. Both have the same area density; a&gt;0.</p><p>Find the x-coordinate of the centre of mass, exactly.</p>",
+      "hint_html": "<p>Use the semicircular lamina centroid, offset by the rectangle width.</p>",
+      "answer_html": "<p>\\(\\frac{a \\left(15 \\pi + 154\\right)}{\\pi + 20}\\)</p>",
+      "solution_html": "<p>The two centroid x-coordinates are \\(\\frac{15 a}{2}\\) and \\(\\frac{a \\left(4 + 15 \\pi\\right)}{\\pi}\\). Weight by areas \\(90 a^{2}\\) and \\(\\frac{9 \\pi a^{2}}{2}\\). Therefore \\(\\frac{a \\left(15 \\pi + 154\\right)}{\\pi + 20}\\).</p><p>\\(\\frac{a \\left(15 \\pi + 154\\right)}{\\pi + 20}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "a*(15*pi + 154)/(pi + 20)",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "a*(15*pi + 154)/(pi + 20)",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{a \\left(15 \\pi + 154\\right)}{\\pi + 20}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-043"
+    },
+    {
+      "id": "eqb9231-short-044",
+      "family_uid": "fm-equilibrium-l4-short-sector-lamina",
+      "lesson": "laminas",
+      "title": "Sector lamina",
+      "collection": "short",
+      "prompt_html": "<p>A uniform sector lamina of radius 4 cm has full central angle \\(60^\\circ\\). Its centre O is the origin and its symmetry bisector is the positive x-axis.</p><p>Find the area exactly.</p>",
+      "hint_html": "<p>Use half the full central angle in radians.</p>",
+      "answer_html": "<p>\\(\\frac{8 \\pi}{3}\\) cm²</p>",
+      "solution_html": "<p>\\(A=r^2\\alpha\\) where \\(\\alpha=\\frac{\\pi}{6}\\). Therefore \\(\\frac{8 \\pi}{3}\\) cm².</p><p>\\(\\frac{8 \\pi}{3}\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "8*pi/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "8*pi/3",
+            "variables": [],
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{8 \\pi}{3}\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-044"
+    },
+    {
+      "id": "eqb9231-short-045",
+      "family_uid": "fm-equilibrium-l4-short-lamina-inverse-density",
+      "lesson": "laminas",
+      "title": "Lamina inverse density",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle of width 3 cm and height 5 cm is joined at its right vertical edge to a rectangle of width 2 cm and the same height. Their densities per unit area are σ and kσ, respectively. The combined centre of mass is on the common edge.</p><p>Find k exactly.</p>",
+      "hint_html": "<p>Balance first moments about the shared edge.</p>",
+      "answer_html": "<p>\\(\\frac{9}{4}\\)</p>",
+      "solution_html": "<p>About the join, left mass proxy 15 at distance \\(\\frac{3}{2}\\); right proxy \\(10k\\) at distance \\(1\\). Equate the opposite moments. Therefore \\(\\frac{9}{4}\\).</p><p>\\(\\frac{9}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "9/4",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "9/4",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-045"
+    },
+    {
+      "id": "eqb9231-short-046",
+      "family_uid": "fm-equilibrium-l4-short-rectangular-hole",
+      "lesson": "laminas",
+      "title": "Rectangular hole",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular lamina occupies \\(0\\leq x\\leq 12,0\\leq y\\leq 12\\) (cm). A square of side 4 cm, centred at \\(\\left( 9, \\  9\\right)\\), with sides parallel to the axes, is removed.</p><p>Find the coordinates of the centre of mass.</p>",
+      "hint_html": "<p>Use negative area for the hole.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{45}{8}, \\  \\frac{45}{8}\\right)\\) cm</p>",
+      "solution_html": "<p>The signed areas are 144 and -16; their centres are \\(\\left( 6, \\  6\\right)\\) and \\(\\left( 9, \\  9\\right)\\). Divide the two signed first moments by 128. Therefore \\(\\left( \\frac{45}{8}, \\  \\frac{45}{8}\\right)\\) cm.</p><p>\\(\\left( \\frac{45}{8}, \\  \\frac{45}{8}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(45/8,45/8)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "45/8",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "45/8",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{45}{8}, \\  \\frac{45}{8}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-046"
+    },
+    {
+      "id": "eqb9231-short-047",
+      "family_uid": "fm-equilibrium-l4-short-disk-offset-hole",
+      "lesson": "laminas",
+      "title": "Disk offset hole",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform circular lamina of radius 6 cm has its centre at the origin. A circular hole of radius 1 cm centred at (-2,1) cm is removed.</p><p>Find the coordinates of the centre of mass.</p>",
+      "hint_html": "<p>Use signed moments of the two disks.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{2}{35}, \\  - \\frac{1}{35}\\right)\\) cm</p>",
+      "solution_html": "<p>Cancel common \\(\\pi\\sigma\\). The mass proxies are 36 and -1 at (0,0) and (-2,1). Thus \\(\\bar x=-\\frac{1(-2)}{35}\\) and \\(\\bar y=-\\frac{1(1)}{35}\\). Therefore \\(\\left( \\frac{2}{35}, \\  - \\frac{1}{35}\\right)\\) cm.</p><p>\\(\\left( \\frac{2}{35}, \\  - \\frac{1}{35}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(2/35,-1/35)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "2/35",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "-1/35",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{2}{35}, \\  - \\frac{1}{35}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-047"
+    },
+    {
+      "id": "eqb9231-short-048",
+      "family_uid": "fm-equilibrium-l4-short-trapezium",
+      "lesson": "laminas",
+      "title": "Trapezium",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform trapezium-shaped lamina has vertices (0,0), (4,0), (4,1), (0,4) in centimetres.</p><p>Find its area.</p>",
+      "hint_html": "<p>Divide into a rectangle and right triangle.</p>",
+      "answer_html": "<p>\\(10\\) cm²</p>",
+      "solution_html": "<p>Split at \\(y=1\\): rectangle area 4, triangle area \\(6\\). Therefore \\(10\\) cm².</p><p>\\(10\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "10",
+            "precision": "3sf",
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(10\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-048"
+    },
+    {
+      "id": "eqb9231-short-049",
+      "family_uid": "fm-equilibrium-l4-short-rectangle-semicircle",
+      "lesson": "laminas",
+      "title": "Rectangle semicircle",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 5 a,0\\leq y\\leq 2 a\\). A semicircular lamina of radius \\(a\\) is attached to its right edge, bulging to the right. Both have the same area density; a&gt;0.</p><p>Find the total area in terms of a.</p>",
+      "hint_html": "<p>Use the area of a half disk.</p>",
+      "answer_html": "<p>\\(\\frac{a^{2} \\left(\\pi + 20\\right)}{2}\\)</p>",
+      "solution_html": "<p>Rectangle area \\(10 a^{2}\\), semicircle area \\(\\frac{\\pi a^{2}}{2}\\). Therefore \\(\\frac{a^{2} \\left(\\pi + 20\\right)}{2}\\).</p><p>\\(\\frac{a^{2} \\left(\\pi + 20\\right)}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "a**2*(pi + 20)/2",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "a**2*(pi + 20)/2",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{a^{2} \\left(\\pi + 20\\right)}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-049"
+    },
+    {
+      "id": "eqb9231-short-050",
+      "family_uid": "fm-equilibrium-l4-short-sector-lamina",
+      "lesson": "laminas",
+      "title": "Sector lamina",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform sector lamina of radius 5 cm has full central angle \\(60^\\circ\\). Its centre O is the origin and its symmetry bisector is the positive x-axis.</p><p>Find the y-coordinate.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\) cm</p>",
+      "solution_html": "<p>Use symmetry. Therefore \\(0\\) cm.</p><p>\\(0\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "0",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "0",
+            "variables": [],
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-050"
+    },
+    {
+      "id": "eqb9231-short-051",
+      "family_uid": "fm-equilibrium-l4-short-lamina-inverse-density",
+      "lesson": "laminas",
+      "title": "Lamina inverse density",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangle of width 3 cm and height 2 cm is joined at its right vertical edge to a rectangle of width 2 cm and the same height. Their densities per unit area are σ and kσ, respectively. The combined centre of mass is on the common edge.</p><p>Find k exactly.</p>",
+      "hint_html": "<p>Balance first moments about the shared edge.</p>",
+      "answer_html": "<p>\\(\\frac{9}{4}\\)</p>",
+      "solution_html": "<p>About the join, left mass proxy 6 at distance \\(\\frac{3}{2}\\); right proxy \\(4k\\) at distance \\(1\\). Equate the opposite moments. Therefore \\(\\frac{9}{4}\\).</p><p>\\(\\frac{9}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "9/4",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "9/4",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-051"
+    },
+    {
+      "id": "eqb9231-short-052",
+      "family_uid": "fm-equilibrium-l4-short-rectangular-hole",
+      "lesson": "laminas",
+      "title": "Rectangular hole",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangular lamina occupies \\(0\\leq x\\leq 12,0\\leq y\\leq 8\\) (cm). A square of side 4 cm, centred at \\(\\left( 9, \\  5\\right)\\), with sides parallel to the axes, is removed.</p><p>Find the coordinates of the centre of mass.</p>",
+      "hint_html": "<p>Use negative area for the hole.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{27}{5}, \\  \\frac{19}{5}\\right)\\) cm</p>",
+      "solution_html": "<p>The signed areas are 96 and -16; their centres are \\(\\left( 6, \\  4\\right)\\) and \\(\\left( 9, \\  5\\right)\\). Divide the two signed first moments by 80. Therefore \\(\\left( \\frac{27}{5}, \\  \\frac{19}{5}\\right)\\) cm.</p><p>\\(\\left( \\frac{27}{5}, \\  \\frac{19}{5}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(27/5,19/5)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "27/5",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "19/5",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{27}{5}, \\  \\frac{19}{5}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-052"
+    },
+    {
+      "id": "eqb9231-short-053",
+      "family_uid": "fm-equilibrium-l4-short-disk-offset-hole",
+      "lesson": "laminas",
+      "title": "Disk offset hole",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform circular lamina of radius 8 cm has its centre at the origin. A circular hole of radius 1 cm centred at (2,1) cm is removed.</p><p>Find the coordinates of the centre of mass.</p>",
+      "hint_html": "<p>Use signed moments of the two disks.</p>",
+      "answer_html": "<p>\\(\\left( - \\frac{2}{63}, \\  - \\frac{1}{63}\\right)\\) cm</p>",
+      "solution_html": "<p>Cancel common \\(\\pi\\sigma\\). The mass proxies are 64 and -1 at (0,0) and (2,1). Thus \\(\\bar x=-\\frac{1(2)}{63}\\) and \\(\\bar y=-\\frac{1(1)}{63}\\). Therefore \\(\\left( - \\frac{2}{63}, \\  - \\frac{1}{63}\\right)\\) cm.</p><p>\\(\\left( - \\frac{2}{63}, \\  - \\frac{1}{63}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(-2/63,-1/63)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "-2/63",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "-1/63",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( - \\frac{2}{63}, \\  - \\frac{1}{63}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-053"
+    },
+    {
+      "id": "eqb9231-short-054",
+      "family_uid": "fm-equilibrium-l4-short-trapezium",
+      "lesson": "laminas",
+      "title": "Trapezium",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform trapezium-shaped lamina has vertices (0,0), (6,0), (6,1), (0,7) in centimetres.</p><p>Find its centre of mass.</p>",
+      "hint_html": "<p>Use the triangle vertex mean and common axes.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{9}{4}, \\  \\frac{19}{8}\\right)\\) cm</p>",
+      "solution_html": "<p>Rectangle centre \\(\\left( 3, \\  \\frac{1}{2}\\right)\\); triangle centre \\(\\left( 2, \\  3\\right)\\); use areas 6, \\(18\\) in the weighted means. Therefore \\(\\left( \\frac{9}{4}, \\  \\frac{19}{8}\\right)\\) cm.</p><p>\\(\\left( \\frac{9}{4}, \\  \\frac{19}{8}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(9/4,19/8)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "9/4",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "19/8",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{9}{4}, \\  \\frac{19}{8}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-054"
+    },
+    {
+      "id": "eqb9231-short-055",
+      "family_uid": "fm-equilibrium-l4-short-rectangle-semicircle",
+      "lesson": "laminas",
+      "title": "Rectangle semicircle",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 4 a,0\\leq y\\leq 2 a\\). A semicircular lamina of radius \\(a\\) is attached to its right edge, bulging to the right. Both have the same area density; a&gt;0.</p><p>Find the x-coordinate of the centre of mass, exactly.</p>",
+      "hint_html": "<p>Use the semicircular lamina centroid, offset by the rectangle width.</p>",
+      "answer_html": "<p>\\(\\frac{4 a \\left(3 \\pi + 25\\right)}{3 \\left(\\pi + 16\\right)}\\)</p>",
+      "solution_html": "<p>The two centroid x-coordinates are \\(2 a\\) and \\(\\frac{4 a}{3 \\pi} + 4 a\\). Weight by areas \\(8 a^{2}\\) and \\(\\frac{\\pi a^{2}}{2}\\). Therefore \\(\\frac{4 a \\left(3 \\pi + 25\\right)}{3 \\left(\\pi + 16\\right)}\\).</p><p>\\(\\frac{4 a \\left(3 \\pi + 25\\right)}{3 \\left(\\pi + 16\\right)}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "4*a*(3*pi + 25)/(3*(pi + 16))",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "4*a*(3*pi + 25)/(3*(pi + 16))",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4 a \\left(3 \\pi + 25\\right)}{3 \\left(\\pi + 16\\right)}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-055"
+    },
+    {
+      "id": "eqb9231-mc-031",
+      "family_uid": "fm-equilibrium-l4-mc-trapezium",
+      "lesson": "laminas",
+      "title": "Trapezium",
+      "collection": "short",
+      "prompt_html": "<p>A uniform trapezium-shaped lamina has vertices (0,0), (4,0), (4,2), (0,5) in centimetres.</p><p>Find its area.</p>",
+      "hint_html": "<p>Divide into a rectangle and right triangle.</p>",
+      "answer_html": "<p>\\(14\\) cm²</p>",
+      "solution_html": "<p>Split at \\(y=2\\): rectangle area 8, triangle area \\(6\\). Therefore \\(14\\) cm².</p><p>\\(14\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(-14\\) cm²",
+            "1": "\\(7\\) cm²",
+            "2": "\\(28\\) cm²",
+            "3": "\\(14\\) cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(14\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-031"
+    },
+    {
+      "id": "eqb9231-mc-032",
+      "family_uid": "fm-equilibrium-l4-mc-rectangle-semicircle",
+      "lesson": "laminas",
+      "title": "Rectangle semicircle",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 12 a,0\\leq y\\leq 6 a\\). A semicircular lamina of radius \\(3 a\\) is attached to its right edge, bulging to the right. Both have the same area density; a&gt;0.</p><p>Find the x-coordinate of the centre of mass, exactly.</p>",
+      "hint_html": "<p>Use the semicircular lamina centroid, offset by the rectangle width.</p>",
+      "answer_html": "<p>\\(\\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)</p>",
+      "solution_html": "<p>The two centroid x-coordinates are \\(6 a\\) and \\(\\frac{4 a}{\\pi} + 12 a\\). Weight by areas \\(72 a^{2}\\) and \\(\\frac{9 \\pi a^{2}}{2}\\). Therefore \\(\\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\).</p><p>\\(\\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{2 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)",
+            "1": "\\(\\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)",
+            "2": "\\(\\frac{8 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)",
+            "3": "\\(- \\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4 a \\left(3 \\pi + 25\\right)}{\\pi + 16}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-032"
+    },
+    {
+      "id": "eqb9231-mc-033",
+      "family_uid": "fm-equilibrium-l4-mc-sector-lamina",
+      "lesson": "laminas",
+      "title": "Sector lamina",
+      "collection": "short",
+      "prompt_html": "<p>A uniform sector lamina of radius 5 cm has full central angle \\(90^\\circ\\). Its centre O is the origin and its symmetry bisector is the positive x-axis.</p><p>Find the y-coordinate.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\) cm</p>",
+      "solution_html": "<p>Use symmetry. Therefore \\(0\\) cm.</p><p>\\(0\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(2\\) cm",
+            "1": "\\(1\\) cm",
+            "2": "\\(0\\) cm",
+            "3": "\\(-1\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-033"
+    },
+    {
+      "id": "eqb9231-mc-034",
+      "family_uid": "fm-equilibrium-l4-mc-lamina-inverse-density",
+      "lesson": "laminas",
+      "title": "Lamina inverse density",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle of width 6 cm and height 2 cm is joined at its right vertical edge to a rectangle of width 4 cm and the same height. Their densities per unit area are σ and kσ, respectively. The combined centre of mass is on the common edge.</p><p>Find k exactly.</p>",
+      "hint_html": "<p>Balance first moments about the shared edge.</p>",
+      "answer_html": "<p>\\(\\frac{9}{4}\\)</p>",
+      "solution_html": "<p>About the join, left mass proxy 12 at distance \\(3\\); right proxy \\(8k\\) at distance \\(2\\). Equate the opposite moments. Therefore \\(\\frac{9}{4}\\).</p><p>\\(\\frac{9}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(- \\frac{9}{4}\\)",
+            "1": "\\(\\frac{9}{2}\\)",
+            "2": "\\(\\frac{9}{4}\\)",
+            "3": "\\(\\frac{9}{8}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-034"
+    },
+    {
+      "id": "eqb9231-mc-035",
+      "family_uid": "fm-equilibrium-l4-mc-rectangular-hole",
+      "lesson": "laminas",
+      "title": "Rectangular hole",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular lamina occupies \\(0\\leq x\\leq 14,0\\leq y\\leq 12\\) (cm). A square of side 2 cm, centred at \\(\\left( 12, \\  10\\right)\\), with sides parallel to the axes, is removed.</p><p>Find the remaining area.</p>",
+      "hint_html": "<p>Subtract the hole area.</p>",
+      "answer_html": "<p>\\(164\\) cm²</p>",
+      "solution_html": "<p>\\(A=14(12)-2^2\\). Therefore \\(164\\) cm².</p><p>\\(164\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(328\\) cm²",
+            "1": "\\(-164\\) cm²",
+            "2": "\\(82\\) cm²",
+            "3": "\\(164\\) cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(164\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-035"
+    },
+    {
+      "id": "eqb9231-mc-036",
+      "family_uid": "fm-equilibrium-l4-mc-disk-offset-hole",
+      "lesson": "laminas",
+      "title": "Disk offset hole",
+      "collection": "short",
+      "prompt_html": "<p>A uniform circular lamina of radius 5 cm has its centre at the origin. A circular hole of radius 1 cm centred at (3,-2) cm is removed.</p><p>Find the coordinates of the centre of mass.</p>",
+      "hint_html": "<p>Use signed moments of the two disks.</p>",
+      "answer_html": "<p>\\(\\left( - \\frac{1}{8}, \\  \\frac{1}{12}\\right)\\) cm</p>",
+      "solution_html": "<p>Cancel common \\(\\pi\\sigma\\). The mass proxies are 25 and -1 at (0,0) and (3,-2). Thus \\(\\bar x=-\\frac{1(3)}{24}\\) and \\(\\bar y=-\\frac{1(-2)}{24}\\). Therefore \\(\\left( - \\frac{1}{8}, \\  \\frac{1}{12}\\right)\\) cm.</p><p>\\(\\left( - \\frac{1}{8}, \\  \\frac{1}{12}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\left( - \\frac{1}{8}, \\  \\frac{1}{12}\\right)\\) cm",
+            "1": "\\(\\left( - \\frac{1}{16}, \\  \\frac{1}{24}\\right)\\) cm",
+            "2": "\\(\\left( - \\frac{1}{4}, \\  \\frac{1}{6}\\right)\\) cm",
+            "3": "\\(\\left( \\frac{1}{12}, \\  - \\frac{1}{8}\\right)\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( - \\frac{1}{8}, \\  \\frac{1}{12}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-036"
     }
   ]
 }

@@ -461,336 +461,366 @@
     ]
   },
   "fm_equilibrium_laminas": {
-    "updatedOn": "2026-11-21",
-    "description": "Locate centres of laminas with additions or cut-outs and use centre-of-mass geometry to find equilibrium limits.",
+    "updatedOn": "2026-12-08",
+    "description": "Centres of mass of composite laminas with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
-        "id": "triangular-centre",
-        "title": "Where does a triangular lamina balance?",
-        "label": "Use a median",
-        "intro": "<p>A uniform triangular lamina balances at the intersection of its medians.</p>",
-        "minutes": 5,
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "triangular-centre",
+          "subtract-a-rectangular-cut-out",
+          "subtract-a-triangular-cut-out",
+          "free-suspension",
+          "find-the-toppling-angle"
+        ],
+        "intro": "<p>Choose standard lamina centroids, use signed area moments, handle different surface densities, and determine unknown dimensions from centroid conditions.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Use common-origin weighted coordinates, triangle area and circular-sector radian formulae. Distinguish a filled sector from a curved wire.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Its centre lies two thirds of the way from a vertex to the midpoint of the opposite side.</p>"
+            "html": "<p>A uniform lamina is thin and has constant mass per unit area \\(\\sigma\\). Its mass is \\(\\sigma A\\). Use the weighted-average formula from Lesson 3 with masses \\(\\sigma_i A_i\\). For a triangle with vertices \\((x_i,y_i)\\) the centre is the coordinate mean of its three vertices; equivalently it is two-thirds along a median from the vertex. A rectangle or disk has its centre at the intersection of its symmetry lines.</p><p>For a sector of radius \\(r\\) and total central angle \\(2\\alpha\\) radians, MF19 gives the centroid along its angle bisector:</p><p>\\[OG=\\frac{2r\\sin\\alpha}{3\\alpha},\\qquad A=r^2\\alpha.\\]</p><p>For a semicircular lamina the distance from the circle centre is \\(\\frac{4r}{3\\pi}\\). For a quarter disk in the first quadrant its coordinates are \\((\\frac{4r}{3\\pi},\\frac{4r}{3\\pi})\\). The arc and the sector have different centroids.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/04-laminas.svg\" width=\"315\" height=\"258\" alt=\"Signed-area method: subtract a contained square from a rectangle.\"><figcaption>Signed-area method: subtract a contained square from a rectangle.</figcaption></figure><p>A hole contributes <strong>negative</strong> mass and negative first moments. Its coordinates still refer to the common origin. The total remaining mass must be positive. Do not double-count overlapping removed pieces.</p>"
           },
           {
             "kind": "example",
             "index": 0
           },
           {
-            "kind": "check",
-            "id": "laminas-triangular-centre-check",
-            "title": "Locate the centre of a triangular lamina",
-            "prompt": "<p>A uniform triangular lamina has vertices \\((2,2)\\), \\((11,2)\\) and \\((5,9)\\). Find both centre-of-mass coordinates.</p>",
-            "fields": [
-              {
-                "key": "x",
-                "label": "Centre x-coordinate",
-                "type": "number",
-                "expected": "6"
-              },
-              {
-                "key": "y",
-                "label": "Centre y-coordinate",
-                "type": "number",
-                "expected": "13/3"
-              }
-            ],
-            "hint": "<p>The centre lies on every median, two thirds of the way along it from its vertex.</p>",
-            "solution": "<p>Find the midpoint of a side and move two thirds of the way from the opposite vertex towards that midpoint.</p><p>Equivalently, average the three vertex coordinates separately. The centre of mass is \\((6,\\frac{13}{3})\\).</p>"
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l04-explorer",
+            "chapter": "equilibrium",
+            "exploration": "lamina"
           },
           {
-            "kind": "mistake",
-            "html": "<p>From the opposite side the fraction is one third, not two thirds.</p>"
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l04-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A trapezium has vertices \\((0,0),(6,0),(6,2),(0,4)\\) cm. Split into a rectangle and triangle and find its centroid.</p>",
+            "fields": [
+              {
+                "key": "centre",
+                "label": "Ordered centroid coordinates in cm",
+                "type": "pairs",
+                "expected": "(8/3,14/9)",
+                "mechanics": {
+                  "kind": "pair",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "expected": "8/3",
+                      "precision": "3sf",
+                      "unit": "cm"
+                    },
+                    {
+                      "kind": "scalar",
+                      "expected": "14/9",
+                      "precision": "3sf",
+                      "unit": "cm"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Take the rectangle \\(6\\times2\\) with area 12 and centre \\((3,1)\\). The upper triangle has area 6 and vertices \\((0,2),(6,2),(0,4)\\), hence centre \\((2,\\frac{8}{3})\\). Weighted means give \\((\\frac{8}{3},\\frac{14}{9})\\) cm.</p>"
           }
         ]
       },
       {
-        "id": "subtract-a-rectangular-cut-out",
-        "title": "How do I allow for a missing rectangle?",
-        "label": "Subtract area and moments",
-        "intro": "<p>For one uniform sheet, use area as a mass weight. A cut-out removes a first moment as well as area.</p>",
-        "minutes": 5,
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Model the original sheet and the removed shape with opposite signs.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/equilibrium/cut-l-shape.svg",
-              "alt": "An L-shaped sheet fits inside a dashed rectangle. The top right rectangle is missing.",
-              "caption": "<p>Use the complete rectangle and subtract the area and first moments of the missing rectangle.</p>",
-              "width": 480,
-              "height": 260
-            }
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "laminas-subtract-a-rectangular-cut-out-check",
-            "title": "Subtract a cut-out from a lamina",
-            "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((13,11)\\). An upper right rectangle of width \\(4\\) and height \\(5\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
-            "fields": [
-              {
-                "key": "x",
-                "label": "Centre x-coordinate",
-                "type": "number",
-                "expected": "473/82"
-              },
-              {
-                "key": "y",
-                "label": "Centre y-coordinate",
-                "type": "number",
-                "expected": "411/82"
-              }
-            ],
-            "hint": "<p>Subtract both the removed area and its first moments.</p>",
-            "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(143\\) and \\(-20\\). The full centre is \\((\\frac{13}{2},\\frac{11}{2})\\) and the cut-out centre is \\((11,\\frac{17}{2})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{473}{82},\\frac{411}{82})\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Measure both centres from the same fixed origin.</p>"
-          }
-        ]
-      },
-      {
-        "id": "subtract-a-triangular-cut-out",
-        "title": "How do triangles fit into a composite lamina?",
-        "label": "Locate each piece first",
-        "intro": "<p>A triangle has half the area of the matching rectangle. Its centre is found using a median or vertex coordinates.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Find the area and centre of each component before taking signed moments.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
-            "kind": "check",
-            "id": "laminas-subtract-a-triangular-cut-out-check",
-            "title": "Subtract a cut-out from a lamina",
-            "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((13,11)\\). A triangular cut-out with vertices \\((0,0)\\), \\((4,0)\\) and \\((0,5)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
-            "fields": [
-              {
-                "key": "x",
-                "label": "Centre x-coordinate",
-                "type": "number",
-                "expected": "5497/798"
-              },
-              {
-                "key": "y",
-                "label": "Centre y-coordinate",
-                "type": "number",
-                "expected": "4619/798"
-              }
-            ],
-            "hint": "<p>Subtract both the removed area and its first moments.</p>",
-            "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(143\\) and \\(-10\\). The full centre is \\((\\frac{13}{2},\\frac{11}{2})\\) and the cut-out centre is \\((\\frac{4}{3},\\frac{5}{3})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{5497}{798},\\frac{4619}{798})\\).</p>"
-          },
-          {
             "kind": "mistake",
-            "html": "<p>The midpoint of a triangle’s bounding box is generally not its centre.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
+            "html": "<p>The sign of the mass removed and the sign of its coordinate are separate. If a hole is on the negative side, its negative mass multiplied by its negative coordinate gives a positive moment.</p>"
           },
           {
             "kind": "check",
-            "id": "laminas-subtract-a-triangular-cut-out-follow-up",
-            "title": "Subtract a cut-out from a lamina",
-            "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((15,13)\\). A triangular cut-out with vertices \\((0,0)\\), \\((6,0)\\) and \\((0,7)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+            "id": "fm-equilibrium-v1-l04-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Can the centre of mass of a lamina with holes lie in a hole?</p>",
             "fields": [
               {
-                "key": "x",
-                "label": "Centre x-coordinate",
-                "type": "number",
-                "expected": "947/116"
-              },
-              {
-                "key": "y",
-                "label": "Centre y-coordinate",
-                "type": "number",
-                "expected": "2437/348"
+                "key": "decision",
+                "label": "Can G lie in a hole in the lamina?",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "Yes: G represents its total weight, not necessarily occupied material.",
+                  "1": "No: a centroid must lie on the material."
+                }
               }
             ],
-            "hint": "<p>Subtract both the removed area and its first moments.</p>",
-            "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(195\\) and \\(-21\\). The full centre is \\((\\frac{15}{2},\\frac{13}{2})\\) and the cut-out centre is \\((2,\\frac{7}{3})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{947}{116},\\frac{2437}{348})\\).</p>"
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>yes. It is an equivalent point for the weight, not necessarily occupied material.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the axis and origin before quoting a centroid formula. Use symmetry whenever possible, then verify that the remaining coordinate lies inside the convex hull of the body.</p>"
           }
         ]
       },
       {
-        "id": "free-suspension",
-        "title": "Why does a freely suspended lamina turn?",
-        "label": "Align the weight with the support",
-        "intro": "<p>If only a suspension force and weight act, they are equal, opposite, and collinear.</p>",
-        "minutes": 5,
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>In stable suspension the centre of mass lies vertically below the point of suspension.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "laminas-free-suspension-check",
-            "title": "Find the hanging angle of a lamina",
-            "prompt": "<p>In axes fixed in a lamina, the suspension hole is \\((0,0)\\) and its centre of mass is \\((4,-8)\\). It hangs freely from the hole. Find the tangent of the acute angle its original downwards axis makes with the vertical.</p>",
+            "id": "fm-equilibrium-v1-l04-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A disk of radius \\(5a\\) has a hole of radius \\(a\\) centred at \\((3a,0)\\), with the disk centred at the origin. Find \\(G\\).</p>",
             "fields": [
               {
-                "key": "tan",
-                "label": "Tangent of hanging angle",
-                "type": "number",
-                "expected": "1/2"
+                "key": "centre",
+                "label": "Ordered centroid coordinates in terms of a",
+                "type": "pairs",
+                "expected": "(-a/8,0)",
+                "mechanics": {
+                  "kind": "pair",
+                  "items": [
+                    {
+                      "kind": "symbolic",
+                      "expected": "-a/8",
+                      "variables": [
+                        "a"
+                      ],
+                      "unit": ""
+                    },
+                    {
+                      "kind": "symbolic",
+                      "expected": "0",
+                      "variables": [
+                        "a"
+                      ],
+                      "unit": ""
+                    }
+                  ]
+                }
               }
             ],
-            "hint": "<p>Use the line from the suspension point to the centre of mass as the vertical after hanging.</p>",
-            "solution": "<p>With only weight and the support force, their lines of action must coincide. The segment from the hole to the centre of mass points vertically down.</p><p>The original downwards axis and this segment form a right triangle with horizontal offset \\(4\\) and downwards offset \\(8\\).</p><p>The tangent of the acute angle is \\(\\frac{1}{2}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Use the line from the suspension point to its centre, not a geometric diagonal chosen by eye.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Cancel \\(\\pi a^2\\) from the full disk and removed disk: mass proxies are 25 and \\(-1\\), with centres \\((0,0)\\) and \\((3a,0)\\). Thus \\(\\bar x=-\\frac{3a}{24}=-\\frac{a}{8}\\) and \\(\\bar y=0\\). The hole is contained because \\(3a+a<5a\\) for \\(a>0\\).</p>"
           }
         ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Lamina",
+        "definition": "<p>A thin body with a mass per unit area.</p>"
       },
       {
-        "id": "find-the-toppling-angle",
-        "title": "When will the weight line pass outside the base?",
-        "label": "Find the tipping boundary",
-        "intro": "<p>Before toppling, the support can balance the weight by shifting the reaction line over the base.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>At the tipping boundary, the weight line crosses the downhill edge.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "laminas-find-the-toppling-angle-check",
-            "title": "Check a tilting block against its base",
-            "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(8\\) metres, and perpendicular to the plane it measures \\(16\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
-            "fields": [
-              {
-                "key": "tan",
-                "label": "Tangent of toppling inclination",
-                "type": "number",
-                "expected": "1/2"
-              }
-            ],
-            "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
-            "solution": "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p><p>The distances from the centre in the two surface axes are \\(4\\) and \\(8\\). Their ratio gives tangent \\(\\frac{1}{2}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>A friction limit could occur sooner if sliding has not been excluded.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "laminas-find-the-toppling-angle-follow-up",
-            "title": "Check a tilting block against its base",
-            "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(12\\) metres, and perpendicular to the plane it measures \\(20\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
-            "fields": [
-              {
-                "key": "tan",
-                "label": "Tangent of toppling inclination",
-                "type": "number",
-                "expected": "3/5"
-              }
-            ],
-            "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
-            "solution": "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p><p>The distances from the centre in the two surface axes are \\(6\\) and \\(10\\). Their ratio gives tangent \\(\\frac{3}{5}\\).</p>"
-          }
-        ]
+        "term": "Surface density",
+        "definition": "<p>Mass per unit area; multiply it by each component area.</p>"
+      },
+      {
+        "term": "Signed area",
+        "definition": "<p>A negative mass proxy for material removed at the same density.</p>"
+      },
+      {
+        "term": "Sector",
+        "definition": "<p>The filled circular region between two radii and an arc.</p>"
+      },
+      {
+        "term": "Contained hole",
+        "definition": "<p>A removed region wholly within the original lamina, with positive remaining area.</p>"
       }
     ],
     "examples": [
       {
-        "title": "Locate the centre of a triangular lamina",
-        "question": "<p>A uniform triangular lamina has vertices \\((1,2)\\), \\((10,2)\\) and \\((3,8)\\). Find both centre-of-mass coordinates.</p>",
+        "title": "Worked example 1 — rectangular lamina with a hole",
+        "question": "<p>A uniform \\(10\\times8\\) cm rectangle occupies \\(0\\leq x\\leq10\\), \\(0\\leq y\\leq8\\). A square of side 2 cm centred at \\((8,6)\\) is removed. The hole is entirely contained in the rectangle.</p>",
         "solution": [
-          "<p>Find the midpoint of a side and move two thirds of the way from the opposite vertex towards that midpoint.</p>",
-          "<p>Equivalently, average the three vertex coordinates separately. The centre of mass is \\((\\frac{14}{3},4)\\).</p>"
+          "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Signed area</th><th scope=\"col\">\\(x_i\\)</th><th scope=\"col\">\\(y_i\\)</th><th scope=\"col\">\\(A_ix_i\\)</th><th scope=\"col\">\\(A_iy_i\\)</th></tr></thead><tbody><tr><td>Rectangle</td><td>80</td><td>5</td><td>4</td><td>400</td><td>320</td></tr><tr><td>Hole</td><td>-4</td><td>8</td><td>6</td><td>-32</td><td>-24</td></tr><tr><td>Remaining</td><td>76</td><td></td><td></td><td>368</td><td>296</td></tr></tbody></table></div>",
+          "<p>\\[G=\\left(\\frac{92}{19},\\frac{74}{19}\\right)\\text{ cm}.\\]</p>",
+          "<p>Both coordinates decrease, as expected when material is removed above and to the right of the original centroid.</p>"
         ]
       },
       {
-        "title": "Subtract a cut-out from a lamina",
-        "question": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((12,10)\\). An upper right rectangle of width \\(3\\) and height \\(4\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+        "title": "Worked example 2 — rectangular lamina joined to a semicircle",
+        "question": "<p>A rectangle occupies \\(0\\leq x\\leq6\\), \\(0\\leq y\\leq4\\) cm. A right-facing semicircle of radius 2 cm is joined along its right-hand edge. Uniform density is the same throughout. By symmetry \\(\\bar y=2\\). The parts have areas \\(24\\) and \\(2\\pi\\), with \\(x\\)-coordinates \\(3\\) and \\(6+\\frac{8}{3\\pi}\\) respectively. Therefore</p>",
         "solution": [
-          "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p>",
-          "<p>The area weights are \\(120\\) and \\(-12\\). The full centre is \\((6,5)\\) and the cut-out centre is \\((\\frac{21}{2},8)\\).</p>",
-          "<p>Divide each signed first moment by net area. The centre is \\((\\frac{11}{2},\\frac{14}{3})\\).</p>"
+          "<p>\\[\\bar x=\\frac{72+12\\pi+\\frac{16}{3}}{24+2\\pi}\\approx3.80\\text{ cm}.\\]</p>",
+          "<p>Notice the offset of 6 cm between the origin and the semicircle centre.</p>"
         ]
       },
       {
-        "title": "Subtract a cut-out from a lamina",
-        "question": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((12,10)\\). A triangular cut-out with vertices \\((0,0)\\), \\((3,0)\\) and \\((0,4)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+        "title": "Worked example 3 — inverse density",
+        "question": "<p>Two rectangles share an edge at \\(x=4\\) cm. The left occupies \\(0\\leq x\\leq4\\), \\(0\\leq y\\leq2\\) and has density \\(\\sigma\\). The right occupies \\(4\\leq x\\leq6\\), \\(0\\leq y\\leq2\\) and has density \\(k\\sigma\\). Find \\(k\\) if \\(\\bar x=4\\).</p>",
         "solution": [
-          "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p>",
-          "<p>The area weights are \\(120\\) and \\(-6\\). The full centre is \\((6,5)\\) and the cut-out centre is \\((1,\\frac{4}{3})\\).</p>",
-          "<p>Divide each signed first moment by net area. The centre is \\((\\frac{119}{19},\\frac{296}{57})\\).</p>"
-        ]
-      },
-      {
-        "title": "Subtract a cut-out from a lamina",
-        "question": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((14,12)\\). A triangular cut-out with vertices \\((0,0)\\), \\((5,0)\\) and \\((0,6)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
-        "solution": [
-          "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p>",
-          "<p>The area weights are \\(168\\) and \\(-15\\). The full centre is \\((7,6)\\) and the cut-out centre is \\((\\frac{5}{3},2)\\).</p>",
-          "<p>Divide each signed first moment by net area. The centre is \\((\\frac{1151}{153},\\frac{326}{51})\\).</p>"
-        ]
-      },
-      {
-        "title": "Find the hanging angle of a lamina",
-        "question": "<p>In axes fixed in a lamina, the suspension hole is \\((0,0)\\) and its centre of mass is \\((3,-6)\\). It hangs freely from the hole. Find the tangent of the acute angle its original downwards axis makes with the vertical.</p>",
-        "solution": [
-          "<p>With only weight and the support force, their lines of action must coincide. The segment from the hole to the centre of mass points vertically down.</p>",
-          "<p>The original downwards axis and this segment form a right triangle with horizontal offset \\(3\\) and downwards offset \\(6\\).</p>",
-          "<p>The tangent of the acute angle is \\(\\frac{1}{2}\\).</p>"
-        ]
-      },
-      {
-        "title": "Check a tilting block against its base",
-        "question": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(6\\) metres, and perpendicular to the plane it measures \\(14\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
-        "solution": [
-          "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p>",
-          "<p>The distances from the centre in the two surface axes are \\(3\\) and \\(7\\). Their ratio gives tangent \\(\\frac{3}{7}\\).</p>"
-        ]
-      },
-      {
-        "title": "Check a tilting block against its base",
-        "question": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(10\\) metres, and perpendicular to the plane it measures \\(18\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
-        "solution": [
-          "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p>",
-          "<p>The distances from the centre in the two surface axes are \\(5\\) and \\(9\\). Their ratio gives tangent \\(\\frac{5}{9}\\).</p>"
+          "<p>\\[4(8+4k)=8(2)+4k(5),\\quad k=4.\\]</p>",
+          "<p>The denser small rectangle balances the larger rectangle's first moment about the joint. \\(k>0\\), so the result is physically admissible.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "revision": {
+      "body": "<h2>Use signed masses, not signed distances by guesswork</h2><p>\\[\\bar x=\\frac{\\sum\\sigma_i A_i x_i}{\\sum\\sigma_i A_i},\\quad\\bar y=\\frac{\\sum\\sigma_i A_i y_i}{\\sum\\sigma_i A_i}.\\] For a sector of full angle \\(2\\alpha\\), \\(OG=\\frac{2r\\sin\\alpha}{3\\alpha}\\) and \\(A=r^2\\alpha\\). A semicircular lamina uses \\(\\frac{4r}{3\\pi}\\); a quarter disk has both coordinates \\(\\frac{4r}{3\\pi}\\). A hole has negative area and its original signed coordinates. A triangle centroid is the mean of its vertices. Check the hole is contained and total remaining mass is positive.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/04-laminas.svg\" width=\"315\" height=\"258\" alt=\"Signed-area method: subtract a contained square from a rectangle.\"><figcaption>Signed-area method: subtract a contained square from a rectangle.</figcaption></figure>",
+      "checks": "<p>Remove a side-2 square centred at \\((8,6)\\) from a \\(10\times8\\) rectangle. Signed moments give \\(G=(\\frac{92}{19},\\frac{74}{19})\\) cm.</p>",
+      "examTip": "<p>State the axis and origin before quoting a centroid formula. Use symmetry whenever possible, then verify that the remaining coordinate lies inside the convex hull of the body.</p>"
+    },
+    "previousChecks": [
+      {
+        "kind": "check",
+        "id": "laminas-triangular-centre-check",
+        "title": "Locate the centre of a triangular lamina",
+        "prompt": "<p>A uniform triangular lamina has vertices \\((2,2)\\), \\((11,2)\\) and \\((5,9)\\). Find both centre-of-mass coordinates.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Centre x-coordinate",
+            "type": "number",
+            "expected": "6"
+          },
+          {
+            "key": "y",
+            "label": "Centre y-coordinate",
+            "type": "number",
+            "expected": "13/3"
+          }
+        ],
+        "hint": "<p>The centre lies on every median, two thirds of the way along it from its vertex.</p>",
+        "solution": "<p>Find the midpoint of a side and move two thirds of the way from the opposite vertex towards that midpoint.</p><p>Equivalently, average the three vertex coordinates separately. The centre of mass is \\((6,\\frac{13}{3})\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-subtract-a-rectangular-cut-out-check",
+        "title": "Subtract a cut-out from a lamina",
+        "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((13,11)\\). An upper right rectangle of width \\(4\\) and height \\(5\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Centre x-coordinate",
+            "type": "number",
+            "expected": "473/82"
+          },
+          {
+            "key": "y",
+            "label": "Centre y-coordinate",
+            "type": "number",
+            "expected": "411/82"
+          }
+        ],
+        "hint": "<p>Subtract both the removed area and its first moments.</p>",
+        "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(143\\) and \\(-20\\). The full centre is \\((\\frac{13}{2},\\frac{11}{2})\\) and the cut-out centre is \\((11,\\frac{17}{2})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{473}{82},\\frac{411}{82})\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-subtract-a-triangular-cut-out-check",
+        "title": "Subtract a cut-out from a lamina",
+        "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((13,11)\\). A triangular cut-out with vertices \\((0,0)\\), \\((4,0)\\) and \\((0,5)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Centre x-coordinate",
+            "type": "number",
+            "expected": "5497/798"
+          },
+          {
+            "key": "y",
+            "label": "Centre y-coordinate",
+            "type": "number",
+            "expected": "4619/798"
+          }
+        ],
+        "hint": "<p>Subtract both the removed area and its first moments.</p>",
+        "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(143\\) and \\(-10\\). The full centre is \\((\\frac{13}{2},\\frac{11}{2})\\) and the cut-out centre is \\((\\frac{4}{3},\\frac{5}{3})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{5497}{798},\\frac{4619}{798})\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-subtract-a-triangular-cut-out-follow-up",
+        "title": "Subtract a cut-out from a lamina",
+        "prompt": "<p>A uniform rectangular sheet fills the rectangle between \\((0,0)\\) and \\((15,13)\\). A triangular cut-out with vertices \\((0,0)\\), \\((6,0)\\) and \\((0,7)\\) is removed. Find both exact coordinates of the remaining centre of mass.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Centre x-coordinate",
+            "type": "number",
+            "expected": "947/116"
+          },
+          {
+            "key": "y",
+            "label": "Centre y-coordinate",
+            "type": "number",
+            "expected": "2437/348"
+          }
+        ],
+        "hint": "<p>Subtract both the removed area and its first moments.</p>",
+        "solution": "<p>Mass is proportional to area throughout the original sheet. Use the full sheet and a negative mass at the centre of the removed piece.</p><p>The area weights are \\(195\\) and \\(-21\\). The full centre is \\((\\frac{15}{2},\\frac{13}{2})\\) and the cut-out centre is \\((2,\\frac{7}{3})\\).</p><p>Divide each signed first moment by net area. The centre is \\((\\frac{947}{116},\\frac{2437}{348})\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-free-suspension-check",
+        "title": "Find the hanging angle of a lamina",
+        "prompt": "<p>In axes fixed in a lamina, the suspension hole is \\((0,0)\\) and its centre of mass is \\((4,-8)\\). It hangs freely from the hole. Find the tangent of the acute angle its original downwards axis makes with the vertical.</p>",
+        "fields": [
+          {
+            "key": "tan",
+            "label": "Tangent of hanging angle",
+            "type": "number",
+            "expected": "1/2"
+          }
+        ],
+        "hint": "<p>Use the line from the suspension point to the centre of mass as the vertical after hanging.</p>",
+        "solution": "<p>With only weight and the support force, their lines of action must coincide. The segment from the hole to the centre of mass points vertically down.</p><p>The original downwards axis and this segment form a right triangle with horizontal offset \\(4\\) and downwards offset \\(8\\).</p><p>The tangent of the acute angle is \\(\\frac{1}{2}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-find-the-toppling-angle-check",
+        "title": "Check a tilting block against its base",
+        "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(8\\) metres, and perpendicular to the plane it measures \\(16\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
+        "fields": [
+          {
+            "key": "tan",
+            "label": "Tangent of toppling inclination",
+            "type": "number",
+            "expected": "1/2"
+          }
+        ],
+        "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
+        "solution": "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p><p>The distances from the centre in the two surface axes are \\(4\\) and \\(8\\). Their ratio gives tangent \\(\\frac{1}{2}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "laminas-find-the-toppling-angle-follow-up",
+        "title": "Check a tilting block against its base",
+        "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(12\\) metres, and perpendicular to the plane it measures \\(20\\) metres. Assume there is enough friction to prevent sliding until toppling. Find the tangent of the angle at which toppling is about to occur.</p>",
+        "fields": [
+          {
+            "key": "tan",
+            "label": "Tangent of toppling inclination",
+            "type": "number",
+            "expected": "3/5"
+          }
+        ],
+        "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
+        "solution": "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p><p>The distances from the centre in the two surface axes are \\(6\\) and \\(10\\). Their ratio gives tangent \\(\\frac{3}{5}\\).</p>"
+      },
       {
         "kind": "check",
         "id": "laminas-triangular-centre-extra",
@@ -888,35 +918,6 @@
         ],
         "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
         "solution": "<p>At the tipping threshold the vertical line of weight crosses the lower edge of the base.</p><p>The distances from the centre in the two surface axes are \\(7\\) and \\(11\\). Their ratio gives tangent \\(\\frac{7}{11}\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Lamina",
-        "definition": "<p>A flat object with negligible thickness.</p>"
-      },
-      {
-        "term": "Median",
-        "definition": "<p>The straight line from a triangle vertex to the opposite midpoint.</p>"
-      },
-      {
-        "term": "Toppling",
-        "definition": "<p>Loss of support as a body rotates about an edge.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Triangle</th><td>Two-thirds from a vertex along a median.</td></tr><tr><th scope=\"row\">Cut-out</th><td>Subtract its area and signed moments.</td></tr><tr><th scope=\"row\">Suspension</th><td>The centre of mass is below the support.</td></tr><tr><th scope=\"row\">Toppling</th><td>The vertical through the centre reaches a base edge.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>Vertices \\((0,0),(6,0),(0,9)\\) form a uniform triangle. Find its centre.</p><p><strong>Check</strong> The centre is \\((2,3)\\).</p>",
-      "checks": "<ul><li>From the opposite side the fraction is one third, not two thirds.</li><li>Measure both centres from the same fixed origin.</li></ul>",
-      "examTip": "<p>State whether area weighting assumes a single uniform density.</p>"
-    },
-    "related": [
-      {
-        "title": "Moments, support reactions and composite rods",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments"
-      },
-      {
-        "title": "Composite solids, cavities and shells",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_solids"
       }
     ]
   },

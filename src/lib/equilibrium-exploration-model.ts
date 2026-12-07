@@ -9,3 +9,6 @@ export function hingedHorizontalRod(weight:number,load:number,angle:number){fini
 
 export function arcCentre(radius:number,totalAngle:number){finite(radius,totalAngle);if(radius<=0||totalAngle<=0||totalAngle>2*Math.PI)throw Error("Use positive radius and an arc angle up to one complete turn.");return radius*Math.sin(totalAngle/2)/(totalAngle/2);}
 export function dWire(radius:number,densityRatio:number){finite(radius,densityRatio);if(radius<=0||densityRatio<0)throw Error("Radius must be positive and density nonnegative.");return {arc:2*radius/Math.PI,x:2*densityRatio*radius/(2+densityRatio*Math.PI),y:0};}
+
+export function sectorCentre(radius:number,totalAngle:number){return 2*arcCentre(radius,totalAngle)/3;}
+export function rectangularLaminaHole(side:number,hx:number,hy:number){finite(side,hx,hy);if(side<=0||side>=8||hx-side/2<0||hx+side/2>10||hy-side/2<0||hy+side/2>8)throw Error("The square hole must be contained in the 10 by 8 rectangle.");const area=80-side*side;return {area,x:(400-side*side*hx)/area,y:(320-side*side*hy)/area};}

@@ -116,6 +116,13 @@ def verify_teaching(chapter,n):
   assert S.Rational(4*2+3*4,7)==S.Rational(20,7) and S.Rational(3*S.Rational(3,2),7)==S.Rational(9,14)
   assert S.Rational(3*3+2*6,5)==S.Rational(21,5)
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=6)
+ if (chapter,n)==('equilibrium',4):
+  assert S.Rational(400-32,76)==S.Rational(92,19) and S.Rational(320-24,76)==S.Rational(74,19)
+  joined=(72+12*S.pi+S.Rational(16,3))/(24+2*S.pi);assert abs(float(joined)-3.80)<.005
+  k=S.symbols('k');assert S.solve(4*(8+4*k)-16-20*k,k)==[4]
+  assert S.Rational(12*3+6*2,18)==S.Rational(8,3) and S.Rational(12*1+6*S.Rational(8,3),18)==S.Rational(14,9)
+  assert S.Rational(-3,25-1)==-S.Rational(1,8)
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=6)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -255,3 +262,8 @@ TEACHING['equilibrium',3]=dict(stop=[choice('decision','Does G move if every lin
 $$\bar x=\frac{\sum m_ix_i}{\sum m_i},\quad \bar y=\frac{\sum m_iy_i}{\sum m_i},\qquad m=\lambda L.$$
 A uniform arc of total angle $2\alpha$ has centroid distance $r\sin\alpha/\alpha$ along its bisector. A semicircular arc uses $2r/\pi$; a first-quadrant quarter arc has both coordinates $2r/\pi$.
 For a D-shaped wire with diameter density $\lambda$ and arc density $2\lambda$, $\bar x=2r/(1+\pi)$ and $\bar y=0$. A common density factor cancels; a density ratio does not.''',revision_check='For the 6,8,10 triangular wire frame with vertices $(0,0),(6,0),(6,8)$, length-weighted midpoints give $G=(4,3)$.',yt_solutions=[r'The horizontal rod has mass proxy 4 and centre $(2,0)$. The vertical has proxy 3 and centre $(4,3/2)$. Hence $\bar x=(8+12)/7=20/7$ and $\bar y=(9/2)/7=9/14$ m.',r'The rod centre is 3 m from the left. Therefore $\bar x=(3(3)+2(6))/(3+2)=21/5$ m, between the component centres.'])
+
+TEACHING['equilibrium',4]=dict(stop=[choice('decision','Can G lie in a hole in the lamina?','Yes: G represents its total weight, not necessarily occupied material.','No: a centroid must lie on the material.')],yt=[[dict(key='centre',label='Ordered centroid coordinates in cm',type='pairs',expected='(8/3,14/9)',mechanics=pair(scalar('8/3','cm'),scalar('14/9','cm')))],[dict(key='centre',label='Ordered centroid coordinates in terms of a',type='pairs',expected='(-a/8,0)',mechanics=pair(symbolic('-a/8',['a']),symbolic('0',['a'])))]],glossary=[('Lamina','A thin body with a mass per unit area.'),('Surface density','Mass per unit area; multiply it by each component area.'),('Signed area','A negative mass proxy for material removed at the same density.'),('Sector','The filled circular region between two radii and an arc.'),('Contained hole','A removed region wholly within the original lamina, with positive remaining area.')],explorer='lamina',prerequisite='Use common-origin weighted coordinates, triangle area and circular-sector radian formulae. Distinguish a filled sector from a curved wire.',revision=r'''## Use signed masses, not signed distances by guesswork
+$$\bar x=\frac{\sum\sigma_i A_i x_i}{\sum\sigma_i A_i},\quad\bar y=\frac{\sum\sigma_i A_i y_i}{\sum\sigma_i A_i}.$$
+For a sector of full angle $2\alpha$, $OG=2r\sin\alpha/(3\alpha)$ and $A=r^2\alpha$. A semicircular lamina uses $4r/(3\pi)$; a quarter disk has both coordinates $4r/(3\pi)$.
+A hole has negative area and its original signed coordinates. A triangle centroid is the mean of its vertices. Check the hole is contained and total remaining mass is positive.''',revision_check='Remove a side-2 square centred at $(8,6)$ from a $10\times8$ rectangle. Signed moments give $G=(92/19,74/19)$ cm.',yt_solutions=[r'Take the rectangle $6\times2$ with area 12 and centre $(3,1)$. The upper triangle has area 6 and vertices $(0,2),(6,2),(0,4)$, hence centre $(2,8/3)$. Weighted means give $(8/3,14/9)$ cm.',r'Cancel $\pi a^2$ from the full disk and removed disk: mass proxies are 25 and $-1$, with centres $(0,0)$ and $(3a,0)$. Thus $\bar x=-3a/24=-a/8$ and $\bar y=0$. The hole is contained because $3a+a<5a$ for $a>0$.'])
