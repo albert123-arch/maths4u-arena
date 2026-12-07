@@ -1,4 +1,4 @@
-import {mechanicsOwnerQuestion} from './mechanics-owner-presentation';
+import {mechanicsOwnerQuestion,circularOwnerFeedback} from './mechanics-owner-presentation';
 import {mechanicsInput} from "./mechanics-answer-spec";
 import { splitIndependentMatrixDisplays } from "./matrix-display";
 // Server-only content. Do not import this module into a client component.
@@ -106,7 +106,8 @@ function practicePrompt(question: SourceQuestion) {
   const illustration = figure ? `<p><img src="${figure.src}" alt="${figure.alt.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}" width="${figure.width}" height="${figure.height}"></p>` : "";
   // A revised prompt carries its own figure. An older overlay can depict different values.
   const figures = question.revisedBank ? undefined : practiceFigures[question.id];
-  return renderContent(replacePracticeImages(prompt, figures?.promptImages) + illustration + (figures?.prompt ?? "")).replace(/class="marks"/g, 'class="square-marks"').replace(/<\/p>\s*\[(\d{1,2})\]<\/li>/g, '</p><span class="square-marks">[$1]</span></li>').replace(/\s*\[(\d{1,2})\]\s*<\/li>/g,'<span class="square-marks">[$1]</span></li>');
+  const physicalAssumption=/^cm9231-(?:mc|short|written)-\d{3}$/.test(question.id)?String.raw`<p>For numerical calculations, take \(g=10\,\mathrm{m\,s^{-2}}\), unless stated otherwise.</p>`:"";
+  return renderContent(physicalAssumption+replacePracticeImages(prompt, figures?.promptImages) + illustration + (figures?.prompt ?? "")).replace(/class="marks"/g, 'class="square-marks"').replace(/<\/p>\s*\[(\d{1,2})\]<\/li>/g, '</p><span class="square-marks">[$1]</span></li>').replace(/\s*\[(\d{1,2})\]\s*<\/li>/g,'<span class="square-marks">[$1]</span></li>');
 }
 
 function practiceChoiceText(uid: string, field: ExactField, option: string, text: string) {
@@ -136,6 +137,7 @@ function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision
     if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...(f.constant && {constantKind:f.constant.kind}), ...precision }).en;
     return precision.classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback;
   }
+  const circularFeedback=circularOwnerFeedback(q,f);if(circularFeedback)return circularFeedback;
   const monicHint = monicEquationFeedback(f, input);
   if (monicHint) return monicHint;
   const multiplier = q.fields.find(x => /^(a|form_a)$/.test(x.key));

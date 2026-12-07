@@ -5,9 +5,9 @@ import {chromium,expect,type Page} from '@playwright/test';
 import type {PackageQuestion} from '../../src/lib/content-package-schema';
 import {contentPackage} from '../../src/lib/content-package-content';
 import {localOnly} from './mechanics-owner-browser-route';
-const base='http://127.0.0.1:3160',out='.local/mechanics-owner-qa',chapter=process.argv[2]??'projectiles';
-mkdirSync('.local/mechanics-owner-qa/screens',{recursive:true});
-assert(['projectiles','equilibrium'].includes(chapter));
+const base='http://127.0.0.1:3160',out=process.env.MECHANICS_QA_OUT??'.local/mechanics-owner-qa',chapter=process.argv[2]??'projectiles';
+mkdirSync(out+'/screens',{recursive:true});
+assert(['projectiles','equilibrium','circular'].includes(chapter));
 const p=contentPackage('9231-mechanics-'+chapter),edition=JSON.parse(readFileSync(`content/original/9231-mechanics/${chapter}-learning-v1.json`,'utf8')),newIds=new Set((edition.questions as PackageQuestion[]).map(q=>q.id));
 const browser=await chromium.launch({channel:'chrome',headless:true}),errors:string[]=[],views:unknown[]=[],linked=new Set<string>();
 async function open(page:Page,path:string,q:PackageQuestion){assert.equal((await page.goto(base+path+'?item='+encodeURIComponent(q.id)+'#practice',{timeout:180000}))?.status(),200);const article=page.locator('#practice article.square-question');await expect(article.locator('h3')).toHaveText(q.title);await expect(article.getByRole('button',{name:'Hint',exact:true})).toBeEnabled();await article.scrollIntoViewIfNeeded();return article;}

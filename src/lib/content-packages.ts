@@ -12,7 +12,7 @@ import { syncEnabledCourseTree } from './course-tree';
 
 type Client=Prisma.TransactionClient;
 function retiredLearningChecks(p: ContentPackage): ReadonlySet<string> {
-  return bankRevision(p.key)?.retired ?? new Set<string>();
+  return bankRevision(p.key,p.version)?.retired ?? new Set<string>();
 }
 const project=(p:ContentPackage)=>"arena-package-"+p.key;
 const releaseKey=(p:ContentPackage)=>"pkg:"+p.key+":"+p.version;
@@ -41,7 +41,7 @@ function lessonText(p:ContentPackage,l:ContentPackage["lessons"][number]){
 /** Owner-approved reset of practice checks for the explicit retirement list only.
  * Called inside the authorised import transaction; submitted work is separate. */
 export async function resetRetiredPracticeProgress(client: Client, p: ContentPackage) {
-  if (bankRevision(p.key)?.preserveRetiredProgress) return 0;
+  if (bankRevision(p.key,p.version)?.preserveRetiredProgress) return 0;
   const ids = retiredLearningChecks(p);
   if (!ids.size) return 0;
   const refs = await client.importRecord.findMany({where:{sourceProject:project(p),legacyId:{in:[...ids]}},include:{task:{include:{versions:{orderBy:{number:"desc"},take:1}}}}});
@@ -62,7 +62,7 @@ async function plan(client:Client,p:ContentPackage){
   const chapter=await client.topic.findUnique({where:{id:p.chapter.id}});
   ensure(!chapter||chapter.courseId===course?.id,409,"PACKAGE_ID_COLLISION");
   const records=await client.importRecord.findMany({where:{sourceProject:project(p)},orderBy:{legacyId:"asc"},include:{task:{include:{versions:{orderBy:{number:"desc"},take:1,select:{id:true,sourceUid:true}},lessons:true}}}});
-  const previous = bankRevision(p.key)?.previous;
+  const previous = bankRevision(p.key,p.version)?.previous;
   if (previous && state && !release) {
     const approved = await packageReleaseMembers(previous, client);
     const previousIds=new Set(previous.questions.map(q=>q.id)),priorRecords=records.filter(r=>previousIds.has(r.legacyId));
@@ -79,7 +79,7 @@ async function plan(client:Client,p:ContentPackage){
     && !r.task.examArchivedAt && r.task.versions[0]?.sourceUid === r.legacyId),
     409, "CHAPTER_EDITION_RETIREMENT_CHANGED");
   const retire = retiring.filter(r => !r.task.archivedAt).length;
-  const retiredProgress = !bankRevision(p.key)?.preserveRetiredProgress && retiring.length ? await client.independentCheck.count({where:{taskVersion:{taskId:{in:retiring.map(r=>r.taskId)}}}}) : 0;
+  const retiredProgress = !bankRevision(p.key,p.version)?.preserveRetiredProgress && retiring.length ? await client.independentCheck.count({where:{taskVersion:{taskId:{in:retiring.map(r=>r.taskId)}}}}) : 0;
   let create=0,update=0,skip=0;
   for(const q of p.questions){const r=records.find(r=>r.legacyId===q.id);
     ensure(!r||r.task.versions[0]?.sourceUid===q.id&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt,409,"PACKAGE_IDENTITY_CHANGED");
@@ -94,9 +94,11 @@ async function plan(client:Client,p:ContentPackage){
   const installed=state?{state:state.state,version:state.version,fingerprint:state.fingerprint}:null;
   return {key:p.key,version:p.version,fingerprint,token,state:release?"ALREADY_APPLIED":"DRY_RUN",create,update,skip,retire,retiredProgress,lessonChanges,installed};
 }
-export async function planContentPackage(actor:Actor,key:string){permit(actor);return plan(db(),contentPackage(key));}
-export async function applyContentPackage(actor:Actor,key:string,input:unknown){
-  permit(actor);const {token}=z.object({token:z.string().length(64)}).strict().parse(input),p=contentPackage(key);
+/** A trusted maintenance caller may explicitly install a known intermediate
+ * edition. Public API callers still select the latest; tokens bind the edition. */
+export async function planContentPackage(actor:Actor,key:string,version?:string){permit(actor);return plan(db(),contentPackage(key,version));}
+export async function applyContentPackage(actor:Actor,key:string,input:unknown,version?:string){
+  permit(actor);const {token}=z.object({token:z.string().length(64)}).strict().parse(input),p=contentPackage(key,version);
   return db().$transaction(async tx=>{
     await lockUser(tx,actor.id);const report=await plan(tx,p);
     ensure(report.token===token,409,"STALE_DRY_RUN");

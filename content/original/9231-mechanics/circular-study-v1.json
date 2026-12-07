@@ -22,7 +22,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall vertical equilibrium, Newton II and the static-friction inequality. Use separate diagrams for connected particles.</p>"
+            "html": "<p>Recall vertical equilibrium, Newton II and the static-friction inequality. Use separate diagrams for connected particles. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -236,13 +236,55 @@
       }
     ],
     "revision": {
-      "body": "<p>Rough disc: \\(R=mg\\), \\(|mr\\omega^2-T|\\leq\\mu mg\\). A stationary hanging mass \\(M\\) gives \\(T=Mg\\). Inward friction may be negative. Bounds on \\(\\omega^2\\): \\(\\frac{\\max(0,\\frac{(T-\\mu mg)}{mr})\\leq\\omega^2\\leq(T+\\mu mg)}{mr}\\). Cylinder: \\(R=mr\\omega^2\\) and \\(mg\\leq\\mu R\\). Linked smooth-disc masses: \\(T_2=m_2r_2\\omega^2\\), \\(T_1-T_2=m_1r_1\\omega^2\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/02-disc.svg\" width=\"277\" height=\"189\" alt=\"Connected particle on a rough disc and hanging counterweight.\"><figcaption>Connected particle on a rough disc and hanging counterweight.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Rough disc: \\(R=mg\\), \\(|mr\\omega^2-T|\\leq\\mu mg\\). A stationary hanging mass \\(M\\) gives \\(T=Mg\\). Inward friction may be negative. Bounds on \\(\\omega^2\\): \\(\\frac{\\max(0,\\frac{(T-\\mu mg)}{mr})\\leq\\omega^2\\leq(T+\\mu mg)}{mr}\\). Cylinder: \\(R=mr\\omega^2\\) and \\(mg\\leq\\mu R\\). Linked smooth-disc masses: \\(T_2=m_2r_2\\omega^2\\), \\(T_1-T_2=m_1r_1\\omega^2\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/02-disc.svg\" width=\"277\" height=\"189\" alt=\"Connected particle on a rough disc and hanging counterweight.\"><figcaption>Connected particle on a rough disc and hanging counterweight.</figcaption></figure>",
       "checks": "<p>For \\(m=2\\), \\(r=1.5\\), \\(M=3\\), \\(\\mu=0.4\\), check \\(F=3\\omega^2-30\\) and \\(\\sqrt{\\frac{22}{3}}\\leq\\omega\\leq\\sqrt{\\frac{38}{3}}\\).</p>",
       "examTip": "<p>Draw each particle separately. Do not combine unequal radii into one total-mass equation.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "M4U-9231-MCIRC-H1": [
+          "fm_circular_angular"
+        ],
+        "M4U-9231-MCIRC-H3": [
+          "fm_circular_conical"
+        ],
+        "M4U-9231-MCIRC-H4": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_001_v1": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_002_v1": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_004_v1": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_018_v1": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_024_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_003_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_005_v1": [
+          "fm_circular_conical"
+        ],
+        "maths4u_9231_mechanics_03_variant_010_v1": [
+          "fm_circular_angular"
+        ],
+        "maths4u_9231_mechanics_03_variant_019_v1": [
+          "fm_circular_conical"
+        ],
+        "maths4u_9231_mechanics_03_variant_026_v1": [
+          "fm_circular_conical"
+        ]
+      }
     },
     "related": [],
     "previousChecks": [
@@ -395,7 +437,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall resolving a force vertically and horizontally, Pythagoras and radian angular speed.</p>"
+            "html": "<p>Recall resolving a force vertically and horizontally, Pythagoras and radian angular speed. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -635,15 +677,89 @@
       }
     ],
     "revision": {
-      "body": "<p>Pendulum/bowl: \\(r=\\sqrt{L^2-d^2}\\), \\(\\omega^2=\\frac{g}{d}\\), \\(v=r\\omega\\), \\(T\\) or \\(R=\\frac{mgL}{d}\\), with \\(0<d<L\\). Measured period gives \\(d=g(\\frac{P}{2\\pi})^2\\). Cone with vertex below: \\(r=h\\tan\\alpha\\), \\(R\\sin\\alpha=mg\\), \\(R\\cos\\alpha=\\frac{mv^2}{r}\\), hence \\(v^2=gh\\). Use the correct normal angle.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/03-conical.svg\" width=\"576\" height=\"189\" alt=\"Three horizontal orbits: conical pendulum, spherical bowl and cone.\"><figcaption>Three horizontal orbits: conical pendulum, spherical bowl and cone.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Pendulum/bowl: \\(r=\\sqrt{L^2-d^2}\\), \\(\\omega^2=\\frac{g}{d}\\), \\(v=r\\omega\\), \\(T\\) or \\(R=\\frac{mgL}{d}\\), with \\(0<d<L\\). Measured period gives \\(d=g(\\frac{P}{2\\pi})^2\\). Cone with vertex below: \\(r=h\\tan\\alpha\\), \\(R\\sin\\alpha=mg\\), \\(R\\cos\\alpha=\\frac{mv^2}{r}\\), hence \\(v^2=gh\\). Use the correct normal angle.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/03-conical.svg\" width=\"576\" height=\"189\" alt=\"Three horizontal orbits: conical pendulum, spherical bowl and cone.\"><figcaption>Three horizontal orbits: conical pendulum, spherical bowl and cone.</figcaption></figure>",
       "checks": "<p>A bowl has radius \\(5\\) m and orbit depth \\(4\\) m. Check \\(r=3\\), \\(\\omega=\\sqrt{\\frac{5}{2}}\\) and \\(\\frac{R}{mg}=\\frac{5}{4}\\).</p>",
       "examTip": "<p>Mark the sphere centre, orbit centre and vertical depth separately. Check reconstructed depth is positive and less than the length/radius.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "M4U-9231-MCIRC-C2": [
+          "fm_circular_connected"
+        ],
+        "M4U-9231-MCIRC-C3": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "M4U-9231-MCIRC-C4": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_006_v1": [
+          "fm_circular_connected"
+        ],
+        "maths4u_9231_mechanics_03_variant_007_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_009_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_011_v1": [
+          "fm_circular_connected"
+        ],
+        "maths4u_9231_mechanics_03_variant_015_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_020_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_022_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_023_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_028_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_029_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_008_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_012_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_014_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_016_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_017_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_021_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "maths4u_9231_mechanics_03_variant_025_v1": [
+          "fm_circular_connected",
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ]
+      }
     },
-    "related": [],
+    "related": [
+      {
+        "title": "Hooke’s law — optional prerequisite",
+        "href": "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+      }
+    ],
     "previousChecks": [
       {
         "kind": "check",
@@ -818,7 +934,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall conservation of mechanical energy on a smooth path and signed components of weight.</p>"
+            "html": "<p>Recall conservation of mechanical energy on a smooth path and signed components of weight. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -1043,13 +1159,53 @@
       }
     ],
     "revision": {
-      "body": "<p>Angle \\(\\theta\\) is from downward vertical. For speed \\(u\\) at \\(\\theta_0\\), \\(v^2=u^2+2gr(\\cos\\theta-\\cos\\theta_0)\\). Signed inward \\(Q\\) satisfies \\(Q-mg\\cos\\theta=\\frac{mv^2}{r}\\). Hence \\(Q=m(\\frac{u^2}{r}-2g\\cos\\theta_0+3g\\cos\\theta)\\). A unilateral inward constraint requires \\(Q\\geq0\\). For a complete bottom-start circle, \\(T_b-T_t=6mg\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/06-vertical.svg\" width=\"203\" height=\"200\" alt=\"Angle measured from the downward vertical, with an inward constraint.\"><figcaption>Angle measured from the downward vertical, with an inward constraint.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Angle \\(\\theta\\) is from downward vertical. For speed \\(u\\) at \\(\\theta_0\\), \\(v^2=u^2+2gr(\\cos\\theta-\\cos\\theta_0)\\). Signed inward \\(Q\\) satisfies \\(Q-mg\\cos\\theta=\\frac{mv^2}{r}\\). Hence \\(Q=m(\\frac{u^2}{r}-2g\\cos\\theta_0+3g\\cos\\theta)\\). A unilateral inward constraint requires \\(Q\\geq0\\). For a complete bottom-start circle, \\(T_b-T_t=6mg\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/06-vertical.svg\" width=\"203\" height=\"200\" alt=\"Angle measured from the downward vertical, with an inward constraint.\"><figcaption>Angle measured from the downward vertical, with an inward constraint.</figcaption></figure>",
       "checks": "<p>With \\(u^2=7ga\\) at the bottom, check at \\(120^\\circ\\): \\(v^2=4ga\\), \\(T=\\frac{7mg}{2}\\).</p>",
       "examTip": "<p>State the starting angle and height datum. Check the intervening arc before trusting a requested later point.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "M4U-9231-MCIRC-V2": [
+          "fm_circular_events"
+        ],
+        "M4U-9231-MCIRC-V4": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_032_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_036_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_042_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_044_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_054_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_057_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_059_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_061_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_062_v1": [
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_035_v1": [
+          "fm_circular_modelling"
+        ],
+        "maths4u_9231_mechanics_03_variant_046_v1": [
+          "fm_circular_modelling"
+        ]
+      }
     },
     "related": [],
     "previousChecks": [
@@ -1242,7 +1398,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall energy, the surface normal and first-event comparisons. For joined arcs keep a common height datum.</p>"
+            "html": "<p>Recall energy, the surface normal and first-event comparisons. For joined arcs keep a common height datum. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -1466,13 +1622,63 @@
       }
     ],
     "revision": {
-      "body": "<p>Exterior descent: \\(v^2=u^2+2ga(1-\\cos\\phi)\\) and \\(mg\\cos\\phi-R=\\frac{mv^2}{a}\\). For \\(0<u^2<ga\\), loss has \\(\\cos\\phi=\\frac{(2+\\frac{u^2}{ga})}{3}\\). Check the track endpoint first. For the stated joined arcs, \\(\\frac{2(1-\\cos\\beta)<U^2}{ga}\\leq\\cos\\beta\\), feasible only if \\(\\frac{\\cos\\beta>2}{3}\\). Exact top rest is not a moving descent.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/08-contact.svg\" width=\"428\" height=\"184\" alt=\"Inside and outside contacts use opposite reaction directions.\"><figcaption>Inside and outside contacts use opposite reaction directions.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Exterior descent: \\(v^2=u^2+2ga(1-\\cos\\phi)\\) and \\(mg\\cos\\phi-R=\\frac{mv^2}{a}\\). For \\(0<u^2<ga\\), loss has \\(\\cos\\phi=\\frac{(2+\\frac{u^2}{ga})}{3}\\). Check the track endpoint first. For the stated joined arcs, \\(\\frac{2(1-\\cos\\beta)<U^2}{ga}\\leq\\cos\\beta\\), feasible only if \\(\\frac{\\cos\\beta>2}{3}\\). Exact top rest is not a moving descent.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/08-contact.svg\" width=\"428\" height=\"184\" alt=\"Inside and outside contacts use opposite reaction directions.\"><figcaption>Inside and outside contacts use opposite reaction directions.</figcaption></figure>",
       "checks": "<p>For \\(\\cos\\beta=\\frac{4}{5}\\), check \\((\\frac{2}{5},\\frac{4}{5}]\\). For exterior loss at \\(\\cos\\phi=\\frac{4}{5}\\), check \\(\\frac{u^2}{ga}=\\frac{2}{5}\\).</p>",
       "examTip": "<p>Write the actual angle interval, compare all candidate events and state whether each bound is strict.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "M4U-9231-MCIRC-L1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "M4U-9231-MCIRC-L3": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "M4U-9231-MCIRC-L4": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_030_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_034_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_037_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_048_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_051_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_052_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_053_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_056_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_058_v1": [
+          "fm_circular_vertical",
+          "fm_circular_events"
+        ],
+        "maths4u_9231_mechanics_03_variant_063_v1": [
+          "fm_circular_stages"
+        ]
+      }
     },
     "related": [],
     "previousChecks": [
@@ -1663,7 +1869,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall the first release event, signed tangent components and projectile equations. Review /courses/maths4u-9231-mechanics/chapters/projectiles if needed.</p>"
+            "html": "<p>Recall the first release event, signed tangent components and projectile equations. Review /courses/maths4u-9231-mechanics/chapters/projectiles if needed. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -1879,18 +2085,99 @@
       }
     ],
     "revision": {
-      "body": "<p>Inner ascent: \\((x_0,y_0)=(r\\sin\\theta,-r\\cos\\theta)\\), \\((v_x,v_y)=(v\\cos\\theta,v\\sin\\theta)\\). Exterior descent: \\((r\\sin\\phi,r\\cos\\phi)\\) and \\((v\\cos\\phi,-v\\sin\\phi)\\). Then \\(x=x_0+v_xt\\), \\(y=y_0+v_yt-\\frac{gt^2}{2}\\). Check the next contact or re-tension before using an apex or landing. At string slackening with \\(2<k<5\\), first re-tension time is \\(\\frac{4v_y}{g}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/09-release.svg\" width=\"203\" height=\"196\" alt=\"A particle leaves a circular constraint tangentially, then follows a parabola.\"><figcaption>A particle leaves a circular constraint tangentially, then follows a parabola.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Inner ascent: \\((x_0,y_0)=(r\\sin\\theta,-r\\cos\\theta)\\), \\((v_x,v_y)=(v\\cos\\theta,v\\sin\\theta)\\). Exterior descent: \\((r\\sin\\phi,r\\cos\\phi)\\) and \\((v\\cos\\phi,-v\\sin\\phi)\\). Then \\(x=x_0+v_xt\\), \\(y=y_0+v_yt-\\frac{gt^2}{2}\\). Check the next contact or re-tension before using an apex or landing. At string slackening with \\(2<k<5\\), first re-tension time is \\(\\frac{4v_y}{g}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/09-release.svg\" width=\"203\" height=\"196\" alt=\"A particle leaves a circular constraint tangentially, then follows a parabola.\"><figcaption>A particle leaves a circular constraint tangentially, then follows a parabola.</figcaption></figure>",
       "checks": "<p>For string \\(k=4\\), the accessible maximum height above the bottom is \\(\\frac{50r}{27}\\). A top endpoint falling one diameter has \\(t=\\sqrt{\\frac{4r}{g}}\\).</p>",
       "examTip": "<p>Write the release coordinates and signed components explicitly, reset time and check the first physical event of the next stage.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "M4U-9231-MCIRC-S2": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "M4U-9231-MCIRC-S3": [
+          "fm_circular_modelling"
+        ],
+        "M4U-9231-MCIRC-S4": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "maths4u_9231_mechanics_03_variant_038_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_041_v1": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "maths4u_9231_mechanics_03_variant_043_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_047_v1": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "maths4u_9231_mechanics_03_variant_060_v1": [
+          "fm_circular_vertical"
+        ],
+        "maths4u_9231_mechanics_03_variant_033_v1": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "maths4u_9231_mechanics_03_variant_039_v1": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "maths4u_9231_mechanics_03_variant_040_v1": [
+          "fm_circular_modelling",
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "fm-circular-l9-mc-slackening-then-maximum-height": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-short-slackening-then-maximum-height": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "cm9231-written-030": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-mc-hemisphere-landing": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-short-hemisphere-landing": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "cm9231-written-031": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-mc-arc-end-then-projectile": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-short-arc-end-then-projectile": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "cm9231-written-032": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-mc-flight-return-to-release-level": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "fm-circular-l9-short-flight-return-to-release-level": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ],
+        "cm9231-written-033": [
+          "/courses/maths4u-9231-mechanics/chapters/projectiles"
+        ]
+      }
     },
     "related": [
       {
         "href": "/courses/maths4u-9231-mechanics/chapters/projectiles",
         "title": "Projectiles: signed components and a new time origin"
+      },
+      {
+        "title": "Momentum — optional prerequisite",
+        "href": "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
       }
     ],
     "previousChecks": [
@@ -2071,7 +2358,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall radians, resolving forces and F=ma. Optional entry checks identify gaps without locking the lesson.</p>"
+            "html": "<p>Recall radians, resolving forces and F=ma. Optional entry checks identify gaps without locking the lesson. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -2318,7 +2605,7 @@
       }
     ],
     "revision": {
-      "body": "<p>\\(v=r\\omega\\), \\(a_r=r\\omega^2=\\frac{v^2}{r}\\), \\(P=\\frac{2\\pi}{\\omega}\\), \\(f=\\frac{1}{P}\\). For \\(n\\) rpm use \\(\\omega=\\frac{2\\pi n}{60}\\). Draw real forces and use \\(\\sum F_{\\rm inward}=\\frac{mv^2}{r}\\). Example: \\(r=2\\), \\(P=4\\) gives \\(\\omega=\\frac{\\pi}{2}\\), \\(v=\\pi\\), \\(a_r=\\frac{\\pi^2}{2}\\). At rest there is no finite period.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/01-angular.svg\" width=\"240\" height=\"178\" alt=\"The velocity is tangent; radial acceleration points to O.\"><figcaption>The velocity is tangent; radial acceleration points to O.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. \\(v=r\\omega\\), \\(a_r=r\\omega^2=\\frac{v^2}{r}\\), \\(P=\\frac{2\\pi}{\\omega}\\), \\(f=\\frac{1}{P}\\). For \\(n\\) rpm use \\(\\omega=\\frac{2\\pi n}{60}\\). Draw real forces and use \\(\\sum F_{\\rm inward}=\\frac{mv^2}{r}\\). Example: \\(r=2\\), \\(P=4\\) gives \\(\\omega=\\frac{\\pi}{2}\\), \\(v=\\pi\\), \\(a_r=\\frac{\\pi^2}{2}\\). At rest there is no finite period.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/01-angular.svg\" width=\"240\" height=\"178\" alt=\"The velocity is tangent; radial acceleration points to O.\"><figcaption>The velocity is tangent; radial acceleration points to O.</figcaption></figure>",
       "checks": "<p>For \\(m=0.6\\) kg, \\(r=2\\) m, \\(P=4\\) s check \\(\\omega=\\frac{\\pi}{2}\\), \\(v=\\pi\\), \\(T=\\frac{3\\pi^2}{10}\\) N.</p>",
       "examTip": "<p>Use the true path radius and state inward positive. Keep exact multiples of \\(\\pi\\) until the final calculation.</p>"
     },
@@ -2327,7 +2614,363 @@
       "needs": {}
     },
     "related": [],
-    "previousChecks": []
+    "previousChecks": [],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-1",
+        "title": "Optional prerequisite 1",
+        "prompt": "<p>Convert 150 degrees to radians.</p>",
+        "fields": [
+          {
+            "key": "angle",
+            "label": "Angle in radians",
+            "type": "number",
+            "expected": "5*pi/6",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5*pi/6",
+              "unit": "radian",
+              "precision": "exact"
+            }
+          }
+        ],
+        "hint": "<p>Review: 9709 P1 radians</p>",
+        "solution": "<p>\\(\\frac{150\\pi}{180}=\\frac{5\\pi}{6}\\) radians.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-2",
+        "title": "Optional prerequisite 2",
+        "prompt": "<p>Find the arc length when radius is 3 m and angle is 0.8 radians.</p>",
+        "fields": [
+          {
+            "key": "length",
+            "label": "Arc length",
+            "type": "number",
+            "expected": "12/5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12/5",
+              "unit": "m",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Arc length</p>",
+        "solution": "<p>\\(s=r\\theta=3(0.8)=\\frac{12}{5}\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-3",
+        "title": "Optional prerequisite 3",
+        "prompt": "<p>Find the horizontal component of a 20 N force at 30 degrees above horizontal.</p>",
+        "fields": [
+          {
+            "key": "force",
+            "label": "Horizontal component",
+            "type": "number",
+            "expected": "10*sqrt(3)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10*sqrt(3)",
+              "unit": "N",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Resolving forces</p>",
+        "solution": "<p>\\(F_x=20\\cos30^\\circ=10\\sqrt{3}\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-4",
+        "title": "Optional prerequisite 4",
+        "prompt": "<p>A 2 kg particle has net force 14 N. Find acceleration.</p>",
+        "fields": [
+          {
+            "key": "a",
+            "label": "Acceleration",
+            "type": "number",
+            "expected": "7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7",
+              "unit": "m/s^2",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Newton II</p>",
+        "solution": "<p>\\(a=\\frac{F}{m}=\\frac{14}{2}=7\\) m/s².</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-5",
+        "title": "Optional prerequisite 5",
+        "prompt": "<p>Find the normal reaction of a 4 kg block at rest on a horizontal floor with no other vertical force.</p>",
+        "fields": [
+          {
+            "key": "R",
+            "label": "Normal reaction",
+            "type": "number",
+            "expected": "40",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "40",
+              "unit": "N",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Contact forces</p>",
+        "solution": "<p>No vertical acceleration: \\(R=mg=4(10)=40\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-6",
+        "title": "Optional prerequisite 6",
+        "prompt": "<p>A 30 N normal reaction and coefficient 0.4 are given. Find maximum static friction.</p>",
+        "fields": [
+          {
+            "key": "maximum",
+            "label": "Maximum friction",
+            "type": "number",
+            "expected": "12",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12",
+              "unit": "N",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Limiting friction</p>",
+        "solution": "<p>\\(F_{\\max}=\\mu R=0.4(30)=12\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-7",
+        "title": "Optional prerequisite 7",
+        "prompt": "<p>If only 5 N friction is needed in question 6, what is actual friction?</p>",
+        "fields": [
+          {
+            "key": "actual",
+            "label": "Actual friction",
+            "type": "number",
+            "expected": "5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5",
+              "unit": "N",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Static friction inequality</p>",
+        "solution": "<p>Static friction supplies the required \\(5\\) N, which is below the maximum \\(12\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-8",
+        "title": "Optional prerequisite 8",
+        "prompt": "<p>A 3 kg mass moves at 4 m/s. Find kinetic energy.</p>",
+        "fields": [
+          {
+            "key": "KE",
+            "label": "Kinetic energy",
+            "type": "number",
+            "expected": "24",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "24",
+              "unit": "J",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Kinetic energy</p>",
+        "solution": "<p>\\(KE=\\frac{mv^2}{2}=\\frac{3(4)^2}{2}=24\\) J.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-9",
+        "title": "Optional prerequisite 9",
+        "prompt": "<p>Find the increase in potential energy of a 2 kg mass raised 1.5 m.</p>",
+        "fields": [
+          {
+            "key": "PE",
+            "label": "Potential energy increase",
+            "type": "number",
+            "expected": "30",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "30",
+              "unit": "J",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Gravitational energy</p>",
+        "solution": "<p>\\(\\Delta PE=mg\\Delta h=2(10)(1.5)=30\\) J.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-10",
+        "title": "Optional prerequisite 10",
+        "prompt": "<p>A particle starts at speed 8 m/s and rises 2 m on a smooth track. Find its speed at the new height.</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "New speed",
+            "type": "number",
+            "expected": "2*sqrt(6)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "2*sqrt(6)",
+              "unit": "m/s",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Energy conservation</p>",
+        "solution": "<p>\\(v^2=8^2-2(10)(2)=24\\), so speed is \\(2\\sqrt{6}\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-11",
+        "title": "Optional prerequisite 11",
+        "prompt": "<p>A hypotenuse is 5 m and vertical side is 4 m. Find horizontal side.</p>",
+        "fields": [
+          {
+            "key": "side",
+            "label": "Horizontal side",
+            "type": "number",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "unit": "m",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: Pythagoras</p>",
+        "solution": "<p>Pythagoras: \\(x=\\sqrt{5^2-4^2}=3\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-12",
+        "title": "Optional prerequisite 12",
+        "prompt": "<p>Solve \\(3x-2y=4\\), \\(x+y=8\\).</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Value of x",
+            "type": "number",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "unit": "",
+              "precision": "exact"
+            }
+          },
+          {
+            "key": "y",
+            "label": "Value of y",
+            "type": "number",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "unit": "",
+              "precision": "exact"
+            }
+          }
+        ],
+        "hint": "<p>Review: Simultaneous equations</p>",
+        "solution": "<p>Use \\(y=8-x\\): \\(3x-2(8-x)=4\\), giving \\(5x=20\\) and \\(x=4,y=4\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-13",
+        "title": "Optional prerequisite 13",
+        "prompt": "<p>Solve \\(|2x-6|\\leq4\\).</p>",
+        "fields": [
+          {
+            "key": "range",
+            "label": "Complete interval for x",
+            "type": "set",
+            "expected": "[1,5]",
+            "mechanics": {
+              "kind": "interval",
+              "lower": {
+                "kind": "scalar",
+                "expected": "1",
+                "unit": "",
+                "precision": "exact"
+              },
+              "upper": {
+                "kind": "scalar",
+                "expected": "5",
+                "unit": "",
+                "precision": "exact"
+              },
+              "lowerInclusive": true,
+              "upperInclusive": true,
+              "variable": "x"
+            }
+          }
+        ],
+        "hint": "<p>Review: Inequalities</p>",
+        "solution": "<p>\\(-4\\leq2x-6\\leq4\\), so \\(2\\leq2x\\leq10\\) and \\(1\\leq x\\leq5\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-14",
+        "title": "Optional prerequisite 14",
+        "prompt": "<p>A projectile begins with upward velocity 6 m/s. Find additional rise.</p>",
+        "fields": [
+          {
+            "key": "rise",
+            "label": "Additional rise",
+            "type": "number",
+            "expected": "9/5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "9/5",
+              "unit": "m",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: 9231 §3.1</p>",
+        "solution": "<p>At the apex \\(v_y=0\\): \\(H=\\frac{6^2}{2g}=\\frac{36}{20}=\\frac{9}{5}\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-circular-v1-diagnostic-15",
+        "title": "Optional prerequisite 15 · Hooke cross-topic only",
+        "prompt": "<p>A 1 m elastic string has modulus 40 N and extension 0.25 m. Find its tension. (Cross-topic readiness only.)</p>",
+        "fields": [
+          {
+            "key": "T",
+            "label": "Tension",
+            "type": "number",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "unit": "N",
+              "precision": "3sf"
+            }
+          }
+        ],
+        "hint": "<p>Review: 9231 §3.4</p>",
+        "solution": "<p>Optional Hooke readiness: \\(T=\\frac{\\lambda x}{l}=\\frac{40(0.25)}{1}=10\\) N. This is not required for core §3.3.</p>"
+      }
+    ]
   },
   "fm_circular_banked": {
     "updatedOn": "2026-12-08",
@@ -2346,7 +2989,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Resolve real forces vertically and horizontally. Recall static friction is bounded rather than always limiting.</p>"
+            "html": "<p>Resolve real forces vertically and horizontally. Recall static friction is bounded rather than always limiting. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -2584,7 +3227,7 @@
       }
     ],
     "revision": {
-      "body": "<p>Let \\(q=\\frac{v^2}{rg}\\), \\(t=\\tan\\alpha\\). With down-bank friction positive, \\(R=mg(\\cos\\alpha+q\\sin\\alpha)\\) and \\(F=mg(q\\cos\\alpha-\\sin\\alpha)\\). Require \\(|F|\\leq\\mu R\\). Lower \\(q=\\max(0,\\frac{(t-\\mu)}{1+\\mu t})\\). Upper \\(q=\\frac{(t+\\mu)}{1-\\mu t}\\) only if \\(1-\\mu t>0\\); otherwise no finite upper bound. Design speed \\(\\sqrt{rgt}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/04-bank.svg\" width=\"599\" height=\"191\" alt=\"Low, design and high speeds: friction changes direction.\"><figcaption>Low, design and high speeds: friction changes direction.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Let \\(q=\\frac{v^2}{rg}\\), \\(t=\\tan\\alpha\\). With down-bank friction positive, \\(R=mg(\\cos\\alpha+q\\sin\\alpha)\\) and \\(F=mg(q\\cos\\alpha-\\sin\\alpha)\\). Require \\(|F|\\leq\\mu R\\). Lower \\(q=\\max(0,\\frac{(t-\\mu)}{1+\\mu t})\\). Upper \\(q=\\frac{(t+\\mu)}{1-\\mu t}\\) only if \\(1-\\mu t>0\\); otherwise no finite upper bound. Design speed \\(\\sqrt{rgt}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/04-bank.svg\" width=\"599\" height=\"191\" alt=\"Low, design and high speeds: friction changes direction.\"><figcaption>Low, design and high speeds: friction changes direction.</figcaption></figure>",
       "checks": "<p>For \\(r=40\\), \\(t=\\frac{1}{3}\\), \\(\\mu=\\frac{1}{5}\\), check \\(q\\in[\\frac{1}{8},\\frac{4}{7}]\\) and \\(v\\in[5\\sqrt{2},\\sqrt{\\frac{1600}{7}}]\\).</p>",
       "examTip": "<p>Keep vertical and inward equations separate. State both limits and whether zero speed or an absent finite upper bound is included.</p>"
     },
@@ -2612,7 +3255,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Resolve each tension using its own length and vertical separation. The Hooke application is optional and does not gate section 3.3.</p>"
+            "html": "<p>Resolve each tension using its own length and vertical separation. The Hooke application is optional and does not gate section 3.3. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -2835,13 +3478,32 @@
       }
     ],
     "revision": {
-      "body": "<p>For two taut strings, \\(L_i=\\sqrt{r^2+h_i^2}\\), \\(A=\\frac{T_1}{L_1}\\), \\(B=\\frac{T_2}{L_2}\\). Then \\(h_1A-h_2B=mg\\), \\(A+B=m\\omega^2\\). Require \\(T_1,T_2\\geq0\\); when both supports straddle the orbit, the lower boundary is \\(\\omega^2=\\frac{g}{h_1}\\). Optional §3.4: \\(T=\\frac{\\lambda x}{l}\\) and actual length \\(L=l+x\\). Never use extension alone as the slant length.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/05-strings.svg\" width=\"153\" height=\"203\" alt=\"Two taut strings with different lengths and vertical components.\"><figcaption>Two taut strings with different lengths and vertical components.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. For two taut strings, \\(L_i=\\sqrt{r^2+h_i^2}\\), \\(A=\\frac{T_1}{L_1}\\), \\(B=\\frac{T_2}{L_2}\\). Then \\(h_1A-h_2B=mg\\), \\(A+B=m\\omega^2\\). Require \\(T_1,T_2\\geq0\\); when both supports straddle the orbit, the lower boundary is \\(\\omega^2=\\frac{g}{h_1}\\). Optional §3.4: \\(T=\\frac{\\lambda x}{l}\\) and actual length \\(L=l+x\\). Never use extension alone as the slant length.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/05-strings.svg\" width=\"153\" height=\"203\" alt=\"Two taut strings with different lengths and vertical components.\"><figcaption>Two taut strings with different lengths and vertical components.</figcaption></figure>",
       "checks": "<p>Equal \\(5\\) m strings, support gap \\(8\\) m, mass \\(1\\) kg, \\(\\omega=2\\): check \\(r=3\\), \\(T_1=\\frac{65}{4}\\), \\(T_2=\\frac{15}{4}\\) N.</p>",
       "examTip": "<p>Use separate lengths and tensions. Keep the optional elastic calculation separate, and use actual stretched length there.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "fm-circular-l5-mc-elastic-conical-pendulum": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "fm-circular-l5-short-elastic-conical-pendulum": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "cm9231-written-016": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "fm-circular-l5-mc-elastic-rough-disc": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "fm-circular-l5-short-elastic-rough-disc": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ],
+        "cm9231-written-017": [
+          "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        ]
+      }
     },
     "related": [
       {
@@ -2868,7 +3530,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall energy and signed radial force. Compare the first physically reachable root, not just algebraic zeros.</p>"
+            "html": "<p>Recall energy and signed radial force. Compare the first physically reachable root, not just algebraic zeros. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -3118,7 +3780,7 @@
       }
     ],
     "revision": {
-      "body": "<p>String: \\(0<k<2\\) turns first; \\(k=2\\) is a limiting turn; \\(2<k<5\\) slackens with positive speed; \\(k=5\\) permits a limiting circle; \\(k>5\\) has positive tension throughout. With a rod or threaded wire, \\(k>4\\) gives finite complete circles, while \\(k=4\\) approaches the unstable top. Check both \\(\\frac{v^2}{gr}=k-2+2\\cos\\theta\\) and \\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/07-events.svg\" width=\"542\" height=\"188\" alt=\"Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.\"><figcaption>Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. String: \\(0<k<2\\) turns first; \\(k=2\\) is a limiting turn; \\(2<k<5\\) slackens with positive speed; \\(k=5\\) permits a limiting circle; \\(k>5\\) has positive tension throughout. With a rod or threaded wire, \\(k>4\\) gives finite complete circles, while \\(k=4\\) approaches the unstable top. Check both \\(\\frac{v^2}{gr}=k-2+2\\cos\\theta\\) and \\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/07-events.svg\" width=\"542\" height=\"188\" alt=\"Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.\"><figcaption>Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.</figcaption></figure>",
       "checks": "<p>For \\(k=4\\) on a string, check \\(\\cos\\theta=-\\frac{2}{3}\\), \\(\\theta=131.8^\\circ\\), \\(v=\\sqrt{\\frac{2gr}{3}}\\).</p>",
       "examTip": "<p>State the constraint and whether a zero-force instant may be traversed. Use strict inequalities for a finite rod revolution at the energy threshold.</p>"
     },
@@ -3146,7 +3808,7 @@
           {
             "kind": "text",
             "title": "Before you begin",
-            "html": "<p>Recall limiting complete circles, signed radial forces and stage-by-stage modelling. Collision material is optional and requires momentum first.</p>"
+            "html": "<p>Recall limiting complete circles, signed radial forces and stage-by-stage modelling. Collision material is optional and requires momentum first. For numerical calculations take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\), unless stated otherwise. Keep \\(g\\) symbolic when requested.</p>"
           },
           {
             "kind": "key",
@@ -3328,7 +3990,7 @@
         "minutes": 12,
         "level": "extension",
         "requirementStatus": "optional",
-        "intro": "<p>Review /courses/maths4u-9231-mechanics/chapters/momentum before this example. It is not required for core circular-motion mastery.</p>",
+        "intro": "<p>Review /courses/maths4u-9231-mechanics/chapters/momentum-and-impacts before this example. It is not required for core circular-motion mastery.</p>",
         "blocks": [
           {
             "kind": "example",
@@ -3407,17 +4069,27 @@
       }
     ],
     "revision": {
-      "body": "<p>Peg at distance \\(d\\) below the pivot: \\(r=L-d\\) and speed is continuous at ideal bottom capture. Complete circle: \\(u^2\\geq5gr\\) (strict if tension must stay positive). Top \\(v^2=u^2-4gr\\); \\(T_{\\rm top}=m(\\frac{u^2}{r}-5g)\\). Maximum \\(T_b=m(\\frac{u^2}{r}+g)\\). A strength bound \\(T_b\\leq S\\) must be combined with the lower speed condition. Across a sticking collision, use momentum, then energy for the later smooth stage.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/10-peg.svg\" width=\"211\" height=\"218\" alt=\"A peg changes the centre and radius when a taut string catches.\"><figcaption>A peg changes the centre and radius when a taut string catches.</figcaption></figure>",
+      "body": "<p>Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for numerical work unless stated otherwise. Peg at distance \\(d\\) below the pivot: \\(r=L-d\\) and speed is continuous at ideal bottom capture. Complete circle: \\(u^2\\geq5gr\\) (strict if tension must stay positive). Top \\(v^2=u^2-4gr\\); \\(T_{\\rm top}=m(\\frac{u^2}{r}-5g)\\). Maximum \\(T_b=m(\\frac{u^2}{r}+g)\\). A strength bound \\(T_b\\leq S\\) must be combined with the lower speed condition. Across a sticking collision, use momentum, then energy for the later smooth stage.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/10-peg.svg\" width=\"211\" height=\"218\" alt=\"A peg changes the centre and radius when a taut string catches.\"><figcaption>A peg changes the centre and radius when a taut string catches.</figcaption></figure>",
       "checks": "<p>With new radius \\(2a\\) and \\(u^2=12ga\\), check \\(v_{\\rm top}^2=4ga\\) and \\(T_{\\rm top}=mg\\).</p>",
       "examTip": "<p>Separate the stages, state the constraint at each stage and combine all physical inequalities before giving the final interval.</p>"
     },
     "examPractice": {
       "starters": [],
-      "needs": {}
+      "needs": {
+        "fm-circular-l10-mc-inelastic-impact-then-circle": [
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "fm-circular-l10-short-inelastic-impact-then-circle": [
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ],
+        "cm9231-written-035": [
+          "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts"
+        ]
+      }
     },
     "related": [
       {
-        "href": "/courses/maths4u-9231-mechanics/chapters/momentum",
+        "href": "/courses/maths4u-9231-mechanics/chapters/momentum-and-impacts",
         "title": "Optional prerequisite: momentum and impact"
       }
     ],

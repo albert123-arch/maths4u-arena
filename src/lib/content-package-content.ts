@@ -28,6 +28,7 @@ import fp2Matrices2 from "../../content/original/9231-fp2/matrices2-v1.0.1.json"
 import mechanicsVariable from "../../content/original/9231-mechanics/variable-v1.json";
 import mechanicsMomentum from "../../content/original/9231-mechanics/momentum-v1.json";
 import mechanicsHooke from "../../content/original/9231-mechanics/hooke-v1.json";
+import mechanicsCircularApplications from "../../content/original/9231-mechanics/circular-applications-revision-v1.json";
 import mechanicsCircularLearningV1 from "../../content/original/9231-mechanics/circular-learning-v1.json";
 import mechanicsCircular from "../../content/original/9231-mechanics/circular-v1.json";
 import mechanicsEquilibriumLearningV1 from "../../content/original/9231-mechanics/equilibrium-learning-v1.json";
@@ -255,7 +256,10 @@ const bankRevisions = new Map<string, BankRevision>([
 const rationalLearningRevision=bankRevisions.get("9231-fp1-rational")!;
 const correctedRational=reviseQuestionBank(rationalLearningRevision.current,rationalDomains);
 bankRevisions.set("9231-fp1-rational",{...correctedRational,retired:rationalLearningRevision.retired,preserveRetiredProgress:true});
-const revisionHistory: BankRevision[]=[...bankRevisions.values(),rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
+const circularLearningRevision=bankRevisions.get("9231-mechanics-circular")!;
+const correctedCircular=reviseQuestionBank(circularLearningRevision.current,mechanicsCircularApplications);
+bankRevisions.set("9231-mechanics-circular",{...correctedCircular,retired:circularLearningRevision.retired,preserveRetiredProgress:true});
+const revisionHistory: BankRevision[]=[...bankRevisions.values(),circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
@@ -350,7 +354,7 @@ export function packageQuestions(key:string, version?: string) {
   // Keep canonical versions/assignments intact; new learners start with the
   // methods taught in the new mechanics sequence, before the retained hybrids.
   const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular"].includes(p.key)?bankRevision(p.key,p.version):undefined;
-  if(mechanicsRevision){const earlier=new Set(mechanicsRevision.previous.questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
+  if(mechanicsRevision){const earlier=new Set((packageAncestors(p).at(-1)??mechanicsRevision.previous).questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
   return questions.map(original=>{
     const q=mechanicsOwnerPresentation(original);
     const precisionPolicy = practicePrecisionPolicy(p.key, q.collection);

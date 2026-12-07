@@ -1,8 +1,8 @@
 // Local acceptance harness. Run from the Arena root against an isolated test database only.
 import type {ExactField} from '../../src/lib/exact-answer';
 import assert from'node:assert/strict';import{writeFileSync,readFileSync,mkdirSync} from 'node:fs';import{randomUUID}from'node:crypto';import{contentPackage}from'../../src/lib/content-package-content';
-const chapter=process.argv[2]??'projectiles';assert(['projectiles','equilibrium'].includes(chapter));const p=contentPackage('9231-mechanics-'+chapter),base='http://127.0.0.1:3160',out='.local/mechanics-owner-qa/';
-mkdirSync('.local/mechanics-owner-qa/screens',{recursive:true});
+const chapter=process.argv[2]??'projectiles';assert(['projectiles','equilibrium','circular'].includes(chapter));const p=contentPackage('9231-mechanics-'+chapter),base='http://127.0.0.1:3160',out=(process.env.MECHANICS_QA_OUT??'.local/mechanics-owner-qa')+'/';
+mkdirSync(out+'/screens',{recursive:true});
 type Check={kind:string;id:string;fields:ExactField[]};
 const raw=JSON.parse(readFileSync(`content/original/9231-mechanics/${chapter}-study-v1.json`,'utf8')) as Record<string,{sections:{blocks:Check[]}[];extraPractice?:Check[]}>;let study=0,automatic=0,written=0,help=0;
 async function post(path:string,data:unknown){const r=await fetch(base+path,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(120000)});assert.equal(r.status,200,path+' '+await r.clone().text());const j=await r.json();return j.data??j;}

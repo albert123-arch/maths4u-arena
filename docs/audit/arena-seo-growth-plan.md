@@ -208,3 +208,7 @@ Keep /courses/maths4u-9231-statistics/chapters/non-parametric-tests and its four
 ## 2026-12-07 — PGF learning pages
 
 Retain the five existing topic URLs and chapter URL; add substantive standard-distribution, coefficient-extraction and modelling lessons. Each new/updated lesson has its own descriptive summary capped at 160 characters and coherent chapter/next-lesson links. Useful notes are server-rendered; interactions are optional enhancement. Revision/query-state pages retain noindex and canonical handling. The restricted exam archive remains outside public discovery. No traffic/indexing result is claimed for this local edition. [Implementation and verification](fs-pgf-owner-v1-20261207.md). Commit: containing local implementation commit.
+
+## 2026-12-08 — Circular Motion learning pages
+
+Retain the existing chapter and five canonical topic URLs; add five substantive lessons for angular fundamentals, banked roads, multiple constraints, first events and inverse modelling. Ten descriptive summaries remain within 160 characters; existing canonical/query-state and A4 noindex policy is reused. Theory, formulae and tables remain selectable server-rendered content; native explorations enhance the explanations. Private archive access and discovery restrictions are unchanged. Local metadata/routes and mobile/desktop checks are recorded in the [chapter report](circular-owner-20261208.md). No live indexing, production publication or analytics/traffic result is claimed. Commit: containing local acceptance commit.

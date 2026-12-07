@@ -24,3 +24,10 @@ test('exterior flight is outside the sphere and stops at ground; endpoint model 
 
 
 test('peg capture changes radius, complete-circle equality and strength endpoints',()=>{const x=pegCircle(3,2,1,Math.sqrt(70),90,180,false);assert.equal(x.radius,1);assert(Math.abs(x.topSpeed2-30)<1e-10);assert(Math.abs(x.topTension-20)<1e-10);const limit=pegCircle(3,2,1,Math.sqrt(50),60,180,false);assert(limit.validComplete);assert(limit.rangeExists);assert(!pegCircle(3,2,1,Math.sqrt(50),60,180,true).rangeExists);assert(!pegCircle(3,2,1,Math.sqrt(50),80,180,true).complete);assert(pegCircle(3,2,1,Math.sqrt(70),80,180,false).validComplete);assert(!pegCircle(3,2,1,9,80,180,false).strengthOkay);assert.throws(()=>pegCircle(3,3,1,7,80,90,false));});
+
+
+test('strength failure stops the peg model at capture and near-positive bank denominator remains finite',()=>{assert.equal(pegCircle(3,2,1,9,80,180,false).motion.theta,0);const near=bankedRoad(45,40,1,1-1e-10,10);assert(near.maximumSpeed!==undefined&&Number.isFinite(near.maximumSpeed));});
+test('native physical assignments accept named and Greek symbols including squared-speed results',()=>{assert(checkMechanicsAnswer({kind:'scalar',expected:'131.81031489577862',unit:'degrees',precision:'1dp'},'θ = 131.8°'));assert(checkMechanicsAnswer({kind:'scalar',expected:'pi/2',unit:'rad/s',precision:'exact'},'ω = pi/2 rad/s'));assert(checkMechanicsAnswer({kind:'formula',expected:'4*g*a',variables:['g','a'],positive:['g','a'],unit:'m^2/s^2'},'v² = 4ga'));});
+
+
+test('squared-speed units and standard superscript SI notation are accepted without changing dimensions',()=>{const spec={kind:'scalar' as const,expected:'4',unit:'m^2/s^2',precision:'exact' as const};for(const raw of['4 m^2/s^2','4 m²/s²','4 m^2 s^-2','4 m² s⁻²'])assert(checkMechanicsAnswer(spec,raw),raw);for(const raw of['4 m/s','4 m/s²','4 N'])assert(!checkMechanicsAnswer(spec,raw),raw);assert(checkMechanicsAnswer({kind:'formula',expected:'4*g*a',variables:['g','a'],positive:['g','a'],unit:'m^2/s^2'},'v² = 4ga m² s⁻²'));assert(checkMechanicsAnswer({kind:'scalar',expected:'3',unit:'m/s^2',precision:'exact'},'3 m s⁻²'));});

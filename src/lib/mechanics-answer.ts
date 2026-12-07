@@ -6,16 +6,16 @@ import type {MechanicsAnswer} from "./mechanics-answer-spec";
 const invalid=():never=>{throw Error("Enter the requested value, coordinates, angle set or interval. Check the units and brackets.");};
 function normal(raw:string){
  if(raw.length>400)return invalid();
- let s=raw.trim().replace(/[−–]/g,"-").replace(/[×·]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/π|\\pi(?![a-z])/g,"pi").replace(/\\(?:left|right)/g,"").replace(/\\(?:cdot|times)/g,"*");
+ let s=raw.trim().replace(/⁻¹/g,"^-1").replace(/⁻²/g,"^-2").replace(/⁻³/g,"^-3").replace(/θ|\\theta\b/g,"theta").replace(/φ|\\phi\b/g,"phi").replace(/ω|\\omega\b/g,"omega").replace(/μ|\\mu\b/g,"mu").replace(/[−–]/g,"-").replace(/[×·]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/π|\\pi(?![a-z])/g,"pi").replace(/\\(?:left|right)/g,"").replace(/\\(?:cdot|times)/g,"*");
  for(let i=0;i<6;i++)s=s.replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g,"(($1)/($2))").replace(/\\sqrt\{([^{}]+)\}/g,"sqrt($1)");
  return s.replace(/√\(([^()]*)\)/g,"sqrt($1)").replace(/√(\d+)/g,"sqrt($1)").replace(/\*\*/g,"^");
 }
-function resultOnly(raw:string){return normal(raw).replace(/^\s*[A-Za-z][A-Za-z0-9_]{0,15}(?:\([a-z]\))?\s*=\s*/,"").trim();}
-const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/radians?|rad/g,"radian").replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2").replace(/radians-1/g,"radian/s").replace(/radians-2/g,"radian/s2");
+function resultOnly(raw:string){return normal(raw).replace(/^\s*[A-Za-z][A-Za-z0-9_]{0,15}(?:\([a-z]\))?(?:\^[23])?\s*=\s*/,"").trim();}
+const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/radians?|rad/g,"radian").replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/m2s-2/g,"m2/s2").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2").replace(/radians-1/g,"radian/s").replace(/radians-2/g,"radian/s2");
 function physical(raw:string,unit:string){
  let s=resultOnly(raw);const direction=/\s+(above|below)(?:\s+the\s+horizontal)?$/i.exec(s);
  if(direction){if(unitKey(unit)!=="degree")return undefined;s=s.slice(0,direction.index).trim();if(s.startsWith("-"))return undefined;}
- const suffix=/\s*(degrees?|deg|°|rad(?:ian)?s?(?:\s*(?:\/\s*s(?:\^?2)?|s\^?-[12]))?|N\s*\/\s*kg|Hz|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
+ const suffix=/\s*(degrees?|deg|°|rad(?:ian)?s?(?:\s*(?:\/\s*s(?:\^?2)?|s\^?-[12]))?|N\s*\/\s*kg|Hz|m\^?2\s*\/\s*s\^?2|m\^?2\s*s\^?-2|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
  if(suffix){if(unitKey(suffix[1])!==unitKey(unit))return undefined;s=s.slice(0,suffix.index).trim();}
  if(direction?.[1].toLowerCase()==="below")s="-("+s+")";
  return s;

@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'content/original/9231-mechani
 sp=importlib.util.spec_from_file_location('mechanics_native',Path(__file__).with_name('prepare-mechanics-owner.py'));shared=importlib.util.module_from_spec(sp);sp.loader.exec_module(shared)
 native_md=shared.md
 def circular_md(raw,images=None):
+ chunks=re.split(r'(\$\$[\s\S]*?\$\$|\$[^$]*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])',raw)
+ for i in range(0,len(chunks),2):chunks[i]=re.sub(r'\b(theta|omega|phi|mu)\b',lambda m:'$'+chr(92)+m[1]+'$',chunks[i])
+ raw=''.join(chunks)
  raw=re.sub(r'(?<!\\)\\\\(?=(?:omega|theta|pi|mu|cos|sin|sqrt|frac|tan|lambda|mathrm|text|leq|geq)\b)',lambda m:'\\',raw)
  return native_md(raw,images)
 shared.md=circular_md
@@ -51,12 +54,12 @@ def lesson(n,old):
  intro=raw[raw.index('\n',raw.index('## Key idea'))+1:source_examples[0].start()].strip()
  def check(name,title,prompt,fields,hint,solution):return dict(kind='check',id=f'fm-circular-v1-l{n:02d}-'+name,title=title,prompt=md(prompt),fields=fields,hint=md(hint),solution=md(solution))
  yt_prompt=re.search(r'\*\*Your Turn\.\*\* ([\s\S]+?)\*\*Answer',raw)[1].strip();yt=check('your-turn-1','Your turn 1',yt_prompt,d['yt'],d['yt_hint'],d['yt_solution']);stop=check('stop','Stop and Think',d['stop_prompt'],d['stop'],'Choose the physical definition or first feasible event.',d['stop_solution']);ind=check('your-turn-2','Your turn 2',d['independent'],d['independent_fields'],d['independent_hint'],d['independent_solution'])
- sections=[dict(id='understand-circular-v1',label='Understand and try',title='Which model and equations do I need?',minutes=12,level='core',requirementStatus='required',previousIds=[s['id']for s in old.get('sections',[])],intro=md(goal),blocks=[dict(kind='text',title='Before you begin',html=md(d['prerequisite'])),dict(kind='key',html=md(intro)),dict(kind='example',index=0),yt]),dict(id='reason-circular-v1',label='Examples and decisions',title='How do I justify the physical conditions?',minutes=15,level='core',requirementStatus='required',intro=md('Choose a direction and predict the first step. Keep exact values until the final calculation.'),blocks=[dict(kind='example',index=i)for i in range(1,len(examples))]+[dict(kind='mechanics',id=f'fm-circular-v1-l{n:02d}-explorer',chapter='circular',exploration=mode),stop,dict(kind='mistake',html=md(d['mistake'])),dict(kind='tip',html=md(d['tip']))]),dict(id='independent-circular-v1',label='Independent practice',title='Can I solve a fresh problem?',minutes=12,level='core',requirementStatus='required',intro=md('Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.'),blocks=[ind])]
+ sections=[dict(id='understand-circular-v1',label='Understand and try',title='Which model and equations do I need?',minutes=12,level='core',requirementStatus='required',previousIds=[s['id']for s in old.get('sections',[])],intro=md(goal),blocks=[dict(kind='text',title='Before you begin',html=md(d['prerequisite']+r' For numerical calculations take $g=10\,\mathrm{m\,s^{-2}}$, unless stated otherwise. Keep $g$ symbolic when requested.')),dict(kind='key',html=md(intro)),dict(kind='example',index=0),yt]),dict(id='reason-circular-v1',label='Examples and decisions',title='How do I justify the physical conditions?',minutes=15,level='core',requirementStatus='required',intro=md('Choose a direction and predict the first step. Keep exact values until the final calculation.'),blocks=[dict(kind='example',index=i)for i in range(1,len(examples))]+[dict(kind='mechanics',id=f'fm-circular-v1-l{n:02d}-explorer',chapter='circular',exploration=mode),stop,dict(kind='mistake',html=md(d['mistake'])),dict(kind='tip',html=md(d['tip']))]),dict(id='independent-circular-v1',label='Independent practice',title='Can I solve a fresh problem?',minutes=12,level='core',requirementStatus='required',intro=md('Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.'),blocks=[ind])]
  optional=set(d.get('optional_examples',[]))
  if optional:
   for section in sections:section['blocks']=[b for b in section['blocks']if not(b['kind']=='example'and b['index']in optional)]
   sections.append(dict(id='optional-circular-v1',label='Optional cross-topic application',title=d.get('optional_title','Further mechanics prerequisites'),minutes=12,level='extension',requirementStatus='optional',intro=md(d.get('optional_intro','Complete the linked prerequisite before attempting this application.')),blocks=[dict(kind='example',index=i)for i in sorted(optional)]+([check('optional-stop','Optional cross-topic reflection',d['optional_stop']['prompt'],d['optional_stop']['fields'],'Use the appropriate impact law, then resume the smooth-stage energy model.',d['optional_stop']['solution'])]if d.get('optional_stop')else[])))
- study=dict(updatedOn='2026-12-08',description=(title+' for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.')[:160],sections=sections,examples=examples,glossary=[dict(term=t,definition=md(v))for t,v in d['glossary']],revision=dict(body=md(d['revision'])+next(iter(images.values())),checks=md(d['revision_check']),examTip=md(d['tip'])),examPractice=dict(starters=[],needs={}),related=[dict(href=r['href'],title=r.get('title',r.get('label','Related lesson')))for r in d.get('related',[])],previousChecks=[b for s in old.get('sections',[])for b in s['blocks']if b['kind']=='check'])
+ study=dict(updatedOn='2026-12-08',description=(title+' for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.')[:160],sections=sections,examples=examples,glossary=[dict(term=t,definition=md(v))for t,v in d['glossary']],revision=dict(body=md(r'Use $g=10\,\mathrm{m\,s^{-2}}$ for numerical work unless stated otherwise. '+d['revision'])+next(iter(images.values())),checks=md(d['revision_check']),examTip=md(d['tip'])),examPractice=dict(starters=[],needs={}),related=[dict(href=r['href'],title=r.get('title',r.get('label','Related lesson')))for r in d.get('related',[])],previousChecks=[b for s in old.get('sections',[])for b in s['blocks']if b['kind']=='check'])
  summary=dict(key=key,id=ident,title=title,summary=goal,objective=goal,before=md(d['prerequisite']),ideas=md(intro),method=md('Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.'),mistakes=[d['mistake'],'Check the positive direction and units.','Check that the assumed constraint remains physically possible.'],examples=[dict(title=e['title'],question=e['question'],solution=''.join(e['solution']),verification=f'fm-circular-v1-l{n:02d}-example-{i+1}')for i,e in enumerate(examples)])
  return study,summary
 
@@ -64,6 +67,9 @@ def build(through):
  base=json.loads((OUT/'circular-v1.json').read_text(encoding='utf8'));old=json.loads((OUT/'circular-study.json').read_text(encoding='utf8'));studies=copy.deepcopy(old);lessons={l['id']:copy.deepcopy(l)for l in base['lessons']};images={}
  for n in range(1,through+1):
   s,l=lesson(n,old.get(MAP[n-1][1],{}));studies[l['id']]=s;lessons[l['id']]=l
+ from circular_owner_supplements import diagnostic,legacy_paths
+ studies[MAP[0][1]]['extraPractice']=diagnostic(shared.md,SOURCE/'circular')
+ legacy=legacy_paths(base,studies,MAP)if through==10 else[]
  source=json.loads((SOURCE/'circular/practice/questions.json').read_text(encoding='utf8'));qs=[question(q,images)for q in source['questions']if q['lesson']<=through]
  normal=lambda s:re.sub(r'\s+',' ',re.sub(r'</?(?:p|div|span|h[1-6]|ol|ul|li|strong|em|figure|figcaption|img|table|thead|tbody|tr|td|th)\b[^>]*>','',s)).lower().strip();seen={normal(q['prompt_html']):q['id']for q in base['questions']};held=[];unique=[]
  for q in qs:
@@ -77,6 +83,19 @@ def build(through):
  for qs1 in families.values():
   core=[q for q in qs1 if q['id']not in optional_ids]
   if core:core[0]['collection']='short'
+ for q in source['questions']:
+  if q['lesson']>through or not q.get('cross_topic'):continue
+  ident=MAP[q['lesson']-1][1];study=studies[ident];href='/courses/maths4u-9231-mechanics/chapters/'+{'3.1':'projectiles','3.4':'hookes-law','3.6':'momentum-and-impacts'}[str(q['cross_topic'])];family=next(x['family_uid']for x in unique if x['id']==q['id']);study['examPractice']['needs'][family]=[href]
+  if not any(r['href']==href for r in study['related']):study['related'].append(dict(href=href,title=('Projectiles — linked method'if href.endswith('projectiles')else'Optional cross-topic prerequisite: '+('Hooke’s law'if href.endswith('hookes-law')else'Momentum'))))
+ if through==10:
+  dump(OUT/'circular-legacy-skill-map-v1.json',legacy)
+  applications=[]
+  for raw in source['questions']:
+   if str(raw.get('cross_topic'))!='3.1':continue
+   q=copy.deepcopy(next(q for q in unique if q['id']==raw['id']));prefix='<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p>';assert q['prompt_html'].startswith(prefix)
+   q['prompt_html']='<p><strong>Circular-motion application · Projectiles (§3.1)</strong>. Review the linked projectile method before this stage.</p>'+q['prompt_html'][len(prefix):];applications.append(q)
+  assert len(applications)==20
+  dump(OUT/'circular-applications-revision-v1.json',dict(version='1.1.1',questions=applications))
  edition=dict(version='1.1.0',preserveAllQuestions=True,preserveRetiredProgress=True,practicePool=True,retiredQuestions=[],lessons=[lessons[r[1]]for r in MAP if r[1]in lessons],questions=unique);dump(OUT/'circular-learning-v1.json',edition);dump(OUT/'circular-study-v1.json',studies);dump(OUT/'circular-owner-verification-v1.json',dict(completedLessons=through,new=len(unique),retained=103,total=103+len(unique),heldDuplicates=held,sourceSha256=hashlib.sha256((SOURCE/'circular/practice/questions.json').read_bytes()).hexdigest()));print(dict(completedLessons=through,new=len(unique),retained=103,total=103+len(unique),duplicates=len(held)))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--through',type=int,required=True);a=p.parse_args();assert 1<=a.through<=10;build(a.through)
