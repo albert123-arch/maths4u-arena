@@ -253,43 +253,35 @@
     {
       "key": "contact",
       "id": "fm_circular_contact",
-      "title": "Slack strings, turning points and loss of contact",
-      "summary": "Decide which event is reached first, with the correct sign for the surface reaction.",
-      "objective": "Locate and justify a first loss-of-constraint event, including cases where a turning point prevents it.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_vertical\">energy and signed radial forces</a>. Distinguish an inner shell, an outer surface and a threaded wire. A vanishing force is an event condition, not permission to continue using circular equations afterwards.</p>",
-      "ideas": "<h3>An ordinary string cannot push</h3><p>While taut, the string force is inward. Use T≥0 along the actual path. On an upper ascent, the first possible slack point satisfies T=0, giving</p>\\[\\begin{gathered}\\frac{y_s}{a}=\\frac K3\\\\v_s^2=g y_s\\end{gathered}\\]<p>The point must lie on the circle, have a real positive speed, and be reached before any turning point or earlier loss event. An algebraic cosine outside [−1,1] describes no point on the circle. A zero tension only at the top in the K=3 limiting case does not imply a finite projectile interval.</p><h3>Speed can vanish before tension does</h3><p>Energy gives a candidate turning height y/a=K/2. If K&lt;0 for an upward string launch from the lower half, this lower-half turning point is reached before the formal T=0 height K/3. At the turn the tension is −Kmg/2&gt;0, so the particle reverses while the string stays taut. If 0&lt;K&lt;3 and the initial state permits ascent, loss occurs on the upper half with positive speed. Boundary cases must be analysed directly.</p><h3>Outside a sphere, the normal points outwards</h3><p>On the exterior, weight acts partly inwards but the surface normal acts outwards. With upward centre height y and the same energy constant K,</p>\\[\\begin{gathered}\\frac{mgy}{a}-N=\\frac{mv^2}{a}\\\\\\frac N{mg}=\\frac{3y}{a}-K\\end{gathered}\\]<p>For a top launch with speed u, K=u²/(ag)+2. Initial contact needs u²≤ag. During descent the normal decreases; at first loss y/a=K/3 and v²=gy. A launch faster than √(ag) is not an initially surface-following motion. A non-top start needs its own initial contact check.</p><h3>Check the full arc, not only the event equation</h3><p>For an inner constraint on ascent, T or N decreases as y increases. For an outer surface on descent, N decreases as y decreases. These monotonic relations help establish the first zero. Verify that all earlier points have a physically admissible force and non-negative speed.</p><h3>After the constraint disappears</h3><p>The particle starts free motion with the same position and tangent velocity. Its acceleration then is gravity alone; it no longer has acceleration v²/a towards the old centre. A string can become taut again or a particle can meet a surface again, so check which free-flight event occurs first.</p>",
-      "method": "<ol><li>Write the valid circular energy and signed radial-force equations.</li><li>Find candidate zero-force and zero-speed events.</li><li>Check geometric domains and the order in which the particle reaches them.</li><li>Confirm positive force on the preceding arc and interpret limiting top states separately.</li><li>At genuine release, retain the tangent velocity and begin a free-flight model.</li></ol>",
+      "title": "Loss of contact and joined circular tracks",
+      "summary": "Write the correct radial equation for outside contact, derive release conditions and find feasible speeds for a compound smooth track.",
+      "objective": "Write the correct radial equation for outside contact, derive release conditions and find feasible speeds for a compound smooth track.",
+      "before": "<p>Recall energy, the surface normal and first-event comparisons. For joined arcs keep a common height datum.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/08-contact.svg\" width=\"428\" height=\"184\" alt=\"Inside and outside contacts use opposite reaction directions.\"><figcaption>Inside and outside contacts use opposite reaction directions.</figcaption></figure><p>For a particle starting on top of a smooth hemisphere of radius \\(a\\) with speed \\(u\\), let \\(\\phi\\) be the angle from the upward vertical. The height above the centre is \\(a\\cos\\phi\\) and the horizontal displacement from the centre line is \\(a\\sin\\phi\\).</p><p>\\[v^2=u^2+2ga(1-\\cos\\phi),\\quad mg\\cos\\phi-R=\\frac{mv^2}{a.}\\]</p><p>Therefore \\(R=mg(3\\cos\\phi-2)-\\frac{mu^2}{a}\\). A positive-duration initial contact needs \\(u^2<ga\\). If \\(u=0\\) exactly at the top, the particle remains at unstable equilibrium unless slightly displaced; use the limit of a small push or displacement. For \\(0<u^2<ga\\), release occurs at</p><p>\\[\\cos\\phi=\\frac{2+\\frac{u^2}{ga}}3,\\qquad v^2=ga\\cos\\phi.\\]</p><p>When \\(u^2=ga\\), the reaction is initially zero and contact is immediately lost in this descending model. For higher speeds the assumed initial constrained motion is not possible.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
       "mistakes": [
-        "A negative calculated tension does not describe a compressive string.",
-        "Do not continue circular equations through a projectile interval.",
-        "For an outer surface, the normal is outward.",
-        "A formal zero-force point can lie beyond a turning point.",
-        "Always verify initial contact before calculating a later loss point."
+        "Do not use the inside-track reaction direction on an outside surface. Do not test only the crest or continue beyond an earlier endpoint.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
       ],
       "examples": [
         {
-          "title": "1 · Slackening before a complete turn",
-          "question": "<p>A particle starts at the bottom of a string circle with speed \\(2\\sqrt{ag}\\). Find the first slack point, its speed squared and the initial tension.</p>",
-          "solution": "\\[\\begin{gathered}K=4-2=2\\\\\\frac{y_s}{a}=\\frac23\\\\v_s^2=\\frac23ag\\\\T_0=5mg\\end{gathered}\\]<p>On ascent, tension decreases from 5mg to zero. The release speed is positive and the height is below the top; the string does not complete the circle.</p>",
-          "verification": "MCIRC-E-L1"
+          "title": "Worked example 8A — inverse release",
+          "question": "<p>A particle projected tangentially from the top of a smooth sphere loses contact at \\(\\cos\\phi=\\frac{4}{5}\\). Find \\(u^2\\) and the release speed.</p>",
+          "solution": "<p>The formula above gives \\(u^2=\\frac{2ga}{5}\\) and \\(v=\\sqrt{\\frac{4ga}{5}}\\). The initial reaction is \\(\\frac{3mg}{5}>0\\). The particle reaches the release point with positive speed.</p>",
+          "verification": "fm-circular-v1-l08-example-1"
         },
         {
-          "title": "2 · An exterior surface has the opposite normal sign",
-          "question": "<p>A particle is projected horizontally from the top of a smooth sphere with speed \\(\\sqrt{\\frac{ag}5}\\). Find the initial normal reaction, loss angle cosine to the upward vertical and speed squared at loss.</p>",
-          "solution": "\\[\\begin{gathered}K=\\frac15+2=\\frac{11}5\\\\N_0=\\left(3-\\frac{11}5\\right)mg=\\frac45mg\\\\\\cos\\theta=\\frac{11}{15}\\\\v_s^2=\\frac{11}{15}ag\\end{gathered}\\]<p>The initial normal is positive. As the particle descends, the exterior reaction falls to its first zero at this angle.</p>",
-          "verification": "MCIRC-E-L2"
+          "title": "Worked example 8B — a valley leading to a crest",
+          "question": "<p>A smooth concave circular arc of radius \\(a\\) leads tangentially to a convex circular arc of the same radius at a point \\(J\\). The crest is above \\(J\\), and the radius to \\(J\\) from the convex centre makes \\(60^\\circ\\) with the upward vertical. The valley segment is below the level of \\(J\\) and has inward normal with upward vertical component throughout. A particle enters the convex arc at speed \\(U\\), moving upwards. Determine the speed range for passing the crest without losing contact.</p>",
+          "solution": "<p>The crest is \\(a(1-\\cos60^\\circ)=\\frac{a}{2}\\) above \\(J\\). To pass over it, \\(v_{\\rm top}^2=U^2-ga>0\\). On the convex arc \\(R=mg\\cos\\phi-\\frac{m[U^2+2ga(\\cos60^\\circ-\\cos\\phi)]}{a}\\). This increases towards the top as \\(\\cos\\phi\\) increases. Hence the most demanding contact condition is at \\(J\\): \\(\\frac{U^2\\leq ga}{2}\\). These requirements are incompatible. <strong>No speed is feasible.</strong> For a shallower joining angle \\(\\beta\\), the general bounds are \\(2ga(1-\\cos\\beta)<U^2\\leq ga\\cos\\beta\\); a feasible interval exists when \\(\\frac{\\cos\\beta>2}{3}\\).</p>",
+          "verification": "fm-circular-v1-l08-example-2"
         },
         {
-          "title": "3 · A turning point blocks a formal slack point",
-          "question": "<p>A particle starts at the bottom of a string circle with speed \\(\\sqrt{\\frac32ag}\\). Does it reach the height predicted by setting the tension to zero?</p>",
-          "solution": "\\[\\begin{gathered}K=\\frac32-2=-\\frac12\\\\\\frac{y_{\\rm turn}}a=\\frac K2=-\\frac14\\\\T_{\\rm turn}=-\\frac K2mg=\\frac14mg\\\\\\frac{y_{T=0}}a=\\frac K3=-\\frac16\\end{gathered}\\]<p>During ascent it reaches −a/4 first, where its speed is zero and the tension is still positive. It turns back; the higher formal zero-tension point is never reached.</p>",
-          "verification": "MCIRC-E-L3"
-        },
-        {
-          "title": "4 · Work backwards from a required loss point",
-          "question": "<p>A particle starts at a lower point with cosine \\(\\frac12\\) to the downward vertical. Choose its upward tangential launch speed u so it first loses tension at cosine \\(\\frac45\\) to the upward vertical. Find \\(u^2\\) and the initial tension.</p>",
-          "solution": "\\[\\begin{gathered}K=3\\left(\\frac45\\right)=\\frac{12}5\\\\\\frac{u^2}{ag}=K+1=\\frac{17}5\\\\\\frac{T_0}{mg}=K+\\frac32=\\frac{39}{10}\\end{gathered}\\]<p>The required release has positive speed. Tension decreases with height from its positive initial value, so this is its first zero; K is below the complete-circle threshold 3.</p>",
-          "verification": "MCIRC-E-L4"
+          "title": "Worked example 8C — the track ends first",
+          "question": "<p>A particle starts on top of an exterior circular arc of radius \\(2\\) m with speed \\(\\sqrt{2}\\) m/s. The arc ends at \\(30^\\circ\\) from the upward vertical. Find the departure speed and decide why it leaves.</p>",
+          "solution": "<p>Here \\(q=\\frac{u^2}{gr}=\\frac{1}{10}\\), so the candidate loss point has \\(\\cos\\phi=\\frac{7}{10}\\). This lies beyond \\(30^\\circ\\), since \\(\\cos30^\\circ=\\frac{\\frac{\\sqrt{3}}{2}>7}{10}\\).</p><p>At the endpoint energy gives \\(v^2=2+40(1-\\frac{\\sqrt{3}}{2})=42-20\\sqrt{3}\\). The reaction divided by weight is \\(\\frac{3\\sqrt{3}}{2}-\\frac{21}{10}>0\\).</p><p>The particle therefore leaves at the geometric endpoint, with speed \\(\\sqrt{42-20\\sqrt{3}}\\) m/s and tangent velocity. Setting reaction to zero would give an unreachable point of the actual track.</p>",
+          "verification": "fm-circular-v1-l08-example-3"
         }
       ]
     },
@@ -7660,6 +7652,1014 @@
         }
       ],
       "verification": "cm9231-written-025"
+    },
+    {
+      "id": "cm9231-mc-057",
+      "family_uid": "fm-circular-l8-mc-outside-hemisphere-release",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "short",
+      "prompt_html": "<p>At the top of a smooth hemisphere on its exterior, what is the inward radial equation?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(mg-R=\\frac{mu^2}{r}\\)</p>",
+      "solution_html": "<p>Weight acts inward and the exterior normal acts outward.</p><p>\\(mg-R=\\frac{mu^2}{r}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(R=mg\\)",
+            "1": "\\(R-mg=\\frac{mu^2}{r}\\)",
+            "2": "\\(mg+R=\\frac{mu^2}{r}\\)",
+            "3": "\\(mg-R=\\frac{mu^2}{r}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(mg-R=\\frac{mu^2}{r}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-057"
+    },
+    {
+      "id": "cm9231-mc-058",
+      "family_uid": "fm-circular-l8-mc-outside-hemisphere-release",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg is projected tangentially from the highest point of a fixed smooth hemisphere of radius \\(\\frac{7}{2}\\) m with speed \\(\\frac{\\sqrt{70}}{2}\\) m/s. Let phi be the angle from the upward vertical. Find the speed at separation. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(v^2=gr\\cos\\phi\\) at separation.</p>",
+      "answer_html": "<p>5.4 m/s</p>",
+      "solution_html": "<p>\\(v^2=\\frac{175}{6}\\).</p><p>5.4 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "5.4 m/s",
+            "1": "2.7 m/s",
+            "2": "29.2 m/s",
+            "3": "10.8 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.4 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-058"
+    },
+    {
+      "id": "cm9231-short-085",
+      "family_uid": "fm-circular-l8-short-outside-hemisphere-release",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg is projected tangentially from the highest point of a fixed smooth hemisphere of radius \\(2\\) m with speed \\(2\\) m/s. Let phi be the angle from the upward vertical. Find the speed at separation.</p>",
+      "hint_html": "<p>Use \\(v^2=gr\\cos\\phi\\) at separation.</p>",
+      "answer_html": "<p>\\(\\frac{2 \\sqrt{33}}{3}\\) m/s</p>",
+      "solution_html": "<p>\\(R_0=mg-\\frac{mu^2}{r}=16\\) N.</p><p>\\(v^2=u^2+2gr(1-\\cos\\phi)\\) and \\(mg\\cos\\phi=\\frac{mv^2}{r}\\). Hence \\(\\cos\\phi=\\frac{(2+k)}{3}=\\frac{11}{15}\\).</p><p>\\(v^2=\\frac{44}{3}\\).</p><p>\\(\\frac{2 \\sqrt{33}}{3}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(33)/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(33)/3",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2 \\sqrt{33}}{3}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-085"
+    },
+    {
+      "id": "cm9231-short-086",
+      "family_uid": "fm-circular-l8-short-outside-hemisphere-release",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg is projected tangentially from the highest point of a fixed smooth hemisphere of radius \\(\\frac{5}{2}\\) m with speed \\(\\frac{\\sqrt{30}}{2}\\) m/s. Let phi be the angle from the upward vertical. Find the normal reaction immediately after projection.</p>",
+      "hint_html": "<p>Resolve inward; reaction points outward.</p>",
+      "answer_html": "<p>\\(21\\) N</p>",
+      "solution_html": "<p>\\(R_0=mg-\\frac{mu^2}{r}=21\\) N.</p><p>\\(21\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(21\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-086"
+    },
+    {
+      "id": "cm9231-short-087",
+      "family_uid": "fm-circular-l8-short-outside-hemisphere-release",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg is projected tangentially from the highest point of a fixed smooth hemisphere of radius \\(3\\) m with speed \\(2 \\sqrt{3}\\) m/s. Let phi be the angle from the upward vertical. Find the angle phi when contact is lost.</p>",
+      "hint_html": "<p>Use energy and \\(R=0\\) in the radial equation.</p>",
+      "answer_html": "<p>36.9 degrees</p>",
+      "solution_html": "<p>\\(R_0=mg-\\frac{mu^2}{r}=24\\) N.</p><p>\\(v^2=u^2+2gr(1-\\cos\\phi)\\) and \\(mg\\cos\\phi=\\frac{mv^2}{r}\\). Hence \\(\\cos\\phi=\\frac{(2+k)}{3}=\\frac{4}{5}\\).</p><p>36.9 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "36.86989764584402",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "36.86989764584402",
+            "precision": "1dp",
+            "unit": "degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 36.9 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-087"
+    },
+    {
+      "id": "cm9231-written-026",
+      "family_uid": "cm9231-written-026",
+      "lesson": "contact",
+      "title": "Outside hemisphere release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg is projected tangentially from the highest point of a fixed smooth hemisphere of radius \\(\\frac{3}{2}\\) m with speed \\(\\frac{\\sqrt{6}}{2}\\) m/s. Let phi be the angle from the upward vertical.</p><ol class=\"exam-parts\"><li><p>Find the normal reaction immediately after projection.</p> <span>[2]</span></li><li><p>Find the angle phi when contact is lost.</p> <span>[3]</span></li><li><p>Find the speed at separation.</p> <span>[2]</span></li><li><p>Show that any initial tangential speed at least \\(\\sqrt{gr}\\) prevents a positive-duration contact phase starting at the top.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-026.svg\" width=\"440\" height=\"240\" alt=\"outside hemisphere release schematic; refer to the written data for dimensions.\"><figcaption>outside hemisphere release schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Resolve inward; reaction points outward. (b) Use energy and \\(R=0\\) in the radial equation. (c) Use \\(v^2=gr\\cos\\phi\\) at separation. (d) Examine the initial reaction and its variation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(9\\) N</p><p><strong>(b)</strong></p><p>45.6 degrees</p><p><strong>(c)</strong></p><p>\\(\\frac{\\sqrt{42}}{2}\\) m/s</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R_0=mg-\\frac{mu^2}{r}=9\\) N.</p><p>\\(9\\) N</p><h3>Part (b)</h3><p>\\(v^2=u^2+2gr(1-\\cos\\phi)\\) and \\(mg\\cos\\phi=\\frac{mv^2}{r}\\). Hence \\(\\cos\\phi=\\frac{(2+k)}{3}=\\frac{7}{10}\\).</p><p>45.6 degrees</p><h3>Part (c)</h3><p>\\(v^2=\\frac{21}{2}\\).</p><p>\\(\\frac{\\sqrt{42}}{2}\\) m/s</p><h3>Part (d)</h3><p>\\(R_0=mg-\\frac{mu^2}{r}\\leq0\\). If equality holds, for any positive angle the continuation \\(R=mg(3\\cos\\phi-2)-\\frac{mu^2}{r}\\) becomes negative. A surface cannot pull, so no positive-duration constrained phase is feasible.</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve inward; reaction points outward.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(9\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and \\(R=0\\) in the radial equation.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 45.6 degrees with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v^2=gr\\cos\\phi\\) at separation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{42}}{2}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Examine the initial reaction and its variation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-026"
+    },
+    {
+      "id": "cm9231-mc-059",
+      "family_uid": "fm-circular-l8-mc-inverse-exterior-release",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "short",
+      "prompt_html": "<p>A particle is given a tiny tangential push from the top of a sphere. In the limiting zero-speed model, what is the cosine of the release angle from upward vertical?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\frac{2}{3}\\)</p>",
+      "solution_html": "<p>Set \\(R=0\\) and use \\(v^2=2gr(1-\\cos\\phi)\\).</p><p>\\(\\frac{2}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{1}{3}\\)",
+            "1": "\\(\\frac{2}{3}\\)",
+            "2": "\\(\\frac{1}{2}\\)",
+            "3": "\\(0\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-059"
+    },
+    {
+      "id": "cm9231-mc-060",
+      "family_uid": "fm-circular-l8-mc-inverse-exterior-release",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg starts tangentially from the top of a fixed smooth sphere of radius \\(4\\) m. It loses contact when the angle phi from the upward vertical satisfies \\(\\cos\\phi=\\frac{87}{100}\\). Find the speed at release. Choose the best rounded value.</p>",
+      "hint_html": "<p>Set \\(R=0\\) in \\(mg\\cos\\phi-R=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p>5.9 m/s</p>",
+      "solution_html": "<p>\\(v^2=gr\\cos\\phi=\\frac{174}{5}\\).</p><p>5.9 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "11.8 m/s",
+            "1": "5.9 m/s",
+            "2": "34.8 m/s",
+            "3": "2.95 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.9 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-060"
+    },
+    {
+      "id": "cm9231-short-088",
+      "family_uid": "fm-circular-l8-short-inverse-exterior-release",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg starts tangentially from the top of a fixed smooth sphere of radius \\(\\frac{5}{2}\\) m. It loses contact when the angle phi from the upward vertical satisfies \\(\\cos\\phi=\\frac{3}{4}\\). Find the speed of projection.</p>",
+      "hint_html": "<p>Combine energy and zero normal force.</p>",
+      "answer_html": "<p>\\(\\frac{5}{2}\\) m/s</p>",
+      "solution_html": "<p>\\(u^2=gr(3\\cos\\phi-2)=\\frac{25}{4}\\); the initial reaction is positive.</p><p>\\(\\frac{5}{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5/2",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5}{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-088"
+    },
+    {
+      "id": "cm9231-short-089",
+      "family_uid": "fm-circular-l8-short-inverse-exterior-release",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg starts tangentially from the top of a fixed smooth sphere of radius \\(3\\) m. It loses contact when the angle phi from the upward vertical satisfies \\(\\cos\\phi=\\frac{79}{100}\\). Find the vertical drop before release.</p>",
+      "hint_html": "<p>Use the radius projected vertically.</p>",
+      "answer_html": "<p>\\(\\frac{63}{100}\\) m</p>",
+      "solution_html": "<p>\\(u^2=gr(3\\cos\\phi-2)=\\frac{111}{10}\\); the initial reaction is positive.</p><p>\\(\\Delta h=r(1-\\cos\\phi)=\\frac{63}{100}\\).</p><p>\\(\\frac{63}{100}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "63/100",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "63/100",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{63}{100}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-089"
+    },
+    {
+      "id": "cm9231-short-090",
+      "family_uid": "fm-circular-l8-short-inverse-exterior-release",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg starts tangentially from the top of a fixed smooth sphere of radius \\(\\frac{7}{2}\\) m. It loses contact when the angle phi from the upward vertical satisfies \\(\\cos\\phi=\\frac{83}{100}\\). Find the speed at release.</p>",
+      "hint_html": "<p>Set \\(R=0\\) in \\(mg\\cos\\phi-R=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{2905}}{10}\\) m/s</p>",
+      "solution_html": "<p>\\(u^2=gr(3\\cos\\phi-2)=\\frac{343}{20}\\); the initial reaction is positive.</p><p>\\(\\Delta h=r(1-\\cos\\phi)=\\frac{119}{200}\\).</p><p>\\(v^2=gr\\cos\\phi=\\frac{581}{20}\\).</p><p>\\(\\frac{\\sqrt{2905}}{10}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(2905)/10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(2905)/10",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{\\sqrt{2905}}{10}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-090"
+    },
+    {
+      "id": "cm9231-written-027",
+      "family_uid": "cm9231-written-027",
+      "lesson": "contact",
+      "title": "Inverse exterior release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg starts tangentially from the top of a fixed smooth sphere of radius \\(2\\) m. It loses contact when the angle phi from the upward vertical satisfies \\(\\cos\\phi=\\frac{71}{100}\\).</p><ol class=\"exam-parts\"><li><p>Find the speed of projection.</p> <span>[3]</span></li><li><p>Find the vertical drop before release.</p> <span>[2]</span></li><li><p>Find the speed at release.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-027.svg\" width=\"440\" height=\"240\" alt=\"inverse exterior release schematic; refer to the written data for dimensions.\"><figcaption>inverse exterior release schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Combine energy and zero normal force. (b) Use the radius projected vertically. (c) Set \\(R=0\\) in \\(mg\\cos\\phi-R=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{\\sqrt{65}}{5}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{29}{50}\\) m</p><p><strong>(c)</strong></p><p>\\(\\frac{\\sqrt{355}}{5}\\) m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u^2=gr(3\\cos\\phi-2)=\\frac{13}{5}\\); the initial reaction is positive.</p><p>\\(\\frac{\\sqrt{65}}{5}\\) m/s</p><h3>Part (b)</h3><p>\\(\\Delta h=r(1-\\cos\\phi)=\\frac{29}{50}\\).</p><p>\\(\\frac{29}{50}\\) m</p><h3>Part (c)</h3><p>\\(v^2=gr\\cos\\phi=\\frac{71}{5}\\).</p><p>\\(\\frac{\\sqrt{355}}{5}\\) m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine energy and zero normal force.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{65}}{5}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the radius projected vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{29}{50}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set \\(R=0\\) in \\(mg\\cos\\phi-R=\\frac{mv^2}{r}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{355}}{5}\\) m/s.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-027"
+    },
+    {
+      "id": "cm9231-mc-061",
+      "family_uid": "fm-circular-l8-mc-finite-arc-endpoint",
+      "lesson": "contact",
+      "title": "Finite arc endpoint",
+      "collection": "short",
+      "prompt_html": "<p>A smooth one-sided circular arc ends while the particle has positive speed and positive reaction. What happens at the endpoint?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>It leaves tangentially if no other constraint acts</p>",
+      "solution_html": "<p>The geometric constraint ends at the endpoint.</p><p>It leaves tangentially if no other constraint acts</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "It continues on the same circle without a surface",
+            "1": "It leaves tangentially if no other constraint acts",
+            "2": "It must stop",
+            "3": "The reaction must first become zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It leaves tangentially if no other constraint acts</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-061"
+    },
+    {
+      "id": "cm9231-mc-062",
+      "family_uid": "fm-circular-l8-mc-finite-arc-endpoint",
+      "lesson": "contact",
+      "title": "Finite arc endpoint",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg is projected from the bottom of a smooth concave circular arc of radius \\(\\frac{7}{2}\\) m at speed \\(3 \\sqrt{35}\\) m/s. The track ends at angle 120 degrees from downward vertical. There is no other constraint. Find the reaction just before the endpoint. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve inward at the endpoint.</p>",
+      "answer_html": "<p>165 N</p>",
+      "solution_html": "<p>\\(R=mg(k-2+3\\cos120^\\circ)=165\\) N.</p><p>165 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "165 N",
+            "1": "82.5 N",
+            "2": "2.72e+04 N",
+            "3": "330 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 165 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-062"
+    },
+    {
+      "id": "cm9231-short-091",
+      "family_uid": "fm-circular-l8-short-finite-arc-endpoint",
+      "lesson": "contact",
+      "title": "Finite arc endpoint",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg is projected from the bottom of a smooth concave circular arc of radius \\(2\\) m at speed \\(2 \\sqrt{30}\\) m/s. The track ends at angle 120 degrees from downward vertical. There is no other constraint. Find the reaction just before the endpoint.</p>",
+      "hint_html": "<p>Resolve inward at the endpoint.</p>",
+      "answer_html": "<p>\\(\\frac{75}{2}\\) N</p>",
+      "solution_html": "<p>\\(v^2=gr(k-2+2\\cos120^\\circ)=60\\).</p><p>\\(R=mg(k-2+3\\cos120^\\circ)=\\frac{75}{2}\\) N.</p><p>\\(\\frac{75}{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "75/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "75/2",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{75}{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-091"
+    },
+    {
+      "id": "cm9231-short-092",
+      "family_uid": "fm-circular-l8-short-finite-arc-endpoint",
+      "lesson": "contact",
+      "title": "Finite arc endpoint",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg is projected from the bottom of a smooth concave circular arc of radius \\(\\frac{5}{2}\\) m at speed \\(5 \\sqrt{7}\\) m/s. The track ends at angle 120 degrees from downward vertical. There is no other constraint. Does the particle leave before reaching the endpoint or at the endpoint?</p>",
+      "hint_html": "<p>Check speed squared and reaction on the whole accessible arc.</p>",
+      "answer_html": "<p>At the endpoint</p>",
+      "solution_html": "<p>\\(v^2=gr(k-2+2\\cos120^\\circ)=100\\).</p><p>\\(R=mg(k-2+3\\cos120^\\circ)=70\\) N.</p><p>Both decrease along the ascending arc and are positive at the endpoint. The constraint ends geometrically, not because \\(R=0\\).</p><p>At the endpoint</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Physical direction or state",
+          "type": "number",
+          "expected": "At the endpoint",
+          "mechanics": {
+            "kind": "classification",
+            "accepted": [
+              "At the endpoint"
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: At the endpoint</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-092"
+    },
+    {
+      "id": "cm9231-written-028",
+      "family_uid": "cm9231-written-028",
+      "lesson": "contact",
+      "title": "Finite arc endpoint",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg is projected from the bottom of a smooth concave circular arc of radius \\(\\frac{3}{2}\\) m at speed \\(5 \\sqrt{3}\\) m/s. The track ends at angle 120 degrees from downward vertical. There is no other constraint.</p><ol class=\"exam-parts\"><li><p>Find the speed at the endpoint.</p> <span>[2]</span></li><li><p>Find the reaction just before the endpoint.</p> <span>[2]</span></li><li><p>Does the particle leave before reaching the endpoint or at the endpoint?</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-028.svg\" width=\"440\" height=\"240\" alt=\"finite arc endpoint schematic; refer to the written data for dimensions.\"><figcaption>finite arc endpoint schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy up to the end of the arc. (b) Resolve inward at the endpoint. (c) Check speed squared and reaction on the whole accessible arc.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\sqrt{30}\\) m/s</p><p><strong>(b)</strong></p><p>\\(15\\) N</p><p><strong>(c)</strong></p><p>At the endpoint</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v^2=gr(k-2+2\\cos120^\\circ)=30\\).</p><p>\\(\\sqrt{30}\\) m/s</p><h3>Part (b)</h3><p>\\(R=mg(k-2+3\\cos120^\\circ)=15\\) N.</p><p>\\(15\\) N</p><h3>Part (c)</h3><p>Both decrease along the ascending arc and are positive at the endpoint. The constraint ends geometrically, not because \\(R=0\\).</p><p>At the endpoint</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy up to the end of the arc.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{30}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve inward at the endpoint.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(15\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Check speed squared and reaction on the whole accessible arc.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain At the endpoint.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-028"
+    },
+    {
+      "id": "cm9231-mc-063",
+      "family_uid": "fm-circular-l8-mc-joined-arcs-speed-range",
+      "lesson": "contact",
+      "title": "Joined arcs speed range",
+      "collection": "short",
+      "prompt_html": "<p>A particle climbs a smooth convex circular arc towards its crest. What happens to its normal reaction during the climb if contact persists?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>It increases</p>",
+      "solution_html": "<p>Its speed decreases while the inward weight component increases; \\(R=mg\\cos\\phi-\\frac{mv^2}{r}\\) grows.</p><p>It increases</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "It decreases necessarily",
+            "1": "It is identically zero",
+            "2": "It increases",
+            "3": "It is always equal to weight"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It increases</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-063"
+    },
+    {
+      "id": "cm9231-mc-064",
+      "family_uid": "fm-circular-l8-mc-joined-arcs-speed-range",
+      "lesson": "contact",
+      "title": "Joined arcs speed range",
+      "collection": "variant",
+      "prompt_html": "<p>A smooth concave circular track joins a convex circular arc of radius 6 m tangentially at J. At J the convex radius makes an angle beta with upward vertical, with \\(\\cos\\beta=\\frac{87}{100}\\). A particle enters the convex arc at speed U moving upwards towards its crest. Find the height gained from J to the crest. Choose the best rounded value.</p>",
+      "hint_html": "<p>Project the radius onto the vertical.</p>",
+      "answer_html": "<p>0.78 m</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\beta)=\\frac{39}{50}\\).</p><p>0.78 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "0.39 m",
+            "1": "0.608 m",
+            "2": "0.78 m",
+            "3": "1.56 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.78 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-064"
+    },
+    {
+      "id": "cm9231-short-093",
+      "family_uid": "fm-circular-l8-short-joined-arcs-speed-range",
+      "lesson": "contact",
+      "title": "Joined arcs speed range",
+      "collection": "short",
+      "prompt_html": "<p>A smooth concave circular track joins a convex circular arc of radius 3 m tangentially at J. At J the convex radius makes an angle beta with upward vertical, with \\(\\cos\\beta=\\frac{39}{50}\\). A particle enters the convex arc at speed U moving upwards towards its crest. Find the reaction per unit mass at J when U is at the upper limit.</p>",
+      "hint_html": "<p>Interpret the limiting upper bound.</p>",
+      "answer_html": "<p>\\(0\\) N/kg</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\beta)=\\frac{33}{50}\\).</p><p>\\(v_{top}^2=z^2-2gr(1-\\cos\\beta)>0\\) gives \\(z^2>\\frac{66}{5}\\). At J, \\(R=mg\\cos\\beta-\\frac{mz^2}{r}\\geq0\\) gives \\(z^2\\leq\\frac{117}{5}\\). The reaction increases as the particle climbs, so checking J is sufficient. Take nonnegative roots.</p><p>At the upper limit \\(U^2=gr\\cos\\beta\\), so \\(\\frac{R}{m}=g\\cos\\beta-\\frac{U^2}{r}=0\\).</p><p>\\(0\\) N/kg</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "0",
+            "precision": "3sf",
+            "unit": "N/kg"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\) N/kg</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-093"
+    },
+    {
+      "id": "cm9231-short-094",
+      "family_uid": "fm-circular-l8-short-joined-arcs-speed-range",
+      "lesson": "contact",
+      "title": "Joined arcs speed range",
+      "collection": "variant",
+      "prompt_html": "<p>A smooth concave circular track joins a convex circular arc of radius 4 m tangentially at J. At J the convex radius makes an angle beta with upward vertical, with \\(\\cos\\beta=\\frac{81}{100}\\). A particle enters the convex arc at speed U moving upwards towards its crest. Find the height gained from J to the crest.</p>",
+      "hint_html": "<p>Project the radius onto the vertical.</p>",
+      "answer_html": "<p>\\(\\frac{19}{25}\\) m</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\beta)=\\frac{19}{25}\\).</p><p>\\(\\frac{19}{25}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "19/25",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "19/25",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{19}{25}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-094"
+    },
+    {
+      "id": "cm9231-written-029",
+      "family_uid": "cm9231-written-029",
+      "lesson": "contact",
+      "title": "Joined arcs speed range",
+      "collection": "exam",
+      "prompt_html": "<p>A smooth concave circular track joins a convex circular arc of radius 2 m tangentially at J. At J the convex radius makes an angle beta with upward vertical, with \\(\\cos\\beta=\\frac{3}{4}\\). A particle enters the convex arc at speed U moving upwards towards its crest.</p><ol class=\"exam-parts\"><li><p>Find the height gained from J to the crest.</p> <span>[2]</span></li><li><p>Find the full interval of entry speeds z for passing the crest without loss of contact. Allow marginal zero reaction at J.</p> <span>[4]</span></li><li><p>Find the reaction per unit mass at J when U is at the upper limit.</p> <span>[1]</span></li><li><p>For a general joining angle beta, show that a nonempty interval exists only if \\(\\frac{\\cos\\beta>2}{3}\\).</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-029.svg\" width=\"440\" height=\"240\" alt=\"joined arcs speed range schematic; refer to the written data for dimensions.\"><figcaption>joined arcs speed range schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Project the radius onto the vertical. (b) Require positive speed at the crest and nonnegative reaction at J. (c) Interpret the limiting upper bound. (d) Compare the strict energy bound with the inclusive contact bound.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{1}{2}\\) m</p><p><strong>(b)</strong></p><p>\\(\\sqrt{10}< v \\leq\\sqrt{15}\\) m/s</p><p><strong>(c)</strong></p><p>\\(0\\) N/kg</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(h=r(1-\\cos\\beta)=\\frac{1}{2}\\).</p><p>\\(\\frac{1}{2}\\) m</p><h3>Part (b)</h3><p>\\(v_{top}^2=z^2-2gr(1-\\cos\\beta)>0\\) gives \\(z^2>10\\). At J, \\(R=mg\\cos\\beta-\\frac{mz^2}{r}\\geq0\\) gives \\(z^2\\leq15\\). The reaction increases as the particle climbs, so checking J is sufficient. Take nonnegative roots.</p><p>\\(\\sqrt{10}< v \\leq\\sqrt{15}\\) m/s</p><h3>Part (c)</h3><p>At the upper limit \\(U^2=gr\\cos\\beta\\), so \\(\\frac{R}{m}=g\\cos\\beta-\\frac{U^2}{r}=0\\).</p><p>\\(0\\) N/kg</p><h3>Part (d)</h3><p>\\(2gr(1-\\cos\\beta)<U^2\\leq gr\\cos\\beta\\) requires \\(2(1-\\cos\\beta)<\\cos\\beta\\). Rearrange to get \\(\\frac{\\cos\\beta>2}{3}\\). At equality the two bounds coincide but the lower one is strict.</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Project the radius onto the vertical.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{2}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Require positive speed at the crest and nonnegative reaction at J.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A2",
+              "marks": 2,
+              "description_html": "<p>Obtain \\(\\sqrt{10}< z \\leq\\sqrt{15}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(0\\) N/kg.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the strict energy bound with the inclusive contact bound.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-029"
     }
   ]
 }

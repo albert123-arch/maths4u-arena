@@ -1220,27 +1220,33 @@
     ]
   },
   "fm_circular_contact": {
-    "updatedOn": "2026-11-21",
-    "description": "Compare the first zero-speed, zero-tension and zero-reaction events on a circular path.",
+    "updatedOn": "2026-12-08",
+    "description": "Loss of contact and joined circular tracks for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
     "sections": [
       {
-        "id": "find-first-slackening",
-        "title": "What condition shows a string has slackened?",
-        "label": "Set tension to zero",
-        "intro": "<p>The energy equation predicts speed along the assumed circle. Use the radial equation to find where the string is first unable to keep pulling.</p>",
-        "minutes": 5,
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "find-first-slackening",
+          "check-turning-first",
+          "outside-contact-equation",
+          "compare-constraint-boundaries",
+          "check-the-top-contact-limit"
+        ],
+        "intro": "<p>Write the correct radial equation for outside contact, derive release conditions and find feasible speeds for a compound smooth track.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall energy, the surface normal and first-event comparisons. For joined arcs keep a common height datum.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Set tension to zero and check that the calculated speed is positive at that point.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/circular/leave-at-tangent.svg",
-              "alt": "A circular arc reaches P where the ball departs on a tangent, followed by a curve under gravity.",
-              "caption": "<p>At release velocity is tangent. Subsequent motion is no longer circular.</p>",
-              "width": 480,
-              "height": 260
-            }
+            "html": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/08-contact.svg\" width=\"428\" height=\"184\" alt=\"Inside and outside contacts use opposite reaction directions.\"><figcaption>Inside and outside contacts use opposite reaction directions.</figcaption></figure><p>For a particle starting on top of a smooth hemisphere of radius \\(a\\) with speed \\(u\\), let \\(\\phi\\) be the angle from the upward vertical. The height above the centre is \\(a\\cos\\phi\\) and the horizontal displacement from the centre line is \\(a\\sin\\phi\\).</p><p>\\[v^2=u^2+2ga(1-\\cos\\phi),\\quad mg\\cos\\phi-R=\\frac{mv^2}{a.}\\]</p><p>Therefore \\(R=mg(3\\cos\\phi-2)-\\frac{mu^2}{a}\\). A positive-duration initial contact needs \\(u^2<ga\\). If \\(u=0\\) exactly at the top, the particle remains at unstable equilibrium unless slightly displaced; use the limit of a small push or displacement. For \\(0<u^2<ga\\), release occurs at</p><p>\\[\\cos\\phi=\\frac{2+\\frac{u^2}{ga}}3,\\qquad v^2=ga\\cos\\phi.\\]</p><p>When \\(u^2=ga\\), the reaction is initially zero and contact is immediately lost in this descending model. For higher speeds the assumed initial constrained motion is not possible.</p>"
           },
           {
             "kind": "example",
@@ -1248,414 +1254,327 @@
           },
           {
             "kind": "check",
-            "id": "contact-find-first-slackening-check",
-            "title": "Locate the first slackening point",
-            "prompt": "<p>A ball starts at the bottom of a vertical circle on a light string of length \\(\\frac{5}{2}\\) metres at speed \\(5 \\sqrt{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of its angle from the downward vertical and exact speed when tension first vanishes. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l08-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>For \\(\\cos\\beta=\\frac{4}{5}\\) in the joined-track example, find the feasible interval for \\(\\frac{U^2}{ga}\\).</p>",
             "fields": [
               {
-                "key": "cosine",
-                "label": "Cosine at slackening",
-                "type": "number",
-                "expected": "-1/3"
-              },
-              {
-                "key": "speed",
-                "label": "Exact release speed",
-                "type": "number",
-                "expected": "5*sqrt(3)/3"
+                "key": "q",
+                "label": "Interval for U²/(ga)",
+                "type": "set",
+                "expected": "(2/5,4/5]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "2/5",
+                    "unit": "",
+                    "precision": "exact"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "4/5",
+                    "unit": "",
+                    "precision": "exact"
+                  },
+                  "lowerInclusive": false,
+                  "upperInclusive": true,
+                  "variable": "q"
+                }
               }
             ],
-            "hint": "<p>A string goes slack at zero tension, which need not be zero speed.</p>",
-            "solution": "<p>Use \\(v^2=u^2-2gr(1-\\cos\\theta)\\) and \\(T=m\\left(\\frac{v^2}{r}+g\\cos\\theta\\right)\\).</p><p>Tension decreases as the angle increases from the bottom along the ascent. Setting it to zero gives cosine \\(- \\frac{1}{3}\\).</p><p>The speed there is \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\), positive, so the point is reached before a turning point.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>A zero-speed condition is not the same as slackening.</p>"
+            "hint": "<p>Keep the energy bound strict for passing, and the entry-contact bound inclusive.</p>",
+            "solution": "<p>With \\(\\cos\\beta=\\frac{4}{5}\\), energy requires \\(q=\\frac{U^2}{ga}>2(1-\\frac{4}{5})=\\frac{2}{5}\\). Entry contact requires \\(\\frac{q\\leq4}{5}\\). Thus \\(q\\in(\\frac{2}{5},\\frac{4}{5}]\\). Equality at the lower bound approaches the unstable crest without passing it; at the upper bound entry reaction is zero but then grows.</p>"
           }
         ]
       },
       {
-        "id": "check-turning-first",
-        "title": "Can a particle turn while the string still pulls?",
-        "label": "Test the turning point",
-        "intro": "<p>When the launch is too slow, the particle can come momentarily to rest below the horizontal radius. The inward string tension still balances the outward component of weight.</p>",
-        "minutes": 5,
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Evaluate the tension at the zero-speed candidate and ensure it was non-negative all the way.</p>"
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "contact-check-turning-first-check",
-            "title": "Show a turning point precedes loss of tension",
-            "prompt": "<p>A particle of mass \\(3\\) kilograms starts up a vertical circle from the bottom on a light string of length \\(\\frac{5}{2}\\) metres, with speed \\(\\frac{5 \\sqrt{3}}{2}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the downward vertical when it first stops, and the tension then. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "cosine",
-                "label": "Cosine of the turning angle",
-                "type": "number",
-                "expected": "5/8"
-              },
-              {
-                "key": "tension",
-                "label": "Turning-point tension",
-                "type": "number",
-                "expected": "75/4"
-              }
-            ],
-            "hint": "<p>Compare the zero-speed candidate with the tension sign throughout the preceding arc.</p>",
-            "solution": "<p>Find the candidate turning point by setting \\(v=0\\) in the height energy equation.</p><p>The cosine there is \\(\\frac{5}{8}\\), positive, so tension remains non-negative on the way there.</p><p>At the turning point the tension is \\(\\frac{75}{4}\\,\\mathrm N\\). It does not lose the string constraint first.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not assume the calculated zero-tension equation is reached.</p>"
-          }
-        ]
-      },
-      {
-        "id": "outside-contact-equation",
-        "title": "How does the contact equation change on the outside?",
-        "label": "Set the outward reaction sign",
-        "intro": "<p>On the outside of a smooth sphere, the normal pushes away from its centre. The inward component of gravity can be larger than the required radial acceleration.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Measure \\(\\theta\\) from the upward vertical and write \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l08-explorer",
+            "chapter": "circular",
+            "exploration": "contact"
+          },
+          {
             "kind": "check",
-            "id": "contact-outside-contact-equation-check",
-            "title": "Find first loss of exterior contact",
-            "prompt": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(\\frac{5}{2}\\) metres, with horizontal speed \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l08-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>On an ascending convex arc leading to a crest, is the crest necessarily the point where contact is hardest to maintain?</p>",
             "fields": [
               {
-                "key": "cosine",
-                "label": "Cosine from upward vertical",
-                "type": "number",
-                "expected": "7/9"
-              },
-              {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "5*sqrt(7)/3"
+                "key": "contact",
+                "label": "Contact on the ascending arc",
+                "type": "choice",
+                "options": {
+                  "A": "Yes: highest always means smallest reaction.",
+                  "B": "No: speed falls and the inward weight component grows; check the entry."
+                },
+                "expected": "B"
               }
             ],
-            "hint": "<p>The external surface pushes outwards, so reaction enters the inward equation negatively.</p>",
-            "solution": "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p><p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p><p>The cosine is \\(\\frac{7}{9}\\) and exact speed is \\(\\frac{5 \\sqrt{7}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>On the stated convex climb, \\(\\frac{R}{mg}=3\\cos\\phi-q-2\\cos\\beta\\) increases as \\(\\phi\\) decreases. Entry is the minimum-reaction point. Energy still requires positive speed at the crest to pass it.</p>"
           },
           {
             "kind": "mistake",
-            "html": "<p>Do not use the inward reaction sign from an inside loop.</p>"
+            "html": "<p>Do not use the inside-track reaction direction on an outside surface. Do not test only the crest or continue beyond an earlier endpoint.</p>"
           },
           {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "contact-outside-contact-equation-follow-up",
-            "title": "Find first loss of exterior contact",
-            "prompt": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(\\frac{7}{2}\\) metres, with horizontal speed \\(\\frac{\\sqrt{210}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "cosine",
-                "label": "Cosine from upward vertical",
-                "type": "number",
-                "expected": "8/9"
-              },
-              {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "2*sqrt(70)/3"
-              }
-            ],
-            "hint": "<p>The external surface pushes outwards, so reaction enters the inward equation negatively.</p>",
-            "solution": "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p><p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p><p>The cosine is \\(\\frac{8}{9}\\) and exact speed is \\(\\frac{2 \\sqrt{70}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "kind": "tip",
+            "html": "<p>Write the actual angle interval, compare all candidate events and state whether each bound is strict.</p>"
           }
         ]
       },
       {
-        "id": "compare-constraint-boundaries",
-        "title": "Which event occurs from different launch speeds?",
-        "label": "Classify the first boundary",
-        "intro": "<p>Use squares of speeds and compare the zero-speed and zero-tension candidates in the order the particle could reach them.</p>",
-        "minutes": 5,
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>For a string with bottom speed \\(u\\), compare \\(u^2\\) with \\(2gr\\) and \\(5gr\\).</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "contact-compare-constraint-boundaries-check",
-            "title": "Compare the zero-speed and zero-tension boundaries",
-            "prompt": "<p>A ball on a light string of length \\(3\\) metres has bottom speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Decide whether it first turns with positive tension, reaches a zero-speed zero-tension boundary, loses tension at positive speed, or can complete the circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l08-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>On a descending exterior sphere, contact is lost when \\(\\cos\\phi=\\frac{3}{4}\\). Find \\(\\frac{u^2}{ga}\\), the initial reaction divided by weight and the release speed squared divided by \\(ga\\). For a separate joined track with \\(\\cos\\beta=\\frac{3}{5}\\), can any entry speed pass the crest while maintaining contact?</p>",
             "fields": [
               {
-                "key": "event",
-                "label": "Outcome",
-                "type": "choice",
-                "expected": "slack",
-                "options": {
-                  "turn": "Turns with tension",
-                  "both": "Zero speed and tension together",
-                  "slack": "Loses tension at positive speed",
-                  "complete": "Can complete the circle"
-                }
-              }
-            ],
-            "hint": "<p>A zero-tension root from algebra is usable only if speed is still real at that point.</p>",
-            "solution": "<p>The dimensionless ratio \\(\\frac{u^2}{gr}\\) is \\(3\\).</p><p>Compare this ratio with \\(2\\), the simultaneous horizontal boundary, and \\(5\\), the limiting complete-circle condition.</p><p>The string reaches zero tension before the speed vanishes. The first event is loss of tension at positive speed. The relevant boundary radius has cosine \\(- \\frac{1}{3}\\) from the downward vertical.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The threshold \\(2gr\\) gives zero speed and tension together, not a positive-speed release.</p>"
-          }
-        ]
-      },
-      {
-        "id": "check-the-top-contact-limit",
-        "title": "Is positive speed sufficient for continued contact?",
-        "label": "Test the force and speed together",
-        "intro": "<p>A hypothetical point may have real energy-predicted speed while a required contact force has the wrong sense.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Check the physical force restriction as well as a real speed at every candidate boundary.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "contact-check-the-top-contact-limit-check",
-            "title": "Check whether the circle is possible",
-            "prompt": "<p>A ball on a light string of length \\(3\\,\\mathrm m\\) is moving upwards at \\(8\\,\\mathrm{m\\,s^{-1}}\\) when it is at the same height as the centre of its vertical circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Give the squared speed predicted at the top by energy conservation. Can the ball go over the top with the string taut?</p>",
-            "fields": [
-              {
-                "key": "top",
-                "label": "Predicted squared speed at top",
+                "key": "q",
+                "label": "Initial u²/(ga)",
                 "type": "number",
-                "expected": "4"
+                "expected": "1/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1/4",
+                  "unit": "",
+                  "precision": "exact"
+                }
               },
               {
-                "key": "circle",
-                "label": "Full circle",
-                "type": "choice",
-                "expected": "no",
-                "options": {
-                  "yes": "Yes",
-                  "no": "No"
-                }
-              }
-            ],
-            "hint": "<p>The ball still has one radius to climb. Compare the resulting squared speed with the minimum at the top.</p>",
-            "solution": "<p>The rise from the level of the centre to the top is \\(3\\,\\mathrm m\\), so \\(v_{\\rm top}^2=8^2-2(10)(3)=4\\).</p><p>The top requires \\(v^2\\ge gr=30\\) to supply an inward force without negative tension. The answer is no. The ball loses the string constraint before the top.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>A string cannot pull outwards to maintain the circle.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "contact-check-the-top-contact-limit-follow-up",
-            "title": "Check whether the circle is possible",
-            "prompt": "<p>A ball on a light string of length \\(\\frac92\\,\\mathrm m\\) starts a vertical circle at the bottom with speed \\(15\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Give the squared speed at the top predicted by energy. Does the ball complete the circle at the limiting speed?</p>",
-            "fields": [
-              {
-                "key": "top",
-                "label": "Predicted squared speed at top",
+                "key": "reaction",
+                "label": "Initial reaction divided by weight",
                 "type": "number",
-                "expected": "45"
+                "expected": "3/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "3/4",
+                  "unit": "",
+                  "precision": "exact"
+                }
               },
               {
-                "key": "circle",
-                "label": "Full circle",
-                "type": "choice",
-                "expected": "yes",
-                "options": {
-                  "yes": "Yes",
-                  "no": "No"
+                "key": "v2",
+                "label": "Release speed squared divided by ga",
+                "type": "number",
+                "expected": "3/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "3/4",
+                  "unit": "",
+                  "precision": "exact"
+                }
+              },
+              {
+                "key": "feasible",
+                "label": "Feasibility of the separate joined track",
+                "type": "number",
+                "expected": "No feasible speed",
+                "mechanics": {
+                  "kind": "classification",
+                  "accepted": [
+                    "No feasible speed",
+                    "none",
+                    "no speed",
+                    "no"
+                  ]
                 }
               }
             ],
-            "hint": "<p>At the limiting speed, the tension at the top is zero. The string has remained taut up to that point.</p>",
-            "solution": "<p>The rise is \\(9\\,\\mathrm m\\), giving \\(v_{\\rm top}^2=15^2-2(10)(9)=45\\). At the top, \\(gr=45\\) as well.</p><p>The answer is yes in the ideal model. The tension reaches zero at the top and is positive away from the top. There is no segment of slack motion.</p>"
+            "hint": "<p>Recover the initial squared speed from the release cosine. For the separate track compare the strict energy lower bound with the contact upper bound.</p>",
+            "solution": "<p>Exterior release gives \\(q=3(\\frac{3}{4})-2=\\frac{1}{4}\\). Initially \\(\\frac{R}{mg}=1-q=\\frac{3}{4}\\), while release speed satisfies \\(\\frac{v^2}{ga}=\\cos\\phi=\\frac{3}{4}\\). For the separate joined track, \\(q>2(1-\\frac{3}{5})=\\frac{4}{5}\\) and \\(\\frac{q\\leq3}{5}\\) are incompatible; no speed is feasible.</p>"
           }
         ]
       }
     ],
     "examples": [
       {
-        "title": "Locate the first slackening point",
-        "question": "<p>A ball starts at the bottom of a vertical circle on a light string of length \\(2\\) metres at speed \\(5 \\sqrt{2}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of its angle from the downward vertical and exact speed when tension first vanishes. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 8A — inverse release",
+        "question": "<p>A particle projected tangentially from the top of a smooth sphere loses contact at \\(\\cos\\phi=\\frac{4}{5}\\). Find \\(u^2\\) and the release speed.</p>",
         "solution": [
-          "<p>Use \\(v^2=u^2-2gr(1-\\cos\\theta)\\) and \\(T=m\\left(\\frac{v^2}{r}+g\\cos\\theta\\right)\\).</p>",
-          "<p>Tension decreases as the angle increases from the bottom along the ascent. Setting it to zero gives cosine \\(- \\frac{1}{6}\\).</p>",
-          "<p>The speed there is \\(\\frac{\\sqrt{30}}{3}\\,\\mathrm{m\\,s^{-1}}\\), positive, so the point is reached before a turning point.</p>"
+          "<p>The formula above gives \\(u^2=\\frac{2ga}{5}\\) and \\(v=\\sqrt{\\frac{4ga}{5}}\\). The initial reaction is \\(\\frac{3mg}{5}>0\\). The particle reaches the release point with positive speed.</p>"
         ]
       },
       {
-        "title": "Show a turning point precedes loss of tension",
-        "question": "<p>A particle of mass \\(2\\) kilograms starts up a vertical circle from the bottom on a light string of length \\(2\\) metres, with speed \\(\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the downward vertical when it first stops, and the tension then. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 8B — a valley leading to a crest",
+        "question": "<p>A smooth concave circular arc of radius \\(a\\) leads tangentially to a convex circular arc of the same radius at a point \\(J\\). The crest is above \\(J\\), and the radius to \\(J\\) from the convex centre makes \\(60^\\circ\\) with the upward vertical. The valley segment is below the level of \\(J\\) and has inward normal with upward vertical component throughout. A particle enters the convex arc at speed \\(U\\), moving upwards. Determine the speed range for passing the crest without losing contact.</p>",
         "solution": [
-          "<p>Find the candidate turning point by setting \\(v=0\\) in the height energy equation.</p>",
-          "<p>The cosine there is \\(\\frac{3}{4}\\), positive, so tension remains non-negative on the way there.</p>",
-          "<p>At the turning point the tension is \\(15\\,\\mathrm N\\). It does not lose the string constraint first.</p>"
+          "<p>The crest is \\(a(1-\\cos60^\\circ)=\\frac{a}{2}\\) above \\(J\\). To pass over it, \\(v_{\\rm top}^2=U^2-ga>0\\). On the convex arc \\(R=mg\\cos\\phi-\\frac{m[U^2+2ga(\\cos60^\\circ-\\cos\\phi)]}{a}\\). This increases towards the top as \\(\\cos\\phi\\) increases. Hence the most demanding contact condition is at \\(J\\): \\(\\frac{U^2\\leq ga}{2}\\). These requirements are incompatible. <strong>No speed is feasible.</strong> For a shallower joining angle \\(\\beta\\), the general bounds are \\(2ga(1-\\cos\\beta)<U^2\\leq ga\\cos\\beta\\); a feasible interval exists when \\(\\frac{\\cos\\beta>2}{3}\\).</p>"
         ]
       },
       {
-        "title": "Find first loss of exterior contact",
-        "question": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(2\\) metres, with horizontal speed \\(\\frac{\\sqrt{30}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 8C — the track ends first",
+        "question": "<p>A particle starts on top of an exterior circular arc of radius \\(2\\) m with speed \\(\\sqrt{2}\\) m/s. The arc ends at \\(30^\\circ\\) from the upward vertical. Find the departure speed and decide why it leaves.</p>",
         "solution": [
-          "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p>",
-          "<p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p>",
-          "<p>The cosine is \\(\\frac{13}{18}\\) and exact speed is \\(\\frac{\\sqrt{130}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-        ]
-      },
-      {
-        "title": "Find first loss of exterior contact",
-        "question": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(3\\) metres, with horizontal speed \\(\\sqrt{15}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p>",
-          "<p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p>",
-          "<p>The cosine is \\(\\frac{5}{6}\\) and exact speed is \\(5\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-        ]
-      },
-      {
-        "title": "Compare the zero-speed and zero-tension boundaries",
-        "question": "<p>A ball on a light string of length \\(\\frac{5}{2}\\) metres has bottom speed \\(\\frac{5 \\sqrt{6}}{2}\\,\\mathrm{m\\,s^{-1}}\\). Decide whether it first turns with positive tension, reaches a zero-speed zero-tension boundary, loses tension at positive speed, or can complete the circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>The dimensionless ratio \\(\\frac{u^2}{gr}\\) is \\(\\frac{3}{2}\\).</p>",
-          "<p>Compare this ratio with \\(2\\), the simultaneous horizontal boundary, and \\(5\\), the limiting complete-circle condition.</p>",
-          "<p>The turning cosine is positive, and the tension there is still positive. The first event is a turn. The relevant boundary radius has cosine \\(\\frac{1}{4}\\) from the downward vertical.</p>"
-        ]
-      },
-      {
-        "title": "Check whether the circle is possible",
-        "question": "<p>A ball on a taut light string of length \\(\\frac{4}{3}\\) metres starts at the lowest point at speed \\(2 \\sqrt{15}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p>",
-          "<p>The top's energy-only prediction is \\(v_{\\rm top}^2=\\frac{20}{3}\\). Contact at the top needs at least \\(\\frac{40}{3}\\).</p>",
-          "<p>The answer is no. The ball would need an outward string force by the top, so it cannot remain constrained throughout.</p>"
-        ]
-      },
-      {
-        "title": "Check whether the circle is possible",
-        "question": "<p>A ball on a taut light string of length \\(2\\) metres starts at the lowest point at speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p>",
-          "<p>The top's energy-only prediction is \\(v_{\\rm top}^2=10\\). Contact at the top needs at least \\(20\\).</p>",
-          "<p>The answer is no. The ball would need an outward string force by the top, so it cannot remain constrained throughout.</p>"
+          "<p>Here \\(q=\\frac{u^2}{gr}=\\frac{1}{10}\\), so the candidate loss point has \\(\\cos\\phi=\\frac{7}{10}\\). This lies beyond \\(30^\\circ\\), since \\(\\cos30^\\circ=\\frac{\\frac{\\sqrt{3}}{2}>7}{10}\\).</p>",
+          "<p>At the endpoint energy gives \\(v^2=2+40(1-\\frac{\\sqrt{3}}{2})=42-20\\sqrt{3}\\). The reaction divided by weight is \\(\\frac{3\\sqrt{3}}{2}-\\frac{21}{10}>0\\).</p>",
+          "<p>The particle therefore leaves at the geometric endpoint, with speed \\(\\sqrt{42-20\\sqrt{3}}\\) m/s and tangent velocity. Setting reaction to zero would give an unreachable point of the actual track.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "glossary": [
+      {
+        "term": "Exterior reaction",
+        "definition": "<p>Normal force away from the centre of a convex circular surface.</p>"
+      },
+      {
+        "term": "Initial contact",
+        "definition": "<p>The assumed constrained start must require a nonnegative normal reaction.</p>"
+      },
+      {
+        "term": "Geometric endpoint",
+        "definition": "<p>A physical end of the track, which may be reached before a zero reaction.</p>"
+      },
+      {
+        "term": "Joined arcs",
+        "definition": "<p>Adjacent concave and convex sections share a tangent but have different normal directions.</p>"
+      },
+      {
+        "term": "Passing the crest",
+        "definition": "<p>A positive speed at the crest is needed to pass the unstable equilibrium in finite time.</p>"
+      },
+      {
+        "term": "Marginal entry",
+        "definition": "<p>Zero reaction at entry can be admissible if reaction becomes positive immediately afterwards.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Exterior descent: \\(v^2=u^2+2ga(1-\\cos\\phi)\\) and \\(mg\\cos\\phi-R=\\frac{mv^2}{a}\\). For \\(0<u^2<ga\\), loss has \\(\\cos\\phi=\\frac{(2+\\frac{u^2}{ga})}{3}\\). Check the track endpoint first. For the stated joined arcs, \\(\\frac{2(1-\\cos\\beta)<U^2}{ga}\\leq\\cos\\beta\\), feasible only if \\(\\frac{\\cos\\beta>2}{3}\\). Exact top rest is not a moving descent.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/08-contact.svg\" width=\"428\" height=\"184\" alt=\"Inside and outside contacts use opposite reaction directions.\"><figcaption>Inside and outside contacts use opposite reaction directions.</figcaption></figure>",
+      "checks": "<p>For \\(\\cos\\beta=\\frac{4}{5}\\), check \\((\\frac{2}{5},\\frac{4}{5}]\\). For exterior loss at \\(\\cos\\phi=\\frac{4}{5}\\), check \\(\\frac{u^2}{ga}=\\frac{2}{5}\\).</p>",
+      "examTip": "<p>Write the actual angle interval, compare all candidate events and state whether each bound is strict.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [],
+    "previousChecks": [
       {
         "kind": "check",
-        "id": "contact-find-first-slackening-extra",
+        "id": "contact-find-first-slackening-check",
         "title": "Locate the first slackening point",
-        "prompt": "<p>A ball starts at the bottom of a vertical circle on a light string of length \\(3\\) metres at speed \\(\\sqrt{105}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of its angle from the downward vertical and exact speed when tension first vanishes. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball starts at the bottom of a vertical circle on a light string of length \\(\\frac{5}{2}\\) metres at speed \\(5 \\sqrt{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of its angle from the downward vertical and exact speed when tension first vanishes. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "cosine",
             "label": "Cosine at slackening",
             "type": "number",
-            "expected": "-1/2"
+            "expected": "-1/3"
           },
           {
             "key": "speed",
             "label": "Exact release speed",
             "type": "number",
-            "expected": "sqrt(15)"
+            "expected": "5*sqrt(3)/3"
           }
         ],
         "hint": "<p>A string goes slack at zero tension, which need not be zero speed.</p>",
-        "solution": "<p>Use \\(v^2=u^2-2gr(1-\\cos\\theta)\\) and \\(T=m\\left(\\frac{v^2}{r}+g\\cos\\theta\\right)\\).</p><p>Tension decreases as the angle increases from the bottom along the ascent. Setting it to zero gives cosine \\(- \\frac{1}{2}\\).</p><p>The speed there is \\(\\sqrt{15}\\,\\mathrm{m\\,s^{-1}}\\), positive, so the point is reached before a turning point.</p>"
+        "solution": "<p>Use \\(v^2=u^2-2gr(1-\\cos\\theta)\\) and \\(T=m\\left(\\frac{v^2}{r}+g\\cos\\theta\\right)\\).</p><p>Tension decreases as the angle increases from the bottom along the ascent. Setting it to zero gives cosine \\(- \\frac{1}{3}\\).</p><p>The speed there is \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\), positive, so the point is reached before a turning point.</p>"
       },
       {
         "kind": "check",
-        "id": "contact-check-turning-first-extra",
+        "id": "contact-check-turning-first-check",
         "title": "Show a turning point precedes loss of tension",
-        "prompt": "<p>A particle of mass \\(4\\) kilograms starts up a vertical circle from the bottom on a light string of length \\(3\\) metres, with speed \\(\\sqrt{30}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the downward vertical when it first stops, and the tension then. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A particle of mass \\(3\\) kilograms starts up a vertical circle from the bottom on a light string of length \\(\\frac{5}{2}\\) metres, with speed \\(\\frac{5 \\sqrt{3}}{2}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the downward vertical when it first stops, and the tension then. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "cosine",
             "label": "Cosine of the turning angle",
             "type": "number",
-            "expected": "1/2"
+            "expected": "5/8"
           },
           {
             "key": "tension",
             "label": "Turning-point tension",
             "type": "number",
-            "expected": "20"
+            "expected": "75/4"
           }
         ],
         "hint": "<p>Compare the zero-speed candidate with the tension sign throughout the preceding arc.</p>",
-        "solution": "<p>Find the candidate turning point by setting \\(v=0\\) in the height energy equation.</p><p>The cosine there is \\(\\frac{1}{2}\\), positive, so tension remains non-negative on the way there.</p><p>At the turning point the tension is \\(20\\,\\mathrm N\\). It does not lose the string constraint first.</p>"
+        "solution": "<p>Find the candidate turning point by setting \\(v=0\\) in the height energy equation.</p><p>The cosine there is \\(\\frac{5}{8}\\), positive, so tension remains non-negative on the way there.</p><p>At the turning point the tension is \\(\\frac{75}{4}\\,\\mathrm N\\). It does not lose the string constraint first.</p>"
       },
       {
         "kind": "check",
-        "id": "contact-outside-contact-equation-extra",
+        "id": "contact-outside-contact-equation-check",
         "title": "Find first loss of exterior contact",
-        "prompt": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(4\\) metres, with horizontal speed \\(\\frac{10 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(\\frac{5}{2}\\) metres, with horizontal speed \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "cosine",
             "label": "Cosine from upward vertical",
             "type": "number",
-            "expected": "17/18"
+            "expected": "7/9"
           },
           {
             "key": "speed",
             "label": "Exact speed",
             "type": "number",
-            "expected": "2*sqrt(85)/3"
+            "expected": "5*sqrt(7)/3"
           }
         ],
         "hint": "<p>The external surface pushes outwards, so reaction enters the inward equation negatively.</p>",
-        "solution": "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p><p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p><p>The cosine is \\(\\frac{17}{18}\\) and exact speed is \\(\\frac{2 \\sqrt{85}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        "solution": "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p><p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p><p>The cosine is \\(\\frac{7}{9}\\) and exact speed is \\(\\frac{5 \\sqrt{7}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "contact-compare-constraint-boundaries-extra",
+        "id": "contact-outside-contact-equation-follow-up",
+        "title": "Find first loss of exterior contact",
+        "prompt": "<p>A ball starts at the top of the outside of a fixed smooth sphere of radius \\(\\frac{7}{2}\\) metres, with horizontal speed \\(\\frac{\\sqrt{210}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the cosine of the angle from the upward vertical when it loses contact, and its exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "fields": [
+          {
+            "key": "cosine",
+            "label": "Cosine from upward vertical",
+            "type": "number",
+            "expected": "8/9"
+          },
+          {
+            "key": "speed",
+            "label": "Exact speed",
+            "type": "number",
+            "expected": "2*sqrt(70)/3"
+          }
+        ],
+        "hint": "<p>The external surface pushes outwards, so reaction enters the inward equation negatively.</p>",
+        "solution": "<p>Here inward is towards the centre. The radial equation is \\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\).</p><p>Energy gives \\(v^2=u^2+2gr(1-\\cos\\theta)\\). At loss of contact set \\(N=0\\).</p><p>The cosine is \\(\\frac{8}{9}\\) and exact speed is \\(\\frac{2 \\sqrt{70}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contact-compare-constraint-boundaries-check",
         "title": "Compare the zero-speed and zero-tension boundaries",
-        "prompt": "<p>A ball on a light string of length \\(\\frac{7}{2}\\) metres has bottom speed \\(\\frac{\\sqrt{770}}{2}\\,\\mathrm{m\\,s^{-1}}\\). Decide whether it first turns with positive tension, reaches a zero-speed zero-tension boundary, loses tension at positive speed, or can complete the circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball on a light string of length \\(3\\) metres has bottom speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Decide whether it first turns with positive tension, reaches a zero-speed zero-tension boundary, loses tension at positive speed, or can complete the circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "event",
             "label": "Outcome",
             "type": "choice",
-            "expected": "complete",
+            "expected": "slack",
             "options": {
               "turn": "Turns with tension",
               "both": "Zero speed and tension together",
@@ -1665,19 +1584,45 @@
           }
         ],
         "hint": "<p>A zero-tension root from algebra is usable only if speed is still real at that point.</p>",
-        "solution": "<p>The dimensionless ratio \\(\\frac{u^2}{gr}\\) is \\(\\frac{11}{2}\\).</p><p>Compare this ratio with \\(2\\), the simultaneous horizontal boundary, and \\(5\\), the limiting complete-circle condition.</p><p>The top can be reached with non-negative tension, so the ball can complete a full circle. The relevant boundary radius has cosine \\(-1\\) from the downward vertical.</p>"
+        "solution": "<p>The dimensionless ratio \\(\\frac{u^2}{gr}\\) is \\(3\\).</p><p>Compare this ratio with \\(2\\), the simultaneous horizontal boundary, and \\(5\\), the limiting complete-circle condition.</p><p>The string reaches zero tension before the speed vanishes. The first event is loss of tension at positive speed. The relevant boundary radius has cosine \\(- \\frac{1}{3}\\) from the downward vertical.</p>"
       },
       {
         "kind": "check",
-        "id": "contact-check-the-top-contact-limit-extra",
+        "id": "contact-check-the-top-contact-limit-check",
         "title": "Check whether the circle is possible",
-        "prompt": "<p>A ball on a light string moves in a vertical circle of radius \\(4\\,\\mathrm m\\). Its speed is \\(10\\,\\mathrm{m\\,s^{-1}}\\) as it moves upwards through the point where the radius makes \\(60^\\circ\\) with the upward vertical. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Give the squared speed at the top predicted by energy. Is it enough to go over the top with the string taut?</p>",
+        "prompt": "<p>A ball on a light string of length \\(3\\,\\mathrm m\\) is moving upwards at \\(8\\,\\mathrm{m\\,s^{-1}}\\) when it is at the same height as the centre of its vertical circle. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Give the squared speed predicted at the top by energy conservation. Can the ball go over the top with the string taut?</p>",
         "fields": [
           {
             "key": "top",
             "label": "Predicted squared speed at top",
             "type": "number",
-            "expected": "60"
+            "expected": "4"
+          },
+          {
+            "key": "circle",
+            "label": "Full circle",
+            "type": "choice",
+            "expected": "no",
+            "options": {
+              "yes": "Yes",
+              "no": "No"
+            }
+          }
+        ],
+        "hint": "<p>The ball still has one radius to climb. Compare the resulting squared speed with the minimum at the top.</p>",
+        "solution": "<p>The rise from the level of the centre to the top is \\(3\\,\\mathrm m\\), so \\(v_{\\rm top}^2=8^2-2(10)(3)=4\\).</p><p>The top requires \\(v^2\\ge gr=30\\) to supply an inward force without negative tension. The answer is no. The ball loses the string constraint before the top.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contact-check-the-top-contact-limit-follow-up",
+        "title": "Check whether the circle is possible",
+        "prompt": "<p>A ball on a light string of length \\(\\frac92\\,\\mathrm m\\) starts a vertical circle at the bottom with speed \\(15\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Give the squared speed at the top predicted by energy. Does the ball complete the circle at the limiting speed?</p>",
+        "fields": [
+          {
+            "key": "top",
+            "label": "Predicted squared speed at top",
+            "type": "number",
+            "expected": "45"
           },
           {
             "key": "circle",
@@ -1690,37 +1635,8 @@
             }
           }
         ],
-        "hint": "<p>Use the vertical component of the radius at the given point to find the rise to the top.</p>",
-        "solution": "<p>The height above the centre is \\(4\\cos60^\\circ=2\\,\\mathrm m\\), so the remaining rise is \\(2\\,\\mathrm m\\).</p><p>Energy gives \\(v_{\\rm top}^2=10^2-2(10)(2)=60\\). Since \\(60>gr=40\\), the answer is yes. The tension is positive at the top and remains positive elsewhere.</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Slack",
-        "definition": "<p>A string unable to constrain separation because it is no longer taut.</p>"
-      },
-      {
-        "term": "One-sided contact",
-        "definition": "<p>A contact that pushes in only its physical normal direction.</p>"
-      },
-      {
-        "term": "First boundary",
-        "definition": "<p>The earliest reachable time or position where the current model changes.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">String release</th><td>Use \\(T=0\\) and check \\(v>0\\).</td></tr><tr><th scope=\"row\">Turning point</th><td>Use \\(v=0\\) and check the constraint force.</td></tr><tr><th scope=\"row\">Outside sphere</th><td>\\(mg\\cos\\theta-N=\\frac{mv^2}{r}\\) from the upward vertical.</td></tr><tr><th scope=\"row\">Simultaneous limit</th><td>From the bottom with \\(u^2=2gr\\), speed and tension both vanish at the horizontal.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>Is an energy prediction \\(v^2=0\\) sufficient proof that a taut particle reaches that point?</p><p><strong>Check</strong> No. Verify that tension was non-negative at earlier positions.</p>",
-      "checks": "<ul><li>A zero-speed condition is not the same as slackening.</li><li>Do not assume the calculated zero-tension equation is reached.</li></ul>",
-      "examTip": "<p>Reject a later candidate if the assumed model has already ended.</p>"
-    },
-    "related": [
-      {
-        "title": "Vertical circles: energy and signed radial forces",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_vertical"
-      },
-      {
-        "title": "Release, impacts and changes of centre",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_stages"
+        "hint": "<p>At the limiting speed, the tension at the top is zero. The string has remained taut up to that point.</p>",
+        "solution": "<p>The rise is \\(9\\,\\mathrm m\\), giving \\(v_{\\rm top}^2=15^2-2(10)(9)=45\\). At the top, \\(gr=45\\) as well.</p><p>The answer is yes in the ideal model. The tension reaches zero at the top and is positive away from the top. There is no segment of slack motion.</p>"
       }
     ]
   },
