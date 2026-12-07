@@ -137,6 +137,13 @@ def verify_teaching(chapter,n):
   for x in [3-S.sqrt(3),3+S.sqrt(3)]:assert 0<x<6 and S.simplify(3/abs(3-x)-S.sqrt(3))==0
   assert S.Rational(1,1)/S.Rational(6,4)==S.Rational(2,3)
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
+ if (chapter,n)==('equilibrium',7):
+  assert S.Rational(100*S.Rational(5,2)*S.Rational(3,5)+200*2*S.Rational(3,5),4)==S.Rational(195,2)
+  assert S.Rational(195,2)/300==S.Rational(13,40) and S.Rational(480-150,120)==S.Rational(11,4)
+  assert (40-30,40+30)==(10,70) and (20-15,20+15)==(5,35)
+  assert S.simplify(S.cot(S.pi/3)/2-S.sqrt(3)/6)==0
+  for v in [0,10]:assert 50-v<=S.Rational(1,2)*(100-v) and abs(v)<=S.Rational(1,4)*(50-v)
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=8)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -291,3 +298,9 @@ TEACHING['equilibrium',6]=dict(stop=[choice('decision','Does G move relative to 
 $$\Delta x=x_G-x_A,\qquad \Delta y=y_G-y_A.$$
 In stable free suspension, $AG$ becomes vertical with $G$ below $A$. For the acute angle to a body-fixed vertical line, $\tan\theta=|\Delta x/\Delta y|$. The angle to the perpendicular edge is complementary.
 For the L-shaped lamina, $G=(11/5,11/5)$ and $A=(0,6)$ cm give $\tan\theta=11/19$, so the original left edge is $30.1^\circ$ from vertical. If $A=G$, gravity does not select an orientation.''',revision_check=r'A cone of height $6r$ suspended from its base rim has axial offset $3r/2$ and radial offset $r$. Its axis is $33.7^\circ$ to vertical, not its complement.',yt_solutions=[r'The rectangle centre is $(2,3)$ cm; the upper-left pivot is $(0,6)$. Offsets are 2 cm horizontally and 3 cm downwards. Since $AG$ is vertical after rotation, the original left edge makes $\tan^{-1}(2/3)=33.7^\circ$ with vertical.',r'The cone centre lies $h/4=3r/2$ from its base along the axis. The pivot is one radius from that axis. The angle between the axis and $AG$ satisfies $\tan\theta=r/(3r/2)=2/3$, giving $33.7^\circ$.'])
+
+TEACHING['equilibrium',7]=dict(stop=[choice('decision','Can a stationary body on a rough surface have zero friction?','Yes: when no tangential force is required.','No: friction always equals its limiting value.')],yt=[[numeric('mu','Minimum coefficient of friction','sqrt(3)/6','', '3sf')],[dict(key='range',label='Complete range of P in newtons',type='set',expected='[5,35]',mechanics=dict(kind='interval',lower=scalar('5','N','exact'),upper=scalar('35','N','exact'),lowerInclusive=True,upperInclusive=True,variable='P'))]],glossary=[('Required friction','The tangential force determined by static force and moment balance.'),('Limiting friction','The maximum magnitude mu R, reached only at impending slip.'),('Signed friction','A negative result means the assumed direction reverses.'),('Feasible interval','Parameter values satisfying every force, contact and friction constraint.'),('Smooth contact','A contact supplying only its normal reaction.')],explorer='ladder',prerequisite='Resolve forces and choose perpendicular moment arms. Use absolute-value inequalities. The two-rough-contact example is an optional single-body application, not a separate law or a two-body model.',revision=r'''## Find required friction before applying its bound
+$$|F|\leq\mu R,\qquad R\geq0.$$
+For a length-$L$ ladder at $\theta$ against a smooth wall with load $P$ at distance $s$ from the foot:
+$$R=W+P,\quad N=(W/2+Ps/L)\cot\theta,\quad F=N.$$
+Use $\mu_{\min}=N/R$. For opposing base-level horizontal forces, friction may reverse. A 100 N block, left force 40 N and $\mu=0.3$ gives $F=40-P$ and $10\leq P\leq70$ N. Do not assume both rough contacts are limiting.''',revision_check='For the 5 m ladder, W=100 N, P=200 N at 2 m and sin(theta)=4/5, obtain N=97.5 N, R=300 N and minimum coefficient 0.325.',yt_solutions=[r'With no load, moments about the foot give $NL\sin60^\circ=W(L/2)\cos60^\circ$. Therefore $F=N=(W/2)\cot60^\circ$ and $R=W$. The minimum coefficient is $N/R=\sqrt3/6$.',r'Take friction positive rightwards. Then $R=60$ N and $F=20-P$. The limit is $|20-P|\leq0.25(60)=15$. Hence $5\leq P\leq35$ N, including both limiting endpoints.'])

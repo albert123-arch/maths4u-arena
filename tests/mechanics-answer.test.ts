@@ -32,3 +32,5 @@ test("mechanics descriptors are strict, opt-in, and public descriptors contain n
  const m=mechanicsAnswerSchema.parse(scalar("1/3"));assert(!JSON.stringify(mechanicsInput(m)).includes("expected"));assert(checkExact({key:"value",label:"Value",type:"number",expected:"1/3",mechanics:m},"0.333"));assert(!checkExact({key:"value",label:"Value",type:"number",expected:"1/3"},"0.333"));
  assert(!mechanicsAnswerSchema.safeParse({...m,parameters:{x:1}}).success);
 });
+
+test("physical parameter intervals accept named uppercase variables, units and strict endpoint distinctions",()=>{const s={kind:"interval" as const,lower:{kind:"scalar" as const,expected:"5",precision:"exact" as const,unit:"N"},upper:{kind:"scalar" as const,expected:"35",precision:"exact" as const,unit:"N"},variable:"P",lowerInclusive:true,upperInclusive:true};assert(check(s,"5 ≤ P ≤ 35 N"));assert(check(s,"[5,35] N"));assert(!check(s,"5 < P ≤ 35"));assert(!check(s,"[5,35] m"));});

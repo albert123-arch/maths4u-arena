@@ -1353,369 +1353,384 @@
     ]
   },
   "fm_equilibrium_contacts": {
-    "updatedOn": "2026-11-21",
-    "description": "Balance forces and moments for rough contacts and determine which of sliding or toppling first limits equilibrium.",
+    "updatedOn": "2026-12-08",
+    "description": "Contact forces and limiting friction with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
-        "id": "ladder-floor-and-wall",
-        "title": "Which directions do the contact forces have?",
-        "label": "Draw both contacts",
-        "intro": "<p>A smooth vertical wall can only press horizontally. A rough horizontal floor can press normally and exert horizontal friction.</p>",
-        "minutes": 5,
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "ladder-floor-and-wall",
+          "add-a-load",
+          "position-the-normal-resultant",
+          "push-to-slide-or-tip",
+          "incline-sliding-or-toppling"
+        ],
+        "intro": "<p>Determine actual friction and its direction, find minimum friction coefficients, obtain feasible load ranges and handle simple two-contact equilibrium.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Resolve forces and choose perpendicular moment arms. Use absolute-value inequalities. The two-rough-contact example is an optional single-body application, not a separate law or a two-body model.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Use the foot as the moment centre to remove the floor reaction and friction.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/equilibrium/ladder-contact.svg",
-              "alt": "A ladder leans from A on a floor to B on a smooth wall. The wall's force acts horizontally.",
-              "caption": "<p>The smooth wall reaction is perpendicular to the wall. Taking moments about A eliminates both components of floor contact.</p>",
-              "width": 480,
-              "height": 260
-            }
+            "html": "<p>A rough contact has normal reaction \\(R\\geq0\\) and tangential friction \\(F\\). In a chosen signed tangential direction,</p><p>\\[|F|\\leq\\mu R.\\]</p><p>Only when sliding is impending at that contact does \\(|F|=\\mu R\\). Friction opposes impending relative slip, not necessarily the direction of an applied force. If a solution has negative \\(F\\), the actual force points opposite the assumed positive direction. At a smooth surface \\(F=0\\). A contact must not require a negative normal force.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/07-friction.svg\" width=\"264\" height=\"294\" alt=\"Ladder equilibrium: force directions and lever arms.\"><figcaption>Ladder equilibrium: force directions and lever arms.</figcaption></figure>"
           },
           {
             "kind": "example",
             "index": 0
           },
           {
-            "kind": "check",
-            "id": "contacts-ladder-floor-and-wall-check",
-            "title": "Balance a ladder against a smooth wall",
-            "prompt": "<p>A uniform ladder of weight \\(60\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(\\frac{3}{2}\\). Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
-            "fields": [
-              {
-                "key": "wall",
-                "label": "Wall reaction in newtons",
-                "type": "number",
-                "expected": "20"
-              },
-              {
-                "key": "mu",
-                "label": "Least coefficient",
-                "type": "number",
-                "expected": "1/3"
-              }
-            ],
-            "hint": "<p>At the smooth wall the reaction is horizontal. Moments about the foot remove the two floor forces.</p>",
-            "solution": "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p><p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=30\\).</p><p>Horizontal balance gives friction magnitude \\(20\\,\\mathrm N\\), and the vertical floor reaction is \\(60\\,\\mathrm N\\). The wall reaction is \\(20\\,\\mathrm N\\) and the least coefficient is \\(\\frac{1}{3}\\).</p>"
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l07-explorer",
+            "chapter": "equilibrium",
+            "exploration": "ladder"
           },
           {
-            "kind": "mistake",
-            "html": "<p>Do not add friction at a smooth wall.</p>"
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l07-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A uniform ladder with no additional load makes \\(60^\\circ\\) with horizontal ground and rests against a smooth vertical wall. Find the minimum floor friction coefficient.</p>",
+            "fields": [
+              {
+                "key": "mu",
+                "label": "Minimum coefficient of friction",
+                "type": "number",
+                "expected": "sqrt(3)/6",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(3)/6",
+                  "precision": "3sf",
+                  "unit": ""
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>With no load, moments about the foot give \\(NL\\sin60^\\circ=W(\\frac{L}{2})\\cos60^\\circ\\). Therefore \\(F=N=(\\frac{W}{2})\\cot60^\\circ\\) and \\(R=W\\). The minimum coefficient is \\(\\frac{N}{R}=\\frac{\\sqrt{3}}{6}\\).</p>"
           }
         ]
       },
       {
-        "id": "add-a-load",
-        "title": "How does an off-centre load change the required friction?",
-        "label": "Use the actual moment arms",
-        "intro": "<p>A load applied higher on the ladder contributes a longer horizontal moment arm about the foot.</p>",
-        "minutes": 5,
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Add its moment to the ladder weight's moment before working out the floor friction.</p>"
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "contacts-add-a-load-check",
-            "title": "Balance a ladder against a smooth wall",
-            "prompt": "<p>A uniform ladder of weight \\(60\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(\\frac{3}{2}\\). A load of \\(28\\,\\mathrm N\\) is placed two thirds of the way up it. Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
-            "fields": [
-              {
-                "key": "wall",
-                "label": "Wall reaction in newtons",
-                "type": "number",
-                "expected": "292/9"
-              },
-              {
-                "key": "mu",
-                "label": "Least coefficient",
-                "type": "number",
-                "expected": "73/198"
-              }
-            ],
-            "hint": "<p>At the smooth wall the reaction is horizontal. Moments about the foot remove the two floor forces.</p>",
-            "solution": "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p><p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=\\frac{146}{3}\\).</p><p>Horizontal balance gives friction magnitude \\(\\frac{292}{9}\\,\\mathrm N\\), and the vertical floor reaction is \\(88\\,\\mathrm N\\). The wall reaction is \\(\\frac{292}{9}\\,\\mathrm N\\) and the least coefficient is \\(\\frac{73}{198}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not assume every downward force acts at the ladder midpoint.</p>"
-          }
-        ]
-      },
-      {
-        "id": "position-the-normal-resultant",
-        "title": "Why can the normal reaction move along a base?",
-        "label": "Find the contact line",
-        "intro": "<p>A distributed normal contact can be replaced by one resultant. The resultant's line shifts as the applied moment changes.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Use force balance for its magnitude and moment balance to locate it.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
-            "kind": "check",
-            "id": "contacts-position-the-normal-resultant-check",
-            "title": "Find where the resultant contact acts",
-            "prompt": "<p>A uniform crate of weight \\(57\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(19\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
-            "fields": [
-              {
-                "key": "friction",
-                "label": "Friction force",
-                "type": "number",
-                "expected": "19"
-              },
-              {
-                "key": "shift",
-                "label": "Shift of contact line",
-                "type": "number",
-                "expected": "2/3"
-              }
-            ],
-            "hint": "<p>Friction fixes translation. The shift of the normal line supplies the balancing moment.</p>",
-            "solution": "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p><p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p><p>The friction is \\(19\\,\\mathrm N\\) and the normal force acts \\(\\frac{2}{3}\\,\\mathrm m\\) forwards of the base centre.</p>"
-          },
-          {
             "kind": "mistake",
-            "html": "<p>A balanced force sum alone does not prove that contact can balance the moment.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
+            "html": "<p>Using the total weight as the normal reaction when there are also vertical tension or applied-force components.</p>"
           },
           {
             "kind": "check",
-            "id": "contacts-position-the-normal-resultant-follow-up",
-            "title": "Find where the resultant contact acts",
-            "prompt": "<p>A uniform crate of weight \\(71\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(\\frac{355}{9}\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
+            "id": "fm-equilibrium-v1-l07-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Can a stationary object have zero friction on a rough surface?</p>",
             "fields": [
               {
-                "key": "friction",
-                "label": "Friction force",
-                "type": "number",
-                "expected": "355/9"
-              },
-              {
-                "key": "shift",
-                "label": "Shift of contact line",
-                "type": "number",
-                "expected": "10/9"
+                "key": "decision",
+                "label": "Can a stationary body on a rough surface have zero friction?",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "Yes: when no tangential force is required.",
+                  "1": "No: friction always equals its limiting value."
+                }
               }
             ],
-            "hint": "<p>Friction fixes translation. The shift of the normal line supplies the balancing moment.</p>",
-            "solution": "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p><p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p><p>The friction is \\(\\frac{355}{9}\\,\\mathrm N\\) and the normal force acts \\(\\frac{10}{9}\\,\\mathrm m\\) forwards of the base centre.</p>"
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>yes, whenever no tangential force is required for balance.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Resolve, take moments, then apply the friction inequality. Only use limiting equalities where the wording warrants them.</p>"
           }
         ]
       },
       {
-        "id": "push-to-slide-or-tip",
-        "title": "Which limit applies under a horizontal push?",
-        "label": "Compare competing thresholds",
-        "intro": "<p>A crate can slide or tip as the horizontal push increases. Compute the threshold for each event separately.</p>",
-        "minutes": 5,
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Compare the friction limit \\(\\mu R\\) with the applied push that balances the weight moment about the forward edge.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "contacts-push-to-slide-or-tip-check",
-            "title": "Compare sliding and toppling under a horizontal push",
-            "prompt": "<p>A uniform crate of weight \\(60\\,\\mathrm N\\) has half-width \\(3\\) metres. A horizontal push is applied at height \\(6\\) metres. The coefficient of friction is \\(\\frac{3}{5}\\). Which event would occur first as the push increases, and what is its threshold?</p>",
+            "id": "fm-equilibrium-v1-l07-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A 60 N block on rough horizontal ground has opposing base-level horizontal forces 20 N left and \\(P\\) right; \\(\\mu=0.25\\). Find the range of \\(P\\).</p>",
             "fields": [
               {
-                "key": "event",
-                "label": "First event",
-                "type": "choice",
-                "expected": "topple",
-                "options": {
-                  "slide": "Sliding",
-                  "topple": "Toppling"
+                "key": "range",
+                "label": "Complete range of P in newtons",
+                "type": "set",
+                "expected": "[5,35]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "5",
+                    "precision": "exact",
+                    "unit": "N"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "35",
+                    "precision": "exact",
+                    "unit": "N"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "P"
                 }
-              },
-              {
-                "key": "force",
-                "label": "Threshold force",
-                "type": "number",
-                "expected": "30"
               }
             ],
-            "hint": "<p>Test both possibilities. Moments determine the tipping threshold, while horizontal force balance determines the sliding threshold.</p>",
-            "solution": "<p>At the sliding threshold the horizontal force reaches \\(\\mu W=36\\).</p><p>At the tipping threshold, take moments about the forward edge. Balance push times application height against weight times half-width, giving \\(30\\,\\mathrm N\\).</p><p>The lower threshold occurs first: toppling at \\(30\\,\\mathrm N\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The smaller threshold is reached first.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Take friction positive rightwards. Then \\(R=60\\) N and \\(F=20-P\\). The limit is \\(|20-P|\\leq0.25(60)=15\\). Hence \\(5\\leq P\\leq35\\) N, including both limiting endpoints.</p>"
           }
         ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Required friction",
+        "definition": "<p>The tangential force determined by static force and moment balance.</p>"
       },
       {
-        "id": "incline-sliding-or-toppling",
-        "title": "Which limit applies on a tilting plane?",
-        "label": "Compare limiting angles",
-        "intro": "<p>The friction threshold is governed by the ratio of tangential to normal force. Toppling is governed by where the vertical weight line meets the base.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Compare the tangents of both possible acute limiting angles. Tangent increases over this interval.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "contacts-incline-sliding-or-toppling-check",
-            "title": "Check a tilting block against its base",
-            "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(8\\) metres, and perpendicular to the plane it measures \\(16\\) metres. The coefficient of friction is \\(\\frac{1}{3}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
-            "fields": [
-              {
-                "key": "event",
-                "label": "First event",
-                "type": "choice",
-                "expected": "slide",
-                "options": {
-                  "slide": "Sliding",
-                  "topple": "Toppling"
-                }
-              },
-              {
-                "key": "tan",
-                "label": "Tangent of limiting inclination",
-                "type": "number",
-                "expected": "1/3"
-              }
-            ],
-            "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
-            "solution": "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p><p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{1}{2}\\).</p><p>Compare these thresholds for increasing angle. Sliding occurs first, at tangent \\(\\frac{1}{3}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not compute only the tipping angle and assume the body reaches it.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "contacts-incline-sliding-or-toppling-follow-up",
-            "title": "Check a tilting block against its base",
-            "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(12\\) metres, and perpendicular to the plane it measures \\(20\\) metres. The coefficient of friction is \\(\\frac{1}{3}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
-            "fields": [
-              {
-                "key": "event",
-                "label": "First event",
-                "type": "choice",
-                "expected": "slide",
-                "options": {
-                  "slide": "Sliding",
-                  "topple": "Toppling"
-                }
-              },
-              {
-                "key": "tan",
-                "label": "Tangent of limiting inclination",
-                "type": "number",
-                "expected": "1/3"
-              }
-            ],
-            "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
-            "solution": "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p><p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{3}{5}\\).</p><p>Compare these thresholds for increasing angle. Sliding occurs first, at tangent \\(\\frac{1}{3}\\).</p>"
-          }
-        ]
+        "term": "Limiting friction",
+        "definition": "<p>The maximum magnitude mu R, reached only at impending slip.</p>"
+      },
+      {
+        "term": "Signed friction",
+        "definition": "<p>A negative result means the assumed direction reverses.</p>"
+      },
+      {
+        "term": "Feasible interval",
+        "definition": "<p>Parameter values satisfying every force, contact and friction constraint.</p>"
+      },
+      {
+        "term": "Smooth contact",
+        "definition": "<p>A contact supplying only its normal reaction.</p>"
       }
     ],
     "examples": [
       {
-        "title": "Balance a ladder against a smooth wall",
-        "question": "<p>A uniform ladder of weight \\(54\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(1\\). Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
+        "title": "Worked example 1 — smooth-wall ladder with a load",
+        "question": "<p>A uniform 5 m ladder weighs 100 N and rests on a rough horizontal floor against a smooth vertical wall. Its angle to the horizontal has cosine \\(\\frac{3}{5}\\) and sine \\(\\frac{4}{5}\\). A 200 N load is 2 m along the ladder from the foot. Find the least coefficient of friction at the floor.</p>",
         "solution": [
-          "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p>",
-          "<p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=27\\).</p>",
-          "<p>Horizontal balance gives friction magnitude \\(27\\,\\mathrm N\\), and the vertical floor reaction is \\(54\\,\\mathrm N\\). The wall reaction is \\(27\\,\\mathrm N\\) and the least coefficient is \\(\\frac{1}{2}\\).</p>"
+          "<p>Let \\(S\\) be the horizontal wall reaction and \\(R,F\\) the floor normal and friction magnitudes. Resolve: \\(R=300\\) N, \\(F=S\\). Taking moments about the foot, using the wall height 4 m and horizontal weight offsets,</p>",
+          "<p>\\[4S=100(2.5)(\\frac{3}{5})+200(2)(\\frac{3}{5})=390.\\]</p>",
+          "<p>So \\(S=97.5\\) N, \\(\\frac{\\mu\\geq97.5}{300}=0.325\\). The minimum coefficient is \\(0.325\\); no statement that the ladder is already sliding is justified.</p>",
+          "<p>If \\(\\mu=0.4\\) and the load is at distance \\(s\\) instead, then \\(S=\\frac{(150+120s)}{4}\\). Require \\(S\\leq120\\) and \\(0\\leq s\\leq5\\), giving \\(0\\leq s\\leq2.75\\) m.</p>"
         ]
       },
       {
-        "title": "Balance a ladder against a smooth wall",
-        "question": "<p>A uniform ladder of weight \\(54\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(1\\). A load of \\(24\\,\\mathrm N\\) is placed two thirds of the way up it. Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
+        "title": "Worked example 2 — friction can reverse",
+        "question": "<p>A block of weight 100 N rests on a rough horizontal surface, \\(\\mu=0.3\\). A horizontal 40 N force acts left, and a variable horizontal force \\(P\\geq0\\) acts right. Both forces act at the level of the base, so no extra overturning moment arises. Take rightwards as positive. Then \\(R=100\\), \\(F=40-P\\) and</p>",
         "solution": [
-          "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p>",
-          "<p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=43\\).</p>",
-          "<p>Horizontal balance gives friction magnitude \\(43\\,\\mathrm N\\), and the vertical floor reaction is \\(78\\,\\mathrm N\\). The wall reaction is \\(43\\,\\mathrm N\\) and the least coefficient is \\(\\frac{43}{78}\\).</p>"
+          "<p>\\[|40-P|\\leq30\\quad\\Longrightarrow\\quad10\\leq P\\leq70\\text{ N}.\\]</p>",
+          "<p>At \\(P=10\\), friction is 30 N rightwards; at \\(P=70\\) it is 30 N leftwards; at \\(P=40\\) it is zero. An equation \\(F=\\mu R\\) throughout would miss the entire interval.</p>"
         ]
       },
       {
-        "title": "Find where the resultant contact acts",
-        "question": "<p>A uniform crate of weight \\(50\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(\\frac{100}{9}\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
+        "title": "Optional single-body two-contact application — Worked example 3 — two rough contacts (exam application)",
+        "question": "<p>A uniform ladder weighs 100 N, rests at \\(45^\\circ\\) to the horizontal against a vertical wall to the right. The floor and wall coefficients are \\(0.5\\) and \\(0.25\\). Let \\(S\\) be signed upward wall friction and \\(N\\) the wall normal. The floor reaction has components \\(R,F\\).</p>",
         "solution": [
-          "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p>",
-          "<p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p>",
-          "<p>The friction is \\(\\frac{100}{9}\\,\\mathrm N\\) and the normal force acts \\(\\frac{4}{9}\\,\\mathrm m\\) forwards of the base centre.</p>"
-        ]
-      },
-      {
-        "title": "Find where the resultant contact acts",
-        "question": "<p>A uniform crate of weight \\(64\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(\\frac{256}{9}\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
-        "solution": [
-          "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p>",
-          "<p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p>",
-          "<p>The friction is \\(\\frac{256}{9}\\,\\mathrm N\\) and the normal force acts \\(\\frac{8}{9}\\,\\mathrm m\\) forwards of the base centre.</p>"
-        ]
-      },
-      {
-        "title": "Compare sliding and toppling under a horizontal push",
-        "question": "<p>A uniform crate of weight \\(50\\,\\mathrm N\\) has half-width \\(2\\) metres. A horizontal push is applied at height \\(5\\) metres. The coefficient of friction is \\(\\frac{3}{5}\\). Which event would occur first as the push increases, and what is its threshold?</p>",
-        "solution": [
-          "<p>At the sliding threshold the horizontal force reaches \\(\\mu W=30\\).</p>",
-          "<p>At the tipping threshold, take moments about the forward edge. Balance push times application height against weight times half-width, giving \\(20\\,\\mathrm N\\).</p>",
-          "<p>The lower threshold occurs first: toppling at \\(20\\,\\mathrm N\\).</p>"
-        ]
-      },
-      {
-        "title": "Check a tilting block against its base",
-        "question": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(6\\) metres, and perpendicular to the plane it measures \\(14\\) metres. The coefficient of friction is \\(\\frac{3}{4}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
-        "solution": [
-          "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p>",
-          "<p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{3}{7}\\).</p>",
-          "<p>Compare these thresholds for increasing angle. Toppling occurs first, at tangent \\(\\frac{3}{7}\\).</p>"
-        ]
-      },
-      {
-        "title": "Check a tilting block against its base",
-        "question": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(10\\) metres, and perpendicular to the plane it measures \\(18\\) metres. The coefficient of friction is \\(\\frac{3}{4}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
-        "solution": [
-          "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p>",
-          "<p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{5}{9}\\).</p>",
-          "<p>Compare these thresholds for increasing angle. Toppling occurs first, at tangent \\(\\frac{5}{9}\\).</p>"
+          "<p>Force balance gives \\(F=N\\) towards the wall, \\(R=100-S\\). Moment balance about the foot gives \\(N+S=50\\). Hence \\(N=50-S\\). Both contact limits must hold:</p>",
+          "<p>\\[50-S\\leq\\frac12(100-S),\\qquad |S|\\leq\\frac14(50-S).\\]</p>",
+          "<p>The first inequality gives \\(S\\geq0\\); the second now gives \\(S\\leq10\\). The normal forces are positive throughout. A range \\(0\\leq S\\leq10\\) is feasible under the static model. It does not follow that both contacts are simultaneously limiting. This is an application of the core inequalities; avoid treating two separate bodies or assuming extra force laws.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "revision": {
+      "body": "<h2>Find required friction before applying its bound</h2><p>\\[|F|\\leq\\mu R,\\qquad R\\geq0.\\] For a length-\\(L\\) ladder at \\(\\theta\\) against a smooth wall with load \\(P\\) at distance \\(s\\) from the foot: \\[R=W+P,\\quad N=(\\frac{W}{2}+\\frac{Ps}{L})\\cot\\theta,\\quad F=N.\\] Use \\(\\mu_{\\min}=\\frac{N}{R}\\). For opposing base-level horizontal forces, friction may reverse. A 100 N block, left force 40 N and \\(\\mu=0.3\\) gives \\(F=40-P\\) and \\(10\\leq P\\leq70\\) N. Do not assume both rough contacts are limiting.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/07-friction.svg\" width=\"264\" height=\"294\" alt=\"Ladder equilibrium: force directions and lever arms.\"><figcaption>Ladder equilibrium: force directions and lever arms.</figcaption></figure>",
+      "checks": "<p>For the 5 m ladder, W=100 N, P=200 N at 2 m and sin(theta)=4/5, obtain N=97.5 N, R=300 N and minimum coefficient 0.325.</p>",
+      "examTip": "<p>Resolve, take moments, then apply the friction inequality. Only use limiting equalities where the wording warrants them.</p>"
+    },
+    "previousChecks": [
+      {
+        "kind": "check",
+        "id": "contacts-ladder-floor-and-wall-check",
+        "title": "Balance a ladder against a smooth wall",
+        "prompt": "<p>A uniform ladder of weight \\(60\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(\\frac{3}{2}\\). Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
+        "fields": [
+          {
+            "key": "wall",
+            "label": "Wall reaction in newtons",
+            "type": "number",
+            "expected": "20"
+          },
+          {
+            "key": "mu",
+            "label": "Least coefficient",
+            "type": "number",
+            "expected": "1/3"
+          }
+        ],
+        "hint": "<p>At the smooth wall the reaction is horizontal. Moments about the foot remove the two floor forces.</p>",
+        "solution": "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p><p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=30\\).</p><p>Horizontal balance gives friction magnitude \\(20\\,\\mathrm N\\), and the vertical floor reaction is \\(60\\,\\mathrm N\\). The wall reaction is \\(20\\,\\mathrm N\\) and the least coefficient is \\(\\frac{1}{3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-add-a-load-check",
+        "title": "Balance a ladder against a smooth wall",
+        "prompt": "<p>A uniform ladder of weight \\(60\\,\\mathrm N\\) leans against a smooth vertical wall with a rough horizontal floor at its foot. Its inclination to the floor has tangent \\(\\frac{3}{2}\\). A load of \\(28\\,\\mathrm N\\) is placed two thirds of the way up it. Find the horizontal wall reaction and the least coefficient of friction at the floor.</p>",
+        "fields": [
+          {
+            "key": "wall",
+            "label": "Wall reaction in newtons",
+            "type": "number",
+            "expected": "292/9"
+          },
+          {
+            "key": "mu",
+            "label": "Least coefficient",
+            "type": "number",
+            "expected": "73/198"
+          }
+        ],
+        "hint": "<p>At the smooth wall the reaction is horizontal. Moments about the foot remove the two floor forces.</p>",
+        "solution": "<p>The wall reaction is horizontal. Take moments about the foot to eliminate both floor forces.</p><p>After dividing by ladder length and cosine of the inclination, \\(R_{\\rm wall}\\tan\\alpha=\\frac{146}{3}\\).</p><p>Horizontal balance gives friction magnitude \\(\\frac{292}{9}\\,\\mathrm N\\), and the vertical floor reaction is \\(88\\,\\mathrm N\\). The wall reaction is \\(\\frac{292}{9}\\,\\mathrm N\\) and the least coefficient is \\(\\frac{73}{198}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-position-the-normal-resultant-check",
+        "title": "Find where the resultant contact acts",
+        "prompt": "<p>A uniform crate of weight \\(57\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(19\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
+        "fields": [
+          {
+            "key": "friction",
+            "label": "Friction force",
+            "type": "number",
+            "expected": "19"
+          },
+          {
+            "key": "shift",
+            "label": "Shift of contact line",
+            "type": "number",
+            "expected": "2/3"
+          }
+        ],
+        "hint": "<p>Friction fixes translation. The shift of the normal line supplies the balancing moment.</p>",
+        "solution": "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p><p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p><p>The friction is \\(19\\,\\mathrm N\\) and the normal force acts \\(\\frac{2}{3}\\,\\mathrm m\\) forwards of the base centre.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-position-the-normal-resultant-follow-up",
+        "title": "Find where the resultant contact acts",
+        "prompt": "<p>A uniform crate of weight \\(71\\,\\mathrm N\\) stands on a rough horizontal floor. A horizontal pull of \\(\\frac{355}{9}\\,\\mathrm N\\) is applied \\(2\\) metres above the floor. The base extends \\(4\\) metres either side of the centre. Assume equilibrium. Find the friction magnitude and the forward shift of the vertical resultant contact line from the centre of the base.</p>",
+        "fields": [
+          {
+            "key": "friction",
+            "label": "Friction force",
+            "type": "number",
+            "expected": "355/9"
+          },
+          {
+            "key": "shift",
+            "label": "Shift of contact line",
+            "type": "number",
+            "expected": "10/9"
+          }
+        ],
+        "hint": "<p>Friction fixes translation. The shift of the normal line supplies the balancing moment.</p>",
+        "solution": "<p>Horizontal balance gives friction magnitude equal to the pull. Vertical balance gives normal reaction equal to the weight.</p><p>Take moments about the centre of the base. The friction acts along the floor through this moment centre. Balance the pull moment by shifting the normal force forwards.</p><p>The friction is \\(\\frac{355}{9}\\,\\mathrm N\\) and the normal force acts \\(\\frac{10}{9}\\,\\mathrm m\\) forwards of the base centre.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-push-to-slide-or-tip-check",
+        "title": "Compare sliding and toppling under a horizontal push",
+        "prompt": "<p>A uniform crate of weight \\(60\\,\\mathrm N\\) has half-width \\(3\\) metres. A horizontal push is applied at height \\(6\\) metres. The coefficient of friction is \\(\\frac{3}{5}\\). Which event would occur first as the push increases, and what is its threshold?</p>",
+        "fields": [
+          {
+            "key": "event",
+            "label": "First event",
+            "type": "choice",
+            "expected": "topple",
+            "options": {
+              "slide": "Sliding",
+              "topple": "Toppling"
+            }
+          },
+          {
+            "key": "force",
+            "label": "Threshold force",
+            "type": "number",
+            "expected": "30"
+          }
+        ],
+        "hint": "<p>Test both possibilities. Moments determine the tipping threshold, while horizontal force balance determines the sliding threshold.</p>",
+        "solution": "<p>At the sliding threshold the horizontal force reaches \\(\\mu W=36\\).</p><p>At the tipping threshold, take moments about the forward edge. Balance push times application height against weight times half-width, giving \\(30\\,\\mathrm N\\).</p><p>The lower threshold occurs first: toppling at \\(30\\,\\mathrm N\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-incline-sliding-or-toppling-check",
+        "title": "Check a tilting block against its base",
+        "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(8\\) metres, and perpendicular to the plane it measures \\(16\\) metres. The coefficient of friction is \\(\\frac{1}{3}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
+        "fields": [
+          {
+            "key": "event",
+            "label": "First event",
+            "type": "choice",
+            "expected": "slide",
+            "options": {
+              "slide": "Sliding",
+              "topple": "Toppling"
+            }
+          },
+          {
+            "key": "tan",
+            "label": "Tangent of limiting inclination",
+            "type": "number",
+            "expected": "1/3"
+          }
+        ],
+        "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
+        "solution": "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p><p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{1}{2}\\).</p><p>Compare these thresholds for increasing angle. Sliding occurs first, at tangent \\(\\frac{1}{3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "contacts-incline-sliding-or-toppling-follow-up",
+        "title": "Check a tilting block against its base",
+        "prompt": "<p>A uniform rectangular block rests on a slowly tilted rough plane. Along the plane it measures \\(12\\) metres, and perpendicular to the plane it measures \\(20\\) metres. The coefficient of friction is \\(\\frac{1}{3}\\). Which event comes first, sliding or toppling? Give the tangent of the corresponding inclination.</p>",
+        "fields": [
+          {
+            "key": "event",
+            "label": "First event",
+            "type": "choice",
+            "expected": "slide",
+            "options": {
+              "slide": "Sliding",
+              "topple": "Toppling"
+            }
+          },
+          {
+            "key": "tan",
+            "label": "Tangent of limiting inclination",
+            "type": "number",
+            "expected": "1/3"
+          }
+        ],
+        "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
+        "solution": "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p><p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{3}{5}\\).</p><p>Compare these thresholds for increasing angle. Sliding occurs first, at tangent \\(\\frac{1}{3}\\).</p>"
+      },
       {
         "kind": "check",
         "id": "contacts-ladder-floor-and-wall-extra",
@@ -1833,31 +1848,6 @@
         ],
         "hint": "<p>Use the lower edge as the pivot at impending toppling. Compare any separate friction threshold.</p>",
         "solution": "<p>Sliding starts at \\(\\tan\\alpha=\\mu\\), from the friction limit.</p><p>Toppling starts when the vertical through the centre reaches the lower edge. Here this gives \\(\\tan\\alpha=\\frac{7}{11}\\).</p><p>Compare these thresholds for increasing angle. Toppling occurs first, at tangent \\(\\frac{7}{11}\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Distributed contact",
-        "definition": "<p>A contact force spread over an area or length.</p>"
-      },
-      {
-        "term": "Limiting friction",
-        "definition": "<p>The largest available static-friction magnitude for the stated reaction.</p>"
-      },
-      {
-        "term": "Base edge",
-        "definition": "<p>The pivot line at the onset of toppling.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Smooth wall</th><td>Normal horizontal reaction only.</td></tr><tr><th scope=\"row\">Rough floor</th><td>Normal and friction, both removed by moments about the foot.</td></tr><tr><th scope=\"row\">Friction</th><td>Require \\(|F|\\le\\mu R\\).</td></tr><tr><th scope=\"row\">Topple or slide</th><td>Calculate both thresholds and compare.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>A block has weight \\(80\\,\\mathrm N\\), with \\(\\mu=\\frac14\\) on a horizontal floor. Find the horizontal sliding threshold if it stays flat.</p><p><strong>Check</strong> \\(20\\,\\mathrm N\\).</p>",
-      "checks": "<ul><li>Do not add friction at a smooth wall.</li><li>Do not assume every downward force acts at the ladder midpoint.</li></ul>",
-      "examTip": "<p>Check why each force acts in its stated direction before using the friction or moment equation.</p>"
-    },
-    "related": [
-      {
-        "title": "Composite solids, cavities and shells",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_solids"
       }
     ]
   },

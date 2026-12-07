@@ -75,7 +75,8 @@ export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
   const used=new Set<number>();return spec.items.every(v=>{const i=values.findIndex((a,k)=>!used.has(k)&&checkMechanicsAnswer(v,a));if(i<0)return false;used.add(i);return true;});
  }
  if(spec.kind!=="interval")return invalid();
- let s=resultOnly(raw).replace(/θ|\\theta/g,"theta").replace(/≤/g,"<=").replace(/≥/g,">=").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
+ const intervalText=physical(raw,spec.lower.unit);if(intervalText===undefined)return false;
+ let s=resultOnly(intervalText).replace(/θ|\\theta/g,"theta").replace(/≤/g,"<=").replace(/≥/g,">=").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
  if(/^[[(]/.test(s)&&/[)\]]$/.test(s)){lc=s[0]==="[";hc=s.at(-1)==="]";s=s.slice(1,-1);const v=items(s);if(v.length!==2)return false;[lo,hi]=v;}
  else {const match=new RegExp(`^(.+?)\\s*(<=|<)\\s*${spec.variable}\\s*(<=|<)\\s*(.+)$`).exec(s);if(!match)return invalid();lo=match[1];hi=match[4];lc=match[2]==="<=";hc=match[3]==="<=";}
  return lc===spec.lowerInclusive&&hc===spec.upperInclusive&&checkMechanicsAnswer(spec.lower,lo)&&checkMechanicsAnswer(spec.upper,hi);

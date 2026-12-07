@@ -218,43 +218,35 @@
     {
       "key": "contacts",
       "id": "fm_equilibrium_contacts",
-      "title": "Contact forces, friction and linked constraints",
-      "summary": "Find the required forces before imposing friction limits or an elastic-string law.",
-      "objective": "Construct complete force-and-moment models and check all contact, friction and extension conditions.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments\">moments and reactions</a> and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_laminas\">centres and toppling</a>. Three written applications also use Hooke’s law, a later-topic prerequisite stated below. No dynamics of rotation or moment of inertia is needed in this chapter.</p>",
-      "ideas": "<h3>Draw a separate force at every contact</h3><p>A smooth plane supplies a force perpendicular to its surface. A smooth peg against a straight rod pushes perpendicular to the rod. A smooth circular surface pushes along its contact normal, through the circle centre. A hinge can have two components; a taut string pulls along its own length. Use the actual geometry to determine these directions.</p><h3>Friction is an inequality except at a specified limit</h3>\\[\\begin{gathered}|F|\\le\\mu N,\\qquad N\\ge0\\end{gathered}\\]<p>The sign of F comes from the tendency to slip or from the equilibrium equations. In limiting equilibrium, use equality with the specified impending-motion direction. At two rough contacts, each friction force has its own normal and coefficient; do not mix the two ratios. A coefficient need not be less than one unless the question says so.</p><h3>Moments, then force balance, then physical checks</h3><p>Choose a moment point that removes as many unknown reactions as possible. Resolve forces in convenient perpendicular directions and solve. Only after that compare the required friction with its allowed maximum, check normals are non-negative, and ensure a contact point lies on the actual rod or segment. Do not assume that friction always acts towards a wall.</p><h3>When a string is elastic</h3><p>For a light elastic string of natural length \\(\\ell_0\\), extended length \\(\\ell&gt;\\ell_0\\) and modulus \\(\\lambda\\),</p>\\[\\begin{gathered}T=\\lambda\\frac{\\ell-\\ell_0}{\\ell_0}\\end{gathered}\\]<p>Determine the equilibrium tension from moments and force balance, then use the actual extension in Hooke's law. Modulus has units of force. A string cannot provide compressive tension. With a rough ring, analyse the ring separately as well as the attached rod; their external forces are not identical.</p><h3>Curved bodies still need moment balance</h3><p>At a circular contact the normal passes through the centre, so its moment about the centre is zero. Tangential friction and a string attached elsewhere can still have nonzero moments. A horizontal pulling force does not automatically act through the centre. Check all signed lever arms before resolving parallel and perpendicular to an incline.</p><h3>Compare all possible failure boundaries</h3><p>A mathematically solved force system may still require a negative normal, a slack string or excessive friction. A contact can be lost before another friction limit is reached. Report the whole allowed parameter interval by intersecting every relevant condition.</p>",
-      "method": "<ol><li>Identify each contact normal, friction direction, hinge component and string force.</li><li>Write moment and force equations for the chosen body; separate connected bodies when needed.</li><li>Apply limiting friction only where the problem specifies the limit.</li><li>Use Hooke’s law only after finding the tension and actual extension.</li><li>Check all normals, friction bounds, geometry and parameter domains.</li></ol>",
+      "title": "Contact forces and limiting friction",
+      "summary": "Determine actual friction and its direction, find minimum friction coefficients, obtain feasible load ranges and handle simple two-contact equilibrium.",
+      "objective": "Determine actual friction and its direction, find minimum friction coefficients, obtain feasible load ranges and handle simple two-contact equilibrium.",
+      "before": "<p>Resolve forces and choose perpendicular moment arms. Use absolute-value inequalities. The two-rough-contact example is an optional single-body application, not a separate law or a two-body model.</p>",
+      "ideas": "<p>A rough contact has normal reaction \\(R\\geq0\\) and tangential friction \\(F\\). In a chosen signed tangential direction,</p><p>\\[|F|\\leq\\mu R.\\]</p><p>Only when sliding is impending at that contact does \\(|F|=\\mu R\\). Friction opposes impending relative slip, not necessarily the direction of an applied force. If a solution has negative \\(F\\), the actual force points opposite the assumed positive direction. At a smooth surface \\(F=0\\). A contact must not require a negative normal force.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/07-friction.svg\" width=\"264\" height=\"294\" alt=\"Ladder equilibrium: force directions and lever arms.\"><figcaption>Ladder equilibrium: force directions and lever arms.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
-        "A smooth peg reaction is perpendicular to the contacting rod, not necessarily vertical.",
-        "Friction is not automatically at its maximum in ordinary equilibrium.",
-        "Each contact has its own normal reaction in the friction ratio.",
-        "Use extension divided by natural length, not total string length, in Hooke’s law.",
-        "A force through one moment point can still affect the force-balance equations."
+        "Using the total weight as the normal reaction when there are also vertical tension or applied-force components.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
       ],
       "examples": [
         {
-          "title": "1 · A smooth wall and a rough floor",
-          "question": "<p>A uniform ladder of weight 100 N rests against a smooth vertical wall. Its inclination has \\(\\tan\\theta=\\frac34\\). Find the wall reaction, floor normal, required friction and least floor coefficient.</p>",
-          "solution": "\\[\\begin{gathered}R_B(L\\sin\\theta)=100\\left(\\frac L2\\cos\\theta\\right)\\\\R_B=\\frac{100}{2\\tan\\theta}=\\frac{200}3\\\\N=100,\\quad F=\\frac{200}3,\\quad\\mu_{\\min}=\\frac23\\end{gathered}\\]<p>The wall pushes away from itself, so floor friction acts towards it in this particular configuration. Equality in the friction law describes the least possible coefficient, not every equilibrium coefficient.</p>",
-          "verification": "MEQU-E-C1"
+          "title": "Worked example 1 — smooth-wall ladder with a load",
+          "question": "<p>A uniform 5 m ladder weighs 100 N and rests on a rough horizontal floor against a smooth vertical wall. Its angle to the horizontal has cosine \\(\\frac{3}{5}\\) and sine \\(\\frac{4}{5}\\). A 200 N load is 2 m along the ladder from the foot. Find the least coefficient of friction at the floor.</p>",
+          "solution": "<p>Let \\(S\\) be the horizontal wall reaction and \\(R,F\\) the floor normal and friction magnitudes. Resolve: \\(R=300\\) N, \\(F=S\\). Taking moments about the foot, using the wall height 4 m and horizontal weight offsets,</p><p>\\[4S=100(2.5)(\\frac{3}{5})+200(2)(\\frac{3}{5})=390.\\]</p><p>So \\(S=97.5\\) N, \\(\\frac{\\mu\\geq97.5}{300}=0.325\\). The minimum coefficient is \\(0.325\\); no statement that the ladder is already sliding is justified.</p><p>If \\(\\mu=0.4\\) and the load is at distance \\(s\\) instead, then \\(S=\\frac{(150+120s)}{4}\\). Require \\(S\\leq120\\) and \\(0\\leq s\\leq5\\), giving \\(0\\leq s\\leq2.75\\) m.</p>",
+          "verification": "fm-equilibrium-v1-l07-example-1"
         },
         {
-          "title": "2 · A peg gives a different friction direction",
-          "question": "<p>A uniform rod of length \\(5a\\) and weight W rises to the right with \\(\\tan\\theta=\\frac43\\). Its lower end rests on rough horizontal ground. A smooth peg at distance \\(3a\\) along the rod pushes perpendicular to it, upwards-left. Find the peg reaction, floor normal, friction and least coefficient.</p>",
-          "solution": "\\[\\begin{gathered}3aR=W\\left(\\frac{5a}{2}\\right)\\frac35,\\qquad R=\\frac W2\\\\F=\\frac45R=\\frac25W\\quad\\text{rightwards}\\\\N=W-\\frac35R=\\frac7{10}W\\\\\\mu_{\\min}=\\frac FN=\\frac47\\end{gathered}\\]<p>The peg has a leftward component, so the floor friction here acts rightwards. All normal reactions are positive.</p>",
-          "verification": "MEQU-E-C2"
+          "title": "Worked example 2 — friction can reverse",
+          "question": "<p>A block of weight 100 N rests on a rough horizontal surface, \\(\\mu=0.3\\). A horizontal 40 N force acts left, and a variable horizontal force \\(P\\geq0\\) acts right. Both forces act at the level of the base, so no extra overturning moment arises. Take rightwards as positive. Then \\(R=100\\), \\(F=40-P\\) and</p>",
+          "solution": "<p>\\[|40-P|\\leq30\\quad\\Longrightarrow\\quad10\\leq P\\leq70\\text{ N}.\\]</p><p>At \\(P=10\\), friction is 30 N rightwards; at \\(P=70\\) it is 30 N leftwards; at \\(P=40\\) it is zero. An equation \\(F=\\mu R\\) throughout would miss the entire interval.</p>",
+          "verification": "fm-equilibrium-v1-l07-example-2"
         },
         {
-          "title": "3 · Equilibrium tension before the elastic law",
-          "question": "<p>A horizontal rod of length \\(6a\\) and weight W is hinged at its left end. A cable runs from the right end to a wall point \\(8a\\) above the hinge. A load \\(\\frac W2\\) acts \\(4a\\) from the hinge. The cable is an elastic string of natural length \\(8a\\). Find T, both hinge components and its modulus.</p>",
-          "solution": "\\[\\begin{gathered}6a\\left(\\frac45T\\right)=3aW+4a\\left(\\frac W2\\right)\\\\T=\\frac{25}{24}W\\\\H=\\frac35T=\\frac58W\\\\V=\\frac32W-\\frac45T=\\frac23W\\\\\\ell=10a,\\qquad\\lambda=T\\frac{8a}{2a}=\\frac{25}6W\\end{gathered}\\]<p>The current length is obtained from the 6–8–10 triangle. Tension comes from equilibrium; the modulus then follows from the positive extension.</p>",
-          "verification": "MEQU-E-C3"
-        },
-        {
-          "title": "4 · A circular contact still has a friction moment",
-          "question": "<p>A thin ring of radius a and weight W rests on a rough plane rising rightwards with \\(\\tan\\alpha=\\frac34\\). A horizontal string pulls rightwards at the point whose radius is parallel to the plane on the upslope side. Find the tension and the coefficient at limiting equilibrium.</p>",
-          "solution": "\\[\\begin{gathered}\\sin\\alpha=\\frac35,\\qquad\\cos\\alpha=\\frac45\\\\aF=aT\\sin\\alpha\\\\T\\cos\\alpha+F=W\\sin\\alpha\\\\T=\\frac37W,\\quad F=\\frac9{35}W\\\\N=W\\cos\\alpha+T\\sin\\alpha=\\frac{37}{35}W\\\\\\mu=\\frac9{37}\\end{gathered}\\]<p>The normal passes through the ring centre, but the friction and off-centre string do not. Friction acts upslope in this configuration; its moment is essential.</p>",
-          "verification": "MEQU-E-C4"
+          "title": "Optional single-body two-contact application — Worked example 3 — two rough contacts (exam application)",
+          "question": "<p>A uniform ladder weighs 100 N, rests at \\(45^\\circ\\) to the horizontal against a vertical wall to the right. The floor and wall coefficients are \\(0.5\\) and \\(0.25\\). Let \\(S\\) be signed upward wall friction and \\(N\\) the wall normal. The floor reaction has components \\(R,F\\).</p>",
+          "solution": "<p>Force balance gives \\(F=N\\) towards the wall, \\(R=100-S\\). Moment balance about the foot gives \\(N+S=50\\). Hence \\(N=50-S\\). Both contact limits must hold:</p><p>\\[50-S\\leq\\frac12(100-S),\\qquad |S|\\leq\\frac14(50-S).\\]</p><p>The first inequality gives \\(S\\geq0\\); the second now gives \\(S\\leq10\\). The normal forces are positive throughout. A range \\(0\\leq S\\leq10\\) is feasible under the static model. It does not follow that both contacts are simultaneously limiting. This is an application of the core inequalities; avoid treating two separate bodies or assuming extra force laws.</p>",
+          "verification": "fm-equilibrium-v1-l07-example-3"
         }
       ]
     }
@@ -7993,6 +7985,1283 @@
         }
       ],
       "verification": "eqb9231-mc-054"
+    },
+    {
+      "id": "eqb9231-mc-055",
+      "family_uid": "fm-equilibrium-l7-mc-conceptual-reasoning",
+      "lesson": "contacts",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>For an ordinary static rough contact, which relation is valid?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">F</th><th scope=\"col\">≤ μR</th></tr></thead><tbody></tbody></table></div>",
+      "solution_html": "<p>Friction adjusts up to its limiting magnitude.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">F</th><th scope=\"col\">≤ μR</th></tr></thead><tbody></tbody></table></div>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "F≥μR",
+            "1": "F=R",
+            "2": "F=μR in all cases",
+            "3": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">F</th><th scope=\"col\">≤ μR</th></tr></thead><tbody></tbody></table></div>"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: |F| ≤ μR</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-055"
+    },
+    {
+      "id": "eqb9231-mc-056",
+      "family_uid": "fm-equilibrium-l7-mc-conceptual-reasoning",
+      "lesson": "contacts",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Which way does friction act?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Against impending relative slip</p>",
+      "solution_html": "<p>Determine the tendency to slip at that contact.</p><p>Against impending relative slip</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Always towards the wall",
+            "1": "Against impending relative slip",
+            "2": "Always opposite the total weight",
+            "3": "Always uphill"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Against impending relative slip</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-056"
+    },
+    {
+      "id": "eqb9231-mc-057",
+      "family_uid": "fm-equilibrium-l7-mc-conceptual-reasoning",
+      "lesson": "contacts",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Two rough contacts are present. Which is necessarily true?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Each satisfies its own friction inequality</p>",
+      "solution_html": "<p>Only the contact or contacts stated to be limiting use equality.</p><p>Each satisfies its own friction inequality</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "The friction forces are equal",
+            "1": "Each satisfies its own friction inequality",
+            "2": "Both are always limiting",
+            "3": "Their normal reactions are equal"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Each satisfies its own friction inequality</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-057"
+    },
+    {
+      "id": "eqb9231-written-036",
+      "family_uid": "eqb9231-written-036",
+      "lesson": "contacts",
+      "title": "Ladder with load",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform ladder of length 5 m and weight 80 N rests on rough horizontal ground against a smooth vertical wall. Its inclination to horizontal has sine 4/5 and cosine 3/5. A 100 N load is at distance 4 m along the ladder from its foot.</p><ol class=\"exam-parts\"><li><p>Find the wall reaction.</p> <span>[2]</span></li><li><p>Find the floor normal reaction.</p> <span>[2]</span></li><li><p>Find the minimum coefficient of friction at the floor.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-036.svg\" width=\"196\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(90\\) N</p><p><strong>(b)</strong></p><p>\\(180\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{1}{2}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Take moments about the foot: \\(N(5)(\\frac{4}{5})=80(\\frac{5}{2})(\\frac{3}{5})+100(4)(\\frac{3}{5})\\). Therefore \\(90\\) N.</p><p>\\(90\\) N</p><h3>Part (b)</h3><p>\\(R=80+100\\). Therefore \\(180\\) N.</p><p>\\(180\\) N</p><h3>Part (c)</h3><p>Horizontal balance gives \\(F=N\\). Require \\(F\\leq\\mu R\\), so \\(\\mu_{min}=\\frac{N}{180}\\). Therefore \\(\\frac{1}{2}\\).</p><p>\\(\\frac{1}{2}\\)</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use vertical wall-reaction arm and horizontal weight arms.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(90\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(180\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply limiting inequality at the minimum.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{2}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-036"
+    },
+    {
+      "id": "eqb9231-written-037",
+      "family_uid": "eqb9231-written-037",
+      "lesson": "contacts",
+      "title": "Ladder movable load",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform 10 m ladder of weight 60 N rests on rough level ground against a smooth wall. Its angle to the horizontal has tangent 4/3. A load of 180 N can move along the ladder. The coefficient at the floor is \\(\\frac{3}{8}\\).</p><ol class=\"exam-parts\"><li><p>Find the normal reaction at the floor.</p> <span>[2]</span></li><li><p>Find the largest distance from the foot that the load can reach in equilibrium.</p> <span>[3]</span></li><li><p>At the greatest allowed distance, what condition holds?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-037.svg\" width=\"181\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(240\\) N</p><p><strong>(b)</strong></p><p>\\(5\\) m</p><p><strong>(c)</strong></p><p>Impending sliding at the floor</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=60+180\\). Therefore \\(240\\) N.</p><p>\\(240\\) N</p><h3>Part (b)</h3><p>If distance is x, moments about the foot give \\(N=\\frac34(\\frac{60}{2}+\\frac{180x}{10})\\). Horizontal balance gives \\(F=N\\). Require \\(N\\leq(\\frac{3}{8})(240)\\) with \\(0\\leq x\\leq10\\). Therefore \\(5\\) m.</p><p>\\(5\\) m</p><h3>Part (c)</h3><p>The floor friction has reached its maximum, while the wall remains smooth. Therefore Impending sliding at the floor.</p><p>Impending sliding at the floor</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(240\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain wall reaction as a function of the load position.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine moment equation and friction inequality.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The floor friction has reached its maximum, while the wall remains smooth. Impending sliding at the floor</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-037"
+    },
+    {
+      "id": "eqb9231-written-038",
+      "family_uid": "eqb9231-written-038",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "exam",
+      "prompt_html": "<p>A block of weight 120 N rests on a rough horizontal floor with coefficient \\(\\frac{3}{10}\\). A horizontal 90 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><ol class=\"exam-parts\"><li><p>Find the signed friction when x=100 N, assuming equilibrium.</p> <span>[2]</span></li><li><p>Find the complete range of x for equilibrium.</p> <span>[3]</span></li><li><p>At what value of x is friction zero?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-038.svg\" width=\"384\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(-10\\) N</p><p><strong>(b)</strong></p><p>\\(54\\leq x\\leq 126\\) N</p><p><strong>(c)</strong></p><p>\\(90\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(F=90-x\\). Substituting 100 gives a leftward force. Therefore \\(-10\\) N.</p><p>\\(-10\\) N</p><h3>Part (b)</h3><p>\\(R=120\\), \\(|90-x|\\leq(\\frac{3}{10})(120)=36\\). Solve and intersect with x≥0. Therefore \\(54\\leq x\\leq 126\\) N.</p><p>\\(54\\leq x\\leq 126\\) N</p><h3>Part (c)</h3><p>The two horizontal applied forces cancel. Therefore \\(90\\) N.</p><p>\\(90\\) N</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve horizontally.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-10\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>State or use the actual normal reaction and maximum friction.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both bounds of the signed friction inequality.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(54\\leq x\\leq 126\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The two horizontal applied forces cancel. \\(90\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-038"
+    },
+    {
+      "id": "eqb9231-written-039",
+      "family_uid": "eqb9231-written-039",
+      "lesson": "contacts",
+      "title": "Two rough contacts",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform ladder of weight 120 N rests at 45° to a rough horizontal floor against a rough vertical wall on its right. Floor coefficient is 1/2; wall coefficient is \\(\\frac{2}{5}\\). Let x N be signed upward friction at the wall. Let N be the wall normal.</p><ol class=\"exam-parts\"><li><p>Find N when x=0.</p> <span>[2]</span></li><li><p>Find the complete range of x for which all contact inequalities are satisfied.</p> <span>[4]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-039.svg\" width=\"230\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(60\\) N</p><p><strong>(b)</strong></p><p>\\(0\\leq x\\leq \\frac{120}{7}\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Moments about the foot give \\(N+x=\\frac{120}{2}\\) since the horizontal and vertical moment arms at the wall are equal. Therefore \\(60\\) N.</p><p>\\(60\\) N</p><h3>Part (b)</h3><p>Use \\(F=N=\\frac{120}{2}-x\\) and \\(R=120-x\\). Floor condition gives \\(\\frac{120}{2}-\\frac{x\\leq(120-x)}{2}\\), hence \\(x\\geq0\\). Wall condition \\(|x|\\leq(\\frac{2}{5})(\\frac{120}{2}-x)\\) gives the upper bound. Both normal reactions are nonnegative throughout. Therefore \\(0\\leq x\\leq \\frac{120}{7}\\) N.</p><p>\\(0\\leq x\\leq \\frac{120}{7}\\) N</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the foot.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(60\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Correct force and moment equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply both distinct contact inequalities.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the friction inequality at each contact separately.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(0\\leq x\\leq \\frac{120}{7}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-039"
+    },
+    {
+      "id": "eqb9231-written-040",
+      "family_uid": "eqb9231-written-040",
+      "lesson": "contacts",
+      "title": "Inclined rod force",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rod of weight 80 N rests with its lower end A on rough horizontal ground. The upper end B is 9 m horizontally to the right and 12 m vertically above A. A horizontal force P to the left acts at B, maintaining equilibrium.</p><ol class=\"exam-parts\"><li><p>Find P.</p> <span>[2]</span></li><li><p>Find the normal reaction at A.</p> <span>[2]</span></li><li><p>Find the least coefficient of friction at A.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-040.svg\" width=\"199\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(30\\) N</p><p><strong>(b)</strong></p><p>\\(80\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{3}{8}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Moments about A give \\(P(12)=80(\\frac{9}{2})\\). Therefore \\(30\\) N.</p><p>\\(30\\) N</p><h3>Part (b)</h3><p>The applied force is horizontal; the normal balances the weight. Therefore \\(80\\) N.</p><p>\\(80\\) N</p><h3>Part (c)</h3><p>Friction acts rightwards with magnitude P. Require \\(P\\leq\\mu(80)\\). Therefore \\(\\frac{3}{8}\\).</p><p>\\(\\frac{3}{8}\\)</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Balance the weight moment using the force at B.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(30\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(80\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use limiting friction at the minimum.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{8}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-040"
+    },
+    {
+      "id": "eqb9231-short-085",
+      "family_uid": "fm-equilibrium-l7-short-ladder-movable-load",
+      "lesson": "contacts",
+      "title": "Ladder movable load",
+      "collection": "short",
+      "prompt_html": "<p>A uniform 10 m ladder of weight 100 N rests on rough level ground against a smooth wall. Its angle to the horizontal has tangent 4/3. A load of 200 N can move along the ladder. The coefficient at the floor is \\(\\frac{1}{4}\\).</p><p>Find the largest distance from the foot that the load can reach in equilibrium.</p>",
+      "hint_html": "<p>Combine moment equation and friction inequality.</p>",
+      "answer_html": "<p>\\(\\frac{5}{2}\\) m</p>",
+      "solution_html": "<p>If distance is x, moments about the foot give \\(N=\\frac34(\\frac{100}{2}+\\frac{200x}{10})\\). Horizontal balance gives \\(F=N\\). Require \\(N\\leq(\\frac{1}{4})(300)\\) with \\(0\\leq x\\leq10\\). Therefore \\(\\frac{5}{2}\\) m.</p><p>\\(\\frac{5}{2}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5/2",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5}{2}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-085"
+    },
+    {
+      "id": "eqb9231-short-086",
+      "family_uid": "fm-equilibrium-l7-short-friction-reversal",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "short",
+      "prompt_html": "<p>A block of weight 100 N rests on a rough horizontal floor with coefficient \\(\\frac{3}{10}\\). A horizontal 80 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><p>Find the signed friction when x=90 N, assuming equilibrium.</p>",
+      "hint_html": "<p>Resolve horizontally.</p>",
+      "answer_html": "<p>\\(-10\\) N</p>",
+      "solution_html": "<p>\\(F=80-x\\). Substituting 90 gives a leftward force. Therefore \\(-10\\) N.</p><p>\\(-10\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-10",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-10\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-086"
+    },
+    {
+      "id": "eqb9231-short-087",
+      "family_uid": "fm-equilibrium-l7-short-two-rough-contacts",
+      "lesson": "contacts",
+      "title": "Two rough contacts",
+      "collection": "short",
+      "prompt_html": "<p>A uniform ladder of weight 80 N rests at 45° to a rough horizontal floor against a rough vertical wall on its right. Floor coefficient is 1/2; wall coefficient is \\(\\frac{1}{5}\\). Let x N be signed upward friction at the wall. Let N be the wall normal.</p><p>Find N when x=0.</p>",
+      "hint_html": "<p>Take moments about the foot.</p>",
+      "answer_html": "<p>\\(40\\) N</p>",
+      "solution_html": "<p>Moments about the foot give \\(N+x=\\frac{80}{2}\\) since the horizontal and vertical moment arms at the wall are equal. Therefore \\(40\\) N.</p><p>\\(40\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "40",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "40",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(40\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-087"
+    },
+    {
+      "id": "eqb9231-short-088",
+      "family_uid": "fm-equilibrium-l7-short-inclined-rod-force",
+      "lesson": "contacts",
+      "title": "Inclined rod force",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of weight 100 N rests with its lower end A on rough horizontal ground. The upper end B is 6 m horizontally to the right and 8 m vertically above A. A horizontal force P to the left acts at B, maintaining equilibrium.</p><p>Find the normal reaction at A.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(100\\) N</p>",
+      "solution_html": "<p>The applied force is horizontal; the normal balances the weight. Therefore \\(100\\) N.</p><p>\\(100\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "100",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "100",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(100\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-088"
+    },
+    {
+      "id": "eqb9231-short-089",
+      "family_uid": "fm-equilibrium-l7-short-ladder-with-load",
+      "lesson": "contacts",
+      "title": "Ladder with load",
+      "collection": "short",
+      "prompt_html": "<p>A uniform ladder of length 10 m and weight 100 N rests on rough horizontal ground against a smooth vertical wall. Its inclination to horizontal has sine 4/5 and cosine 3/5. A 100 N load is at distance 6 m along the ladder from its foot.</p><p>Find the floor normal reaction.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(200\\) N</p>",
+      "solution_html": "<p>\\(R=100+100\\). Therefore \\(200\\) N.</p><p>\\(200\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "200",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "200",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(200\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-089"
+    },
+    {
+      "id": "eqb9231-short-090",
+      "family_uid": "fm-equilibrium-l7-short-ladder-movable-load",
+      "lesson": "contacts",
+      "title": "Ladder movable load",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform 8 m ladder of weight 100 N rests on rough level ground against a smooth wall. Its angle to the horizontal has tangent 4/3. A load of 200 N can move along the ladder. The coefficient at the floor is \\(\\frac{1}{4}\\).</p><p>Find the normal reaction at the floor.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(300\\) N</p>",
+      "solution_html": "<p>\\(R=100+200\\). Therefore \\(300\\) N.</p><p>\\(300\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "300",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "300",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(300\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-090"
+    },
+    {
+      "id": "eqb9231-short-091",
+      "family_uid": "fm-equilibrium-l7-short-friction-reversal",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "variant",
+      "prompt_html": "<p>A block of weight 80 N rests on a rough horizontal floor with coefficient \\(\\frac{3}{10}\\). A horizontal 80 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><p>Find the signed friction when x=90 N, assuming equilibrium.</p>",
+      "hint_html": "<p>Resolve horizontally.</p>",
+      "answer_html": "<p>\\(-10\\) N</p>",
+      "solution_html": "<p>\\(F=80-x\\). Substituting 90 gives a leftward force. Therefore \\(-10\\) N.</p><p>\\(-10\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-10",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-10\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-091"
+    },
+    {
+      "id": "eqb9231-short-092",
+      "family_uid": "fm-equilibrium-l7-short-two-rough-contacts",
+      "lesson": "contacts",
+      "title": "Two rough contacts",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform ladder of weight 100 N rests at 45° to a rough horizontal floor against a rough vertical wall on its right. Floor coefficient is 1/2; wall coefficient is \\(\\frac{1}{4}\\). Let x N be signed upward friction at the wall. Let N be the wall normal.</p><p>Find the complete range of x for which all contact inequalities are satisfied.</p>",
+      "hint_html": "<p>Apply the friction inequality at each contact separately.</p>",
+      "answer_html": "<p>\\(0\\leq x\\leq 10\\) N</p>",
+      "solution_html": "<p>Use \\(F=N=\\frac{100}{2}-x\\) and \\(R=100-x\\). Floor condition gives \\(\\frac{100}{2}-\\frac{x\\leq(100-x)}{2}\\), hence \\(x\\geq0\\). Wall condition \\(|x|\\leq(\\frac{1}{4})(\\frac{100}{2}-x)\\) gives the upper bound. Both normal reactions are nonnegative throughout. Therefore \\(0\\leq x\\leq 10\\) N.</p><p>\\(0\\leq x\\leq 10\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[0,10]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "0",
+              "unit": "N",
+              "precision": "exact"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "10",
+              "unit": "N",
+              "precision": "exact"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "x"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\leq x\\leq 10\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-092"
+    },
+    {
+      "id": "eqb9231-short-093",
+      "family_uid": "fm-equilibrium-l7-short-inclined-rod-force",
+      "lesson": "contacts",
+      "title": "Inclined rod force",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of weight 60 N rests with its lower end A on rough horizontal ground. The upper end B is 12 m horizontally to the right and 16 m vertically above A. A horizontal force P to the left acts at B, maintaining equilibrium.</p><p>Find the least coefficient of friction at A.</p>",
+      "hint_html": "<p>Use limiting friction at the minimum.</p>",
+      "answer_html": "<p>\\(\\frac{3}{8}\\)</p>",
+      "solution_html": "<p>Friction acts rightwards with magnitude P. Require \\(P\\leq\\mu(60)\\). Therefore \\(\\frac{3}{8}\\).</p><p>\\(\\frac{3}{8}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3/8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3/8",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{8}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-093"
+    },
+    {
+      "id": "eqb9231-short-094",
+      "family_uid": "fm-equilibrium-l7-short-ladder-with-load",
+      "lesson": "contacts",
+      "title": "Ladder with load",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform ladder of length 5 m and weight 100 N rests on rough horizontal ground against a smooth vertical wall. Its inclination to horizontal has sine 4/5 and cosine 3/5. A 100 N load is at distance 1 m along the ladder from its foot.</p><p>Find the minimum coefficient of friction at the floor.</p>",
+      "hint_html": "<p>Apply limiting inequality at the minimum.</p>",
+      "answer_html": "<p>\\(\\frac{21}{80}\\)</p>",
+      "solution_html": "<p>Horizontal balance gives \\(F=N\\). Require \\(F\\leq\\mu R\\), so \\(\\mu_{min}=\\frac{N}{200}\\). Therefore \\(\\frac{21}{80}\\).</p><p>\\(\\frac{21}{80}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21/80",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21/80",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{21}{80}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-094"
+    },
+    {
+      "id": "eqb9231-short-095",
+      "family_uid": "fm-equilibrium-l7-short-ladder-movable-load",
+      "lesson": "contacts",
+      "title": "Ladder movable load",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform 6 m ladder of weight 80 N rests on rough level ground against a smooth wall. Its angle to the horizontal has tangent 4/3. A load of 160 N can move along the ladder. The coefficient at the floor is \\(\\frac{1}{2}\\).</p><p>Find the largest distance from the foot that the load can reach in equilibrium.</p>",
+      "hint_html": "<p>Combine moment equation and friction inequality.</p>",
+      "answer_html": "<p>\\(\\frac{9}{2}\\) m</p>",
+      "solution_html": "<p>If distance is x, moments about the foot give \\(N=\\frac34(\\frac{80}{2}+\\frac{160x}{6})\\). Horizontal balance gives \\(F=N\\). Require \\(N\\leq(\\frac{1}{2})(240)\\) with \\(0\\leq x\\leq6\\). Therefore \\(\\frac{9}{2}\\) m.</p><p>\\(\\frac{9}{2}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "9/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "9/2",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9}{2}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-095"
+    },
+    {
+      "id": "eqb9231-short-096",
+      "family_uid": "fm-equilibrium-l7-short-friction-reversal",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "variant",
+      "prompt_html": "<p>A block of weight 160 N rests on a rough horizontal floor with coefficient \\(\\frac{2}{5}\\). A horizontal 80 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><p>Find the signed friction when x=90 N, assuming equilibrium.</p>",
+      "hint_html": "<p>Resolve horizontally.</p>",
+      "answer_html": "<p>\\(-10\\) N</p>",
+      "solution_html": "<p>\\(F=80-x\\). Substituting 90 gives a leftward force. Therefore \\(-10\\) N.</p><p>\\(-10\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-10",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-10\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-096"
+    },
+    {
+      "id": "eqb9231-short-097",
+      "family_uid": "fm-equilibrium-l7-short-two-rough-contacts",
+      "lesson": "contacts",
+      "title": "Two rough contacts",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform ladder of weight 100 N rests at 45° to a rough horizontal floor against a rough vertical wall on its right. Floor coefficient is 1/2; wall coefficient is \\(\\frac{2}{5}\\). Let x N be signed upward friction at the wall. Let N be the wall normal.</p><p>Find N when x=0.</p>",
+      "hint_html": "<p>Take moments about the foot.</p>",
+      "answer_html": "<p>\\(50\\) N</p>",
+      "solution_html": "<p>Moments about the foot give \\(N+x=\\frac{100}{2}\\) since the horizontal and vertical moment arms at the wall are equal. Therefore \\(50\\) N.</p><p>\\(50\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "50",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "50",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(50\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-097"
+    },
+    {
+      "id": "eqb9231-short-098",
+      "family_uid": "fm-equilibrium-l7-short-inclined-rod-force",
+      "lesson": "contacts",
+      "title": "Inclined rod force",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of weight 120 N rests with its lower end A on rough horizontal ground. The upper end B is 12 m horizontally to the right and 16 m vertically above A. A horizontal force P to the left acts at B, maintaining equilibrium.</p><p>Find the least coefficient of friction at A.</p>",
+      "hint_html": "<p>Use limiting friction at the minimum.</p>",
+      "answer_html": "<p>\\(\\frac{3}{8}\\)</p>",
+      "solution_html": "<p>Friction acts rightwards with magnitude P. Require \\(P\\leq\\mu(120)\\). Therefore \\(\\frac{3}{8}\\).</p><p>\\(\\frac{3}{8}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3/8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3/8",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{8}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-098"
+    },
+    {
+      "id": "eqb9231-short-099",
+      "family_uid": "fm-equilibrium-l7-short-ladder-with-load",
+      "lesson": "contacts",
+      "title": "Ladder with load",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform ladder of length 5 m and weight 80 N rests on rough horizontal ground against a smooth vertical wall. Its inclination to horizontal has sine 4/5 and cosine 3/5. A 100 N load is at distance 2 m along the ladder from its foot.</p><p>Find the minimum coefficient of friction at the floor.</p>",
+      "hint_html": "<p>Apply limiting inequality at the minimum.</p>",
+      "answer_html": "<p>\\(\\frac{1}{3}\\)</p>",
+      "solution_html": "<p>Horizontal balance gives \\(F=N\\). Require \\(F\\leq\\mu R\\), so \\(\\mu_{min}=\\frac{N}{180}\\). Therefore \\(\\frac{1}{3}\\).</p><p>\\(\\frac{1}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1/3",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-099"
+    },
+    {
+      "id": "eqb9231-mc-058",
+      "family_uid": "fm-equilibrium-l7-mc-friction-reversal",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "short",
+      "prompt_html": "<p>A block of weight 100 N rests on a rough horizontal floor with coefficient \\(\\frac{2}{5}\\). A horizontal 80 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><p>At what value of x is friction zero?</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(80\\) N</p>",
+      "solution_html": "<p>The two horizontal applied forces cancel. Therefore \\(80\\) N.</p><p>\\(80\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-80\\) N",
+            "1": "\\(80\\) N",
+            "2": "\\(40\\) N",
+            "3": "\\(160\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(80\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-058"
+    },
+    {
+      "id": "eqb9231-mc-059",
+      "family_uid": "fm-equilibrium-l7-mc-two-rough-contacts",
+      "lesson": "contacts",
+      "title": "Two rough contacts",
+      "collection": "short",
+      "prompt_html": "<p>A uniform ladder of weight 100 N rests at 45° to a rough horizontal floor against a rough vertical wall on its right. Floor coefficient is 1/2; wall coefficient is \\(\\frac{1}{3}\\). Let x N be signed upward friction at the wall. Let N be the wall normal.</p><p>Find N when x=0.</p>",
+      "hint_html": "<p>Take moments about the foot.</p>",
+      "answer_html": "<p>\\(50\\) N</p>",
+      "solution_html": "<p>Moments about the foot give \\(N+x=\\frac{100}{2}\\) since the horizontal and vertical moment arms at the wall are equal. Therefore \\(50\\) N.</p><p>\\(50\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(100\\) N",
+            "1": "\\(50\\) N",
+            "2": "\\(-50\\) N",
+            "3": "\\(25\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(50\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-059"
+    },
+    {
+      "id": "eqb9231-mc-060",
+      "family_uid": "fm-equilibrium-l7-mc-inclined-rod-force",
+      "lesson": "contacts",
+      "title": "Inclined rod force",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of weight 120 N rests with its lower end A on rough horizontal ground. The upper end B is 6 m horizontally to the right and 8 m vertically above A. A horizontal force P to the left acts at B, maintaining equilibrium.</p><p>Find the least coefficient of friction at A.</p>",
+      "hint_html": "<p>Use limiting friction at the minimum.</p>",
+      "answer_html": "<p>\\(\\frac{3}{8}\\)</p>",
+      "solution_html": "<p>Friction acts rightwards with magnitude P. Require \\(P\\leq\\mu(120)\\). Therefore \\(\\frac{3}{8}\\).</p><p>\\(\\frac{3}{8}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{3}{16}\\)",
+            "1": "\\(\\frac{3}{8}\\)",
+            "2": "\\(- \\frac{3}{8}\\)",
+            "3": "\\(\\frac{3}{4}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{8}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-060"
+    },
+    {
+      "id": "eqb9231-mc-061",
+      "family_uid": "fm-equilibrium-l7-mc-ladder-with-load",
+      "lesson": "contacts",
+      "title": "Ladder with load",
+      "collection": "short",
+      "prompt_html": "<p>A uniform ladder of length 10 m and weight 80 N rests on rough horizontal ground against a smooth vertical wall. Its inclination to horizontal has sine 4/5 and cosine 3/5. A 200 N load is at distance 8 m along the ladder from its foot.</p><p>Find the wall reaction.</p>",
+      "hint_html": "<p>Use vertical wall-reaction arm and horizontal weight arms.</p>",
+      "answer_html": "<p>\\(150\\) N</p>",
+      "solution_html": "<p>Take moments about the foot: \\(N(10)(\\frac{4}{5})=80(5)(\\frac{3}{5})+200(8)(\\frac{3}{5})\\). Therefore \\(150\\) N.</p><p>\\(150\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(150\\) N",
+            "1": "\\(75\\) N",
+            "2": "\\(300\\) N",
+            "3": "\\(-150\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(150\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-061"
+    },
+    {
+      "id": "eqb9231-mc-062",
+      "family_uid": "fm-equilibrium-l7-mc-ladder-movable-load",
+      "lesson": "contacts",
+      "title": "Ladder movable load",
+      "collection": "short",
+      "prompt_html": "<p>A uniform 8 m ladder of weight 80 N rests on rough level ground against a smooth wall. Its angle to the horizontal has tangent 4/3. A load of 320 N can move along the ladder. The coefficient at the floor is \\(\\frac{9}{40}\\).</p><p>Find the normal reaction at the floor.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(400\\) N</p>",
+      "solution_html": "<p>\\(R=80+320\\). Therefore \\(400\\) N.</p><p>\\(400\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(800\\) N",
+            "1": "\\(200\\) N",
+            "2": "\\(-400\\) N",
+            "3": "\\(400\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(400\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-062"
+    },
+    {
+      "id": "eqb9231-mc-063",
+      "family_uid": "fm-equilibrium-l7-mc-friction-reversal",
+      "lesson": "contacts",
+      "title": "Friction reversal",
+      "collection": "variant",
+      "prompt_html": "<p>A block of weight 120 N rests on a rough horizontal floor with coefficient \\(\\frac{2}{5}\\). A horizontal 90 N force acts left and a variable force x N acts right. Both act at base level, x≥0; rightwards is positive.</p><p>At what value of x is friction zero?</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(90\\) N</p>",
+      "solution_html": "<p>The two horizontal applied forces cancel. Therefore \\(90\\) N.</p><p>\\(90\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(90\\) N",
+            "1": "\\(-90\\) N",
+            "2": "\\(180\\) N",
+            "3": "\\(45\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(90\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-063"
     }
   ]
 }

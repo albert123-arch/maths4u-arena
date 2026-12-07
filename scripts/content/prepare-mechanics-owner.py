@@ -89,6 +89,7 @@ def lesson(chapter,n,old_study):
    question,body=text.split('\n\n',1)if'\n\n'in text else re.split(r'(?<=\.)\s+',text,maxsplit=1);body=re.sub(r'^\*\*(?:Method|Solution)\.\*\*\s*','',body)
    steps=[v.strip()for v in re.split(r'\n\s*\n',body)if v.strip()]
    if len(steps)==1:steps=[v.strip()for v in re.split(r'(?<=\.) (?=(?:Therefore|The |Its |Using |A |So |Find |At |Taking |Hence ))',body)if v.strip()]
+   if chapter=='equilibrium'and n==7 and len(examples)==2:label='Optional single-body two-contact application — '+label
    examples.append(dict(title=label,question=convert(question),solution=[convert(v)for v in steps]));blocks.append(dict(kind='example',index=len(examples)-1))
   else:blocks.append(dict(kind='key'if label.lower().startswith('key idea')else'text',**({'title':label}if not label.lower().startswith('key idea')else{}),html=convert(text)))
  if 'extra_example'in data:
