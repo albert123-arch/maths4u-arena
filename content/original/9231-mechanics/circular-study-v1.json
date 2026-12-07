@@ -1641,27 +1641,33 @@
     ]
   },
   "fm_circular_stages": {
-    "updatedOn": "2026-11-21",
-    "description": "Transfer tangent velocity between stages, account for changes of radius and use impulse at a collision.",
+    "updatedOn": "2026-12-08",
+    "description": "Circular motion and subsequent flight for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
     "sections": [
       {
-        "id": "radius-changes-at-a-peg",
-        "title": "Which quantities change instantly when a peg catches the string?",
-        "label": "Carry the tangent speed",
-        "intro": "<p>When the instantaneous new circle has the same tangent and ideal contact makes no tangential impulse, speed is unchanged. Radius and tension can change.</p>",
-        "minutes": 5,
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "radius-changes-at-a-peg",
+          "check-the-smaller-circle",
+          "impact-at-the-bottom",
+          "horizontal-tangent-flight",
+          "inclined-tangent-flight"
+        ],
+        "intro": "<p>Calculate release angle, position and tangent velocity, then use the correct new initial conditions for free flight.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall the first release event, signed tangent components and projectile equations. Review /courses/maths4u-9231-mechanics/chapters/projectiles if needed.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Use the remaining free string length as the new radius.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/circular/peg-and-two-radii.svg",
-              "alt": "At the bottom B, the support lies directly above a peg and B. Two circular arcs have the same tangent at B.",
-              "caption": "<p>A shorter free length gives a different inward acceleration even though the tangent speed at B is unchanged.</p>",
-              "width": 480,
-              "height": 260
-            }
+            "html": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/09-release.svg\" width=\"203\" height=\"196\" alt=\"A particle leaves a circular constraint tangentially, then follows a parabola.\"><figcaption>A particle leaves a circular constraint tangentially, then follows a parabola.</figcaption></figure><p>Once the string slackens or the particle leaves a smooth surface, gravity alone governs the next stage (until another constraint is reached). At release there is no impulse, so the velocity is continuous. For motion up the right-hand side of an inner circle, at angle \\(\\theta\\) from downward vertical, take right and up positive:</p><p>\\[x_0=r\\sin\\theta,\\quad y_0=-r\\cos\\theta,\\] \\[v_x=v\\cos\\theta,\\quad v_y=v\\sin\\theta.\\]</p><p>With time \\(t\\) measured from release,</p><p>\\[x=x_0+v_xt,\\qquad y=y_0+v_yt-\\frac12gt^2.\\]</p><p>For an exterior sphere descending to the right at angle \\(\\phi\\) from upward vertical, use \\(x_0=r\\sin\\phi\\), \\(y_0=r\\cos\\phi\\), \\(v_x=v\\cos\\phi\\), \\(v_y=-v\\sin\\phi\\).</p>"
           },
           {
             "kind": "example",
@@ -1669,372 +1675,264 @@
           },
           {
             "kind": "check",
-            "id": "stages-radius-changes-at-a-peg-check",
-            "title": "Track the velocity when a peg changes the circle",
-            "prompt": "<p>A ball of mass \\(3\\) kilograms on a taut string of length \\(\\frac{5}{2}\\) metres crosses the bottom at \\(6\\,\\mathrm{m\\,s^{-1}}\\). At that instant the string catches on a peg directly above the ball, leaving a new free length \\(\\frac{3}{2}\\) metres. Assume the smooth instantaneous change preserves tangential speed. Find the tension immediately before and immediately after the catch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l09-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>An inner-circle particle leaves a finite arc at its top, radius 1 m, travelling horizontally at 4 m/s. It falls to the level of the lowest point. Find the flight time and horizontal distance from the centre line.</p>",
             "fields": [
               {
-                "key": "before",
-                "label": "Tension before the catch",
+                "key": "t",
+                "label": "Positive flight time",
                 "type": "number",
-                "expected": "366/5"
+                "expected": "sqrt(2/5)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(2/5)",
+                  "unit": "s",
+                  "precision": "3sf"
+                }
               },
               {
-                "key": "after",
-                "label": "Tension after the catch",
+                "key": "distance",
+                "label": "Distance from centre line",
                 "type": "number",
-                "expected": "102"
-              }
-            ],
-            "hint": "<p>Use the free length below the peg as the new radius. The change is in radial acceleration, not the depth of the ball at the instant.</p>",
-            "solution": "<p>The bottom velocity is horizontal and tangent to each of the two circles. Use the same speed and change the radius.</p><p>At the bottom the inward resultant is \\(T-mg\\). With the first radius the tension is \\(\\frac{366}{5}\\,\\mathrm N\\).</p><p>With the smaller radius the tension increases to \\(102\\,\\mathrm N\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not re-use the old radius after the catch.</p>"
-          }
-        ]
-      },
-      {
-        "id": "check-the-smaller-circle",
-        "title": "Can the new circle be completed after the catch?",
-        "label": "Test the new top",
-        "intro": "<p>After a smooth catch, use the common bottom state and the new circle height. Energy and the constraint supply separate checks.</p>",
-        "minutes": 5,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Compare the energy-predicted speed at the new top with the minimum speed needed for non-negative tension.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "stages-check-the-smaller-circle-check",
-            "title": "Test the new circle after a peg changes the radius",
-            "prompt": "<p>A ball passes the bottom of a vertical circle with speed \\(3 \\sqrt{6}\\,\\mathrm{m\\,s^{-1}}\\). Its initially taut string has length \\(3\\) metres. It catches a fixed peg directly above the ball and has free length \\(\\frac{6}{5}\\) metres after the catch. Assume the tangent velocity is unchanged. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the predicted squared speed at the new top and decide whether the new full circle is possible.</p>",
-            "fields": [
-              {
-                "key": "top",
-                "label": "Predicted squared speed at the new top",
-                "type": "number",
-                "expected": "6"
-              },
-              {
-                "key": "complete",
-                "label": "Complete new circle",
-                "type": "choice",
-                "expected": "no",
-                "options": {
-                  "yes": "Possible",
-                  "no": "Impossible"
+                "expected": "4*sqrt(2/5)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4*sqrt(2/5)",
+                  "unit": "m",
+                  "precision": "3sf"
                 }
               }
             ],
-            "hint": "<p>Test the new radius using the same bottom speed. An energy-only top speed is not enough to prove tension stays non-negative.</p>",
-            "solution": "<p>The new circle uses the shorter free length. Its top is \\(\\frac{12}{5}\\) metres above the catch point.</p><p>The energy equation predicts squared speed \\(6\\) at the top. The string’s non-negative tension condition requires squared speed at least \\(12\\) there.</p><p>The predicted squared speed is \\(6\\). Therefore the complete new circle is not possible.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>A successful old orbit does not prove the same force at the new radius.</p>"
+            "hint": "<p>The vertical drop is the full diameter. Use positive time and then multiply by horizontal speed.</p>",
+            "solution": "<p>Take the centre as origin. Departure is at \\(y=1\\), landing at \\(y=-1\\), with \\(v_y=0\\). Thus \\(-1=1-5t^2\\), so \\(t=\\sqrt{\\frac{2}{5}}\\). The horizontal distance is \\(4t=4\\sqrt{\\frac{2}{5}}\\) m. The finite arc is no longer a constraint.</p>"
           }
         ]
       },
       {
-        "id": "impact-at-the-bottom",
-        "title": "Which law applies at an instantaneous collision?",
-        "label": "Use the impact law first",
-        "intro": "<p>An impact can change tangent speed abruptly. Use momentum in a direction with no external impulse and use restitution along the line of centres.</p>",
-        "minutes": 7,
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Find the immediate new velocities, then restart circular motion with the new speed.</p>"
+            "kind": "example",
+            "index": 1
           },
           {
             "kind": "example",
             "index": 2
           },
           {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l09-explorer",
+            "chapter": "circular",
+            "exploration": "release"
+          },
+          {
             "kind": "check",
-            "id": "stages-impact-at-the-bottom-check",
-            "title": "Recalculate speed after a tangential impact",
-            "prompt": "<p>A ball of mass \\(3\\) kilograms on a taut string of length \\(\\frac{5}{2}\\) metres strikes a stationary ball of mass \\(\\frac{3}{2}\\) kilograms at the bottom of a vertical circle. It was moving at \\(6\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l09-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Immediately after a smooth release with no impulse, which vector is tangent and which points vertically down?</p>",
             "fields": [
               {
-                "key": "speed",
-                "label": "First ball's immediate speed",
-                "type": "number",
-                "expected": "10/3"
-              },
-              {
-                "key": "tension",
-                "label": "Tension just after impact",
-                "type": "number",
-                "expected": "130/3"
+                "key": "vectors",
+                "label": "Velocity and acceleration after release",
+                "type": "choice",
+                "options": {
+                  "A": "Both are tangent.",
+                  "B": "Velocity is tangent initially; acceleration is vertically down.",
+                  "C": "Velocity becomes vertically down at once."
+                },
+                "expected": "B"
               }
             ],
-            "hint": "<p>Energy need not be conserved during impact. Solve the impact first, then write the radial equation.</p>",
-            "solution": "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p><p>The first ball leaves with speed \\(\\frac{10}{3}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{16}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{130}{3}\\,\\mathrm N\\).</p>"
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>No impulse means continuous velocity, initially along the tangent. The constraint force has vanished, so acceleration is \\(-g\\) vertically, not tangent to the former circle.</p>"
           },
           {
             "kind": "mistake",
-            "html": "<p>Mechanical energy need not survive an inelastic impact.</p>"
+            "html": "<p>Do not force horizontal velocity to be positive or continue circular equations after release. Acceleration after release is gravity, not a tangent vector.</p>"
           },
           {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "stages-impact-at-the-bottom-follow-up",
-            "title": "Recalculate speed after a tangential impact",
-            "prompt": "<p>A ball of mass \\(5\\) kilograms on a taut string of length \\(\\frac{7}{2}\\) metres strikes a stationary ball of mass \\(\\frac{5}{2}\\) kilograms at the bottom of a vertical circle. It was moving at \\(8\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "speed",
-                "label": "First ball's immediate speed",
-                "type": "number",
-                "expected": "40/9"
-              },
-              {
-                "key": "tension",
-                "label": "Tension just after impact",
-                "type": "number",
-                "expected": "44350/567"
-              }
-            ],
-            "hint": "<p>Energy need not be conserved during impact. Solve the impact first, then write the radial equation.</p>",
-            "solution": "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p><p>The first ball leaves with speed \\(\\frac{40}{9}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{64}{9}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{44350}{567}\\,\\mathrm N\\).</p>"
+            "kind": "tip",
+            "html": "<p>Write the release coordinates and signed components explicitly, reset time and check the first physical event of the next stage.</p>"
           }
         ]
       },
       {
-        "id": "horizontal-tangent-flight",
-        "title": "What happens after release along a horizontal tangent?",
-        "label": "Start free flight",
-        "intro": "<p>The last tangent is the initial velocity of the free flight. Weight is the only force in the particle model after release.</p>",
-        "minutes": 5,
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Use the positive time from the vertical fall and multiply by horizontal speed.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "stages-horizontal-tangent-flight-check",
-            "title": "Transfer tangent velocity into free flight",
-            "prompt": "<p>A ball loses its constraint at speed \\(6\\,\\mathrm{m\\,s^{-1}}\\), moving right and horizontally. A level floor lies \\(5\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
+            "id": "fm-circular-v1-l09-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A string starts at the bottom with \\(u^2=4gr\\). At slackening give the sign of the horizontal velocity, the greatest height above the bottom divided by \\(r\\) and the ratio of re-tension time to apex time. Assume free flight has no obstacle.</p>",
             "fields": [
               {
-                "key": "time",
-                "label": "Time from release",
+                "key": "sign",
+                "label": "Horizontal velocity direction",
                 "type": "number",
-                "expected": "1"
+                "expected": "Left",
+                "mechanics": {
+                  "kind": "classification",
+                  "accepted": [
+                    "Left",
+                    "negative",
+                    "to the left"
+                  ]
+                }
               },
               {
-                "key": "range",
-                "label": "Horizontal range",
+                "key": "height",
+                "label": "Maximum height above bottom divided by r",
                 "type": "number",
-                "expected": "6"
-              }
-            ],
-            "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
-            "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(6\\,\\mathrm{m\\,s^{-1}}\\) and \\(0\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(-5\\) metres. The positive time is \\(1\\) seconds.</p><p>The horizontal range is \\(6\\) metres with unchanged horizontal velocity.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The former inward acceleration does not continue after release.</p>"
-          }
-        ]
-      },
-      {
-        "id": "inclined-tangent-flight",
-        "title": "How does a tilted release change the flight equations?",
-        "label": "Resolve the departure direction",
-        "intro": "<p>A non-horizontal tangent adds an initial vertical component. Choose release as the location and time origin for the flight.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Use the two initial components in the separate projectile equations, and select the positive event time.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "stages-inclined-tangent-flight-check",
-            "title": "Transfer tangent velocity into free flight",
-            "prompt": "<p>A ball loses its constraint at speed \\(6\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{7}{5}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
-            "fields": [
-              {
-                "key": "time",
-                "label": "Time from release",
-                "type": "number",
-                "expected": "1"
+                "expected": "50/27",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "50/27",
+                  "unit": "",
+                  "precision": "exact"
+                }
               },
               {
-                "key": "range",
-                "label": "Horizontal range",
+                "key": "ratio",
+                "label": "Re-tension time divided by apex time",
                 "type": "number",
-                "expected": "24/5"
+                "expected": "4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4",
+                  "unit": "",
+                  "precision": "exact"
+                }
               }
             ],
-            "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
-            "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{24}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{18}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{7}{5}\\) metres. The positive time is \\(1\\) seconds.</p><p>The horizontal range is \\(\\frac{24}{5}\\) metres with unchanged horizontal velocity.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not use the radius direction as the velocity direction.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "stages-inclined-tangent-flight-follow-up",
-            "title": "Transfer tangent velocity into free flight",
-            "prompt": "<p>A ball loses its constraint at speed \\(8\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{53}{9}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
-            "fields": [
-              {
-                "key": "time",
-                "label": "Time from release",
-                "type": "number",
-                "expected": "5/3"
-              },
-              {
-                "key": "range",
-                "label": "Horizontal range",
-                "type": "number",
-                "expected": "32/3"
-              }
-            ],
-            "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
-            "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{32}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{24}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{53}{9}\\) metres. The positive time is \\(\\frac{5}{3}\\) seconds.</p><p>The horizontal range is \\(\\frac{32}{3}\\) metres with unchanged horizontal velocity.</p>"
+            "hint": "<p>Use signed tangent components. Solve the first positive return to the circle before accepting the projectile apex.</p>",
+            "solution": "<p>At release \\(\\cos\\theta=-\\frac{2}{3}\\), so \\(v_x<0\\). Release height is \\(\\frac{5r}{3}\\) and the extra rise is \\(\\frac{5r}{27}\\), giving \\(\\frac{50r}{27}\\). The first positive return to distance \\(r\\) has \\(t=\\frac{4v_y}{g}\\), while the apex has \\(t=\\frac{v_y}{g}\\). Their ratio is \\(4\\), proving the apex occurs before re-tension.</p>"
           }
         ]
       }
     ],
     "examples": [
       {
-        "title": "Track the velocity when a peg changes the circle",
-        "question": "<p>A ball of mass \\(2\\) kilograms on a taut string of length \\(2\\) metres crosses the bottom at \\(5\\,\\mathrm{m\\,s^{-1}}\\). At that instant the string catches on a peg directly above the ball, leaving a new free length \\(\\frac{6}{5}\\) metres. Assume the smooth instantaneous change preserves tangential speed. Find the tension immediately before and immediately after the catch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 9A — height after slackening",
+        "question": "<p>A particle on a string of length \\(a\\) starts at the bottom with \\(u^2=4ga\\). Find the greatest height above the bottom before the string becomes taut again, assuming unobstructed free flight.</p>",
         "solution": [
-          "<p>The bottom velocity is horizontal and tangent to each of the two circles. Use the same speed and change the radius.</p>",
-          "<p>At the bottom the inward resultant is \\(T-mg\\). With the first radius the tension is \\(45\\,\\mathrm N\\).</p>",
-          "<p>With the smaller radius the tension increases to \\(\\frac{185}{3}\\,\\mathrm N\\).</p>"
+          "<p>Set \\(T=0\\):</p>",
+          "<p>\\[\\cos\\theta=-\\frac{2}{3},\\quad \\sin\\theta=\\frac{\\sqrt{5}}{3},\\quad v^2=\\frac{2ga}{3.}\\]</p>",
+          "<p>The release height is \\(\\frac{5a}{3}\\). The vertical component is \\(v_y=\\frac{v\\sqrt{5}}{3}\\), so the additional rise is</p>",
+          "<p>\\[\\frac{v_y^2}{2g}=\\frac{5a}{27}.\\]</p>",
+          "<p>The required height is \\(\\frac{50a}{27}\\). The horizontal component is negative, not positive. To verify reachability of the apex, let \\(\\tau=t\\sqrt{\\frac{g}{a}}\\). During flight, the squared distance from the centre divided by \\(a^2\\) equals \\(1-\\sqrt{\\frac{10}{27}}\\,\\tau^3+\\frac{\\tau^4}{4}\\). It stays below 1 for \\(0<\\tau<4\\sqrt{\\frac{10}{27}}\\), and the apex occurs at \\(\\tau=\\sqrt{\\frac{10}{27}}\\). Thus the string stays slack until the apex.</p>"
         ]
       },
       {
-        "title": "Test the new circle after a peg changes the radius",
-        "question": "<p>A ball passes the bottom of a vertical circle with speed \\(\\sqrt{55}\\,\\mathrm{m\\,s^{-1}}\\). Its initially taut string has length \\(\\frac{5}{2}\\) metres. It catches a fixed peg directly above the ball and has free length \\(1\\) metres after the catch. Assume the tangent velocity is unchanged. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the predicted squared speed at the new top and decide whether the new full circle is possible.</p>",
+        "title": "Worked example 9B — landing after exterior release",
+        "question": "<p>A particle leaves a hemisphere of radius 2 m at \\(\\cos\\phi=\\frac{3}{4}\\), after starting at the top. The plane face is on the ground. Find the landing time and distance from the centre of the plane face.</p>",
         "solution": [
-          "<p>The new circle uses the shorter free length. Its top is \\(2\\) metres above the catch point.</p>",
-          "<p>The energy equation predicts squared speed \\(15\\) at the top. The string’s non-negative tension condition requires squared speed at least \\(10\\) there.</p>",
-          "<p>The predicted squared speed is \\(15\\). Therefore the complete new circle is possible.</p>"
+          "<p>At release \\(x_0=\\frac{\\sqrt{7}}{2}\\), \\(y_0=1.5\\) and \\(v=\\sqrt{15}\\) m/s. Then \\(v_x=\\frac{3\\sqrt{15}}{4}\\), \\(v_y=-\\frac{\\sqrt{105}}{4}\\). Solve \\(0=1.5-(\\frac{\\sqrt{105}}{4})t-5t^2\\), giving \\(t=\\frac{(\\sqrt{585}-\\sqrt{105})}{40}\\approx0.348\\) s. The landing distance from the centre of the plane face is \\(x_0+v_xt\\approx2.34\\) m. The trajectory is exterior to the sphere after release (distance from its centre increases for positive flight times).</p>"
         ]
       },
       {
-        "title": "Recalculate speed after a tangential impact",
-        "question": "<p>A ball of mass \\(2\\) kilograms on a taut string of length \\(2\\) metres strikes a stationary ball of mass \\(1\\) kilograms at the bottom of a vertical circle. It was moving at \\(5\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 9C — endpoint release is a different event",
+        "question": "<p>An arc of radius \\(2\\) m ends at its top. A particle leaves to the left at \\(3\\) m/s. Find its landing point at the level of the bottom of the circle, assuming no obstacle after departure.</p>",
         "solution": [
-          "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p>",
-          "<p>The first ball leaves with speed \\(\\frac{25}{9}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{40}{9}\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{2245}{81}\\,\\mathrm N\\).</p>"
-        ]
-      },
-      {
-        "title": "Recalculate speed after a tangential impact",
-        "question": "<p>A ball of mass \\(4\\) kilograms on a taut string of length \\(3\\) metres strikes a stationary ball of mass \\(2\\) kilograms at the bottom of a vertical circle. It was moving at \\(7\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p>",
-          "<p>The first ball leaves with speed \\(\\frac{35}{9}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{56}{9}\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{14620}{243}\\,\\mathrm N\\).</p>"
-        ]
-      },
-      {
-        "title": "Transfer tangent velocity into free flight",
-        "question": "<p>A ball loses its constraint at speed \\(5\\,\\mathrm{m\\,s^{-1}}\\), moving right and horizontally. A level floor lies \\(\\frac{20}{9}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
-        "solution": [
-          "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(5\\,\\mathrm{m\\,s^{-1}}\\) and \\(0\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Use the free-flight vertical equation with displacement \\(- \\frac{20}{9}\\) metres. The positive time is \\(\\frac{2}{3}\\) seconds.</p>",
-          "<p>The horizontal range is \\(\\frac{10}{3}\\) metres with unchanged horizontal velocity.</p>"
-        ]
-      },
-      {
-        "title": "Transfer tangent velocity into free flight",
-        "question": "<p>A ball loses its constraint at speed \\(5\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{2}{9}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
-        "solution": [
-          "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(4\\,\\mathrm{m\\,s^{-1}}\\) and \\(3\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Use the free-flight vertical equation with displacement \\(- \\frac{2}{9}\\) metres. The positive time is \\(\\frac{2}{3}\\) seconds.</p>",
-          "<p>The horizontal range is \\(\\frac{8}{3}\\) metres with unchanged horizontal velocity.</p>"
-        ]
-      },
-      {
-        "title": "Transfer tangent velocity into free flight",
-        "question": "<p>A ball loses its constraint at speed \\(7\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{148}{45}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
-        "solution": [
-          "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{28}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{21}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Use the free-flight vertical equation with displacement \\(- \\frac{148}{45}\\) metres. The positive time is \\(\\frac{4}{3}\\) seconds.</p>",
-          "<p>The horizontal range is \\(\\frac{112}{15}\\) metres with unchanged horizontal velocity.</p>"
+          "<p>Use the centre as origin: \\((x_0,y_0)=(0,2)\\) and \\((v_x,v_y)=(-3,0)\\). The ground level is \\(y=-2\\).</p>",
+          "<p>The flight equation \\(-2=2-5t^2\\) gives \\(t=\\frac{2}{\\sqrt{5}}\\) s, using the positive root.</p>",
+          "<p>Then \\(x=-3t=-\\frac{6}{\\sqrt{5}}\\) m. The distance from the centre line is \\(\\frac{6}{\\sqrt{5}}\\) m; the signed coordinate is negative. This departure is at a geometric endpoint, so it need not satisfy zero reaction.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "glossary": [
+      {
+        "term": "Release state",
+        "definition": "<p>Position and tangent velocity when the previous constraint ends.</p>"
+      },
+      {
+        "term": "Continuous velocity",
+        "definition": "<p>A smooth release without impulse does not instantaneously change velocity.</p>"
+      },
+      {
+        "term": "Signed components",
+        "definition": "<p>Resolve velocity relative to fixed positive coordinate directions.</p>"
+      },
+      {
+        "term": "Time origin",
+        "definition": "<p>Set t=0 at departure for the projectile stage.</p>"
+      },
+      {
+        "term": "Common height datum",
+        "definition": "<p>Energy heights and flight coordinates must refer to stated compatible levels.</p>"
+      },
+      {
+        "term": "Re-tension",
+        "definition": "<p>The next contact with the inextensible string-length boundary, ending the free-flight model.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Inner ascent: \\((x_0,y_0)=(r\\sin\\theta,-r\\cos\\theta)\\), \\((v_x,v_y)=(v\\cos\\theta,v\\sin\\theta)\\). Exterior descent: \\((r\\sin\\phi,r\\cos\\phi)\\) and \\((v\\cos\\phi,-v\\sin\\phi)\\). Then \\(x=x_0+v_xt\\), \\(y=y_0+v_yt-\\frac{gt^2}{2}\\). Check the next contact or re-tension before using an apex or landing. At string slackening with \\(2<k<5\\), first re-tension time is \\(\\frac{4v_y}{g}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/09-release.svg\" width=\"203\" height=\"196\" alt=\"A particle leaves a circular constraint tangentially, then follows a parabola.\"><figcaption>A particle leaves a circular constraint tangentially, then follows a parabola.</figcaption></figure>",
+      "checks": "<p>For string \\(k=4\\), the accessible maximum height above the bottom is \\(\\frac{50r}{27}\\). A top endpoint falling one diameter has \\(t=\\sqrt{\\frac{4r}{g}}\\).</p>",
+      "examTip": "<p>Write the release coordinates and signed components explicitly, reset time and check the first physical event of the next stage.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [
+      {
+        "href": "/courses/maths4u-9231-mechanics/chapters/projectiles",
+        "label": "Projectiles: signed components and a new time origin"
+      }
+    ],
+    "previousChecks": [
       {
         "kind": "check",
-        "id": "stages-radius-changes-at-a-peg-extra",
+        "id": "stages-radius-changes-at-a-peg-check",
         "title": "Track the velocity when a peg changes the circle",
-        "prompt": "<p>A ball of mass \\(4\\) kilograms on a taut string of length \\(3\\) metres crosses the bottom at \\(7\\,\\mathrm{m\\,s^{-1}}\\). At that instant the string catches on a peg directly above the ball, leaving a new free length \\(\\frac{9}{5}\\) metres. Assume the smooth instantaneous change preserves tangential speed. Find the tension immediately before and immediately after the catch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball of mass \\(3\\) kilograms on a taut string of length \\(\\frac{5}{2}\\) metres crosses the bottom at \\(6\\,\\mathrm{m\\,s^{-1}}\\). At that instant the string catches on a peg directly above the ball, leaving a new free length \\(\\frac{3}{2}\\) metres. Assume the smooth instantaneous change preserves tangential speed. Find the tension immediately before and immediately after the catch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "before",
             "label": "Tension before the catch",
             "type": "number",
-            "expected": "316/3"
+            "expected": "366/5"
           },
           {
             "key": "after",
             "label": "Tension after the catch",
             "type": "number",
-            "expected": "1340/9"
+            "expected": "102"
           }
         ],
         "hint": "<p>Use the free length below the peg as the new radius. The change is in radial acceleration, not the depth of the ball at the instant.</p>",
-        "solution": "<p>The bottom velocity is horizontal and tangent to each of the two circles. Use the same speed and change the radius.</p><p>At the bottom the inward resultant is \\(T-mg\\). With the first radius the tension is \\(\\frac{316}{3}\\,\\mathrm N\\).</p><p>With the smaller radius the tension increases to \\(\\frac{1340}{9}\\,\\mathrm N\\).</p>"
+        "solution": "<p>The bottom velocity is horizontal and tangent to each of the two circles. Use the same speed and change the radius.</p><p>At the bottom the inward resultant is \\(T-mg\\). With the first radius the tension is \\(\\frac{366}{5}\\,\\mathrm N\\).</p><p>With the smaller radius the tension increases to \\(102\\,\\mathrm N\\).</p>"
       },
       {
         "kind": "check",
-        "id": "stages-check-the-smaller-circle-extra",
+        "id": "stages-check-the-smaller-circle-check",
         "title": "Test the new circle after a peg changes the radius",
-        "prompt": "<p>A ball passes the bottom of a vertical circle with speed \\(\\sqrt{77}\\,\\mathrm{m\\,s^{-1}}\\). Its initially taut string has length \\(\\frac{7}{2}\\) metres. It catches a fixed peg directly above the ball and has free length \\(\\frac{7}{5}\\) metres after the catch. Assume the tangent velocity is unchanged. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the predicted squared speed at the new top and decide whether the new full circle is possible.</p>",
+        "prompt": "<p>A ball passes the bottom of a vertical circle with speed \\(3 \\sqrt{6}\\,\\mathrm{m\\,s^{-1}}\\). Its initially taut string has length \\(3\\) metres. It catches a fixed peg directly above the ball and has free length \\(\\frac{6}{5}\\) metres after the catch. Assume the tangent velocity is unchanged. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the predicted squared speed at the new top and decide whether the new full circle is possible.</p>",
         "fields": [
           {
             "key": "top",
             "label": "Predicted squared speed at the new top",
             "type": "number",
-            "expected": "21"
+            "expected": "6"
           },
           {
             "key": "complete",
             "label": "Complete new circle",
             "type": "choice",
-            "expected": "yes",
+            "expected": "no",
             "options": {
               "yes": "Possible",
               "no": "Impossible"
@@ -2042,98 +1940,117 @@
           }
         ],
         "hint": "<p>Test the new radius using the same bottom speed. An energy-only top speed is not enough to prove tension stays non-negative.</p>",
-        "solution": "<p>The new circle uses the shorter free length. Its top is \\(\\frac{14}{5}\\) metres above the catch point.</p><p>The energy equation predicts squared speed \\(21\\) at the top. The string’s non-negative tension condition requires squared speed at least \\(14\\) there.</p><p>The predicted squared speed is \\(21\\). Therefore the complete new circle is possible.</p>"
+        "solution": "<p>The new circle uses the shorter free length. Its top is \\(\\frac{12}{5}\\) metres above the catch point.</p><p>The energy equation predicts squared speed \\(6\\) at the top. The string’s non-negative tension condition requires squared speed at least \\(12\\) there.</p><p>The predicted squared speed is \\(6\\). Therefore the complete new circle is not possible.</p>"
       },
       {
         "kind": "check",
-        "id": "stages-impact-at-the-bottom-extra",
+        "id": "stages-impact-at-the-bottom-check",
         "title": "Recalculate speed after a tangential impact",
-        "prompt": "<p>A ball of mass \\(6\\) kilograms on a taut string of length \\(4\\) metres strikes a stationary ball of mass \\(3\\) kilograms at the bottom of a vertical circle. It was moving at \\(9\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball of mass \\(3\\) kilograms on a taut string of length \\(\\frac{5}{2}\\) metres strikes a stationary ball of mass \\(\\frac{3}{2}\\) kilograms at the bottom of a vertical circle. It was moving at \\(6\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "speed",
             "label": "First ball's immediate speed",
             "type": "number",
-            "expected": "5"
+            "expected": "10/3"
           },
           {
             "key": "tension",
             "label": "Tension just after impact",
             "type": "number",
-            "expected": "195/2"
+            "expected": "130/3"
           }
         ],
         "hint": "<p>Energy need not be conserved during impact. Solve the impact first, then write the radial equation.</p>",
-        "solution": "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p><p>The first ball leaves with speed \\(5\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{195}{2}\\,\\mathrm N\\).</p>"
+        "solution": "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p><p>The first ball leaves with speed \\(\\frac{10}{3}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{16}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{130}{3}\\,\\mathrm N\\).</p>"
       },
       {
         "kind": "check",
-        "id": "stages-horizontal-tangent-flight-extra",
+        "id": "stages-impact-at-the-bottom-follow-up",
+        "title": "Recalculate speed after a tangential impact",
+        "prompt": "<p>A ball of mass \\(5\\) kilograms on a taut string of length \\(\\frac{7}{2}\\) metres strikes a stationary ball of mass \\(\\frac{5}{2}\\) kilograms at the bottom of a vertical circle. It was moving at \\(8\\,\\mathrm{m\\,s^{-1}}\\) and the direct horizontal impact has coefficient of restitution \\(\\frac{1}{3}\\). Find the first ball’s immediate speed and subsequent tension at the bottom. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "First ball's immediate speed",
+            "type": "number",
+            "expected": "40/9"
+          },
+          {
+            "key": "tension",
+            "label": "Tension just after impact",
+            "type": "number",
+            "expected": "44350/567"
+          }
+        ],
+        "hint": "<p>Energy need not be conserved during impact. Solve the impact first, then write the radial equation.</p>",
+        "solution": "<p>External support impulses have no horizontal component at the bottom. Conserve horizontal momentum and use the restitution relation along the line of centres.</p><p>The first ball leaves with speed \\(\\frac{40}{9}\\,\\mathrm{m\\,s^{-1}}\\), and the second with speed \\(\\frac{64}{9}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Apply the radial equation at the bottom with the first ball’s new speed. Its tension is \\(\\frac{44350}{567}\\,\\mathrm N\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-horizontal-tangent-flight-check",
         "title": "Transfer tangent velocity into free flight",
-        "prompt": "<p>A ball loses its constraint at speed \\(7\\,\\mathrm{m\\,s^{-1}}\\), moving right and horizontally. A level floor lies \\(\\frac{80}{9}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
+        "prompt": "<p>A ball loses its constraint at speed \\(6\\,\\mathrm{m\\,s^{-1}}\\), moving right and horizontally. A level floor lies \\(5\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
         "fields": [
           {
             "key": "time",
             "label": "Time from release",
             "type": "number",
-            "expected": "4/3"
+            "expected": "1"
           },
           {
             "key": "range",
             "label": "Horizontal range",
             "type": "number",
-            "expected": "28/3"
+            "expected": "6"
           }
         ],
         "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
-        "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(7\\,\\mathrm{m\\,s^{-1}}\\) and \\(0\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{80}{9}\\) metres. The positive time is \\(\\frac{4}{3}\\) seconds.</p><p>The horizontal range is \\(\\frac{28}{3}\\) metres with unchanged horizontal velocity.</p>"
+        "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(6\\,\\mathrm{m\\,s^{-1}}\\) and \\(0\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(-5\\) metres. The positive time is \\(1\\) seconds.</p><p>The horizontal range is \\(6\\) metres with unchanged horizontal velocity.</p>"
       },
       {
         "kind": "check",
-        "id": "stages-inclined-tangent-flight-extra",
+        "id": "stages-inclined-tangent-flight-check",
         "title": "Transfer tangent velocity into free flight",
-        "prompt": "<p>A ball loses its constraint at speed \\(9\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{46}{5}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
+        "prompt": "<p>A ball loses its constraint at speed \\(6\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{7}{5}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
         "fields": [
           {
             "key": "time",
             "label": "Time from release",
             "type": "number",
-            "expected": "2"
+            "expected": "1"
           },
           {
             "key": "range",
             "label": "Horizontal range",
             "type": "number",
-            "expected": "72/5"
+            "expected": "24/5"
           }
         ],
         "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
-        "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{36}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{27}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{46}{5}\\) metres. The positive time is \\(2\\) seconds.</p><p>The horizontal range is \\(\\frac{72}{5}\\) metres with unchanged horizontal velocity.</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Tangent velocity",
-        "definition": "<p>Instantaneous velocity along the tangent to the circle.</p>"
+        "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{24}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{18}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{7}{5}\\) metres. The positive time is \\(1\\) seconds.</p><p>The horizontal range is \\(\\frac{24}{5}\\) metres with unchanged horizontal velocity.</p>"
       },
       {
-        "term": "Peg",
-        "definition": "<p>A fixed point that can shorten the free part of a string.</p>"
-      },
-      {
-        "term": "Impulse",
-        "definition": "<p>Force accumulated through a short event, equal to the change in momentum.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Ideal catch</th><td>Keep tangent speed and use the new radius.</td></tr><tr><th scope=\"row\">Collision</th><td>Use the applicable momentum and restitution laws first.</td></tr><tr><th scope=\"row\">Release</th><td>Use tangent velocity as the projectile initial velocity.</td></tr><tr><th scope=\"row\">New circle</th><td>Check its own force and energy conditions.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>If bottom radius is halved with speed unchanged, what happens to \\(\\frac{v^2}{r}\\)?</p><p><strong>Check</strong> It doubles.</p>",
-      "checks": "<ul><li>Do not re-use the old radius after the catch.</li><li>A successful old orbit does not prove the same force at the new radius.</li></ul>",
-      "examTip": "<p>Write the position, velocity and force model before and after each change.</p>"
-    },
-    "related": [
-      {
-        "title": "Slack strings, turning points and loss of contact",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_contact"
+        "kind": "check",
+        "id": "stages-inclined-tangent-flight-follow-up",
+        "title": "Transfer tangent velocity into free flight",
+        "prompt": "<p>A ball loses its constraint at speed \\(8\\,\\mathrm{m\\,s^{-1}}\\), moving right and up at an angle whose sine is \\(\\frac{3}{5}\\). A level floor lies \\(\\frac{53}{9}\\) metres below the release point. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time to the floor and its horizontal range from release.</p>",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Time from release",
+            "type": "number",
+            "expected": "5/3"
+          },
+          {
+            "key": "range",
+            "label": "Horizontal range",
+            "type": "number",
+            "expected": "32/3"
+          }
+        ],
+        "hint": "<p>Use the given tangent direction as the free-flight direction. After release only gravity determines acceleration.</p>",
+        "solution": "<p>The velocity immediately after release is tangent to the old motion. Its horizontal and vertical components are \\(\\frac{32}{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{24}{5}\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Use the free-flight vertical equation with displacement \\(- \\frac{53}{9}\\) metres. The positive time is \\(\\frac{5}{3}\\) seconds.</p><p>The horizontal range is \\(\\frac{32}{3}\\) metres with unchanged horizontal velocity.</p>"
       }
     ]
   },

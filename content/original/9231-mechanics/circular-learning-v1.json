@@ -288,43 +288,35 @@
     {
       "key": "stages",
       "id": "fm_circular_stages",
-      "title": "Release, impacts and changes of centre",
-      "summary": "Join circular stages to projectile motion or collision equations without carrying an invalid law across the event.",
-      "objective": "Transfer position and tangent velocity accurately between stages, and use the correct impulse and energy laws.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_contact\">first release events</a> and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_projectiles_components\">projectile components</a>. Three written questions use direct collisions: momentum and Newton’s restitution law are stated below. Do not assume that kinetic energy survives an inelastic collision.</p>",
-      "ideas": "<h3>Release preserves the tangent velocity</h3><p>At a right-hand point (x,y) of a circle of radius a, anticlockwise motion has tangent velocity (−vy/a, vx/a), where v is the speed. Clockwise motion reverses both signs. Here the v in each component is the scalar speed, not a component label. Derive the direction from the diagram rather than memorising a sign.</p>\\[\\begin{gathered}(u_x,u_y)=\\left(-\\frac{vy}{a},\\frac{vx}{a}\\right)\\\\X=x+u_x t\\\\Y=y+u_y t-\\frac12gt^2\\end{gathered}\\]<p>The free-flight clock starts at release. At maximum height, vertical velocity is zero while the horizontal velocity generally remains nonzero. Use y+u_y²/(2g) only if the particle is initially rising and no earlier contact interrupts the flight.</p><h3>Ground impact and the first return to a surface</h3><p>For a sphere resting on the ground, ground level is Y=−a relative to its centre, not Y=0. For a return to a circular surface, solve X²+Y²=a² and exclude the release root t=0. Verify there is no earlier positive contact and select the first admissible event. The radial equation from the previous stage is no longer valid in flight.</p><h3>Collision equations start a new energy stage</h3><p>For a direct impact along a common tangent, use signed velocities in one fixed direction. If the tension impulse has no component along that tangent, total momentum in that direction is conserved. For a rear particle approaching a stationary front particle,</p>\\[\\begin{gathered}m_1U=m_1V_1+m_2V_2\\\\V_2-V_1=eU,\\qquad 0\\le e\\le1\\end{gathered}\\]<p>Restitution compares relative separation speed with relative approach speed. Kinetic energy is conserved for e=1; it decreases for an inelastic impact. For coalescence both particles have the same final velocity. Apply smooth circular energy separately before and after the impact using the appropriate moving mass and speed.</p><h3>A smooth peg changes the radius</h3><p>When a string catches a peg, the new centre and shortened radius alter the radial acceleration. If the tangent is unchanged and the ideal catch causes no speed impulse, speed is continuous. Compute the tension on each side of the event using its own radius and radial weight component. Test any proposed complete turn about the new centre separately.</p><h3>Keep one timeline</h3><p>State which clock and centre are used, label quantities immediately before and after each event, and check physical conditions on every stage. If a quadratic flight equation has two positive roots, the relevant root is not automatically the larger one: the preceding geometry decides.</p>",
-      "method": "<ol><li>Finish the first circular stage up to the first valid event.</li><li>Record the event position and signed tangent components.</li><li>Use projectile equations, impulse equations or a new circle as appropriate.</li><li>Restart energy with the new speed, centre, radius and moving mass.</li><li>Check event order, contact conditions, physical roots and every requested output.</li></ol>",
+      "title": "Circular motion and subsequent flight",
+      "summary": "Calculate release angle, position and tangent velocity, then use the correct new initial conditions for free flight.",
+      "objective": "Calculate release angle, position and tangent velocity, then use the correct new initial conditions for free flight.",
+      "before": "<p>Recall the first release event, signed tangent components and projectile equations. Review /courses/maths4u-9231-mechanics/chapters/projectiles if needed.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/09-release.svg\" width=\"203\" height=\"196\" alt=\"A particle leaves a circular constraint tangentially, then follows a parabola.\"><figcaption>A particle leaves a circular constraint tangentially, then follows a parabola.</figcaption></figure><p>Once the string slackens or the particle leaves a smooth surface, gravity alone governs the next stage (until another constraint is reached). At release there is no impulse, so the velocity is continuous. For motion up the right-hand side of an inner circle, at angle \\(\\theta\\) from downward vertical, take right and up positive:</p><p>\\[x_0=r\\sin\\theta,\\quad y_0=-r\\cos\\theta,\\] \\[v_x=v\\cos\\theta,\\quad v_y=v\\sin\\theta.\\]</p><p>With time \\(t\\) measured from release,</p><p>\\[x=x_0+v_xt,\\qquad y=y_0+v_yt-\\frac12gt^2.\\]</p><p>For an exterior sphere descending to the right at angle \\(\\phi\\) from upward vertical, use \\(x_0=r\\sin\\phi\\), \\(y_0=r\\cos\\phi\\), \\(v_x=v\\cos\\phi\\), \\(v_y=-v\\sin\\phi\\).</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
       "mistakes": [
-        "The launch direction after release is tangent, not radial.",
-        "Ground level for a sphere resting on the ground is one radius below its centre.",
-        "Do not conserve kinetic energy across an inelastic impact.",
-        "Use signed rebound velocity in momentum and restitution equations.",
-        "A peg can change tension without changing instantaneous speed."
+        "Do not force horizontal velocity to be positive or continue circular equations after release. Acceleration after release is gravity, not a tangent vector.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
       ],
       "examples": [
         {
-          "title": "1 · A tangent release followed by a highest point",
-          "question": "<p>A particle loses contact with the inside of a circle at its upper-right point with \\(y=\\frac a2\\), while rising anticlockwise. Its release speed is \\(\\sqrt{\\frac{ag}2}\\). Find the signed velocity components and greatest height above the centre, before any further contact.</p>",
-          "solution": "\\[\\begin{gathered}x=\\frac{\\sqrt3}2a\\\\u_x=-\\sqrt{\\frac{ag}{8}},\\qquad u_y=\\sqrt{\\frac{3ag}{8}}\\\\Y_{\\max}=\\frac a2+\\frac{u_y^2}{2g}=\\frac{11}{16}a\\end{gathered}\\]<p>The velocity points upwards and leftwards. The inward release condition v²=gy is satisfied. The apex occurs before the next circular contact; maximum height does not mean zero total speed.</p>",
-          "verification": "MCIRC-E-S1"
+          "title": "Worked example 9A — height after slackening",
+          "question": "<p>A particle on a string of length \\(a\\) starts at the bottom with \\(u^2=4ga\\). Find the greatest height above the bottom before the string becomes taut again, assuming unobstructed free flight.</p>",
+          "solution": "<p>Set \\(T=0\\):</p><p>\\[\\cos\\theta=-\\frac{2}{3},\\quad \\sin\\theta=\\frac{\\sqrt{5}}{3},\\quad v^2=\\frac{2ga}{3.}\\]</p><p>The release height is \\(\\frac{5a}{3}\\). The vertical component is \\(v_y=\\frac{v\\sqrt{5}}{3}\\), so the additional rise is</p><p>\\[\\frac{v_y^2}{2g}=\\frac{5a}{27}.\\]</p><p>The required height is \\(\\frac{50a}{27}\\). The horizontal component is negative, not positive. To verify reachability of the apex, let \\(\\tau=t\\sqrt{\\frac{g}{a}}\\). During flight, the squared distance from the centre divided by \\(a^2\\) equals \\(1-\\sqrt{\\frac{10}{27}}\\,\\tau^3+\\frac{\\tau^4}{4}\\). It stays below 1 for \\(0<\\tau<4\\sqrt{\\frac{10}{27}}\\), and the apex occurs at \\(\\tau=\\sqrt{\\frac{10}{27}}\\). Thus the string stays slack until the apex.</p>",
+          "verification": "fm-circular-v1-l09-example-1"
         },
         {
-          "title": "2 · The ground lies below the sphere centre",
-          "question": "<p>A particle leaves the upper-right exterior of a smooth sphere at \\(y=\\frac a2\\), moving downwards with speed \\(\\sqrt{\\frac{ag}2}\\). The sphere rests on horizontal ground. Find the time from release to impact and the horizontal ground distance from the vertical axis.</p>",
-          "solution": "\\[\\begin{gathered}x_0=\\frac{\\sqrt3}2a,\\qquad y_0=\\frac a2\\\\u_x=\\frac{\\sqrt2}4\\sqrt{ag}\\\\u_y=-\\frac{\\sqrt6}4\\sqrt{ag}\\\\-a=\\frac a2-\\frac{\\sqrt{6ag}}4t-\\frac12gt^2\\\\t=\\frac{\\sqrt6}2\\sqrt{\\frac ag}\\\\X=\\frac{3\\sqrt3}4a\\end{gathered}\\]<p>The other flight-time root is negative. On the outgoing flight the particle stays outside the sphere until it reaches the ground. Setting the target height to zero would stop the calculation at centre level.</p>",
-          "verification": "MCIRC-E-S2"
+          "title": "Worked example 9B — landing after exterior release",
+          "question": "<p>A particle leaves a hemisphere of radius 2 m at \\(\\cos\\phi=\\frac{3}{4}\\), after starting at the top. The plane face is on the ground. Find the landing time and distance from the centre of the plane face.</p>",
+          "solution": "<p>At release \\(x_0=\\frac{\\sqrt{7}}{2}\\), \\(y_0=1.5\\) and \\(v=\\sqrt{15}\\) m/s. Then \\(v_x=\\frac{3\\sqrt{15}}{4}\\), \\(v_y=-\\frac{\\sqrt{105}}{4}\\). Solve \\(0=1.5-(\\frac{\\sqrt{105}}{4})t-5t^2\\), giving \\(t=\\frac{(\\sqrt{585}-\\sqrt{105})}{40}\\approx0.348\\) s. The landing distance from the centre of the plane face is \\(x_0+v_xt\\approx2.34\\) m. The trajectory is exterior to the sphere after release (distance from its centre increases for positive flight times).</p>",
+          "verification": "fm-circular-v1-l09-example-2"
         },
         {
-          "title": "3 · Rebound, then test the new circle",
-          "question": "<p>A particle P of mass m reaches the bottom of its string circle with rightward speed \\(4\\sqrt{ag}\\). It collides elastically with a stationary particle Q of mass \\(3m\\), directly along the horizontal tangent. Find both signed final velocities and P’s first loss-of-tension height.</p>",
-          "solution": "\\[\\begin{gathered}4\\sqrt{ag}=V_P+3V_Q\\\\V_Q-V_P=4\\sqrt{ag}\\\\V_P=-2\\sqrt{ag},\\qquad V_Q=2\\sqrt{ag}\\\\K_P=4-2=2,\\qquad y_s=\\frac23a\\end{gathered}\\]<p>P rebounds to the left but has the same post-impact speed magnitude 2√(ag). The impact is elastic, so its total kinetic energy check agrees. P then ascends with a new energy constant and cannot complete the string circle.</p>",
-          "verification": "MCIRC-E-S3"
-        },
-        {
-          "title": "4 · A peg makes the force jump",
-          "question": "<p>A particle reaches the bottom of a string circle of radius a with speed \\(2\\sqrt{ag}\\). The string catches a smooth peg a/3 below the old centre, with no instantaneous speed change. Find the tension just before and after, and test a complete turn about the peg.</p>",
-          "solution": "\\[\\begin{gathered}b=\\frac23a\\\\T_-=m\\frac{4ag}{a}+mg=5mg\\\\T_+=m\\frac{4ag}{2a/3}+mg=7mg\\\\v_{\\rm new\\ top}^2=4ag-4gb=\\frac43ag\\\\T_{\\rm new\\ top}=mg\\gt0\\end{gathered}\\]<p>The tangential speed is continuous but the radial acceleration is larger immediately after the catch. The new top tension is positive, so the shortened string permits a complete turn.</p>",
-          "verification": "MCIRC-E-S4"
+          "title": "Worked example 9C — endpoint release is a different event",
+          "question": "<p>An arc of radius \\(2\\) m ends at its top. A particle leaves to the left at \\(3\\) m/s. Find its landing point at the level of the bottom of the circle, assuming no obstacle after departure.</p>",
+          "solution": "<p>Use the centre as origin: \\((x_0,y_0)=(0,2)\\) and \\((v_x,v_y)=(-3,0)\\). The ground level is \\(y=-2\\).</p><p>The flight equation \\(-2=2-5t^2\\) gives \\(t=\\frac{2}{\\sqrt{5}}\\) s, using the positive root.</p><p>Then \\(x=-3t=-\\frac{6}{\\sqrt{5}}\\) m. The distance from the centre line is \\(\\frac{6}{\\sqrt{5}}\\) m; the signed coordinate is negative. This departure is at a geometric endpoint, so it need not satisfy zero reaction.</p>",
+          "verification": "fm-circular-v1-l09-example-3"
         }
       ]
     }
@@ -8660,6 +8652,929 @@
         }
       ],
       "verification": "cm9231-written-029"
+    },
+    {
+      "id": "cm9231-mc-065",
+      "family_uid": "fm-circular-l9-mc-slackening-then-maximum-height",
+      "lesson": "stages",
+      "title": "Slackening then maximum height",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle moves upwards along the right side of a vertical circle at angle theta from downward vertical. Which is the signed horizontal component of tangent velocity?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(v\\cos\\theta\\)</p>",
+      "solution_html": "<p>The tangent to \\((r\\sin\\theta,-r\\cos\\theta)\\) has direction \\((\\cos\\theta,\\sin\\theta)\\).</p><p>\\(v\\cos\\theta\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-v\\cos\\theta\\) always",
+            "1": "\\(v\\cos\\theta\\)",
+            "2": "\\(v\\)",
+            "3": "\\(v\\sin\\theta\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(v\\cos\\theta\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-065"
+    },
+    {
+      "id": "cm9231-mc-066",
+      "family_uid": "fm-circular-l9-mc-slackening-then-maximum-height",
+      "lesson": "stages",
+      "title": "Slackening then maximum height",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle on a light string of length \\(\\frac{7}{2}\\) m is projected horizontally from the bottom at speed \\(\\sqrt{119}\\) m/s. It rises on the right-hand side and travels freely after slackening. There are no obstacles. Find the greatest height above the bottom before the string can become taut again. Choose the best rounded value.</p>",
+      "hint_html": "<p>Add release height to the additional rise \\(\\frac{v_y^2}{2g}\\).</p>",
+      "answer_html": "<p>5.77 m</p>",
+      "solution_html": "<p>\\(H=r(1-\\cos\\theta)+\\frac{v_y^2}{2g}=\\frac{19481}{3375}\\) m. During free flight the squared distance from the pivot is \\(r^2-gv_y t^3+\\frac{g^2t^4}{4}\\), below \\(r^2\\) until \\(t=\\frac{4v_y}{g}\\). The apex occurs earlier at \\(\\frac{v_y}{g}\\).</p><p>5.77 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "5.77 m",
+            "1": "33.3 m",
+            "2": "2.89 m",
+            "3": "11.5 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.77 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-066"
+    },
+    {
+      "id": "cm9231-short-095",
+      "family_uid": "fm-circular-l9-short-slackening-then-maximum-height",
+      "lesson": "stages",
+      "title": "Slackening then maximum height",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle on a light string of length \\(2\\) m is projected horizontally from the bottom at speed \\(2 \\sqrt{14}\\) m/s. It rises on the right-hand side and travels freely after slackening. There are no obstacles. Find the angle from the downward vertical at slackening.</p>",
+      "hint_html": "<p>Use energy and \\(T=0\\).</p>",
+      "answer_html": "<p>105.5 degrees</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\), so \\(\\cos\\theta=- \\frac{4}{15}\\).</p><p>105.5 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "105.46600995342055",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "105.46600995342055",
+            "precision": "1dp",
+            "unit": "degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 105.5 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-095"
+    },
+    {
+      "id": "cm9231-short-096",
+      "family_uid": "fm-circular-l9-short-slackening-then-maximum-height",
+      "lesson": "stages",
+      "title": "Slackening then maximum height",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle on a light string of length \\(\\frac{5}{2}\\) m is projected horizontally from the bottom at speed \\(5 \\sqrt{3}\\) m/s. It rises on the right-hand side and travels freely after slackening. There are no obstacles. Find its upward velocity component at release.</p>",
+      "hint_html": "<p>Use \\(v^2=-gr\\cos\\theta\\) and the tangent direction.</p>",
+      "answer_html": "<p>\\(\\frac{10 \\sqrt{6}}{9}\\) m/s</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\), so \\(\\cos\\theta=- \\frac{1}{3}\\).</p><p>\\(v_y=v\\sin\\theta=\\sqrt{-gr\\cos\\theta}\\sqrt{1-\\cos^2\\theta}=\\frac{10 \\sqrt{6}}{9}\\).</p><p>\\(\\frac{10 \\sqrt{6}}{9}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "10*sqrt(6)/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "10*sqrt(6)/9",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{10 \\sqrt{6}}{9}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-096"
+    },
+    {
+      "id": "cm9231-written-030",
+      "family_uid": "cm9231-written-030",
+      "lesson": "stages",
+      "title": "Slackening then maximum height",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle on a light string of length \\(\\frac{3}{2}\\) m is projected horizontally from the bottom at speed \\(\\sqrt{39}\\) m/s. It rises on the right-hand side and travels freely after slackening. There are no obstacles.</p><ol class=\"exam-parts\"><li><p>Find the angle from the downward vertical at slackening.</p> <span>[3]</span></li><li><p>Find its upward velocity component at release.</p> <span>[3]</span></li><li><p>Find the greatest height above the bottom before the string can become taut again.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-030.svg\" width=\"440\" height=\"240\" alt=\"slackening then maximum height schematic; refer to the written data for dimensions.\"><figcaption>slackening then maximum height schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy and \\(T=0\\). (b) Use \\(v^2=-gr\\cos\\theta\\) and the tangent direction. (c) Add release height to the additional rise \\(\\frac{v_y^2}{2g}\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>101.5 degrees</p><p><strong>(b)</strong></p><p>\\(\\frac{6 \\sqrt{2}}{5}\\) m/s</p><p><strong>(c)</strong></p><p>\\(\\frac{243}{125}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\), so \\(\\cos\\theta=- \\frac{1}{5}\\).</p><p>101.5 degrees</p><h3>Part (b)</h3><p>\\(v_y=v\\sin\\theta=\\sqrt{-gr\\cos\\theta}\\sqrt{1-\\cos^2\\theta}=\\frac{6 \\sqrt{2}}{5}\\).</p><p>\\(\\frac{6 \\sqrt{2}}{5}\\) m/s</p><h3>Part (c)</h3><p>\\(H=r(1-\\cos\\theta)+\\frac{v_y^2}{2g}=\\frac{243}{125}\\) m. During free flight the squared distance from the pivot is \\(r^2-gv_y t^3+\\frac{g^2t^4}{4}\\), below \\(r^2\\) until \\(t=\\frac{4v_y}{g}\\). The apex occurs earlier at \\(\\frac{v_y}{g}\\).</p><p>\\(\\frac{243}{125}\\) m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and \\(T=0\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 101.5 degrees with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v^2=-gr\\cos\\theta\\) and the tangent direction.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{6 \\sqrt{2}}{5}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Add release height to the additional rise \\(\\frac{v_y^2}{2g}\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{243}{125}\\) m with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-030"
+    },
+    {
+      "id": "cm9231-mc-067",
+      "family_uid": "fm-circular-l9-mc-hemisphere-landing",
+      "lesson": "stages",
+      "title": "Hemisphere landing",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle descends on the right exterior of a sphere at angle phi from upward vertical. What is its signed upward velocity component?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(-v\\sin\\phi\\)</p>",
+      "solution_html": "<p>The tangent points down and right.</p><p>\\(-v\\sin\\phi\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(v\\cos\\phi\\)",
+            "1": "\\(-v\\cos\\phi\\)",
+            "2": "\\(v\\sin\\phi\\)",
+            "3": "\\(-v\\sin\\phi\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-v\\sin\\phi\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-067"
+    },
+    {
+      "id": "cm9231-mc-068",
+      "family_uid": "fm-circular-l9-mc-hemisphere-landing",
+      "lesson": "stages",
+      "title": "Hemisphere landing",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A smooth hemisphere of radius \\(\\frac{7}{2}\\) m is fixed with its plane face on horizontal ground. A particle is projected horizontally from its top at speed \\(\\frac{\\sqrt{35}}{2}\\) m/s towards the right. It subsequently lands on the ground. Find the horizontal landing distance from the centre of the plane face. Choose the best rounded value.</p>",
+      "hint_html": "<p>Include the horizontal displacement before release.</p>",
+      "answer_html": "<p>4.09 m</p>",
+      "solution_html": "<p>\\(x=r\\sin\\phi+v\\cos\\phi\\,t=\\frac{49 \\sqrt{7}}{128} + \\frac{63 \\sqrt{39}}{128}\\) m. Exterior distance increases after release, so there is no second sphere contact.</p><p>4.09 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "16.7 m",
+            "1": "4.09 m",
+            "2": "8.17 m",
+            "3": "2.04 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.09 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-068"
+    },
+    {
+      "id": "cm9231-short-097",
+      "family_uid": "fm-circular-l9-short-hemisphere-landing",
+      "lesson": "stages",
+      "title": "Hemisphere landing",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A smooth hemisphere of radius \\(2\\) m is fixed with its plane face on horizontal ground. A particle is projected horizontally from its top at speed \\(\\sqrt{5}\\) m/s towards the right. It subsequently lands on the ground. Find the time of free flight until ground contact.</p>",
+      "hint_html": "<p>Find release speed and vertical component; solve the vertical displacement equation.</p>",
+      "answer_html": "<p>\\(- \\frac{\\sqrt{105}}{40} + \\frac{3 \\sqrt{65}}{40}\\) s</p>",
+      "solution_html": "<p>\\(\\cos\\phi=\\frac{(2+\\frac{u^2}{gr})}{3}=\\frac{3}{4}\\).</p><p>\\(v=\\sqrt{gr\\cos\\phi}=\\sqrt{15}\\), \\(v_y=-v\\sin\\phi=- \\frac{\\sqrt{105}}{4}\\), \\(y_0=\\frac{3}{2}\\). Solve \\(0=y_0+v_y t-5t^2\\), taking the positive root \\(t=- \\frac{\\sqrt{105}}{40} + \\frac{3 \\sqrt{65}}{40}\\).</p><p>\\(- \\frac{\\sqrt{105}}{40} + \\frac{3 \\sqrt{65}}{40}\\) s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-sqrt(105)/40 + 3*sqrt(65)/40",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-sqrt(105)/40 + 3*sqrt(65)/40",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(- \\frac{\\sqrt{105}}{40} + \\frac{3 \\sqrt{65}}{40}\\) s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-097"
+    },
+    {
+      "id": "cm9231-short-098",
+      "family_uid": "fm-circular-l9-short-hemisphere-landing",
+      "lesson": "stages",
+      "title": "Hemisphere landing",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A smooth hemisphere of radius \\(\\frac{5}{2}\\) m is fixed with its plane face on horizontal ground. A particle is projected horizontally from its top at speed \\(\\frac{5}{2}\\) m/s towards the right. It subsequently lands on the ground. Find the horizontal landing distance from the centre of the plane face.</p>",
+      "hint_html": "<p>Include the horizontal displacement before release.</p>",
+      "answer_html": "<p>\\(\\frac{35 \\sqrt{7}}{128} + \\frac{45 \\sqrt{39}}{128}\\) m</p>",
+      "solution_html": "<p>\\(\\cos\\phi=\\frac{(2+\\frac{u^2}{gr})}{3}=\\frac{3}{4}\\).</p><p>\\(v=\\sqrt{gr\\cos\\phi}=\\frac{5 \\sqrt{3}}{2}\\), \\(v_y=-v\\sin\\phi=- \\frac{5 \\sqrt{21}}{8}\\), \\(y_0=\\frac{15}{8}\\). Solve \\(0=y_0+v_y t-5t^2\\), taking the positive root \\(t=- \\frac{\\sqrt{21}}{16} + \\frac{3 \\sqrt{13}}{16}\\).</p><p>\\(x=r\\sin\\phi+v\\cos\\phi\\,t=\\frac{35 \\sqrt{7}}{128} + \\frac{45 \\sqrt{39}}{128}\\) m. Exterior distance increases after release, so there is no second sphere contact.</p><p>\\(\\frac{35 \\sqrt{7}}{128} + \\frac{45 \\sqrt{39}}{128}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "35*sqrt(7)/128 + 45*sqrt(39)/128",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "35*sqrt(7)/128 + 45*sqrt(39)/128",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{35 \\sqrt{7}}{128} + \\frac{45 \\sqrt{39}}{128}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-098"
+    },
+    {
+      "id": "cm9231-written-031",
+      "family_uid": "cm9231-written-031",
+      "lesson": "stages",
+      "title": "Hemisphere landing",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A smooth hemisphere of radius \\(\\frac{3}{2}\\) m is fixed with its plane face on horizontal ground. A particle is projected horizontally from its top at speed \\(\\frac{\\sqrt{15}}{2}\\) m/s towards the right. It subsequently lands on the ground.</p><ol class=\"exam-parts\"><li><p>Find the cosine of the angle from upward vertical at release.</p> <span>[3]</span></li><li><p>Find the time of free flight until ground contact.</p> <span>[3]</span></li><li><p>Find the horizontal landing distance from the centre of the plane face.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-031.svg\" width=\"440\" height=\"240\" alt=\"hemisphere landing schematic; refer to the written data for dimensions.\"><figcaption>hemisphere landing schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy and \\(R=0\\). (b) Find release speed and vertical component; solve the vertical displacement equation. (c) Include the horizontal displacement before release.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3}{4}\\)</p><p><strong>(b)</strong></p><p>\\(- \\frac{3 \\sqrt{35}}{80} + \\frac{3 \\sqrt{195}}{80}\\) s</p><p><strong>(c)</strong></p><p>\\(\\frac{21 \\sqrt{7}}{128} + \\frac{27 \\sqrt{39}}{128}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\cos\\phi=\\frac{(2+\\frac{u^2}{gr})}{3}=\\frac{3}{4}\\).</p><p>\\(\\frac{3}{4}\\)</p><h3>Part (b)</h3><p>\\(v=\\sqrt{gr\\cos\\phi}=\\frac{3 \\sqrt{5}}{2}\\), \\(v_y=-v\\sin\\phi=- \\frac{3 \\sqrt{35}}{8}\\), \\(y_0=\\frac{9}{8}\\). Solve \\(0=y_0+v_y t-5t^2\\), taking the positive root \\(t=- \\frac{3 \\sqrt{35}}{80} + \\frac{3 \\sqrt{195}}{80}\\).</p><p>\\(- \\frac{3 \\sqrt{35}}{80} + \\frac{3 \\sqrt{195}}{80}\\) s</p><h3>Part (c)</h3><p>\\(x=r\\sin\\phi+v\\cos\\phi\\,t=\\frac{21 \\sqrt{7}}{128} + \\frac{27 \\sqrt{39}}{128}\\) m. Exterior distance increases after release, so there is no second sphere contact.</p><p>\\(\\frac{21 \\sqrt{7}}{128} + \\frac{27 \\sqrt{39}}{128}\\) m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and \\(R=0\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{4}\\) with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find release speed and vertical component; solve the vertical displacement equation.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(- \\frac{3 \\sqrt{35}}{80} + \\frac{3 \\sqrt{195}}{80}\\) s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include the horizontal displacement before release.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{21 \\sqrt{7}}{128} + \\frac{27 \\sqrt{39}}{128}\\) m with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-031"
+    },
+    {
+      "id": "cm9231-mc-069",
+      "family_uid": "fm-circular-l9-mc-arc-end-then-projectile",
+      "lesson": "stages",
+      "title": "Arc end then projectile",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle leaves the top of a circular arc horizontally at height H above level ground. What is its subsequent time to ground?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\sqrt{\\frac{2H}{g}}\\)</p>",
+      "solution_html": "<p>Its initial vertical velocity is zero; \\(H=\\frac{gt^2}{2}\\).</p><p>\\(\\sqrt{\\frac{2H}{g}}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{2H}{g}\\)",
+            "1": "\\(\\sqrt{\\frac{2H}{g}}\\)",
+            "2": "\\(\\sqrt{\\frac{H}{g}}\\)",
+            "3": "\\(\\frac{H}{g}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\sqrt{\\frac{2H}{g}}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-069"
+    },
+    {
+      "id": "cm9231-mc-070",
+      "family_uid": "fm-circular-l9-mc-arc-end-then-projectile",
+      "lesson": "stages",
+      "title": "Arc end then projectile",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts from the lowest point of a smooth semicircular track of radius \\(3\\) m with speed \\(10 \\sqrt{3}\\) m/s, follows its right half to the top, and leaves at the endpoint. The lowest point is at ground level; assume the subsequent flight is unobstructed. Find the horizontal distance from the centre line at landing. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use constant horizontal speed after release.</p>",
+      "answer_html": "<p>14.7 m</p>",
+      "solution_html": "<p>\\(d=vt=6 \\sqrt{6}\\) m.</p><p>14.7 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "14.7 m",
+            "1": "7.35 m",
+            "2": "216 m",
+            "3": "29.4 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 14.7 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-070"
+    },
+    {
+      "id": "cm9231-short-099",
+      "family_uid": "fm-circular-l9-short-arc-end-then-projectile",
+      "lesson": "stages",
+      "title": "Arc end then projectile",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts from the lowest point of a smooth semicircular track of radius \\(\\frac{3}{2}\\) m with speed \\(\\sqrt{105}\\) m/s, follows its right half to the top, and leaves at the endpoint. The lowest point is at ground level; assume the subsequent flight is unobstructed. Find the horizontal distance from the centre line at landing.</p>",
+      "hint_html": "<p>Use constant horizontal speed after release.</p>",
+      "answer_html": "<p>\\(3 \\sqrt{3}\\) m</p>",
+      "solution_html": "<p>\\(v^2=u^2-4gr=45\\). The reaction is positive at the top, so the endpoint is reached.</p><p>\\(2r=\\frac{gt^2}{2}\\) so \\(t=\\frac{\\sqrt{15}}{5}\\) s.</p><p>\\(d=vt=3 \\sqrt{3}\\) m.</p><p>\\(3 \\sqrt{3}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3*sqrt(3)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3*sqrt(3)",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(3 \\sqrt{3}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-099"
+    },
+    {
+      "id": "cm9231-short-100",
+      "family_uid": "fm-circular-l9-short-arc-end-then-projectile",
+      "lesson": "stages",
+      "title": "Arc end then projectile",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts from the lowest point of a smooth semicircular track of radius \\(2\\) m with speed \\(4 \\sqrt{10}\\) m/s, follows its right half to the top, and leaves at the endpoint. The lowest point is at ground level; assume the subsequent flight is unobstructed. Find its speed at the endpoint.</p>",
+      "hint_html": "<p>Use energy over a vertical rise \\(2r\\).</p>",
+      "answer_html": "<p>\\(4 \\sqrt{5}\\) m/s</p>",
+      "solution_html": "<p>\\(v^2=u^2-4gr=80\\). The reaction is positive at the top, so the endpoint is reached.</p><p>\\(4 \\sqrt{5}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4*sqrt(5)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(4 \\sqrt{5}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-100"
+    },
+    {
+      "id": "cm9231-written-032",
+      "family_uid": "cm9231-written-032",
+      "lesson": "stages",
+      "title": "Arc end then projectile",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts from the lowest point of a smooth semicircular track of radius \\(1\\) m with speed \\(2 \\sqrt{15}\\) m/s, follows its right half to the top, and leaves at the endpoint. The lowest point is at ground level; assume the subsequent flight is unobstructed.</p><ol class=\"exam-parts\"><li><p>Find its speed at the endpoint.</p> <span>[2]</span></li><li><p>Find the time from the endpoint to the ground.</p> <span>[2]</span></li><li><p>Find the horizontal distance from the centre line at landing.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-032.svg\" width=\"440\" height=\"240\" alt=\"arc end then projectile schematic; refer to the written data for dimensions.\"><figcaption>arc end then projectile schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy over a vertical rise \\(2r\\). (b) At the top the tangent is horizontal. (c) Use constant horizontal speed after release.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(2 \\sqrt{5}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{\\sqrt{10}}{5}\\) s</p><p><strong>(c)</strong></p><p>\\(2 \\sqrt{2}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v^2=u^2-4gr=20\\). The reaction is positive at the top, so the endpoint is reached.</p><p>\\(2 \\sqrt{5}\\) m/s</p><h3>Part (b)</h3><p>\\(2r=\\frac{gt^2}{2}\\) so \\(t=\\frac{\\sqrt{10}}{5}\\) s.</p><p>\\(\\frac{\\sqrt{10}}{5}\\) s</p><h3>Part (c)</h3><p>\\(d=vt=2 \\sqrt{2}\\) m.</p><p>\\(2 \\sqrt{2}\\) m</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy over a vertical rise \\(2r\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 \\sqrt{5}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At the top the tangent is horizontal.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{10}}{5}\\) s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use constant horizontal speed after release.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 \\sqrt{2}\\) m.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-032"
+    },
+    {
+      "id": "cm9231-mc-071",
+      "family_uid": "fm-circular-l9-mc-flight-return-to-release-level",
+      "lesson": "stages",
+      "title": "Flight return to release level",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>For free flight beginning with upward component w, what is the additional rise to the apex?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\frac{w^2}{2g}\\)</p>",
+      "solution_html": "<p>Use \\(0=w^2-2g\\Delta h\\).</p><p>\\(\\frac{w^2}{2g}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{w^2}{2g}\\)",
+            "1": "\\(\\frac{w^2}{g}\\)",
+            "2": "\\(\\frac{w}{g}\\)",
+            "3": "\\(2gw\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{w^2}{2g}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-071"
+    },
+    {
+      "id": "cm9231-mc-072",
+      "family_uid": "fm-circular-l9-mc-flight-return-to-release-level",
+      "lesson": "stages",
+      "title": "Flight return to release level",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts at the bottom of a fixed smooth circular track of radius \\(4\\) m at speed \\(2 \\sqrt{35}\\) m/s and moves up the right side. It loses contact and then moves freely. Consider the first return to the horizontal level of release, before any new contact. Find the magnitude of the horizontal displacement during this free flight. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use the signed horizontal velocity \\(v\\cos\\theta\\).</p>",
+      "answer_html": "<p>1.73 m</p>",
+      "solution_html": "<p>\\(|\\Delta x|=|v\\cos\\theta|t=\\sqrt{3}\\) m, towards the left.</p><p>1.73 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "0.866 m",
+            "1": "3.46 m",
+            "2": "1.73 m",
+            "3": "3 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.73 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-072"
+    },
+    {
+      "id": "cm9231-short-101",
+      "family_uid": "fm-circular-l9-short-flight-return-to-release-level",
+      "lesson": "stages",
+      "title": "Flight return to release level",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts at the bottom of a fixed smooth circular track of radius \\(\\frac{5}{2}\\) m at speed \\(\\sqrt{65}\\) m/s and moves up the right side. It loses contact and then moves freely. Consider the first return to the horizontal level of release, before any new contact. Find the speed at loss of contact.</p>",
+      "hint_html": "<p>Solve \\(R=0\\) with energy.</p>",
+      "answer_html": "<p>\\(\\sqrt{5}\\) m/s</p>",
+      "solution_html": "<p>\\(\\cos\\theta=\\frac{(2-k)}{3}=- \\frac{1}{5}\\) and \\(v^2=-gr\\cos\\theta=5\\).</p><p>\\(\\sqrt{5}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(5)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\sqrt{5}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-101"
+    },
+    {
+      "id": "cm9231-short-102",
+      "family_uid": "fm-circular-l9-short-flight-return-to-release-level",
+      "lesson": "stages",
+      "title": "Flight return to release level",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts at the bottom of a fixed smooth circular track of radius \\(3\\) m at speed \\(\\sqrt{87}\\) m/s and moves up the right side. It loses contact and then moves freely. Consider the first return to the horizontal level of release, before any new contact. Find the time from release to the next crossing of its release level.</p>",
+      "hint_html": "<p>Solve \\(0=v_y t-\\frac{gt^2}{2}\\) for nonzero time.</p>",
+      "answer_html": "<p>\\(\\frac{3 \\sqrt{91}}{50}\\) s</p>",
+      "solution_html": "<p>\\(\\cos\\theta=\\frac{(2-k)}{3}=- \\frac{3}{10}\\) and \\(v^2=-gr\\cos\\theta=9\\).</p><p>\\(v_y=v\\sin\\theta=\\frac{3 \\sqrt{91}}{10}\\); \\(t=\\frac{2v_y}{g}=\\frac{3 \\sqrt{91}}{50}\\). As \\(\\frac{t<4v_y}{g}\\), the trajectory stays strictly inside the circle before that crossing.</p><p>\\(\\frac{3 \\sqrt{91}}{50}\\) s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3*sqrt(91)/50",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3*sqrt(91)/50",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3 \\sqrt{91}}{50}\\) s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-102"
+    },
+    {
+      "id": "cm9231-written-033",
+      "family_uid": "cm9231-written-033",
+      "lesson": "stages",
+      "title": "Flight return to release level",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.1</strong>. Review the linked prerequisite first.</p><p>A particle starts at the bottom of a fixed smooth circular track of radius \\(2\\) m at speed \\(\\sqrt{46}\\) m/s and moves up the right side. It loses contact and then moves freely. Consider the first return to the horizontal level of release, before any new contact.</p><ol class=\"exam-parts\"><li><p>Find the speed at loss of contact.</p> <span>[3]</span></li><li><p>Find the time from release to the next crossing of its release level.</p> <span>[2]</span></li><li><p>Find the magnitude of the horizontal displacement during this free flight.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-033.svg\" width=\"440\" height=\"240\" alt=\"flight return to release level schematic; refer to the written data for dimensions.\"><figcaption>flight return to release level schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Solve \\(R=0\\) with energy. (b) Solve \\(0=v_y t-\\frac{gt^2}{2}\\) for nonzero time. (c) Use the signed horizontal velocity \\(v\\cos\\theta\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\sqrt{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{3 \\sqrt{22}}{50}\\) s</p><p><strong>(c)</strong></p><p>\\(\\frac{3 \\sqrt{11}}{250}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\cos\\theta=\\frac{(2-k)}{3}=- \\frac{1}{10}\\) and \\(v^2=-gr\\cos\\theta=2\\).</p><p>\\(\\sqrt{2}\\) m/s</p><h3>Part (b)</h3><p>\\(v_y=v\\sin\\theta=\\frac{3 \\sqrt{22}}{10}\\); \\(t=\\frac{2v_y}{g}=\\frac{3 \\sqrt{22}}{50}\\). As \\(\\frac{t<4v_y}{g}\\), the trajectory stays strictly inside the circle before that crossing.</p><p>\\(\\frac{3 \\sqrt{22}}{50}\\) s</p><h3>Part (c)</h3><p>\\(|\\Delta x|=|v\\cos\\theta|t=\\frac{3 \\sqrt{11}}{250}\\) m, towards the left.</p><p>\\(\\frac{3 \\sqrt{11}}{250}\\) m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve \\(R=0\\) with energy.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{2}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve \\(0=v_y t-\\frac{gt^2}{2}\\) for nonzero time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3 \\sqrt{22}}{50}\\) s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the signed horizontal velocity \\(v\\cos\\theta\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3 \\sqrt{11}}{250}\\) m.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-033"
     }
   ]
 }
