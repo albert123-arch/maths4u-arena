@@ -181,6 +181,41 @@
       ]
     },
     {
+      "key": "suspension",
+      "id": "fm_equilibrium_suspension",
+      "title": "Suspension of rigid bodies",
+      "summary": "Use moments to explain free suspension, combine centroid calculations with the geometry of a rotated body, and find an angle to a specified line or plane.",
+      "objective": "Use moments to explain free suspension, combine centroid calculations with the geometry of a rotated body, and find an angle to a specified line or plane.",
+      "before": "<p>Find a composite centroid first. Use coordinate differences from the pivot and inverse tangent in the correct triangle; identify the exact edge or axis named.</p>",
+      "ideas": "<p>When a body hangs freely from a single point \\(A\\) in stable equilibrium under gravity and the suspension reaction alone, \\(G\\) lies vertically below \\(A\\). If \\(G=A\\), the orientation is not uniquely determined by gravity. Otherwise rotate the entire body until the line \\(AG\\) is vertical. Distances and angles <strong>within</strong> the rigid body are unchanged by the rotation.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/06-suspension.svg\" width=\"532\" height=\"243\" alt=\"The same lamina before and after rotation; the line AG becomes vertical.\"><figcaption>The same lamina before and after rotation; the line AG becomes vertical.</figcaption></figure><p>In the original coordinates, calculate \\(\\Delta x=x_G-x_A\\), \\(\\Delta y=y_G-y_A\\). Use a right triangle or dot product of the body-fixed directions to obtain the required angle. For the acute angle between \\(AG\\) and a body-fixed vertical line, \\(\\tan\\theta=\\frac{|\\Delta x}{\\Delta} y|\\) when \\(\\Delta y\\ne0\\). If the requested reference is a horizontal edge instead, use the complementary angle. Determine the actual orientation rather than blindly applying one ratio. The line of greatest slope on a circular end face is the radial line in the axial plane of suspension.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "Using centroid coordinates measured from an arbitrary origin instead of differences from the suspension point.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — an L-shaped lamina",
+          "question": "<p>A uniform lamina consists of the rectangle \\(0\\leq x\\leq6\\), \\(0\\leq y\\leq2\\) and the rectangle \\(0\\leq x\\leq2\\), \\(2\\leq y\\leq6\\), in cm. It is freely suspended from \\(A=(0,6)\\). Find the angle its left-hand edge makes with the vertical.</p>",
+          "solution": "<p>The area is \\(12+8=20\\). The centroid calculation gives</p><p>\\[\\bar x=\\frac{12(3)+8(1)}{20}=\\frac{11}{5},\\quad \\bar y=\\frac{12(1)+8(4)}{20}=\\frac{11}{5}.\\]</p><p>Relative to \\(A\\), the horizontal offset is \\(\\frac{11}{5}\\) and the downward offset is \\(\\frac{19}{5}\\). Thus the angle of the left edge to the downward vertical is</p><p>\\[\\theta=\\tan^{-1}(\\frac{11}{19})=30.1^\\circ.\\]</p><p>A common incorrect answer is the angle to the other edge, \\(59.9^\\circ\\).</p>",
+          "verification": "fm-equilibrium-v1-l06-example-1"
+        },
+        {
+          "title": "Worked example 2 — a suspended composite solid",
+          "question": "<p>Take the cylinder-and-hemisphere solid in Lesson 5 with centre height \\(\\frac{131r}{56}\\) above its cylindrical base. Suspend it freely from a point \\(A\\) on the circular rim of that base. Let \\(B\\) be the centre of the base. Find the acute angle \\(AB\\) makes with the downward vertical.</p>",
+          "solution": "<p>The axial plane through \\(A,B,G\\) contains a right triangle with \\(AB=r\\) and \\(BG=\\frac{131r}{56}\\). Thus</p><p>\\[\\tan\\theta=\\frac{BG}{AB}=\\frac{131}{56},\\qquad \\theta=66.9^\\circ.\\]</p><p>The cylinder axis makes an acute angle \\(23.1^\\circ\\) with the vertical. The reaction is vertically upward with magnitude equal to the total weight.</p>",
+          "verification": "fm-equilibrium-v1-l06-example-2"
+        },
+        {
+          "title": "Worked example 3 — locating a suspension point",
+          "question": "<p>A plane lamina has centre of mass \\((3,2)\\) cm. It is to be suspended from a point on the edge \\(y=5\\) so that this edge makes \\(60^\\circ\\) with the vertical. Find the possible suspension abscissae. The edge extends from \\(x=0\\) to \\(x=6\\).</p>",
+          "solution": "<p>The downward offset is 3 and the horizontal offset is \\(|3-x_A|\\).</p><p>The angle to the horizontal edge is \\(60^\\circ\\), hence \\(\\frac{3}{|3-x_A|}=\\sqrt{3}\\).</p><p>Therefore \\(x_A=3\\pm\\sqrt{3}\\). Both are within the edge, and the two configurations tilt in opposite directions.</p>",
+          "verification": "fm-equilibrium-v1-l06-example-3"
+        }
+      ]
+    },
+    {
       "key": "contacts",
       "id": "fm_equilibrium_contacts",
       "title": "Contact forces, friction and linked constraints",
@@ -6653,6 +6688,1311 @@
         }
       ],
       "verification": "eqb9231-mc-045"
+    },
+    {
+      "id": "eqb9231-mc-046",
+      "family_uid": "fm-equilibrium-l6-mc-conceptual-reasoning",
+      "lesson": "suspension",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>A body is freely suspended from A, with G distinct from A. Where is G in stable equilibrium?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Vertically below A</p>",
+      "solution_html": "<p>The line of action of weight passes through A and stable orientation places G below A.</p><p>Vertically below A</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "At the original geometric centre only",
+            "1": "Horizontally right of A",
+            "2": "Vertically above A",
+            "3": "Vertically below A"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Vertically below A</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-046"
+    },
+    {
+      "id": "eqb9231-mc-047",
+      "family_uid": "fm-equilibrium-l6-mc-conceptual-reasoning",
+      "lesson": "suspension",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Which coordinates must be used to compute the direction of AG?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Differences of G and A coordinates</p>",
+      "solution_html": "<p>The direction depends on relative displacement.</p><p>Differences of G and A coordinates</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Coordinates of G alone in any system",
+            "1": "Differences of G and A coordinates",
+            "2": "Absolute areas",
+            "3": "Coordinates of A only"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Differences of G and A coordinates</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-047"
+    },
+    {
+      "id": "eqb9231-mc-048",
+      "family_uid": "fm-equilibrium-l6-mc-conceptual-reasoning",
+      "lesson": "suspension",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A rigid lamina rotates when suspended. What changes?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Its orientation, not its body-fixed centroid</p>",
+      "solution_html": "<p>A rigid rotation preserves internal geometry and mass.</p><p>Its orientation, not its body-fixed centroid</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Its body-fixed centroid",
+            "1": "Its dimensions",
+            "2": "Its orientation, not its body-fixed centroid",
+            "3": "Its mass"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Its orientation, not its body-fixed centroid</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-048"
+    },
+    {
+      "id": "eqb9231-written-030",
+      "family_uid": "eqb9231-written-030",
+      "lesson": "suspension",
+      "title": "Rectangle suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular lamina is 5 cm wide and 9 cm high before being freely suspended from its upper-left vertex A.</p><ol class=\"exam-parts\"><li><p>Find the distance AG.</p> <span>[2]</span></li><li><p>Find the acute angle the original left edge makes with the vertical after suspension.</p> <span>[2]</span></li><li><p>Find the acute angle the original upper edge makes with the vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-030.svg\" width=\"239\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{\\sqrt{106}}{2}\\) cm</p><p><strong>(b)</strong></p><p>29.1°</p><p><strong>(c)</strong></p><p>60.9°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>In body coordinates G is at offsets \\(\\frac{5}{2}\\) right and \\(\\frac{9}{2}\\) down. Use Pythagoras. Therefore \\(\\frac{\\sqrt{106}}{2}\\) cm.</p><p>\\(\\frac{\\sqrt{106}}{2}\\) cm</p><h3>Part (b)</h3><p>AG becomes vertical, so \\(\\tan\\theta=\\frac{(\\frac{5}{2})}{\\frac{9}{2}}=\\frac{5}{9}\\). Therefore 29.1°.</p><p>29.1°</p><h3>Part (c)</h3><p>The two edges are perpendicular. Subtract the first angle from 90°. Therefore 60.9°.</p><p>60.9°</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the rectangle centroid.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{106}}{2}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the angle relative to the named left edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 29.1° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the complementary angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 60.9° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-030"
+    },
+    {
+      "id": "eqb9231-written-031",
+      "family_uid": "eqb9231-written-031",
+      "lesson": "suspension",
+      "title": "L lamina suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform L-shaped lamina comprises the rectangles \\(0\\leq x\\leq 8,0\\leq y\\leq 1\\) and \\(0\\leq x\\leq 1,1\\leq y\\leq 7\\) in cm. It is freely suspended from A=(0,7).</p><ol class=\"exam-parts\"><li><p>Find G in the stated coordinate system.</p> <span>[3]</span></li><li><p>Find the acute angle between its left edge and the downward vertical when suspended.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-031.svg\" width=\"239\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\left( \\frac{5}{2}, \\  2\\right)\\) cm</p><p><strong>(b)</strong></p><p>26.6°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Areas 8 and 6, centres \\(\\left( 4, \\  \\frac{1}{2}\\right)\\) and \\(\\left( \\frac{1}{2}, \\  4\\right)\\). Take the two weighted means. Therefore \\(\\left( \\frac{5}{2}, \\  2\\right)\\) cm.</p><p>\\(\\left( \\frac{5}{2}, \\  2\\right)\\) cm</p><h3>Part (b)</h3><p>AG is vertical, with body-fixed horizontal offset \\(\\frac{5}{2}\\) and downward offset \\(5\\). Thus \\(\\tan\\theta=\\frac{1}{2}\\). Therefore 26.6°.</p><p>26.6°</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct two component centroid coordinates.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Split into nonoverlapping rectangles.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{5}{2}, \\  2\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use differences from A, not G coordinates alone.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 26.6° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-031"
+    },
+    {
+      "id": "eqb9231-written-032",
+      "family_uid": "eqb9231-written-032",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 4 cm. The arc has 3 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><ol class=\"exam-parts\"><li><p>Find the distance OG exactly.</p> <span>[3]</span></li><li><p>Find the acute angle AO makes with the downward vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-032.svg\" width=\"192\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{24}{2 + 3 \\pi}\\) cm</p><p><strong>(b)</strong></p><p>27.7°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Symmetry gives \\(G_y=0\\). Relative masses 8 and \\(12 \\pi\\), arc centroid \\(\\frac{8}{\\pi}\\) from O. Take weighted mean. Therefore \\(\\frac{24}{2 + 3 \\pi}\\) cm.</p><p>\\(\\frac{24}{2 + 3 \\pi}\\) cm</p><h3>Part (b)</h3><p>AG is vertical; \\(\\tan\\theta=\\frac{OG}{AO}=\\frac{(\\frac{24}{2 + 3 \\pi})}{4}\\). Therefore 27.7°.</p><p>27.7°</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct arc and diameter mass proxies.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use wire length and the MF19 arc formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{24}{2 + 3 \\pi}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the right triangle AOG.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 27.7° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-032"
+    },
+    {
+      "id": "eqb9231-written-033",
+      "family_uid": "eqb9231-written-033",
+      "lesson": "suspension",
+      "title": "Cone rim suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform solid cone has height \\(3a\\) and base radius \\(3a\\). It hangs freely from a point A on its circular base rim. B is the base centre; a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the distance BG.</p> <span>[2]</span></li><li><p>Find the distance AG.</p> <span>[2]</span></li><li><p>Find the acute angle between the cone axis and the vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-033.svg\" width=\"162\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3 a}{4}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{3 \\sqrt{17} a}{4}\\)</p><p><strong>(c)</strong></p><p>76.0°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Use the MF19 cone result: one-quarter of \\(3a\\) above the base. Therefore \\(\\frac{3 a}{4}\\).</p><p>\\(\\frac{3 a}{4}\\)</p><h3>Part (b)</h3><p>AB and BG are perpendicular; use \\(AG^2=(3a)^2+(\\frac{3 a}{4})^2\\). Therefore \\(\\frac{3 \\sqrt{17} a}{4}\\).</p><p>\\(\\frac{3 \\sqrt{17} a}{4}\\)</p><h3>Part (c)</h3><p>AG becomes vertical, so \\(\\tan\\theta=\\frac{AB}{BG}=4\\). Therefore 76.0°.</p><p>76.0°</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the base rather than the vertex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3 a}{4}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Pythagoras.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3 \\sqrt{17} a}{4}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the angle to the axis, not to the plane face.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 76.0° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-033"
+    },
+    {
+      "id": "eqb9231-written-034",
+      "family_uid": "eqb9231-written-034",
+      "lesson": "suspension",
+      "title": "Composite solid suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(5r\\) is joined coaxially to a solid hemisphere of radius r. The hemisphere has 1 times the volume density of the cylinder. A is on the rim of the cylinder's free plane face and B is the centre of that face. The body hangs freely from A; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the distance BG.</p> <span>[4]</span></li><li><p>Find the acute angle AB makes with the downward vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-034.svg\" width=\"427\" height=\"218\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{193 r}{68}\\)</p><p><strong>(b)</strong></p><p>70.6°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Volume-density proxies 5 and \\(\\frac{2}{3}\\); centroid distances from B are \\(\\frac{5 r}{2}\\) and \\(\\frac{43 r}{8}\\). Take weighted mean. Therefore \\(\\frac{193 r}{68}\\).</p><p>\\(\\frac{193 r}{68}\\)</p><h3>Part (b)</h3><p>AG is vertical; \\(\\tan\\theta=\\frac{BG}{AB}=\\frac{193}{68}\\). Therefore 70.6°.</p><p>70.6°</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct volume-density mass ratio.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centroid positions.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Locate both centroids relative to B.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{193 r}{68}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the radial line AB as reference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 70.6° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-034"
+    },
+    {
+      "id": "eqb9231-written-035",
+      "family_uid": "eqb9231-written-035",
+      "lesson": "suspension",
+      "title": "Rectangle suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular lamina is 8 cm wide and 9 cm high before being freely suspended from its upper-left vertex A.</p><ol class=\"exam-parts\"><li><p>Find the distance AG.</p> <span>[2]</span></li><li><p>Find the acute angle the original left edge makes with the vertical after suspension.</p> <span>[2]</span></li><li><p>Find the acute angle the original upper edge makes with the vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-035.svg\" width=\"239\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{\\sqrt{145}}{2}\\) cm</p><p><strong>(b)</strong></p><p>41.6°</p><p><strong>(c)</strong></p><p>48.4°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>In body coordinates G is at offsets \\(4\\) right and \\(\\frac{9}{2}\\) down. Use Pythagoras. Therefore \\(\\frac{\\sqrt{145}}{2}\\) cm.</p><p>\\(\\frac{\\sqrt{145}}{2}\\) cm</p><h3>Part (b)</h3><p>AG becomes vertical, so \\(\\tan\\theta=\\frac{(\\frac{8}{2})}{\\frac{9}{2}}=\\frac{8}{9}\\). Therefore 41.6°.</p><p>41.6°</p><h3>Part (c)</h3><p>The two edges are perpendicular. Subtract the first angle from 90°. Therefore 48.4°.</p><p>48.4°</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the rectangle centroid.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{145}}{2}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the angle relative to the named left edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 41.6° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the complementary angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 48.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-035"
+    },
+    {
+      "id": "eqb9231-short-071",
+      "family_uid": "fm-equilibrium-l6-short-L-lamina-suspension",
+      "lesson": "suspension",
+      "title": "L lamina suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform L-shaped lamina comprises the rectangles \\(0\\leq x\\leq 8,0\\leq y\\leq 3\\) and \\(0\\leq x\\leq 3,3\\leq y\\leq 5\\) in cm. It is freely suspended from A=(0,5).</p><p>Find G in the stated coordinate system.</p>",
+      "hint_html": "<p>Split into nonoverlapping rectangles.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{7}{2}, \\  2\\right)\\) cm</p>",
+      "solution_html": "<p>Areas 24 and 6, centres \\(\\left( 4, \\  \\frac{3}{2}\\right)\\) and \\(\\left( \\frac{3}{2}, \\  4\\right)\\). Take the two weighted means. Therefore \\(\\left( \\frac{7}{2}, \\  2\\right)\\) cm.</p><p>\\(\\left( \\frac{7}{2}, \\  2\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(7/2,2)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "7/2",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "2",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{7}{2}, \\  2\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-071"
+    },
+    {
+      "id": "eqb9231-short-072",
+      "family_uid": "fm-equilibrium-l6-short-D-wire-suspension",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "short",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 5 cm. The arc has 3 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><p>Find the distance OG exactly.</p>",
+      "hint_html": "<p>Use wire length and the MF19 arc formula.</p>",
+      "answer_html": "<p>\\(\\frac{30}{2 + 3 \\pi}\\) cm</p>",
+      "solution_html": "<p>Symmetry gives \\(G_y=0\\). Relative masses 10 and \\(15 \\pi\\), arc centroid \\(\\frac{10}{\\pi}\\) from O. Take weighted mean. Therefore \\(\\frac{30}{2 + 3 \\pi}\\) cm.</p><p>\\(\\frac{30}{2 + 3 \\pi}\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "30/(2 + 3*pi)",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "30/(2 + 3*pi)",
+            "variables": [],
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{30}{2 + 3 \\pi}\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-072"
+    },
+    {
+      "id": "eqb9231-short-073",
+      "family_uid": "fm-equilibrium-l6-short-cone-rim-suspension",
+      "lesson": "suspension",
+      "title": "Cone rim suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cone has height \\(5a\\) and base radius \\(2a\\). It hangs freely from a point A on its circular base rim. B is the base centre; a&gt;0.</p><p>Find the distance BG.</p>",
+      "hint_html": "<p>Use the base rather than the vertex.</p>",
+      "answer_html": "<p>\\(\\frac{5 a}{4}\\)</p>",
+      "solution_html": "<p>Use the MF19 cone result: one-quarter of \\(5a\\) above the base. Therefore \\(\\frac{5 a}{4}\\).</p><p>\\(\\frac{5 a}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "5*a/4",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "5*a/4",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 a}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-073"
+    },
+    {
+      "id": "eqb9231-short-074",
+      "family_uid": "fm-equilibrium-l6-short-composite-solid-suspension",
+      "lesson": "suspension",
+      "title": "Composite solid suspension",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(2r\\) is joined coaxially to a solid hemisphere of radius r. The hemisphere has 3 times the volume density of the cylinder. A is on the rim of the cylinder's free plane face and B is the centre of that face. The body hangs freely from A; r&gt;0.</p><p>Find the acute angle AB makes with the downward vertical.</p>",
+      "hint_html": "<p>Use the radial line AB as reference.</p>",
+      "answer_html": "<p>59.3°</p>",
+      "solution_html": "<p>AG is vertical; \\(\\tan\\theta=\\frac{BG}{AB}=\\frac{27}{16}\\). Therefore 59.3°.</p><p>59.3°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "59.34933204294713",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "59.34933204294713",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 59.3°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-074"
+    },
+    {
+      "id": "eqb9231-short-075",
+      "family_uid": "fm-equilibrium-l6-short-rectangle-suspension",
+      "lesson": "suspension",
+      "title": "Rectangle suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular lamina is 3 cm wide and 2 cm high before being freely suspended from its upper-left vertex A.</p><p>Find the distance AG.</p>",
+      "hint_html": "<p>Use the rectangle centroid.</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{13}}{2}\\) cm</p>",
+      "solution_html": "<p>In body coordinates G is at offsets \\(\\frac{3}{2}\\) right and \\(1\\) down. Use Pythagoras. Therefore \\(\\frac{\\sqrt{13}}{2}\\) cm.</p><p>\\(\\frac{\\sqrt{13}}{2}\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(13)/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(13)/2",
+            "precision": "3sf",
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{\\sqrt{13}}{2}\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-075"
+    },
+    {
+      "id": "eqb9231-short-076",
+      "family_uid": "fm-equilibrium-l6-short-L-lamina-suspension",
+      "lesson": "suspension",
+      "title": "L lamina suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform L-shaped lamina comprises the rectangles \\(0\\leq x\\leq 6,0\\leq y\\leq 3\\) and \\(0\\leq x\\leq 3,3\\leq y\\leq 9\\) in cm. It is freely suspended from A=(0,9).</p><p>Find G in the stated coordinate system.</p>",
+      "hint_html": "<p>Split into nonoverlapping rectangles.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{9}{4}, \\  \\frac{15}{4}\\right)\\) cm</p>",
+      "solution_html": "<p>Areas 18 and 18, centres \\(\\left( 3, \\  \\frac{3}{2}\\right)\\) and \\(\\left( \\frac{3}{2}, \\  6\\right)\\). Take the two weighted means. Therefore \\(\\left( \\frac{9}{4}, \\  \\frac{15}{4}\\right)\\) cm.</p><p>\\(\\left( \\frac{9}{4}, \\  \\frac{15}{4}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(9/4,15/4)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "9/4",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "15/4",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{9}{4}, \\  \\frac{15}{4}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-076"
+    },
+    {
+      "id": "eqb9231-short-077",
+      "family_uid": "fm-equilibrium-l6-short-D-wire-suspension",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 3 cm. The arc has 4 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><p>Find the acute angle AO makes with the downward vertical.</p>",
+      "hint_html": "<p>Use the right triangle AOG.</p>",
+      "answer_html": "<p>28.8°</p>",
+      "solution_html": "<p>AG is vertical; \\(\\tan\\theta=\\frac{OG}{AO}=\\frac{(\\frac{12}{1 + 2 \\pi})}{3}\\). Therefore 28.8°.</p><p>28.8°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "28.776041639246632",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "28.776041639246632",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 28.8°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-077"
+    },
+    {
+      "id": "eqb9231-short-078",
+      "family_uid": "fm-equilibrium-l6-short-cone-rim-suspension",
+      "lesson": "suspension",
+      "title": "Cone rim suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform solid cone has height \\(6a\\) and base radius \\(3a\\). It hangs freely from a point A on its circular base rim. B is the base centre; a&gt;0.</p><p>Find the acute angle between the cone axis and the vertical.</p>",
+      "hint_html": "<p>Use the angle to the axis, not to the plane face.</p>",
+      "answer_html": "<p>63.4°</p>",
+      "solution_html": "<p>AG becomes vertical, so \\(\\tan\\theta=\\frac{AB}{BG}=2\\). Therefore 63.4°.</p><p>63.4°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "63.43494882292201",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "63.43494882292201",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 63.4°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-078"
+    },
+    {
+      "id": "eqb9231-short-079",
+      "family_uid": "fm-equilibrium-l6-short-composite-solid-suspension",
+      "lesson": "suspension",
+      "title": "Composite solid suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(3r\\) is joined coaxially to a solid hemisphere of radius r. The hemisphere has 3 times the volume density of the cylinder. A is on the rim of the cylinder's free plane face and B is the centre of that face. The body hangs freely from A; r&gt;0.</p><p>Find the distance BG.</p>",
+      "hint_html": "<p>Locate both centroids relative to B.</p>",
+      "answer_html": "<p>\\(\\frac{9 r}{4}\\)</p>",
+      "solution_html": "<p>Volume-density proxies 3 and \\(2\\); centroid distances from B are \\(\\frac{3 r}{2}\\) and \\(\\frac{27 r}{8}\\). Take weighted mean. Therefore \\(\\frac{9 r}{4}\\).</p><p>\\(\\frac{9 r}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "9*r/4",
+          "variables": [
+            "r"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "9*r/4",
+            "variables": [
+              "r"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9 r}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-079"
+    },
+    {
+      "id": "eqb9231-short-080",
+      "family_uid": "fm-equilibrium-l6-short-rectangle-suspension",
+      "lesson": "suspension",
+      "title": "Rectangle suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangular lamina is 6 cm wide and 5 cm high before being freely suspended from its upper-left vertex A.</p><p>Find the acute angle the original upper edge makes with the vertical.</p>",
+      "hint_html": "<p>Find the complementary angle.</p>",
+      "answer_html": "<p>39.8°</p>",
+      "solution_html": "<p>The two edges are perpendicular. Subtract the first angle from 90°. Therefore 39.8°.</p><p>39.8°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "39.8055710922652",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "39.8055710922652",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 39.8°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-080"
+    },
+    {
+      "id": "eqb9231-short-081",
+      "family_uid": "fm-equilibrium-l6-short-L-lamina-suspension",
+      "lesson": "suspension",
+      "title": "L lamina suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform L-shaped lamina comprises the rectangles \\(0\\leq x\\leq 5,0\\leq y\\leq 3\\) and \\(0\\leq x\\leq 3,3\\leq y\\leq 9\\) in cm. It is freely suspended from A=(0,9).</p><p>Find the acute angle between its left edge and the downward vertical when suspended.</p>",
+      "hint_html": "<p>Use differences from A, not G coordinates alone.</p>",
+      "answer_html": "<p>21.2°</p>",
+      "solution_html": "<p>AG is vertical, with body-fixed horizontal offset \\(\\frac{43}{22}\\) and downward offset \\(\\frac{111}{22}\\). Thus \\(\\tan\\theta=\\frac{43}{111}\\). Therefore 21.2°.</p><p>21.2°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21.17573941710458",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21.17573941710458",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.2°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-081"
+    },
+    {
+      "id": "eqb9231-short-082",
+      "family_uid": "fm-equilibrium-l6-short-D-wire-suspension",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 2 cm. The arc has 1 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><p>Find the acute angle AO makes with the downward vertical.</p>",
+      "hint_html": "<p>Use the right triangle AOG.</p>",
+      "answer_html": "<p>21.3°</p>",
+      "solution_html": "<p>AG is vertical; \\(\\tan\\theta=\\frac{OG}{AO}=\\frac{(\\frac{4}{2 + \\pi})}{2}\\). Therefore 21.3°.</p><p>21.3°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21.255265297164257",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21.255265297164257",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.3°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-082"
+    },
+    {
+      "id": "eqb9231-short-083",
+      "family_uid": "fm-equilibrium-l6-short-cone-rim-suspension",
+      "lesson": "suspension",
+      "title": "Cone rim suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform solid cone has height \\(8a\\) and base radius \\(3a\\). It hangs freely from a point A on its circular base rim. B is the base centre; a&gt;0.</p><p>Find the distance BG.</p>",
+      "hint_html": "<p>Use the base rather than the vertex.</p>",
+      "answer_html": "<p>\\(2 a\\)</p>",
+      "solution_html": "<p>Use the MF19 cone result: one-quarter of \\(8a\\) above the base. Therefore \\(2 a\\).</p><p>\\(2 a\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "2*a",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "2*a",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 a\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-083"
+    },
+    {
+      "id": "eqb9231-short-084",
+      "family_uid": "fm-equilibrium-l6-short-composite-solid-suspension",
+      "lesson": "suspension",
+      "title": "Composite solid suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(4r\\) is joined coaxially to a solid hemisphere of radius r. The hemisphere has 2 times the volume density of the cylinder. A is on the rim of the cylinder's free plane face and B is the centre of that face. The body hangs freely from A; r&gt;0.</p><p>Find the acute angle AB makes with the downward vertical.</p>",
+      "hint_html": "<p>Use the radial line AB as reference.</p>",
+      "answer_html": "<p>68.9°</p>",
+      "solution_html": "<p>AG is vertical; \\(\\tan\\theta=\\frac{BG}{AB}=\\frac{83}{32}\\). Therefore 68.9°.</p><p>68.9°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "68.91624541761935",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "68.91624541761935",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 68.9°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-084"
+    },
+    {
+      "id": "eqb9231-mc-049",
+      "family_uid": "fm-equilibrium-l6-mc-D-wire-suspension",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "short",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 3 cm. The arc has 3 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><p>Find the acute angle AO makes with the downward vertical.</p>",
+      "hint_html": "<p>Use the right triangle AOG.</p>",
+      "answer_html": "<p>27.7°</p>",
+      "solution_html": "<p>AG is vertical; \\(\\tan\\theta=\\frac{OG}{AO}=\\frac{(\\frac{18}{2 + 3 \\pi})}{3}\\). Therefore 27.7°.</p><p>27.7°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "13.9°",
+            "1": "27.7°",
+            "2": "55.4°",
+            "3": "62.3°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 27.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-049"
+    },
+    {
+      "id": "eqb9231-mc-050",
+      "family_uid": "fm-equilibrium-l6-mc-cone-rim-suspension",
+      "lesson": "suspension",
+      "title": "Cone rim suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cone has height \\(5a\\) and base radius \\(1a\\). It hangs freely from a point A on its circular base rim. B is the base centre; a&gt;0.</p><p>Find the acute angle between the cone axis and the vertical.</p>",
+      "hint_html": "<p>Use the angle to the axis, not to the plane face.</p>",
+      "answer_html": "<p>38.7°</p>",
+      "solution_html": "<p>AG becomes vertical, so \\(\\tan\\theta=\\frac{AB}{BG}=\\frac{4}{5}\\). Therefore 38.7°.</p><p>38.7°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "77.3°",
+            "1": "19.3°",
+            "2": "51.3°",
+            "3": "38.7°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 38.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-050"
+    },
+    {
+      "id": "eqb9231-mc-051",
+      "family_uid": "fm-equilibrium-l6-mc-composite-solid-suspension",
+      "lesson": "suspension",
+      "title": "Composite solid suspension",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(4r\\) is joined coaxially to a solid hemisphere of radius r. The hemisphere has 1 times the volume density of the cylinder. A is on the rim of the cylinder's free plane face and B is the centre of that face. The body hangs freely from A; r&gt;0.</p><p>Find the distance BG.</p>",
+      "hint_html": "<p>Locate both centroids relative to B.</p>",
+      "answer_html": "<p>\\(\\frac{131 r}{56}\\)</p>",
+      "solution_html": "<p>Volume-density proxies 4 and \\(\\frac{2}{3}\\); centroid distances from B are \\(2 r\\) and \\(\\frac{35 r}{8}\\). Take weighted mean. Therefore \\(\\frac{131 r}{56}\\).</p><p>\\(\\frac{131 r}{56}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{131 r}{28}\\)",
+            "1": "\\(\\frac{131 r}{112}\\)",
+            "2": "\\(- \\frac{131 r}{56}\\)",
+            "3": "\\(\\frac{131 r}{56}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{131 r}{56}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-051"
+    },
+    {
+      "id": "eqb9231-mc-052",
+      "family_uid": "fm-equilibrium-l6-mc-rectangle-suspension",
+      "lesson": "suspension",
+      "title": "Rectangle suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular lamina is 6 cm wide and 2 cm high before being freely suspended from its upper-left vertex A.</p><p>Find the acute angle the original upper edge makes with the vertical.</p>",
+      "hint_html": "<p>Find the complementary angle.</p>",
+      "answer_html": "<p>18.4°</p>",
+      "solution_html": "<p>The two edges are perpendicular. Subtract the first angle from 90°. Therefore 18.4°.</p><p>18.4°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "71.6°",
+            "1": "9.2°",
+            "2": "36.9°",
+            "3": "18.4°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.4°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-052"
+    },
+    {
+      "id": "eqb9231-mc-053",
+      "family_uid": "fm-equilibrium-l6-mc-L-lamina-suspension",
+      "lesson": "suspension",
+      "title": "L lamina suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform L-shaped lamina comprises the rectangles \\(0\\leq x\\leq 5,0\\leq y\\leq 1\\) and \\(0\\leq x\\leq 1,1\\leq y\\leq 5\\) in cm. It is freely suspended from A=(0,5).</p><p>Find G in the stated coordinate system.</p>",
+      "hint_html": "<p>Split into nonoverlapping rectangles.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm</p>",
+      "solution_html": "<p>Areas 5 and 4, centres \\(\\left( \\frac{5}{2}, \\  \\frac{1}{2}\\right)\\) and \\(\\left( \\frac{1}{2}, \\  3\\right)\\). Take the two weighted means. Therefore \\(\\left( \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm.</p><p>\\(\\left( \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(\\left( \\frac{29}{36}, \\  \\frac{29}{36}\\right)\\) cm",
+            "1": "\\(\\left( \\frac{29}{9}, \\  \\frac{29}{9}\\right)\\) cm",
+            "2": "\\(\\left( \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm",
+            "3": "\\(\\left( - \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{29}{18}, \\  \\frac{29}{18}\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-053"
+    },
+    {
+      "id": "eqb9231-mc-054",
+      "family_uid": "fm-equilibrium-l6-mc-D-wire-suspension",
+      "lesson": "suspension",
+      "title": "D wire suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter and a right-facing semicircular arc of radius 2 cm. The arc has 4 times the linear density of the straight piece. O is the circle centre and A is the upper end of the diameter. The wire is freely suspended from A.</p><p>Find the distance OG exactly.</p>",
+      "hint_html": "<p>Use wire length and the MF19 arc formula.</p>",
+      "answer_html": "<p>\\(\\frac{8}{1 + 2 \\pi}\\) cm</p>",
+      "solution_html": "<p>Symmetry gives \\(G_y=0\\). Relative masses 4 and \\(8 \\pi\\), arc centroid \\(\\frac{4}{\\pi}\\) from O. Take weighted mean. Therefore \\(\\frac{8}{1 + 2 \\pi}\\) cm.</p><p>\\(\\frac{8}{1 + 2 \\pi}\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{8}{1 + 2 \\pi}\\) cm",
+            "1": "\\(\\frac{16}{1 + 2 \\pi}\\) cm",
+            "2": "\\(- \\frac{8}{1 + 2 \\pi}\\) cm",
+            "3": "\\(\\frac{4}{1 + 2 \\pi}\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{8}{1 + 2 \\pi}\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-054"
     }
   ]
 }
