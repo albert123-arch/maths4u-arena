@@ -1,0 +1,34 @@
+# Circular Motion owner-package integration
+
+Date: 8 December 2026. Scope: local work only; no push/deployment/production writes. Keep existing valid questions, topic IDs/routes, assignments and progress.
+
+## Stage 0: inspected baseline
+
+Read the complete supplied README and qa/ACCEPTANCE.md, all ten source lessons, the diagnostic and checker fixtures, Arena content strategy/lesson standard and current Next use-client guide. Source zip has 90 entries, 1,601,948 uncompressed bytes. Retained 81 non-redundant source files under content/source/9231-mechanics/circular with SHA-256 manifest. The owner's standalone Theory markdown is byte-identical to THEORY.md in the zip. Owner PDFs remain in their original folder. No whole project copy or extra database was created. Initial space: C 40.21 GiB, D 91.78 GiB.
+
+Current edition is 1.0.1: 103 valid questions (10 MC, 30 SHORT, 63 WRITTEN), 35 stored images and five stable topics: fm_circular_horizontal, fm_circular_conical, fm_circular_vertical, fm_circular_contact, fm_circular_stages. Canonical old files and study remain untouched and version-pinned. Add ten reviewed lessons through an additive immutable 1.1.0 edition. New bank adds 80 MC, 110 SHORT, 37 WRITTEN (227 total), subject to actual deduplication; no artificial quota filler.
+
+The official [9231 syllabus 2026–2027 Version 5](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf), printed p25, confirms section 3.3. MF19 printed p37 supplies radial acceleration. Elastic strings and collision applications must be optional cross-topic 3.4/3.6, with prerequisite links; subsequent flight links to the locally completed Projectiles chapter. No compulsory derivation of radial acceleration, multi-body rotation or fictitious extra radial force.
+
+Supplied QA baseline: 3,535 checks pass, with 662 numerical/physical residual comparisons. Native application, checker fixtures, figures and progress still require integration checks; source QA is not a claim of native acceptance.
+
+Reused the existing test-only database at loopback port 33317. Before changing content, created one clearly named, dedicated local QA student through the application and recorded a correct 1.0.1 answer plus notes completion. No real student account used. Exported all 103 existing import/task/version/text/part/lesson records and snapshots of 21 protected tables after that fixture setup to the private .local/circular-owner-20261208 directory. Secrets and student cookies remain in ignored local files, never in Git or logs.
+
+## Execution and acceptance
+
+For each lesson: verify source examples/conditions independently; preserve and adapt its full explanation; add native checks, complete solutions, scoped SVG and an accessible explorer; run native mathematics/checker/rendering/model tests; create one descriptive local commit before proceeding. Final gates include all 227 bank additions, normalized/model-based deduplication, old-ID and test-student preservation, native API check/help, desktop/mobile light/dark/keyboard, printed A4, source QA, TypeScript/ESLint and Webpack artifact audit. No production operations are authorised.
+
+| Order | Lesson | Main risk |
+|---:|---|---|
+| 1 | Angular motion | Period vs frequency, radians and real forces |
+| 2 | Horizontal friction | Two friction directions, connected particles, lower bound clamp |
+| 3 | Conical/spherical/conical surfaces | True orbit radius and normal geometry |
+| 4 | Banked roads | Signed friction, zero lower and absent finite upper bound |
+| 5 | Multiple constraints | Unequal tensions, slack geometry; optional Hooke |
+| 6 | Vertical forces | General start, signed radial equation and inverse forces |
+| 7 | First events | k=2, k=5; rod k=4 is not a finite revolution |
+| 8 | Loss of contact | Exterior/inside normal, endpoints, strict crest condition |
+| 9 | Subsequent flight | Signed tangent, common height datum, retension/recontact |
+| 10 | Exam modelling | Changed radius, inverse readings; optional impacts |
+
+Rollback: keep 1.0.1 source/study and exact stored versions. Local import must create additions only, skip all 103 old questions, update/retire zero and replay ALREADY_APPLIED. Any future release needs separate owner approval and the normal production backup procedure.

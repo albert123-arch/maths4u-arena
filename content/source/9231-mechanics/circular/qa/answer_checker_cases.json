@@ -1,0 +1,15 @@
+{
+  "description": "Suggested fixtures for native checker; positive g,r,m,L,d,u unless otherwise specified; not production test results.",
+  "cases": [
+    {"type":"symbolic","expected":"sqrt(5*g*r)","accept":["sqrt(5)*sqrt(g*r)","sqrt(5*r*g)"],"reject":["5*sqrt(g*r)","sqrt(4*g*r)"]},
+    {"type":"symbolic","expected":"m*(u^2/r-2*g+3*g*cos(theta))","accept":["m*u^2/r-2*m*g+3*m*g*cos(theta)","m*g*(u^2/(g*r)-2+3*cos(theta))"],"reject":["m*(u^2/r-2*g-3*g*cos(theta))"]},
+    {"type":"symbolic","expected":"sqrt(g/d)","accept":["sqrt(g)/sqrt(d)","(g/d)^(1/2)"],"reject":["g/d","sqrt(d/g)"]},
+    {"type":"numeric","expected":-3,"unit":"N","accept":["-3","-3 N"],"reject":["3","3 N"],"note":"Signed inward friction, not magnitude."},
+    {"type":"numeric","expected":3.1622776601683795,"precision":"3sf","accept":["sqrt(10)","3.16"],"reject":["3.1","3.2"]},
+    {"type":"angle_degrees","expected":131.81031489577862,"precision":"1dp","accept":["131.8","131.8°"],"reject":["48.2","2.3005"]},
+    {"type":"interval","lower":2,"upper":3,"include_lower":false,"include_upper":true,"accept":["2<z<=3","(2,3]"],"reject":["[2,3]","(2,3)","2<=z<3"]},
+    {"type":"classification","expected":"Up the bank","accept":["up the bank","up the slope"],"reject":["down the bank","zero"]},
+    {"type":"classification","expected":"Limiting complete circle","accept":["limiting complete circle","complete circle with zero tension at the top"],"reject":["slackens before top","turns back"]},
+    {"type":"explanation","expected":"Proof requires energy and radial equations and justified physical condition","note":"Use manual rubric; do not auto-award proof marks from a final expression alone."}
+  ]
+}
