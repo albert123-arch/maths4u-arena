@@ -41,6 +41,14 @@ def source(name,chapter):
  text=re.split(r'^## Teacher (?:notes and implementation|and implementation notes)\s*$',text,maxsplit=1,flags=re.M)[0]
  text=re.sub(r'\*\*Learning objectives\.\*\*','**Learning goals.**',text)
  text=text.replace('## Teacher solutions\n','## Teacher solutions and self-assessment\n')
+ if chapter==4:
+  text=re.sub(r'^### Solutions for Lesson (4\.\d+)\s*$',r'### Lesson \1: Answers',text,flags=re.M)
+  text=re.sub(r'^### Practice 4\.\d+\s*$','### Independent Practice',text,flags=re.M)
+  text=re.sub(r'^### Your Turn 4\.\d+\s*$','### Your Turn',text,flags=re.M)
+  text=re.sub(r'^### Stop and Think 4\.\d+\s*$','### Stop and Think',text,flags=re.M)
+  text=re.sub(r'^\*\*Stop and Think 4\.\d+\.\*\*','**Stop and Think.**',text,flags=re.M)
+  text=re.sub(r'^(### Worked Example 4\.\d+\.\d+) [\u2014\u2013] ',r'\1: ',text,flags=re.M)
+  text=re.sub(r'### Stop and Think\n(.*?)(?=\n### Your Turn)',lambda m:'### Stop and Think\n\n::: {.tipbox title="Stop and Think"}\n\n'+m[1].strip()+'\n\n:::\n',text,flags=re.S)
  text=re.sub(r'^### (?:Independent [Pp]ractice|[Mm]ixed examination practice|Examination practice)\s*$','### Independent Practice',text,flags=re.M)
  if chapter>=2:
   text=re.sub(r'^\*\*'+str(chapter)+r'\.\d+-S\.\*\*','**Stop and Think.**',text,flags=re.M)

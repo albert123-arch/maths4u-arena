@@ -387,7 +387,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -508,6 +508,15 @@ export function checkThreeSignificantFigures(field: ExactField, input: string, p
   if (!Number.isFinite(value)) return false;
   if (value === target || !/[eE]/.test(entered) && checkExact(field, input, prompt)) return true;
 
+  return correctlyRoundedSignificantValue(target, entered);
+}
+
+/** Compare a decimal with the requested 3 s.f. value or a more precise rounding. */
+function correctlyRoundedSignificantValue(target: number, entered: string) {
+  const decimal = /^[+-]?(\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.exec(entered);
+  if (!decimal || !Number.isFinite(Number(entered))) return false;
+  const value = Number(entered);
+  if (target === 0) return value === 0;
   const magnitude = Math.abs(target), sign = Math.sign(target);
   const exponent = Math.floor(Math.log10(magnitude));
   function rounded(figures: number) {
@@ -677,6 +686,7 @@ function sameExactConstant(actual:string,expected:string,descriptor:ExactConstan
 export function checkExact(field: ExactField, input: string, prompt?: string): boolean {
   if (typeof input !== "string" || !input.trim() || input.length > 400) fail();
   input = scalarAnswerValue(field, input);
+  if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();
   if(field.constant){if(field.type!=="number"||typeof field.expected!=="string"||field.variables?.length||field.form)return fail();return sameExactConstant(input,field.expected,field.constant);}
   // Opt-in descriptor is saved in the assigned immutable version. Existing
   // exact fields never acquire a tolerance through a later content package.
@@ -691,7 +701,8 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw))actual=Number(raw);
     else {try{actual=numeric(raw);}catch{actual=approximateConstantValue(raw);}}
     if(!Number.isFinite(actual)||field.minimum!==undefined&&actual<field.minimum||field.maximum!==undefined&&actual>field.maximum)return false;
-    return Math.abs(actual-target)<=tolerance+8*Number.EPSILON*Math.max(1,Math.abs(actual),Math.abs(target));
+    return Math.abs(actual-target)<=tolerance+8*Number.EPSILON*Math.max(1,Math.abs(actual),Math.abs(target))
+      || field.significant_figures===3 && correctlyRoundedSignificantValue(target,raw);
   }
   if (field.type === "matrix") {
     if(typeof field.expected!=="string"||!field.rows||!field.columns||(field.variables?.length??0)>1)return fail();

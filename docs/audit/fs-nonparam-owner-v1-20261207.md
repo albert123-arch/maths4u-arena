@@ -1,0 +1,62 @@
+# Further Statistics — Non-parametric tests owner edition
+
+Date: 7 December 2026. Scope: local only. Course: 9231 Further Probability & Statistics.
+Route: /courses/maths4u-9231-statistics/chapters/non-parametric-tests.
+Commit: the local implementation commit containing this report.
+
+## Complete owner material
+
+The matching Markdown, 72-page Review PDF and Codex ZIP from D:/new_books/my books/further 9231 were read together. All 72 PDF pages were rendered and visually inspected in eight contact sheets. The repository source is byte-identical to the owner Markdown and the ZIP entry. Teacher implementation notes are excluded from student-facing pages.
+
+- Markdown SHA-256: 2f6ccd291b92594cc06cabbda4faef57947b6d2b12d3565929df477aeeff742e.
+- Review PDF SHA-256: 29df84e23f04cb8876904c85ac2502c482759e1e29cc0492655b39a11b07a174.
+- ZIP SHA-256: 29232ca2800eb96749e13869139273a4044ea80f38ce00388fe0373319d008f6.
+
+The chapter retains all ten owner lessons, 39 fully worked examples, 20 Your turn questions, 66 independent exercises and ten Stop and Think checks. It adds 30 original Practice tasks and 30 new-data Review partners, five glossary terms per lesson, and ten individual A4 sheets. All four previous lesson identities/URLs remain; six substantive lessons are added. Existing Arena typography, layout and controls remain in use.
+
+The ten lessons cover method selection, exact one-sample signs, paired signs and normal approximations, one-sample signed ranks, matched pairs, normal approximations for individual signed-rank sums, exact independent rank sums, normal approximations for the selected raw rank sum, evaluation/design/power, and mixed complete tests/inverse cutoffs. The full chapter formula reference is retained. Numerical fields check named results; full hypotheses, reasoning and contextual conclusions are also worked and reviewed on paper. Conceptual reasoning is checked through meaningful choices, not exact-prose matching. There are at most twelve fields per check.
+
+## Mathematics and source verification
+
+Authority: [Cambridge 9231 syllabus 2026–27](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf), section 4.4, printed p.28, with MF19 signed-rank and rank-sum tables on printed pp.43–44. The official cover confirms Version 5. Cambridge's Wilcoxon conditions include continuity and symmetry; equal values, zero differences and tied ranks are excluded from this edition, as specified by the syllabus. Sign tests do not require symmetry. For independent groups, comparable shapes are needed for a pure location/median-shift interpretation.
+
+The independent verifier records all 39 examples (32 numerical, seven conceptual) and all 86 source exercises (70 numerical, 16 conceptual), distinguishing the 23 reasoning reviews from numerical assertions. It compares 947 source rank-table cells and 70 official MF19 reference entries, including unattainable signed-rank entries. Ten complete sign/rank enumerations and six independent pooled-allocation enumerations corroborate the exact dynamic-programming distributions. Thirty source normal models verify the named statistic, moments, outward inclusive correction and consistency of calculator/MF19 decisions. The 60 fresh tasks verify totals, individual moments, reflection, requested direction and rejection decisions independently. The historical authored-bank verifier also passes 1,077 assertions without warnings/failures.
+
+Important cases are explicit: equality at a critical value rejects; a small folded minimum in the opposite direction does not support a directional claim; reversing ranks keeps the same selected sample, rather than switching to the other group; selecting smaller group B reverses the direction of an original A-versus-B claim. A normal approximation uses the individual sign count, P or selected R_m, never the folded minimum T/W. Its variance is distinct from its standard deviation. Two-sided probabilities double the smaller corrected tail and are capped at one. Inverse rejection cutoffs use the unrounded critical comparison and check both adjacent integers. Sign and signed-rank tests can legitimately disagree on a sample.
+
+No numerical source-answer error was found. The source remains byte-exact; the derived edition clarifies named input statistics and the interpretation of method-selection tasks. A generated two-sided hypothesis was corrected from a concatenated TeX command to a properly spaced not-equal relation. A strict throwing KaTeX pass now checks all teaching/Practice formulae, since KaTeX's non-throwing renderer can display an unknown command in red without adding a katex-error class.
+
+Explanation benchmarks, without transplanting external examples or question wording:
+
+- Lessons 1–3 and method choice in 9–10: [Save My Exams sign-test explanation](https://www.savemyexams.com/as/psychology/aqa/15/revision-notes/research-methods/introduction-to-statistical-testing/the-sign-test/). Its staged sign count/tail/reference/conclusion approach was reviewed; Cambridge governs the actual notation and scope. Psychology-specific min-sign conventions and accept-null language are not imposed here.
+- Matching public Save My Exams Wilcoxon explanation pages were not found through the focused searches; this limitation is recorded rather than claiming they were inspected. Lessons 4–8 use the owner text, official MF19 tables and [MathsPanda normal approximations for Wilcoxon](https://www.mathspanda.com/A2FM/Lessons/Normal_approximations_with_Wilcoxon_tests_LESSON.pdf) as a staged explanation benchmark.
+- [R statistical documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html) and the [University of Washington non-parametric reference](https://courses.washington.edu/psy524a/_book/nonparametric-tests.html) corroborate raw-statistic and signed-rank moment conventions. The requested alternative determines the tail even when observations are in the opposite direction.
+
+## Formulae, tables, SVG and answer precision
+
+All formulae and worked steps are live KaTeX; rank/data/reference tables are selectable HTML. A confirmed 375 px overflow in the two-sided sign p-value table is corrected in the study presentation by defining q = min(s, n-s) and showing its capped probability on a second mathematical line. The formula is equivalent, every source value remains, and font size is unchanged. This presentation-only adaptation does not change the question package fingerprint. The information-retained table is converted from an SVG to HTML. The thirty source illustrations yield thirty native SVG panels: one horizontal comparison is split into its two axes, while the two vertically stacked outlier graphs stay together. All source paths/colours remain, except ten non-rendering zero-height bars outside the exact rank-sum support. Their removal is pixel-identical in a source/native Chromium comparison (RGB RMS 0). All thirty measured viewports contain the visible geometry. Regenerating all 147 existing FS SVG assets/manifests changes zero bytes; the three earlier FS teaching editions also regenerate byte-identically.
+
+Exact counts, ranks, critical integers and half-unit boundaries remain exact. General approximate fields explicitly opt into exact/calculator values or at least three significant figures; MF19 z-values to two decimal places and consistent four-decimal cumulative areas are also accepted where relevant. A new immutable significant_figures:3 descriptor permits values such as 4050 for variance 4051.5 and 7850 for 7848.75. It does not widen the existing absolute-tolerance cap of one or change historical exact/approximate assignments. Wrong/coarse values, out-of-range probabilities, wrong hypotheses and wrong decisions remain separate failures. Tests exercise the saved descriptor through the native assignment path as well as self-study/Practice.
+
+## Safe local import rehearsal
+
+Package 9231-stats-nonparam version 1.1.0 layers over baseline 1.0.0. All 27 authored examination questions and assets remain byte-identical. Only the 32 old short training identities retire reversibly, with preserveRetiredProgress enabled. Historical versions, import mappings, attempts and assignments remain intact.
+
+The guarded script connects only to an existing 127.0.0.1:33317 test database with an exact random test-name pattern, never a production DSN. The final rehearsal creates 60 fresh teaching tasks, skips 27, updates zero old tasks and retires 32. All 59 old task/import/version records compare identically except the permitted archival flags, and 21 protected table hashes remain unchanged. A stale dry-run token is rejected; repeat application writes no release or audit event. Retained original tasks alone inherit their historical content-version aliases.
+
+A local-only first draft was rehearsed before the final strict-TeX correction. Its 60 newly created QA tasks were restored and replayed from the baseline under a serializable transaction, verifying the 59 original-record hash and 21 protected tables. Six new QA lesson records were retained to preserve existing archive navigation references. No original task/version or private-archive record was deleted. This QA fixture maintenance is not a production migration.
+
+Verification evidence and small exact-file QA snapshots remain under .local/fs-nonparam-owner-v1-20261207. No push, deployment, production publication or maths4u.sbs modification belongs to this stage.
+
+## Final verification
+
+- All 68 selected unit/regression tests pass, covering the new chapter, historical baseline, explicit/rounded constants, native assigned checks, lesson precision, S1 precision, earlier FS owner editions and package projections. After the presentation-only phone-table fix, the eight chapter tests pass again. Focused ESLint passes.
+- The final Node 22 Webpack/TypeScript build and complete Hostinger artifact audit pass: 33,860 files. This produces a local artifact only; nothing is uploaded.
+- All 96 source forms are entered at both 1280 and 375 px. Complete keys pass; every omitted/wrong field is rejected by unit tests. Desktop wrong-answer and full-solution controls are exercised for every source form. Every lesson passes Practice -> fresh variant -> Review. All twenty desktop/mobile journeys pass with zero page errors, duplicate IDs, dangling aria-controls, page overflow or reader-table clipping.
+- All 60 fresh tasks pass API correct/wrong/missing checks plus Hint, Solution and Guidance. Review selects the unseen data partner in all ten lesson families. The question package hash stays unchanged by the phone-table presentation refinement, so these API results remain current.
+- Twenty light/desktop and dark/mobile visual checks pass; ten full mobile help/solution views are checked. Source diagrams keep their colours. All thirty SVG asset hashes match the manifest, and all thirty viewports contain their geometry, including both axes of the vertically stacked outlier figure. The zero-height-bar removal is pixel-identical to the original rendering.
+- All ten revision routes are noindex, print as single A4 pages, and are visually reviewed. Their text bounding boxes remain inside the page, with no clipping. Every sheet's example is reconciled with its illustration and its independent calculation. Notes also render without JavaScript. Canonical paths and descriptions pass for all ten lessons.
+- After every browser/API journey is complete, all 21 protected database-table hashes still match the pre-import values. Guests see the noindex private-archive gate; the archive API, MS and diagram endpoints remain denied. No live data is used or altered.
+- All 39 examples, 86 source exercises, 60 fresh tasks, 70 MF19 entries and 16 enumeration checks are recorded in the generated verification ledger. The historical bank's 1,077 assertions pass. Earlier CRV/Inferential/Chi-squared teaching JSON and all 147 existing FS asset/manifest files regenerate byte-identically. The final new edition's three generated JSON files also regenerate byte-identically.
+
+Evidence scripts, logs, screenshots, source PDF contact sheets, printed A4 sheets, image comparisons and preservation hashes remain under .local/fs-nonparam-owner-v1-20261207. Long display equations retain the standard internal swipe when necessary; fonts and public-site design are unchanged. No confirmed chapter defect remains within this local stage. Push, deployment and production publication remain outside scope.

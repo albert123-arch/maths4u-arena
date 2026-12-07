@@ -8,7 +8,8 @@ import { gradeSquare, squarePublicLesson, squareQuestion } from "../src/lib/squa
 import { automaticPoints } from "../src/lib/works";
 
 test("study-check request accepts all nine matrix entries in Your turn and Extra practice", () => {
-  const lessonId = "fp1_matrices_inverses";
+  // These nine-field fixtures belong to the retained historical teaching edition.
+  const lessonId = "fp1_matrices_inverses", version = "1.0.0";
   for (const [suffix, topMiddle, topRight, middleRight] of [["check", "-3", "4", "-2"], ["extra", "-4", "10", "-3"]]) {
     const id = "inverses-three-columns-of-inverse-" + suffix;
     const answers = {
@@ -18,9 +19,9 @@ test("study-check request accepts all nine matrix entries in Your turn and Extra
     };
     const request = studyCheckRequest.parse({ lessonId, id, answers });
     assert.equal(request.answers?.entry_1_1, "1");
-    assert.equal(gradeStudyCheck(lessonId, id, request.answers!)?.status, "correct");
-    assert.equal(gradeStudyCheck(lessonId, id, { ...answers, entry_3_3: "2" })?.status, "retry");
-    assert.equal(gradeStudyCheck(lessonId, id, { ...answers, entry_3_3: "" })?.status, "format");
+    assert.equal(gradeStudyCheck(lessonId, id, request.answers!, version)?.status, "correct");
+    assert.equal(gradeStudyCheck(lessonId, id, { ...answers, entry_3_3: "2" }, version)?.status, "retry");
+    assert.equal(gradeStudyCheck(lessonId, id, { ...answers, entry_3_3: "" }, version)?.status, "format");
   }
   const identity = { lessonId, id: "inverses-three-columns-of-inverse-check" };
   assert(!studyCheckRequest.safeParse({ ...identity, answers: {} }).success);
@@ -102,15 +103,16 @@ test("Mechanics short practice and fresh review share the precision policy witho
 });
 
 test("Further Statistics explains precision while preserving the authored 4 d.p. tolerance", () => {
-  const lesson = "stats_crv_moments", id = "stats-crv-moments-study-06";
-  const { study } = studyLayout(lesson)!;
+  // Preserve the explicitly assigned precision of the pre-owner-revision fixture.
+  const lesson = "stats_crv_moments", id = "stats-crv-moments-study-06", version = "1.0.1";
+  const { study } = studyLayout(lesson,version)!;
   const blocks = study.sections.flatMap(section => section.blocks).filter(block => block.kind === "check");
   const check = [...blocks, ...(study.extraPractice ?? [])].find(block => block.id === id);
   assert(check);
   assert.equal(check.fields[0].decimalPlaces, 4);
   assert.match(check.prompt, /Keep intermediate values unrounded/);
-  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333", variance: "0.0044" })?.status, "correct");
-  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333333", variance: "0.0044134" })?.status, "correct");
-  assert.match(gradeStudyCheck(lesson, id, { mean: "0.333", variance: "0.0044" })!.feedback, /Keep intermediate values unrounded/);
-  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333", variance: "0.0045" })?.status, "retry");
+  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333", variance: "0.0044" },version)?.status, "correct");
+  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333333", variance: "0.0044134" },version)?.status, "correct");
+  assert.match(gradeStudyCheck(lesson, id, { mean: "0.333", variance: "0.0044" },version)!.feedback, /Keep intermediate values unrounded/);
+  assert.equal(gradeStudyCheck(lesson, id, { mean: "0.3333", variance: "0.0045" },version)?.status, "retry");
 });

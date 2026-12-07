@@ -200,3 +200,7 @@ Retain the existing chapter URL and six canonical lesson URLs; add six substanti
 ## 2026-12-07 — FS Chi-squared teaching edition
 
 Keep the chapter route and all four existing canonical topic routes, adding six substantive lessons rather than duplicate query pages. All ten descriptions are at most 160 characters. Keep the full formula reference inside the mixed lesson. Existing canonical, server-rendered mathematics and A4 noindex rules are reused; the private archive is unchanged. No production publication, indexing submission or traffic claim. [Local verification](fs-chi2-owner-v1-20261207.md).
+
+## 2026-12-07 — Non-parametric tests owner edition
+
+Keep /courses/maths4u-9231-statistics/chapters/non-parametric-tests and its four existing topic identities; add six substantive lessons, not duplicate thin query-state pages. The ten canonical topic pages contain complete original learning material, accessible HTML tables and native SVG descriptions. Descriptions are at most 160 characters. All ten revision routes remain noindex; private archive pages/API/assets stay denied to guests and outside acquisition content. Check canonical/metadata/SSR readability in the local browser; do not claim live indexing or traffic gains. No analytics, sitemap expansion outside these lessons or production publication is performed. [FS Non-parametric owner report](fs-nonparam-owner-v1-20261207.md). Commit: containing local implementation commit.
