@@ -40,7 +40,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const additionalMaths = lesson.topic.lessonId.startsWith("addmaths-0606-");
   const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
   const extensionName = additionalMaths ? "Further practice" : igcse0580 ? "Extra practice" : levelNames.extension;
-  const duration = extensionMinutes
+  const duration = extensionMinutes === totalMinutes
+    ? "About " + totalMinutes + " min · " + extensionName
+    : extensionMinutes
     ? (totalMinutes - extensionMinutes) + " min lesson + " + extensionMinutes + " min " + extensionName
     : "About " + totalMinutes + " min";
   const revision = lesson.topic.path + "?view=revision";
