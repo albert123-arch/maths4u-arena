@@ -319,6 +319,41 @@
           "verification": "fm-circular-v1-l09-example-3"
         }
       ]
+    },
+    {
+      "key": "modelling",
+      "id": "fm_circular_modelling",
+      "title": "Advanced mechanics and exam modelling",
+      "summary": "Handle changed centres, inverse force measurements, and idealised impacts; demonstrate the method with linked written parts.",
+      "objective": "Handle changed centres, inverse force measurements, and idealised impacts; demonstrate the method with linked written parts.",
+      "before": "<p>Recall limiting complete circles, signed radial forces and stage-by-stage modelling. Collision material is optional and requires momentum first.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/10-peg.svg\" width=\"211\" height=\"218\" alt=\"A peg changes the centre and radius when a taut string catches.\"><figcaption>A peg changes the centre and radius when a taut string catches.</figcaption></figure><p>When a string catches a peg on the line from the pivot to the particle at the bottom of its swing, the initial tangent is unchanged. If the peg lies a distance \\(d\\) below the original pivot and the full string length is \\(L\\), the new radius is \\(L-d\\). Under the ideal smooth capture model, the particle's speed is unchanged at capture; thereafter re-evaluate energy and tension for the new centre.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
+      "mistakes": [
+        "Do not keep the old radius after a peg catches the string. Do not conserve kinetic energy across an inelastic collision or grade a proof from a final number alone.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 10A — peg threshold",
+          "question": "<p>A light string of length \\(3a\\) hangs vertically from a fixed point. A peg is \\(2a\\) below the pivot and catches the string immediately as the particle is projected horizontally from the lowest point. Find the minimum speed needed for a complete small circle, and the minimum new tension when \\(u^2=7ga\\).</p>",
+          "solution": "<p>The new radius is \\(a\\). For a taut string, \\(u^2\\geq5ga\\) is the limiting condition (strictly positive tension requires \\(>\\)). At the top of the small circle \\(v^2=7ga-4ga=3ga\\); therefore \\(T+mg=3mg\\) and \\(T=2mg\\). The original radius \\(3a\\) is not used after capture.</p>",
+          "verification": "fm-circular-v1-l10-example-1"
+        },
+        {
+          "title": "Worked example 10B — two force measurements",
+          "question": "<p>A mass \\(m\\) moves along a vertical circular wire. At two positions, \\(\\cos\\theta=\\frac{1}{2}\\) and \\(\\cos\\theta=-\\frac{1}{2}\\), the signed inward forces are \\(4mg\\) and \\(mg\\). Find the initial speed at the bottom in terms of \\(g,r\\).</p>",
+          "solution": "<p>The difference of \\(3mg\\) is consistent with \\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\). At the first point \\(4=k-2+1.5\\), giving \\(k=\\frac{9}{2}\\). Thus \\(u=\\sqrt{\\frac{9gr}{2}}\\). The threaded wire can exert an outward force at the top; a string cannot follow this same full path. The force measurements are a useful consistency check, not two independent unknowns here.</p>",
+          "verification": "fm-circular-v1-l10-example-2"
+        },
+        {
+          "title": "Worked example 10C — collision then circular motion (cross-topic §3.6)",
+          "question": "<p>A particle of mass \\(m\\) travelling at speed \\(U\\) strikes and sticks to a stationary particle of mass \\(2m\\) attached to a light string of length \\(a\\), vertically below its pivot. The impact is horizontal along the tangent. During the short impact, external horizontal impulse is negligible. Find the incoming speed condition for a complete circle after impact.</p>",
+          "solution": "<p>Conservation of horizontal momentum gives \\(mU=3mv\\), so \\(v=\\frac{U}{3}\\). Kinetic energy is not conserved across this perfectly inelastic impact. For a limiting complete circle afterwards, \\(v^2\\geq5ga\\), so \\(U\\geq3\\sqrt{5ga}\\). After impact use conservation of mechanical energy for the combined mass, provided resistance is neglected.</p>",
+          "verification": "fm-circular-v1-l10-example-3"
+        }
+      ]
     }
   ],
   "questions": [
@@ -9575,6 +9610,931 @@
         }
       ],
       "verification": "cm9231-written-033"
+    },
+    {
+      "id": "cm9231-mc-073",
+      "family_uid": "fm-circular-l10-mc-peg-changes-centre",
+      "lesson": "modelling",
+      "title": "Peg changes centre",
+      "collection": "short",
+      "prompt_html": "<p>A string of length L catches a peg d below the original pivot when vertical. What is the new circle radius?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(L-d\\)</p>",
+      "solution_html": "<p>The part of the string above the peg is no longer the rotating radius.</p><p>\\(L-d\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(L-d\\)",
+            "1": "\\(L\\)",
+            "2": "\\(L+d\\)",
+            "3": "\\(d\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(L-d\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-073"
+    },
+    {
+      "id": "cm9231-mc-074",
+      "family_uid": "fm-circular-l10-mc-peg-changes-centre",
+      "lesson": "modelling",
+      "title": "Peg changes centre",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg is attached to a light string of length 8 m. A peg on the downward vertical \\(4\\) m below the pivot catches the string at the bottom as the particle is projected horizontally at speed \\(20\\) m/s. Consider the smaller circle about the peg. Find the least tension during the smaller circle at the stated projection speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use the new radius in the bottom-to-top energy and radial equations.</p>",
+      "answer_html": "<p>250 N</p>",
+      "solution_html": "<p>\\(v_t^2=u^2-4gr\\), then \\(T_t=\\frac{mv_t^2}{r}-mg=mg(k-5)=250\\) N.</p><p>250 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "250 N",
+            "1": "500 N",
+            "2": "125 N",
+            "3": "6.25e+04 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 250 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-074"
+    },
+    {
+      "id": "cm9231-short-103",
+      "family_uid": "fm-circular-l10-short-peg-changes-centre",
+      "lesson": "modelling",
+      "title": "Peg changes centre",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg is attached to a light string of length 5 m. A peg on the downward vertical \\(\\frac{5}{2}\\) m below the pivot catches the string at the bottom as the particle is projected horizontally at speed \\(5 \\sqrt{7}\\) m/s. Consider the smaller circle about the peg. Find the minimum speed for a limiting complete smaller circle.</p>",
+      "hint_html": "<p>At its top use \\(T=0\\) and energy.</p>",
+      "answer_html": "<p>\\(5 \\sqrt{5}\\) m/s</p>",
+      "solution_html": "<p>\\(r=L-d=\\frac{5}{2}\\) m.</p><p>\\(u_{min}^2=5gr=125\\).</p><p>\\(5 \\sqrt{5}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(5)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5 \\sqrt{5}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-103"
+    },
+    {
+      "id": "cm9231-short-104",
+      "family_uid": "fm-circular-l10-short-peg-changes-centre",
+      "lesson": "modelling",
+      "title": "Peg changes centre",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg is attached to a light string of length 6 m. A peg on the downward vertical \\(3\\) m below the pivot catches the string at the bottom as the particle is projected horizontally at speed \\(4 \\sqrt{15}\\) m/s. Consider the smaller circle about the peg. Find the least tension during the smaller circle at the stated projection speed.</p>",
+      "hint_html": "<p>Use the new radius in the bottom-to-top energy and radial equations.</p>",
+      "answer_html": "<p>\\(90\\) N</p>",
+      "solution_html": "<p>\\(r=L-d=3\\) m.</p><p>\\(u_{min}^2=5gr=150\\).</p><p>\\(v_t^2=u^2-4gr\\), then \\(T_t=\\frac{mv_t^2}{r}-mg=mg(k-5)=90\\) N.</p><p>\\(90\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "90",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "90",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(90\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-104"
+    },
+    {
+      "id": "cm9231-written-034",
+      "family_uid": "cm9231-written-034",
+      "lesson": "modelling",
+      "title": "Peg changes centre",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg is attached to a light string of length 4 m. A peg on the downward vertical \\(2\\) m below the pivot catches the string at the bottom as the particle is projected horizontally at speed \\(2 \\sqrt{30}\\) m/s. Consider the smaller circle about the peg.</p><ol class=\"exam-parts\"><li><p>Find the new radius.</p> <span>[1]</span></li><li><p>Find the minimum speed for a limiting complete smaller circle.</p> <span>[2]</span></li><li><p>Find the least tension during the smaller circle at the stated projection speed.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-034.svg\" width=\"440\" height=\"240\" alt=\"peg changes centre schematic; refer to the written data for dimensions.\"><figcaption>peg changes centre schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Subtract the pivot-to-peg distance from the string length. (b) At its top use \\(T=0\\) and energy. (c) Use the new radius in the bottom-to-top energy and radial equations.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(2\\) m</p><p><strong>(b)</strong></p><p>\\(10\\) m/s</p><p><strong>(c)</strong></p><p>\\(10\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(r=L-d=2\\) m.</p><p>\\(2\\) m</p><h3>Part (b)</h3><p>\\(u_{min}^2=5gr=100\\).</p><p>\\(10\\) m/s</p><h3>Part (c)</h3><p>\\(v_t^2=u^2-4gr\\), then \\(T_t=\\frac{mv_t^2}{r}-mg=mg(k-5)=10\\) N.</p><p>\\(10\\) N</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(2\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At its top use \\(T=0\\) and energy.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(10\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the new radius in the bottom-to-top energy and radial equations.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(10\\) N with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-034"
+    },
+    {
+      "id": "cm9231-mc-075",
+      "family_uid": "fm-circular-l10-mc-inelastic-impact-then-circle",
+      "lesson": "modelling",
+      "title": "Inelastic impact then circle",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.6</strong>. Review the linked prerequisite first.</p><p>Two particles stick together in a tangential impact at the bottom of a swing. Which is conserved across the impact under negligible external tangential impulse?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Tangential momentum</p>",
+      "solution_html": "<p>Perfectly inelastic impact loses kinetic energy; momentum in the stated direction is conserved.</p><p>Tangential momentum</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Speed of each particle",
+            "1": "Tangential momentum",
+            "2": "Tension",
+            "3": "Kinetic energy"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Tangential momentum</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-075"
+    },
+    {
+      "id": "cm9231-mc-076",
+      "family_uid": "fm-circular-l10-mc-inelastic-impact-then-circle",
+      "lesson": "modelling",
+      "title": "Inelastic impact then circle",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.6</strong>. Review the linked prerequisite first.</p><p>A particle of mass 5 kg travelling horizontally at speed \\(11 \\sqrt{14}\\) m/s strikes and sticks to a stationary mass 6 kg at the bottom of a light vertical string of length \\(\\frac{7}{2}\\) m. The impact is tangential and horizontal impulse from the pivot is negligible. The subsequent motion is smooth. Find the tension at the top of the subsequent circle. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use conservation of mechanical energy only after the impact.</p>",
+      "answer_html": "<p>550 N</p>",
+      "solution_html": "<p>\\(v_t^2=v^2-4gr\\). Since \\(\\frac{v^2}{gr}=10>5\\), a complete circle is possible. \\(T_t=(m+M)(\\frac{v_t^2}{r}-g)=550\\) N.</p><p>550 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "3.02e+05 N",
+            "1": "275 N",
+            "2": "1.1e+03 N",
+            "3": "550 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 550 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-076"
+    },
+    {
+      "id": "cm9231-short-105",
+      "family_uid": "fm-circular-l10-short-inelastic-impact-then-circle",
+      "lesson": "modelling",
+      "title": "Inelastic impact then circle",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.6</strong>. Review the linked prerequisite first.</p><p>A particle of mass 2 kg travelling horizontally at speed \\(5 \\sqrt{35}\\) m/s strikes and sticks to a stationary mass 3 kg at the bottom of a light vertical string of length \\(2\\) m. The impact is tangential and horizontal impulse from the pivot is negligible. The subsequent motion is smooth. Find the tension at the top of the subsequent circle.</p>",
+      "hint_html": "<p>Use conservation of mechanical energy only after the impact.</p>",
+      "answer_html": "<p>\\(100\\) N</p>",
+      "solution_html": "<p>\\(mU=(m+M)v\\), hence \\(v=2 \\sqrt{35}\\) m/s.</p><p>\\(\\Delta E=\\frac12mU^2-\\frac12(m+M)v^2=525\\) J.</p><p>\\(v_t^2=v^2-4gr\\). Since \\(\\frac{v^2}{gr}=7>5\\), a complete circle is possible. \\(T_t=(m+M)(\\frac{v_t^2}{r}-g)=100\\) N.</p><p>\\(100\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "100",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "100",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(100\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-105"
+    },
+    {
+      "id": "cm9231-short-106",
+      "family_uid": "fm-circular-l10-short-inelastic-impact-then-circle",
+      "lesson": "modelling",
+      "title": "Inelastic impact then circle",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.6</strong>. Review the linked prerequisite first.</p><p>A particle of mass 3 kg travelling horizontally at speed \\(\\frac{70 \\sqrt{2}}{3}\\) m/s strikes and sticks to a stationary mass 4 kg at the bottom of a light vertical string of length \\(\\frac{5}{2}\\) m. The impact is tangential and horizontal impulse from the pivot is negligible. The subsequent motion is smooth. Find the common speed immediately after impact.</p>",
+      "hint_html": "<p>Conserve horizontal momentum across the impact.</p>",
+      "answer_html": "<p>\\(10 \\sqrt{2}\\) m/s</p>",
+      "solution_html": "<p>\\(mU=(m+M)v\\), hence \\(v=10 \\sqrt{2}\\) m/s.</p><p>\\(10 \\sqrt{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "10*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "10*sqrt(2)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(10 \\sqrt{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-106"
+    },
+    {
+      "id": "cm9231-written-035",
+      "family_uid": "cm9231-written-035",
+      "lesson": "modelling",
+      "title": "Inelastic impact then circle",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.6</strong>. Review the linked prerequisite first.</p><p>A particle of mass 1 kg travelling horizontally at speed \\(9 \\sqrt{10}\\) m/s strikes and sticks to a stationary mass 2 kg at the bottom of a light vertical string of length \\(\\frac{3}{2}\\) m. The impact is tangential and horizontal impulse from the pivot is negligible. The subsequent motion is smooth.</p><ol class=\"exam-parts\"><li><p>Find the common speed immediately after impact.</p> <span>[2]</span></li><li><p>Find the kinetic energy lost during impact.</p> <span>[2]</span></li><li><p>Find the tension at the top of the subsequent circle.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-035.svg\" width=\"440\" height=\"240\" alt=\"inelastic impact then circle schematic; refer to the written data for dimensions.\"><figcaption>inelastic impact then circle schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Conserve horizontal momentum across the impact. (b) Subtract final kinetic energy from initial. (c) Use conservation of mechanical energy only after the impact.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(3 \\sqrt{10}\\) m/s</p><p><strong>(b)</strong></p><p>\\(270\\) J</p><p><strong>(c)</strong></p><p>\\(30\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(mU=(m+M)v\\), hence \\(v=3 \\sqrt{10}\\) m/s.</p><p>\\(3 \\sqrt{10}\\) m/s</p><h3>Part (b)</h3><p>\\(\\Delta E=\\frac12mU^2-\\frac12(m+M)v^2=270\\) J.</p><p>\\(270\\) J</p><h3>Part (c)</h3><p>\\(v_t^2=v^2-4gr\\). Since \\(\\frac{v^2}{gr}=6>5\\), a complete circle is possible. \\(T_t=(m+M)(\\frac{v_t^2}{r}-g)=30\\) N.</p><p>\\(30\\) N</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Conserve horizontal momentum across the impact.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(3 \\sqrt{10}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract final kinetic energy from initial.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(270\\) J.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use conservation of mechanical energy only after the impact.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(30\\) N with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-035"
+    },
+    {
+      "id": "cm9231-mc-077",
+      "family_uid": "fm-circular-l10-mc-threaded-bead-force-measurements",
+      "lesson": "modelling",
+      "title": "Threaded bead force measurements",
+      "collection": "short",
+      "prompt_html": "<p>A bead is threaded onto a smooth circular wire. Its signed radial reaction crosses zero at positive speed. Must it leave the wire?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>No, the wire is a bilateral constraint</p>",
+      "solution_html": "<p>The wire can exert radial forces in either direction; zero reaction alone does not end the constraint.</p><p>No, the wire is a bilateral constraint</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Only if its mass is positive",
+            "1": "Yes, always",
+            "2": "No, the wire is a bilateral constraint",
+            "3": "Yes, it instantly stops"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: No, the wire is a bilateral constraint</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-077"
+    },
+    {
+      "id": "cm9231-mc-078",
+      "family_uid": "fm-circular-l10-mc-threaded-bead-force-measurements",
+      "lesson": "modelling",
+      "title": "Threaded bead force measurements",
+      "collection": "variant",
+      "prompt_html": "<p>A bead of mass 5 kg is threaded onto a smooth fixed vertical circular wire of radius \\(\\frac{7}{2}\\) m. It is projected from the bottom. Its signed inward force at angle theta with \\(\\cos\\theta=\\frac{3}{5}\\) is \\(215\\) N. Take inward positive. Find the signed radial force at the top. Choose the best rounded value.</p>",
+      "hint_html": "<p>A threaded bead can sustain an outward constraint force.</p>",
+      "answer_html": "<p>-25 N</p>",
+      "solution_html": "<p>\\(Q_t=mg(k-5)=-25\\) N (outward). Since \\(k>4\\), the top is reached.</p><p>-25 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "-50 N",
+            "1": "-12.5 N",
+            "2": "625 N",
+            "3": "-25 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: -25 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-078"
+    },
+    {
+      "id": "cm9231-short-107",
+      "family_uid": "fm-circular-l10-short-threaded-bead-force-measurements",
+      "lesson": "modelling",
+      "title": "Threaded bead force measurements",
+      "collection": "short",
+      "prompt_html": "<p>A bead of mass 2 kg is threaded onto a smooth fixed vertical circular wire of radius \\(2\\) m. It is projected from the bottom. Its signed inward force at angle theta with \\(\\cos\\theta=\\frac{3}{5}\\) is \\(80\\) N. Take inward positive. Find the initial speed.</p>",
+      "hint_html": "<p>Combine the measured radial force with conservation of energy.</p>",
+      "answer_html": "<p>\\(2 \\sqrt{21}\\) m/s</p>",
+      "solution_html": "<p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\), so \\(k=\\frac{21}{5}\\) and \\(u^2=kgr\\).</p><p>\\(2 \\sqrt{21}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(21)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(21)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{21}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-107"
+    },
+    {
+      "id": "cm9231-short-108",
+      "family_uid": "fm-circular-l10-short-threaded-bead-force-measurements",
+      "lesson": "modelling",
+      "title": "Threaded bead force measurements",
+      "collection": "variant",
+      "prompt_html": "<p>A bead of mass 3 kg is threaded onto a smooth fixed vertical circular wire of radius \\(\\frac{5}{2}\\) m. It is projected from the bottom. Its signed inward force at angle theta with \\(\\cos\\theta=\\frac{3}{5}\\) is \\(123\\) N. Take inward positive. Find the signed inward force at the point diametrically opposite that measurement.</p>",
+      "hint_html": "<p>The cosine changes sign at the opposite point.</p>",
+      "answer_html": "<p>\\(15\\) N</p>",
+      "solution_html": "<p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\), so \\(k=\\frac{43}{10}\\) and \\(u^2=kgr\\).</p><p>\\(Q_2=mg(k-2-\\frac{9}{5})=15\\) N.</p><p>\\(15\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "15",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "15",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(15\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-108"
+    },
+    {
+      "id": "cm9231-written-036",
+      "family_uid": "cm9231-written-036",
+      "lesson": "modelling",
+      "title": "Threaded bead force measurements",
+      "collection": "exam",
+      "prompt_html": "<p>A bead of mass 1 kg is threaded onto a smooth fixed vertical circular wire of radius \\(\\frac{3}{2}\\) m. It is projected from the bottom. Its signed inward force at angle theta with \\(\\cos\\theta=\\frac{3}{5}\\) is \\(39\\) N. Take inward positive.</p><ol class=\"exam-parts\"><li><p>Find the initial speed.</p> <span>[3]</span></li><li><p>Find the signed inward force at the point diametrically opposite that measurement.</p> <span>[2]</span></li><li><p>Find the signed radial force at the top.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-036.svg\" width=\"440\" height=\"240\" alt=\"threaded bead force measurements schematic; refer to the written data for dimensions.\"><figcaption>threaded bead force measurements schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Combine the measured radial force with conservation of energy. (b) The cosine changes sign at the opposite point. (c) A threaded bead can sustain an outward constraint force.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{\\sqrt{246}}{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(3\\) N</p><p><strong>(c)</strong></p><p>\\(-9\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\), so \\(k=\\frac{41}{10}\\) and \\(u^2=kgr\\).</p><p>\\(\\frac{\\sqrt{246}}{2}\\) m/s</p><h3>Part (b)</h3><p>\\(Q_2=mg(k-2-\\frac{9}{5})=3\\) N.</p><p>\\(3\\) N</p><h3>Part (c)</h3><p>\\(Q_t=mg(k-5)=-9\\) N (outward). Since \\(k>4\\), the top is reached.</p><p>\\(-9\\) N</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine the measured radial force with conservation of energy.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{246}}{2}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The cosine changes sign at the opposite point.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(3\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>A threaded bead can sustain an outward constraint force.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-9\\) N.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-036"
+    },
+    {
+      "id": "cm9231-mc-079",
+      "family_uid": "fm-circular-l10-mc-complete-circle-and-string-strength",
+      "lesson": "modelling",
+      "title": "Complete circle and string strength",
+      "collection": "short",
+      "prompt_html": "<p>For a string launched from the bottom, full-circle motion and a maximum allowed tension Cmg impose which interval on k = u squared/(gr)?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(5\\leq k\\leq C-1\\)</p>",
+      "solution_html": "<p>At the top \\(T=mg(k-5)\\); at the bottom \\(T=mg(k+1)\\).</p><p>\\(5\\leq k\\leq C-1\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(5\\leq k\\leq C+1\\)",
+            "1": "\\(4\\leq k\\leq C\\)",
+            "2": "\\(5\\leq k\\leq C-1\\)",
+            "3": "\\(k\\geq C-1\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5\\leq k\\leq C-1\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-079"
+    },
+    {
+      "id": "cm9231-mc-080",
+      "family_uid": "fm-circular-l10-mc-complete-circle-and-string-strength",
+      "lesson": "modelling",
+      "title": "Complete circle and string strength",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{7}{2}\\) kg on a light string of length \\(3\\) m is projected from its lowest point. The string can withstand a maximum tension of 11 times the particle weight. Ignore resistance. Marginal zero tension at the top is allowed. Find the greatest launch speed allowed by the strength of the string. Choose the best rounded value.</p>",
+      "hint_html": "<p>The maximum tension occurs at the bottom.</p>",
+      "answer_html": "<p>17.3 m/s</p>",
+      "solution_html": "<p>\\(T_b=mg(k+1)\\leq 11mg\\), hence \\(k\\leq 10\\) and \\(u_{max}=10 \\sqrt{3}\\).</p><p>17.3 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "8.66 m/s",
+            "1": "300 m/s",
+            "2": "17.3 m/s",
+            "3": "34.6 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 17.3 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-080"
+    },
+    {
+      "id": "cm9231-short-109",
+      "family_uid": "fm-circular-l10-short-complete-circle-and-string-strength",
+      "lesson": "modelling",
+      "title": "Complete circle and string strength",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg on a light string of length \\(\\frac{3}{2}\\) m is projected from its lowest point. The string can withstand a maximum tension of 8 times the particle weight. Ignore resistance. Marginal zero tension at the top is allowed. Find the greatest launch speed allowed by the strength of the string.</p>",
+      "hint_html": "<p>The maximum tension occurs at the bottom.</p>",
+      "answer_html": "<p>\\(\\sqrt{105}\\) m/s</p>",
+      "solution_html": "<p>\\(T_t=mg(k-5)\\geq0\\), so \\(u^2\\geq5gr\\) and \\(u_{min}=5 \\sqrt{3}\\).</p><p>\\(T_b=mg(k+1)\\leq 8mg\\), hence \\(k\\leq 7\\) and \\(u_{max}=\\sqrt{105}\\).</p><p>\\(\\sqrt{105}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(105)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(105)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\sqrt{105}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-109"
+    },
+    {
+      "id": "cm9231-short-110",
+      "family_uid": "fm-circular-l10-short-complete-circle-and-string-strength",
+      "lesson": "modelling",
+      "title": "Complete circle and string strength",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg on a light string of length \\(2\\) m is projected from its lowest point. The string can withstand a maximum tension of 9 times the particle weight. Ignore resistance. Marginal zero tension at the top is allowed. Give the complete permitted interval for launch speed z.</p>",
+      "hint_html": "<p>Intersect the top and bottom constraints.</p>",
+      "answer_html": "<p>\\(10\\leq v \\leq4 \\sqrt{10}\\) m/s</p>",
+      "solution_html": "<p>\\(T_t=mg(k-5)\\geq0\\), so \\(u^2\\geq5gr\\) and \\(u_{min}=10\\).</p><p>\\(T_b=mg(k+1)\\leq 9mg\\), hence \\(k\\leq 8\\) and \\(u_{max}=4 \\sqrt{10}\\).</p><p>\\(5gr\\leq z^2\\leq 8gr\\). Both constraints include equality under the stated assumptions.</p><p>\\(10\\leq v \\leq4 \\sqrt{10}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[10,4*sqrt(10)]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "4*sqrt(10)",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "v"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(10\\leq v \\leq4 \\sqrt{10}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-110"
+    },
+    {
+      "id": "cm9231-written-037",
+      "family_uid": "cm9231-written-037",
+      "lesson": "modelling",
+      "title": "Complete circle and string strength",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg on a light string of length \\(1\\) m is projected from its lowest point. The string can withstand a maximum tension of 7 times the particle weight. Ignore resistance. Marginal zero tension at the top is allowed.</p><ol class=\"exam-parts\"><li><p>Find the minimum launch speed for full circles.</p> <span>[2]</span></li><li><p>Find the greatest launch speed allowed by the strength of the string.</p> <span>[2]</span></li><li><p>Give the complete permitted interval for launch speed z.</p> <span>[2]</span></li><li><p>Find the least value of C for which any launch speed gives a complete circle within the strength limit, and justify the equality case.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-037.svg\" width=\"440\" height=\"240\" alt=\"complete circle and string strength schematic; refer to the written data for dimensions.\"><figcaption>complete circle and string strength schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Require nonnegative tension at the top. (b) The maximum tension occurs at the bottom. (c) Intersect the top and bottom constraints. (d) Intersect the two conditions on k.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(5 \\sqrt{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(2 \\sqrt{15}\\) m/s</p><p><strong>(c)</strong></p><p>\\(5 \\sqrt{2}\\leq v \\leq2 \\sqrt{15}\\) m/s</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T_t=mg(k-5)\\geq0\\), so \\(u^2\\geq5gr\\) and \\(u_{min}=5 \\sqrt{2}\\).</p><p>\\(5 \\sqrt{2}\\) m/s</p><h3>Part (b)</h3><p>\\(T_b=mg(k+1)\\leq 7mg\\), hence \\(k\\leq 6\\) and \\(u_{max}=2 \\sqrt{15}\\).</p><p>\\(2 \\sqrt{15}\\) m/s</p><h3>Part (c)</h3><p>\\(5gr\\leq z^2\\leq 6gr\\). Both constraints include equality under the stated assumptions.</p><p>\\(5 \\sqrt{2}\\leq v \\leq2 \\sqrt{15}\\) m/s</p><h3>Part (d)</h3><p>\\(5\\leq k\\leq C-1\\) is nonempty exactly when \\(C\\geq6\\). At \\(C=6\\) only \\(k=5\\) is allowed: tension is zero at the top and exactly \\(6mg\\) at the bottom.</p><p>Manual proof / justification</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Require nonnegative tension at the top.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5 \\sqrt{2}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The maximum tension occurs at the bottom.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 \\sqrt{15}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Intersect the top and bottom constraints.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5 \\sqrt{2}\\leq z \\leq2 \\sqrt{15}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Intersect the two conditions on k.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-037"
     }
   ]
 }

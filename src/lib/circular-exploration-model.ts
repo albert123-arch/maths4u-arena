@@ -44,3 +44,9 @@ export function subsequentFlight(mode:ReleaseModel,radius:number,parameter:numbe
  const groundTime=(vy+Math.sqrt(vy*vy+2*g*(y0-ground)))/g,stopTime=retension===undefined?groundTime:Math.min(retension,groundTime),event=retension!==undefined&&retension<=groundTime?'String re-tension: free flight ends':'Ground reached: free flight ends',time=progress*stopTime,x=x0+vx*time,y=y0+vy*time-g*time*time/2,apexTime=Math.max(0,vy/g),apexAccessible=apexTime<=stopTime+1e-12,maximumHeight=apexAccessible?y0+Math.max(0,vy)**2/(2*g):y0+vy*stopTime-g*stopTime*stopTime/2;
  return{mode,radius,angle,x0,y0,vx,vy,ground,groundTime,retension,stopTime,event,time,x,y,verticalSpeed:vy-g*time,apexTime,apexAccessible,maximumHeight,distanceSquared:x*x+y*y};
 }
+
+
+export function pegCircle(length:number,drop:number,mass:number,speed:number,strength:number,requestedDegrees:number,strict:boolean){
+ valid([length,drop,mass,speed,strength,requestedDegrees],[length,mass]);if(drop<=0||drop>=length||speed<0||strength<0)throw Error('The peg must lie strictly between pivot and lowest particle; use nonnegative speed and strength.');const radius=length-drop,g=CIRCULAR_G,k=speed*speed/(g*radius),motion=verticalCircle(mass,radius,speed,0,requestedDegrees,'string'),minimumSpeed=Math.sqrt(5*g*radius),maximumSpeed=strength>=mass*g?Math.sqrt(radius*(strength/mass-g)):undefined,rangeExists=strict?strength>6*mass*g:strength>=6*mass*g,maximumTension=mass*(speed*speed/radius+g),topSpeed2=speed*speed-4*g*radius,topTension=mass*(speed*speed/radius-5*g),strengthOkay=maximumTension<=strength+1e-10,complete=strict?motion.k>5:motion.event.fullCircle;
+ return{length,drop,radius,k,motion,minimumSpeed,maximumSpeed,rangeExists,maximumTension,topSpeed2,topTension,strengthOkay,complete,validComplete:complete&&strengthOkay,strict};
+}

@@ -1890,7 +1890,7 @@
     "related": [
       {
         "href": "/courses/maths4u-9231-mechanics/chapters/projectiles",
-        "label": "Projectiles: signed components and a new time origin"
+        "title": "Projectiles: signed components and a new time origin"
       }
     ],
     "previousChecks": [
@@ -2845,8 +2845,8 @@
     },
     "related": [
       {
-        "title": "Hooke's law — prerequisite for optional elastic strings",
-        "href": "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+        "href": "/courses/maths4u-9231-mechanics/chapters/hookes-law",
+        "title": "Hooke's law — prerequisite for optional elastic strings"
       }
     ],
     "previousChecks": []
@@ -3127,6 +3127,300 @@
       "needs": {}
     },
     "related": [],
+    "previousChecks": []
+  },
+  "fm_circular_modelling": {
+    "updatedOn": "2026-12-08",
+    "description": "Advanced mechanics and exam modelling for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
+    "sections": [
+      {
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Handle changed centres, inverse force measurements, and idealised impacts; demonstrate the method with linked written parts.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall limiting complete circles, signed radial forces and stage-by-stage modelling. Collision material is optional and requires momentum first.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/10-peg.svg\" width=\"211\" height=\"218\" alt=\"A peg changes the centre and radius when a taut string catches.\"><figcaption>A peg changes the centre and radius when a taut string catches.</figcaption></figure><p>When a string catches a peg on the line from the pivot to the particle at the bottom of its swing, the initial tangent is unchanged. If the peg lies a distance \\(d\\) below the original pivot and the full string length is \\(L\\), the new radius is \\(L-d\\). Under the ideal smooth capture model, the particle's speed is unchanged at capture; thereafter re-evaluate energy and tension for the new centre.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l10-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A peg reduces the radius from \\(4a\\) to \\(2a\\) at the bottom. If \\(u^2=12ga\\), find the tension at the top of the smaller circle.</p>",
+            "fields": [
+              {
+                "key": "v2",
+                "label": "Top speed squared",
+                "type": "polynomial",
+                "expected": "4*g*a",
+                "mechanics": {
+                  "kind": "formula",
+                  "expected": "4*g*a",
+                  "variables": [
+                    "g",
+                    "a"
+                  ],
+                  "positive": [
+                    "g",
+                    "a"
+                  ],
+                  "unit": "m^2/s^2"
+                }
+              },
+              {
+                "key": "T",
+                "label": "Top tension",
+                "type": "polynomial",
+                "expected": "m*g",
+                "mechanics": {
+                  "kind": "formula",
+                  "expected": "m*g",
+                  "variables": [
+                    "m",
+                    "g"
+                  ],
+                  "positive": [
+                    "m",
+                    "g"
+                  ],
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Reconstruct the smaller radius before using the height gain and the top radial equation.</p>",
+            "solution": "<p>The new radius is \\(2a\\). Energy from the new bottom gives \\(v_{\\rm top}^2=12ga-4g(2a)=4ga\\). At the top, \\(T+mg=\\frac{mv^2}{2a}=2mg\\), so \\(T=mg\\). The original \\(4a\\) radius is no longer appropriate.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l10-explorer",
+            "chapter": "circular",
+            "exploration": "peg"
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l10-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>A peg catches a vertical string at the bottom of its swing. Must the original full length \\(L\\) still be used as the radius? Does the speed jump in the ideal smooth capture?</p>",
+            "fields": [
+              {
+                "key": "radius",
+                "label": "Radius after capture",
+                "type": "choice",
+                "options": {
+                  "A": "L",
+                  "B": "L − d",
+                  "C": "d"
+                },
+                "expected": "B"
+              },
+              {
+                "key": "velocity",
+                "label": "Speed at ideal capture",
+                "type": "choice",
+                "options": {
+                  "A": "Continuous: the tangent direction has not changed.",
+                  "B": "Automatically halves."
+                },
+                "expected": "A"
+              }
+            ],
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>The free taut segment rotates about the peg, so its radius is \\(L-d\\). In the stated ideal capture the tangent is unchanged and speed is continuous. Use the new radius in all later energy and radial equations.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not keep the old radius after a peg catches the string. Do not conserve kinetic energy across an inelastic collision or grade a proof from a final number alone.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Separate the stages, state the constraint at each stage and combine all physical inequalities before giving the final interval.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l10-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A \\(1\\) kg particle on a string catches a peg, leaving a new radius \\(1\\) m. Tension must not exceed \\(80\\) N. Find the full speed interval at capture for a complete circle, allowing zero top tension. What changes if tension must remain strictly positive?</p>",
+            "fields": [
+              {
+                "key": "speed",
+                "label": "Permitted capture speed",
+                "type": "set",
+                "expected": "[sqrt(50),sqrt(70)]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "sqrt(50)",
+                    "unit": "m/s",
+                    "precision": "exact"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "sqrt(70)",
+                    "unit": "m/s",
+                    "precision": "exact"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "u"
+                }
+              },
+              {
+                "key": "strict",
+                "label": "Strictly positive tension",
+                "type": "choice",
+                "options": {
+                  "A": "Include the lower endpoint.",
+                  "B": "Exclude the lower endpoint; retain the upper endpoint."
+                },
+                "expected": "B"
+              }
+            ],
+            "hint": "<p>Combine the minimum top-tension condition with the maximum bottom-tension condition. Treat each endpoint according to its wording.</p>",
+            "solution": "<p>A complete circle requires \\(u^2\\geq5gr=50\\). Maximum tension is at the bottom: \\(u^2+10\\leq80\\), so \\(u^2\\leq70\\). Thus \\(u\\in[\\sqrt{50},\\sqrt{70}]\\) m/s. Strictly positive tension excludes only the lower endpoint, giving \\((\\sqrt{50},\\sqrt{70}]\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "optional-circular-v1",
+        "label": "Optional cross-topic application",
+        "title": "Optional: collision before circular motion (§3.6)",
+        "minutes": 12,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Review /courses/maths4u-9231-mechanics/chapters/momentum before this example. It is not required for core circular-motion mastery.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l10-optional-stop",
+            "title": "Optional cross-topic reflection",
+            "prompt": "<p>Does conservation of mechanical energy apply across every collision?</p>",
+            "fields": [
+              {
+                "key": "energy",
+                "label": "Across a perfectly inelastic collision",
+                "type": "choice",
+                "options": {
+                  "A": "Always conserve kinetic energy.",
+                  "B": "Use momentum; kinetic energy is not conserved."
+                },
+                "expected": "B"
+              }
+            ],
+            "hint": "<p>Use the appropriate impact law, then resume the smooth-stage energy model.</p>",
+            "solution": "<p>Across the stated sticking impact use horizontal momentum, \\(mU=3mv\\). Resume conservation of mechanical energy only for the subsequent smooth stage.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 10A — peg threshold",
+        "question": "<p>A light string of length \\(3a\\) hangs vertically from a fixed point. A peg is \\(2a\\) below the pivot and catches the string immediately as the particle is projected horizontally from the lowest point. Find the minimum speed needed for a complete small circle, and the minimum new tension when \\(u^2=7ga\\).</p>",
+        "solution": [
+          "<p>The new radius is \\(a\\). For a taut string, \\(u^2\\geq5ga\\) is the limiting condition (strictly positive tension requires \\(>\\)). At the top of the small circle \\(v^2=7ga-4ga=3ga\\); therefore \\(T+mg=3mg\\) and \\(T=2mg\\). The original radius \\(3a\\) is not used after capture.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 10B — two force measurements",
+        "question": "<p>A mass \\(m\\) moves along a vertical circular wire. At two positions, \\(\\cos\\theta=\\frac{1}{2}\\) and \\(\\cos\\theta=-\\frac{1}{2}\\), the signed inward forces are \\(4mg\\) and \\(mg\\). Find the initial speed at the bottom in terms of \\(g,r\\).</p>",
+        "solution": [
+          "<p>The difference of \\(3mg\\) is consistent with \\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\). At the first point \\(4=k-2+1.5\\), giving \\(k=\\frac{9}{2}\\). Thus \\(u=\\sqrt{\\frac{9gr}{2}}\\). The threaded wire can exert an outward force at the top; a string cannot follow this same full path. The force measurements are a useful consistency check, not two independent unknowns here.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 10C — collision then circular motion (cross-topic §3.6)",
+        "question": "<p>A particle of mass \\(m\\) travelling at speed \\(U\\) strikes and sticks to a stationary particle of mass \\(2m\\) attached to a light string of length \\(a\\), vertically below its pivot. The impact is horizontal along the tangent. During the short impact, external horizontal impulse is negligible. Find the incoming speed condition for a complete circle after impact.</p>",
+        "solution": [
+          "<p>Conservation of horizontal momentum gives \\(mU=3mv\\), so \\(v=\\frac{U}{3}\\). Kinetic energy is not conserved across this perfectly inelastic impact. For a limiting complete circle afterwards, \\(v^2\\geq5ga\\), so \\(U\\geq3\\sqrt{5ga}\\). After impact use conservation of mechanical energy for the combined mass, provided resistance is neglected.</p>"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Changed centre",
+        "definition": "<p>The peg becomes the centre of the new constrained circle.</p>"
+      },
+      {
+        "term": "Free string segment",
+        "definition": "<p>The portion from peg to particle has length L−d.</p>"
+      },
+      {
+        "term": "Ideal capture",
+        "definition": "<p>The stated smooth capture preserves tangent speed at the bottom.</p>"
+      },
+      {
+        "term": "Strength limit",
+        "definition": "<p>An upper bound on tension, usually tested where tension is greatest.</p>"
+      },
+      {
+        "term": "Inverse force measurements",
+        "definition": "<p>Reconstruct speed or geometry using signed radial forces at known angles.</p>"
+      },
+      {
+        "term": "Cross-topic impact",
+        "definition": "<p>A distinct momentum model before the smooth energy-conserving stage.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Peg at distance \\(d\\) below the pivot: \\(r=L-d\\) and speed is continuous at ideal bottom capture. Complete circle: \\(u^2\\geq5gr\\) (strict if tension must stay positive). Top \\(v^2=u^2-4gr\\); \\(T_{\\rm top}=m(\\frac{u^2}{r}-5g)\\). Maximum \\(T_b=m(\\frac{u^2}{r}+g)\\). A strength bound \\(T_b\\leq S\\) must be combined with the lower speed condition. Across a sticking collision, use momentum, then energy for the later smooth stage.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/10-peg.svg\" width=\"211\" height=\"218\" alt=\"A peg changes the centre and radius when a taut string catches.\"><figcaption>A peg changes the centre and radius when a taut string catches.</figcaption></figure>",
+      "checks": "<p>With new radius \\(2a\\) and \\(u^2=12ga\\), check \\(v_{\\rm top}^2=4ga\\) and \\(T_{\\rm top}=mg\\).</p>",
+      "examTip": "<p>Separate the stages, state the constraint at each stage and combine all physical inequalities before giving the final interval.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [
+      {
+        "href": "/courses/maths4u-9231-mechanics/chapters/momentum",
+        "title": "Optional prerequisite: momentum and impact"
+      }
+    ],
     "previousChecks": []
   }
 }
