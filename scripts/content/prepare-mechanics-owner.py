@@ -25,7 +25,14 @@ def md(raw,images=None):
  return re.sub(r'\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]',formula,out)
 def media(chapter,path,alt):
  assert re.fullmatch(r'assets/(?:questions/)?[a-z0-9]+(?:[-_][a-z0-9]+)*\.(?:png|svg)',path),path
- source=SOURCE/chapter/path.replace('.png','.svg');assert source.resolve().is_relative_to((SOURCE/chapter).resolve());relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(('\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n').encode('utf-8'))
+ source=SOURCE/chapter/path.replace('.png','.svg');assert source.resolve().is_relative_to((SOURCE/chapter).resolve());relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True)
+ svg='\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n'
+ given_radii={'eqb9231-written-014.svg':'a','eqb9231-written-019.svg':'2a','eqb9231-written-028.svg':'3a','eqb9231-written-032.svg':'4 cm'}
+ if chapter=='equilibrium'and source.name in given_radii:
+  assert '>r</text>'in svg;svg=svg.replace('>r</text>','>'+given_radii[source.name]+'</text>')
+ if chapter=='equilibrium'and source.name=='eqb9231-written-045.svg':
+  assert '0.666667 m'in svg;svg=svg.replace('0.666667 m','⅔ m')
+ dest.write_bytes(svg.encode('utf-8'))
  from xml.etree import ElementTree as E
  root=E.fromstring(source.read_bytes());assert not re.search(rb'<(?:script|foreignObject|image)\b',source.read_bytes())
  box=[float(x)for x in root.attrib['viewBox'].split()];width,height=round(box[2]),round(box[3])

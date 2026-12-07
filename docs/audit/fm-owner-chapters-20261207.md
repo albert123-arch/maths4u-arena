@@ -74,3 +74,5 @@ The workstation also injects a Kaspersky script into HTTP browser pages. QA isol
 The all-lesson browser gate also caught a diagram marker ID colliding with the beam-weight input. Marker IDs now have separate explicit suffixes; an SSR regression covers all 18 native exploration modes, their IDs and marker references before the final browser replay.
 
 Projectile velocity arrows now share a fixed per-flight scale based on the greatest physical speed. This keeps the component diagram visible and inside its viewport at the upper speed/height settings; it does not alter the motion or numerical answers.
+
+Visual review of all 61 supplied Equilibrium SVGs found four generic radius labels that did not use the corresponding question’s given parameter/value. Native copies now read a, 2a, 3a and 4 cm, respectively; the fractional block width is shown exactly as ⅔ m. The supplied raw SVGs remain unchanged. A regression protects these question/diagram correspondences. Model/pivot selectors now use separate labels, and entirely optional lessons show their actual optional duration rather than a zero-minute core block.

@@ -46,3 +46,5 @@ test("reviewed mechanics SVG paths survive rendering without widening private/ex
  assert(renderContent('<img src="/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-001.svg" alt="Force diagram">').includes('<img'));
  for(const src of ['https://example.com/private.svg','/assets/study/9231-mechanics/unknown-v1/test.svg','/assets/study/9231-mechanics/projectiles-v1/../private.svg','/api/exam-archive/assets/private','/assets/study/9231-mechanics/projectiles-v1/01-components.svg?token=x'])assert(!renderContent('<img src="'+src+'" alt="Hidden">').includes('<img'));
 });
+
+test("equilibrium figures label the actual supplied radii and an exact fractional width",()=>{const cases={"014":"a","019":"2a","028":"3a","032":"4 cm"};for(const [id,label]of Object.entries(cases)){const svg=readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-"+id+".svg","utf8");assert(svg.includes(">"+label+"</text>"));assert(!svg.includes(">r</text>"));}assert(readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-045.svg","utf8").includes("⅔ m"));});
