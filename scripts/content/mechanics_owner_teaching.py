@@ -144,6 +144,12 @@ def verify_teaching(chapter,n):
   assert S.simplify(S.cot(S.pi/3)/2-S.sqrt(3)/6)==0
   for v in [0,10]:assert 50-v<=S.Rational(1,2)*(100-v) and abs(v)<=S.Rational(1,4)*(50-v)
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=8)
+ if (chapter,n)==('equilibrium',8):
+  assert S.Rational(2,4)==S.Rational(1,2) and S.Rational(35,100)<S.Rational(1,2)
+  assert S.Rational(160)*S.Rational(3,10)/S.Rational(8,10)==60 and S.Rational(2,5)*160==64
+  sliding=40/(S.sqrt(3)/2+S.Rational(1,5));toppling=100/S.sqrt(3);assert sliding<toppling and 100-sliding/2>0
+  assert abs(float(S.atan(S.Rational(8,3))*180/S.pi)-69.4)<.05 and S.Rational(1,3)==S.Rational(1,1)/3
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -304,3 +310,9 @@ $$|F|\leq\mu R,\qquad R\geq0.$$
 For a length-$L$ ladder at $\theta$ against a smooth wall with load $P$ at distance $s$ from the foot:
 $$R=W+P,\quad N=(W/2+Ps/L)\cot\theta,\quad F=N.$$
 Use $\mu_{\min}=N/R$. For opposing base-level horizontal forces, friction may reverse. A 100 N block, left force 40 N and $\mu=0.3$ gives $F=40-P$ and $10\leq P\leq70$ N. Do not assume both rough contacts are limiting.''',revision_check='For the 5 m ladder, W=100 N, P=200 N at 2 m and sin(theta)=4/5, obtain N=97.5 N, R=300 N and minimum coefficient 0.325.',yt_solutions=[r'With no load, moments about the foot give $NL\sin60^\circ=W(L/2)\cos60^\circ$. Therefore $F=N=(W/2)\cot60^\circ$ and $R=W$. The minimum coefficient is $N/R=\sqrt3/6$.',r'Take friction positive rightwards. Then $R=60$ N and $F=20-P$. The limit is $|20-P|\leq0.25(60)=15$. Hence $5\leq P\leq35$ N, including both limiting endpoints.'])
+
+TEACHING['equilibrium',8]=dict(stop=[choice('decision','At the tipping limit, must friction equal mu R?','No: only special parameters make the two limits simultaneous.','Yes: all contact forces are at their maximum.')],yt=[[numeric('angle','Candidate toppling angle in degrees','69.44395478041653','degree','1dp')],[numeric('mu','Coefficient for simultaneous onset','1/3')]],glossary=[('Support interval','The part of the base within which the contact resultant may act.'),('Impending toppling','The resultant normal reaches the relevant edge of the base.'),('Candidate threshold','A limit which must be compared with the other failure condition.'),('First limit','The earliest loss of static feasibility as the loading changes.'),('Simultaneous onset','Both limiting conditions hold at the same parameter, without predicting later motion.')],explorer='topple',prerequisite='Use friction inequalities and moments about an edge. Distinguish full body height from centroid height and keep the normal reaction nonnegative.',revision=r'''## Check two independent conditions
+For weight and contact forces only, with half-base $b$ and centre height $H$:
+$$R=W\cos\alpha,\quad F=W\sin\alpha,\quad d=b-H\tan\alpha.$$
+Static balance requires $|F|\leq\mu R$ and $0\leq d\leq2b$. Candidate angles are $\tan\alpha_s=\mu$ and $\tan\alpha_t=b/H$. The smaller is reached first. At toppling, the normal is at an edge, not generally zero.
+An applied force changes the moment equation. For a 160 N block with half-width 0.3 m pushed at height 0.8 m, $P_t=60$ N; with $\mu=0.4$, $P_s=64$ N, so toppling is first.''',revision_check='A width-4, height-8 block has b/H=1/2: mu<1/2 slides first, mu=1/2 is simultaneous, mu>1/2 topples first.',yt_solutions=[r'A solid hemisphere has $H=3r/8$ above its plane base and support half-width $b=r$. At the candidate toppling limit $\tan\alpha=b/H=8/3$, so $\alpha=69.4^\circ$. Actual first failure still depends on friction.',r'Moments about the forward edge give $P_t(3a)=Wa$, hence $P_t=W/3$. The candidate sliding force is $P_s=\mu W$. Simultaneous onset requires $\mu W=W/3$, so $\mu=1/3$.'])

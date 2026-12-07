@@ -2499,5 +2499,200 @@
       "examTip": "<p>Draw a separate right triangle for \\(A\\) and \\(G\\) after finding the centroid. Mark the exact angle named in the question.</p>"
     },
     "previousChecks": []
+  },
+  "fm_equilibrium_toppling": {
+    "updatedOn": "2026-12-08",
+    "description": "Sliding, toppling and stability with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Locate the resultant contact reaction, test its position within a support base, compare sliding and toppling thresholds and handle simultaneous limits.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Use friction inequalities and moments about an edge. Distinguish full body height from centroid height and keep the normal reaction nonnegative.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A body rests on a finite base. The distributed normal reaction can be replaced by a resultant acting somewhere within the contact interval. Under gradually increasing loading, its point of application may move. At impending toppling it is at the appropriate edge. The normal force is not generally zero at this instant. If the required point falls outside the support, no static equilibrium with that contact is possible.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/08-toppling.svg\" width=\"574\" height=\"257\" alt=\"On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.\"><figcaption>On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.</figcaption></figure><p>For a symmetric block on a plane inclined at \\(\\alpha\\) with half-base width \\(b\\) along the plane and centroid height \\(H\\) measured perpendicular to the plane (weight and contact forces only),</p><p>\\[R=W\\cos\\alpha,\\quad F=W\\sin\\alpha,\\]</p><p>\\[d=b-H\\tan\\alpha.\\]</p><p>Here \\(d\\) is the distance of the resultant reaction from the downhill edge, measured uphill. Equilibrium requires \\(|F|\\leq\\mu R\\) and \\(0\\leq d\\leq2b\\). Thus the candidate limiting angles are</p><p>\\[\\alpha_s=\\tan^{-1}\\mu,\\qquad \\alpha_t=\\tan^{-1}(\\frac{b}{H}).\\]</p><p>As the plane is slowly raised from horizontal, the smaller limit is reached first. If they are equal, both limiting conditions hold together. This does not predict the subsequent dynamics.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l08-explorer",
+            "chapter": "equilibrium",
+            "exploration": "topple"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l08-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A uniform solid hemisphere rests flat-face down on a rough plane, radius \\(r\\). Find the candidate toppling angle.</p>",
+            "fields": [
+              {
+                "key": "angle",
+                "label": "Candidate toppling angle in degrees",
+                "type": "number",
+                "expected": "69.44395478041653",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "69.44395478041653",
+                  "precision": "1dp",
+                  "unit": "degree"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>A solid hemisphere has \\(H=\\frac{3r}{8}\\) above its plane base and support half-width \\(b=r\\). At the candidate toppling limit \\(\\tan\\alpha=\\frac{b}{H}=\\frac{8}{3}\\), so \\(\\alpha=69.4^\\circ\\). Actual first failure still depends on friction.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The angle of toppling depends on the centre height and base, not the full body height unless converted correctly. When an external force is present, derive the moment condition; do not reuse \\(\\frac{b}{H}\\) automatically.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l08-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>At the tipping limit, does \\(F\\) necessarily equal \\(\\mu R\\)?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "At the tipping limit, must friction equal mu R?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: all contact forces are at their maximum.",
+                  "1": "No: only special parameters make the two limits simultaneous."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>no. Both conditions are simultaneous only for particular parameters.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State both candidate thresholds, compare them and verify the remaining contact conditions at the lower threshold. Do not just quote the smaller number without saying which mode it represents.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l08-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A block of weight \\(W\\) has half-width \\(a\\) and is pushed horizontally at height \\(3a\\) on a rough level floor. Find the friction coefficient for simultaneous onset.</p>",
+            "fields": [
+              {
+                "key": "mu",
+                "label": "Coefficient for simultaneous onset",
+                "type": "number",
+                "expected": "1/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1/3",
+                  "precision": "3sf",
+                  "unit": ""
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Moments about the forward edge give \\(P_t(3a)=Wa\\), hence \\(P_t=\\frac{W}{3}\\). The candidate sliding force is \\(P_s=\\mu W\\). Simultaneous onset requires \\(\\mu W=\\frac{W}{3}\\), so \\(\\mu=\\frac{1}{3}\\).</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Support interval",
+        "definition": "<p>The part of the base within which the contact resultant may act.</p>"
+      },
+      {
+        "term": "Impending toppling",
+        "definition": "<p>The resultant normal reaches the relevant edge of the base.</p>"
+      },
+      {
+        "term": "Candidate threshold",
+        "definition": "<p>A limit which must be compared with the other failure condition.</p>"
+      },
+      {
+        "term": "First limit",
+        "definition": "<p>The earliest loss of static feasibility as the loading changes.</p>"
+      },
+      {
+        "term": "Simultaneous onset",
+        "definition": "<p>Both limiting conditions hold at the same parameter, without predicting later motion.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — a block on a slowly inclined plane",
+        "question": "<p>A uniform block has base width 4 cm and height 8 cm in the plane of greatest slope.</p>",
+        "solution": [
+          "<p>Thus \\(b=2\\), \\(H=4\\) cm.</p>",
+          "<p>The coefficient is \\(\\mu=0.35\\).</p>",
+          "<p>The sliding threshold is \\(\\tan^{-1}(0.35)=19.3^\\circ\\); the toppling threshold is \\(\\tan^{-1}(\\frac{1}{2})=26.6^\\circ\\). It slides first.</p>",
+          "<p>At \\(\\mu=0.5\\), the thresholds coincide; at larger \\(\\mu\\), it topples first.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — external horizontal force",
+        "question": "<p>A uniform rectangular block weighs 160 N and has base width 0.6 m. A horizontal force \\(P\\) acts rightwards at height 0.8 m above a rough horizontal floor. Its coefficient of friction is 0.4. Let \\(d\\) be the distance of the resultant normal reaction leftwards from the right edge.</p>",
+        "solution": [
+          "<p>\\[R=160,\\quad F=P,\\quad 160(0.3)=0.8P+160d.\\]</p>",
+          "<p>So \\(d=0.3-\\frac{P}{200}\\). The reaction reaches the right edge at \\(P=60\\) N. Sliding would require \\(P=0.4(160)=64\\) N. Therefore toppling occurs first, at 60 N, and the friction limit has not been reached. For static equilibrium \\(0\\leq P\\leq60\\) N. A point beyond an edge is not physically valid.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — inclined force on a horizontal floor",
+        "question": "<p>A block weighs 100 N and has base half-width 0.25 m. A force \\(P\\) pulls at \\(30^\\circ\\) above the horizontal from a point 0.5 m directly above the right edge. The floor coefficient is 0.4. The right edge is the candidate pivot. Then</p>",
+        "solution": [
+          "<p>\\[R=100-P\\sin30^\\circ,\\quad |F|=P\\cos30^\\circ.\\]</p>",
+          "<p>For sliding, \\(P_s=\\frac{40}{\\cos30^\\circ+0.4\\sin30^\\circ}\\approx37.5\\) N. The vertical component passes through the right edge and has no moment there. Thus \\(P_t(0.5)\\cos30^\\circ=100(0.25)\\), giving \\(P_t=\\frac{100}{\\sqrt{3}}\\approx57.7\\) N. At the lower limit \\(R>0\\); the reaction is still within the base since the tipping moment has not been reached. Sliding comes first. These formulae are specific to the given point and direction of application.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Check two independent conditions</h2><p>For weight and contact forces only, with half-base \\(b\\) and centre height \\(H\\): \\[R=W\\cos\\alpha,\\quad F=W\\sin\\alpha,\\quad d=b-H\\tan\\alpha.\\] Static balance requires \\(|F|\\leq\\mu R\\) and \\(0\\leq d\\leq2b\\). Candidate angles are \\(\\tan\\alpha_s=\\mu\\) and \\(\\tan\\alpha_t=\\frac{b}{H}\\). The smaller is reached first. At toppling, the normal is at an edge, not generally zero. An applied force changes the moment equation. For a 160 N block with half-width 0.3 m pushed at height 0.8 m, \\(P_t=60\\) N; with \\(\\mu=0.4\\), \\(P_s=64\\) N, so toppling is first.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/08-toppling.svg\" width=\"574\" height=\"257\" alt=\"On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.\"><figcaption>On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.</figcaption></figure>",
+      "checks": "<p>A width-4, height-8 block has b/H=1/2: mu&lt;1/2 slides first, mu=1/2 is simultaneous, mu&gt;1/2 topples first.</p>",
+      "examTip": "<p>State both candidate thresholds, compare them and verify the remaining contact conditions at the lower threshold. Do not just quote the smaller number without saying which mode it represents.</p>"
+    },
+    "previousChecks": []
   }
 }

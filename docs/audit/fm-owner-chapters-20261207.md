@@ -59,3 +59,5 @@ Keep the preceding source/study editions and immutable versions available. Rehea
 - Equilibrium lesson 6: All three source examples and both angle checks independently verified. Body-fixed coordinates, arbitrary edge pivots and the neutral case are explicit. Rotated geometry uses the same centroid data as readouts. Absolute-value denominators are rendered as stacked fractions; revision TeX uses raw source strings. Thirteen focused tests pass; 173 additions plus 80 retained = 253 questions.
 
 - Equilibrium lesson 7: All ladder, reversed friction and optional two-contact examples verified. Chained uppercase-parameter inequalities and interval units now work without weakening endpoint checks. Twenty focused tests pass. Required friction is kept distinct from its maximum. 202 additions plus 80 retained = 282 questions.
+
+- Equilibrium lesson 8: Both candidate limits, reaction location, external-force moments and simultaneous onset verified independently. Native drawing freezes at first loss of static feasibility. Twenty-one focused tests pass. 235 additions plus 80 retained = 315 questions.

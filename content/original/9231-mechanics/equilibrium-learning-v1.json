@@ -249,6 +249,41 @@
           "verification": "fm-equilibrium-v1-l07-example-3"
         }
       ]
+    },
+    {
+      "key": "toppling",
+      "id": "fm_equilibrium_toppling",
+      "title": "Sliding, toppling and stability",
+      "summary": "Locate the resultant contact reaction, test its position within a support base, compare sliding and toppling thresholds and handle simultaneous limits.",
+      "objective": "Locate the resultant contact reaction, test its position within a support base, compare sliding and toppling thresholds and handle simultaneous limits.",
+      "before": "<p>Use friction inequalities and moments about an edge. Distinguish full body height from centroid height and keep the normal reaction nonnegative.</p>",
+      "ideas": "<p>A body rests on a finite base. The distributed normal reaction can be replaced by a resultant acting somewhere within the contact interval. Under gradually increasing loading, its point of application may move. At impending toppling it is at the appropriate edge. The normal force is not generally zero at this instant. If the required point falls outside the support, no static equilibrium with that contact is possible.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/08-toppling.svg\" width=\"574\" height=\"257\" alt=\"On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.\"><figcaption>On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.</figcaption></figure><p>For a symmetric block on a plane inclined at \\(\\alpha\\) with half-base width \\(b\\) along the plane and centroid height \\(H\\) measured perpendicular to the plane (weight and contact forces only),</p><p>\\[R=W\\cos\\alpha,\\quad F=W\\sin\\alpha,\\]</p><p>\\[d=b-H\\tan\\alpha.\\]</p><p>Here \\(d\\) is the distance of the resultant reaction from the downhill edge, measured uphill. Equilibrium requires \\(|F|\\leq\\mu R\\) and \\(0\\leq d\\leq2b\\). Thus the candidate limiting angles are</p><p>\\[\\alpha_s=\\tan^{-1}\\mu,\\qquad \\alpha_t=\\tan^{-1}(\\frac{b}{H}).\\]</p><p>As the plane is slowly raised from horizontal, the smaller limit is reached first. If they are equal, both limiting conditions hold together. This does not predict the subsequent dynamics.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "The angle of toppling depends on the centre height and base, not the full body height unless converted correctly. When an external force is present, derive the moment condition; do not reuse $b/H$ automatically.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — a block on a slowly inclined plane",
+          "question": "<p>A uniform block has base width 4 cm and height 8 cm in the plane of greatest slope.</p>",
+          "solution": "<p>Thus \\(b=2\\), \\(H=4\\) cm.</p><p>The coefficient is \\(\\mu=0.35\\).</p><p>The sliding threshold is \\(\\tan^{-1}(0.35)=19.3^\\circ\\); the toppling threshold is \\(\\tan^{-1}(\\frac{1}{2})=26.6^\\circ\\). It slides first.</p><p>At \\(\\mu=0.5\\), the thresholds coincide; at larger \\(\\mu\\), it topples first.</p>",
+          "verification": "fm-equilibrium-v1-l08-example-1"
+        },
+        {
+          "title": "Worked example 2 — external horizontal force",
+          "question": "<p>A uniform rectangular block weighs 160 N and has base width 0.6 m. A horizontal force \\(P\\) acts rightwards at height 0.8 m above a rough horizontal floor. Its coefficient of friction is 0.4. Let \\(d\\) be the distance of the resultant normal reaction leftwards from the right edge.</p>",
+          "solution": "<p>\\[R=160,\\quad F=P,\\quad 160(0.3)=0.8P+160d.\\]</p><p>So \\(d=0.3-\\frac{P}{200}\\). The reaction reaches the right edge at \\(P=60\\) N. Sliding would require \\(P=0.4(160)=64\\) N. Therefore toppling occurs first, at 60 N, and the friction limit has not been reached. For static equilibrium \\(0\\leq P\\leq60\\) N. A point beyond an edge is not physically valid.</p>",
+          "verification": "fm-equilibrium-v1-l08-example-2"
+        },
+        {
+          "title": "Worked example 3 — inclined force on a horizontal floor",
+          "question": "<p>A block weighs 100 N and has base half-width 0.25 m. A force \\(P\\) pulls at \\(30^\\circ\\) above the horizontal from a point 0.5 m directly above the right edge. The floor coefficient is 0.4. The right edge is the candidate pivot. Then</p>",
+          "solution": "<p>\\[R=100-P\\sin30^\\circ,\\quad |F|=P\\cos30^\\circ.\\]</p><p>For sliding, \\(P_s=\\frac{40}{\\cos30^\\circ+0.4\\sin30^\\circ}\\approx37.5\\) N. The vertical component passes through the right edge and has no moment there. Thus \\(P_t(0.5)\\cos30^\\circ=100(0.25)\\), giving \\(P_t=\\frac{100}{\\sqrt{3}}\\approx57.7\\) N. At the lower limit \\(R>0\\); the reaction is still within the base since the tipping moment has not been reached. Sliding comes first. These formulae are specific to the given point and direction of application.</p>",
+          "verification": "fm-equilibrium-v1-l08-example-3"
+        }
+      ]
     }
   ],
   "questions": [
@@ -9262,6 +9297,1495 @@
         }
       ],
       "verification": "eqb9231-mc-063"
+    },
+    {
+      "id": "eqb9231-mc-064",
+      "family_uid": "fm-equilibrium-l8-mc-conceptual-reasoning",
+      "lesson": "toppling",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>At impending toppling on a horizontal floor, where does the resultant normal reaction act?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>At the tipping edge</p>",
+      "solution_html": "<p>The resultant shifts to the edge without necessarily losing its magnitude.</p><p>At the tipping edge</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Always at the middle of the base",
+            "1": "It vanishes",
+            "2": "At the centre of mass",
+            "3": "At the tipping edge"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: At the tipping edge</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-064"
+    },
+    {
+      "id": "eqb9231-mc-065",
+      "family_uid": "fm-equilibrium-l8-mc-conceptual-reasoning",
+      "lesson": "toppling",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric block on an inclined plane has half-base b and centroid height H. Which equality represents the tipping threshold?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>tan α=b/H</p>",
+      "solution_html": "<p>The vertical weight line meets the downhill edge.</p><p>tan α=b/H</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "tan α=b/H",
+            "1": "tan α=H/b",
+            "2": "tan α=μ always",
+            "3": "sin α=b/H always"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: tan α=b/H</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-065"
+    },
+    {
+      "id": "eqb9231-mc-066",
+      "family_uid": "fm-equilibrium-l8-mc-conceptual-reasoning",
+      "lesson": "toppling",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Sliding and toppling thresholds are equal. What is justified?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Both limiting conditions are reached together</p>",
+      "solution_html": "<p>Static equations alone identify simultaneous onset, not subsequent dynamics.</p><p>Both limiting conditions are reached together</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Toppling always occurs first",
+            "1": "Both limiting conditions are reached together",
+            "2": "Sliding always occurs first",
+            "3": "The post-limit motion is uniquely determined"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Both limiting conditions are reached together</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-066"
+    },
+    {
+      "id": "eqb9231-written-041",
+      "family_uid": "eqb9231-written-041",
+      "lesson": "toppling",
+      "title": "Inclined block limits",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular block has base width 4 cm and height 12 cm in its plane of greatest slope. It rests on a rough plane whose inclination is slowly increased from horizontal. The coefficient of friction is \\(\\frac{1}{3}\\).</p><ol class=\"exam-parts\"><li><p>Find the candidate limiting angle for sliding, in degrees.</p> <span>[2]</span></li><li><p>Find the candidate limiting angle for toppling, in degrees.</p> <span>[2]</span></li><li><p>Which limiting condition occurs first?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-041.svg\" width=\"217\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>18.4°</p><p><strong>(b)</strong></p><p>18.4°</p><p><strong>(c)</strong></p><p>Simultaneous limiting conditions</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{F}{R}=\\tan\\alpha\\) and \\(\\tan\\alpha_s=\\frac{1}{3}\\). Therefore 18.4°.</p><p>18.4°</p><h3>Part (b)</h3><p>The centroid is 6 cm above the base and half-width is 2 cm. \\(\\tan\\alpha_t=\\frac{2}{6}\\). Therefore 18.4°.</p><p>18.4°</p><h3>Part (c)</h3><p>Compare \\(\\tan\\alpha_s=\\frac{1}{3}\\) with \\(\\tan\\alpha_t=\\frac{1}{3}\\); tangent is increasing on the acute-angle interval. Therefore Simultaneous limiting conditions.</p><p>Simultaneous limiting conditions</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the limiting friction equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At toppling the weight line passes through the downhill edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare \\(\\tan\\alpha_s=\\frac{1}{3}\\) with \\(\\tan\\alpha_t=\\frac{1}{3}\\); tangent is increasing on the acute-angle interval. Simultaneous limiting conditions</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-041"
+    },
+    {
+      "id": "eqb9231-written-042",
+      "family_uid": "eqb9231-written-042",
+      "lesson": "toppling",
+      "title": "Block reaction position",
+      "collection": "exam",
+      "prompt_html": "<p>A block of weight 80 N has symmetric base width \\(\\frac{4}{5}\\) m on a rough horizontal floor. A horizontal rightward force P is applied at height \\(\\frac{5}{4}\\) m above the floor. The coefficient of friction is \\(\\frac{8}{25}\\). Let d be the distance of the normal resultant from the right edge, measured leftwards.</p><ol class=\"exam-parts\"><li><p>Find d when \\(P=\\frac{64}{5}\\) N.</p> <span>[2]</span></li><li><p>Find the greatest P consistent with static equilibrium.</p> <span>[3]</span></li><li><p>State the first limiting condition as P increases from zero.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-042.svg\" width=\"282\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{1}{5}\\) m</p><p><strong>(b)</strong></p><p>\\(\\frac{128}{5}\\) N</p><p><strong>(c)</strong></p><p>Simultaneous limiting conditions</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=80\\) and moment balance about the right edge gives \\(80d+P(\\frac{5}{4})=80(\\frac{2}{5})\\). Substitute the given P. Therefore \\(\\frac{1}{5}\\) m.</p><p>\\(\\frac{1}{5}\\) m</p><h3>Part (b)</h3><p>Tipping requires \\(d=0\\), giving \\(P_t=\\frac{128}{5}\\). Sliding requires \\(P=\\mu W\\), giving \\(P_s=\\frac{128}{5}\\). Require \\(P\\) no greater than both. Therefore \\(\\frac{128}{5}\\) N.</p><p>\\(\\frac{128}{5}\\) N</p><h3>Part (c)</h3><p>Compare the thresholds \\(\\frac{128}{5}\\) (toppling) and \\(\\frac{128}{5}\\) (sliding). Therefore Simultaneous limiting conditions.</p><p>Simultaneous limiting conditions</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the potential tipping edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{5}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Correct tipping and sliding threshold equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compute both limits.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{128}{5}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare the thresholds \\(\\frac{128}{5}\\) (toppling) and \\(\\frac{128}{5}\\) (sliding). Simultaneous limiting conditions</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-042"
+    },
+    {
+      "id": "eqb9231-written-043",
+      "family_uid": "eqb9231-written-043",
+      "lesson": "toppling",
+      "title": "Inclined force thresholds",
+      "collection": "exam",
+      "prompt_html": "<p>A symmetric rectangular block of weight 80 N stands on a rough horizontal floor. Base half-width is \\(\\frac{1}{5}\\) m. A force P acts \\(45^\\circ\\) above the rightward horizontal at a point \\(1\\) m directly above its right base edge. Floor coefficient is \\(\\frac{1}{5}\\). P is increased slowly from zero.</p><ol class=\"exam-parts\"><li><p>Find the candidate sliding threshold P.</p> <span>[2]</span></li><li><p>Find the candidate toppling threshold P.</p> <span>[2]</span></li><li><p>Which limiting condition occurs first?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-043.svg\" width=\"282\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{40 \\sqrt{2}}{3}\\) N</p><p><strong>(b)</strong></p><p>\\(16 \\sqrt{2}\\) N</p><p><strong>(c)</strong></p><p>Sliding first</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=80-P\\sin45^\\circ\\), \\(|F|=P\\cos45^\\circ\\). Set \\(P\\cos45^\\circ=(\\frac{1}{5})(80-P\\sin45^\\circ)\\). Therefore \\(\\frac{40 \\sqrt{2}}{3}\\) N.</p><p>\\(\\frac{40 \\sqrt{2}}{3}\\) N</p><h3>Part (b)</h3><p>At the right edge the vertical component of P has zero moment. \\(P(1)\\cos45^\\circ=80(\\frac{1}{5})\\). Therefore \\(16 \\sqrt{2}\\) N.</p><p>\\(16 \\sqrt{2}\\) N</p><h3>Part (c)</h3><p>Compare the candidate thresholds (18.9 N sliding and 22.6 N toppling). The normal reaction at the smaller threshold is positive. Therefore Sliding first.</p><p>Sliding first</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve the applied force before using limiting friction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{40 \\sqrt{2}}{3}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the right edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(16 \\sqrt{2}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare the candidate thresholds (18.9 N sliding and 22.6 N toppling). The normal reaction at the smaller threshold is positive. Sliding first</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-043"
+    },
+    {
+      "id": "eqb9231-written-044",
+      "family_uid": "eqb9231-written-044",
+      "lesson": "toppling",
+      "title": "Solid cone tipping",
+      "collection": "exam",
+      "prompt_html": "<p>A solid uniform cone of base radius r and height \\(4r\\) rests with its plane face on a rough plane. Its coefficient of friction is \\(1\\). The plane is slowly inclined from horizontal; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the perpendicular height of G from the plane.</p> <span>[2]</span></li><li><p>Find the candidate toppling angle.</p> <span>[2]</span></li><li><p>Find the candidate sliding angle.</p> <span>[2]</span></li><li><p>Which limiting condition occurs first?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-044.svg\" width=\"289\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(r\\)</p><p><strong>(b)</strong></p><p>45.0°</p><p><strong>(c)</strong></p><p>45.0°</p><p><strong>(d)</strong></p><p>Simultaneous limiting conditions</p>",
+      "solution_html": "<h3>Part (a)</h3><p>From MF19 the centre is three-quarters of the height from the apex, hence one-quarter from base. Therefore \\(r\\).</p><p>\\(r\\)</p><h3>Part (b)</h3><p>\\(\\tan\\alpha_t=\\frac{r}{r}=1\\). Therefore 45.0°.</p><p>45.0°</p><h3>Part (c)</h3><p>\\(\\tan\\alpha_s=\\mu=1\\). Therefore 45.0°.</p><p>45.0°</p><h3>Part (d)</h3><p>Compare the two tangent values (both angles are acute). Therefore Simultaneous limiting conditions.</p><p>Simultaneous limiting conditions</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the base-face reference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(r\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the downhill base rim and G.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 45.0° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply limiting friction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 45.0° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare the two tangent values (both angles are acute). Simultaneous limiting conditions</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-044"
+    },
+    {
+      "id": "eqb9231-written-045",
+      "family_uid": "eqb9231-written-045",
+      "lesson": "toppling",
+      "title": "Simultaneous force design",
+      "collection": "exam",
+      "prompt_html": "<p>A symmetric rectangular block of weight 120 N and base half-width \\(\\frac{1}{3}\\) m rests on a rough horizontal floor with coefficient \\(\\frac{1}{4}\\). A rightward horizontal force P is increased from zero. Its application height h is to be chosen so the sliding and toppling thresholds coincide. The body is tall enough for this height.</p><ol class=\"exam-parts\"><li><p>Find the sliding threshold P.</p> <span>[2]</span></li><li><p>Find h for simultaneous limiting conditions.</p> <span>[3]</span></li><li><p>At that value of h, does the normal force vanish at the threshold?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-045.svg\" width=\"282\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(30\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{4}{3}\\) m</p><p><strong>(c)</strong></p><p>No</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=120\\) and \\(P_s=\\mu R=(\\frac{1}{4})(120)\\). Therefore \\(30\\) N.</p><p>\\(30\\) N</p><h3>Part (b)</h3><p>Tipping requires \\(P_t h=120(\\frac{1}{3})\\). Set \\(P_t=P_s\\) and solve. Therefore \\(\\frac{4}{3}\\) m.</p><p>\\(\\frac{4}{3}\\) m</p><h3>Part (c)</h3><p>The total normal force remains 120 N and acts at the right edge. Therefore No.</p><p>No</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve horizontally and vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(30\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct moment equation about the right edge.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equate the sliding and tipping thresholds.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{4}{3}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The total normal force remains 120 N and acts at the right edge. No</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-045"
+    },
+    {
+      "id": "eqb9231-written-046",
+      "family_uid": "eqb9231-written-046",
+      "lesson": "toppling",
+      "title": "Uphill pull reaction",
+      "collection": "exam",
+      "prompt_html": "<p>A symmetric block of weight 120 N has half-base \\(\\frac{1}{2}\\) m along a rough plane and centroid height \\(\\frac{1}{2}\\) m measured perpendicular to it. The plane angle has sine 3/5 and cosine 4/5. The coefficient of friction is 3/2. A force P is applied parallel to and up the plane along a line through G. P increases from zero. Let d be the normal-resultant distance from the downhill edge measured uphill.</p><ol class=\"exam-parts\"><li><p>Find the signed friction component when P=0, taking uphill as positive.</p> <span>[2]</span></li><li><p>Find the force P at the candidate uphill toppling threshold.</p> <span>[3]</span></li><li><p>Find the force P at the candidate uphill sliding threshold.</p> <span>[2]</span></li><li><p>Which limiting condition is reached first as P increases?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-046.svg\" width=\"236\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(72\\) N</p><p><strong>(b)</strong></p><p>\\(168\\) N</p><p><strong>(c)</strong></p><p>\\(216\\) N</p><p><strong>(d)</strong></p><p>Toppling first</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Parallel force balance gives \\(F=120(\\frac{3}{5})-P\\). Therefore \\(72\\) N.</p><p>\\(72\\) N</p><h3>Part (b)</h3><p>\\(R=\\frac{4(120)}{5}\\). Taking moments about the uphill edge, the weight components contribute \\(W(b\\cos\\alpha+H\\sin\\alpha)\\) and the applied force contributes \\(PH\\) in the opposite sense. Equate them. Therefore \\(168\\) N.</p><p>\\(168\\) N</p><h3>Part (c)</h3><p>At impending uphill slip, friction acts downhill, \\(F=-\\mu R\\). Hence \\(P=120(\\frac{3}{5})+(\\frac{3}{2})120(\\frac{4}{5})\\). Therefore \\(216\\) N.</p><p>\\(216\\) N</p><h3>Part (d)</h3><p>Initially \\(d=b-H\\tan\\alpha>0\\) and friction is sufficient; d increases as P increases, so no downhill limit is encountered. Compare \\(216\\) N and \\(168\\) N. Therefore Toppling first.</p><p>Toppling first</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve along the plane.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(72\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct normal component and uphill edge reference.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At uphill tipping the resultant acts at the uphill edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(168\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the correct reversal of friction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(216\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Initially \\(d=b-H\\tan\\alpha>0\\) and friction is sufficient; d increases as P increases, so no downhill limit is encountered. Compare \\(216\\) N and \\(168\\) N. Toppling first</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-046"
+    },
+    {
+      "id": "eqb9231-written-047",
+      "family_uid": "eqb9231-written-047",
+      "lesson": "toppling",
+      "title": "Inclined block limits",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangular block has base width 8 cm and height 6 cm in its plane of greatest slope. It rests on a rough plane whose inclination is slowly increased from horizontal. The coefficient of friction is \\(2\\).</p><ol class=\"exam-parts\"><li><p>Find the candidate limiting angle for sliding, in degrees.</p> <span>[2]</span></li><li><p>Find the candidate limiting angle for toppling, in degrees.</p> <span>[2]</span></li><li><p>Which limiting condition occurs first?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-047.svg\" width=\"258\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>63.4°</p><p><strong>(b)</strong></p><p>53.1°</p><p><strong>(c)</strong></p><p>Toppling first</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{F}{R}=\\tan\\alpha\\) and \\(\\tan\\alpha_s=2\\). Therefore 63.4°.</p><p>63.4°</p><h3>Part (b)</h3><p>The centroid is 3 cm above the base and half-width is 4 cm. \\(\\tan\\alpha_t=\\frac{4}{3}\\). Therefore 53.1°.</p><p>53.1°</p><h3>Part (c)</h3><p>Compare \\(\\tan\\alpha_s=2\\) with \\(\\tan\\alpha_t=\\frac{4}{3}\\); tangent is increasing on the acute-angle interval. Therefore Toppling first.</p><p>Toppling first</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the limiting friction equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 63.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At toppling the weight line passes through the downhill edge.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 53.1° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare \\(\\tan\\alpha_s=2\\) with \\(\\tan\\alpha_t=\\frac{4}{3}\\); tangent is increasing on the acute-angle interval. Toppling first</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-047"
+    },
+    {
+      "id": "eqb9231-short-100",
+      "family_uid": "fm-equilibrium-l8-short-block-reaction-position",
+      "lesson": "toppling",
+      "title": "Block reaction position",
+      "collection": "short",
+      "prompt_html": "<p>A block of weight 160 N has symmetric base width \\(\\frac{4}{5}\\) m on a rough horizontal floor. A horizontal rightward force P is applied at height \\(\\frac{5}{4}\\) m above the floor. The coefficient of friction is \\(\\frac{12}{25}\\). Let d be the distance of the normal resultant from the right edge, measured leftwards.</p><p>Find the greatest P consistent with static equilibrium.</p>",
+      "hint_html": "<p>Compute both limits.</p>",
+      "answer_html": "<p>\\(\\frac{256}{5}\\) N</p>",
+      "solution_html": "<p>Tipping requires \\(d=0\\), giving \\(P_t=\\frac{256}{5}\\). Sliding requires \\(P=\\mu W\\), giving \\(P_s=\\frac{384}{5}\\). Require \\(P\\) no greater than both. Therefore \\(\\frac{256}{5}\\) N.</p><p>\\(\\frac{256}{5}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "256/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "256/5",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{256}{5}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-100"
+    },
+    {
+      "id": "eqb9231-short-101",
+      "family_uid": "fm-equilibrium-l8-short-inclined-force-thresholds",
+      "lesson": "toppling",
+      "title": "Inclined force thresholds",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric rectangular block of weight 100 N stands on a rough horizontal floor. Base half-width is \\(\\frac{1}{5}\\) m. A force P acts \\(45^\\circ\\) above the rightward horizontal at a point \\(1\\) m directly above its right base edge. Floor coefficient is \\(\\frac{3}{5}\\). P is increased slowly from zero.</p><p>Find the candidate toppling threshold P.</p>",
+      "hint_html": "<p>Take moments about the right edge.</p>",
+      "answer_html": "<p>\\(20 \\sqrt{2}\\) N</p>",
+      "solution_html": "<p>At the right edge the vertical component of P has zero moment. \\(P(1)\\cos45^\\circ=100(\\frac{1}{5})\\). Therefore \\(20 \\sqrt{2}\\) N.</p><p>\\(20 \\sqrt{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "20*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "20*sqrt(2)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(20 \\sqrt{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-101"
+    },
+    {
+      "id": "eqb9231-short-102",
+      "family_uid": "fm-equilibrium-l8-short-solid-cone-tipping",
+      "lesson": "toppling",
+      "title": "Solid cone tipping",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform cone of base radius r and height \\(8r\\) rests with its plane face on a rough plane. Its coefficient of friction is \\(\\frac{1}{2}\\). The plane is slowly inclined from horizontal; r&gt;0.</p><p>Find the candidate sliding angle.</p>",
+      "hint_html": "<p>Apply limiting friction.</p>",
+      "answer_html": "<p>26.6°</p>",
+      "solution_html": "<p>\\(\\tan\\alpha_s=\\mu=\\frac{1}{2}\\). Therefore 26.6°.</p><p>26.6°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "26.56505117707799",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "26.56505117707799",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 26.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-102"
+    },
+    {
+      "id": "eqb9231-short-103",
+      "family_uid": "fm-equilibrium-l8-short-simultaneous-force-design",
+      "lesson": "toppling",
+      "title": "Simultaneous force design",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric rectangular block of weight 120 N and base half-width \\(\\frac{1}{4}\\) m rests on a rough horizontal floor with coefficient \\(\\frac{1}{4}\\). A rightward horizontal force P is increased from zero. Its application height h is to be chosen so the sliding and toppling thresholds coincide. The body is tall enough for this height.</p><p>Find h for simultaneous limiting conditions.</p>",
+      "hint_html": "<p>Equate the sliding and tipping thresholds.</p>",
+      "answer_html": "<p>\\(1\\) m</p>",
+      "solution_html": "<p>Tipping requires \\(P_t h=120(\\frac{1}{4})\\). Set \\(P_t=P_s\\) and solve. Therefore \\(1\\) m.</p><p>\\(1\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(1\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-103"
+    },
+    {
+      "id": "eqb9231-short-104",
+      "family_uid": "fm-equilibrium-l8-short-uphill-pull-reaction",
+      "lesson": "toppling",
+      "title": "Uphill pull reaction",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric block of weight 160 N has half-base \\(\\frac{3}{4}\\) m along a rough plane and centroid height \\(\\frac{1}{2}\\) m measured perpendicular to it. The plane angle has sine 3/5 and cosine 4/5. The coefficient of friction is 3/2. A force P is applied parallel to and up the plane along a line through G. P increases from zero. Let d be the normal-resultant distance from the downhill edge measured uphill.</p><p>Find the force P at the candidate uphill toppling threshold.</p>",
+      "hint_html": "<p>At uphill tipping the resultant acts at the uphill edge.</p>",
+      "answer_html": "<p>\\(288\\) N</p>",
+      "solution_html": "<p>\\(R=\\frac{4(160)}{5}\\). Taking moments about the uphill edge, the weight components contribute \\(W(b\\cos\\alpha+H\\sin\\alpha)\\) and the applied force contributes \\(PH\\) in the opposite sense. Equate them. Therefore \\(288\\) N.</p><p>\\(288\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "288",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "288",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(288\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-104"
+    },
+    {
+      "id": "eqb9231-short-105",
+      "family_uid": "fm-equilibrium-l8-short-inclined-block-limits",
+      "lesson": "toppling",
+      "title": "Inclined block limits",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular block has base width 6 cm and height 10 cm in its plane of greatest slope. It rests on a rough plane whose inclination is slowly increased from horizontal. The coefficient of friction is \\(\\frac{3}{5}\\).</p><p>Find the candidate limiting angle for sliding, in degrees.</p>",
+      "hint_html": "<p>Use the limiting friction equation.</p>",
+      "answer_html": "<p>31.0°</p>",
+      "solution_html": "<p>\\(\\frac{F}{R}=\\tan\\alpha\\) and \\(\\tan\\alpha_s=\\frac{3}{5}\\). Therefore 31.0°.</p><p>31.0°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "30.96375653207352",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "30.96375653207352",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 31.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-105"
+    },
+    {
+      "id": "eqb9231-short-106",
+      "family_uid": "fm-equilibrium-l8-short-block-reaction-position",
+      "lesson": "toppling",
+      "title": "Block reaction position",
+      "collection": "variant",
+      "prompt_html": "<p>A block of weight 160 N has symmetric base width \\(\\frac{1}{2}\\) m on a rough horizontal floor. A horizontal rightward force P is applied at height \\(\\frac{3}{4}\\) m above the floor. The coefficient of friction is \\(\\frac{1}{2}\\). Let d be the distance of the normal resultant from the right edge, measured leftwards.</p><p>Find d when \\(P=\\frac{80}{3}\\) N.</p>",
+      "hint_html": "<p>Take moments about the potential tipping edge.</p>",
+      "answer_html": "<p>\\(\\frac{1}{8}\\) m</p>",
+      "solution_html": "<p>\\(R=160\\) and moment balance about the right edge gives \\(160d+P(\\frac{3}{4})=160(\\frac{1}{4})\\). Substitute the given P. Therefore \\(\\frac{1}{8}\\) m.</p><p>\\(\\frac{1}{8}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1/8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1/8",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{8}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-106"
+    },
+    {
+      "id": "eqb9231-short-107",
+      "family_uid": "fm-equilibrium-l8-short-inclined-force-thresholds",
+      "lesson": "toppling",
+      "title": "Inclined force thresholds",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric rectangular block of weight 160 N stands on a rough horizontal floor. Base half-width is \\(\\frac{3}{10}\\) m. A force P acts \\(45^\\circ\\) above the rightward horizontal at a point \\(\\frac{1}{2}\\) m directly above its right base edge. Floor coefficient is \\(\\frac{1}{5}\\). P is increased slowly from zero.</p><p>Find the candidate sliding threshold P.</p>",
+      "hint_html": "<p>Resolve the applied force before using limiting friction.</p>",
+      "answer_html": "<p>\\(\\frac{80 \\sqrt{2}}{3}\\) N</p>",
+      "solution_html": "<p>\\(R=160-P\\sin45^\\circ\\), \\(|F|=P\\cos45^\\circ\\). Set \\(P\\cos45^\\circ=(\\frac{1}{5})(160-P\\sin45^\\circ)\\). Therefore \\(\\frac{80 \\sqrt{2}}{3}\\) N.</p><p>\\(\\frac{80 \\sqrt{2}}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "80*sqrt(2)/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "80*sqrt(2)/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{80 \\sqrt{2}}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-107"
+    },
+    {
+      "id": "eqb9231-short-108",
+      "family_uid": "fm-equilibrium-l8-short-solid-cone-tipping",
+      "lesson": "toppling",
+      "title": "Solid cone tipping",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform cone of base radius r and height \\(3r\\) rests with its plane face on a rough plane. Its coefficient of friction is \\(\\frac{4}{3}\\). The plane is slowly inclined from horizontal; r&gt;0.</p><p>Find the candidate sliding angle.</p>",
+      "hint_html": "<p>Apply limiting friction.</p>",
+      "answer_html": "<p>53.1°</p>",
+      "solution_html": "<p>\\(\\tan\\alpha_s=\\mu=\\frac{4}{3}\\). Therefore 53.1°.</p><p>53.1°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "53.13010235415598",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "53.13010235415598",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 53.1°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-108"
+    },
+    {
+      "id": "eqb9231-short-109",
+      "family_uid": "fm-equilibrium-l8-short-simultaneous-force-design",
+      "lesson": "toppling",
+      "title": "Simultaneous force design",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric rectangular block of weight 100 N and base half-width \\(\\frac{1}{4}\\) m rests on a rough horizontal floor with coefficient \\(\\frac{1}{4}\\). A rightward horizontal force P is increased from zero. Its application height h is to be chosen so the sliding and toppling thresholds coincide. The body is tall enough for this height.</p><p>Find the sliding threshold P.</p>",
+      "hint_html": "<p>Resolve horizontally and vertically.</p>",
+      "answer_html": "<p>\\(25\\) N</p>",
+      "solution_html": "<p>\\(R=100\\) and \\(P_s=\\mu R=(\\frac{1}{4})(100)\\). Therefore \\(25\\) N.</p><p>\\(25\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "25",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "25",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(25\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-109"
+    },
+    {
+      "id": "eqb9231-short-110",
+      "family_uid": "fm-equilibrium-l8-short-uphill-pull-reaction",
+      "lesson": "toppling",
+      "title": "Uphill pull reaction",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric block of weight 200 N has half-base \\(\\frac{1}{2}\\) m along a rough plane and centroid height \\(\\frac{1}{2}\\) m measured perpendicular to it. The plane angle has sine 3/5 and cosine 4/5. The coefficient of friction is 3/2. A force P is applied parallel to and up the plane along a line through G. P increases from zero. Let d be the normal-resultant distance from the downhill edge measured uphill.</p><p>Find the force P at the candidate uphill toppling threshold.</p>",
+      "hint_html": "<p>At uphill tipping the resultant acts at the uphill edge.</p>",
+      "answer_html": "<p>\\(280\\) N</p>",
+      "solution_html": "<p>\\(R=\\frac{4(200)}{5}\\). Taking moments about the uphill edge, the weight components contribute \\(W(b\\cos\\alpha+H\\sin\\alpha)\\) and the applied force contributes \\(PH\\) in the opposite sense. Equate them. Therefore \\(280\\) N.</p><p>\\(280\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "280",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "280",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(280\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-110"
+    },
+    {
+      "id": "eqb9231-short-111",
+      "family_uid": "fm-equilibrium-l8-short-inclined-block-limits",
+      "lesson": "toppling",
+      "title": "Inclined block limits",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangular block has base width 6 cm and height 12 cm in its plane of greatest slope. It rests on a rough plane whose inclination is slowly increased from horizontal. The coefficient of friction is \\(\\frac{1}{4}\\).</p><p>Find the candidate limiting angle for toppling, in degrees.</p>",
+      "hint_html": "<p>At toppling the weight line passes through the downhill edge.</p>",
+      "answer_html": "<p>26.6°</p>",
+      "solution_html": "<p>The centroid is 6 cm above the base and half-width is 3 cm. \\(\\tan\\alpha_t=\\frac{3}{6}\\). Therefore 26.6°.</p><p>26.6°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "26.56505117707799",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "26.56505117707799",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 26.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-111"
+    },
+    {
+      "id": "eqb9231-short-112",
+      "family_uid": "fm-equilibrium-l8-short-block-reaction-position",
+      "lesson": "toppling",
+      "title": "Block reaction position",
+      "collection": "variant",
+      "prompt_html": "<p>A block of weight 120 N has symmetric base width \\(\\frac{1}{2}\\) m on a rough horizontal floor. A horizontal rightward force P is applied at height \\(\\frac{5}{4}\\) m above the floor. The coefficient of friction is \\(\\frac{1}{10}\\). Let d be the distance of the normal resultant from the right edge, measured leftwards.</p><p>Find d when \\(P=6\\) N.</p>",
+      "hint_html": "<p>Take moments about the potential tipping edge.</p>",
+      "answer_html": "<p>\\(\\frac{3}{16}\\) m</p>",
+      "solution_html": "<p>\\(R=120\\) and moment balance about the right edge gives \\(120d+P(\\frac{5}{4})=120(\\frac{1}{4})\\). Substitute the given P. Therefore \\(\\frac{3}{16}\\) m.</p><p>\\(\\frac{3}{16}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3/16",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3/16",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{16}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-112"
+    },
+    {
+      "id": "eqb9231-short-113",
+      "family_uid": "fm-equilibrium-l8-short-inclined-force-thresholds",
+      "lesson": "toppling",
+      "title": "Inclined force thresholds",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric rectangular block of weight 120 N stands on a rough horizontal floor. Base half-width is \\(\\frac{1}{5}\\) m. A force P acts \\(45^\\circ\\) above the rightward horizontal at a point \\(1\\) m directly above its right base edge. Floor coefficient is \\(\\frac{2}{5}\\). P is increased slowly from zero.</p><p>Find the candidate sliding threshold P.</p>",
+      "hint_html": "<p>Resolve the applied force before using limiting friction.</p>",
+      "answer_html": "<p>\\(\\frac{240 \\sqrt{2}}{7}\\) N</p>",
+      "solution_html": "<p>\\(R=120-P\\sin45^\\circ\\), \\(|F|=P\\cos45^\\circ\\). Set \\(P\\cos45^\\circ=(\\frac{2}{5})(120-P\\sin45^\\circ)\\). Therefore \\(\\frac{240 \\sqrt{2}}{7}\\) N.</p><p>\\(\\frac{240 \\sqrt{2}}{7}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "240*sqrt(2)/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "240*sqrt(2)/7",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{240 \\sqrt{2}}{7}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-113"
+    },
+    {
+      "id": "eqb9231-short-114",
+      "family_uid": "fm-equilibrium-l8-short-solid-cone-tipping",
+      "lesson": "toppling",
+      "title": "Solid cone tipping",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform cone of base radius r and height \\(5r\\) rests with its plane face on a rough plane. Its coefficient of friction is \\(\\frac{4}{5}\\). The plane is slowly inclined from horizontal; r&gt;0.</p><p>Find the perpendicular height of G from the plane.</p>",
+      "hint_html": "<p>Use the base-face reference.</p>",
+      "answer_html": "<p>\\(\\frac{5 r}{4}\\)</p>",
+      "solution_html": "<p>From MF19 the centre is three-quarters of the height from the apex, hence one-quarter from base. Therefore \\(\\frac{5 r}{4}\\).</p><p>\\(\\frac{5 r}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "5*r/4",
+          "variables": [
+            "r"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "5*r/4",
+            "variables": [
+              "r"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 r}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-114"
+    },
+    {
+      "id": "eqb9231-short-115",
+      "family_uid": "fm-equilibrium-l8-short-simultaneous-force-design",
+      "lesson": "toppling",
+      "title": "Simultaneous force design",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric rectangular block of weight 200 N and base half-width \\(\\frac{1}{3}\\) m rests on a rough horizontal floor with coefficient \\(\\frac{1}{4}\\). A rightward horizontal force P is increased from zero. Its application height h is to be chosen so the sliding and toppling thresholds coincide. The body is tall enough for this height.</p><p>Find h for simultaneous limiting conditions.</p>",
+      "hint_html": "<p>Equate the sliding and tipping thresholds.</p>",
+      "answer_html": "<p>\\(\\frac{4}{3}\\) m</p>",
+      "solution_html": "<p>Tipping requires \\(P_t h=200(\\frac{1}{3})\\). Set \\(P_t=P_s\\) and solve. Therefore \\(\\frac{4}{3}\\) m.</p><p>\\(\\frac{4}{3}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4/3",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4}{3}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-115"
+    },
+    {
+      "id": "eqb9231-short-116",
+      "family_uid": "fm-equilibrium-l8-short-uphill-pull-reaction",
+      "lesson": "toppling",
+      "title": "Uphill pull reaction",
+      "collection": "variant",
+      "prompt_html": "<p>A symmetric block of weight 100 N has half-base \\(1\\) m along a rough plane and centroid height \\(\\frac{1}{2}\\) m measured perpendicular to it. The plane angle has sine 3/5 and cosine 4/5. The coefficient of friction is 3/2. A force P is applied parallel to and up the plane along a line through G. P increases from zero. Let d be the normal-resultant distance from the downhill edge measured uphill.</p><p>Find the force P at the candidate uphill sliding threshold.</p>",
+      "hint_html": "<p>Use the correct reversal of friction.</p>",
+      "answer_html": "<p>\\(180\\) N</p>",
+      "solution_html": "<p>At impending uphill slip, friction acts downhill, \\(F=-\\mu R\\). Hence \\(P=100(\\frac{3}{5})+(\\frac{3}{2})100(\\frac{4}{5})\\). Therefore \\(180\\) N.</p><p>\\(180\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "180",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "180",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(180\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-116"
+    },
+    {
+      "id": "eqb9231-mc-067",
+      "family_uid": "fm-equilibrium-l8-mc-inclined-force-thresholds",
+      "lesson": "toppling",
+      "title": "Inclined force thresholds",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric rectangular block of weight 80 N stands on a rough horizontal floor. Base half-width is \\(\\frac{1}{5}\\) m. A force P acts \\(45^\\circ\\) above the rightward horizontal at a point \\(\\frac{3}{4}\\) m directly above its right base edge. Floor coefficient is \\(\\frac{1}{5}\\). P is increased slowly from zero.</p><p>Find the candidate toppling threshold P.</p>",
+      "hint_html": "<p>Take moments about the right edge.</p>",
+      "answer_html": "<p>\\(\\frac{64 \\sqrt{2}}{3}\\) N</p>",
+      "solution_html": "<p>At the right edge the vertical component of P has zero moment. \\(P(\\frac{3}{4})\\cos45^\\circ=80(\\frac{1}{5})\\). Therefore \\(\\frac{64 \\sqrt{2}}{3}\\) N.</p><p>\\(\\frac{64 \\sqrt{2}}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{32 \\sqrt{2}}{3}\\) N",
+            "1": "\\(- \\frac{64 \\sqrt{2}}{3}\\) N",
+            "2": "\\(\\frac{128 \\sqrt{2}}{3}\\) N",
+            "3": "\\(\\frac{64 \\sqrt{2}}{3}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{64 \\sqrt{2}}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-067"
+    },
+    {
+      "id": "eqb9231-mc-068",
+      "family_uid": "fm-equilibrium-l8-mc-solid-cone-tipping",
+      "lesson": "toppling",
+      "title": "Solid cone tipping",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform cone of base radius r and height \\(8r\\) rests with its plane face on a rough plane. Its coefficient of friction is \\(\\frac{3}{4}\\). The plane is slowly inclined from horizontal; r&gt;0.</p><p>Find the candidate toppling angle.</p>",
+      "hint_html": "<p>Use the downhill base rim and G.</p>",
+      "answer_html": "<p>26.6°</p>",
+      "solution_html": "<p>\\(\\tan\\alpha_t=\\frac{r}{2 r}=\\frac{1}{2}\\). Therefore 26.6°.</p><p>26.6°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "53.1°",
+            "1": "63.4°",
+            "2": "26.6°",
+            "3": "13.3°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 26.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-068"
+    },
+    {
+      "id": "eqb9231-mc-069",
+      "family_uid": "fm-equilibrium-l8-mc-simultaneous-force-design",
+      "lesson": "toppling",
+      "title": "Simultaneous force design",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric rectangular block of weight 200 N and base half-width \\(\\frac{1}{4}\\) m rests on a rough horizontal floor with coefficient \\(\\frac{1}{3}\\). A rightward horizontal force P is increased from zero. Its application height h is to be chosen so the sliding and toppling thresholds coincide. The body is tall enough for this height.</p><p>Find the sliding threshold P.</p>",
+      "hint_html": "<p>Resolve horizontally and vertically.</p>",
+      "answer_html": "<p>\\(\\frac{200}{3}\\) N</p>",
+      "solution_html": "<p>\\(R=200\\) and \\(P_s=\\mu R=(\\frac{1}{3})(200)\\). Therefore \\(\\frac{200}{3}\\) N.</p><p>\\(\\frac{200}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(- \\frac{200}{3}\\) N",
+            "1": "\\(\\frac{200}{3}\\) N",
+            "2": "\\(\\frac{100}{3}\\) N",
+            "3": "\\(\\frac{400}{3}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{200}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-069"
+    },
+    {
+      "id": "eqb9231-mc-070",
+      "family_uid": "fm-equilibrium-l8-mc-uphill-pull-reaction",
+      "lesson": "toppling",
+      "title": "Uphill pull reaction",
+      "collection": "short",
+      "prompt_html": "<p>A symmetric block of weight 160 N has half-base \\(\\frac{3}{4}\\) m along a rough plane and centroid height \\(\\frac{3}{4}\\) m measured perpendicular to it. The plane angle has sine 3/5 and cosine 4/5. The coefficient of friction is 3/2. A force P is applied parallel to and up the plane along a line through G. P increases from zero. Let d be the normal-resultant distance from the downhill edge measured uphill.</p><p>Find the signed friction component when P=0, taking uphill as positive.</p>",
+      "hint_html": "<p>Resolve along the plane.</p>",
+      "answer_html": "<p>\\(96\\) N</p>",
+      "solution_html": "<p>Parallel force balance gives \\(F=160(\\frac{3}{5})-P\\). Therefore \\(96\\) N.</p><p>\\(96\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(-96\\) N",
+            "1": "\\(48\\) N",
+            "2": "\\(192\\) N",
+            "3": "\\(96\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(96\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-070"
+    },
+    {
+      "id": "eqb9231-mc-071",
+      "family_uid": "fm-equilibrium-l8-mc-inclined-block-limits",
+      "lesson": "toppling",
+      "title": "Inclined block limits",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangular block has base width 2 cm and height 10 cm in its plane of greatest slope. It rests on a rough plane whose inclination is slowly increased from horizontal. The coefficient of friction is \\(\\frac{1}{10}\\).</p><p>Find the candidate limiting angle for toppling, in degrees.</p>",
+      "hint_html": "<p>At toppling the weight line passes through the downhill edge.</p>",
+      "answer_html": "<p>11.3°</p>",
+      "solution_html": "<p>The centroid is 5 cm above the base and half-width is 1 cm. \\(\\tan\\alpha_t=\\frac{1}{5}\\). Therefore 11.3°.</p><p>11.3°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "5.7°",
+            "1": "22.6°",
+            "2": "11.3°",
+            "3": "78.7°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 11.3°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-071"
+    },
+    {
+      "id": "eqb9231-mc-072",
+      "family_uid": "fm-equilibrium-l8-mc-block-reaction-position",
+      "lesson": "toppling",
+      "title": "Block reaction position",
+      "collection": "short",
+      "prompt_html": "<p>A block of weight 80 N has symmetric base width \\(\\frac{4}{5}\\) m on a rough horizontal floor. A horizontal rightward force P is applied at height \\(\\frac{3}{4}\\) m above the floor. The coefficient of friction is \\(\\frac{8}{15}\\). Let d be the distance of the normal resultant from the right edge, measured leftwards.</p><p>Find the greatest P consistent with static equilibrium.</p>",
+      "hint_html": "<p>Compute both limits.</p>",
+      "answer_html": "<p>\\(\\frac{128}{3}\\) N</p>",
+      "solution_html": "<p>Tipping requires \\(d=0\\), giving \\(P_t=\\frac{128}{3}\\). Sliding requires \\(P=\\mu W\\), giving \\(P_s=\\frac{128}{3}\\). Require \\(P\\) no greater than both. Therefore \\(\\frac{128}{3}\\) N.</p><p>\\(\\frac{128}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{128}{3}\\) N",
+            "1": "\\(- \\frac{128}{3}\\) N",
+            "2": "\\(\\frac{64}{3}\\) N",
+            "3": "\\(\\frac{256}{3}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{128}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-072"
     }
   ]
 }
