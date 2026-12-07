@@ -29,3 +29,16 @@ export function projectileTargetAngles(speed:number,distance:number,targetHeight
  const root=Math.sqrt(Math.abs(disc)<=1e-10*Math.max(1,distance*distance)?0:Math.max(0,disc));
  return [...new Set([(distance-root)/(2*a),(distance+root)/(2*a)])].map(k=>{const angle=Math.atan(k)*180/Math.PI,flight=projectileFlight(speed,angle,launchHeight),time=distance/flight.ux;return {angle,k,flight,time,direction:Math.atan2(flight.uy-projectileGravity*time,flight.ux)*180/Math.PI};}).filter(v=>v.time>0&&v.time<=v.flight.time+1e-9);
 }
+
+export function projectileFromPointAndDirection(x:number,y:number,slope:number,launchHeight=0){
+ if(![x,y,slope,launchHeight].every(Number.isFinite)||x<=0||y<0||launchHeight<0)throw Error("Use a positive horizontal position and non-negative heights.");
+ const curvature=((y-launchHeight)/x-slope)/x,linear=slope+2*curvature*x,flight=projectileFromTrajectory(linear,curvature,launchHeight),time=x/flight.ux;
+ if(time>flight.time+1e-9)throw Error("The stated point lies after ground impact.");return {flight,time};
+}
+export function projectilePerpendicularImpact(ux:number,uy:number,slope:number){
+ if(![ux,uy,slope].every(Number.isFinite)||ux<=0||slope<=0)throw Error("Use a positive horizontal component and a rising ramp gradient.");
+ const flight=projectileFlight(Math.hypot(ux,uy),Math.atan2(uy,ux)*180/Math.PI),time=(uy+ux/slope)/projectileGravity;
+ if(time<=0||time>=flight.time-1e-9)return undefined;const p=projectilePoint(flight,time),foot=p.x-p.y/slope,other=2*(uy-slope*ux)/projectileGravity-time;
+ if(foot<0||other>1e-9&&other<time-1e-9)return undefined;
+ return {flight,time,point:p,foot,slope};
+}

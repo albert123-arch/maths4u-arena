@@ -146,6 +146,41 @@
       ]
     },
     {
+      "key": "direction",
+      "id": "fm_projectiles_direction",
+      "title": "Velocity and direction of motion",
+      "summary": "Find signed direction at a position, connect slope to velocity components, solve perpendicular/parallel conditions, and reconstruct a trajectory from position and tangent.",
+      "objective": "Find signed direction at a position, connect slope to velocity components, solve perpendicular/parallel conditions, and reconstruct a trajectory from position and tangent.",
+      "before": "<p>Recall the Cartesian trajectory, differentiation of a quadratic, perpendicular gradients and signed velocity components.</p>",
+      "ideas": "<p>Since \\(\\frac{dx}{dt}=u_x\\) and \\(\\frac{dy}{dt}=u_y-gt\\), for \\(u_x>0\\)</p><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\tan\\beta.\\]</p><p>For \\(y=Ax-Cx^2\\), the tangent gradient at \\(x=d\\) is \\(A-2Cd\\). The gradient is not the gradient of the line from launch to the point, which is \\(\\frac{y}{x}\\).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/05-tangent.svg\" width=\"497\" height=\"237\" alt=\"The tangent direction differs from the line from launch to the particle.\"><figcaption>The tangent direction differs from the line from launch to the particle.</figcaption></figure><p>Use \\(v=\\sqrt{u_x^2+v_y^2}\\) and a signed direction angle. If the question asks for an acute angle below horizontal, report the positive magnitude and the words \"below the horizontal\". For an inclined line of gradient \\(m\\ne0\\), a velocity parallel to the line has gradient \\(m\\); a perpendicular velocity has gradient \\(-\\frac{1}{m}\\). More generally, perpendicular component pairs obey \\(v_{x1}v_{x2}+v_{y1}v_{y2}=0\\). This component relationship avoids dividing by zero; formal vector methods are not required.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "The line from launch to the particle is not its direction of motion. Find the tangent or the instantaneous velocity before using a parallel or perpendicular condition.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — direction at a point",
+          "question": "<p>A projectile has trajectory \\(y=x-\\frac{x^2}{30}\\). Find its speed and direction at \\(x=20\\) m.</p>",
+          "solution": "<p>\\(u_x=\\sqrt{150}=5\\sqrt{6}\\).</p><p>The gradient is \\(1-\\frac{2(20)}{30}=-\\frac{1}{3}\\), so \\(v_y=-\\frac{5\\sqrt{6}}{3}\\).</p><p>The speed is \\(\\sqrt{150(1+\\frac{1}{9})}=\\frac{5\\sqrt{60}}{3}=12.9\\,\\mathrm{m\\,s^{-1}}\\); the direction is \\(18.4^\\circ\\) below horizontal.</p><p>The point lies inside the flight since \\(0<20<30\\).</p>",
+          "verification": "fm-projectiles-v1-l05-example-1"
+        },
+        {
+          "title": "Worked example 2 — position and direction determine launch",
+          "question": "<p>A projectile from the origin passes through \\((12,3)\\) with gradient \\(-\\frac{1}{2}\\). Find \\(u\\) and \\(\\theta\\).</p>",
+          "solution": "<p>For \\(y=Ax-Cx^2\\),</p><p>\\[12A-144C=3,\\qquad A-24C=-\\frac12.\\]</p><p>Divide the first equation by 12 and subtract the second: \\(12C=\\frac{3}{4}\\), so \\(C=\\frac{1}{16}\\) and \\(A=1\\). Thus \\(u_x=\\sqrt{80}=4\\sqrt{5}\\) and \\(u_y=4\\sqrt{5}\\). Therefore \\(u=4\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\theta=45^\\circ\\). The projectile is descending and above its launch level.</p>",
+          "verification": "fm-projectiles-v1-l05-example-2"
+        },
+        {
+          "title": "Worked example 3 — perpendicular to an inclined line",
+          "question": "<p>An upward projectile has \\(u_x=10\\), \\(u_y=20\\). It hits a line with gradient \\(1\\) that passes through the point of impact. Find the time when its velocity is perpendicular to this line and the coordinates at that time.</p>",
+          "solution": "<p>Perpendicular gradient \\(=-1\\), so \\(\\frac{(20-10t)}{10}=-1\\); hence \\(t=3\\) s.</p><p>The position is \\((30,15)\\).</p><p>The corresponding line is \\(y=x-15\\). On its upward extension from the floor at \\(x=15\\), the first intersection is at \\(x=30\\), since solving \\(2x-\\frac{x^2}{20}=x-15\\) also gives the nonphysical root \\(x=-10\\).</p><p>The particle is in flight at the event.</p>",
+          "verification": "fm-projectiles-v1-l05-example-3"
+        }
+      ]
+    },
+    {
       "key": "stages",
       "id": "fm_projectiles_stages",
       "title": "Meetings, rebounds and release into free flight",
@@ -6506,6 +6541,1837 @@
         }
       ],
       "verification": "prj9231-written-032"
+    },
+    {
+      "id": "prj9231-mc-038",
+      "family_uid": "fm-projectiles-l5-mc-conceptual-reasoning",
+      "lesson": "direction",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>For a projectile at \\((x,y)\\), which expression gives the tangent of its signed direction angle?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>\\(\\frac{dy}{dx}\\)</p>",
+      "solution_html": "<p>The direction is tangent to the trajectory, not the chord from launch.</p><p>\\(\\frac{dy}{dx}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(\\frac{dx}{dy}\\)",
+            "1": "\\(\\frac{u}{g}\\)",
+            "2": "\\(\\frac{dy}{dx}\\)",
+            "3": "\\(\\frac{y}{x}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{dy}{dx}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-038"
+    },
+    {
+      "id": "prj9231-mc-039",
+      "family_uid": "fm-projectiles-l5-mc-conceptual-reasoning",
+      "lesson": "direction",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A rising straight surface has gradient 2. What is the gradient of a perpendicular velocity?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>\\(-\\frac{1}{2}\\)</p>",
+      "solution_html": "<p>Perpendicular finite gradients multiply to -1.</p><p>\\(-\\frac{1}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(-\\frac{1}{2}\\)",
+            "1": "\\(2\\)",
+            "2": "\\(-2\\)",
+            "3": "\\(\\frac{1}{2}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-\\frac{1}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-039"
+    },
+    {
+      "id": "prj9231-mc-040",
+      "family_uid": "fm-projectiles-l5-mc-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "short",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{13}{21}x-\\frac{5}{441}x^2\\). Find the speed at \\(x=33.6\\) m.</p>",
+      "hint_html": "<p>Use the horizontal component and slope to obtain vertical velocity.</p>",
+      "answer_html": "<p>21.2 m/s</p>",
+      "solution_html": "<p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{13}{21}-\\frac{10x}{441}\\).</p><p>\\(u_x=21\\) from the quadratic coefficient, \\(v_y=u_x(\\frac{dy}{dx})=-3\\). Hence speed \\(=21.2\\) m/s.</p><p>21.2 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "3 m/s",
+            "1": "21 m/s",
+            "2": "21.2 m/s",
+            "3": "24 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.2 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-040"
+    },
+    {
+      "id": "prj9231-mc-041",
+      "family_uid": "fm-projectiles-l5-mc-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((14,16.8)\\) m, where its velocity has gradient \\(\\frac{5}{10}\\) relative to the horizontal. Find initial angle of projection.</p>",
+      "hint_html": "<p>Use the linear coefficient.</p>",
+      "answer_html": "<p>62.2°</p>",
+      "solution_html": "<p>Use \\(A-14C=\\frac{16.8}{14}\\) and \\(A-2(14)C=\\frac{5}{10}\\). Subtract to obtain \\(C=\\frac{5}{100}\\); then \\(A=\\frac{19}{10}\\).</p><p>\\(\\theta=\\tan^{-1}A=62.2^\\circ\\).</p><p>62.2°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "26.6°",
+            "1": "50.2°",
+            "2": "27.8°",
+            "3": "62.2°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 62.2°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-041"
+    },
+    {
+      "id": "prj9231-mc-042",
+      "family_uid": "fm-projectiles-l5-mc-time-at-direction",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(10\\) and \\(25\\) m/s, respectively. Find the time when motion is at 22° below horizontal.</p>",
+      "hint_html": "<p>Use negative tangent for a downward direction.</p>",
+      "answer_html": "<p>2.9 s</p>",
+      "solution_html": "<p>\\(v_y=-10\\tan 22^\\circ=-4.040262258\\). Solve \\(25-10t=-4.040262258\\) to obtain \\(t=2.9\\) s.</p><p>2.9 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "5 s",
+            "1": "2.9 s",
+            "2": "2.1 s",
+            "3": "2.5 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.9 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-042"
+    },
+    {
+      "id": "prj9231-mc-043",
+      "family_uid": "fm-projectiles-l5-mc-perpendicular-impact-on-incline",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "short",
+      "prompt_html": "<p>A projectile has initial components (14, 22) m/s from horizontal ground. A smooth rising line has gradient 2. The projectile meets the line perpendicularly above ground. Find the horizontal coordinate where the rising line intersects the horizontal ground.</p>",
+      "hint_html": "<p>Use point-gradient form for the surface.</p>",
+      "answer_html": "<p>29.7 m</p>",
+      "solution_html": "<p>The velocity gradient must be \\(-\\frac{1}{2}\\). So \\(\\frac{(22-10t)}{14}=-\\frac{1}{2}\\), giving \\(t=2.9\\) s.</p><p>Using \\(t=\\frac{(22+\\frac{14}{2})}{10}\\), \\(x=14t=40.6\\) and \\(y=22t-5t^2=21.8\\) m.</p><p>At impact, \\(y=2(x-x_0)\\), so \\(x_0=x-\\frac{y}{2}=29.7\\) m. The other intersection of the full line and parabola is before launch because the line has negative y-intercept.</p><p>29.7 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "21.8 m",
+            "1": "40.6 m",
+            "2": "51.5 m",
+            "3": "29.7 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 29.7 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-043"
+    },
+    {
+      "id": "prj9231-mc-044",
+      "family_uid": "fm-projectiles-l5-mc-two-perpendicular-velocity-directions",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from ground has initial components (14, 26) m/s. At time 1.5 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\). Find the later time \\(t\\).</p>",
+      "hint_html": "<p>Use the negative reciprocal of the first direction gradient.</p>",
+      "answer_html": "<p>4.38 s</p>",
+      "solution_html": "<p>\\(v_{y1}=26-10(1.5)=11\\) m/s.</p><p>Perpendicular gradients give \\((\\frac{11}{14})(\\frac{(26-10t)}{14})=-1\\). Thus \\(v_{y2}=-\\frac{14^2}{11}\\) and \\(t=\\frac{(26+\\frac{14^2}{11})}{10}=4.38\\) s.</p><p>4.38 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "4.38 s",
+            "1": "2.6 s",
+            "2": "5.2 s",
+            "3": "1.5 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.38 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-044"
+    },
+    {
+      "id": "prj9231-mc-045",
+      "family_uid": "fm-projectiles-l5-mc-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{21}{20}x-\\frac{5}{400}x^2\\). Find the speed at \\(x=40\\) m.</p>",
+      "hint_html": "<p>Use the horizontal component and slope to obtain vertical velocity.</p>",
+      "answer_html": "<p>20 m/s</p>",
+      "solution_html": "<p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{21}{20}-\\frac{10x}{400}\\).</p><p>\\(u_x=20\\) from the quadratic coefficient, \\(v_y=u_x(\\frac{dy}{dx})=1\\). Hence speed \\(=20\\) m/s.</p><p>20 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "10 m/s",
+            "1": "1 m/s",
+            "2": "21 m/s",
+            "3": "20 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 20 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-045"
+    },
+    {
+      "id": "prj9231-mc-046",
+      "family_uid": "fm-projectiles-l5-mc-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((32,25.6)\\) m, where its velocity has gradient \\(\\frac{8}{20}\\) relative to the horizontal. Find initial speed.</p>",
+      "hint_html": "<p>Recover the components from the trajectory.</p>",
+      "answer_html": "<p>31.2 m/s</p>",
+      "solution_html": "<p>Use \\(A-32C=\\frac{25.6}{32}\\) and \\(A-2(32)C=\\frac{8}{20}\\). Subtract to obtain \\(C=\\frac{5}{400}\\); then \\(A=\\frac{24}{20}\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=20\\), \\(u_y=Au_x=24\\). Hence speed \\(=31.2\\) m/s.</p><p>31.2 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "24 m/s",
+            "1": "31.2 m/s",
+            "2": "20 m/s",
+            "3": "21.5 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 31.2 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-046"
+    },
+    {
+      "id": "prj9231-mc-047",
+      "family_uid": "fm-projectiles-l5-mc-time-at-direction",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(24\\) m/s, respectively. Find the height when the motion is at 45° below horizontal.</p>",
+      "hint_html": "<p>Substitute the direction-event time into vertical displacement.</p>",
+      "answer_html": "<p>22.8 m</p>",
+      "solution_html": "<p>Using \\(t=\\frac{(24+11\\tan 45^\\circ)}{10}\\), \\(y=24t-5t^2=22.8\\) m. The time precedes landing.</p><p>22.8 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "11.4 m",
+            "1": "84 m",
+            "2": "28.8 m",
+            "3": "22.8 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 22.8 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-047"
+    },
+    {
+      "id": "prj9231-short-063",
+      "family_uid": "fm-projectiles-l5-short-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "short",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{21}{15}x-\\frac{5}{225}x^2\\). Find an expression for \\(\\frac{dy}{dx}\\).</p>",
+      "hint_html": "<p>Differentiate the trajectory.</p>",
+      "answer_html": "<p>21/15 − 10x/225</p>",
+      "solution_html": "<p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{21}{15}-\\frac{10x}{225}\\).</p><p>21/15 − 10x/225</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "21/15-10*x/225",
+          "variables": [
+            "x"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "21/15-10*x/225",
+            "variables": [
+              "x"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21/15 − 10x/225</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-063"
+    },
+    {
+      "id": "prj9231-short-064",
+      "family_uid": "fm-projectiles-l5-short-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((32,19.2)\\) m, where its velocity has gradient \\(\\frac{4}{20}\\) relative to the horizontal. Find the equation of the trajectory \\(y=Ax-Cx^2\\).</p>",
+      "hint_html": "<p>Combine position with tangent gradient, and solve the simultaneous equations.</p>",
+      "answer_html": "<p>y = (1)x − (1/80)x²</p>",
+      "solution_html": "<p>Use \\(A-32C=\\frac{19.2}{32}\\) and \\(A-2(32)C=\\frac{4}{20}\\). Subtract to obtain \\(C=\\frac{5}{400}\\); then \\(A=\\frac{20}{20}\\).</p><p>y = (1)x − (1/80)x²</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "(1)*x-(1/80)*x^2",
+          "variables": [
+            "x"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "(1)*x-(1/80)*x^2",
+            "variables": [
+              "x"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: y = (1)x − (1/80)x²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-064"
+    },
+    {
+      "id": "prj9231-short-065",
+      "family_uid": "fm-projectiles-l5-short-time-at-direction",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(13\\) and \\(22\\) m/s, respectively. Find the time when motion is at 33° below horizontal.</p>",
+      "hint_html": "<p>Use negative tangent for a downward direction.</p>",
+      "answer_html": "<p>3.04 s</p>",
+      "solution_html": "<p>\\(v_y=-13\\tan 33^\\circ=-8.442298712\\). Solve \\(22-10t=-8.442298712\\) to obtain \\(t=3.04\\) s.</p><p>3.04 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3.0442298711567637",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3.0442298711567637",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.04 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-065"
+    },
+    {
+      "id": "prj9231-short-066",
+      "family_uid": "fm-projectiles-l5-short-perpendicular-impact-on-incline",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "short",
+      "prompt_html": "<p>A projectile has initial components (14, 30) m/s from horizontal ground. A smooth rising line has gradient 1. The projectile meets the line perpendicularly above ground. Find the time of perpendicular impact.</p>",
+      "hint_html": "<p>Use the negative reciprocal gradient.</p>",
+      "answer_html": "<p>4.4 s</p>",
+      "solution_html": "<p>The velocity gradient must be \\(-\\frac{1}{1}\\). So \\(\\frac{(30-10t)}{14}=-\\frac{1}{1}\\), giving \\(t=4.4\\) s.</p><p>4.4 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.4",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.4 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-066"
+    },
+    {
+      "id": "prj9231-short-067",
+      "family_uid": "fm-projectiles-l5-short-two-perpendicular-velocity-directions",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from ground has initial components (12, 33) m/s. At time 2.7 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\). Find its vertical velocity at the first instant.</p>",
+      "hint_html": "<p>Apply the vertical velocity equation.</p>",
+      "answer_html": "<p>6 m/s</p>",
+      "solution_html": "<p>\\(v_{y1}=33-10(2.7)=6\\) m/s.</p><p>6 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "6.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "6.0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 6 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-067"
+    },
+    {
+      "id": "prj9231-short-068",
+      "family_uid": "fm-projectiles-l5-short-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{20}{13}x-\\frac{5}{169}x^2\\). Find the signed direction angle (positive above horizontal) at \\(x=23.4\\) m.</p>",
+      "hint_html": "<p>Evaluate the tangent gradient and take inverse tangent.</p>",
+      "answer_html": "<p>8.7°</p>",
+      "solution_html": "<p>\\(\\frac{dy}{dx}=\\frac{20}{13}-\\frac{10(23.4)}{169}=0.1538461538\\). Thus \\(\\beta=8.7^\\circ\\).</p><p>8.7°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8.74616226255521",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8.74616226255521",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 8.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-068"
+    },
+    {
+      "id": "prj9231-short-069",
+      "family_uid": "fm-projectiles-l5-short-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((40,10)\\) m, where its velocity has gradient \\(\\frac{-5}{20}\\) relative to the horizontal. Find initial speed.</p>",
+      "hint_html": "<p>Recover the components from the trajectory.</p>",
+      "answer_html": "<p>25 m/s</p>",
+      "solution_html": "<p>Use \\(A-40C=\\frac{10}{40}\\) and \\(A-2(40)C=-\\frac{5}{20}\\). Subtract to obtain \\(C=\\frac{5}{400}\\); then \\(A=\\frac{15}{20}\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=20\\), \\(u_y=Au_x=15\\). Hence speed \\(=25\\) m/s.</p><p>25 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "25.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "25.0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 25 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-069"
+    },
+    {
+      "id": "prj9231-short-070",
+      "family_uid": "fm-projectiles-l5-short-time-at-direction",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(9\\) and \\(27\\) m/s, respectively. Find the height when the motion is at 22° below horizontal.</p>",
+      "hint_html": "<p>Substitute the direction-event time into vertical displacement.</p>",
+      "answer_html": "<p>35.8 m</p>",
+      "solution_html": "<p>Using \\(t=\\frac{(27+9\\tan 22^\\circ)}{10}\\), \\(y=27t-5t^2=35.8\\) m. The time precedes landing.</p><p>35.8 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "35.788889375791456",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "35.788889375791456",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 35.8 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-070"
+    },
+    {
+      "id": "prj9231-short-071",
+      "family_uid": "fm-projectiles-l5-short-perpendicular-impact-on-incline",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile has initial components (11, 21) m/s from horizontal ground. A smooth rising line has gradient 1. The projectile meets the line perpendicularly above ground. Find the coordinates of the impact point.</p>",
+      "hint_html": "<p>Evaluate both displacement equations at the perpendicular event.</p>",
+      "answer_html": "<p>x = 35.2 m; y = 16 m</p>",
+      "solution_html": "<p>Using \\(t=\\frac{(21+\\frac{11}{1})}{10}\\), \\(x=11t=35.2\\) and \\(y=21t-5t^2=16\\) m.</p><p>x = 35.2 m; y = 16 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(35.2,16.0)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "35.2",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "16.0",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: x = 35.2 m; y = 16 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-071"
+    },
+    {
+      "id": "prj9231-short-072",
+      "family_uid": "fm-projectiles-l5-short-two-perpendicular-velocity-directions",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from ground has initial components (10, 27) m/s. At time 2.2 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\). Find the later time \\(t\\).</p>",
+      "hint_html": "<p>Use the negative reciprocal of the first direction gradient.</p>",
+      "answer_html": "<p>4.7 s</p>",
+      "solution_html": "<p>\\(v_{y1}=27-10(2.2)=5\\) m/s.</p><p>Perpendicular gradients give \\((\\frac{5}{10})(\\frac{(27-10t)}{10})=-1\\). Thus \\(v_{y2}=-\\frac{10^2}{5}\\) and \\(t=\\frac{(27+\\frac{10^2}{5})}{10}=4.7\\) s.</p><p>4.7 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.7",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.7 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-072"
+    },
+    {
+      "id": "prj9231-short-073",
+      "family_uid": "fm-projectiles-l5-short-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{12}{11}x-\\frac{5}{121}x^2\\). Find the speed at \\(x=23.76\\) m.</p>",
+      "hint_html": "<p>Use the horizontal component and slope to obtain vertical velocity.</p>",
+      "answer_html": "<p>14.6 m/s</p>",
+      "solution_html": "<p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{12}{11}-\\frac{10x}{121}\\).</p><p>\\(u_x=11\\) from the quadratic coefficient, \\(v_y=u_x(\\frac{dy}{dx})=-9.6\\). Hence speed \\(=14.6\\) m/s.</p><p>14.6 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "14.600000000000001",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "14.600000000000001",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 14.6 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-073"
+    },
+    {
+      "id": "prj9231-short-074",
+      "family_uid": "fm-projectiles-l5-short-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((32,12)\\) m, where its velocity has gradient \\(\\frac{-4}{16}\\) relative to the horizontal. Find initial angle of projection.</p>",
+      "hint_html": "<p>Use the linear coefficient.</p>",
+      "answer_html": "<p>45.0°</p>",
+      "solution_html": "<p>Use \\(A-32C=\\frac{12}{32}\\) and \\(A-2(32)C=-\\frac{4}{16}\\). Subtract to obtain \\(C=\\frac{5}{256}\\); then \\(A=\\frac{16}{16}\\).</p><p>\\(\\theta=\\tan^{-1}A=45.0^\\circ\\).</p><p>45.0°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "45.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "45.0",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 45.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-074"
+    },
+    {
+      "id": "prj9231-short-075",
+      "family_uid": "fm-projectiles-l5-short-time-at-direction",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(17\\) and \\(26\\) m/s, respectively. Find the speed when the motion is at 24° below horizontal.</p>",
+      "hint_html": "<p>Use the constant horizontal component and the direction angle.</p>",
+      "answer_html": "<p>18.6 m/s</p>",
+      "solution_html": "<p>\\(v=\\frac{17}{\\cos} 24^\\circ=18.6\\) m/s.</p><p>18.6 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18.608816734602794",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18.608816734602794",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.6 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-075"
+    },
+    {
+      "id": "prj9231-short-076",
+      "family_uid": "fm-projectiles-l5-short-perpendicular-impact-on-incline",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile has initial components (9, 23) m/s from horizontal ground. A smooth rising line has gradient 1.25. The projectile meets the line perpendicularly above ground. Find the horizontal coordinate where the rising line intersects the horizontal ground.</p>",
+      "hint_html": "<p>Use point-gradient form for the surface.</p>",
+      "answer_html": "<p>8.09 m</p>",
+      "solution_html": "<p>The velocity gradient must be \\(-\\frac{1}{1.25}\\). So \\(\\frac{(23-10t)}{9}=-\\frac{1}{1.25}\\), giving \\(t=3.02\\) s.</p><p>Using \\(t=\\frac{(23+\\frac{9}{1.25})}{10}\\), \\(x=9t=27.2\\) and \\(y=23t-5t^2=23.9\\) m.</p><p>At impact, \\(y=1.25(x-x_0)\\), so \\(x_0=x-\\frac{y}{1.25}=8.09\\) m. The other intersection of the full line and parabola is before launch because the line has negative y-intercept.</p><p>8.09 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8.093600000000002",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8.093600000000002",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 8.09 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-076"
+    },
+    {
+      "id": "prj9231-short-077",
+      "family_uid": "fm-projectiles-l5-short-two-perpendicular-velocity-directions",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from ground has initial components (15, 37) m/s. At time 2.9 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\). Find the height at the later instant when the directions are perpendicular.</p>",
+      "hint_html": "<p>Substitute the later time in the displacement equation.</p>",
+      "answer_html": "<p>28.9 m</p>",
+      "solution_html": "<p>\\(v_{y1}=37-10(2.9)=8\\) m/s.</p><p>Perpendicular gradients give \\((\\frac{8}{15})(\\frac{(37-10t)}{15})=-1\\). Thus \\(v_{y2}=-\\frac{15^2}{8}\\) and \\(t=\\frac{(37+\\frac{15^2}{8})}{10}=6.51\\) s.</p><p>\\(y=37t-5t^2=28.9\\) m. This time lies in the actual flight.</p><p>28.9 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "28.89921874999999",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "28.89921874999999",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 28.9 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-077"
+    },
+    {
+      "id": "prj9231-short-078",
+      "family_uid": "fm-projectiles-l5-short-tangent-from-trajectory",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{13}{9}x-\\frac{5}{81}x^2\\). Find an expression for \\(\\frac{dy}{dx}\\).</p>",
+      "hint_html": "<p>Differentiate the trajectory.</p>",
+      "answer_html": "<p>13/9 − 10x/81</p>",
+      "solution_html": "<p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{13}{9}-\\frac{10x}{81}\\).</p><p>13/9 − 10x/81</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "13/9-10*x/81",
+          "variables": [
+            "x"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "13/9-10*x/81",
+            "variables": [
+              "x"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 13/9 − 10x/81</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-078"
+    },
+    {
+      "id": "prj9231-short-079",
+      "family_uid": "fm-projectiles-l5-short-inverse-position-and-tangent",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((21.6,16.2)\\) m, where its velocity has gradient \\(\\frac{0}{12}\\) relative to the horizontal. Find the equation of the trajectory \\(y=Ax-Cx^2\\).</p>",
+      "hint_html": "<p>Combine position with tangent gradient, and solve the simultaneous equations.</p>",
+      "answer_html": "<p>y = (3/2)x − (5/144)x²</p>",
+      "solution_html": "<p>Use \\(A-21.6C=\\frac{16.2}{21.6}\\) and \\(A-2(21.6)C=\\frac{0}{12}\\). Subtract to obtain \\(C=\\frac{5}{144}\\); then \\(A=\\frac{18}{12}\\).</p><p>y = (3/2)x − (5/144)x²</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "(3/2)*x-(5/144)*x^2",
+          "variables": [
+            "x"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "(3/2)*x-(5/144)*x^2",
+            "variables": [
+              "x"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: y = (3/2)x − (5/144)x²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-079"
+    },
+    {
+      "id": "prj9231-written-033",
+      "family_uid": "prj9231-written-033",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "exam",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{16}{12}x-\\frac{5}{144}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find an expression for \\(\\frac{dy}{dx}\\).</p> <span>[2]</span></li><li><p>Find the signed direction angle (positive above horizontal) at \\(x=19.2\\) m.</p> <span>[3]</span></li><li><p>Find the speed at \\(x=19.2\\) m.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>16/12 − 10x/144</p><p><strong>(b)</strong></p><p>0.0°</p><p><strong>(c)</strong></p><p>12 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{16}{12}-\\frac{10x}{144}\\).</p><p>16/12 − 10x/144</p><h3>Part (b)</h3><p>\\(\\frac{dy}{dx}=\\frac{16}{12}-\\frac{10(19.2)}{144}=0\\). Thus \\(\\beta=0.0^\\circ\\).</p><p>0.0°</p><h3>Part (c)</h3><p>\\(u_x=12\\) from the quadratic coefficient, \\(v_y=u_x(\\frac{dy}{dx})=0\\). Hence speed \\(=12\\) m/s.</p><p>12 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate the trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 16/12 − 10x/144; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the tangent gradient and take inverse tangent.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.0°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the horizontal component and slope to obtain vertical velocity.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 12 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-033"
+    },
+    {
+      "id": "prj9231-written-034",
+      "family_uid": "prj9231-written-034",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((40,28)\\) m, where its velocity has gradient \\(\\frac{4}{20}\\) relative to the horizontal.</p><ol class=\"exam-parts\"><li><p>Find the equation of the trajectory \\(y=Ax-Cx^2\\).</p> <span>[4]</span></li><li><p>Find initial speed.</p> <span>[3]</span></li><li><p>Find initial angle of projection.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>y = (6/5)x − (1/80)x²</p><p><strong>(b)</strong></p><p>31.2 m/s</p><p><strong>(c)</strong></p><p>50.2°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Use \\(A-40C=\\frac{28}{40}\\) and \\(A-2(40)C=\\frac{4}{20}\\). Subtract to obtain \\(C=\\frac{5}{400}\\); then \\(A=\\frac{24}{20}\\).</p><p>y = (6/5)x − (1/80)x²</p><h3>Part (b)</h3><p>\\(u_x=\\sqrt{\\frac{5}{C}}=20\\), \\(u_y=Au_x=24\\). Hence speed \\(=31.2\\) m/s.</p><p>31.2 m/s</p><h3>Part (c)</h3><p>\\(\\theta=\\tan^{-1}A=50.2^\\circ\\).</p><p>50.2°</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine position with tangent gradient, and solve the simultaneous equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain y = (6/5)x − (1/80)x²; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover the components from the trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 31.2 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the linear coefficient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 50.2°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-034"
+    },
+    {
+      "id": "prj9231-written-035",
+      "family_uid": "prj9231-written-035",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(30\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the time when motion is at 38° below horizontal.</p> <span>[3]</span></li><li><p>Find the height when the motion is at 38° below horizontal.</p> <span>[2]</span></li><li><p>Find the speed when the motion is at 38° below horizontal.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>3.86 s</p><p><strong>(b)</strong></p><p>41.3 m</p><p><strong>(c)</strong></p><p>14 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_y=-11\\tan 38^\\circ=-8.594141892\\). Solve \\(30-10t=-8.594141892\\) to obtain \\(t=3.86\\) s.</p><p>3.86 s</p><h3>Part (b)</h3><p>Using \\(t=\\frac{(30+11\\tan 38^\\circ)}{10}\\), \\(y=30t-5t^2=41.3\\) m. The time precedes landing.</p><p>41.3 m</p><h3>Part (c)</h3><p>\\(v=\\frac{11}{\\cos} 38^\\circ=14\\) m/s.</p><p>14 m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use negative tangent for a downward direction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.86 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the direction-event time into vertical displacement.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 41.3 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the constant horizontal component and the direction angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 14 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-035"
+    },
+    {
+      "id": "prj9231-written-036",
+      "family_uid": "prj9231-written-036",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile has initial components (12, 25) m/s from horizontal ground. A smooth rising line has gradient 2. The projectile meets the line perpendicularly above ground.</p><ol class=\"exam-parts\"><li><p>Find the time of perpendicular impact.</p> <span>[3]</span></li><li><p>Find the coordinates of the impact point.</p> <span>[3]</span></li><li><p>Find the horizontal coordinate where the rising line intersects the horizontal ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>3.1 s</p><p><strong>(b)</strong></p><p>x = 37.2 m; y = 29.4 m</p><p><strong>(c)</strong></p><p>22.5 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>The velocity gradient must be \\(-\\frac{1}{2}\\). So \\(\\frac{(25-10t)}{12}=-\\frac{1}{2}\\), giving \\(t=3.1\\) s.</p><p>3.1 s</p><h3>Part (b)</h3><p>Using \\(t=\\frac{(25+\\frac{12}{2})}{10}\\), \\(x=12t=37.2\\) and \\(y=25t-5t^2=29.4\\) m.</p><p>x = 37.2 m; y = 29.4 m</p><h3>Part (c)</h3><p>At impact, \\(y=2(x-x_0)\\), so \\(x_0=x-\\frac{y}{2}=22.5\\) m. The other intersection of the full line and parabola is before launch because the line has negative y-intercept.</p><p>22.5 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the negative reciprocal gradient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.1 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate both displacement equations at the perpendicular event.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 37.2 m; y = 29.4 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use point-gradient form for the surface.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 22.5 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-036"
+    },
+    {
+      "id": "prj9231-written-037",
+      "family_uid": "prj9231-written-037",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from ground has initial components (12, 23) m/s. At time 1.4 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\).</p><ol class=\"exam-parts\"><li><p>Find its vertical velocity at the first instant.</p> <span>[2]</span></li><li><p>Find the later time \\(t\\).</p> <span>[3]</span></li><li><p>Find the height at the later instant when the directions are perpendicular.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>9 m/s</p><p><strong>(b)</strong></p><p>3.9 s</p><p><strong>(c)</strong></p><p>13.7 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_{y1}=23-10(1.4)=9\\) m/s.</p><p>9 m/s</p><h3>Part (b)</h3><p>Perpendicular gradients give \\((\\frac{9}{12})(\\frac{(23-10t)}{12})=-1\\). Thus \\(v_{y2}=-\\frac{12^2}{9}\\) and \\(t=\\frac{(23+\\frac{12^2}{9})}{10}=3.9\\) s.</p><p>3.9 s</p><h3>Part (c)</h3><p>\\(y=23t-5t^2=13.7\\) m. This time lies in the actual flight.</p><p>13.7 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the vertical velocity equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 9 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the negative reciprocal of the first direction gradient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.9 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the later time in the displacement equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 13.7 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-037"
+    },
+    {
+      "id": "prj9231-written-038",
+      "family_uid": "prj9231-written-038",
+      "lesson": "direction",
+      "title": "Tangent from trajectory",
+      "collection": "exam",
+      "prompt_html": "<p>A particle from ground follows \\(y=\\frac{20}{20}x-\\frac{5}{400}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find an expression for \\(\\frac{dy}{dx}\\).</p> <span>[2]</span></li><li><p>Find the signed direction angle (positive above horizontal) at \\(x=32\\) m.</p> <span>[3]</span></li><li><p>Find the speed at \\(x=32\\) m.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>20/20 − 10x/400</p><p><strong>(b)</strong></p><p>11.3°</p><p><strong>(c)</strong></p><p>20.4 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Differentiate term by term: \\(\\frac{dy}{dx}=\\frac{20}{20}-\\frac{10x}{400}\\).</p><p>20/20 − 10x/400</p><h3>Part (b)</h3><p>\\(\\frac{dy}{dx}=\\frac{20}{20}-\\frac{10(32)}{400}=0.2\\). Thus \\(\\beta=11.3^\\circ\\).</p><p>11.3°</p><h3>Part (c)</h3><p>\\(u_x=20\\) from the quadratic coefficient, \\(v_y=u_x(\\frac{dy}{dx})=4\\). Hence speed \\(=20.4\\) m/s.</p><p>20.4 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Differentiate the trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20/20 − 10x/400; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the tangent gradient and take inverse tangent.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 11.3°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the horizontal component and slope to obtain vertical velocity.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20.4 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-038"
+    },
+    {
+      "id": "prj9231-written-039",
+      "family_uid": "prj9231-written-039",
+      "lesson": "direction",
+      "title": "Inverse position and tangent",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground passes through \\((14,21)\\) m, where its velocity has gradient \\(\\frac{8}{10}\\) relative to the horizontal.</p><ol class=\"exam-parts\"><li><p>Find the equation of the trajectory \\(y=Ax-Cx^2\\).</p> <span>[4]</span></li><li><p>Find initial speed.</p> <span>[3]</span></li><li><p>Find initial angle of projection.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>y = (11/5)x − (1/20)x²</p><p><strong>(b)</strong></p><p>24.2 m/s</p><p><strong>(c)</strong></p><p>65.6°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Use \\(A-14C=\\frac{21}{14}\\) and \\(A-2(14)C=\\frac{8}{10}\\). Subtract to obtain \\(C=\\frac{5}{100}\\); then \\(A=\\frac{22}{10}\\).</p><p>y = (11/5)x − (1/20)x²</p><h3>Part (b)</h3><p>\\(u_x=\\sqrt{\\frac{5}{C}}=10\\), \\(u_y=Au_x=22\\). Hence speed \\(=24.2\\) m/s.</p><p>24.2 m/s</p><h3>Part (c)</h3><p>\\(\\theta=\\tan^{-1}A=65.6^\\circ\\).</p><p>65.6°</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine position with tangent gradient, and solve the simultaneous equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain y = (11/5)x − (1/20)x²; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover the components from the trajectory.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 24.2 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the linear coefficient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 65.6°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-039"
+    },
+    {
+      "id": "prj9231-written-040",
+      "family_uid": "prj9231-written-040",
+      "lesson": "direction",
+      "title": "Time at direction",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(8\\) and \\(20\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the time when motion is at 29° below horizontal.</p> <span>[3]</span></li><li><p>Find the height when the motion is at 29° below horizontal.</p> <span>[2]</span></li><li><p>Find the speed when the motion is at 29° below horizontal.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.44 s</p><p><strong>(b)</strong></p><p>19 m</p><p><strong>(c)</strong></p><p>9.15 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_y=-8\\tan 29^\\circ=-4.434472412\\). Solve \\(20-10t=-4.434472412\\) to obtain \\(t=2.44\\) s.</p><p>2.44 s</p><h3>Part (b)</h3><p>Using \\(t=\\frac{(20+8\\tan 29^\\circ)}{10}\\), \\(y=20t-5t^2=19\\) m. The time precedes landing.</p><p>19 m</p><h3>Part (c)</h3><p>\\(v=\\frac{8}{\\cos} 29^\\circ=9.15\\) m/s.</p><p>9.15 m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use negative tangent for a downward direction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.44 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the direction-event time into vertical displacement.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the constant horizontal component and the direction angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 9.15 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-040"
+    },
+    {
+      "id": "prj9231-written-041",
+      "family_uid": "prj9231-written-041",
+      "lesson": "direction",
+      "title": "Perpendicular impact on incline",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile has initial components (9, 20) m/s from horizontal ground. A smooth rising line has gradient 1. The projectile meets the line perpendicularly above ground.</p><ol class=\"exam-parts\"><li><p>Find the time of perpendicular impact.</p> <span>[3]</span></li><li><p>Find the coordinates of the impact point.</p> <span>[3]</span></li><li><p>Find the horizontal coordinate where the rising line intersects the horizontal ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.9 s</p><p><strong>(b)</strong></p><p>x = 26.1 m; y = 16 m</p><p><strong>(c)</strong></p><p>10.1 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>The velocity gradient must be \\(-\\frac{1}{1}\\). So \\(\\frac{(20-10t)}{9}=-\\frac{1}{1}\\), giving \\(t=2.9\\) s.</p><p>2.9 s</p><h3>Part (b)</h3><p>Using \\(t=\\frac{(20+\\frac{9}{1})}{10}\\), \\(x=9t=26.1\\) and \\(y=20t-5t^2=16\\) m.</p><p>x = 26.1 m; y = 16 m</p><h3>Part (c)</h3><p>At impact, \\(y=1(x-x_0)\\), so \\(x_0=x-\\frac{y}{1}=10.1\\) m. The other intersection of the full line and parabola is before launch because the line has negative y-intercept.</p><p>10.1 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the negative reciprocal gradient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.9 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate both displacement equations at the perpendicular event.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 26.1 m; y = 16 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use point-gradient form for the surface.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 10.1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-041"
+    },
+    {
+      "id": "prj9231-written-042",
+      "family_uid": "prj9231-written-042",
+      "lesson": "direction",
+      "title": "Two perpendicular velocity directions",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from ground has initial components (8, 16) m/s. At time 0.9 s its vertical velocity is positive. Its direction of motion is perpendicular to that direction at a later time \\(t\\).</p><ol class=\"exam-parts\"><li><p>Find its vertical velocity at the first instant.</p> <span>[2]</span></li><li><p>Find the later time \\(t\\).</p> <span>[3]</span></li><li><p>Find the height at the later instant when the directions are perpendicular.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>7 m/s</p><p><strong>(b)</strong></p><p>2.51 s</p><p><strong>(c)</strong></p><p>8.62 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_{y1}=16-10(0.9)=7\\) m/s.</p><p>7 m/s</p><h3>Part (b)</h3><p>Perpendicular gradients give \\((\\frac{7}{8})(\\frac{(16-10t)}{8})=-1\\). Thus \\(v_{y2}=-\\frac{8^2}{7}\\) and \\(t=\\frac{(16+\\frac{8^2}{7})}{10}=2.51\\) s.</p><p>2.51 s</p><h3>Part (c)</h3><p>\\(y=16t-5t^2=8.62\\) m. This time lies in the actual flight.</p><p>8.62 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the vertical velocity equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 7 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the negative reciprocal of the first direction gradient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.51 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the later time in the displacement equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 8.62 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-042"
     }
   ]
 }

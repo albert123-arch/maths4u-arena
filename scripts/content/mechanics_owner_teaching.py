@@ -64,6 +64,15 @@ def verify_teaching(chapter,n):
   assert S.sqrt((6*S.sqrt(5))**2+(8*S.sqrt(5))**2)==10*S.sqrt(5)
   assert S.solve(5*k*k-20*k+15,k)==[1,3] and S.sqrt(12**2+15**2)==3*S.sqrt(41)
   return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=10)
+ if (chapter,n)==('projectiles',5):
+  assert 1-S.Rational(2*20,30)==-S.Rational(1,3)
+  assert S.simplify(S.sqrt(150*(1+S.Rational(1,9)))-5*S.sqrt(60)/3)==0
+  A,C=S.symbols('A C');assert S.solve([12*A-144*C-3,A-24*C+S.Rational(1,2)],[A,C])=={A:1,C:S.Rational(1,16)}
+  assert S.sqrt(80+80)==4*S.sqrt(10)
+  t=S.Rational(3);assert 20-10*t==-10 and 10*t==30 and 20*t-5*t*t==15
+  x=S.symbols('x');assert S.solve(2*x-x*x/20-x+15,x)==[-10,30]
+  assert S.Rational(16+12,10)==S.Rational(14,5) and S.Rational(4,5)-S.Rational(4,100)*30==-S.Rational(2,5)
+  return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=9)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -112,4 +121,18 @@ Solve for every admissible $k$, then find its angle. Check the specified angle r
 Unknown speed and angle require two independent conditions. For equal-level range $R$ and greatest height $H$, find $u_y=\sqrt{2gH}$, then $u_x=Rg/(2u_y)$.''',
  revision_check=r'Flight time $3$ s and range $36$ m give $(u_x,u_y)=(12,15)$, speed $3\sqrt{41}$ and angle $51.3^\circ$.',
  explorer='two-angles',prerequisite=r'Complete the Cartesian derivation. Recall the discriminant, solving a quadratic and $1+\tan^2\theta=\sec^2\theta$. Use only the given launch-angle interval.'
+)
+
+TEACHING['projectiles',5]=dict(
+ stop=[choice('decision','At the same height on ascent and descent, compare speeds.', 'The speeds agree; vertical components have opposite signs.', 'The descending speed is greater because time is later.', 'The velocities are identical.', 'The horizontal component reverses sign.')],
+ yt=[[numeric('time','Time when directed 45 degrees below horizontal','2.8','s')],[numeric('direction','Direction in degrees (negative below horizontal)','-21.80140948635181','degree','1dp')]],
+ glossary=[('Instantaneous direction','The direction of the tangent, given by velocity at that event.'),('Chord gradient','The slope from launch to a point; generally different from its tangent.'),('Signed angle','An angle positive above and negative below the positive horizontal.'),('Normal impact','Impact with velocity perpendicular to the surface.'),('Direction condition','An equation for the ratio of the instantaneous velocity components.')],
+ revision=r'''## Use velocity at the event
+$$\frac{dy}{dx}=\frac{v_y}{v_x}=\frac{u_y-gt}{u_x}.$$
+For $y=Ax-Cx^2$, the tangent gradient is $A-2Cx$. The chord gradient $y/x$ is a different quantity.
+**Example.** For $y=x-x^2/30$ at $x=20$, $u_x=5\sqrt6$, gradient $-1/3$ and speed $5\sqrt{60}/3$. Direction is $18.4^\circ$ below horizontal.
+A surface of nonzero gradient $m$ has perpendicular velocity gradient $-1/m$. Check both its position and direction and stop at the first intersection.''',
+ revision_check=r'For $(u_x,u_y)=(10,20)$, normal impact on $y=x-15$ occurs at $t=3$, point $(30,15)$ and direction $45^\circ$ below horizontal.',
+ explorer='direction',extra_explorers=['perpendicular'],prerequisite='Recall the Cartesian trajectory, differentiation of a quadratic, perpendicular gradients and signed velocity components.',
+ mistake='The line from launch to the particle is not its direction of motion. Find the tangent or the instantaneous velocity before using a parallel or perpendicular condition.'
 )

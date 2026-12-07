@@ -2096,5 +2096,211 @@
       "examTip": "<p>When \\(u\\) and \\(\\theta\\) are both unknown, look for two independent conditions. Solving for \\(A=\\tan\\theta\\) and \\(C=\\frac{g}{2u_x^2}\\) is often simpler than simultaneous trigonometric equations.</p>"
     },
     "previousChecks": []
+  },
+  "fm_projectiles_direction": {
+    "updatedOn": "2026-12-07",
+    "description": "Velocity and direction of motion with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Find signed direction at a position, connect slope to velocity components, solve perpendicular/parallel conditions, and reconstruct a trajectory from position and tangent.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall the Cartesian trajectory, differentiation of a quadratic, perpendicular gradients and signed velocity components.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Since \\(\\frac{dx}{dt}=u_x\\) and \\(\\frac{dy}{dt}=u_y-gt\\), for \\(u_x>0\\)</p><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\tan\\beta.\\]</p><p>For \\(y=Ax-Cx^2\\), the tangent gradient at \\(x=d\\) is \\(A-2Cd\\). The gradient is not the gradient of the line from launch to the point, which is \\(\\frac{y}{x}\\).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/05-tangent.svg\" width=\"497\" height=\"237\" alt=\"The tangent direction differs from the line from launch to the particle.\"><figcaption>The tangent direction differs from the line from launch to the particle.</figcaption></figure><p>Use \\(v=\\sqrt{u_x^2+v_y^2}\\) and a signed direction angle. If the question asks for an acute angle below horizontal, report the positive magnitude and the words \"below the horizontal\". For an inclined line of gradient \\(m\\ne0\\), a velocity parallel to the line has gradient \\(m\\); a perpendicular velocity has gradient \\(-\\frac{1}{m}\\). More generally, perpendicular component pairs obey \\(v_{x1}v_{x2}+v_{y1}v_{y2}=0\\). This component relationship avoids dividing by zero; formal vector methods are not required.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l05-explorer",
+            "chapter": "projectiles",
+            "exploration": "direction"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l05-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Components \\((12,16)\\); when is the velocity directed \\(45^\\circ\\) below horizontal?</p>",
+            "fields": [
+              {
+                "key": "time",
+                "label": "Time when directed 45 degrees below horizontal",
+                "type": "number",
+                "expected": "2.8",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2.8",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>\\(2.8\\) s (before the same-level landing at 3.2 s).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l05-perpendicular",
+            "chapter": "projectiles",
+            "exploration": "perpendicular"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The line from launch to the particle is not its direction of motion. Find the tangent or the instantaneous velocity before using a parallel or perpendicular condition.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l05-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>At a fixed height on ascent and descent, are speeds equal?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "At the same height on ascent and descent, compare speeds.",
+                "type": "choice",
+                "expected": "3",
+                "options": {
+                  "0": "The descending speed is greater because time is later.",
+                  "1": "The velocities are identical.",
+                  "2": "The horizontal component reverses sign.",
+                  "3": "The speeds agree; vertical components have opposite signs."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>Yes in the model; \\(v_x\\) is the same and \\(v_y\\) changes sign but has equal magnitude. Directions differ.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A perpendicular-impact problem needs both the position equation (intersection) and the direction condition (normal to the surface).</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l05-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A trajectory is \\(y=0.8x-0.02x^2\\). Find the direction at \\(x=30\\) m.</p>",
+            "fields": [
+              {
+                "key": "direction",
+                "label": "Direction in degrees (negative below horizontal)",
+                "type": "number",
+                "expected": "-21.80140948635181",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-21.80140948635181",
+                  "precision": "1dp",
+                  "unit": "degree"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>\\(21.8^\\circ\\) below horizontal.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Instantaneous direction",
+        "definition": "<p>The direction of the tangent, given by velocity at that event.</p>"
+      },
+      {
+        "term": "Chord gradient",
+        "definition": "<p>The slope from launch to a point; generally different from its tangent.</p>"
+      },
+      {
+        "term": "Signed angle",
+        "definition": "<p>An angle positive above and negative below the positive horizontal.</p>"
+      },
+      {
+        "term": "Normal impact",
+        "definition": "<p>Impact with velocity perpendicular to the surface.</p>"
+      },
+      {
+        "term": "Direction condition",
+        "definition": "<p>An equation for the ratio of the instantaneous velocity components.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — direction at a point",
+        "question": "<p>A projectile has trajectory \\(y=x-\\frac{x^2}{30}\\). Find its speed and direction at \\(x=20\\) m.</p>",
+        "solution": [
+          "<p>\\(u_x=\\sqrt{150}=5\\sqrt{6}\\).</p>",
+          "<p>The gradient is \\(1-\\frac{2(20)}{30}=-\\frac{1}{3}\\), so \\(v_y=-\\frac{5\\sqrt{6}}{3}\\).</p>",
+          "<p>The speed is \\(\\sqrt{150(1+\\frac{1}{9})}=\\frac{5\\sqrt{60}}{3}=12.9\\,\\mathrm{m\\,s^{-1}}\\); the direction is \\(18.4^\\circ\\) below horizontal.</p>",
+          "<p>The point lies inside the flight since \\(0<20<30\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — position and direction determine launch",
+        "question": "<p>A projectile from the origin passes through \\((12,3)\\) with gradient \\(-\\frac{1}{2}\\). Find \\(u\\) and \\(\\theta\\).</p>",
+        "solution": [
+          "<p>For \\(y=Ax-Cx^2\\),</p>",
+          "<p>\\[12A-144C=3,\\qquad A-24C=-\\frac12.\\]</p>",
+          "<p>Divide the first equation by 12 and subtract the second: \\(12C=\\frac{3}{4}\\), so \\(C=\\frac{1}{16}\\) and \\(A=1\\). Thus \\(u_x=\\sqrt{80}=4\\sqrt{5}\\) and \\(u_y=4\\sqrt{5}\\). Therefore \\(u=4\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\theta=45^\\circ\\). The projectile is descending and above its launch level.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — perpendicular to an inclined line",
+        "question": "<p>An upward projectile has \\(u_x=10\\), \\(u_y=20\\). It hits a line with gradient \\(1\\) that passes through the point of impact. Find the time when its velocity is perpendicular to this line and the coordinates at that time.</p>",
+        "solution": [
+          "<p>Perpendicular gradient \\(=-1\\), so \\(\\frac{(20-10t)}{10}=-1\\); hence \\(t=3\\) s.</p>",
+          "<p>The position is \\((30,15)\\).</p>",
+          "<p>The corresponding line is \\(y=x-15\\). On its upward extension from the floor at \\(x=15\\), the first intersection is at \\(x=30\\), since solving \\(2x-\\frac{x^2}{20}=x-15\\) also gives the nonphysical root \\(x=-10\\).</p>",
+          "<p>The particle is in flight at the event.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Use velocity at the event</h2><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\frac{u_y-gt}{u_x}.\\] For \\(y=Ax-Cx^2\\), the tangent gradient is \\(A-2Cx\\). The chord gradient \\(\\frac{y}{x}\\) is a different quantity. <strong>Example.</strong> For \\(y=x-\\frac{x^2}{30}\\) at \\(x=20\\), \\(u_x=5\\sqrt{6}\\), gradient \\(-\\frac{1}{3}\\) and speed \\(\\frac{5\\sqrt{60}}{3}\\). Direction is \\(18.4^\\circ\\) below horizontal. A surface of nonzero gradient \\(m\\) has perpendicular velocity gradient \\(-\\frac{1}{m}\\). Check both its position and direction and stop at the first intersection.</p>",
+      "checks": "<p>For \\((u_x,u_y)=(10,20)\\), normal impact on \\(y=x-15\\) occurs at \\(t=3\\), point \\((30,15)\\) and direction \\(45^\\circ\\) below horizontal.</p>",
+      "examTip": "<p>A perpendicular-impact problem needs both the position equation (intersection) and the direction condition (normal to the surface).</p>"
+    },
+    "previousChecks": []
   }
 }
