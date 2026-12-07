@@ -31,3 +31,5 @@ Keep the preceding source/study editions and immutable versions available. Rehea
 - Stage 0: package contracts, repository architecture, source hashes and native identity baseline recorded; supplied mathematical checks passed. Available storage before work: C 40.52 GiB, D 92.23 GiB. No application copy created.
 
 - Projectiles lesson 1: complete owner components/downward-launch examples, a third physical-event example, both Your turn checks, independent Stop and Think, SVG and A4 integrated; 30 added questions. Ten focused native tests, TypeScript and focused ESLint pass. Safe exact/rounded physical descriptors are opt-in; historical questions retain their checker. Desktop/mobile app journeys remain a final release gate, not claimed from source rendering.
+
+- Projectiles lesson 2: equal/unequal-level derivations, both height crossings, downward release and source examples verified independently; both Your turn checks, A4 and height-crossing explorer integrated. Eleven focused tests and focused ESLint pass. Added 32 questions (62 new so far; 113 including the retained bank). An apex rounding edge case was corrected before proceeding.

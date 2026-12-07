@@ -1655,5 +1655,239 @@
         "href": "/courses/maths4u-9231-mechanics/topics/fm_projectiles_trajectories"
       }
     ]
+  },
+  "fm_projectiles_flight_events": {
+    "updatedOn": "2026-12-07",
+    "description": "Time of flight, range and maximum height with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Derive the standard results, distinguish equal-level and unequal-level flights, use vertical equations to find impact times, and interpret multiple roots.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>First complete components and the distinction between launch displacement and height above ground. Recall quadratic roots and the sign of a downward-opening quadratic.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For an upward launch (\\(u_y>0\\)), maximum height occurs at \\(v_y=0\\). Hence \\(t_{\\max}=\\frac{u_y}{g}\\). Substituting into \\(y=u_yt-\\frac{gt^2}{2}\\) gives the greatest rise above launch:</p><p>\\[y_{\\max}=\\frac{u_y^2}{2g}=\\frac{u^2\\sin^2\\theta}{2g}.\\]</p><p>For return to the launch level, \\(0=t(u_y-\\frac{gt}{2})\\), so discard the launch root \\(t=0\\) to obtain \\(T=\\frac{2u_y}{g}\\). Multiplying by \\(u_x\\) gives</p><p>\\[R=\\frac{2u_xu_y}{g}=\\frac{u^2\\sin2\\theta}{g}.\\]</p><p>At fixed \\(u\\), the largest range on the same horizontal level is \\(\\frac{u^2}{g}\\) at \\(\\theta=45^\\circ\\). Complementary angles have equal ranges but different times and heights (except at \\(45^\\circ\\)). These results are derived, not a substitute for setting up equations in unequal-height questions.</p><p>For a launch \\(h>0\\) above the floor, solve</p><p>\\[0=h+u_yt-\\frac12gt^2,\\qquad T=\\frac{u_y+\\sqrt{u_y^2+2gh}}{g}.\\]</p><p>Then range is \\(u_xT\\). The other root is negative and lies before launch. If \\(u_y\\le0\\), the greatest height during the flight is the launch height, not a vertex in the mathematical extension of the trajectory. At an impact a vertical distance \\(h\\) below launch, the impact speed obeys \\(v^2=u^2+2gh\\) (from the vertical velocity equation and constant horizontal component, or conservation of energy).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/02-launches.svg\" width=\"526\" height=\"389\" alt=\"Compare launches from the same and different levels.\"><figcaption>Compare launches from the same and different levels.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l02-explorer",
+            "chapter": "projectiles",
+            "exploration": "heights"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l02-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>From ground, components are \\((18,10)\\). Find flight time, range and maximum height.</p>",
+            "fields": [
+              {
+                "key": "time",
+                "label": "Time of flight",
+                "type": "number",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              },
+              {
+                "key": "range",
+                "label": "Horizontal range",
+                "type": "number",
+                "expected": "36",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "36",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              },
+              {
+                "key": "height",
+                "label": "Greatest height",
+                "type": "number",
+                "expected": "5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "5",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>2 s, 36 m, 5 m.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>If an object reaches a height twice, choose the earlier or later root according to the wording, and check the sign of \\(v_y\\). Use ground height rather than launch displacement when asked.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l02-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Is time to maximum height always half the total flight time?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "When is the apex halfway through the flight?",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "For an upward launch returning to the launch level.",
+                  "1": "For every projectile.",
+                  "2": "Whenever horizontal velocity is constant.",
+                  "3": "For a downward launch from any height."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>Only when the projectile returns to its launch level, in the ordinary upward case.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use \\(v_y=0\\) for highest point, the vertical displacement equation for a height, and the horizontal equation for range. Avoid premature rounding.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l02-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A horizontal launch at 9 m/s from height 20 m. Find impact speed and range.</p>",
+            "fields": [
+              {
+                "key": "speed",
+                "label": "Impact speed",
+                "type": "number",
+                "expected": "sqrt(481)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(481)",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              },
+              {
+                "key": "range",
+                "label": "Horizontal range",
+                "type": "number",
+                "expected": "18",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "18",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>\\(\\sqrt{481}=21.9\\,\\mathrm{m\\,s^{-1}}\\); 18 m.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Flight time",
+        "definition": "<p>Elapsed time to the specified first impact.</p>"
+      },
+      {
+        "term": "Range",
+        "definition": "<p>Horizontal displacement to the specified landing point.</p>"
+      },
+      {
+        "term": "Greatest height",
+        "definition": "<p>Highest permitted point during the physical flight.</p>"
+      },
+      {
+        "term": "Apex",
+        "definition": "<p>An airborne point where vertical velocity is zero.</p>"
+      },
+      {
+        "term": "Height crossing",
+        "definition": "<p>A time when the projectile reaches the stated height; it may occur twice.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — two crossings of one height",
+        "question": "<p>A ball starts on level ground with components \\((14,15)\\) in \\(\\mathrm{m\\,s^{-1}}\\). Find the time interval during which it is at least 10 m above ground, and its greatest height.</p>",
+        "solution": [
+          "<p>Solve \\(15t-5t^2=10\\): \\(t^2-3t+2=0\\), so \\(t=1,2\\).</p>",
+          "<p>The height parabola opens downwards, so the interval is \\(1\\le t\\le2\\), lasting 1 s.</p>",
+          "<p>The maximum height is \\(\\frac{15^2}{20}=11.25\\) m. Both times are inside the flight \\(0\\le t\\le3\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — launch below the horizontal",
+        "question": "<p>A particle is launched from a platform 12 m high with components \\((10,-2)\\). Find the time to reach the floor, horizontal distance and impact speed.</p>",
+        "solution": [
+          "<p>\\(12-2t-5t^2=0\\), or \\(5t^2+2t-12=0\\).</p>",
+          "<p>The positive root is \\(T=\\frac{(-1+\\sqrt{61})}{5}=1.36\\) s; the negative root is not physical.</p>",
+          "<p>The range is \\(10T=13.6\\) m.</p>",
+          "<p>At impact, \\(v_y=-2-10T=-2\\sqrt{61}\\), so speed is \\(\\sqrt{100+244}=\\sqrt{344}=18.5\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — check the physical event",
+        "question": "<p>An upward launch from level ground has components \\((12,16)\\) m/s. Derive its flight time, range and greatest height.</p>",
+        "solution": [
+          "<p>\\(0=t(16-5t)\\) gives \\(T=\\frac{16}{5}=3.2\\) s after discarding launch time.</p>",
+          "<p>\\(R=12(\\frac{16}{5})=38.4\\) m. Set \\(v_y=16-10t=0\\) at \\(t=1.6\\) s; the height is \\(\\frac{16^2}{20}=12.8\\) m. The apex is halfway through this equal-level flight.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Choose the event first</h2><p>For \\(u_y>0\\), the rise above launch is \\(\\frac{u_y^2}{2g}\\) at time \\(\\frac{u_y}{g}\\). Only for return to launch level: \\[T=\\frac{2u_y}{g},\\qquad R=\\frac{u^2\\sin2\\theta}{g}.\\] For launch height \\(h\\) above the floor, use \\[T=\\frac{u_y+\\sqrt{u_y^2+2gh}}{g},\\quad R=u_xT.\\] <strong>Example.</strong> From \\(h=12\\), \\((u_x,u_y)=(10,-2)\\): \\(T=\\frac{(\\sqrt{61}-1)}{5}\\approx1.36\\) s, \\(R\\approx13.6\\) m and impact speed \\(\\sqrt{344}\\approx18.5\\) m/s. A downward release has maximum height \\(h\\); discard times before launch or after first impact.</p>",
+      "checks": "<p>From ground with components \\((18,10)\\): \\(T=2\\) s, \\(R=36\\) m and greatest height \\(5\\) m.</p>",
+      "examTip": "<p>Use \\(v_y=0\\) for highest point, the vertical displacement equation for a height, and the horizontal equation for range. Avoid premature rounding.</p>"
+    },
+    "previousChecks": []
   }
 }

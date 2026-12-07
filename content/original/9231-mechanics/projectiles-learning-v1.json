@@ -41,6 +41,41 @@
       ]
     },
     {
+      "key": "flight_events",
+      "id": "fm_projectiles_flight_events",
+      "title": "Time of flight, range and maximum height",
+      "summary": "Derive the standard results, distinguish equal-level and unequal-level flights, use vertical equations to find impact times, and interpret multiple roots.",
+      "objective": "Derive the standard results, distinguish equal-level and unequal-level flights, use vertical equations to find impact times, and interpret multiple roots.",
+      "before": "<p>First complete components and the distinction between launch displacement and height above ground. Recall quadratic roots and the sign of a downward-opening quadratic.</p>",
+      "ideas": "<p>For an upward launch (\\(u_y>0\\)), maximum height occurs at \\(v_y=0\\). Hence \\(t_{\\max}=\\frac{u_y}{g}\\). Substituting into \\(y=u_yt-\\frac{gt^2}{2}\\) gives the greatest rise above launch:</p><p>\\[y_{\\max}=\\frac{u_y^2}{2g}=\\frac{u^2\\sin^2\\theta}{2g}.\\]</p><p>For return to the launch level, \\(0=t(u_y-\\frac{gt}{2})\\), so discard the launch root \\(t=0\\) to obtain \\(T=\\frac{2u_y}{g}\\). Multiplying by \\(u_x\\) gives</p><p>\\[R=\\frac{2u_xu_y}{g}=\\frac{u^2\\sin2\\theta}{g}.\\]</p><p>At fixed \\(u\\), the largest range on the same horizontal level is \\(\\frac{u^2}{g}\\) at \\(\\theta=45^\\circ\\). Complementary angles have equal ranges but different times and heights (except at \\(45^\\circ\\)). These results are derived, not a substitute for setting up equations in unequal-height questions.</p><p>For a launch \\(h>0\\) above the floor, solve</p><p>\\[0=h+u_yt-\\frac12gt^2,\\qquad T=\\frac{u_y+\\sqrt{u_y^2+2gh}}{g}.\\]</p><p>Then range is \\(u_xT\\). The other root is negative and lies before launch. If \\(u_y\\le0\\), the greatest height during the flight is the launch height, not a vertex in the mathematical extension of the trajectory. At an impact a vertical distance \\(h\\) below launch, the impact speed obeys \\(v^2=u^2+2gh\\) (from the vertical velocity equation and constant horizontal component, or conservation of energy).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/02-launches.svg\" width=\"526\" height=\"389\" alt=\"Compare launches from the same and different levels.\"><figcaption>Compare launches from the same and different levels.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "If an object reaches a height twice, choose the earlier or later root according to the wording, and check the sign of $v_y$. Use ground height rather than launch displacement when asked.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — two crossings of one height",
+          "question": "<p>A ball starts on level ground with components \\((14,15)\\) in \\(\\mathrm{m\\,s^{-1}}\\). Find the time interval during which it is at least 10 m above ground, and its greatest height.</p>",
+          "solution": "<p>Solve \\(15t-5t^2=10\\): \\(t^2-3t+2=0\\), so \\(t=1,2\\).</p><p>The height parabola opens downwards, so the interval is \\(1\\le t\\le2\\), lasting 1 s.</p><p>The maximum height is \\(\\frac{15^2}{20}=11.25\\) m. Both times are inside the flight \\(0\\le t\\le3\\).</p>",
+          "verification": "fm-projectiles-v1-l02-example-1"
+        },
+        {
+          "title": "Worked example 2 — launch below the horizontal",
+          "question": "<p>A particle is launched from a platform 12 m high with components \\((10,-2)\\). Find the time to reach the floor, horizontal distance and impact speed.</p>",
+          "solution": "<p>\\(12-2t-5t^2=0\\), or \\(5t^2+2t-12=0\\).</p><p>The positive root is \\(T=\\frac{(-1+\\sqrt{61})}{5}=1.36\\) s; the negative root is not physical.</p><p>The range is \\(10T=13.6\\) m.</p><p>At impact, \\(v_y=-2-10T=-2\\sqrt{61}\\), so speed is \\(\\sqrt{100+244}=\\sqrt{344}=18.5\\,\\mathrm{m\\,s^{-1}}\\).</p>",
+          "verification": "fm-projectiles-v1-l02-example-2"
+        },
+        {
+          "title": "Worked example 3 — check the physical event",
+          "question": "<p>An upward launch from level ground has components \\((12,16)\\) m/s. Derive its flight time, range and greatest height.</p>",
+          "solution": "<p>\\(0=t(16-5t)\\) gives \\(T=\\frac{16}{5}=3.2\\) s after discarding launch time.</p><p>\\(R=12(\\frac{16}{5})=38.4\\) m. Set \\(v_y=16-10t=0\\) at \\(t=1.6\\) s; the height is \\(\\frac{16^2}{20}=12.8\\) m. The apex is halfway through this equal-level flight.</p>",
+          "verification": "fm-projectiles-v1-l02-example-3"
+        }
+      ]
+    },
+    {
       "key": "trajectories",
       "id": "fm_projectiles_trajectories",
       "title": "Cartesian trajectories, targets and obstacles",
@@ -1517,6 +1552,1518 @@
         }
       ],
       "verification": "prj9231-written-006"
+    },
+    {
+      "id": "prj9231-mc-010",
+      "family_uid": "fm-projectiles-l2-mc-conceptual-reasoning",
+      "lesson": "flight_events",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>When is the formula \\(R=\\frac{u^2\\sin2\\theta}{g}\\) valid as the landing range?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>An upward projectile lands on the launch level</p>",
+      "solution_html": "<p>The nonzero time root \\(\\frac{2u_y}{g}\\) assumes zero net vertical displacement.</p><p>An upward projectile lands on the launch level</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Only when the angle is 45°",
+            "1": "Whenever the ground is horizontal, regardless of launch height",
+            "2": "An upward projectile lands on the launch level",
+            "3": "Every downward projection"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: An upward projectile lands on the launch level</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-010"
+    },
+    {
+      "id": "prj9231-mc-011",
+      "family_uid": "fm-projectiles-l2-mc-conceptual-reasoning",
+      "lesson": "flight_events",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>An upward projectile reaches a positive height twice before landing. Which statement is correct?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>Speeds are equal, vertical components have opposite signs</p>",
+      "solution_html": "<p>At equal heights, vertical speed magnitudes match and horizontal velocity is constant.</p><p>Speeds are equal, vertical components have opposite signs</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Velocity vectors are identical",
+            "1": "The second speed is always greater",
+            "2": "Speeds are equal, vertical components have opposite signs",
+            "3": "Horizontal velocity reverses"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Speeds are equal, vertical components have opposite signs</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-011"
+    },
+    {
+      "id": "prj9231-mc-012",
+      "family_uid": "fm-projectiles-l2-mc-level-ground-results",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(26\\) m/s, respectively. Find the greatest height above the ground.</p>",
+      "hint_html": "<p>Use \\(v_y=0\\) at maximum height.</p>",
+      "answer_html": "<p>33.8 m</p>",
+      "solution_html": "<p>\\(v_y=0\\) at \\(t=2.6\\). \\(H=\\frac{26^2}{20}=33.8\\) m.</p><p>33.8 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "26 m",
+            "1": "67.6 m",
+            "2": "16.9 m",
+            "3": "33.8 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 33.8 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-012"
+    },
+    {
+      "id": "prj9231-mc-013",
+      "family_uid": "fm-projectiles-l2-mc-raised-upward-flight",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point 16 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(14\\) and \\(11\\) m/s, respectively. Find the time to hit the ground.</p>",
+      "hint_html": "<p>Use ground height zero, not vertical displacement zero.</p>",
+      "answer_html": "<p>3.2 s</p>",
+      "solution_html": "<p>\\(0=16+11t-5t^2\\), so \\(T=\\frac{(11+\\sqrt{11^2+20(16)})}{10}=3.2\\) s; the other root is negative.</p><p>3.2 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "1.1 s",
+            "1": "1.79 s",
+            "2": "2.2 s",
+            "3": "3.2 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.2 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-013"
+    },
+    {
+      "id": "prj9231-mc-014",
+      "family_uid": "fm-projectiles-l2-mc-horizontal-projection",
+      "lesson": "flight_events",
+      "title": "Horizontal projection",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected horizontally at 8 m/s from a ledge 12 m above the floor. Find the horizontal distance travelled.</p>",
+      "hint_html": "<p>Use the falling time in the horizontal equation.</p>",
+      "answer_html": "<p>12.4 m</p>",
+      "solution_html": "<p>\\(R=8\\sqrt{\\frac{12}{5}}=12.4\\) m.</p><p>12.4 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "6.2 m",
+            "1": "19.2 m",
+            "2": "12.4 m",
+            "3": "8 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 12.4 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-014"
+    },
+    {
+      "id": "prj9231-mc-015",
+      "family_uid": "fm-projectiles-l2-mc-raised-downward-flight",
+      "lesson": "flight_events",
+      "title": "Raised downward flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point 12 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(9\\) and \\(-8\\) m/s, respectively. Find the greatest height above the ground during flight, including launch.</p>",
+      "hint_html": "<p>Check whether an apex occurs after launch.</p>",
+      "answer_html": "<p>12 m</p>",
+      "solution_html": "<p>Initial vertical velocity is downward and acceleration is downward. The height decreases throughout, so the maximum is the launch height.</p><p>12 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "3.2 m",
+            "1": "15.2 m",
+            "2": "0 m",
+            "3": "12 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 12 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-015"
+    },
+    {
+      "id": "prj9231-mc-016",
+      "family_uid": "fm-projectiles-l2-mc-two-height-crossings",
+      "lesson": "flight_events",
+      "title": "Two height crossings",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(12\\) and \\(14\\) m/s, respectively. Find the duration for which height is at least 9 m.</p>",
+      "hint_html": "<p>Use the interval between the two roots.</p>",
+      "answer_html": "<p>0.8 s</p>",
+      "solution_html": "<p>Height is at least the given value for \\(1\\le t\\le 1.8\\), so duration \\(=0.8\\) s.</p><p>0.8 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "1 s",
+            "1": "2.8 s",
+            "2": "0.8 s",
+            "3": "1.8 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.8 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-016"
+    },
+    {
+      "id": "prj9231-mc-017",
+      "family_uid": "fm-projectiles-l2-mc-complementary-angles",
+      "lesson": "flight_events",
+      "title": "Complementary angles",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from level ground with initial speed 25 m/s at 39° above horizontal. Find its horizontal range.</p>",
+      "hint_html": "<p>Use the same-level range result.</p>",
+      "answer_html": "<p>61.1 m</p>",
+      "solution_html": "<p>\\(R=\\frac{25^2\\sin(78^\\circ)}{10}=61.1\\) m.</p><p>61.1 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "62.5 m",
+            "1": "39.3 m",
+            "2": "61.1 m",
+            "3": "30.6 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 61.1 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-017"
+    },
+    {
+      "id": "prj9231-mc-018",
+      "family_uid": "fm-projectiles-l2-mc-level-ground-results",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(14\\) m/s, respectively. Find the greatest height above the ground.</p>",
+      "hint_html": "<p>Use \\(v_y=0\\) at maximum height.</p>",
+      "answer_html": "<p>9.8 m</p>",
+      "solution_html": "<p>\\(v_y=0\\) at \\(t=1.4\\). \\(H=\\frac{14^2}{20}=9.8\\) m.</p><p>9.8 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "14 m",
+            "1": "4.9 m",
+            "2": "9.8 m",
+            "3": "19.6 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 9.8 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-018"
+    },
+    {
+      "id": "prj9231-short-016",
+      "family_uid": "fm-projectiles-l2-short-level-ground-results",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(10\\) and \\(11\\) m/s, respectively. Find the total time of flight.</p>",
+      "hint_html": "<p>Reject the launch root.</p>",
+      "answer_html": "<p>2.2 s</p>",
+      "solution_html": "<p>\\(0=11t-5t^2\\) gives \\(t=0\\) or \\(t=2.2\\) s.</p><p>2.2 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.2",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.2 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-016"
+    },
+    {
+      "id": "prj9231-short-017",
+      "family_uid": "fm-projectiles-l2-short-raised-upward-flight",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point 13 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(11\\) and \\(18\\) m/s, respectively. Find the time to hit the ground.</p>",
+      "hint_html": "<p>Use ground height zero, not vertical displacement zero.</p>",
+      "answer_html": "<p>4.22 s</p>",
+      "solution_html": "<p>\\(0=13+18t-5t^2\\), so \\(T=\\frac{(18+\\sqrt{18^2+20(13)})}{10}=4.22\\) s; the other root is negative.</p><p>4.22 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.216609194718915",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.216609194718915",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.22 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-017"
+    },
+    {
+      "id": "prj9231-short-018",
+      "family_uid": "fm-projectiles-l2-short-horizontal-projection",
+      "lesson": "flight_events",
+      "title": "Horizontal projection",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected horizontally at 23 m/s from a ledge 29 m above the floor. Find the time to reach the floor.</p>",
+      "hint_html": "<p>Vertical initial velocity is zero.</p>",
+      "answer_html": "<p>2.41 s</p>",
+      "solution_html": "<p>\\(h=5t^2\\), giving \\(T=\\sqrt{\\frac{29}{5}}=2.41\\) s.</p><p>2.41 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.4083189157584592",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.4083189157584592",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.41 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-018"
+    },
+    {
+      "id": "prj9231-short-019",
+      "family_uid": "fm-projectiles-l2-short-raised-downward-flight",
+      "lesson": "flight_events",
+      "title": "Raised downward flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point 21 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(10\\) and \\(-12\\) m/s, respectively. Find the positive impact time.</p>",
+      "hint_html": "<p>Use negative initial vertical component and negative acceleration.</p>",
+      "answer_html": "<p>1.17 s</p>",
+      "solution_html": "<p>\\(0=21-12t-5t^2\\); \\(T=\\frac{(-12+\\sqrt{-12^2+20(21)})}{10}=1.17\\) s.</p><p>1.17 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.1748684174075834",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.1748684174075834",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.17 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-019"
+    },
+    {
+      "id": "prj9231-short-020",
+      "family_uid": "fm-projectiles-l2-short-two-height-crossings",
+      "lesson": "flight_events",
+      "title": "Two height crossings",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(21\\) and \\(13\\) m/s, respectively. Find the two times when the height is 6 m.</p>",
+      "hint_html": "<p>Solve the height equation and retain both physical roots.</p>",
+      "answer_html": "<p>first time = 0.6 s; second time = 2 s</p>",
+      "solution_html": "<p>\\(5t^2-13t+6=0=5(t-0.6)(t-2)\\). Both roots are positive and before landing.</p><p>first time = 0.6 s; second time = 2 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "(0.6,2.0)",
+          "mechanics": {
+            "kind": "set",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "0.6",
+                "precision": "3sf",
+                "unit": "s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "2.0",
+                "precision": "3sf",
+                "unit": "s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: first time = 0.6 s; second time = 2 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-020"
+    },
+    {
+      "id": "prj9231-short-021",
+      "family_uid": "fm-projectiles-l2-short-complementary-angles",
+      "lesson": "flight_events",
+      "title": "Complementary angles",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected from level ground with initial speed 22 m/s at 36° above horizontal. Find its horizontal range.</p>",
+      "hint_html": "<p>Use the same-level range result.</p>",
+      "answer_html": "<p>46 m</p>",
+      "solution_html": "<p>\\(R=\\frac{22^2\\sin(72^\\circ)}{10}=46\\) m.</p><p>46 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "46.03113538868543",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "46.03113538868543",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 46 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-021"
+    },
+    {
+      "id": "prj9231-short-022",
+      "family_uid": "fm-projectiles-l2-short-level-ground-results",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(21\\) and \\(20\\) m/s, respectively. Find the horizontal range.</p>",
+      "hint_html": "<p>Multiply horizontal velocity by total flight time.</p>",
+      "answer_html": "<p>84 m</p>",
+      "solution_html": "<p>\\(R=21\\times 4=84\\) m.</p><p>84 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "84.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "84.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 84 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-022"
+    },
+    {
+      "id": "prj9231-short-023",
+      "family_uid": "fm-projectiles-l2-short-raised-upward-flight",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point 6 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(7\\) m/s, respectively. Find the horizontal distance to impact.</p>",
+      "hint_html": "<p>Find the positive ground-impact time, then use \\(x=u_xt\\).</p>",
+      "answer_html": "<p>38 m</p>",
+      "solution_html": "<p>\\(T=\\frac{(7+\\sqrt{7^2+20(6)})}{10}\\) is the positive ground-impact time. \\(R=19T=38\\) m.</p><p>38 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "38.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "38.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 38 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-023"
+    },
+    {
+      "id": "prj9231-short-024",
+      "family_uid": "fm-projectiles-l2-short-horizontal-projection",
+      "lesson": "flight_events",
+      "title": "Horizontal projection",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected horizontally at 14 m/s from a ledge 13 m above the floor. Find the horizontal distance travelled.</p>",
+      "hint_html": "<p>Use the falling time in the horizontal equation.</p>",
+      "answer_html": "<p>22.6 m</p>",
+      "solution_html": "<p>\\(R=14\\sqrt{\\frac{13}{5}}=22.6\\) m.</p><p>22.6 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "22.57432169523594",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "22.57432169523594",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 22.6 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-024"
+    },
+    {
+      "id": "prj9231-short-025",
+      "family_uid": "fm-projectiles-l2-short-raised-downward-flight",
+      "lesson": "flight_events",
+      "title": "Raised downward flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point 11 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(22\\) and \\(-6\\) m/s, respectively. Find horizontal distance travelled.</p>",
+      "hint_html": "<p>Use the physical root in the horizontal equation.</p>",
+      "answer_html": "<p>22 m</p>",
+      "solution_html": "<p>\\(x=22T=22\\) m.</p><p>22 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "22.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "22.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 22 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-025"
+    },
+    {
+      "id": "prj9231-short-026",
+      "family_uid": "fm-projectiles-l2-short-two-height-crossings",
+      "lesson": "flight_events",
+      "title": "Two height crossings",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(10\\) and \\(14\\) m/s, respectively. Find the duration for which height is at least 9 m.</p>",
+      "hint_html": "<p>Use the interval between the two roots.</p>",
+      "answer_html": "<p>0.8 s</p>",
+      "solution_html": "<p>Height is at least the given value for \\(1\\le t\\le 1.8\\), so duration \\(=0.8\\) s.</p><p>0.8 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "0.8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "0.8",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.8 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-026"
+    },
+    {
+      "id": "prj9231-short-027",
+      "family_uid": "fm-projectiles-l2-short-complementary-angles",
+      "lesson": "flight_events",
+      "title": "Complementary angles",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected from level ground with initial speed 16 m/s at 28° above horizontal. Find the other upward launch angle giving the same range at the same speed.</p>",
+      "hint_html": "<p>Solve the trigonometric equation for both possible angles.</p>",
+      "answer_html": "<p>62.0°</p>",
+      "solution_html": "<p>\\(\\sin2\\theta=\\sin 56^\\circ\\). The distinct root is \\(2\\theta=180^\\circ-56^\\circ\\), so \\(\\theta=62^\\circ\\).</p><p>62.0°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "62.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "62.0",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 62.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-027"
+    },
+    {
+      "id": "prj9231-short-028",
+      "family_uid": "fm-projectiles-l2-short-level-ground-results",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(23\\) and \\(28\\) m/s, respectively. Find the greatest height above the ground.</p>",
+      "hint_html": "<p>Use \\(v_y=0\\) at maximum height.</p>",
+      "answer_html": "<p>39.2 m</p>",
+      "solution_html": "<p>\\(v_y=0\\) at \\(t=2.8\\). \\(H=\\frac{28^2}{20}=39.2\\) m.</p><p>39.2 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "39.2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "39.2",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 39.2 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-028"
+    },
+    {
+      "id": "prj9231-short-029",
+      "family_uid": "fm-projectiles-l2-short-raised-upward-flight",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point 21 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(18\\) and \\(12\\) m/s, respectively. Find the impact speed.</p>",
+      "hint_html": "<p>Use the speed-height relation or both impact components.</p>",
+      "answer_html": "<p>29.8 m/s</p>",
+      "solution_html": "<p>\\(v^2=18^2+12^2+20(21)\\), so \\(v=29.8\\) m/s.</p><p>29.8 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "29.79932885150268",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "29.79932885150268",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 29.8 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-029"
+    },
+    {
+      "id": "prj9231-short-030",
+      "family_uid": "fm-projectiles-l2-short-horizontal-projection",
+      "lesson": "flight_events",
+      "title": "Horizontal projection",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected horizontally at 14 m/s from a ledge 4 m above the floor. Find the angle below horizontal at impact.</p>",
+      "hint_html": "<p>Use the impact velocity triangle.</p>",
+      "answer_html": "<p>32.6°</p>",
+      "solution_html": "<p>\\(v_y=-10T\\); the downward angle is \\(\\tan^{-1}(\\frac{10T}{14})=32.6^\\circ\\).</p><p>32.6°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "32.57355569919686",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "32.57355569919686",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 32.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-030"
+    },
+    {
+      "id": "prj9231-written-007",
+      "family_uid": "prj9231-written-007",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(9\\) and \\(21\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the total time of flight.</p> <span>[2]</span></li><li><p>Find the horizontal range.</p> <span>[2]</span></li><li><p>Find the greatest height above the ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>4.2 s</p><p><strong>(b)</strong></p><p>37.8 m</p><p><strong>(c)</strong></p><p>22.1 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=21t-5t^2\\) gives \\(t=0\\) or \\(t=4.2\\) s.</p><p>4.2 s</p><h3>Part (b)</h3><p>\\(R=9\\times 4.2=37.8\\) m.</p><p>37.8 m</p><h3>Part (c)</h3><p>\\(v_y=0\\) at \\(t=2.1\\). \\(H=\\frac{21^2}{20}=22.1\\) m.</p><p>22.1 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Reject the launch root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 4.2 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply horizontal velocity by total flight time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 37.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v_y=0\\) at maximum height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 22.1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-007"
+    },
+    {
+      "id": "prj9231-written-008",
+      "family_uid": "prj9231-written-008",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point 20 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(16\\) and \\(14\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the time to hit the ground.</p> <span>[3]</span></li><li><p>Find the horizontal distance to impact.</p> <span>[2]</span></li><li><p>Find the impact speed.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>3.84 s</p><p><strong>(b)</strong></p><p>61.5 m</p><p><strong>(c)</strong></p><p>29.2 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=20+14t-5t^2\\), so \\(T=\\frac{(14+\\sqrt{14^2+20(20)})}{10}=3.84\\) s; the other root is negative.</p><p>3.84 s</p><h3>Part (b)</h3><p>\\(T=\\frac{(14+\\sqrt{14^2+20(20)})}{10}\\) is the positive ground-impact time. \\(R=16T=61.5\\) m.</p><p>61.5 m</p><h3>Part (c)</h3><p>\\(v^2=16^2+14^2+20(20)\\), so \\(v=29.2\\) m/s.</p><p>29.2 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use ground height zero, not vertical displacement zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.84 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the positive ground-impact time, then use \\(x=u_xt\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 61.5 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the speed-height relation or both impact components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 29.2 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-008"
+    },
+    {
+      "id": "prj9231-written-009",
+      "family_uid": "prj9231-written-009",
+      "lesson": "flight_events",
+      "title": "Horizontal projection",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected horizontally at 8 m/s from a ledge 30 m above the floor.</p><ol class=\"exam-parts\"><li><p>Find the time to reach the floor.</p> <span>[2]</span></li><li><p>Find the horizontal distance travelled.</p> <span>[2]</span></li><li><p>Find the angle below horizontal at impact.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.45 s</p><p><strong>(b)</strong></p><p>19.6 m</p><p><strong>(c)</strong></p><p>71.9°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(h=5t^2\\), giving \\(T=\\sqrt{\\frac{30}{5}}=2.45\\) s.</p><p>2.45 s</p><h3>Part (b)</h3><p>\\(R=8\\sqrt{\\frac{30}{5}}=19.6\\) m.</p><p>19.6 m</p><h3>Part (c)</h3><p>\\(v_y=-10T\\); the downward angle is \\(\\tan^{-1}(\\frac{10T}{8})=71.9^\\circ\\).</p><p>71.9°</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Vertical initial velocity is zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.45 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the falling time in the horizontal equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19.6 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the impact velocity triangle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 71.9°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-009"
+    },
+    {
+      "id": "prj9231-written-010",
+      "family_uid": "prj9231-written-010",
+      "lesson": "flight_events",
+      "title": "Raised downward flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point 20 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(20\\) and \\(-9\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the positive impact time.</p> <span>[3]</span></li><li><p>Find horizontal distance travelled.</p> <span>[2]</span></li><li><p>Find the greatest height above the ground during flight, including launch.</p> <span>[1]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>1.29 s</p><p><strong>(b)</strong></p><p>25.9 m</p><p><strong>(c)</strong></p><p>20 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=20-9t-5t^2\\); \\(T=\\frac{(-9+\\sqrt{-9^2+20(20)})}{10}=1.29\\) s.</p><p>1.29 s</p><h3>Part (b)</h3><p>\\(x=20T=25.9\\) m.</p><p>25.9 m</p><h3>Part (c)</h3><p>Initial vertical velocity is downward and acceleration is downward. The height decreases throughout, so the maximum is the launch height.</p><p>20 m</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use negative initial vertical component and negative acceleration.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.29 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the physical root in the horizontal equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 25.9 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Check whether an apex occurs after launch.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-010"
+    },
+    {
+      "id": "prj9231-written-011",
+      "family_uid": "prj9231-written-011",
+      "lesson": "flight_events",
+      "title": "Two height crossings",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(15\\) and \\(8\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the two times when the height is 2.4 m.</p> <span>[3]</span></li><li><p>Find the duration for which height is at least 2.4 m.</p> <span>[2]</span></li><li><p>Find the horizontal distance between the two crossings of height 2.4 m.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>first time = 0.4 s; second time = 1.2 s</p><p><strong>(b)</strong></p><p>0.8 s</p><p><strong>(c)</strong></p><p>12 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(5t^2-8t+2.4=0=5(t-0.4)(t-1.2)\\). Both roots are positive and before landing.</p><p>first time = 0.4 s; second time = 1.2 s</p><h3>Part (b)</h3><p>Height is at least the given value for \\(0.4\\le t\\le 1.2\\), so duration \\(=0.8\\) s.</p><p>0.8 s</p><h3>Part (c)</h3><p>\\(\\Delta x=15(1.2-0.4)=12\\) m.</p><p>12 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the height equation and retain both physical roots.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain first time = 0.4 s; second time = 1.2 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the interval between the two roots.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.8 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply horizontal velocity by the time difference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 12 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-011"
+    },
+    {
+      "id": "prj9231-written-012",
+      "family_uid": "prj9231-written-012",
+      "lesson": "flight_events",
+      "title": "Complementary angles",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected from level ground with initial speed 35 m/s at 40° above horizontal.</p><ol class=\"exam-parts\"><li><p>Find its horizontal range.</p> <span>[2]</span></li><li><p>Find the other upward launch angle giving the same range at the same speed.</p> <span>[3]</span></li><li><p>Find the ratio of the greatest height of the steeper trajectory to that of the shallower trajectory.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>121 m</p><p><strong>(b)</strong></p><p>50.0°</p><p><strong>(c)</strong></p><p>1.42</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=\\frac{35^2\\sin(80^\\circ)}{10}=121\\) m.</p><p>121 m</p><h3>Part (b)</h3><p>\\(\\sin2\\theta=\\sin 80^\\circ\\). The distinct root is \\(2\\theta=180^\\circ-80^\\circ\\), so \\(\\theta=50^\\circ\\).</p><p>50.0°</p><h3>Part (c)</h3><p>\\(\\frac{H_2}{H_1}=\\frac{\\sin^2(50^\\circ)}{\\sin^2}(40^\\circ)=1.42\\).</p><p>1.42</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the same-level range result.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 121 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the trigonometric equation for both possible angles.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 50.0°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use maximum-height formula with each angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.42; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-012"
+    },
+    {
+      "id": "prj9231-written-013",
+      "family_uid": "prj9231-written-013",
+      "lesson": "flight_events",
+      "title": "Level ground results",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(15\\) and \\(19\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the total time of flight.</p> <span>[2]</span></li><li><p>Find the horizontal range.</p> <span>[2]</span></li><li><p>Find the greatest height above the ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>3.8 s</p><p><strong>(b)</strong></p><p>57 m</p><p><strong>(c)</strong></p><p>18.1 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=19t-5t^2\\) gives \\(t=0\\) or \\(t=3.8\\) s.</p><p>3.8 s</p><h3>Part (b)</h3><p>\\(R=15\\times 3.8=57\\) m.</p><p>57 m</p><h3>Part (c)</h3><p>\\(v_y=0\\) at \\(t=1.9\\). \\(H=\\frac{19^2}{20}=18.1\\) m.</p><p>18.1 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Reject the launch root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.8 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply horizontal velocity by total flight time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 57 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v_y=0\\) at maximum height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18.1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-013"
+    },
+    {
+      "id": "prj9231-written-014",
+      "family_uid": "prj9231-written-014",
+      "lesson": "flight_events",
+      "title": "Raised upward flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point 12 m above horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(17\\) and \\(9\\) m/s, respectively.</p><ol class=\"exam-parts\"><li><p>Find the time to hit the ground.</p> <span>[3]</span></li><li><p>Find the horizontal distance to impact.</p> <span>[2]</span></li><li><p>Find the impact speed.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.69 s</p><p><strong>(b)</strong></p><p>45.8 m</p><p><strong>(c)</strong></p><p>24.7 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=12+9t-5t^2\\), so \\(T=\\frac{(9+\\sqrt{9^2+20(12)})}{10}=2.69\\) s; the other root is negative.</p><p>2.69 s</p><h3>Part (b)</h3><p>\\(T=\\frac{(9+\\sqrt{9^2+20(12)})}{10}\\) is the positive ground-impact time. \\(R=17T=45.8\\) m.</p><p>45.8 m</p><h3>Part (c)</h3><p>\\(v^2=17^2+9^2+20(12)\\), so \\(v=24.7\\) m/s.</p><p>24.7 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use ground height zero, not vertical displacement zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.69 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the positive ground-impact time, then use \\(x=u_xt\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 45.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the speed-height relation or both impact components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 24.7 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-014"
     }
   ]
 }

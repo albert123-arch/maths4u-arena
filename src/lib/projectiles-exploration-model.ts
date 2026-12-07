@@ -10,3 +10,9 @@ export function projectilePoint(flight:ProjectileFlight,time:number){
  if(!Number.isFinite(time))throw Error("Choose a finite elapsed time.");const t=Math.max(0,Math.min(flight.time,time));
  return {time:t,x:flight.ux*t,y:Math.max(0,flight.launchHeight+flight.uy*t-projectileGravity*t*t/2),vx:flight.ux,vy:flight.uy-projectileGravity*t,speed:Math.hypot(flight.ux,flight.uy-projectileGravity*t),direction:Math.atan2(flight.uy-projectileGravity*t,flight.ux)*180/Math.PI};
 }
+
+export function projectileHeightCrossings(flight:ProjectileFlight,targetHeight:number){
+ if(!Number.isFinite(targetHeight)||targetHeight<0||targetHeight>1000)throw Error("Use a non-negative target height.");
+ const disc=flight.uy**2+2*projectileGravity*(flight.launchHeight-targetHeight);if(disc< -1e-10)return [];
+ const root=Math.sqrt(Math.abs(disc)<=1e-10*Math.max(1,flight.uy**2)?0:Math.max(0,disc));return [...new Set([(flight.uy-root)/projectileGravity,(flight.uy+root)/projectileGravity].filter(t=>t>=-1e-10&&t<=flight.time+1e-10).map(t=>Math.max(0,Math.min(flight.time,t))))];
+}
