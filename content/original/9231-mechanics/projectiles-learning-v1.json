@@ -222,7 +222,7 @@
       "summary": "Synchronise clocks for different launch times, check meetings using both coordinates, and restart free flight after a collision with a smooth surface.",
       "objective": "Synchronise clocks for different launch times, check meetings using both coordinates, and restart free flight after a collision with a smooth surface.",
       "before": "<p>Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. Optional cross-topic work. Learn coefficient of restitution and smooth oblique impact in the Momentum chapter before using the collision step. Keep component equations and separate local clocks for free flight.</p>",
-      "ideas": "<p>If particle B launches \\(\\delta\\) seconds after A, its elapsed flight time is \\(t-\\delta\\) (valid only for \\(t\\ge\\delta\\)). Write both positions in a common coordinate system, including different launch positions. At a meeting, both horizontal and vertical coordinates agree at the same global time, and both particles are in their respective flight intervals. Two paths crossing geometrically does not mean the particles collide.</p><p>For simultaneous launches under identical gravitational acceleration, subtracting vertical position equations cancels the quadratic terms. For delayed launches, expand the shifted time before comparing.</p><p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^-<0\\), the upward rebound component is \\(v_y^+=-ev_y^-\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>",
+      "ideas": "<p>If particle B launches \\(\\delta\\) seconds after A, its elapsed flight time is \\(t-\\delta\\) (valid only for \\(t\\ge\\delta\\)). Write both positions in a common coordinate system, including different launch positions. At a meeting, both horizontal and vertical coordinates agree at the same global time, and both particles are in their respective flight intervals. Two paths crossing geometrically does not mean the particles collide.</p><p>For simultaneous launches under identical gravitational acceleration, subtracting vertical position equations cancels the quadratic terms. For delayed launches, expand the shifted time before comparing.</p><p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^{-}<0\\), the upward rebound component is \\(v_y^{+}=-ev_y^{-}\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>",
       "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
         "Geometrically crossing paths do not prove a meeting. Compare both coordinates at the same global time. After a collision, reset elapsed time and alter only the physically affected velocity component.",
@@ -247,6 +247,41 @@
           "question": "<p>Just before impact on an upward smooth plane at \\(30^\\circ\\) to horizontal, the velocity components are \\((6,-8)\\). Given \\(e=\\frac{1}{2}\\), find the post-impact components.</p>",
           "solution": "<p>Resolve along the plane: \\(v_s=6\\cos30^\\circ-8\\sin30^\\circ=3\\sqrt{3}-4\\). Resolve along the outward normal: \\(v_n=-6\\sin30^\\circ-8\\cos30^\\circ=-3-4\\sqrt{3}\\). After impact \\(v'_s=v_s\\), \\(v'_n=-\\frac{v_n}{2}=\\frac{(3+4\\sqrt{3})}{2}\\). Resolve back:</p><p>\\[v'_x=v'_s\\cos30^\\circ-v'_n\\sin30^\\circ=\\frac{15}{4}-3\\sqrt{3},\\] \\[v'_y=v'_s\\sin30^\\circ+v'_n\\cos30^\\circ=1+\\frac{9\\sqrt{3}}{4}.\\]</p><p>The horizontal component is negative, so the next flight goes leftwards. Set new coordinates with a consistent sign convention; do not assume every rebound travels rightwards.</p>",
           "verification": "fm-projectiles-v1-l07-example-3"
+        }
+      ]
+    },
+    {
+      "key": "combined",
+      "id": "fm_projectiles_combined",
+      "title": "Combined mechanics and exam modelling",
+      "summary": "Identify changes in constraints, obtain initial conditions from a previous stage, model release from circular motion, and construct a clear multi-part solution.",
+      "objective": "Identify changes in constraints, obtain initial conditions from a previous stage, model release from circular motion, and construct a clear multi-part solution.",
+      "before": "<p>Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. Optional cross-topic work: complete work and energy, vertical circular motion and smooth impacts in Momentum. Review why tension is non-negative. This lesson does not gate completion of the six core projectile lessons.</p>",
+      "ideas": "<p>Write an event table: motion model, starting position, starting velocity, acceleration or forces, ending event. While a particle is constrained to a track or circle, do not use projectile equations. Once the constraint disappears and only gravity acts, resolve the instantaneous tangent velocity and start a new free-flight clock. At a collision, position is continuous but velocity may change abruptly. Cross-topic tasks require the other chapter's methods; unlock them after the relevant prerequisites.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/08-circle-release.svg\" width=\"355\" height=\"266\" alt=\"Release from a vertical circle at zero tension.\"><figcaption>Release from a vertical circle at zero tension.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "Do not use circular acceleration after the string detaches, or projectile equations while a track supplies a force. Transfer the state at the event, then select the new model.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — smooth ramp into free flight",
+          "question": "<p>A particle moves up a smooth straight ramp of vertical rise 2.5 m at angle \\(30^\\circ\\) to horizontal. Its speed at the bottom is 10 m/s. The top is 2.5 m above ground, and the particle leaves the ramp tangentially. Find greatest height above ground and horizontal distance travelled after release before it reaches the ground (assume the ramp ends and no obstacle interferes).</p>",
+          "solution": "<p>Energy gives \\(v^2=100-2(10)(2.5)=50\\), so \\(v=5\\sqrt{2}\\).</p><p>At release \\(u_x=\\frac{5\\sqrt{6}}{2}\\), \\(u_y=\\frac{5\\sqrt{2}}{2}\\). Additional rise \\(=\\frac{u_y^2}{20}=\\frac{5}{8}\\) m, so greatest height is \\(\\frac{25}{8}=3.125\\) m. Solve \\(0=2.5+(\\frac{5\\sqrt{2}}{2})t-5t^2\\); the positive root is \\(\\frac{(\\sqrt{2}+\\sqrt{10})}{4}=1.144\\) s. Horizontal distance is \\((\\frac{5\\sqrt{6}}{2})t\\approx7.01\\) m.</p>",
+          "verification": "fm-projectiles-v1-l08-example-1"
+        },
+        {
+          "title": "Worked example 2 — release from a vertical circle",
+          "question": "<p>A particle on a light inextensible string of length 2 m moves anticlockwise in a vertical circle, starting at its lowest point with speed \\(\\sqrt{85}\\,\\mathrm{m\\,s^{-1}}\\). The lowest point is 1 m above horizontal ground. Find the height at which the string first becomes slack, and the greatest height subsequently attained before landing. Neglect any later interaction with the string; assume it detaches at slackness.</p>",
+          "solution": "<p>Let \\(\\phi\\) be the angle from the downward vertical, measured in the direction of motion. The height above the lowest point is \\(2(1-\\cos\\phi)\\). Energy gives</p><p>\\[v^2=85-40(1-\\cos\\phi)=45+40\\cos\\phi.\\]</p><p>The inward radial equation is \\(T-mg\\cos\\phi=\\frac{mv^2}{2}\\). At \\(T=0\\), \\(v^2=-20\\cos\\phi\\). Thus \\(45+40\\cos\\phi=-20\\cos\\phi\\), so \\(\\cos\\phi=-\\frac{3}{4}\\). Height above ground is \\(1+2(1+\\frac{3}{4})=4.5\\) m. The release speed squared is 15. The tangent has upward component \\(v\\sin\\phi\\) with \\(\\sin^2\\phi=\\frac{7}{16}\\), and a leftward horizontal component because \\(\\cos\\phi<0\\). Additional rise \\(=\\frac{15(\\frac{7}{16})}{20}=\\frac{21}{64}\\) m. Greatest height is \\(\\frac{309}{64}=4.83\\) m.</p><p>Check the string is initially taut and the release occurs on the rising half of the circle. The horizontal sign does not affect the greatest height. Do not continue using circular-motion equations after release.</p>",
+          "verification": "fm-projectiles-v1-l08-example-2"
+        },
+        {
+          "title": "Worked example 3 — mixed exam technique",
+          "question": "<p>A particle from ground has trajectory \\(y=\\frac54x-\\frac1{20}x^2\\). It strikes the smooth floor and rebounds with \\(e=\\frac{2}{5}\\). Find the first impact speed and the second range measured from the first landing.</p>",
+          "solution": "<p>\\(u_x=10\\), \\(u_y=12.5\\).</p><p>The first range is 25 m, and impact components are \\((10,-12.5)\\). Speed \\(=\\sqrt{100+156.25}=\\frac{5\\sqrt{41}}{2}=16.0\\,\\mathrm{m\\,s^{-1}}\\). After rebound \\((10,5)\\); second flight time \\(1\\) s, second range \\(10\\) m.</p>",
+          "verification": "fm-projectiles-v1-l08-example-3"
         }
       ]
     }
@@ -10457,7 +10492,7 @@
       "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 45° above the rightward horizontal, a particle has components (5, -12) m/s. It strikes the upper side. The coefficient of restitution is 0.7. Find the speed immediately after impact.</p>",
       "hint_html": "<p>Find the magnitude after applying restitution.</p>",
       "answer_html": "<p>9.76 m/s</p>",
-      "solution_html": "<p>\\(v_s=5\\cos45^\\circ+(-12)\\sin45^\\circ=-4.95\\), \\(v_n=-5\\sin45^\\circ+(-12)\\cos45^\\circ=-12\\).</p><p>\\(v^+=\\sqrt{(v_s)^2+(0.7v_n)^2}=9.76\\) m/s.</p><p>9.76 m/s</p>",
+      "solution_html": "<p>\\(v_s=5\\cos45^\\circ+(-12)\\sin45^\\circ=-4.95\\), \\(v_n=-5\\sin45^\\circ+(-12)\\cos45^\\circ=-12\\).</p><p>\\(v^{+}=\\sqrt{(v_s)^2+(0.7v_n)^2}=9.76\\) m/s.</p><p>9.76 m/s</p>",
       "marks": 1,
       "difficulty": 2,
       "fields": [
@@ -10879,7 +10914,7 @@
       "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(16\\) and \\(23\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.8. Find the velocity components immediately after the first impact.</p>",
       "hint_html": "<p>Apply restitution to the normal component only.</p>",
       "answer_html": "<p>horizontal = 16 m/s; vertical = 18.4 m/s</p>",
-      "solution_html": "<p>Incoming components are \\((16,-23)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.8(23)=18.4\\).</p><p>horizontal = 16 m/s; vertical = 18.4 m/s</p>",
+      "solution_html": "<p>Incoming components are \\((16,-23)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^{+}=0.8(23)=18.4\\).</p><p>horizontal = 16 m/s; vertical = 18.4 m/s</p>",
       "marks": 1,
       "difficulty": 2,
       "fields": [
@@ -10930,7 +10965,7 @@
       "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 45° above the rightward horizontal, a particle has components (11, -9) m/s. It strikes the upper side. The coefficient of restitution is 0.6. Find the horizontal and upward vertical velocity components immediately after impact.</p>",
       "hint_html": "<p>Reverse and scale only the normal component, then resolve back.</p>",
       "answer_html": "<p>horizontal = -5 m/s; vertical = 7 m/s</p>",
-      "solution_html": "<p>\\(v_s=11\\cos45^\\circ+(-9)\\sin45^\\circ=1.41\\), \\(v_n=-11\\sin45^\\circ+(-9)\\cos45^\\circ=-14.1\\).</p><p>\\(v_s^+=v_s\\), \\(v_n^+=-0.6v_n\\). Resolve back: \\(v_x^+=v_s\\cos45^\\circ-v_n^+\\sin45^\\circ=-5\\), \\(v_y^+=v_s\\sin45^\\circ+v_n^+\\cos45^\\circ=7\\) m/s.</p><p>horizontal = -5 m/s; vertical = 7 m/s</p>",
+      "solution_html": "<p>\\(v_s=11\\cos45^\\circ+(-9)\\sin45^\\circ=1.41\\), \\(v_n=-11\\sin45^\\circ+(-9)\\cos45^\\circ=-14.1\\).</p><p>\\(v_s^{+}=v_s\\), \\(v_n^{+}=-0.6v_n\\). Resolve back: \\(v_x^{+}=v_s\\cos45^\\circ-v_n^{+}\\sin45^\\circ=-5\\), \\(v_y^{+}=v_s\\sin45^\\circ+v_n^{+}\\cos45^\\circ=7\\) m/s.</p><p>horizontal = -5 m/s; vertical = 7 m/s</p>",
       "marks": 1,
       "difficulty": 2,
       "fields": [
@@ -11112,7 +11147,7 @@
       "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(13\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.5. Find the horizontal distance from launch to the second landing and the greatest height during the second flight.</p>",
       "hint_html": "<p>Restart the clock at impact and add distances.</p>",
       "answer_html": "<p>total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>",
-      "solution_html": "<p>\\(T_1=\\frac{13}{5}=2.6\\) s, so \\(R_1=19T_1=49.4\\) m.</p><p>Incoming components are \\((19,-13)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.5(13)=6.5\\).</p><p>Second flight time \\(T_2=\\frac{2(0.5)(13)}{10}=1.3\\) s. Total distance \\(=74.1\\) m; second height \\(=\\frac{(0.5\\cdot13)^2}{20}=2.11\\) m.</p><p>total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>",
+      "solution_html": "<p>\\(T_1=\\frac{13}{5}=2.6\\) s, so \\(R_1=19T_1=49.4\\) m.</p><p>Incoming components are \\((19,-13)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^{+}=0.5(13)=6.5\\).</p><p>Second flight time \\(T_2=\\frac{2(0.5)(13)}{10}=1.3\\) s. Total distance \\(=74.1\\) m; second height \\(=\\frac{(0.5\\cdot13)^2}{20}=2.11\\) m.</p><p>total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>",
       "marks": 1,
       "difficulty": 2,
       "fields": [
@@ -11307,7 +11342,7 @@
       "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(21\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.6.</p><ol class=\"exam-parts\"><li><p>Find horizontal distance from launch to the first impact.</p> <span>[2]</span></li><li><p>Find the velocity components immediately after the first impact.</p> <span>[3]</span></li><li><p>Find the horizontal distance from launch to the second landing and the greatest height during the second flight.</p> <span>[4]</span></li></ol>",
       "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
       "answer_html": "<p><strong>(a)</strong></p><p>79.8 m</p><p><strong>(b)</strong></p><p>horizontal = 19 m/s; vertical = 12.6 m/s</p><p><strong>(c)</strong></p><p>total horizontal distance = 128 m; second-flight maximum height = 7.94 m</p>",
-      "solution_html": "<h3>Part (a)</h3><p>\\(T_1=\\frac{21}{5}=4.2\\) s, so \\(R_1=19T_1=79.8\\) m.</p><p>79.8 m</p><h3>Part (b)</h3><p>Incoming components are \\((19,-21)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.6(21)=12.6\\).</p><p>horizontal = 19 m/s; vertical = 12.6 m/s</p><h3>Part (c)</h3><p>Second flight time \\(T_2=\\frac{2(0.6)(21)}{10}=2.52\\) s. Total distance \\(=128\\) m; second height \\(=\\frac{(0.6\\cdot21)^2}{20}=7.94\\) m.</p><p>total horizontal distance = 128 m; second-flight maximum height = 7.94 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T_1=\\frac{21}{5}=4.2\\) s, so \\(R_1=19T_1=79.8\\) m.</p><p>79.8 m</p><h3>Part (b)</h3><p>Incoming components are \\((19,-21)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^{+}=0.6(21)=12.6\\).</p><p>horizontal = 19 m/s; vertical = 12.6 m/s</p><h3>Part (c)</h3><p>Second flight time \\(T_2=\\frac{2(0.6)(21)}{10}=2.52\\) s. Total distance \\(=128\\) m; second height \\(=\\frac{(0.6\\cdot21)^2}{20}=7.94\\) m.</p><p>total horizontal distance = 128 m; second-flight maximum height = 7.94 m</p>",
       "marks": 9,
       "difficulty": 2,
       "fields": [],
@@ -11384,7 +11419,7 @@
       "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 40° above the rightward horizontal, a particle has components (7, -8) m/s. It strikes the upper side. The coefficient of restitution is 0.5.</p><ol class=\"exam-parts\"><li><p>Find the incident components along the upward plane and along the outward normal.</p> <span>[3]</span></li><li><p>Find the horizontal and upward vertical velocity components immediately after impact.</p> <span>[4]</span></li><li><p>Find the speed immediately after impact.</p> <span>[2]</span></li></ol>",
       "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
       "answer_html": "<p><strong>(a)</strong></p><p>along plane = 0.22 m/s; outward normal = -10.6 m/s</p><p><strong>(b)</strong></p><p>horizontal = -3.25 m/s; vertical = 4.21 m/s</p><p><strong>(c)</strong></p><p>5.32 m/s</p>",
-      "solution_html": "<h3>Part (a)</h3><p>\\(v_s=7\\cos40^\\circ+(-8)\\sin40^\\circ=0.22\\), \\(v_n=-7\\sin40^\\circ+(-8)\\cos40^\\circ=-10.6\\).</p><p>along plane = 0.22 m/s; outward normal = -10.6 m/s</p><h3>Part (b)</h3><p>\\(v_s^+=v_s\\), \\(v_n^+=-0.5v_n\\). Resolve back: \\(v_x^+=v_s\\cos40^\\circ-v_n^+\\sin40^\\circ=-3.25\\), \\(v_y^+=v_s\\sin40^\\circ+v_n^+\\cos40^\\circ=4.21\\) m/s.</p><p>horizontal = -3.25 m/s; vertical = 4.21 m/s</p><h3>Part (c)</h3><p>\\(v^+=\\sqrt{(v_s)^2+(0.5v_n)^2}=5.32\\) m/s.</p><p>5.32 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_s=7\\cos40^\\circ+(-8)\\sin40^\\circ=0.22\\), \\(v_n=-7\\sin40^\\circ+(-8)\\cos40^\\circ=-10.6\\).</p><p>along plane = 0.22 m/s; outward normal = -10.6 m/s</p><h3>Part (b)</h3><p>\\(v_s^{+}=v_s\\), \\(v_n^{+}=-0.5v_n\\). Resolve back: \\(v_x^{+}=v_s\\cos40^\\circ-v_n^{+}\\sin40^\\circ=-3.25\\), \\(v_y^{+}=v_s\\sin40^\\circ+v_n^{+}\\cos40^\\circ=4.21\\) m/s.</p><p>horizontal = -3.25 m/s; vertical = 4.21 m/s</p><h3>Part (c)</h3><p>\\(v^{+}=\\sqrt{(v_s)^2+(0.5v_n)^2}=5.32\\) m/s.</p><p>5.32 m/s</p>",
       "marks": 9,
       "difficulty": 2,
       "fields": [],
@@ -11662,6 +11697,1625 @@
         }
       ],
       "verification": "prj9231-written-059"
+    },
+    {
+      "id": "prj9231-mc-066",
+      "family_uid": "fm-projectiles-l8-mc-conceptual-reasoning",
+      "lesson": "combined",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>When a string becomes slack and a particle detaches, what determines its initial free-flight direction?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>The instantaneous tangent velocity</p>",
+      "solution_html": "<p>Position and tangent velocity carry across the transition.</p><p>The instantaneous tangent velocity</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "The vertical direction regardless of motion",
+            "1": "The radius pointing towards the centre",
+            "2": "The instantaneous tangent velocity",
+            "3": "The horizontal direction regardless of motion"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The instantaneous tangent velocity</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-066"
+    },
+    {
+      "id": "prj9231-mc-067",
+      "family_uid": "fm-projectiles-l8-mc-conceptual-reasoning",
+      "lesson": "combined",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A ball leaves a ramp travelling downwards. When is its greatest height in the subsequent free flight?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>At release</p>",
+      "solution_html": "<p>Its initial vertical velocity is negative and gravity continues to accelerate it downwards.</p><p>At release</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "When vertical velocity becomes zero later",
+            "1": "At release",
+            "2": "At the first ground impact",
+            "3": "Exactly halfway through the flight"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: At release</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-067"
+    },
+    {
+      "id": "prj9231-mc-068",
+      "family_uid": "fm-projectiles-l8-mc-energy-ramp-to-flight",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 3.5 m at 30° above horizontal. Its speed at the foot, on horizontal ground, is 18 m/s. It leaves the end of the ramp tangentially and then flies without further interference. Find the greatest height above ground.</p>",
+      "hint_html": "<p>Use the launch height plus the additional vertical rise.</p>",
+      "answer_html": "<p>6.67 m</p>",
+      "solution_html": "<p>Conservation of energy: \\(v^2=18^2-20(3.5)\\), so \\(v=15.9\\) m/s.</p><p>At release, \\(u_y=v\\sin30^\\circ\\). Additional rise \\(=\\frac{u_y^2}{20}\\). Total height \\(=3.5+\\frac{u_y^2}{20}=6.67\\) m.</p><p>6.67 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "3.5 m",
+            "1": "3.17 m",
+            "2": "16.2 m",
+            "3": "6.67 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 6.67 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-068"
+    },
+    {
+      "id": "prj9231-mc-069",
+      "family_uid": "fm-projectiles-l8-mc-zero-tension-release",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "short",
+      "prompt_html": "<p>A particle on a light string of length 2.5 m moves in a vertical circle from its lowest point, 2 m above horizontal ground, with initial speed \\(\\sqrt{80}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical. Find the greatest height above ground during subsequent free flight.</p>",
+      "hint_html": "<p>Use tangent velocity at release, then zero vertical velocity at apex.</p>",
+      "answer_html": "<p>5.92 m</p>",
+      "solution_html": "<p>Release speed squared \\(=10(2.5)(0.4)=10\\). Upward component squared \\(=v^2\\sin^2\\phi=8.4\\). Hence greatest height \\(=5.5+\\frac{v_y^2}{20}=5.92\\) m.</p><p>5.92 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "5.58 m",
+            "1": "5.5 m",
+            "2": "6 m",
+            "3": "5.92 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.92 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-069"
+    },
+    {
+      "id": "prj9231-mc-070",
+      "family_uid": "fm-projectiles-l8-mc-elastic-energy-horizontal-release",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 1 kg is launched along a smooth horizontal platform 14 m above ground by a light spring of natural length 0.6 m and modulus 18 N, initially compressed 0.3 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally. Find the speed as it leaves the edge.</p>",
+      "hint_html": "<p>Convert elastic energy into kinetic energy on the smooth platform.</p>",
+      "answer_html": "<p>1.64 m/s</p>",
+      "solution_html": "<p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{18(0.3)^2}{2(0.6)}=1.35\\) J.</p><p>\\(\\frac12(1)u^2=E\\), so \\(u=\\sqrt{\\frac{2E}{1}}=1.64\\) m/s.</p><p>1.64 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "1.16 m/s",
+            "1": "3.29 m/s",
+            "2": "1.64 m/s",
+            "3": "0.822 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.64 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-070"
+    },
+    {
+      "id": "prj9231-mc-071",
+      "family_uid": "fm-projectiles-l8-mc-ramp-flight-rebound-three-stages",
+      "lesson": "combined",
+      "title": "Ramp flight rebound three stages",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels up a smooth ramp rising 1.5 m at 50° to horizontal, starting on ground at 11 m/s. It leaves the end tangentially, reaches the smooth horizontal ground without obstruction and rebounds. Coefficient of restitution with the ground is 0.5. Find the total horizontal distance from the end of the ramp to the second ground impact.</p>",
+      "hint_html": "<p>Apply restitution and add the two free-flight ranges.</p>",
+      "answer_html": "<p>15.7 m</p>",
+      "solution_html": "<p>\\(v^2=11^2-20(1.5)\\), hence \\(v=9.54\\) m/s.</p><p>\\(u_x=v\\cos50^\\circ=6.13\\), \\(u_y=v\\sin50^\\circ=7.31\\). \\(T=\\frac{(u_y+\\sqrt{u_y^2+20h})}{10}=1.64\\) s. Thus \\(v_y^{-}=u_y-10T=-9.13\\) m/s.</p><p>First range \\(=u_xT=10.1\\) m. Rebound vertical component \\(=-0.5v_y^{-}=4.57\\) m/s, so second range \\(=\\frac{2u_xv_y^{+}}{10}=5.6\\) m. Sum \\(=15.7\\) m.</p><p>15.7 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "10.1 m",
+            "1": "15.1 m",
+            "2": "5.6 m",
+            "3": "15.7 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 15.7 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-071"
+    },
+    {
+      "id": "prj9231-mc-072",
+      "family_uid": "fm-projectiles-l8-mc-energy-descent-then-horizontal-flight",
+      "lesson": "combined",
+      "title": "Energy descent then horizontal flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle moves along a smooth track, descending vertically by 8 m before reaching a horizontal end 5 m above the floor. Its speed at the start is 10 m/s. It leaves the end horizontally. Find the horizontal launch speed at the end.</p>",
+      "hint_html": "<p>Use conservation of energy over the descent.</p>",
+      "answer_html": "<p>16.1 m/s</p>",
+      "solution_html": "<p>\\(u^2=10^2+20(8)\\), so \\(u=16.1\\) m/s.</p><p>16.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "14.1 m/s",
+            "1": "12.6 m/s",
+            "2": "10 m/s",
+            "3": "16.1 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 16.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-072"
+    },
+    {
+      "id": "prj9231-mc-073",
+      "family_uid": "fm-projectiles-l8-mc-energy-ramp-to-flight",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 2.5 m at 40° above horizontal. Its speed at the foot, on horizontal ground, is 14 m/s. It leaves the end of the ramp tangentially and then flies without further interference. Find the horizontal distance travelled after release before hitting ground.</p>",
+      "hint_html": "<p>Use unequal-level flight and the release components.</p>",
+      "answer_html": "<p>16.9 m</p>",
+      "solution_html": "<p>Conservation of energy: \\(v^2=14^2-20(2.5)\\), so \\(v=12.1\\) m/s.</p><p>\\(T=\\frac{(u_y+\\sqrt{u_y^2+20(2.5)})}{10}=1.83\\) s. Then \\(R=v\\cos40^\\circ T=16.9\\) m.</p><p>16.9 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "8.46 m",
+            "1": "6.55 m",
+            "2": "16.9 m",
+            "3": "14.4 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 16.9 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-073"
+    },
+    {
+      "id": "prj9231-mc-074",
+      "family_uid": "fm-projectiles-l8-mc-zero-tension-release",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle on a light string of length 2.5 m moves in a vertical circle from its lowest point, 3 m above horizontal ground, with initial speed \\(\\sqrt{72.5}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical. Find the height above ground at release.</p>",
+      "hint_html": "<p>Convert the angle from downward vertical into a height.</p>",
+      "answer_html": "<p>6.25 m</p>",
+      "solution_html": "<p>Energy: \\(v^2=72.5-20(2.5)(1-\\cos\\phi)\\). Inward radial equation: \\(T-mg\\cos\\phi=\\frac{mv^2}{2.5}\\).</p><p>At zero tension, \\(v^2=-10(2.5)\\cos\\phi\\). Combining equations gives \\(\\cos\\phi=-0.3\\), hence \\(\\phi=107.5^\\circ\\) on the rising half.</p><p>\\(H=3+2.5(1-\\cos\\phi)=6.25\\) m.</p><p>6.25 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "3.25 m",
+            "1": "3.75 m",
+            "2": "6.25 m",
+            "3": "5.5 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 6.25 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-074"
+    },
+    {
+      "id": "prj9231-short-110",
+      "family_uid": "fm-projectiles-l8-short-energy-ramp-to-flight",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 3.5 m at 25° above horizontal. Its speed at the foot, on horizontal ground, is 18 m/s. It leaves the end of the ramp tangentially and then flies without further interference. Find its speed as it leaves the ramp.</p>",
+      "hint_html": "<p>Use the vertical rise in the energy equation.</p>",
+      "answer_html": "<p>15.9 m/s</p>",
+      "solution_html": "<p>Conservation of energy: \\(v^2=18^2-20(3.5)\\), so \\(v=15.9\\) m/s.</p><p>15.9 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "15.937377450509228",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "15.937377450509228",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 15.9 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-110"
+    },
+    {
+      "id": "prj9231-short-111",
+      "family_uid": "fm-projectiles-l8-short-zero-tension-release",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "short",
+      "prompt_html": "<p>A particle on a light string of length 1.2 m moves in a vertical circle from its lowest point, 3 m above horizontal ground, with initial speed \\(\\sqrt{42}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical. Find \\(\\phi\\) when release occurs.</p>",
+      "hint_html": "<p>Set tension equal to zero and eliminate speed squared.</p>",
+      "answer_html": "<p>120.0°</p>",
+      "solution_html": "<p>Energy: \\(v^2=42-20(1.2)(1-\\cos\\phi)\\). Inward radial equation: \\(T-mg\\cos\\phi=\\frac{mv^2}{1.2}\\).</p><p>At zero tension, \\(v^2=-10(1.2)\\cos\\phi\\). Combining equations gives \\(\\cos\\phi=-0.5\\), hence \\(\\phi=120.0^\\circ\\) on the rising half.</p><p>120.0°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "120.00000000000001",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "120.00000000000001",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 120.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-111"
+    },
+    {
+      "id": "prj9231-short-112",
+      "family_uid": "fm-projectiles-l8-short-elastic-energy-horizontal-release",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 1 kg is launched along a smooth horizontal platform 15 m above ground by a light spring of natural length 0.5 m and modulus 18 N, initially compressed 0.4 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally. Find the initial elastic energy stored in the spring.</p>",
+      "hint_html": "<p>Apply the elastic potential-energy formula.</p>",
+      "answer_html": "<p>2.88 J</p>",
+      "solution_html": "<p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{18(0.4)^2}{2(0.5)}=2.88\\) J.</p><p>2.88 J</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.8800000000000003",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.8800000000000003",
+            "precision": "3sf",
+            "unit": "J"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.88 J</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-112"
+    },
+    {
+      "id": "prj9231-short-113",
+      "family_uid": "fm-projectiles-l8-short-ramp-flight-rebound-three-stages",
+      "lesson": "combined",
+      "title": "Ramp flight rebound three stages",
+      "collection": "short",
+      "prompt_html": "<p>A particle travels up a smooth ramp rising 1.5 m at 30° to horizontal, starting on ground at 10 m/s. It leaves the end tangentially, reaches the smooth horizontal ground without obstruction and rebounds. Coefficient of restitution with the ground is 0.7. Find the speed at the end of the ramp.</p>",
+      "hint_html": "<p>Use conservation of energy on the ramp.</p>",
+      "answer_html": "<p>8.37 m/s</p>",
+      "solution_html": "<p>\\(v^2=10^2-20(1.5)\\), hence \\(v=8.37\\) m/s.</p><p>8.37 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8.366600265340756",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8.366600265340756",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 8.37 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-113"
+    },
+    {
+      "id": "prj9231-short-114",
+      "family_uid": "fm-projectiles-l8-short-energy-descent-then-horizontal-flight",
+      "lesson": "combined",
+      "title": "Energy descent then horizontal flight",
+      "collection": "short",
+      "prompt_html": "<p>A particle moves along a smooth track, descending vertically by 10 m before reaching a horizontal end 9 m above the floor. Its speed at the start is 10 m/s. It leaves the end horizontally. Find the horizontal launch speed at the end.</p>",
+      "hint_html": "<p>Use conservation of energy over the descent.</p>",
+      "answer_html": "<p>17.3 m/s</p>",
+      "solution_html": "<p>\\(u^2=10^2+20(10)\\), so \\(u=17.3\\) m/s.</p><p>17.3 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "17.320508075688775",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "17.320508075688775",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 17.3 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-114"
+    },
+    {
+      "id": "prj9231-short-115",
+      "family_uid": "fm-projectiles-l8-short-energy-ramp-to-flight",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 1.5 m at 40° above horizontal. Its speed at the foot, on horizontal ground, is 14 m/s. It leaves the end of the ramp tangentially and then flies without further interference. Find the greatest height above ground.</p>",
+      "hint_html": "<p>Use the launch height plus the additional vertical rise.</p>",
+      "answer_html": "<p>4.93 m</p>",
+      "solution_html": "<p>Conservation of energy: \\(v^2=14^2-20(1.5)\\), so \\(v=12.9\\) m/s.</p><p>At release, \\(u_y=v\\sin40^\\circ\\). Additional rise \\(=\\frac{u_y^2}{20}\\). Total height \\(=1.5+\\frac{u_y^2}{20}=4.93\\) m.</p><p>4.93 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.929360062682239",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.929360062682239",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.93 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-115"
+    },
+    {
+      "id": "prj9231-short-116",
+      "family_uid": "fm-projectiles-l8-short-zero-tension-release",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle on a light string of length 1.5 m moves in a vertical circle from its lowest point, 3 m above horizontal ground, with initial speed \\(\\sqrt{48}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical. Find the height above ground at release.</p>",
+      "hint_html": "<p>Convert the angle from downward vertical into a height.</p>",
+      "answer_html": "<p>5.1 m</p>",
+      "solution_html": "<p>Energy: \\(v^2=48-20(1.5)(1-\\cos\\phi)\\). Inward radial equation: \\(T-mg\\cos\\phi=\\frac{mv^2}{1.5}\\).</p><p>At zero tension, \\(v^2=-10(1.5)\\cos\\phi\\). Combining equations gives \\(\\cos\\phi=-0.4\\), hence \\(\\phi=113.6^\\circ\\) on the rising half.</p><p>\\(H=3+1.5(1-\\cos\\phi)=5.1\\) m.</p><p>5.1 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5.1",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5.1",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.1 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-116"
+    },
+    {
+      "id": "prj9231-short-117",
+      "family_uid": "fm-projectiles-l8-short-elastic-energy-horizontal-release",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 0.4 kg is launched along a smooth horizontal platform 13 m above ground by a light spring of natural length 0.5 m and modulus 15 N, initially compressed 0.3 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally. Find the speed as it leaves the edge.</p>",
+      "hint_html": "<p>Convert elastic energy into kinetic energy on the smooth platform.</p>",
+      "answer_html": "<p>2.6 m/s</p>",
+      "solution_html": "<p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{15(0.3)^2}{2(0.5)}=1.35\\) J.</p><p>\\(\\frac12(0.4)u^2=E\\), so \\(u=\\sqrt{\\frac{2E}{0.4}}=2.6\\) m/s.</p><p>2.6 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.5980762113533156",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.5980762113533156",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.6 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-117"
+    },
+    {
+      "id": "prj9231-short-118",
+      "family_uid": "fm-projectiles-l8-short-ramp-flight-rebound-three-stages",
+      "lesson": "combined",
+      "title": "Ramp flight rebound three stages",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels up a smooth ramp rising 2.5 m at 45° to horizontal, starting on ground at 15 m/s. It leaves the end tangentially, reaches the smooth horizontal ground without obstruction and rebounds. Coefficient of restitution with the ground is 0.4. Find the velocity components just before the first ground impact.</p>",
+      "hint_html": "<p>Compute the release components and the positive ground-impact time.</p>",
+      "answer_html": "<p>horizontal = 9.35 m/s; vertical = -11.7 m/s</p>",
+      "solution_html": "<p>\\(v^2=15^2-20(2.5)\\), hence \\(v=13.2\\) m/s.</p><p>\\(u_x=v\\cos45^\\circ=9.35\\), \\(u_y=v\\sin45^\\circ=9.35\\). \\(T=\\frac{(u_y+\\sqrt{u_y^2+20h})}{10}=2.11\\) s. Thus \\(v_y^{-}=u_y-10T=-11.7\\) m/s.</p><p>horizontal = 9.35 m/s; vertical = -11.7 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(9.354143466934854,-11.726039399558571)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "9.354143466934854",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "-11.726039399558571",
+                "precision": "3sf",
+                "unit": "m/s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: horizontal = 9.35 m/s; vertical = -11.7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-118"
+    },
+    {
+      "id": "prj9231-short-119",
+      "family_uid": "fm-projectiles-l8-short-energy-descent-then-horizontal-flight",
+      "lesson": "combined",
+      "title": "Energy descent then horizontal flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle moves along a smooth track, descending vertically by 6 m before reaching a horizontal end 12 m above the floor. Its speed at the start is 5 m/s. It leaves the end horizontally. Find the distance from the edge to the impact point measured horizontally.</p>",
+      "hint_html": "<p>Use the height of the edge, not the total height loss.</p>",
+      "answer_html": "<p>18.7 m</p>",
+      "solution_html": "<p>\\(u^2=5^2+20(6)\\), so \\(u=12\\) m/s.</p><p>\\(T=\\sqrt{\\frac{12}{5}}\\), hence \\(R=uT=18.7\\) m.</p><p>18.7 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18.65475810617763",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18.65475810617763",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.7 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-119"
+    },
+    {
+      "id": "prj9231-short-120",
+      "family_uid": "fm-projectiles-l8-short-energy-ramp-to-flight",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "variant",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 2 m at 35° above horizontal. Its speed at the foot, on horizontal ground, is 14 m/s. It leaves the end of the ramp tangentially and then flies without further interference. Find the horizontal distance travelled after release before hitting ground.</p>",
+      "hint_html": "<p>Use unequal-level flight and the release components.</p>",
+      "answer_html": "<p>17.1 m</p>",
+      "solution_html": "<p>Conservation of energy: \\(v^2=14^2-20(2)\\), so \\(v=12.5\\) m/s.</p><p>\\(T=\\frac{(u_y+\\sqrt{u_y^2+20(2)})}{10}=1.67\\) s. Then \\(R=v\\cos35^\\circ T=17.1\\) m.</p><p>17.1 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "17.106825996464934",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "17.106825996464934",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 17.1 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-120"
+    },
+    {
+      "id": "prj9231-short-121",
+      "family_uid": "fm-projectiles-l8-short-zero-tension-release",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle on a light string of length 1.5 m moves in a vertical circle from its lowest point, 2 m above horizontal ground, with initial speed \\(\\sqrt{48}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical. Find the greatest height above ground during subsequent free flight.</p>",
+      "hint_html": "<p>Use tangent velocity at release, then zero vertical velocity at apex.</p>",
+      "answer_html": "<p>4.35 m</p>",
+      "solution_html": "<p>Release speed squared \\(=10(1.5)(0.4)=6\\). Upward component squared \\(=v^2\\sin^2\\phi=5.04\\). Hence greatest height \\(=4.1+\\frac{v_y^2}{20}=4.35\\) m.</p><p>4.35 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4.351999999999999",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4.351999999999999",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.35 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-121"
+    },
+    {
+      "id": "prj9231-short-122",
+      "family_uid": "fm-projectiles-l8-short-elastic-energy-horizontal-release",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 0.8 kg is launched along a smooth horizontal platform 4 m above ground by a light spring of natural length 0.4 m and modulus 24 N, initially compressed 0.3 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally. Find the horizontal distance from the edge to the ground-impact point.</p>",
+      "hint_html": "<p>Start free flight with horizontal velocity only.</p>",
+      "answer_html": "<p>2.32 m</p>",
+      "solution_html": "<p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{24(0.3)^2}{2(0.4)}=2.7\\) J.</p><p>\\(\\frac12(0.8)u^2=E\\), so \\(u=\\sqrt{\\frac{2E}{0.8}}=2.6\\) m/s.</p><p>\\(T=\\sqrt{\\frac{4}{5}}=0.894\\) s. Range from edge \\(=uT=2.32\\) m.</p><p>2.32 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.3237900077244498",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.3237900077244498",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.32 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-122"
+    },
+    {
+      "id": "prj9231-written-060",
+      "family_uid": "prj9231-written-060",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 2 m at 45° above horizontal. Its speed at the foot, on horizontal ground, is 18 m/s. It leaves the end of the ramp tangentially and then flies without further interference.</p><ol class=\"exam-parts\"><li><p>Find its speed as it leaves the ramp.</p> <span>[3]</span></li><li><p>Find the greatest height above ground.</p> <span>[3]</span></li><li><p>Find the horizontal distance travelled after release before hitting ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>16.9 m/s</p><p><strong>(b)</strong></p><p>9.1 m</p><p><strong>(c)</strong></p><p>30.3 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Conservation of energy: \\(v^2=18^2-20(2)\\), so \\(v=16.9\\) m/s.</p><p>16.9 m/s</p><h3>Part (b)</h3><p>At release, \\(u_y=v\\sin45^\\circ\\). Additional rise \\(=\\frac{u_y^2}{20}\\). Total height \\(=2+\\frac{u_y^2}{20}=9.1\\) m.</p><p>9.1 m</p><h3>Part (c)</h3><p>\\(T=\\frac{(u_y+\\sqrt{u_y^2+20(2)})}{10}=2.54\\) s. Then \\(R=v\\cos45^\\circ T=30.3\\) m.</p><p>30.3 m</p>",
+      "marks": 9,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical rise in the energy equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 16.9 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the launch height plus the additional vertical rise.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 9.1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use unequal-level flight and the release components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 30.3 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-060"
+    },
+    {
+      "id": "prj9231-written-061",
+      "family_uid": "prj9231-written-061",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle on a light string of length 2.5 m moves in a vertical circle from its lowest point, 3 m above horizontal ground, with initial speed \\(\\sqrt{110}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical.</p><ol class=\"exam-parts\"><li><p>Obtain the energy and radial equations before release.</p> <span>[3]</span></li><li><p>Find \\(\\phi\\) when release occurs.</p> <span>[3]</span></li><li><p>Find the height above ground at release.</p> <span>[2]</span></li><li><p>Find the greatest height above ground during subsequent free flight.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.</p><p><strong>(b)</strong></p><p>143.1°</p><p><strong>(c)</strong></p><p>7.5 m</p><p><strong>(d)</strong></p><p>7.86 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Energy: \\(v^2=110-20(2.5)(1-\\cos\\phi)\\). Inward radial equation: \\(T-mg\\cos\\phi=\\frac{mv^2}{2.5}\\).</p><p>v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.</p><h3>Part (b)</h3><p>At zero tension, \\(v^2=-10(2.5)\\cos\\phi\\). Combining equations gives \\(\\cos\\phi=-0.8\\), hence \\(\\phi=143.1^\\circ\\) on the rising half.</p><p>143.1°</p><h3>Part (c)</h3><p>\\(H=3+2.5(1-\\cos\\phi)=7.5\\) m.</p><p>7.5 m</p><h3>Part (d)</h3><p>Release speed squared \\(=10(2.5)(0.8)=20\\). Upward component squared \\(=v^2\\sin^2\\phi=7.2\\). Hence greatest height \\(=7.5+\\frac{v_y^2}{20}=7.86\\) m.</p><p>7.86 m</p>",
+      "marks": 11,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and resolve the radial force towards the centre.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set tension equal to zero and eliminate speed squared.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 143.1°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the angle from downward vertical into a height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 7.5 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use tangent velocity at release, then zero vertical velocity at apex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 7.86 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-061"
+    },
+    {
+      "id": "prj9231-written-062",
+      "family_uid": "prj9231-written-062",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 0.6 kg is launched along a smooth horizontal platform 14 m above ground by a light spring of natural length 0.6 m and modulus 24 N, initially compressed 0.2 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally.</p><ol class=\"exam-parts\"><li><p>Find the initial elastic energy stored in the spring.</p> <span>[2]</span></li><li><p>Find the speed as it leaves the edge.</p> <span>[3]</span></li><li><p>Find the horizontal distance from the edge to the ground-impact point.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>0.8 J</p><p><strong>(b)</strong></p><p>1.63 m/s</p><p><strong>(c)</strong></p><p>2.73 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{24(0.2)^2}{2(0.6)}=0.8\\) J.</p><p>0.8 J</p><h3>Part (b)</h3><p>\\(\\frac12(0.6)u^2=E\\), so \\(u=\\sqrt{\\frac{2E}{0.6}}=1.63\\) m/s.</p><p>1.63 m/s</p><h3>Part (c)</h3><p>\\(T=\\sqrt{\\frac{14}{5}}=1.67\\) s. Range from edge \\(=uT=2.73\\) m.</p><p>2.73 m</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the elastic potential-energy formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.8 J; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert elastic energy into kinetic energy on the smooth platform.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.63 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Start free flight with horizontal velocity only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.73 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-062"
+    },
+    {
+      "id": "prj9231-written-063",
+      "family_uid": "prj9231-written-063",
+      "lesson": "combined",
+      "title": "Ramp flight rebound three stages",
+      "collection": "exam",
+      "prompt_html": "<p>A particle travels up a smooth ramp rising 3 m at 45° to horizontal, starting on ground at 12 m/s. It leaves the end tangentially, reaches the smooth horizontal ground without obstruction and rebounds. Coefficient of restitution with the ground is 0.5.</p><ol class=\"exam-parts\"><li><p>Find the speed at the end of the ramp.</p> <span>[3]</span></li><li><p>Find the velocity components just before the first ground impact.</p> <span>[4]</span></li><li><p>Find the total horizontal distance from the end of the ramp to the second ground impact.</p> <span>[4]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>9.17 m/s</p><p><strong>(b)</strong></p><p>horizontal = 6.48 m/s; vertical = -10.1 m/s</p><p><strong>(c)</strong></p><p>17.3 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v^2=12^2-20(3)\\), hence \\(v=9.17\\) m/s.</p><p>9.17 m/s</p><h3>Part (b)</h3><p>\\(u_x=v\\cos45^\\circ=6.48\\), \\(u_y=v\\sin45^\\circ=6.48\\). \\(T=\\frac{(u_y+\\sqrt{u_y^2+20h})}{10}=1.66\\) s. Thus \\(v_y^{-}=u_y-10T=-10.1\\) m/s.</p><p>horizontal = 6.48 m/s; vertical = -10.1 m/s</p><h3>Part (c)</h3><p>First range \\(=u_xT=10.7\\) m. Rebound vertical component \\(=-0.5v_y^{-}=5.05\\) m/s, so second range \\(=\\frac{2u_xv_y^{+}}{10}=6.55\\) m. Sum \\(=17.3\\) m.</p><p>17.3 m</p>",
+      "marks": 11,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use conservation of energy on the ramp.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 9.17 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compute the release components and the positive ground-impact time.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = 6.48 m/s; vertical = -10.1 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply restitution and add the two free-flight ranges.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 17.3 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-063"
+    },
+    {
+      "id": "prj9231-written-064",
+      "family_uid": "prj9231-written-064",
+      "lesson": "combined",
+      "title": "Energy descent then horizontal flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle moves along a smooth track, descending vertically by 7 m before reaching a horizontal end 10 m above the floor. Its speed at the start is 12 m/s. It leaves the end horizontally.</p><ol class=\"exam-parts\"><li><p>Find the horizontal launch speed at the end.</p> <span>[3]</span></li><li><p>Find the distance from the edge to the impact point measured horizontally.</p> <span>[3]</span></li><li><p>Find the speed just before impact.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>16.9 m/s</p><p><strong>(b)</strong></p><p>23.8 m</p><p><strong>(c)</strong></p><p>22 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u^2=12^2+20(7)\\), so \\(u=16.9\\) m/s.</p><p>16.9 m/s</p><h3>Part (b)</h3><p>\\(T=\\sqrt{\\frac{10}{5}}\\), hence \\(R=uT=23.8\\) m.</p><p>23.8 m</p><h3>Part (c)</h3><p>\\(v^2=u^2+20(10)=12^2+20(17)\\), so \\(v=22\\) m/s.</p><p>22 m/s</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use conservation of energy over the descent.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 16.9 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the height of the edge, not the total height loss.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 23.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the total vertical descent for the final speed.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 22 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-064"
+    },
+    {
+      "id": "prj9231-written-065",
+      "family_uid": "prj9231-written-065",
+      "lesson": "combined",
+      "title": "Energy ramp to flight",
+      "collection": "exam",
+      "prompt_html": "<p>A particle travels up a smooth straight ramp rising 1.5 m at 40° above horizontal. Its speed at the foot, on horizontal ground, is 15 m/s. It leaves the end of the ramp tangentially and then flies without further interference.</p><ol class=\"exam-parts\"><li><p>Find its speed as it leaves the ramp.</p> <span>[3]</span></li><li><p>Find the greatest height above ground.</p> <span>[3]</span></li><li><p>Find the horizontal distance travelled after release before hitting ground.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>14 m/s</p><p><strong>(b)</strong></p><p>5.53 m</p><p><strong>(c)</strong></p><p>20.9 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Conservation of energy: \\(v^2=15^2-20(1.5)\\), so \\(v=14\\) m/s.</p><p>14 m/s</p><h3>Part (b)</h3><p>At release, \\(u_y=v\\sin40^\\circ\\). Additional rise \\(=\\frac{u_y^2}{20}\\). Total height \\(=1.5+\\frac{u_y^2}{20}=5.53\\) m.</p><p>5.53 m</p><h3>Part (c)</h3><p>\\(T=\\frac{(u_y+\\sqrt{u_y^2+20(1.5)})}{10}=1.95\\) s. Then \\(R=v\\cos40^\\circ T=20.9\\) m.</p><p>20.9 m</p>",
+      "marks": 9,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical rise in the energy equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 14 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the launch height plus the additional vertical rise.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 5.53 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use unequal-level flight and the release components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20.9 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-065"
+    },
+    {
+      "id": "prj9231-written-066",
+      "family_uid": "prj9231-written-066",
+      "lesson": "combined",
+      "title": "Zero tension release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle on a light string of length 2 m moves in a vertical circle from its lowest point, 3 m above horizontal ground, with initial speed \\(\\sqrt{76}\\) m/s. It detaches when tension first becomes zero on the rising part, then moves freely without further interference. Let \\(\\phi\\) be the angle from the downward vertical.</p><ol class=\"exam-parts\"><li><p>Obtain the energy and radial equations before release.</p> <span>[3]</span></li><li><p>Find \\(\\phi\\) when release occurs.</p> <span>[3]</span></li><li><p>Find the height above ground at release.</p> <span>[2]</span></li><li><p>Find the greatest height above ground during subsequent free flight.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.</p><p><strong>(b)</strong></p><p>126.9°</p><p><strong>(c)</strong></p><p>6.2 m</p><p><strong>(d)</strong></p><p>6.58 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Energy: \\(v^2=76-20(2)(1-\\cos\\phi)\\). Inward radial equation: \\(T-mg\\cos\\phi=\\frac{mv^2}{2}\\).</p><p>v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.</p><h3>Part (b)</h3><p>At zero tension, \\(v^2=-10(2)\\cos\\phi\\). Combining equations gives \\(\\cos\\phi=-0.6\\), hence \\(\\phi=126.9^\\circ\\) on the rising half.</p><p>126.9°</p><h3>Part (c)</h3><p>\\(H=3+2(1-\\cos\\phi)=6.2\\) m.</p><p>6.2 m</p><h3>Part (d)</h3><p>Release speed squared \\(=10(2)(0.6)=12\\). Upward component squared \\(=v^2\\sin^2\\phi=7.68\\). Hence greatest height \\(=6.2+\\frac{v_y^2}{20}=6.58\\) m.</p><p>6.58 m</p>",
+      "marks": 11,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and resolve the radial force towards the centre.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain v² = u² − 20r(1 − cos φ); T − mg cos φ = mv²/r.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set tension equal to zero and eliminate speed squared.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 126.9°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the angle from downward vertical into a height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 6.2 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use tangent velocity at release, then zero vertical velocity at apex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 6.58 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-066"
+    },
+    {
+      "id": "prj9231-written-067",
+      "family_uid": "prj9231-written-067",
+      "lesson": "combined",
+      "title": "Elastic energy horizontal release",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg is launched along a smooth horizontal platform 3 m above ground by a light spring of natural length 0.4 m and modulus 12 N, initially compressed 0.2 m. It starts from rest and loses contact at the spring’s natural length, then reaches the platform edge with unchanged speed and flies horizontally.</p><ol class=\"exam-parts\"><li><p>Find the initial elastic energy stored in the spring.</p> <span>[2]</span></li><li><p>Find the speed as it leaves the edge.</p> <span>[3]</span></li><li><p>Find the horizontal distance from the edge to the ground-impact point.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>0.6 J</p><p><strong>(b)</strong></p><p>1.1 m/s</p><p><strong>(c)</strong></p><p>0.849 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(E=\\frac{\\lambda x^2}{2l}=\\frac{12(0.2)^2}{2(0.4)}=0.6\\) J.</p><p>0.6 J</p><h3>Part (b)</h3><p>\\(\\frac12(1)u^2=E\\), so \\(u=\\sqrt{\\frac{2E}{1}}=1.1\\) m/s.</p><p>1.1 m/s</p><h3>Part (c)</h3><p>\\(T=\\sqrt{\\frac{3}{5}}=0.775\\) s. Range from edge \\(=uT=0.849\\) m.</p><p>0.849 m</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the elastic potential-energy formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.6 J; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert elastic energy into kinetic energy on the smooth platform.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.1 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Start free flight with horizontal velocity only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 0.849 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-067"
+    },
+    {
+      "id": "prj9231-written-068",
+      "family_uid": "prj9231-written-068",
+      "lesson": "combined",
+      "title": "Ramp flight rebound three stages",
+      "collection": "exam",
+      "prompt_html": "<p>A particle travels up a smooth ramp rising 2 m at 50° to horizontal, starting on ground at 15 m/s. It leaves the end tangentially, reaches the smooth horizontal ground without obstruction and rebounds. Coefficient of restitution with the ground is 0.7.</p><ol class=\"exam-parts\"><li><p>Find the speed at the end of the ramp.</p> <span>[3]</span></li><li><p>Find the velocity components just before the first ground impact.</p> <span>[4]</span></li><li><p>Find the total horizontal distance from the end of the ramp to the second ground impact.</p> <span>[4]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>13.6 m/s</p><p><strong>(b)</strong></p><p>horizontal = 8.74 m/s; vertical = -12.2 m/s</p><p><strong>(c)</strong></p><p>34.7 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v^2=15^2-20(2)\\), hence \\(v=13.6\\) m/s.</p><p>13.6 m/s</p><h3>Part (b)</h3><p>\\(u_x=v\\cos50^\\circ=8.74\\), \\(u_y=v\\sin50^\\circ=10.4\\). \\(T=\\frac{(u_y+\\sqrt{u_y^2+20h})}{10}=2.26\\) s. Thus \\(v_y^{-}=u_y-10T=-12.2\\) m/s.</p><p>horizontal = 8.74 m/s; vertical = -12.2 m/s</p><h3>Part (c)</h3><p>First range \\(=u_xT=19.8\\) m. Rebound vertical component \\(=-0.7v_y^{-}=8.53\\) m/s, so second range \\(=\\frac{2u_xv_y^{+}}{10}=14.9\\) m. Sum \\(=34.7\\) m.</p><p>34.7 m</p>",
+      "marks": 11,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use conservation of energy on the ramp.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 13.6 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compute the release components and the positive ground-impact time.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = 8.74 m/s; vertical = -12.2 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply restitution and add the two free-flight ranges.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 34.7 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-068"
     }
   ]
 }

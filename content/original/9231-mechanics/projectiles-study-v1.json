@@ -1,6 +1,6 @@
 {
   "fm_projectiles_components": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Projectile motion and components with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -223,7 +223,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>One clock, two directions</h2><p>\\[x=u_xt,\\qquad H=h+u_yt-\\frac12gt^2.\\] \\[v_x=u_x,\\qquad v_y=u_y-gt,\\qquad v=\\sqrt{v_x^2+v_y^2}.\\] Use \\(u_x=u\\cos\\theta\\), \\(u_y=u\\sin\\theta\\) for an angle from the horizontal. Interchange sine and cosine when the given angle is from the vertical. Gravity is downwards during the whole flight. <strong>Example.</strong> For \\((u_x,u_y)=(15,20)\\), \\(h=0\\), at \\(t=1.2\\): \\((x,H)=(18,16.8)\\) and \\((v_x,v_y)=(15,8)\\). Speed is \\(17\\) m/s, direction \\(28.1^\\circ\\) above horizontal. <strong>Physical check.</strong> Stop at the first ground contact. A downward release reaches its greatest height at release.</p>",
+      "body": "<h2>One clock, two directions</h2><p>\\[x=u_xt,\\qquad H=h+u_yt-\\frac12gt^2.\\] \\[v_x=u_x,\\qquad v_y=u_y-gt,\\qquad v=\\sqrt{v_x^2+v_y^2}.\\] Use \\(u_x=u\\cos\\theta\\), \\(u_y=u\\sin\\theta\\) for an angle from the horizontal. Interchange sine and cosine when the given angle is from the vertical. Gravity is downwards during the whole flight. <strong>Example.</strong> For \\((u_x,u_y)=(15,20)\\), \\(h=0\\), at \\(t=1.2\\): \\((x,H)=(18,16.8)\\) and \\((v_x,v_y)=(15,8)\\). Speed is \\(17\\) m/s, direction \\(28.1^\\circ\\) above horizontal. <strong>Physical check.</strong> Stop at the first ground contact. A downward release reaches its greatest height at release.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/01-components.svg\" width=\"497\" height=\"240\" alt=\"Horizontal and vertical components throughout flight.\"><figcaption>Horizontal and vertical components throughout flight.</figcaption></figure>",
       "checks": "<p>For \\(h=7\\), \\((u_x,u_y)=(8,12)\\) and \\(t=0.6\\), obtain \\(H=12.4\\) m and speed \\(10\\) m/s.</p>",
       "examTip": "<p>State the positive direction, write signed components with units, and retain unrounded values until the final answer. The common instruction is 3 significant figures, angles to 1 decimal place, unless stated otherwise.</p>"
     },
@@ -564,10 +564,370 @@
         "hint": "<p>Find the time from the vertical drop, then use constant horizontal velocity.</p>",
         "solution": "<p>The upwards velocity starts at zero. In the vertical equation use \\(y=- \\frac{245}{4}\\).</p><p>So \\(5t^2=\\frac{245}{4}\\) gives \\(\\frac{7}{2}\\,\\mathrm s\\) after launch. The negative root is outside the flight interval.</p><p>The time to the ground is \\(\\frac{7}{2}\\,\\mathrm s\\) and the horizontal distance is \\(63\\,\\mathrm m\\).</p>"
       }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-1",
+        "title": "Optional prerequisite 1",
+        "prompt": "<p>Solve \\(5t^2-20t+15=0\\).</p>",
+        "fields": [
+          {
+            "key": "roots",
+            "label": "Both roots",
+            "type": "set",
+            "expected": "{1,3}",
+            "mechanics": {
+              "kind": "set",
+              "items": [
+                {
+                  "kind": "scalar",
+                  "expected": "1",
+                  "precision": "exact",
+                  "unit": ""
+                },
+                {
+                  "kind": "scalar",
+                  "expected": "3",
+                  "precision": "exact",
+                  "unit": ""
+                }
+              ]
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Quadratic equations · P1</p>",
+        "solution": "<p>\\(5(t-1)(t-3)=0\\), so both roots are \\(1\\) and \\(3\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-2",
+        "title": "Optional prerequisite 2",
+        "prompt": "<p>Solve \\(k^2-5k+6\\le0\\).</p>",
+        "fields": [
+          {
+            "key": "interval",
+            "label": "Allowed values of k",
+            "type": "set",
+            "expected": "[2,3]",
+            "mechanics": {
+              "kind": "interval",
+              "lower": {
+                "kind": "scalar",
+                "expected": "2",
+                "precision": "exact",
+                "unit": ""
+              },
+              "upper": {
+                "kind": "scalar",
+                "expected": "3",
+                "precision": "exact",
+                "unit": ""
+              },
+              "lowerInclusive": true,
+              "upperInclusive": true,
+              "variable": "k"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Quadratic inequalities · P1</p>",
+        "solution": "<p>\\((k-2)(k-3)\\leq0\\). The upward quadratic is non-positive on \\(2\\leq k\\leq3\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-3",
+        "title": "Optional prerequisite 3",
+        "prompt": "<p>Write \\(\\sec^2\\theta\\) in terms of \\(\\tan\\theta\\).</p>",
+        "fields": [
+          {
+            "key": "identity",
+            "label": "Choose the identity",
+            "type": "choice",
+            "expected": "0",
+            "options": {
+              "0": "$1+\\tan^2\\theta$",
+              "1": "$1-\\tan^2\\theta$",
+              "2": "$\\tan^2\\theta-1$"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Trigonometric identities · Pure</p>",
+        "solution": "<p>Divide \\(\\sin^2\\theta+\\cos^2\\theta=1\\) by \\(\\cos^2\\theta\\) to obtain \\(\\tan^2\\theta+1=\\sec^2\\theta\\), where \\(\\cos\\theta\\ne0\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-4",
+        "title": "Optional prerequisite 4",
+        "prompt": "<p>Expand \\(\\sin2\\theta\\) in terms of \\(\\sin\\theta,\\cos\\theta\\).</p>",
+        "fields": [
+          {
+            "key": "identity",
+            "label": "Choose the double-angle identity",
+            "type": "choice",
+            "expected": "1",
+            "options": {
+              "0": "$\\sin\\theta\\cos\\theta$",
+              "1": "$2\\sin\\theta\\cos\\theta$",
+              "2": "$\\sin^2\\theta+\\cos^2\\theta$"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Double-angle identity · Pure</p>",
+        "solution": "<p>In \\(\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B\\), put \\(A=B=\\theta\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-5",
+        "title": "Optional prerequisite 5",
+        "prompt": "<p>Resolve a velocity of 20 m/s at 30° above horizontal.</p>",
+        "fields": [
+          {
+            "key": "ux",
+            "label": "Horizontal component",
+            "type": "number",
+            "expected": "10*sqrt(3)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10*sqrt(3)",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          },
+          {
+            "key": "uy",
+            "label": "Vertical component",
+            "type": "number",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Components · Mechanics</p>",
+        "solution": "<p>\\(u_x=20\\cos30^\\circ=10\\sqrt{3}\\) and \\(u_y=20\\sin30^\\circ=10\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-6",
+        "title": "Optional prerequisite 6",
+        "prompt": "<p>Resolve a velocity of 16 m/s at 60° to the upward vertical.</p>",
+        "fields": [
+          {
+            "key": "ux",
+            "label": "Horizontal component",
+            "type": "number",
+            "expected": "8*sqrt(3)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "8*sqrt(3)",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          },
+          {
+            "key": "uy",
+            "label": "Vertical component",
+            "type": "number",
+            "expected": "8",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "8",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Components · Mechanics</p>",
+        "solution": "<p>The reference is the upward vertical: \\(u_x=16\\sin60^\\circ=8\\sqrt{3}\\), \\(u_y=16\\cos60^\\circ=8\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-7",
+        "title": "Optional prerequisite 7",
+        "prompt": "<p>Find the speed of a particle whose velocity components are \\((12,-5)\\) m/s.</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "Speed",
+            "type": "number",
+            "expected": "13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "13",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Pythagoras · Mechanics</p>",
+        "solution": "<p>\\(v=\\sqrt{12^2+(-5)^2}=13\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-8",
+        "title": "Optional prerequisite 8",
+        "prompt": "<p>A particle starts with upward speed 18 m/s. Find its vertical velocity after 2 s.</p>",
+        "fields": [
+          {
+            "key": "vy",
+            "label": "Signed vertical velocity",
+            "type": "number",
+            "expected": "-2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "-2",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Signed SUVAT · Mechanics</p>",
+        "solution": "<p>With upwards positive, \\(v_y=18-10(2)=-2\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-9",
+        "title": "Optional prerequisite 9",
+        "prompt": "<p>A particle is dropped from rest from height 45 m. Find its landing time.</p>",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Landing time",
+            "type": "number",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "precision": "3sf",
+              "unit": "s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Constant acceleration · Mechanics</p>",
+        "solution": "<p>\\(0=45-5t^2\\). Take the positive root \\(t=3\\) s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-10",
+        "title": "Optional prerequisite 10",
+        "prompt": "<p>Find the maximum height of a particle thrown vertically upwards at 20 m/s.</p>",
+        "fields": [
+          {
+            "key": "height",
+            "label": "Greatest height",
+            "type": "number",
+            "expected": "20",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "20",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Vertical motion · Mechanics</p>",
+        "solution": "<p>Use \\(v_y^2=u_y^2-2gH\\) at \\(v_y=0\\): \\(H=\\frac{20^2}{20}=20\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-11",
+        "title": "Optional prerequisite 11",
+        "prompt": "<p>Find the acute angle below horizontal made by velocity \\((8,-6)\\) m/s.</p>",
+        "fields": [
+          {
+            "key": "angle",
+            "label": "Acute angle below horizontal in degrees",
+            "type": "number",
+            "expected": "36.86989764584402",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "36.86989764584402",
+              "precision": "1dp",
+              "unit": "degree"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Direction · Mechanics</p>",
+        "solution": "<p>\\(\\tan\\beta=\\frac{6}{8}\\) for the acute angle below horizontal, so \\(\\beta\\approx36.9^\\circ\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-12",
+        "title": "Optional prerequisite 12",
+        "prompt": "<p>Differentiate \\(y=3x-\\frac{x^2}{4}\\).</p>",
+        "fields": [
+          {
+            "key": "derivative",
+            "label": "Derivative in x",
+            "type": "polynomial",
+            "expected": "3-x/2",
+            "variables": [
+              "x"
+            ],
+            "mechanics": {
+              "kind": "symbolic",
+              "expected": "3-x/2",
+              "variables": [
+                "x"
+              ],
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Calculus · P1</p>",
+        "solution": "<p>Differentiate each term: \\(\\frac{dy}{dx}=3-\\frac{2x}{4}=3-\\frac{x}{2}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-13",
+        "title": "Optional prerequisite 13",
+        "prompt": "<p>Find the gradient of a line perpendicular to a line of gradient \\(\\frac{3}{2}\\).</p>",
+        "fields": [
+          {
+            "key": "gradient",
+            "label": "Perpendicular gradient",
+            "type": "number",
+            "expected": "-2/3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "-2/3",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Coordinate geometry · P1</p>",
+        "solution": "<p>For finite perpendicular gradients \\(m_1m_2=-1\\), hence \\(m_2=-\\frac{2}{3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-projectiles-v1-diagnostic-14",
+        "title": "Optional prerequisite 14",
+        "prompt": "<p>A particle moves without friction from a speed of 12 m/s to a point 4 m higher. Find its new speed.</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "New speed",
+            "type": "number",
+            "expected": "8",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "8",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Conservation of energy · Mechanics</p>",
+        "solution": "<p>Energy gives \\(v^2=12^2-2(10)(4)=64\\), so the positive speed is \\(8\\) m/s.</p>"
+      }
     ]
   },
   "fm_projectiles_trajectories": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Cartesian equation of a trajectory with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -781,7 +1141,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Eliminate the same time</h2><p>For \\(u_x\\ne0\\), substitute \\(t=\\frac{x}{u_x}\\) into \\(y=u_yt-\\frac{gt^2}{2}\\): \\[y=\\frac{u_y}{u_x}x-\\frac{g}{2u_x^2}x^2=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}.\\] For \\(y=Ax-Cx^2\\), \\(C>0\\): \\[u_x=\\sqrt{\\frac{g}{2C}},\\quad u_y=Au_x.\\] <strong>Example.</strong> \\(y=\\frac{3x}{4}-\\frac{x^2}{40}\\) gives \\((u_x,u_y)=(10\\sqrt{2},\\frac{15\\sqrt{2}}{2})\\), speed \\(\\frac{25\\sqrt{2}}{2}\\), angle \\(36.9^\\circ\\), range \\(30\\) and greatest height \\(\\frac{45}{8}\\). A quoted formula alone is not its derivation. Use height \\(H=h+y\\) when the origin is above the floor.</p>",
+      "body": "<h2>Eliminate the same time</h2><p>For \\(u_x\\ne0\\), substitute \\(t=\\frac{x}{u_x}\\) into \\(y=u_yt-\\frac{gt^2}{2}\\): \\[y=\\frac{u_y}{u_x}x-\\frac{g}{2u_x^2}x^2=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}.\\] For \\(y=Ax-Cx^2\\), \\(C>0\\): \\[u_x=\\sqrt{\\frac{g}{2C}},\\quad u_y=Au_x.\\] <strong>Example.</strong> \\(y=\\frac{3x}{4}-\\frac{x^2}{40}\\) gives \\((u_x,u_y)=(10\\sqrt{2},\\frac{15\\sqrt{2}}{2})\\), speed \\(\\frac{25\\sqrt{2}}{2}\\), angle \\(36.9^\\circ\\), range \\(30\\) and greatest height \\(\\frac{45}{8}\\). A quoted formula alone is not its derivation. Use height \\(H=h+y\\) when the origin is above the floor.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/03-cartesian.svg\" width=\"483\" height=\"216\" alt=\"Reconstruct initial components from a known trajectory.\"><figcaption>Reconstruct initial components from a known trajectory.</figcaption></figure>",
       "checks": "<p>For \\(y=\\frac{x}{2}-\\frac{x^2}{50}\\), recover \\(u_x=5\\sqrt{10}\\) and \\(u_y=\\frac{5\\sqrt{10}}{2}\\).</p>",
       "examTip": "<p>To earn a derivation mark, write both component displacement equations, eliminate \\(t\\) explicitly, and simplify. Merely quoting MF19 is not a derivation.</p>"
     },
@@ -1095,7 +1455,7 @@
     ]
   },
   "fm_projectiles_stages": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Multiple projectiles and rebounds with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -1201,7 +1561,7 @@
         "blocks": [
           {
             "kind": "key",
-            "html": "<p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^-<0\\), the upward rebound component is \\(v_y^+=-ev_y^-\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>"
+            "html": "<p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^{-}<0\\), the upward rebound component is \\(v_y^{+}=-ev_y^{-}\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>"
           },
           {
             "kind": "example",
@@ -1337,7 +1697,7 @@
       }
     ],
     "revision": {
-      "body": "<h2>Restart the model after an event</h2><p>A particle launched \\(\\delta\\) seconds later has local time \\(t-\\delta\\). A meeting needs both coordinates equal at the same global time and both particles airborne. At a smooth fixed surface: \\[v_s^+=v_s^-,\\qquad v_n^+=-ev_n^-.\\] <strong>Example.</strong> Initial components \\((8,15)\\) reach the floor after \\(3\\) s at \\(x=24\\). For \\(e=0.6\\), new components are \\((8,9)\\), so the next flight lasts \\(1.8\\) s, lands at \\(x=38.4\\) and rises \\(4.05\\) m. Only the normal component is scaled by \\(e\\). For \\(e=0\\) there is no new airborne rebound arc from a horizontal floor.</p>",
+      "body": "<h2>Restart the model after an event</h2><p>A particle launched \\(\\delta\\) seconds later has local time \\(t-\\delta\\). A meeting needs both coordinates equal at the same global time and both particles airborne. At a smooth fixed surface: \\[v_s^{+}=v_s^{-},\\qquad v_n^{+}=-ev_n^{-}.\\] <strong>Example.</strong> Initial components \\((8,15)\\) reach the floor after \\(3\\) s at \\(x=24\\). For \\(e=0.6\\), new components are \\((8,9)\\), so the next flight lasts \\(1.8\\) s, lands at \\(x=38.4\\) and rises \\(4.05\\) m. Only the normal component is scaled by \\(e\\). For \\(e=0\\) there is no new airborne rebound arc from a horizontal floor.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>",
       "checks": "<p>Simultaneous launches \\((8,20)\\) from \\((0,0)\\) and \\((-4,20)\\) from \\((24,0)\\) meet at \\(t=2\\), point \\((16,20)\\).</p>",
       "examTip": "<p>Separate collision calculations from free-flight calculations. This lesson is an application and a bridge to Momentum, not an extra independent requirement of §3.1.</p>"
     },
@@ -1669,7 +2029,7 @@
     ]
   },
   "fm_projectiles_flight_events": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Time of flight, range and maximum height with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -1896,14 +2256,14 @@
       }
     ],
     "revision": {
-      "body": "<h2>Choose the event first</h2><p>For \\(u_y>0\\), the rise above launch is \\(\\frac{u_y^2}{2g}\\) at time \\(\\frac{u_y}{g}\\). Only for return to launch level: \\[T=\\frac{2u_y}{g},\\qquad R=\\frac{u^2\\sin2\\theta}{g}.\\] For launch height \\(h\\) above the floor, use \\[T=\\frac{u_y+\\sqrt{u_y^2+2gh}}{g},\\quad R=u_xT.\\] <strong>Example.</strong> From \\(h=12\\), \\((u_x,u_y)=(10,-2)\\): \\(T=\\frac{(\\sqrt{61}-1)}{5}\\approx1.36\\) s, \\(R\\approx13.6\\) m and impact speed \\(\\sqrt{344}\\approx18.5\\) m/s. A downward release has maximum height \\(h\\); discard times before launch or after first impact.</p>",
+      "body": "<h2>Choose the event first</h2><p>For \\(u_y>0\\), the rise above launch is \\(\\frac{u_y^2}{2g}\\) at time \\(\\frac{u_y}{g}\\). Only for return to launch level: \\[T=\\frac{2u_y}{g},\\qquad R=\\frac{u^2\\sin2\\theta}{g}.\\] For launch height \\(h\\) above the floor, use \\[T=\\frac{u_y+\\sqrt{u_y^2+2gh}}{g},\\quad R=u_xT.\\] <strong>Example.</strong> From \\(h=12\\), \\((u_x,u_y)=(10,-2)\\): \\(T=\\frac{(\\sqrt{61}-1)}{5}\\approx1.36\\) s, \\(R\\approx13.6\\) m and impact speed \\(\\sqrt{344}\\approx18.5\\) m/s. A downward release has maximum height \\(h\\); discard times before launch or after first impact.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/02-launches.svg\" width=\"526\" height=\"389\" alt=\"Compare launches from the same and different levels.\"><figcaption>Compare launches from the same and different levels.</figcaption></figure>",
       "checks": "<p>From ground with components \\((18,10)\\): \\(T=2\\) s, \\(R=36\\) m and greatest height \\(5\\) m.</p>",
       "examTip": "<p>Use \\(v_y=0\\) for highest point, the vertical displacement equation for a height, and the horizontal equation for range. Avoid premature rounding.</p>"
     },
     "previousChecks": []
   },
   "fm_projectiles_inverse": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Unknown angles and initial speed with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -2116,14 +2476,14 @@
       }
     ],
     "revision": {
-      "body": "<h2>Find the tangent before the angle</h2><p>For target \\((d,h)\\) relative to launch, set \\(k=\\tan\\theta\\) and \\(a=\\frac{gd^2}{2u^2}\\): \\[ak^2-dk+(h+a)=0.\\] Solve for every admissible \\(k\\), then find its angle. Check the specified angle range, positive time and earlier impacts. <strong>Example.</strong> \\(u=20\\), \\((d,h)=(20,10)\\) gives \\(5k^2-20k+15=0\\), so \\(k=1,3\\): \\(\\theta=45.0^\\circ,71.6^\\circ\\). Unknown speed and angle require two independent conditions. For equal-level range \\(R\\) and greatest height \\(H\\), find \\(u_y=\\sqrt{2gH}\\), then \\(u_x=\\frac{Rg}{2u_y}\\).</p>",
+      "body": "<h2>Find the tangent before the angle</h2><p>For target \\((d,h)\\) relative to launch, set \\(k=\\tan\\theta\\) and \\(a=\\frac{gd^2}{2u^2}\\): \\[ak^2-dk+(h+a)=0.\\] Solve for every admissible \\(k\\), then find its angle. Check the specified angle range, positive time and earlier impacts. <strong>Example.</strong> \\(u=20\\), \\((d,h)=(20,10)\\) gives \\(5k^2-20k+15=0\\), so \\(k=1,3\\): \\(\\theta=45.0^\\circ,71.6^\\circ\\). Unknown speed and angle require two independent conditions. For equal-level range \\(R\\) and greatest height \\(H\\), find \\(u_y=\\sqrt{2gH}\\), then \\(u_x=\\frac{Rg}{2u_y}\\).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/04-two-angles.svg\" width=\"497\" height=\"266\" alt=\"Two trajectories to one target at the same initial speed.\"><figcaption>Two trajectories to one target at the same initial speed.</figcaption></figure>",
       "checks": "<p>Flight time \\(3\\) s and range \\(36\\) m give \\((u_x,u_y)=(12,15)\\), speed \\(3\\sqrt{41}\\) and angle \\(51.3^\\circ\\).</p>",
       "examTip": "<p>When \\(u\\) and \\(\\theta\\) are both unknown, look for two independent conditions. Solving for \\(A=\\tan\\theta\\) and \\(C=\\frac{g}{2u_x^2}\\) is often simpler than simultaneous trigonometric equations.</p>"
     },
     "previousChecks": []
   },
   "fm_projectiles_direction": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Velocity and direction of motion with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -2322,14 +2682,14 @@
       }
     ],
     "revision": {
-      "body": "<h2>Use velocity at the event</h2><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\frac{u_y-gt}{u_x}.\\] For \\(y=Ax-Cx^2\\), the tangent gradient is \\(A-2Cx\\). The chord gradient \\(\\frac{y}{x}\\) is a different quantity. <strong>Example.</strong> For \\(y=x-\\frac{x^2}{30}\\) at \\(x=20\\), \\(u_x=5\\sqrt{6}\\), gradient \\(-\\frac{1}{3}\\) and speed \\(\\frac{5\\sqrt{60}}{3}\\). Direction is \\(18.4^\\circ\\) below horizontal. A surface of nonzero gradient \\(m\\) has perpendicular velocity gradient \\(-\\frac{1}{m}\\). Check both its position and direction and stop at the first intersection.</p>",
+      "body": "<h2>Use velocity at the event</h2><p>\\[\\frac{dy}{dx}=\\frac{v_y}{v_x}=\\frac{u_y-gt}{u_x}.\\] For \\(y=Ax-Cx^2\\), the tangent gradient is \\(A-2Cx\\). The chord gradient \\(\\frac{y}{x}\\) is a different quantity. <strong>Example.</strong> For \\(y=x-\\frac{x^2}{30}\\) at \\(x=20\\), \\(u_x=5\\sqrt{6}\\), gradient \\(-\\frac{1}{3}\\) and speed \\(\\frac{5\\sqrt{60}}{3}\\). Direction is \\(18.4^\\circ\\) below horizontal. A surface of nonzero gradient \\(m\\) has perpendicular velocity gradient \\(-\\frac{1}{m}\\). Check both its position and direction and stop at the first intersection.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/05-tangent.svg\" width=\"497\" height=\"237\" alt=\"The tangent direction differs from the line from launch to the particle.\"><figcaption>The tangent direction differs from the line from launch to the particle.</figcaption></figure>",
       "checks": "<p>For \\((u_x,u_y)=(10,20)\\), normal impact on \\(y=x-15\\) occurs at \\(t=3\\), point \\((30,15)\\) and direction \\(45^\\circ\\) below horizontal.</p>",
       "examTip": "<p>A perpendicular-impact problem needs both the position equation (intersection) and the direction condition (normal to the surface).</p>"
     },
     "previousChecks": []
   },
   "fm_projectiles_constraints": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-08",
     "description": "Targets, obstacles and inclined planes with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
@@ -2535,10 +2895,245 @@
       }
     ],
     "revision": {
-      "body": "<h2>Convert the wording to a constraint</h2><p>At a wall \\(x=d\\), compare the actual height \\(H(d)\\) with its top \\(w\\). Use \\(>\\) for strict clearance and \\(\\geq\\) when equality is allowed. Check that the projectile reaches the wall before ground impact. For a fixed launch angle, if \\(h+d\\tan\\theta-w>0\\), \\[u^2\\geq\\frac{gd^2}{2\\cos^2\\theta(h+d\\tan\\theta-w)}.\\] <strong>Example.</strong> From ground at \\(45^\\circ\\), a wall \\((12,4)\\) requires \\(u\\geq6\\sqrt{5}\\). For a rising plane \\(y=mx\\) from launch, solve the intersection; do not count launch time. With components \\((12,18)\\) and \\(m=\\frac{1}{2}\\), \\(t=\\frac{12}{5}\\), \\((x,y)=(\\frac{144}{5},\\frac{72}{5})\\).</p>",
+      "body": "<h2>Convert the wording to a constraint</h2><p>At a wall \\(x=d\\), compare the actual height \\(H(d)\\) with its top \\(w\\). Use \\(>\\) for strict clearance and \\(\\geq\\) when equality is allowed. Check that the projectile reaches the wall before ground impact. For a fixed launch angle, if \\(h+d\\tan\\theta-w>0\\), \\[u^2\\geq\\frac{gd^2}{2\\cos^2\\theta(h+d\\tan\\theta-w)}.\\] <strong>Example.</strong> From ground at \\(45^\\circ\\), a wall \\((12,4)\\) requires \\(u\\geq6\\sqrt{5}\\). For a rising plane \\(y=mx\\) from launch, solve the intersection; do not count launch time. With components \\((12,18)\\) and \\(m=\\frac{1}{2}\\), \\(t=\\frac{12}{5}\\), \\((x,y)=(\\frac{144}{5},\\frac{72}{5})\\).</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/06-obstacle.svg\" width=\"569\" height=\"237\" alt=\"Wall clearance and physical intersection with a rising plane.\"><figcaption>Wall clearance and physical intersection with a rising plane.</figcaption></figure>",
       "checks": "<p>At speed \\(20\\), being at least \\(10\\) m high at \\(x=20\\) gives \\(1\\leq\\tan\\theta\\leq3\\), including both endpoints.</p>",
       "examTip": "<p>Label reference heights and horizontal distances. For a barrier, check the earliest positive intersection within the actual extent of the surface.</p>"
     },
     "previousChecks": []
+  },
+  "fm_projectiles_combined": {
+    "updatedOn": "2026-12-08",
+    "description": "Combined mechanics and exam modelling with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "previousIds": [],
+        "intro": "<p>Identify changes in constraints, obtain initial conditions from a previous stage, model release from circular motion, and construct a clear multi-part solution.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. Optional cross-topic work: complete work and energy, vertical circular motion and smooth impacts in Momentum. Review why tension is non-negative. This lesson does not gate completion of the six core projectile lessons.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Write an event table: motion model, starting position, starting velocity, acceleration or forces, ending event. While a particle is constrained to a track or circle, do not use projectile equations. Once the constraint disappears and only gravity acts, resolve the instantaneous tangent velocity and start a new free-flight clock. At a collision, position is continuous but velocity may change abruptly. Cross-topic tasks require the other chapter's methods; unlock them after the relevant prerequisites.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/08-circle-release.svg\" width=\"355\" height=\"266\" alt=\"Release from a vertical circle at zero tension.\"><figcaption>Release from a vertical circle at zero tension.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l08-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Ramp rise 1.5 m, initial speed 8 m/s, smooth ramp at \\(30^\\circ\\). Find the speed at release and the greatest height above the bottom.</p>",
+            "fields": [
+              {
+                "key": "speed",
+                "label": "Speed at ramp release",
+                "type": "number",
+                "expected": "sqrt(34)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(34)",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              },
+              {
+                "key": "height",
+                "label": "Greatest height above the bottom",
+                "type": "number",
+                "expected": "77/40",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "77/40",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Energy along the smooth ramp gives \\(v^2=8^2-2(10)(1.5)=34\\). At release, \\(u_y=\\sqrt{34}\\sin30^\\circ=\\frac{\\sqrt{34}}{2}\\). Greatest height above the bottom is \\(1.5+\\frac{u_y^2}{2g}=\\frac{3}{2}+\\frac{34}{80}=\\frac{77}{40}=1.925\\) m.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not use circular acceleration after the string detaches, or projectile equations while a track supplies a force. Transfer the state at the event, then select the new model.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l08-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>A constraint vanishes at a point with downward vertical velocity. Is the maximum height of subsequent free flight greater than the release height?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "A release has downward vertical velocity. What is its greatest subsequent height?",
+                "type": "choice",
+                "expected": "2",
+                "options": {
+                  "0": "The circle radius.",
+                  "1": "It is always zero.",
+                  "2": "The release height.",
+                  "3": "A higher point found by continuing back to the vertex."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>No; the highest point in the subsequent flight is its start.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the method and the physical interpretation. Mark allocations in this package are author-written practice guidance, not official Cambridge mark schemes.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-projectiles-v1-l08-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A particle released horizontally at 12 m/s from height 5 m hits a smooth floor with \\(e=0.5\\). Find the distance between first and second impacts.</p>",
+            "fields": [
+              {
+                "key": "distance",
+                "label": "Distance between the first and second impacts",
+                "type": "number",
+                "expected": "12",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "12",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The first drop lasts \\(1\\) s because \\(5-5t^2=0\\), so incoming vertical velocity is \\(-10\\) m/s. The smooth impact gives outgoing components \\((12,5)\\). The second flight lasts \\(\\frac{2(5)}{10}=1\\) s and travels \\(12\\) m.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Model transition",
+        "definition": "<p>An event at which the active force or constraint model changes.</p>"
+      },
+      {
+        "term": "Release",
+        "definition": "<p>The instant a constraint disappears and free flight starts.</p>"
+      },
+      {
+        "term": "Tangent velocity",
+        "definition": "<p>The instantaneous velocity along a constrained path, carried into free flight at release.</p>"
+      },
+      {
+        "term": "Energy balance",
+        "definition": "<p>A relation used to find the speed before the projectile stage starts.</p>"
+      },
+      {
+        "term": "Slack string",
+        "definition": "<p>A string exerting zero tension, no longer supplying an inward constraint force.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — smooth ramp into free flight",
+        "question": "<p>A particle moves up a smooth straight ramp of vertical rise 2.5 m at angle \\(30^\\circ\\) to horizontal. Its speed at the bottom is 10 m/s. The top is 2.5 m above ground, and the particle leaves the ramp tangentially. Find greatest height above ground and horizontal distance travelled after release before it reaches the ground (assume the ramp ends and no obstacle interferes).</p>",
+        "solution": [
+          "<p>Energy gives \\(v^2=100-2(10)(2.5)=50\\), so \\(v=5\\sqrt{2}\\).</p>",
+          "<p>At release \\(u_x=\\frac{5\\sqrt{6}}{2}\\), \\(u_y=\\frac{5\\sqrt{2}}{2}\\). Additional rise \\(=\\frac{u_y^2}{20}=\\frac{5}{8}\\) m, so greatest height is \\(\\frac{25}{8}=3.125\\) m. Solve \\(0=2.5+(\\frac{5\\sqrt{2}}{2})t-5t^2\\); the positive root is \\(\\frac{(\\sqrt{2}+\\sqrt{10})}{4}=1.144\\) s. Horizontal distance is \\((\\frac{5\\sqrt{6}}{2})t\\approx7.01\\) m.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — release from a vertical circle",
+        "question": "<p>A particle on a light inextensible string of length 2 m moves anticlockwise in a vertical circle, starting at its lowest point with speed \\(\\sqrt{85}\\,\\mathrm{m\\,s^{-1}}\\). The lowest point is 1 m above horizontal ground. Find the height at which the string first becomes slack, and the greatest height subsequently attained before landing. Neglect any later interaction with the string; assume it detaches at slackness.</p>",
+        "solution": [
+          "<p>Let \\(\\phi\\) be the angle from the downward vertical, measured in the direction of motion. The height above the lowest point is \\(2(1-\\cos\\phi)\\). Energy gives</p>",
+          "<p>\\[v^2=85-40(1-\\cos\\phi)=45+40\\cos\\phi.\\]</p>",
+          "<p>The inward radial equation is \\(T-mg\\cos\\phi=\\frac{mv^2}{2}\\). At \\(T=0\\), \\(v^2=-20\\cos\\phi\\). Thus \\(45+40\\cos\\phi=-20\\cos\\phi\\), so \\(\\cos\\phi=-\\frac{3}{4}\\). Height above ground is \\(1+2(1+\\frac{3}{4})=4.5\\) m. The release speed squared is 15. The tangent has upward component \\(v\\sin\\phi\\) with \\(\\sin^2\\phi=\\frac{7}{16}\\), and a leftward horizontal component because \\(\\cos\\phi<0\\). Additional rise \\(=\\frac{15(\\frac{7}{16})}{20}=\\frac{21}{64}\\) m. Greatest height is \\(\\frac{309}{64}=4.83\\) m.</p>",
+          "<p>Check the string is initially taut and the release occurs on the rising half of the circle. The horizontal sign does not affect the greatest height. Do not continue using circular-motion equations after release.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — mixed exam technique",
+        "question": "<p>A particle from ground has trajectory \\(y=\\frac54x-\\frac1{20}x^2\\). It strikes the smooth floor and rebounds with \\(e=\\frac{2}{5}\\). Find the first impact speed and the second range measured from the first landing.</p>",
+        "solution": [
+          "<p>\\(u_x=10\\), \\(u_y=12.5\\).</p>",
+          "<p>The first range is 25 m, and impact components are \\((10,-12.5)\\). Speed \\(=\\sqrt{100+156.25}=\\frac{5\\sqrt{41}}{2}=16.0\\,\\mathrm{m\\,s^{-1}}\\). After rebound \\((10,5)\\); second flight time \\(1\\) s, second range \\(10\\) m.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Carry the state across the transition</h2><p>Use energy or radial forces while constrained. At release carry position and tangent velocity into a new free-flight clock. At an impact, position stays continuous but velocity may change. <strong>Ramp example.</strong> A \\(2.5\\) m smooth rise from speed \\(10\\) leaves speed \\(5\\sqrt{2}\\). At \\(30^\\circ\\), \\(u_y=\\frac{5\\sqrt{2}}{2}\\), so the greatest ground height is \\(\\frac{25}{8}\\) m. <strong>Circle example.</strong> With \\(r=2\\), lowest height \\(1\\), initial speed \\(\\sqrt{85}\\): zero tension gives \\(\\cos\\phi=-\\frac{3}{4}\\), release height \\(4.5\\), \\(v^2=15\\) and subsequent greatest height \\(\\frac{309}{64}\\) m. The release is leftwards and upwards. These are optional cross-topic applications, not new independent requirements of section 3.1.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/08-circle-release.svg\" width=\"355\" height=\"266\" alt=\"Release from a vertical circle at zero tension.\"><figcaption>Release from a vertical circle at zero tension.</figcaption></figure>",
+      "checks": "<p>For a downward release the maximum height after release is the release height; the earlier mathematical vertex is outside that flight.</p>",
+      "examTip": "<p>Show the method and the physical interpretation. Mark allocations in this package are author-written practice guidance, not official Cambridge mark schemes.</p>"
+    },
+    "previousChecks": [],
+    "examPractice": {
+      "starters": [
+        {
+          "id": "fm-projectiles-v1-mixed-1",
+          "title": "Unknown speed and perpendicular landing",
+          "marks": 9,
+          "question": "<p>A particle is projected from the foot \\(O\\) of a rising plane whose equation is \\(y=\\frac{x}{2}\\). It lands on the plane at \\(P(24,12)\\), where its direction of motion is perpendicular to the plane. The origin is at \\(O\\).</p><p>(a) Write down the two conditions on \\(A,C\\) when the trajectory is \\(y=Ax-Cx^2\\), and hence find the equation of the trajectory. [4]</p><p>(b) Find the initial speed and angle of projection. [3]</p><p>(c) Find the time of flight and the impact speed. [2]</p>",
+          "solution": "<p><strong>Part (a)</strong> At \\(P\\), \\(24A-576C=12\\) (M1). Perpendicular gradient is \\(-2\\); \\(A-48C=-2\\) (M1). Thus \\(A-24C=\\frac{1}{2}\\), so \\(24C=\\frac{5}{2}\\) and \\(C=\\frac{5}{48}\\) (A1), \\(A=3\\), hence \\(y=3x-\\frac{5x^2}{48}\\) (A1).</p><p><strong>Part (b)</strong> Compare \\(C=\\frac{g}{2u_x^2}\\) to obtain \\(u_x^2=48\\) and \\(u_x=4\\sqrt{3}\\) (M1). Since \\(u_y=3u_x=12\\sqrt{3}\\), speed is \\(4\\sqrt{30}=21.9\\) m/s (A1); angle \\(\\tan^{-1}3=71.6^\\circ\\) (A1).</p><p><strong>Part (c)</strong> \\(t=\\frac{24}{4\\sqrt{3}}=2\\sqrt{3}=3.46\\) s (B1). At impact gradient \\(=-2\\), so \\(v_y=-8\\sqrt{3}\\); speed \\(=4\\sqrt{15}=15.5\\) m/s (B1). The path above the plane has \\(y-\\frac{x}{2}=(\\frac{5}{48})x(24-x)>0\\) for \\(0<x<24\\), so this is the first impact after launch.</p>",
+          "hint": "<p>Use the position condition and the instantaneous direction or physical flight interval. Write full working before revealing the solution.</p>",
+          "marking": "<p>Maths4U author-written guidance. The M/A/B criteria are stated beside the worked steps; they are not an official Cambridge scheme.</p>"
+        },
+        {
+          "id": "fm-projectiles-v1-mixed-2",
+          "title": "Two perpendicular directions",
+          "marks": 8,
+          "question": "<p>A particle is projected upwards from ground. Its horizontal velocity component is positive and constant but unknown. At \\(t=1\\) s its vertical velocity component is 6 m/s. The directions of motion at \\(t=1\\) s and \\(t=3\\) s are perpendicular.</p><p>(a) Find the initial vertical component of velocity and the vertical component at \\(t=3\\) s. [2]</p><p>(b) Find the horizontal component and the initial speed. [3]</p><p>(c) Find its direction of motion at \\(t=3\\) s, and show that the particle is still airborne at that time. [3]</p>",
+          "solution": "<p><strong>Part (a)</strong> \\(u_y=6+10=16\\) m/s (B1); \\(v_{y,3}=16-30=-14\\) m/s (B1).</p><p><strong>Part (b)</strong> If \\(u_x=c>0\\), perpendicular gradients give \\((\\frac{6}{c})(-\\frac{14}{c})=-1\\) (M1), so \\(c=2\\sqrt{21}\\) m/s (A1). Initial speed \\(=\\sqrt{84+256}=2\\sqrt{85}=18.4\\) m/s (A1).</p><p><strong>Part (c)</strong> \\(\\tan\\beta=-\\frac{14}{2\\sqrt{21}}\\) (M1), giving \\(56.8^\\circ\\) below horizontal (A1). At 3 s, \\(y=16(3)-5(3)^2=3\\) m above ground, so the event precedes landing (A1).</p>",
+          "hint": "<p>Use the position condition and the instantaneous direction or physical flight interval. Write full working before revealing the solution.</p>",
+          "marking": "<p>Maths4U author-written guidance. The M/A/B criteria are stated beside the worked steps; they are not an official Cambridge scheme.</p>"
+        },
+        {
+          "id": "fm-projectiles-v1-mixed-3",
+          "title": "Two angles, one opening",
+          "marks": 11,
+          "question": "<p>A particle is projected from level ground at speed 20 m/s and passes through an opening at \\((20,10)\\) m. A thin wall of height 3 m stands 36 m from the launch point. Both obstacles are in the same vertical plane as the motion; the opening does not affect motion.</p><p>(a) Derive the equation for \\(k=\\tan\\theta\\) and find both possible angles of projection. [4]</p><p>(b) Find the horizontal range for each of the two trajectories. [3]</p><p>(c) Determine which, if either, will reach the wall and pass above its top. Justify your conclusion by using the trajectory equations and checking the range. [4]</p>",
+          "solution": "<p><strong>Part (a)</strong> Use \\(y=xk-\\frac{5x^2(1+k^2)}{u^2}\\) (M1). At \\((20,10)\\), \\(10=20k-5(1+k^2)\\), so \\(k^2-4k+3=0\\) (A1). Solve to get \\(k=1,3\\) (M1). Hence \\(45.0^\\circ\\) or \\(71.6^\\circ\\) (A1).</p><p><strong>Part (b)</strong> For each root, \\(R=\\frac{2u^2k}{g(1+k^2)}\\) (M1). With \\(k=1\\), \\(R=40\\) m (A1). With \\(k=3\\), \\(R=24\\) m (A1).</p><p><strong>Part (c)</strong> Steeper path lands before the wall (\\(24<36\\)) (B1). Shallower path has equation \\(y=x-\\frac{x^2}{40}\\) (M1). At \\(x=36\\), \\(y=36-\\frac{1296}{40}=3.6\\) m (A1). It clears the 3 m wall by 0.6 m; only the shallower launch meets both conditions (A1).</p>",
+          "hint": "<p>Use the position condition and the instantaneous direction or physical flight interval. Write full working before revealing the solution.</p>",
+          "marking": "<p>Maths4U author-written guidance. The M/A/B criteria are stated beside the worked steps; they are not an official Cambridge scheme.</p>"
+        }
+      ],
+      "needs": {}
+    }
   }
 }

@@ -4,7 +4,7 @@ import {contentPackage,packageTopic} from "../src/lib/content-package-content";
 import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsForTopic} from "../src/lib/square-content";
 import {packageTask} from "../src/lib/content-packages";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
-const p=contentPackage("9231-mechanics-projectiles");
+const p=contentPackage("9231-mechanics-projectiles","1.0.0");
 test("Further Mechanics Projectiles: 27 supplied tasks, 70 parts, 219 marks and all nine diagrams",()=>{
  const written=p.questions.filter(q=>q.collection==="exam");assert.equal(written.length,27);assert.equal(written.reduce((n,q)=>n+q.parts.length,0),70);assert.equal(written.reduce((n,q)=>n+q.marks,0),219);
  assert.equal(written.filter(q=>q.provenance).length,27);assert.deepEqual(p.source.held,[]);assert.equal(p.lessons.length,3);
@@ -21,11 +21,11 @@ test("Projectiles: complete states, both crossings, every matched launch setting
 });
 test("Projectiles: every complete key, omitted/wrong fields, protected provenance, KaTeX, marking and review",()=>{
  for(const l of p.lessons){
-  const dto=squarePublicLesson(packageTopic(l.id)!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
+  const dto=squarePublicLesson(packageTopic(l.id,p.version)!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   for(const hidden of ['"expected"','"source_uid"','"ownerProvenance"','"verification"','source_archive'])assert(!JSON.stringify(dto).includes(hidden));
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution])])assert(!text.includes("katex-error"),l.id);
   for(const e of dto.examples)assert((e.question+e.solution).includes('class="katex"'),e.title);
-  for(const q of questionsForTopic(l.id)){
+  for(const q of questionsForTopic(l.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,c)=>sum+c.marks,0),q.marks);
    for(const value of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(c=>c.html)])assert(!value.includes("katex-error"),q.id);
    if(!q.fields.length){assert.equal(gradeSquare(q,{}).valid,false);continue;}

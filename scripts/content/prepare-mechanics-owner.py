@@ -18,11 +18,13 @@ def md(raw,images=None):
   value=m[1]if m[1]is not None else m[2]
   value=value.replace(r'\tfrac',r'\frac').replace(r'\mathrm{m/s}',r'\mathrm{m\,s^{-1}}')
   value=re.sub(r'\\sqrt\s*(\d+)',lambda x:r'\sqrt{'+x[1]+'}',value)
+  value=re.sub(r'\^([+-])(?=[^0-9]|$)',r'^{\1}',value)
   value=stacked(value) if '/'in value else value
   return r'\('+value+r'\)'if m[1]is not None else r'\['+value+r'\]'
  return re.sub(r'\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]',formula,out)
 def media(chapter,path,alt):
- source=SOURCE/chapter/path.replace('.png','.svg');relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(('\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n').encode('utf-8'))
+ assert re.fullmatch(r'assets/(?:questions/)?[a-z0-9]+(?:[-_][a-z0-9]+)*\.(?:png|svg)',path),path
+ source=SOURCE/chapter/path.replace('.png','.svg');assert source.resolve().is_relative_to((SOURCE/chapter).resolve());relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(('\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n').encode('utf-8'))
  from xml.etree import ElementTree as E
  root=E.fromstring(source.read_bytes());assert not re.search(rb'<(?:script|foreignObject|image)\b',source.read_bytes())
  box=[float(x)for x in root.attrib['viewBox'].split()];width,height=round(box[2]),round(box[3])
@@ -95,8 +97,8 @@ def lesson(chapter,n,old_study):
  sections=[dict(id='understand-v1',label='Understand and try',title='What model should I use?',minutes=12,level=level,requirementStatus='optional'if optional else'required',previousIds=[s['id']for s in old.get('sections',[])],intro=convert(goal),blocks=[dict(kind='text',title='Before you begin',html=convert(before))]+blocks[:first]+[turns[0]]),dict(id='reason-v1',label='Examples and decisions',title='How do I justify the method?',minutes=18,level=level,requirementStatus='optional'if optional else'required',intro=convert('Predict the first step before opening the worked example. Keep exact values until the last calculation.'),blocks=blocks[first:]+[dict(kind='mistake',html=convert(mistake)),stop,dict(kind='tip',html=convert(tip))]),dict(id='independent-v1',label='Independent practice',title='Can I apply this independently?',minutes=15,level=level,requirementStatus='optional'if optional else'required',intro=convert('Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.'),blocks=[turns[1]])]
  if data.get('explorer'):sections[0]['blocks'].insert(-1,dict(kind='mechanics',id=f'fm-{chapter}-v1-l{n:02d}-explorer',chapter=chapter,exploration=data['explorer']))
  for extra in data.get('extra_explorers',[]):sections[1]['blocks'].insert(0,dict(kind='mechanics',id=f'fm-{chapter}-v1-l{n:02d}-'+extra,chapter=chapter,exploration=extra))
- revision=dict(body=convert(data['revision']),checks=convert(data['revision_check']),examTip=convert(tip))
- study=dict(updatedOn='2026-12-07',description=(title+' with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.')[:160],sections=sections,glossary=[dict(term=k,definition=convert(v))for k,v in data['glossary']],examples=examples,revision=revision,previousChecks=[b for sec in old.get('sections',[])for b in sec['blocks']if b['kind']=='check']+old.get('extraPractice',[]))
+ revision=dict(body=convert(data['revision'])+next(iter(images.values()),''),checks=convert(data['revision_check']),examTip=convert(tip))
+ study=dict(updatedOn='2026-12-08',description=(title+' with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.')[:160],sections=sections,glossary=[dict(term=k,definition=convert(v))for k,v in data['glossary']],examples=examples,revision=revision,previousChecks=[b for sec in old.get('sections',[])for b in sec['blocks']if b['kind']=='check']+old.get('extraPractice',[]))
  packaged=dict(key=key,id=ident,title=title,summary=goal,objective=goal,before=convert(before),ideas=''.join(b['html']for b in blocks if 'html'in b),method=convert(data.get('method','Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.')),mistakes=[mistake,'Check the sign convention and units.','Reject a root outside the physical model.'],examples=[dict(title=e['title'],question=e['question'],solution=''.join(e['solution']),verification=f'fm-{chapter}-v1-l{n:02d}-example-{j+1}')for j,e in enumerate(examples[:4])])
  return study,packaged,ledger,images
 
@@ -104,6 +106,10 @@ def build(chapter,through):
  base=json.loads((OUT/(chapter+'-v1.json')).read_text(encoding='utf-8'));old_study=json.loads((OUT/(chapter+'-study.json')).read_text(encoding='utf-8'));studies=copy.deepcopy(old_study);lessons={l['id']:l for l in base['lessons']};ledgers={};images={}
  for n in range(1,through+1):
   study,packaged,ledger,imgs=lesson(chapter,n,old_study);studies[packaged['id']]=study;lessons[packaged['id']]=packaged;ledgers[str(n)]=ledger;images.update(imgs)
+ if chapter=='projectiles':
+  from mechanics_owner_supplements import projectiles_diagnostic,projectiles_mixed
+  studies[MAP[chapter][0][1]]['extraPractice']=projectiles_diagnostic(md,SOURCE/chapter)
+  if through==8:studies[MAP[chapter][7][1]]['examPractice']=projectiles_mixed(md,SOURCE/chapter)
  source=json.loads((SOURCE/chapter/'practice/questions.json').read_text(encoding='utf-8'));qs=[convert_question(q,chapter,images)for q in source['questions']if q['lesson']<=through]
  normalize=lambda s:re.sub(r'\s+',' ',re.sub(r'</?(?:p|div|span|h[1-6]|ol|ul|li|strong|em|figure|figcaption|img|table|thead|tbody|tr|td|th)\b[^>]*>','',s)).strip().lower()
  seen={normalize(q['prompt_html']):q['id']for q in base['questions']};held=[];unique=[]

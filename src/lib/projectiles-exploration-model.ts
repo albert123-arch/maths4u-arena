@@ -8,7 +8,7 @@ export function projectileFlight(speed:number,angleDegrees:number,launchHeight=0
 export type ProjectileFlight=ReturnType<typeof projectileFlight>;
 export function projectilePoint(flight:ProjectileFlight,time:number){
  if(!Number.isFinite(time))throw Error("Choose a finite elapsed time.");const t=Math.max(0,Math.min(flight.time,time));
- return {time:t,x:flight.ux*t,y:Math.max(0,flight.launchHeight+flight.uy*t-projectileGravity*t*t/2),vx:flight.ux,vy:flight.uy-projectileGravity*t,speed:Math.hypot(flight.ux,flight.uy-projectileGravity*t),direction:Math.atan2(flight.uy-projectileGravity*t,flight.ux)*180/Math.PI};
+ return {time:t,x:flight.ux*t,y:Math.max(0,flight.launchHeight+flight.uy*t-projectileGravity*t*t/2),vx:flight.ux,vy:flight.uy-projectileGravity*t,speed:Math.hypot(flight.ux,flight.uy-projectileGravity*t),direction:Math.hypot(flight.ux,flight.uy-projectileGravity*t)<1e-10?undefined:Math.atan2(flight.uy-projectileGravity*t,flight.ux)*180/Math.PI};
 }
 
 export function projectileHeightCrossings(flight:ProjectileFlight,targetHeight:number){
@@ -70,4 +70,15 @@ export function projectileFloorRebound(ux:number,uy:number,restitution:number,la
  if(![ux,uy,restitution,launchHeight].every(Number.isFinite)||ux<0||uy<0||restitution<0||restitution>1)throw Error("Use non-negative launch components and 0 ≤ e ≤ 1.");
  const first=projectileFlight(Math.hypot(ux,uy),Math.atan2(uy,ux)*180/Math.PI,launchHeight),impact=projectilePoint(first,first.time),outgoingY=-restitution*impact.vy,second=projectileFlight(Math.hypot(ux,outgoingY),Math.atan2(outgoingY,ux)*180/Math.PI);
  return {first,impact,outgoingX:ux,outgoingY,second,totalTime:first.time+second.time,totalRange:impact.x+second.range};
+}
+
+export function projectileRampRelease(bottomSpeed:number,rise:number,angle:number){
+ if(![bottomSpeed,rise,angle].every(Number.isFinite)||bottomSpeed<0||rise<0||angle<0||angle>90)throw Error("Use non-negative speed and rise and an upward ramp angle.");
+ const speedSquared=bottomSpeed**2-2*projectileGravity*rise;if(speedSquared<0)return undefined;const speed=Math.sqrt(speedSquared);return {speed,flight:projectileFlight(speed,angle,rise)};
+}
+export function projectileCircleRelease(initialSpeed:number,radius:number,lowestHeight:number){
+ if(![initialSpeed,radius,lowestHeight].every(Number.isFinite)||initialSpeed<0||radius<=0||lowestHeight<0)throw Error("Use positive radius and non-negative speed and lowest height.");
+ const cosine=(2*projectileGravity*radius-initialSpeed**2)/(3*projectileGravity*radius);if(cosine< -1-1e-12||cosine>1e-12)return undefined;
+ const c=Math.max(-1,Math.min(0,cosine)),sine=Math.sqrt(1-c*c),speedSquared=-projectileGravity*radius*c,speed=Math.sqrt(speedSquared),height=lowestHeight+radius*(1-c),vx=speed*c,vy=speed*sine;
+ return {angle:Math.acos(c)*180/Math.PI,height,vx,vy,speedSquared,greatestHeight:height+vy**2/(2*projectileGravity)};
 }

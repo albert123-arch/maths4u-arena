@@ -89,6 +89,15 @@ def verify_teaching(chapter,n):
   assert S.simplify(vs/2+vn*S.sqrt(3)/2-(1+9*S.sqrt(3)/4))==0
   assert 8*2==24-4*2 and 20*2-5*4==20 and 10*S.Rational(18,10)==18
   return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=9)
+ if (chapter,n)==('projectiles',8):
+  t=(S.sqrt(2)+S.sqrt(10))/4;uy=5*S.sqrt(2)/2
+  assert S.simplify(S.Rational(5,2)+uy*t-5*t*t)==0 and S.Rational(5,2)+uy*uy/20==S.Rational(25,8)
+  c=-S.Rational(3,4);v2=85-40*(1-c);assert v2==-20*c==15
+  H=1+2*(1-c);assert H==S.Rational(9,2) and H+v2*(1-c*c)/20==S.Rational(309,64)
+  assert S.sqrt(100+S.Rational(25,2)**2)==5*S.sqrt(41)/2 and S.Rational(2,5)*S.Rational(25,2)==5
+  assert 64-30==34 and S.Rational(3,2)+S.Rational(34,80)==S.Rational(77,40)
+  assert S.sqrt(2*10*5)==10 and 12*(2*S.Rational(1,2)*10/10)==12
+  return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=10)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -190,4 +199,19 @@ Only the normal component is scaled by $e$. For $e=0$ there is no new airborne r
  revision_check=r'Simultaneous launches $(8,20)$ from $(0,0)$ and $(-4,20)$ from $(24,0)$ meet at $t=2$, point $(16,20)$.',
  explorer='rebound',prerequisite='Optional cross-topic work. Learn coefficient of restitution and smooth oblique impact in the Momentum chapter before using the collision step. Keep component equations and separate local clocks for free flight.',
  mistake='Geometrically crossing paths do not prove a meeting. Compare both coordinates at the same global time. After a collision, reset elapsed time and alter only the physically affected velocity component.'
+)
+
+TEACHING['projectiles',8]=dict(
+ stop=[choice('decision','A release has downward vertical velocity. What is its greatest subsequent height?', 'The release height.', 'A higher point found by continuing back to the vertex.', 'The circle radius.', 'It is always zero.')],
+ yt=[[numeric('speed','Speed at ramp release','sqrt(34)','m/s'),numeric('height','Greatest height above the bottom','77/40','m')],[numeric('distance','Distance between the first and second impacts','12','m')]],
+ yt_solutions=[r'Energy along the smooth ramp gives $v^2=8^2-2(10)(1.5)=34$. At release, $u_y=\sqrt{34}\sin30^\circ=\sqrt{34}/2$. Greatest height above the bottom is $1.5+u_y^2/(2g)=3/2+34/80=77/40=1.925$ m.',r'The first drop lasts $1$ s because $5-5t^2=0$, so incoming vertical velocity is $-10$ m/s. The smooth impact gives outgoing components $(12,5)$. The second flight lasts $2(5)/10=1$ s and travels $12$ m.'],
+ glossary=[('Model transition','An event at which the active force or constraint model changes.'),('Release','The instant a constraint disappears and free flight starts.'),('Tangent velocity','The instantaneous velocity along a constrained path, carried into free flight at release.'),('Energy balance','A relation used to find the speed before the projectile stage starts.'),('Slack string','A string exerting zero tension, no longer supplying an inward constraint force.')],
+ revision=r'''## Carry the state across the transition
+Use energy or radial forces while constrained. At release carry position and tangent velocity into a new free-flight clock. At an impact, position stays continuous but velocity may change.
+**Ramp example.** A $2.5$ m smooth rise from speed $10$ leaves speed $5\sqrt2$. At $30^\circ$, $u_y=5\sqrt2/2$, so the greatest ground height is $25/8$ m.
+**Circle example.** With $r=2$, lowest height $1$, initial speed $\sqrt{85}$: zero tension gives $\cos\phi=-3/4$, release height $4.5$, $v^2=15$ and subsequent greatest height $309/64$ m. The release is leftwards and upwards.
+These are optional cross-topic applications, not new independent requirements of section 3.1.''',
+ revision_check=r'For a downward release the maximum height after release is the release height; the earlier mathematical vertex is outside that flight.',
+ prerequisite='Optional cross-topic work: complete work and energy, vertical circular motion and smooth impacts in Momentum. Review why tension is non-negative. This lesson does not gate completion of the six core projectile lessons.',
+ mistake='Do not use circular acceleration after the string detaches, or projectile equations while a track supplies a force. Transfer the state at the event, then select the new model.'
 )

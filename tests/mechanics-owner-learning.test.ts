@@ -8,7 +8,7 @@ import {renderContent} from "../src/lib/content";
 import type {ExactField} from "../src/lib/exact-answer";
 import type {PackageQuestion} from "../src/lib/content-package-schema";
 type Check={kind:string;id:string;fields:ExactField[]};
-type SourceLesson={sections:{blocks:Check[]}[];examples:unknown[];glossary:unknown[]};
+type SourceLesson={extraPractice?:Check[];sections:{blocks:Check[]}[];examples:unknown[];glossary:unknown[]};
 const root="content/original/9231-mechanics/";
 const answers=(fields:ExactField[])=>Object.fromEntries(fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 for(const chapter of ["projectiles","equilibrium"]){
@@ -25,9 +25,9 @@ for(const chapter of ["projectiles","equilibrium"]){
  test(chapter+": every completed lesson check, separate solution, A4 and hidden-key DTO",()=>{
   for(const l of p.lessons){const raw=rawStudy[l.id];const checks=raw.sections.flatMap(s=>s.blocks).filter(b=>b.kind==="check"&&b.id.startsWith("fm-"+chapter+"-v1-"));if(!checks.length)continue;
    const layout=studyLayout(l.id,p.version)!;assert(layout);assert(studyRevision(l.id,p.version));assert(!/"(?:expected|retry|parameters)"\s*:/.test(JSON.stringify(layout)),l.id);
-   assert.equal(checks.length,3);assert(raw.examples.length>=3);assert(raw.glossary.length>=5);
+   assert.equal(checks.length,3);checks.push(...raw.extraPractice??[]);assert(raw.examples.length>=3);assert(raw.glossary.length>=5);
    for(const c of checks){const a=answers(c.fields);assert.equal(gradeStudyCheck(l.id,c.id,a,p.version)?.status,"correct",c.id);assert(studyCheckSolution(l.id,c.id,p.version)?.includes("katex")||studyCheckSolution(l.id,c.id,p.version)!.length>20);for(const f of c.fields){const missing={...a};delete missing[f.key];assert.notEqual(gradeStudyCheck(l.id,c.id,missing,p.version)?.status,"correct",c.id);const wrong=f.type==="choice"?Object.keys(f.options!).find(k=>k!==f.expected)!:"999";assert.notEqual(gradeStudyCheck(l.id,c.id,{...a,[f.key]:wrong},p.version)?.status,"correct",c.id);}}
-   const content=JSON.stringify(squarePublicLesson(packageTopic(l.id,p.version)!));assert(!content.includes('"expected"'));assert(!content.includes("katex-error"),l.id);
+   const content=JSON.stringify(squarePublicLesson(packageTopic(l.id,p.version)!));assert(!content.includes('"expected"'));assert(!content.includes("katex-error"),l.id);assert(layout.study.sections.some(section=>section.blocks.some(block=>"html"in block&&block.html.includes("<img"))),l.id+" actual SVG must survive sanitisation");
   }
  });
  test(chapter+": complete new-bank keys, wrong/missing responses, multipart manual marking and rendered options",()=>{
@@ -40,3 +40,9 @@ for(const chapter of ["projectiles","equilibrium"]){
   }
  });
 }
+
+test("reviewed mechanics SVG paths survive rendering without widening private/external image access",()=>{
+ assert(renderContent('<img src="/assets/study/9231-mechanics/projectiles-v1/01-components.svg" alt="Components">').includes('<img'));
+ assert(renderContent('<img src="/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-001.svg" alt="Force diagram">').includes('<img'));
+ for(const src of ['https://example.com/private.svg','/assets/study/9231-mechanics/unknown-v1/test.svg','/assets/study/9231-mechanics/projectiles-v1/../private.svg','/api/exam-archive/assets/private','/assets/study/9231-mechanics/projectiles-v1/01-components.svg?token=x'])assert(!renderContent('<img src="'+src+'" alt="Hidden">').includes('<img'));
+});
