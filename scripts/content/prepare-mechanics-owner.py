@@ -10,7 +10,7 @@ MAP={
  'projectiles':[('components','fm_projectiles_components','01-components.md'),('flight_events','fm_projectiles_flight_events','02-flight-events.md'),('trajectories','fm_projectiles_trajectories','03-cartesian.md'),('inverse','fm_projectiles_inverse','04-inverse.md'),('direction','fm_projectiles_direction','05-direction.md'),('constraints','fm_projectiles_constraints','06-obstacles.md'),('stages','fm_projectiles_stages','07-meetings-rebounds.md'),('combined','fm_projectiles_combined','08-combined.md')],
  'equilibrium':[('moments','fm_equilibrium_moments','01-moments.md'),('beams','fm_equilibrium_beams','02-beams.md'),('wires','fm_equilibrium_wires','03-wires.md'),('laminas','fm_equilibrium_laminas','04-laminas.md'),('solids','fm_equilibrium_solids','05-solids.md'),('suspension','fm_equilibrium_suspension','06-suspension.md'),('contacts','fm_equilibrium_contacts','07-friction.md'),('toppling','fm_equilibrium_toppling','08-toppling.md'),('modelling','fm_equilibrium_modelling','09-exam-modelling.md')]
 }
-def dump(p,obj):p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def dump(p,obj):p.write_bytes((json.dumps(obj,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
 def md(raw,images=None):
  raw=re.sub(r'\{\s*width=\d+%\s*\}','',raw).replace('.png)', '.svg)')
  out=basic_md(raw,images)
@@ -21,7 +21,7 @@ def md(raw,images=None):
   return r'\('+value+r'\)'if m[1]is not None else r'\['+value+r'\]'
  return re.sub(r'\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]',formula,out)
 def media(chapter,path,alt):
- source=SOURCE/chapter/path.replace('.png','.svg');relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text('\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
+ source=SOURCE/chapter/path.replace('.png','.svg');relative=f'/assets/study/9231-mechanics/{chapter}-v1/'+path.removeprefix('assets/').replace('.png','.svg');dest=ROOT/'public'/relative.lstrip('/');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(('\n'.join(line.rstrip()for line in source.read_text(encoding='utf-8').splitlines())+'\n').encode('utf-8'))
  from xml.etree import ElementTree as E
  root=E.fromstring(source.read_bytes());assert not re.search(rb'<(?:script|foreignObject|image)\b',source.read_bytes())
  box=[float(x)for x in root.attrib['viewBox'].split()];width,height=round(box[2]),round(box[3])
