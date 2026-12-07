@@ -3,3 +3,6 @@ export const radians=(degrees:number)=>degrees*Math.PI/180;
 export const degrees=(radians:number)=>radians*180/Math.PI;
 const finite=(...values:number[])=>{if(values.some(v=>!Number.isFinite(v)))throw Error("Use finite model values.");};
 export function forceMoment(force:number,distance:number,angle:number){finite(force,distance,angle);if(force<0||distance<0)throw Error("Force magnitude and distance must be non-negative.");const moment=force*distance*Math.sin(radians(angle));return {moment:Math.abs(moment)<1e-10?0:moment,arm:Math.abs(distance*Math.sin(radians(angle)))};}
+
+export function beamReactions(weight:number,load:number,x:number){finite(weight,load,x);if(weight<=0||load<0||x<0||x>8)throw Error("Keep the load on the 8 m beam, with positive beam weight.");const rb=(2*weight+load*(x-2))/4,ra=weight+load-rb;return {ra,rb,gx:(4*weight+x*load)/(weight+load),valid:ra>=-1e-10&&rb>=-1e-10};}
+export function hingedHorizontalRod(weight:number,load:number,angle:number){finite(weight,load,angle);if(weight<0||load<0||angle<=0||angle>=180)throw Error("An upward string must make a nonzero angle to the rod.");const tension=(weight/2+load)/Math.sin(radians(angle)),hx=tension*Math.cos(radians(angle)),hy=weight+load-tension*Math.sin(radians(angle));return {tension,hx,hy,magnitude:Math.hypot(hx,hy),direction:degrees(Math.atan2(hy,hx))};}

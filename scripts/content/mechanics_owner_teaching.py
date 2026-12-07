@@ -103,6 +103,12 @@ def verify_teaching(chapter,n):
   assert 2*(-7)-3*4==-26 and (12+18)==30 and S.Rational(18*5,30)==3
   assert 5*12*S.sin(S.pi/6)==30
   return dict(sourceExamples=2,additionalExamples=1,stop=1,yourTurns=2,independentAssertions=6)
+ if (chapter,n)==('equilibrium',2):
+  T=S.Rational(60*2+40*4,2);assert T==140 and T*S.cos(S.pi/6)==70*S.sqrt(3) and 100-T/2==30
+  assert S.sqrt((70*S.sqrt(3))**2+30**2)==20*S.sqrt(39)
+  assert S.Rational(80*2,3)==S.Rational(160,3) and S.Rational(840-270,120)==S.Rational(19,4)
+  assert S.simplify(S.Rational(48,2)/S.sin(S.pi/3))==16*S.sqrt(3) and S.Rational(60*S.Rational(5,2)+40*4,3)==S.Rational(310,3)
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -232,3 +238,8 @@ Choose anticlockwise positive. A force through the pivot has zero moment. A smoo
 **Example.** At $(3,2)$ m, force $(6,8)$ N has moment $24-12=12$ N m anticlockwise. Zero resultant force alone does not establish equilibrium.''',revision_check='At $(2,3)$ m a force $(4,-7)$ N has moment $-26$ N m. Check both perpendicular arms.',
  extra_example=(r'A force of 12 N acts at $30^\circ$ above a horizontal rod, 5 m from the pivot. Find its moment.',[r'The vertical component is $12\sin30^\circ=6$ N. The horizontal component passes through the pivot.',r'The signed anticlockwise moment is $5(6)=30$ N m. Equivalently use $12(5\sin30^\circ)$.']),
  yt_solutions=[r'$M=2(-7)-3(4)=-26$ N m. The negative sign means clockwise.',r'Vertical balance requires $P=12+18=30$ N. About the left end, $30x=18(5)$, so $x=3$ m. Both force and moment balance hold.'])
+
+TEACHING['equilibrium',2]=dict(stop=[choice('decision','Can tension through the hinge balance a nonzero weight moment?','No: that tension has zero moment about the hinge.','Yes: make the tension sufficiently large.')],yt=[[numeric('tension','Tension T','16*sqrt(3)','N'),numeric('hx','Rightward hinge component Hx','8*sqrt(3)','N'),numeric('hy','Upward hinge component Hy','24','N')],[numeric('ra','Algebraic left reaction RA','-10/3','N'),numeric('rb','Algebraic right reaction RB','310/3','N'),choice('possible','Can both unilateral supports maintain contact?','No.','Yes.')]],glossary=[('Hinge reaction','Two signed components, with no resisting couple for a smooth hinge.'),('Tension','A pull along a taut light string; its magnitude is nonnegative.'),('Unilateral support','A support can push but cannot supply a negative normal reaction.'),('Loss of contact','The limiting state where one support reaction becomes zero.'),('Reaction direction','An angle obtained from signed components, with its reference stated.')],explorer='beam',prerequisite='Use signed moments and resolve forces. Distinguish a negative component at a hinge from an impossible negative tension or support normal.',revision=r'''## Use the hinge as a pivot
+$$\sum M_A=0,\qquad H_x+T_x=0,\qquad H_y+T_y-W-P=0.$$
+For the 4 m rod, $4T\sin30^\circ=60(2)+40(4)$ gives $T=140$ N, $H_x=70\sqrt3$ N and $H_y=30$ N. Its reaction is $20\sqrt{39}$ N at $13.9^\circ$ above rightward horizontal.
+For a beam, solve both reactions and require each unilateral normal to be nonnegative. Keep a negative algebraic value to explain why the proposed contact is impossible.''',revision_check='For supports at 0 and 3 m, weight 60 N at 2.5 m and load 40 N at 4 m, obtain $R_B=310/3$ N and $R_A=-10/3$ N: contact fails.',yt_solutions=[r'About the hinge, $3T\sin60^\circ=48(1.5)$. Thus $T=16\sqrt3$ N. Horizontally $H_x=T\cos60^\circ=8\sqrt3$ N; vertically $H_y=48-T\sin60^\circ=24$ N.',r'About the left support, $3R_B=60(2.5)+40(4)=310$. So $R_B=310/3$ N and $R_A=100-310/3=-10/3$ N. The left support would have to pull down, so this contact configuration is impossible.'])

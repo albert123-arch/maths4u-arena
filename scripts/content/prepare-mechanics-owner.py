@@ -33,6 +33,7 @@ def spec(a):
  typ=a['type'];unit=a.get('unit','')
  if typ in ['number','numeric']:
   expected=str(a['value'])if typ=='number'else a['expression'];rounding=a.get('rounding');precision='exact'if a.get('exact_required')else'1dp'if rounding=='1dp'or isinstance(rounding,dict)and rounding.get('kind')=='decimal_places'else'3sf'
+  if 'atan'in expected:expected=str(a['numeric_value'])
   return dict(kind='scalar',expected=expected,precision=precision,unit=unit)
  if typ in ['expression','symbolic']:
   expected=a.get('expression',a.get('canonical'));variables=sorted(str(v)for v in S.sympify(expected.replace('^','**')).free_symbols)

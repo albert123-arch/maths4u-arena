@@ -1861,5 +1861,249 @@
         "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_solids"
       }
     ]
+  },
+  "fm_equilibrium_beams": {
+    "updatedOn": "2026-12-08",
+    "description": "Beams, hinges and support reactions with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Find reactions and tensions, use geometry to take moments about a hinge, and determine the direction of an unknown reaction and the allowable position of a load.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Use signed moments and resolve forces. Distinguish a negative component at a hinge from an impossible negative tension or support normal.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A smooth hinge prevents translation at its point but allows rotation. Its reaction is not known to lie along the rod. Represent it by components \\(H_x,H_y\\). A string supplies a pull only: \\(T\\geq0\\). A simple support can push but cannot pull: \\(R\\geq0\\).</p><p>For a horizontal uniform beam of length \\(L\\), weight \\(W\\) and a downward load \\(P\\) at distance \\(s\\) from the left support, supported at both ends,</p><p>\\[R_B L=W\\frac L2+Ps,\\qquad R_A+R_B=W+P.\\]</p><p>If an overhanging beam has a negative computed reaction at a unilateral support, it cannot stay in that contact configuration. At loss of contact the reaction is zero.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/02-beams.svg\" width=\"370\" height=\"250\" alt=\"Hinged beam with a tension, two weight forces and hinge components.\"><figcaption>Hinged beam with a tension, two weight forces and hinge components.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l02-explorer",
+            "chapter": "equilibrium",
+            "exploration": "beam"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l02-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A 3 m horizontal rod of weight 48 N is hinged at its left end. A string at its right end pulls up and left at \\(60^\\circ\\). Find tension and hinge components.</p>",
+            "fields": [
+              {
+                "key": "tension",
+                "label": "Tension T",
+                "type": "number",
+                "expected": "16*sqrt(3)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "16*sqrt(3)",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              },
+              {
+                "key": "hx",
+                "label": "Rightward hinge component Hx",
+                "type": "number",
+                "expected": "8*sqrt(3)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "8*sqrt(3)",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              },
+              {
+                "key": "hy",
+                "label": "Upward hinge component Hy",
+                "type": "number",
+                "expected": "24",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "24",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>About the hinge, \\(3T\\sin60^\\circ=48(1.5)\\). Thus \\(T=16\\sqrt{3}\\) N. Horizontally \\(H_x=T\\cos60^\\circ=8\\sqrt{3}\\) N; vertically \\(H_y=48-T\\sin60^\\circ=24\\) N.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reactions are forces, not moments; a hinge reaction is not generally parallel to the rod. A negative component is allowed, but a negative tension or normal reaction is not.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l02-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If a string's line of action passes through the hinge, can its tension balance a nonzero weight moment?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Can tension through the hinge balance a nonzero weight moment?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: make the tension sufficiently large.",
+                  "1": "No: that tension has zero moment about the hinge."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>not by itself, since its moment is zero.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If asked for a magnitude and direction, give both, not just two components or an unsigned inverse tangent.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l02-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A 5 m uniform beam of weight 60 N has supports at \\(x=0,3\\) m. A load of 40 N is at \\(x=4\\) m. Find both reactions.</p>",
+            "fields": [
+              {
+                "key": "ra",
+                "label": "Algebraic left reaction RA",
+                "type": "number",
+                "expected": "-10/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-10/3",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              },
+              {
+                "key": "rb",
+                "label": "Algebraic right reaction RB",
+                "type": "number",
+                "expected": "310/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "310/3",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              },
+              {
+                "key": "possible",
+                "label": "Can both unilateral supports maintain contact?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes.",
+                  "1": "No."
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>About the left support, \\(3R_B=60(2.5)+40(4)=310\\). So \\(R_B=\\frac{310}{3}\\) N and \\(R_A=100-\\frac{310}{3}=-\\frac{10}{3}\\) N. The left support would have to pull down, so this contact configuration is impossible.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Hinge reaction",
+        "definition": "<p>Two signed components, with no resisting couple for a smooth hinge.</p>"
+      },
+      {
+        "term": "Tension",
+        "definition": "<p>A pull along a taut light string; its magnitude is nonnegative.</p>"
+      },
+      {
+        "term": "Unilateral support",
+        "definition": "<p>A support can push but cannot supply a negative normal reaction.</p>"
+      },
+      {
+        "term": "Loss of contact",
+        "definition": "<p>The limiting state where one support reaction becomes zero.</p>"
+      },
+      {
+        "term": "Reaction direction",
+        "definition": "<p>An angle obtained from signed components, with its reference stated.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — hinge and inclined string",
+        "question": "<p>A uniform horizontal rod of length 4 m and weight 60 N is hinged at \\(A\\). A load of 40 N is attached at its free end \\(B\\). A light string pulls \\(B\\) up and left at \\(30^\\circ\\) to the horizontal.</p>",
+        "solution": [
+          "<p>Taking moments anticlockwise about \\(A\\),</p>",
+          "<p>\\[4T\\sin30^\\circ=60(2)+40(4),\\quad T=140\\text{ N}.\\]</p>",
+          "<p>Resolving horizontally and vertically,</p>",
+          "<p>\\[H_x=T\\cos30^\\circ=70\\sqrt{3},\\qquad H_y=100-T\\sin30^\\circ=30.\\]</p>",
+          "<p>The hinge reaction has magnitude \\(\\sqrt{H_x^2+H_y^2}=20\\sqrt{39}\\) N (125 N to 3 s.f.). Its direction is \\(\\tan^{-1}(\\frac{30}{70\\sqrt{3}})=13.9^\\circ\\) above the rightward horizontal. Always interpret the signs before quoting the direction.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — inclined rod and a horizontal string",
+        "question": "<p>A rod of length 5 m and weight 80 N extends from a hinge at \\(A=(0,0)\\) to \\(B=(4,3)\\) m. A horizontal string pulls left at \\(B\\). Find its tension and the reaction components.</p>",
+        "solution": [
+          "<p>\\(G=(2,1.5)\\), so the moment of the weight about \\(A\\) is \\(-160\\) N m.</p>",
+          "<p>The tension has moment \\(3T\\).</p>",
+          "<p>Hence \\(T=\\frac{160}{3}\\) N. Resolving gives \\(H_x=\\frac{160}{3}\\) N, \\(H_y=80\\) N.</p>",
+          "<p>The vertical distance 3 m, not the rod length 5 m, is the moment arm for the string.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — limiting support contact",
+        "question": "<p>A uniform beam of length 6 m and weight 90 N is supported at \\(x=0\\) and \\(x=4\\) m. A movable 120 N load is placed at \\(x=s\\) on the beam. Find the greatest possible \\(s\\) for equilibrium.</p>",
+        "solution": [
+          "<p>\\[4R_B=90(3)+120s,\\qquad R_A=210-R_B.\\]</p>",
+          "<p>Require \\(R_A\\geq0\\): \\(270+120s\\leq840\\), hence \\(\\frac{s\\leq19}{4}\\). Also \\(0\\leq s\\leq6\\) and \\(R_B>0\\). The greatest distance is \\(4.75\\) m. At this position \\(R_A=0\\) and the right support is the tipping pivot.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Use the hinge as a pivot</h2><p>\\[\\sum M_A=0,\\qquad H_x+T_x=0,\\qquad H_y+T_y-W-P=0.\\] For the 4 m rod, \\(4T\\sin30^\\circ=60(2)+40(4)\\) gives \\(T=140\\) N, \\(H_x=70\\sqrt{3}\\) N and \\(H_y=30\\) N. Its reaction is \\(20\\sqrt{39}\\) N at \\(13.9^\\circ\\) above rightward horizontal. For a beam, solve both reactions and require each unilateral normal to be nonnegative. Keep a negative algebraic value to explain why the proposed contact is impossible.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/02-beams.svg\" width=\"370\" height=\"250\" alt=\"Hinged beam with a tension, two weight forces and hinge components.\"><figcaption>Hinged beam with a tension, two weight forces and hinge components.</figcaption></figure>",
+      "checks": "<p>For supports at 0 and 3 m, weight 60 N at 2.5 m and load 40 N at 4 m, obtain \\(R_B=\\frac{310}{3}\\) N and \\(R_A=-\\frac{10}{3}\\) N: contact fails.</p>",
+      "examTip": "<p>If asked for a magnitude and direction, give both, not just two components or an unsigned inverse tangent.</p>"
+    },
+    "previousChecks": []
   }
 }

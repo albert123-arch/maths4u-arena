@@ -41,6 +41,41 @@
       ]
     },
     {
+      "key": "beams",
+      "id": "fm_equilibrium_beams",
+      "title": "Beams, hinges and support reactions",
+      "summary": "Find reactions and tensions, use geometry to take moments about a hinge, and determine the direction of an unknown reaction and the allowable position of a load.",
+      "objective": "Find reactions and tensions, use geometry to take moments about a hinge, and determine the direction of an unknown reaction and the allowable position of a load.",
+      "before": "<p>Use signed moments and resolve forces. Distinguish a negative component at a hinge from an impossible negative tension or support normal.</p>",
+      "ideas": "<p>A smooth hinge prevents translation at its point but allows rotation. Its reaction is not known to lie along the rod. Represent it by components \\(H_x,H_y\\). A string supplies a pull only: \\(T\\geq0\\). A simple support can push but cannot pull: \\(R\\geq0\\).</p><p>For a horizontal uniform beam of length \\(L\\), weight \\(W\\) and a downward load \\(P\\) at distance \\(s\\) from the left support, supported at both ends,</p><p>\\[R_B L=W\\frac L2+Ps,\\qquad R_A+R_B=W+P.\\]</p><p>If an overhanging beam has a negative computed reaction at a unilateral support, it cannot stay in that contact configuration. At loss of contact the reaction is zero.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/02-beams.svg\" width=\"370\" height=\"250\" alt=\"Hinged beam with a tension, two weight forces and hinge components.\"><figcaption>Hinged beam with a tension, two weight forces and hinge components.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "Reactions are forces, not moments; a hinge reaction is not generally parallel to the rod. A negative component is allowed, but a negative tension or normal reaction is not.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — hinge and inclined string",
+          "question": "<p>A uniform horizontal rod of length 4 m and weight 60 N is hinged at \\(A\\). A load of 40 N is attached at its free end \\(B\\). A light string pulls \\(B\\) up and left at \\(30^\\circ\\) to the horizontal.</p>",
+          "solution": "<p>Taking moments anticlockwise about \\(A\\),</p><p>\\[4T\\sin30^\\circ=60(2)+40(4),\\quad T=140\\text{ N}.\\]</p><p>Resolving horizontally and vertically,</p><p>\\[H_x=T\\cos30^\\circ=70\\sqrt{3},\\qquad H_y=100-T\\sin30^\\circ=30.\\]</p><p>The hinge reaction has magnitude \\(\\sqrt{H_x^2+H_y^2}=20\\sqrt{39}\\) N (125 N to 3 s.f.). Its direction is \\(\\tan^{-1}(\\frac{30}{70\\sqrt{3}})=13.9^\\circ\\) above the rightward horizontal. Always interpret the signs before quoting the direction.</p>",
+          "verification": "fm-equilibrium-v1-l02-example-1"
+        },
+        {
+          "title": "Worked example 2 — inclined rod and a horizontal string",
+          "question": "<p>A rod of length 5 m and weight 80 N extends from a hinge at \\(A=(0,0)\\) to \\(B=(4,3)\\) m. A horizontal string pulls left at \\(B\\). Find its tension and the reaction components.</p>",
+          "solution": "<p>\\(G=(2,1.5)\\), so the moment of the weight about \\(A\\) is \\(-160\\) N m.</p><p>The tension has moment \\(3T\\).</p><p>Hence \\(T=\\frac{160}{3}\\) N. Resolving gives \\(H_x=\\frac{160}{3}\\) N, \\(H_y=80\\) N.</p><p>The vertical distance 3 m, not the rod length 5 m, is the moment arm for the string.</p>",
+          "verification": "fm-equilibrium-v1-l02-example-2"
+        },
+        {
+          "title": "Worked example 3 — limiting support contact",
+          "question": "<p>A uniform beam of length 6 m and weight 90 N is supported at \\(x=0\\) and \\(x=4\\) m. A movable 120 N load is placed at \\(x=s\\) on the beam. Find the greatest possible \\(s\\) for equilibrium.</p>",
+          "solution": "<p>\\[4R_B=90(3)+120s,\\qquad R_A=210-R_B.\\]</p><p>Require \\(R_A\\geq0\\): \\(270+120s\\leq840\\), hence \\(\\frac{s\\leq19}{4}\\). Also \\(0\\leq s\\leq6\\) and \\(R_B>0\\). The greatest distance is \\(4.75\\) m. At this position \\(R_A=0\\) and the right support is the tipping pivot.</p>",
+          "verification": "fm-equilibrium-v1-l02-example-3"
+        }
+      ]
+    },
+    {
       "key": "laminas",
       "id": "fm_equilibrium_laminas",
       "title": "Plane laminas, suspension and toppling",
@@ -1258,6 +1293,1350 @@
         }
       ],
       "verification": "eqb9231-mc-009"
+    },
+    {
+      "id": "eqb9231-mc-010",
+      "family_uid": "fm-equilibrium-l2-mc-conceptual-reasoning",
+      "lesson": "beams",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Which is true for an ideal smooth hinge?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Its reaction can have two components</p>",
+      "solution_html": "<p>A hinge prevents translation in both plane directions but allows rotation.</p><p>Its reaction can have two components</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "It always exerts zero force",
+            "1": "Its reaction can have two components",
+            "2": "Its reaction must be along the rod",
+            "3": "Its reaction is always vertical"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Its reaction can have two components</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-010"
+    },
+    {
+      "id": "eqb9231-mc-011",
+      "family_uid": "fm-equilibrium-l2-mc-conceptual-reasoning",
+      "lesson": "beams",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Why take moments about a hinge?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Both hinge force components have zero moment there</p>",
+      "solution_html": "<p>Both lines of action pass through the pivot.</p><p>Both hinge force components have zero moment there</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "It removes the vertical force equation",
+            "1": "The hinge reaction is zero",
+            "2": "The weight has no moment anywhere",
+            "3": "Both hinge force components have zero moment there"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Both hinge force components have zero moment there</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-011"
+    },
+    {
+      "id": "eqb9231-mc-012",
+      "family_uid": "fm-equilibrium-l2-mc-conceptual-reasoning",
+      "lesson": "beams",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A simple support is calculated to exert a negative normal reaction. What follows?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>That contact configuration is not feasible</p>",
+      "solution_html": "<p>A unilateral contact cannot pull the body.</p><p>That contact configuration is not feasible</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Use the magnitude instead",
+            "1": "It is always in equilibrium",
+            "2": "That contact configuration is not feasible",
+            "3": "The coefficient of friction is negative"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: That contact configuration is not feasible</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-012"
+    },
+    {
+      "id": "eqb9231-written-005",
+      "family_uid": "eqb9231-written-005",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform horizontal beam of length 7 m and weight 140 N has simple supports at both ends. A 50 N load is at distance 2 m from the left end.</p><ol class=\"exam-parts\"><li><p>Find the right-hand reaction.</p> <span>[2]</span></li><li><p>Find the left-hand reaction.</p> <span>[2]</span></li><li><p>Find the distance of the combined centre of mass from the left end.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-005.svg\" width=\"464\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{590}{7}\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{740}{7}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{59}{19}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R_B(7)=140(\\frac{7}{2})+50(2)\\). Therefore \\(\\frac{590}{7}\\) N.</p><p>\\(\\frac{590}{7}\\) N</p><h3>Part (b)</h3><p>\\(R_A+R_B=190\\). Therefore \\(\\frac{740}{7}\\) N.</p><p>\\(\\frac{740}{7}\\) N</p><h3>Part (c)</h3><p>\\(\\bar x=\\frac{(140(\\frac{7}{2})+50(2))}{190}\\). Therefore \\(\\frac{59}{19}\\) m.</p><p>\\(\\frac{59}{19}\\) m</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the left support.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{590}{7}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{740}{7}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use weight-proportional masses and weighted mean.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{59}{19}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-005"
+    },
+    {
+      "id": "eqb9231-written-006",
+      "family_uid": "eqb9231-written-006",
+      "lesson": "beams",
+      "title": "Horizontal hinge string",
+      "collection": "exam",
+      "prompt_html": "<p>A horizontal uniform rod AB of length 6 m and weight 40 N is hinged at A on a vertical wall. A load of 35 N is at B. A string pulls B up and towards the wall, making \\(30^\\circ\\) with the horizontal. A is left of B.</p><ol class=\"exam-parts\"><li><p>Find the string tension T.</p> <span>[2]</span></li><li><p>Find the horizontal and vertical components of the hinge reaction, taking rightwards and upwards as positive.</p> <span>[2]</span></li><li><p>Find the magnitude of the hinge reaction.</p> <span>[2]</span></li><li><p>Find its angle above the rightward horizontal, in degrees.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-006.svg\" width=\"273\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(110\\) N</p><p><strong>(b)</strong></p><p>\\(\\left( 55 \\sqrt{3}, \\  20\\right)\\) N</p><p><strong>(c)</strong></p><p>\\(5 \\sqrt{379}\\) N</p><p><strong>(d)</strong></p><p>11.9°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T(6)\\sin30^\\circ=40(3)+35(6)\\). Therefore \\(110\\) N.</p><p>\\(110\\) N</p><h3>Part (b)</h3><p>\\(H_x=T\\cos30^\\circ\\); \\(H_y=75-T\\sin30^\\circ\\). Therefore \\(\\left( 55 \\sqrt{3}, \\  20\\right)\\) N.</p><p>\\(\\left( 55 \\sqrt{3}, \\  20\\right)\\) N</p><h3>Part (c)</h3><p>\\(H=\\sqrt{H_x^2+H_y^2}\\). Therefore \\(5 \\sqrt{379}\\) N.</p><p>\\(5 \\sqrt{379}\\) N</p><h3>Part (d)</h3><p>\\(\\tan\\beta=\\frac{H_y}{H_x}=\\frac{4 \\sqrt{3}}{33}\\). Therefore 11.9°.</p><p>11.9°</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about A.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(110\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve in two directions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( 55 \\sqrt{3}, \\  20\\right)\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine the reaction components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5 \\sqrt{379}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the direction of the two positive components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 11.9° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-006"
+    },
+    {
+      "id": "eqb9231-written-007",
+      "family_uid": "eqb9231-written-007",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rod of weight 72 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 9, \\  12\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><ol class=\"exam-parts\"><li><p>Find the tension in the string.</p> <span>[2]</span></li><li><p>Find the magnitude of the hinge reaction.</p> <span>[2]</span></li><li><p>Find the acute angle the hinge reaction makes with the upward vertical.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-007.svg\" width=\"199\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(27\\) N</p><p><strong>(b)</strong></p><p>\\(9 \\sqrt{73}\\) N</p><p><strong>(c)</strong></p><p>20.6°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T(12)=72(\\frac{9}{2})\\). Therefore \\(27\\) N.</p><p>\\(27\\) N</p><h3>Part (b)</h3><p>\\(H_x=T\\) and \\(H_y=72\\); hence \\(H^2=T^2+72^2\\). Therefore \\(9 \\sqrt{73}\\) N.</p><p>\\(9 \\sqrt{73}\\) N</p><h3>Part (c)</h3><p>\\(\\tan\\beta=\\frac{T}{72}\\). Therefore 20.6°.</p><p>20.6°</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical moment arm of the horizontal tension.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(27\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve and combine.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(9 \\sqrt{73}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use horizontal component divided by vertical for angle to vertical.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20.6° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-007"
+    },
+    {
+      "id": "eqb9231-written-008",
+      "family_uid": "eqb9231-written-008",
+      "lesson": "beams",
+      "title": "Overhang load limit",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 60 N has unilateral supports at its left end and at x=9 m from the left end. A load of 120 N is movable to position x along the beam.</p><ol class=\"exam-parts\"><li><p>Find the right reaction when the load is at the right-hand end (algebraic value).</p> <span>[2]</span></li><li><p>Find the greatest position x for which equilibrium is possible.</p> <span>[2]</span></li><li><p>At this greatest position, which support has zero reaction?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-008.svg\" width=\"437\" height=\"220\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(200\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{21}{2}\\) m</p><p><strong>(c)</strong></p><p>Left support</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R_B(9)=60(6)+120(12)\\). Therefore \\(200\\) N.</p><p>\\(200\\) N</p><h3>Part (b)</h3><p>Use \\(R_A=180-R_B\\geq0\\). Thus \\(60(6)+120x\\leq1620\\), with \\(0\\leq x\\leq12\\). Therefore \\(\\frac{21}{2}\\) m.</p><p>\\(\\frac{21}{2}\\) m</p><h3>Part (c)</h3><p>The load tends to rotate the beam about the right support. Therefore Left support.</p><p>Left support</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the left support.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(200\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Require the left normal reaction to be nonnegative.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{21}{2}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The load tends to rotate the beam about the right support. Left support</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-008"
+    },
+    {
+      "id": "eqb9231-written-009",
+      "family_uid": "eqb9231-written-009",
+      "lesson": "beams",
+      "title": "Two inset supports",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 60 N has unilateral supports at x=3 m and x=9 m. A 120 N load is moved along the beam to coordinate x measured from its left end.</p><ol class=\"exam-parts\"><li><p>Find the reaction at the right support when x=0 (algebraic value).</p> <span>[2]</span></li><li><p>Find the complete range of x for static equilibrium.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-009.svg\" width=\"437\" height=\"220\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(-30\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{3}{2}\\leq x\\leq \\frac{21}{2}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R_B(6)=60(3)-120(3)\\). Therefore \\(-30\\) N.</p><p>\\(-30\\) N</p><h3>Part (b)</h3><p>\\(R_B=\\frac{(60(3)+120(x-3))}{6}\\), \\(R_A=180-R_B\\). Require both to be nonnegative and intersect with \\([0,12]\\). Therefore \\(\\frac{3}{2}\\leq x\\leq \\frac{21}{2}\\) m.</p><p>\\(\\frac{3}{2}\\leq x\\leq \\frac{21}{2}\\) m</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the left support.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-30\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain both reaction expressions or an equivalent centroid support condition.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Impose both reaction inequalities.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{2}\\leq x\\leq \\frac{21}{2}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-009"
+    },
+    {
+      "id": "eqb9231-written-010",
+      "family_uid": "eqb9231-written-010",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform horizontal beam of length 6 m and weight 80 N has simple supports at both ends. A 20 N load is at distance 5 m from the left end.</p><ol class=\"exam-parts\"><li><p>Find the right-hand reaction.</p> <span>[2]</span></li><li><p>Find the left-hand reaction.</p> <span>[2]</span></li><li><p>Find the distance of the combined centre of mass from the left end.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-010.svg\" width=\"464\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{170}{3}\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{130}{3}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{17}{5}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R_B(6)=80(3)+20(5)\\). Therefore \\(\\frac{170}{3}\\) N.</p><p>\\(\\frac{170}{3}\\) N</p><h3>Part (b)</h3><p>\\(R_A+R_B=100\\). Therefore \\(\\frac{130}{3}\\) N.</p><p>\\(\\frac{130}{3}\\) N</p><h3>Part (c)</h3><p>\\(\\bar x=\\frac{(80(3)+20(5))}{100}\\). Therefore \\(\\frac{17}{5}\\) m.</p><p>\\(\\frac{17}{5}\\) m</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take moments about the left support.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{170}{3}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{130}{3}\\) N with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use weight-proportional masses and weighted mean.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{17}{5}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-010"
+    },
+    {
+      "id": "eqb9231-short-013",
+      "family_uid": "fm-equilibrium-l2-short-horizontal-hinge-string",
+      "lesson": "beams",
+      "title": "Horizontal hinge string",
+      "collection": "short",
+      "prompt_html": "<p>A horizontal uniform rod AB of length 3 m and weight 80 N is hinged at A on a vertical wall. A load of 20 N is at B. A string pulls B up and towards the wall, making \\(45^\\circ\\) with the horizontal. A is left of B.</p><p>Find its angle above the rightward horizontal, in degrees.</p>",
+      "hint_html": "<p>Use the direction of the two positive components.</p>",
+      "answer_html": "<p>33.7°</p>",
+      "solution_html": "<p>\\(\\tan\\beta=\\frac{H_y}{H_x}=\\frac{2}{3}\\). Therefore 33.7°.</p><p>33.7°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "33.690067525979785",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "33.690067525979785",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 33.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-013"
+    },
+    {
+      "id": "eqb9231-short-014",
+      "family_uid": "fm-equilibrium-l2-short-inclined-hinge-horizontal-string",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of weight 48 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 6, \\  8\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><p>Find the acute angle the hinge reaction makes with the upward vertical.</p>",
+      "hint_html": "<p>Use horizontal component divided by vertical for angle to vertical.</p>",
+      "answer_html": "<p>20.6°</p>",
+      "solution_html": "<p>\\(\\tan\\beta=\\frac{T}{48}\\). Therefore 20.6°.</p><p>20.6°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "20.556045219583464",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "20.556045219583464",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 20.6°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-014"
+    },
+    {
+      "id": "eqb9231-short-015",
+      "family_uid": "fm-equilibrium-l2-short-overhang-load-limit",
+      "lesson": "beams",
+      "title": "Overhang load limit",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 80 N has unilateral supports at its left end and at x=9 m from the left end. A load of 160 N is movable to position x along the beam.</p><p>Find the right reaction when the load is at the right-hand end (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(\\frac{800}{3}\\) N</p>",
+      "solution_html": "<p>\\(R_B(9)=80(6)+160(12)\\). Therefore \\(\\frac{800}{3}\\) N.</p><p>\\(\\frac{800}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "800/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "800/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{800}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-015"
+    },
+    {
+      "id": "eqb9231-short-016",
+      "family_uid": "fm-equilibrium-l2-short-two-inset-supports",
+      "lesson": "beams",
+      "title": "Two inset supports",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 120 N has unilateral supports at x=3 m and x=9 m. A 360 N load is moved along the beam to coordinate x measured from its left end.</p><p>Find the complete range of x for static equilibrium.</p>",
+      "hint_html": "<p>Impose both reaction inequalities.</p>",
+      "answer_html": "<p>\\(2\\leq x\\leq 10\\) m</p>",
+      "solution_html": "<p>\\(R_B=\\frac{(120(3)+360(x-3))}{6}\\), \\(R_A=480-R_B\\). Require both to be nonnegative and intersect with \\([0,12]\\). Therefore \\(2\\leq x\\leq 10\\) m.</p><p>\\(2\\leq x\\leq 10\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[2,10]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "2",
+              "unit": "m",
+              "precision": "exact"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "10",
+              "unit": "m",
+              "precision": "exact"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "x"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\leq x\\leq 10\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-016"
+    },
+    {
+      "id": "eqb9231-short-017",
+      "family_uid": "fm-equilibrium-l2-short-end-supported-beam",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "short",
+      "prompt_html": "<p>A uniform horizontal beam of length 6 m and weight 60 N has simple supports at both ends. A 70 N load is at distance 1 m from the left end.</p><p>Find the left-hand reaction.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(\\frac{265}{3}\\) N</p>",
+      "solution_html": "<p>\\(R_A+R_B=130\\). Therefore \\(\\frac{265}{3}\\) N.</p><p>\\(\\frac{265}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "265/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "265/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{265}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-017"
+    },
+    {
+      "id": "eqb9231-short-018",
+      "family_uid": "fm-equilibrium-l2-short-horizontal-hinge-string",
+      "lesson": "beams",
+      "title": "Horizontal hinge string",
+      "collection": "variant",
+      "prompt_html": "<p>A horizontal uniform rod AB of length 5 m and weight 120 N is hinged at A on a vertical wall. A load of 70 N is at B. A string pulls B up and towards the wall, making \\(45^\\circ\\) with the horizontal. A is left of B.</p><p>Find the string tension T.</p>",
+      "hint_html": "<p>Take moments about A.</p>",
+      "answer_html": "<p>\\(130 \\sqrt{2}\\) N</p>",
+      "solution_html": "<p>\\(T(5)\\sin45^\\circ=120(\\frac{5}{2})+70(5)\\). Therefore \\(130 \\sqrt{2}\\) N.</p><p>\\(130 \\sqrt{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "130*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "130*sqrt(2)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(130 \\sqrt{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-018"
+    },
+    {
+      "id": "eqb9231-short-019",
+      "family_uid": "fm-equilibrium-l2-short-inclined-hinge-horizontal-string",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of weight 60 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 16, \\  12\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><p>Find the acute angle the hinge reaction makes with the upward vertical.</p>",
+      "hint_html": "<p>Use horizontal component divided by vertical for angle to vertical.</p>",
+      "answer_html": "<p>33.7°</p>",
+      "solution_html": "<p>\\(\\tan\\beta=\\frac{T}{60}\\). Therefore 33.7°.</p><p>33.7°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "33.690067525979785",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "33.690067525979785",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 33.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-019"
+    },
+    {
+      "id": "eqb9231-short-020",
+      "family_uid": "fm-equilibrium-l2-short-overhang-load-limit",
+      "lesson": "beams",
+      "title": "Overhang load limit",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 100 N has unilateral supports at its left end and at x=9 m from the left end. A load of 200 N is movable to position x along the beam.</p><p>Find the right reaction when the load is at the right-hand end (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(\\frac{1000}{3}\\) N</p>",
+      "solution_html": "<p>\\(R_B(9)=100(6)+200(12)\\). Therefore \\(\\frac{1000}{3}\\) N.</p><p>\\(\\frac{1000}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1000/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1000/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1000}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-020"
+    },
+    {
+      "id": "eqb9231-short-021",
+      "family_uid": "fm-equilibrium-l2-short-two-inset-supports",
+      "lesson": "beams",
+      "title": "Two inset supports",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform beam of length 8 m and weight 60 N has unilateral supports at x=2 m and x=6 m. A 180 N load is moved along the beam to coordinate x measured from its left end.</p><p>Find the reaction at the right support when x=0 (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(-60\\) N</p>",
+      "solution_html": "<p>\\(R_B(4)=60(2)-180(2)\\). Therefore \\(-60\\) N.</p><p>\\(-60\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-60",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-60",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-60\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-021"
+    },
+    {
+      "id": "eqb9231-short-022",
+      "family_uid": "fm-equilibrium-l2-short-end-supported-beam",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform horizontal beam of length 10 m and weight 100 N has simple supports at both ends. A 20 N load is at distance 6 m from the left end.</p><p>Find the left-hand reaction.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(58\\) N</p>",
+      "solution_html": "<p>\\(R_A+R_B=120\\). Therefore \\(58\\) N.</p><p>\\(58\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "58",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "58",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(58\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-022"
+    },
+    {
+      "id": "eqb9231-short-023",
+      "family_uid": "fm-equilibrium-l2-short-horizontal-hinge-string",
+      "lesson": "beams",
+      "title": "Horizontal hinge string",
+      "collection": "variant",
+      "prompt_html": "<p>A horizontal uniform rod AB of length 8 m and weight 40 N is hinged at A on a vertical wall. A load of 35 N is at B. A string pulls B up and towards the wall, making \\(60^\\circ\\) with the horizontal. A is left of B.</p><p>Find its angle above the rightward horizontal, in degrees.</p>",
+      "hint_html": "<p>Use the direction of the two positive components.</p>",
+      "answer_html": "<p>32.2°</p>",
+      "solution_html": "<p>\\(\\tan\\beta=\\frac{H_y}{H_x}=\\frac{4 \\sqrt{3}}{11}\\). Therefore 32.2°.</p><p>32.2°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "32.20422750397203",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "32.20422750397203",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 32.2°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-023"
+    },
+    {
+      "id": "eqb9231-short-024",
+      "family_uid": "fm-equilibrium-l2-short-inclined-hinge-horizontal-string",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of weight 60 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 20, \\  48\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><p>Find the tension in the string.</p>",
+      "hint_html": "<p>Use the vertical moment arm of the horizontal tension.</p>",
+      "answer_html": "<p>\\(\\frac{25}{2}\\) N</p>",
+      "solution_html": "<p>\\(T(48)=60(10)\\). Therefore \\(\\frac{25}{2}\\) N.</p><p>\\(\\frac{25}{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "25/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "25/2",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{25}{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-024"
+    },
+    {
+      "id": "eqb9231-short-025",
+      "family_uid": "fm-equilibrium-l2-short-overhang-load-limit",
+      "lesson": "beams",
+      "title": "Overhang load limit",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform beam of length 6 m and weight 60 N has unilateral supports at its left end and at x=\\frac{9}{2} m from the left end. A load of 120 N is movable to position x along the beam.</p><p>Find the right reaction when the load is at the right-hand end (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(200\\) N</p>",
+      "solution_html": "<p>\\(R_B(\\frac{9}{2})=60(3)+120(6)\\). Therefore \\(200\\) N.</p><p>\\(200\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "200",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "200",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(200\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-025"
+    },
+    {
+      "id": "eqb9231-short-026",
+      "family_uid": "fm-equilibrium-l2-short-two-inset-supports",
+      "lesson": "beams",
+      "title": "Two inset supports",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 100 N has unilateral supports at x=3 m and x=9 m. A 300 N load is moved along the beam to coordinate x measured from its left end.</p><p>Find the reaction at the right support when x=0 (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(-100\\) N</p>",
+      "solution_html": "<p>\\(R_B(6)=100(3)-300(3)\\). Therefore \\(-100\\) N.</p><p>\\(-100\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-100",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-100",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-100\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-026"
+    },
+    {
+      "id": "eqb9231-short-027",
+      "family_uid": "fm-equilibrium-l2-short-end-supported-beam",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform horizontal beam of length 9 m and weight 100 N has simple supports at both ends. A 90 N load is at distance 8 m from the left end.</p><p>Find the right-hand reaction.</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(130\\) N</p>",
+      "solution_html": "<p>\\(R_B(9)=100(\\frac{9}{2})+90(8)\\). Therefore \\(130\\) N.</p><p>\\(130\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "130",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "130",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(130\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-027"
+    },
+    {
+      "id": "eqb9231-mc-013",
+      "family_uid": "fm-equilibrium-l2-mc-inclined-hinge-horizontal-string",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of weight 100 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 24, \\  10\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><p>Find the magnitude of the hinge reaction.</p>",
+      "hint_html": "<p>Resolve and combine.</p>",
+      "answer_html": "<p>\\(20 \\sqrt{61}\\) N</p>",
+      "solution_html": "<p>\\(H_x=T\\) and \\(H_y=100\\); hence \\(H^2=T^2+100^2\\). Therefore \\(20 \\sqrt{61}\\) N.</p><p>\\(20 \\sqrt{61}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(40 \\sqrt{61}\\) N",
+            "1": "\\(20 \\sqrt{61}\\) N",
+            "2": "\\(10 \\sqrt{61}\\) N",
+            "3": "\\(- 20 \\sqrt{61}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(20 \\sqrt{61}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-013"
+    },
+    {
+      "id": "eqb9231-mc-014",
+      "family_uid": "fm-equilibrium-l2-mc-overhang-load-limit",
+      "lesson": "beams",
+      "title": "Overhang load limit",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 8 m and weight 80 N has unilateral supports at its left end and at x=6 m from the left end. A load of 160 N is movable to position x along the beam.</p><p>Find the greatest position x for which equilibrium is possible.</p>",
+      "hint_html": "<p>Require the left normal reaction to be nonnegative.</p>",
+      "answer_html": "<p>\\(7\\) m</p>",
+      "solution_html": "<p>Use \\(R_A=240-R_B\\geq0\\). Thus \\(80(4)+160x\\leq1440\\), with \\(0\\leq x\\leq8\\). Therefore \\(7\\) m.</p><p>\\(7\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(14\\) m",
+            "1": "\\(\\frac{7}{2}\\) m",
+            "2": "\\(-7\\) m",
+            "3": "\\(7\\) m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(7\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-014"
+    },
+    {
+      "id": "eqb9231-mc-015",
+      "family_uid": "fm-equilibrium-l2-mc-two-inset-supports",
+      "lesson": "beams",
+      "title": "Two inset supports",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 16 m and weight 60 N has unilateral supports at x=4 m and x=12 m. A 240 N load is moved along the beam to coordinate x measured from its left end.</p><p>Find the reaction at the right support when x=0 (algebraic value).</p>",
+      "hint_html": "<p>Take moments about the left support.</p>",
+      "answer_html": "<p>\\(-90\\) N</p>",
+      "solution_html": "<p>\\(R_B(8)=60(4)-240(4)\\). Therefore \\(-90\\) N.</p><p>\\(-90\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-180\\) N",
+            "1": "\\(-90\\) N",
+            "2": "\\(90\\) N",
+            "3": "\\(-45\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(-90\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-015"
+    },
+    {
+      "id": "eqb9231-mc-016",
+      "family_uid": "fm-equilibrium-l2-mc-end-supported-beam",
+      "lesson": "beams",
+      "title": "End supported beam",
+      "collection": "short",
+      "prompt_html": "<p>A uniform horizontal beam of length 10 m and weight 140 N has simple supports at both ends. A 30 N load is at distance 5 m from the left end.</p><p>Find the left-hand reaction.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(85\\) N</p>",
+      "solution_html": "<p>\\(R_A+R_B=170\\). Therefore \\(85\\) N.</p><p>\\(85\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(-85\\) N",
+            "1": "\\(170\\) N",
+            "2": "\\(85\\) N",
+            "3": "\\(\\frac{85}{2}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(85\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-016"
+    },
+    {
+      "id": "eqb9231-mc-017",
+      "family_uid": "fm-equilibrium-l2-mc-horizontal-hinge-string",
+      "lesson": "beams",
+      "title": "Horizontal hinge string",
+      "collection": "short",
+      "prompt_html": "<p>A horizontal uniform rod AB of length 5 m and weight 100 N is hinged at A on a vertical wall. A load of 50 N is at B. A string pulls B up and towards the wall, making \\(30^\\circ\\) with the horizontal. A is left of B.</p><p>Find the horizontal and vertical components of the hinge reaction, taking rightwards and upwards as positive.</p>",
+      "hint_html": "<p>Resolve in two directions.</p>",
+      "answer_html": "<p>\\(\\left( 100 \\sqrt{3}, \\  50\\right)\\) N</p>",
+      "solution_html": "<p>\\(H_x=T\\cos30^\\circ\\); \\(H_y=150-T\\sin30^\\circ\\). Therefore \\(\\left( 100 \\sqrt{3}, \\  50\\right)\\) N.</p><p>\\(\\left( 100 \\sqrt{3}, \\  50\\right)\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(\\left( 200 \\sqrt{3}, \\  100\\right)\\) N",
+            "1": "\\(\\left( 50, \\  100 \\sqrt{3}\\right)\\) N",
+            "2": "\\(\\left( 100 \\sqrt{3}, \\  50\\right)\\) N",
+            "3": "\\(\\left( 50 \\sqrt{3}, \\  25\\right)\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( 100 \\sqrt{3}, \\  50\\right)\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-017"
+    },
+    {
+      "id": "eqb9231-mc-018",
+      "family_uid": "fm-equilibrium-l2-mc-inclined-hinge-horizontal-string",
+      "lesson": "beams",
+      "title": "Inclined hinge horizontal string",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of weight 84 N is smoothly hinged at A=(0,0). Its end B is at \\(\\left( 9, \\  12\\right)\\) m, above and to the right of A. A horizontal string pulls B directly to the left.</p><p>Find the tension in the string.</p>",
+      "hint_html": "<p>Use the vertical moment arm of the horizontal tension.</p>",
+      "answer_html": "<p>\\(\\frac{63}{2}\\) N</p>",
+      "solution_html": "<p>\\(T(12)=84(\\frac{9}{2})\\). Therefore \\(\\frac{63}{2}\\) N.</p><p>\\(\\frac{63}{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{63}{4}\\) N",
+            "1": "\\(63\\) N",
+            "2": "\\(- \\frac{63}{2}\\) N",
+            "3": "\\(\\frac{63}{2}\\) N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{63}{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-018"
     }
   ]
 }
