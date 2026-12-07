@@ -85,7 +85,7 @@ def lesson(chapter,n,old_study):
  for i,t in enumerate(tokens):
   text=main[t.end():tokens[i+1].start()if i+1<len(tokens)else len(main)].strip();label=t[1]
   if label.lower().startswith('worked example'):
-   question,body=text.split('\n\n',1);body=re.sub(r'^\*\*(?:Method|Solution)\.\*\*\s*','',body)
+   question,body=text.split('\n\n',1)if'\n\n'in text else re.split(r'(?<=\.)\s+',text,maxsplit=1);body=re.sub(r'^\*\*(?:Method|Solution)\.\*\*\s*','',body)
    steps=[v.strip()for v in re.split(r'\n\s*\n',body)if v.strip()]
    if len(steps)==1:steps=[v.strip()for v in re.split(r'(?<=\.) (?=(?:Therefore|The |Its |Using |A |So |Find |At |Taking |Hence ))',body)if v.strip()]
    examples.append(dict(title=label,question=convert(question),solution=[convert(v)for v in steps]));blocks.append(dict(kind='example',index=len(examples)-1))

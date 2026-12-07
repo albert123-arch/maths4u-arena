@@ -2105,5 +2105,212 @@
       "examTip": "<p>If asked for a magnitude and direction, give both, not just two components or an unsigned inverse tangent.</p>"
     },
     "previousChecks": []
+  },
+  "fm_equilibrium_wires": {
+    "updatedOn": "2026-12-08",
+    "description": "Centres of mass of rods and wires with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Use equivalent point masses and signed coordinates, distinguish line density from area density, locate the centre of mass of straight and curved wire assemblies.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Use weighted means, midpoints, radian angle and arc length. Keep one coordinate origin for every component.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For masses \\(m_i\\) with centres at \\((x_i,y_i)\\), their equivalent centre of mass is</p><p>\\[\\bar x=\\frac{\\sum m_ix_i}{\\sum m_i},\\qquad \\bar y=\\frac{\\sum m_iy_i}{\\sum m_i}.\\]</p><p>Use one origin for every component, even when a coordinate is negative. For a uniform straight rod the centre is its midpoint. For a wire of uniform linear density \\(\\lambda\\) and length \\(L\\), mass is \\(\\lambda L\\). If every component has the same linear density, it cancels; otherwise retain the density ratios. Point masses have given masses, not lengths.</p><h3>MF19 result for a circular arc</h3><p>For a uniform arc of radius \\(r\\) and total angle \\(2\\alpha\\) radians, the centre lies on its symmetry bisector a distance</p><p>\\[OG=\\frac{r\\sin\\alpha}{\\alpha}\\]</p><p>from the circle centre towards the arc. The arc length is \\(2r\\alpha\\). For a semicircular wire \\(\\alpha=\\frac{\\pi}{2}\\); for a quarter-circle wire \\(\\alpha=\\frac{\\pi}{4}\\). Convert degrees to radians before using the denominator. This is a wire formula, not the sector lamina formula.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/03-wires.svg\" width=\"293\" height=\"222\" alt=\"The D-shaped wire: separate components, then combine length-weighted centres.\"><figcaption>The D-shaped wire: separate components, then combine length-weighted centres.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l03-explorer",
+            "chapter": "equilibrium",
+            "exploration": "wire"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l03-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A uniform L-shaped wire runs from \\((0,0)\\) to \\((4,0)\\) to \\((4,3)\\) m. Find \\(G\\).</p>",
+            "fields": [
+              {
+                "key": "centre",
+                "label": "Ordered centre coordinates (x,y) in metres",
+                "type": "pairs",
+                "expected": "(20/7,9/14)",
+                "mechanics": {
+                  "kind": "pair",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "expected": "20/7",
+                      "precision": "3sf",
+                      "unit": "m"
+                    },
+                    {
+                      "kind": "scalar",
+                      "expected": "9/14",
+                      "precision": "3sf",
+                      "unit": "m"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The horizontal rod has mass proxy 4 and centre \\((2,0)\\). The vertical has proxy 3 and centre \\((4,\\frac{3}{2})\\). Hence \\(\\bar x=\\frac{(8+12)}{7}=\\frac{20}{7}\\) and \\(\\bar y=\\frac{(\\frac{9}{2})}{7}=\\frac{9}{14}\\) m.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The mass of a circular arc is proportional to arc length, not the enclosed area. The centre of a frame may lie in empty space.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l03-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If all linear densities double, does \\(G\\) move?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Does G move if every linear density doubles?",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "No: all masses and first moments double together.",
+                  "1": "Yes: it moves towards the origin."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>no, every numerator and denominator term doubles.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show a table of lengths, densities, coordinates and first moments. Quote the MF19 arc result and identify the half-angle.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l03-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A straight rod of length 6 m and mass 3 kg carries a particle of mass 2 kg at its right end. Find the centre from the left end.</p>",
+            "fields": [
+              {
+                "key": "centre",
+                "label": "Centre from left end",
+                "type": "number",
+                "expected": "21/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "21/5",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The rod centre is 3 m from the left. Therefore \\(\\bar x=\\frac{(3(3)+2(6))}{3+2}=\\frac{21}{5}\\) m, between the component centres.</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Linear density",
+        "definition": "<p>Mass per unit length; multiply it by wire length.</p>"
+      },
+      {
+        "term": "First moment of mass",
+        "definition": "<p>Mass multiplied by its signed coordinate.</p>"
+      },
+      {
+        "term": "Circular arc",
+        "definition": "<p>A curved wire, not the enclosed sector.</p>"
+      },
+      {
+        "term": "Angle bisector",
+        "definition": "<p>The symmetry direction locating an arc centroid.</p>"
+      },
+      {
+        "term": "Equivalent point mass",
+        "definition": "<p>A replacement preserving total mass and first moments.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1 — triangular frame",
+        "question": "<p>Uniform straight wires of the same linear density join \\((0,0)\\), \\((6,0)\\) and \\((6,8)\\) m to form a closed frame. The side lengths are 6, 8, 10 m. Use their midpoints:</p>",
+        "solution": [
+          "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Relative mass</th><th scope=\"col\">\\(x_i\\)</th><th scope=\"col\">\\(y_i\\)</th><th scope=\"col\">\\(m_ix_i\\)</th><th scope=\"col\">\\(m_iy_i\\)</th></tr></thead><tbody><tr><td>Horizontal</td><td>6</td><td>3</td><td>0</td><td>18</td><td>0</td></tr><tr><td>Vertical</td><td>8</td><td>6</td><td>4</td><td>48</td><td>32</td></tr><tr><td>Diagonal</td><td>10</td><td>3</td><td>4</td><td>30</td><td>40</td></tr><tr><td>Total</td><td>24</td><td></td><td></td><td>96</td><td>72</td></tr></tbody></table></div>",
+          "<p>So \\(G=(4,3)\\) m. The centre need not lie on the wire itself. Do not use the triangular <strong>lamina</strong> centroid for a wire frame.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2 — curved wire with different densities",
+        "question": "<p>A D-shaped wire consists of a diameter of length \\(2r\\) along \\(x=0\\) and a semicircular arc in \\(x\\geq0\\) with centre at the origin. The arc is twice as dense per unit length as the diameter. Find \\(G\\).</p>",
+        "solution": [
+          "<p>By symmetry \\(\\bar y=0\\). The relative masses are \\(2r\\) and \\(2\\pi r\\). The arc centre has \\(x=\\frac{2r}{\\pi}\\). Hence</p>",
+          "<p>\\[\\bar x=\\frac{2r(0)+2\\pi r(\\frac{2r}{\\pi})}{2r+2\\pi r}=\\frac{2r}{1+\\pi}.\\]</p>",
+          "<p>This is between the component centres and is closer to the heavier component. For equal density it would instead be \\(\\frac{2r}{2+\\pi}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3 — a quarter arc",
+        "question": "<p>An arc of radius \\(a\\) lies in the first quadrant, between the positive axes.</p>",
+        "solution": [
+          "<p>Its central angle is \\(\\frac{\\pi}{2}\\).</p>",
+          "<p>The bisector distance is \\(\\frac{a\\sin(\\frac{\\pi}{4})}{\\frac{\\pi}{4}}=\\frac{2\\sqrt{2}a}{\\pi}\\).</p>",
+          "<p>Therefore \\(\\bar x=\\bar y=\\frac{2a}{\\pi}\\).</p>",
+          "<p>The bisector distance is not either individual coordinate.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Mass-weighted coordinates</h2><p>\\[\\bar x=\\frac{\\sum m_ix_i}{\\sum m_i},\\quad \\bar y=\\frac{\\sum m_iy_i}{\\sum m_i},\\qquad m=\\lambda L.\\] A uniform arc of total angle \\(2\\alpha\\) has centroid distance \\(\\frac{r\\sin\\alpha}{\\alpha}\\) along its bisector. A semicircular arc uses \\(\\frac{2r}{\\pi}\\); a first-quadrant quarter arc has both coordinates \\(\\frac{2r}{\\pi}\\). For a D-shaped wire with diameter density \\(\\lambda\\) and arc density \\(2\\lambda\\), \\(\\bar x=\\frac{2r}{1+\\pi}\\) and \\(\\bar y=0\\). A common density factor cancels; a density ratio does not.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/03-wires.svg\" width=\"293\" height=\"222\" alt=\"The D-shaped wire: separate components, then combine length-weighted centres.\"><figcaption>The D-shaped wire: separate components, then combine length-weighted centres.</figcaption></figure>",
+      "checks": "<p>For the 6,8,10 triangular wire frame with vertices \\((0,0),(6,0),(6,8)\\), length-weighted midpoints give \\(G=(4,3)\\).</p>",
+      "examTip": "<p>Show a table of lengths, densities, coordinates and first moments. Quote the MF19 arc result and identify the half-angle.</p>"
+    },
+    "previousChecks": []
   }
 }

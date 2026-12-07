@@ -76,6 +76,41 @@
       ]
     },
     {
+      "key": "wires",
+      "id": "fm_equilibrium_wires",
+      "title": "Centres of mass of rods and wires",
+      "summary": "Use equivalent point masses and signed coordinates, distinguish line density from area density, locate the centre of mass of straight and curved wire assemblies.",
+      "objective": "Use equivalent point masses and signed coordinates, distinguish line density from area density, locate the centre of mass of straight and curved wire assemblies.",
+      "before": "<p>Use weighted means, midpoints, radian angle and arc length. Keep one coordinate origin for every component.</p>",
+      "ideas": "<p>For masses \\(m_i\\) with centres at \\((x_i,y_i)\\), their equivalent centre of mass is</p><p>\\[\\bar x=\\frac{\\sum m_ix_i}{\\sum m_i},\\qquad \\bar y=\\frac{\\sum m_iy_i}{\\sum m_i}.\\]</p><p>Use one origin for every component, even when a coordinate is negative. For a uniform straight rod the centre is its midpoint. For a wire of uniform linear density \\(\\lambda\\) and length \\(L\\), mass is \\(\\lambda L\\). If every component has the same linear density, it cancels; otherwise retain the density ratios. Point masses have given masses, not lengths.</p><h3>MF19 result for a circular arc</h3><p>For a uniform arc of radius \\(r\\) and total angle \\(2\\alpha\\) radians, the centre lies on its symmetry bisector a distance</p><p>\\[OG=\\frac{r\\sin\\alpha}{\\alpha}\\]</p><p>from the circle centre towards the arc. The arc length is \\(2r\\alpha\\). For a semicircular wire \\(\\alpha=\\frac{\\pi}{2}\\); for a quarter-circle wire \\(\\alpha=\\frac{\\pi}{4}\\). Convert degrees to radians before using the denominator. This is a wire formula, not the sector lamina formula.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/03-wires.svg\" width=\"293\" height=\"222\" alt=\"The D-shaped wire: separate components, then combine length-weighted centres.\"><figcaption>The D-shaped wire: separate components, then combine length-weighted centres.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "The mass of a circular arc is proportional to arc length, not the enclosed area. The centre of a frame may lie in empty space.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — triangular frame",
+          "question": "<p>Uniform straight wires of the same linear density join \\((0,0)\\), \\((6,0)\\) and \\((6,8)\\) m to form a closed frame. The side lengths are 6, 8, 10 m. Use their midpoints:</p>",
+          "solution": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Relative mass</th><th scope=\"col\">\\(x_i\\)</th><th scope=\"col\">\\(y_i\\)</th><th scope=\"col\">\\(m_ix_i\\)</th><th scope=\"col\">\\(m_iy_i\\)</th></tr></thead><tbody><tr><td>Horizontal</td><td>6</td><td>3</td><td>0</td><td>18</td><td>0</td></tr><tr><td>Vertical</td><td>8</td><td>6</td><td>4</td><td>48</td><td>32</td></tr><tr><td>Diagonal</td><td>10</td><td>3</td><td>4</td><td>30</td><td>40</td></tr><tr><td>Total</td><td>24</td><td></td><td></td><td>96</td><td>72</td></tr></tbody></table></div><p>So \\(G=(4,3)\\) m. The centre need not lie on the wire itself. Do not use the triangular <strong>lamina</strong> centroid for a wire frame.</p>",
+          "verification": "fm-equilibrium-v1-l03-example-1"
+        },
+        {
+          "title": "Worked example 2 — curved wire with different densities",
+          "question": "<p>A D-shaped wire consists of a diameter of length \\(2r\\) along \\(x=0\\) and a semicircular arc in \\(x\\geq0\\) with centre at the origin. The arc is twice as dense per unit length as the diameter. Find \\(G\\).</p>",
+          "solution": "<p>By symmetry \\(\\bar y=0\\). The relative masses are \\(2r\\) and \\(2\\pi r\\). The arc centre has \\(x=\\frac{2r}{\\pi}\\). Hence</p><p>\\[\\bar x=\\frac{2r(0)+2\\pi r(\\frac{2r}{\\pi})}{2r+2\\pi r}=\\frac{2r}{1+\\pi}.\\]</p><p>This is between the component centres and is closer to the heavier component. For equal density it would instead be \\(\\frac{2r}{2+\\pi}\\).</p>",
+          "verification": "fm-equilibrium-v1-l03-example-2"
+        },
+        {
+          "title": "Worked example 3 — a quarter arc",
+          "question": "<p>An arc of radius \\(a\\) lies in the first quadrant, between the positive axes.</p>",
+          "solution": "<p>Its central angle is \\(\\frac{\\pi}{2}\\).</p><p>The bisector distance is \\(\\frac{a\\sin(\\frac{\\pi}{4})}{\\frac{\\pi}{4}}=\\frac{2\\sqrt{2}a}{\\pi}\\).</p><p>Therefore \\(\\bar x=\\bar y=\\frac{2a}{\\pi}\\).</p><p>The bisector distance is not either individual coordinate.</p>",
+          "verification": "fm-equilibrium-v1-l03-example-3"
+        }
+      ]
+    },
+    {
       "key": "laminas",
       "id": "fm_equilibrium_laminas",
       "title": "Plane laminas, suspension and toppling",
@@ -2637,6 +2672,1199 @@
         }
       ],
       "verification": "eqb9231-mc-018"
+    },
+    {
+      "id": "eqb9231-mc-019",
+      "family_uid": "fm-equilibrium-l3-mc-conceptual-reasoning",
+      "lesson": "wires",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>What determines the relative masses of uniform wire pieces of equal linear density?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Lengths</p>",
+      "solution_html": "<p>Mass is linear density times length.</p><p>Lengths</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Enclosed areas",
+            "1": "Volumes",
+            "2": "Squared lengths",
+            "3": "Lengths"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Lengths</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-019"
+    },
+    {
+      "id": "eqb9231-mc-020",
+      "family_uid": "fm-equilibrium-l3-mc-conceptual-reasoning",
+      "lesson": "wires",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A semicircular arc and its filled semicircular lamina have the same radius. Which has G farther from the circle centre?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>The arc</p>",
+      "solution_html": "<p>The arc formula is 2r/π; the lamina formula is 4r/(3π).</p><p>The arc</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Neither has a centre of mass",
+            "1": "The lamina",
+            "2": "The arc",
+            "3": "Both identical"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The arc</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-020"
+    },
+    {
+      "id": "eqb9231-mc-021",
+      "family_uid": "fm-equilibrium-l3-mc-conceptual-reasoning",
+      "lesson": "wires",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A triangular wire frame is uniform. Can its centroid be obtained by simply averaging its three vertices?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Not generally</p>",
+      "solution_html": "<p>Weight the midpoints by the lengths of the sides.</p><p>Not generally</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "Not generally",
+            "1": "Only if all sides have unequal lengths",
+            "2": "Yes, for every triangle",
+            "3": "It is always the circumcentre"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Not generally</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-021"
+    },
+    {
+      "id": "eqb9231-written-011",
+      "family_uid": "eqb9231-written-011",
+      "lesson": "wires",
+      "title": "Point masses on rod",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rod of length 6 m and mass 3 kg has particles of masses 3 kg and 2 kg attached at its left and right ends respectively.</p><ol class=\"exam-parts\"><li><p>Find the total mass.</p> <span>[2]</span></li><li><p>Find the centre of mass from the left end.</p> <span>[2]</span></li><li><p>Find the distance of the centre of mass from the right end.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-011.svg\" width=\"338\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(8\\) kg</p><p><strong>(b)</strong></p><p>\\(\\frac{21}{8}\\) m</p><p><strong>(c)</strong></p><p>\\(\\frac{27}{8}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(M_{total}=3+3+2\\). Therefore \\(8\\) kg.</p><p>\\(8\\) kg</p><h3>Part (b)</h3><p>\\(\\bar x=\\frac{(3(3)+3(0)+2(6))}{8}\\). Therefore \\(\\frac{21}{8}\\) m.</p><p>\\(\\frac{21}{8}\\) m</p><h3>Part (c)</h3><p>\\(d=6-\\bar x\\). Therefore \\(\\frac{27}{8}\\) m.</p><p>\\(\\frac{27}{8}\\) m</p>",
+      "marks": 6,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include the rod mass.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(8\\) kg with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the weighted mean.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{21}{8}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Change the reference point.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{27}{8}\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-011"
+    },
+    {
+      "id": "eqb9231-written-012",
+      "family_uid": "eqb9231-written-012",
+      "lesson": "wires",
+      "title": "Right angle wire",
+      "collection": "exam",
+      "prompt_html": "<p>A thin wire is formed from two straight uniform pieces joining (0,0) to (4,0) to (4,3) in metres. The vertical piece has 3 times the linear density of the horizontal piece.</p><ol class=\"exam-parts\"><li><p>Find the ratio of the mass of the vertical piece to that of the horizontal piece.</p> <span>[2]</span></li><li><p>Find the coordinates of its centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-012.svg\" width=\"254\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{9}{4}\\)</p><p><strong>(b)</strong></p><p>\\(\\left( \\frac{44}{13}, \\  \\frac{27}{26}\\right)\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Mass equals linear density × length, so the ratio is \\(\\frac{(3\\times3)}{4}\\). Therefore \\(\\frac{9}{4}\\).</p><p>\\(\\frac{9}{4}\\)</p><h3>Part (b)</h3><p>Relative masses 4 and 9; component midpoints \\(\\left( 2, \\  0\\right)\\) and \\(\\left( 4, \\  \\frac{3}{2}\\right)\\). Apply weighted averages to both coordinates. Therefore \\(\\left( \\frac{44}{13}, \\  \\frac{27}{26}\\right)\\) m.</p><p>\\(\\left( \\frac{44}{13}, \\  \\frac{27}{26}\\right)\\) m</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Weight by length and density.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{9}{4}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct midpoints of both wire pieces.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a common origin and both component masses.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{44}{13}, \\  \\frac{27}{26}\\right)\\) m with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-012"
+    },
+    {
+      "id": "eqb9231-written-013",
+      "family_uid": "eqb9231-written-013",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "exam",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (3,0), (3,4) in centimetres.</p><ol class=\"exam-parts\"><li><p>Find the total length of wire.</p> <span>[2]</span></li><li><p>Find the centre of mass of the frame.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-013.svg\" width=\"183\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(12\\) cm</p><p><strong>(b)</strong></p><p>\\(\\left( 2, \\  \\frac{3}{2}\\right)\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>The hypotenuse is \\(\\sqrt{3^2+4^2}=5\\). Add all three lengths. Therefore \\(12\\) cm.</p><p>\\(12\\) cm</p><h3>Part (b)</h3><p>The three masses are proportional to 3, 4, 5. Their midpoints are \\(\\left( \\frac{3}{2}, \\  0\\right)\\), \\(\\left( 3, \\  2\\right)\\), \\(\\left( \\frac{3}{2}, \\  2\\right)\\). Use signed first moments divided by total length. Therefore \\(\\left( 2, \\  \\frac{3}{2}\\right)\\) cm.</p><p>\\(\\left( 2, \\  \\frac{3}{2}\\right)\\) cm</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Pythagoras.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(12\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct three midpoints.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Treat each side as a separate mass at its midpoint.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( 2, \\  \\frac{3}{2}\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-013"
+    },
+    {
+      "id": "eqb9231-written-014",
+      "family_uid": "eqb9231-written-014",
+      "lesson": "wires",
+      "title": "D arc wire density",
+      "collection": "exam",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter of length \\(2 a\\) and a right-facing semicircular arc of radius \\(a\\) centred at the origin. The arc has 5 times the linear density of the straight wire. Assume a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the x-coordinate of the centre of the arc alone.</p> <span>[2]</span></li><li><p>Find the x-coordinate of the centre of mass of the complete wire.</p> <span>[2]</span></li><li><p>Find the y-coordinate of the centre.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-014.svg\" width=\"192\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{2 a}{\\pi}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{10 a}{2 + 5 \\pi}\\)</p><p><strong>(c)</strong></p><p>\\(0\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>MF19: \\(\\alpha=\\frac{\\pi}{2}\\) so the arc centroid is \\(\\frac{2r}{\\pi}\\), with radius \\(a\\). Therefore \\(\\frac{2 a}{\\pi}\\).</p><p>\\(\\frac{2 a}{\\pi}\\)</p><h3>Part (b)</h3><p>Relative masses \\(2 a\\) and \\(5 \\pi a\\); \\(\\bar x=\\frac{(5 \\pi a)(\\frac{2 a}{\\pi})}{a (2 + 5 \\pi)}\\). Therefore \\(\\frac{10 a}{2 + 5 \\pi}\\).</p><p>\\(\\frac{10 a}{2 + 5 \\pi}\\)</p><h3>Part (c)</h3><p>The wire and each density region are symmetric about the x-axis. Therefore \\(0\\).</p><p>\\(0\\)</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the arc, not sector, result.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{2 a}{\\pi}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Weight by linear density and arc/diameter lengths.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{10 a}{2 + 5 \\pi}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The wire and each density region are symmetric about the x-axis. \\(0\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-014"
+    },
+    {
+      "id": "eqb9231-written-015",
+      "family_uid": "eqb9231-written-015",
+      "lesson": "wires",
+      "title": "Arc bisector",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform circular wire arc of radius 4 cm subtends \\(150^\\circ\\) at its centre O. Its symmetry bisector lies along the positive x-axis.</p><ol class=\"exam-parts\"><li><p>Find the arc length exactly.</p> <span>[2]</span></li><li><p>Find the distance OG exactly.</p> <span>[2]</span></li><li><p>Find the y-coordinate of G.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-015.svg\" width=\"155\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{10 \\pi}{3}\\) cm</p><p><strong>(b)</strong></p><p>\\(\\frac{12 \\left(\\sqrt{2} + \\sqrt{6}\\right)}{5 \\pi}\\) cm</p><p><strong>(c)</strong></p><p>\\(0\\) cm</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Full central angle in radians is \\(\\frac{5 \\pi}{6}\\), hence \\(L=r(2\\alpha)\\). Therefore \\(\\frac{10 \\pi}{3}\\) cm.</p><p>\\(\\frac{10 \\pi}{3}\\) cm</p><h3>Part (b)</h3><p>Use \\(OG=\\frac{r\\sin\\alpha}{\\alpha}\\) with \\(\\alpha=\\frac{5 \\pi}{12}\\). Therefore \\(\\frac{12 \\left(\\sqrt{2} + \\sqrt{6}\\right)}{5 \\pi}\\) cm.</p><p>\\(\\frac{12 \\left(\\sqrt{2} + \\sqrt{6}\\right)}{5 \\pi}\\) cm</p><h3>Part (c)</h3><p>Reflection symmetry places G on the x-axis. Therefore \\(0\\) cm.</p><p>\\(0\\) cm</p>",
+      "marks": 5,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the angle to radians.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{10 \\pi}{3}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the half-angle in radians.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{12 \\left(\\sqrt{2} + \\sqrt{6}\\right)}{5 \\pi}\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Reflection symmetry places G on the x-axis. \\(0\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-015"
+    },
+    {
+      "id": "eqb9231-short-028",
+      "family_uid": "fm-equilibrium-l3-short-right-angle-wire",
+      "lesson": "wires",
+      "title": "Right angle wire",
+      "collection": "short",
+      "prompt_html": "<p>A thin wire is formed from two straight uniform pieces joining (0,0) to (6,0) to (6,5) in metres. The vertical piece has 2 times the linear density of the horizontal piece.</p><p>Find the ratio of the mass of the vertical piece to that of the horizontal piece.</p>",
+      "hint_html": "<p>Weight by length and density.</p>",
+      "answer_html": "<p>\\(\\frac{5}{3}\\)</p>",
+      "solution_html": "<p>Mass equals linear density × length, so the ratio is \\(\\frac{(2\\times5)}{6}\\). Therefore \\(\\frac{5}{3}\\).</p><p>\\(\\frac{5}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "5/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "5/3",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-028"
+    },
+    {
+      "id": "eqb9231-short-029",
+      "family_uid": "fm-equilibrium-l3-short-triangular-wire",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "short",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (24,0), (24,45) in centimetres.</p><p>Find the centre of mass of the frame.</p>",
+      "hint_html": "<p>Treat each side as a separate mass at its midpoint.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{33}{2}, \\  18\\right)\\) cm</p>",
+      "solution_html": "<p>The three masses are proportional to 24, 45, 51. Their midpoints are \\(\\left( 12, \\  0\\right)\\), \\(\\left( 24, \\  \\frac{45}{2}\\right)\\), \\(\\left( 12, \\  \\frac{45}{2}\\right)\\). Use signed first moments divided by total length. Therefore \\(\\left( \\frac{33}{2}, \\  18\\right)\\) cm.</p><p>\\(\\left( \\frac{33}{2}, \\  18\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(33/2,18)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "33/2",
+                "precision": "3sf",
+                "unit": "cm"
+              },
+              {
+                "kind": "scalar",
+                "expected": "18",
+                "precision": "3sf",
+                "unit": "cm"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{33}{2}, \\  18\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-029"
+    },
+    {
+      "id": "eqb9231-short-030",
+      "family_uid": "fm-equilibrium-l3-short-D-arc-wire-density",
+      "lesson": "wires",
+      "title": "D arc wire density",
+      "collection": "short",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter of length \\(2 a\\) and a right-facing semicircular arc of radius \\(a\\) centred at the origin. The arc has 1 times the linear density of the straight wire. Assume a&gt;0.</p><p>Find the x-coordinate of the centre of the arc alone.</p>",
+      "hint_html": "<p>Use the arc, not sector, result.</p>",
+      "answer_html": "<p>\\(\\frac{2 a}{\\pi}\\)</p>",
+      "solution_html": "<p>MF19: \\(\\alpha=\\frac{\\pi}{2}\\) so the arc centroid is \\(\\frac{2r}{\\pi}\\), with radius \\(a\\). Therefore \\(\\frac{2 a}{\\pi}\\).</p><p>\\(\\frac{2 a}{\\pi}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "2*a/pi",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "2*a/pi",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2 a}{\\pi}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-030"
+    },
+    {
+      "id": "eqb9231-short-031",
+      "family_uid": "fm-equilibrium-l3-short-arc-bisector",
+      "lesson": "wires",
+      "title": "Arc bisector",
+      "collection": "short",
+      "prompt_html": "<p>A uniform circular wire arc of radius 5 cm subtends \\(120^\\circ\\) at its centre O. Its symmetry bisector lies along the positive x-axis.</p><p>Find the distance OG exactly.</p>",
+      "hint_html": "<p>Use the half-angle in radians.</p>",
+      "answer_html": "<p>\\(\\frac{15 \\sqrt{3}}{2 \\pi}\\) cm</p>",
+      "solution_html": "<p>Use \\(OG=\\frac{r\\sin\\alpha}{\\alpha}\\) with \\(\\alpha=\\frac{\\pi}{3}\\). Therefore \\(\\frac{15 \\sqrt{3}}{2 \\pi}\\) cm.</p><p>\\(\\frac{15 \\sqrt{3}}{2 \\pi}\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "15*sqrt(3)/(2*pi)",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "15*sqrt(3)/(2*pi)",
+            "variables": [],
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{15 \\sqrt{3}}{2 \\pi}\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-031"
+    },
+    {
+      "id": "eqb9231-short-032",
+      "family_uid": "fm-equilibrium-l3-short-point-masses-on-rod",
+      "lesson": "wires",
+      "title": "Point masses on rod",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of length 7 m and mass 6 kg has particles of masses 2 kg and 1 kg attached at its left and right ends respectively.</p><p>Find the centre of mass from the left end.</p>",
+      "hint_html": "<p>Use the weighted mean.</p>",
+      "answer_html": "<p>\\(\\frac{28}{9}\\) m</p>",
+      "solution_html": "<p>\\(\\bar x=\\frac{(6(\\frac{7}{2})+2(0)+1(7))}{9}\\). Therefore \\(\\frac{28}{9}\\) m.</p><p>\\(\\frac{28}{9}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "28/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "28/9",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{28}{9}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-032"
+    },
+    {
+      "id": "eqb9231-short-033",
+      "family_uid": "fm-equilibrium-l3-short-right-angle-wire",
+      "lesson": "wires",
+      "title": "Right angle wire",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wire is formed from two straight uniform pieces joining (0,0) to (3,0) to (3,7) in metres. The vertical piece has 2 times the linear density of the horizontal piece.</p><p>Find the ratio of the mass of the vertical piece to that of the horizontal piece.</p>",
+      "hint_html": "<p>Weight by length and density.</p>",
+      "answer_html": "<p>\\(\\frac{14}{3}\\)</p>",
+      "solution_html": "<p>Mass equals linear density × length, so the ratio is \\(\\frac{(2\\times7)}{3}\\). Therefore \\(\\frac{14}{3}\\).</p><p>\\(\\frac{14}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "14/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "14/3",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{14}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-033"
+    },
+    {
+      "id": "eqb9231-short-034",
+      "family_uid": "fm-equilibrium-l3-short-triangular-wire",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "variant",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (15,0), (15,36) in centimetres.</p><p>Find the total length of wire.</p>",
+      "hint_html": "<p>Use Pythagoras.</p>",
+      "answer_html": "<p>\\(90\\) cm</p>",
+      "solution_html": "<p>The hypotenuse is \\(\\sqrt{15^2+36^2}=39\\). Add all three lengths. Therefore \\(90\\) cm.</p><p>\\(90\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "90",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "90",
+            "precision": "3sf",
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(90\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-034"
+    },
+    {
+      "id": "eqb9231-short-035",
+      "family_uid": "fm-equilibrium-l3-short-D-arc-wire-density",
+      "lesson": "wires",
+      "title": "D arc wire density",
+      "collection": "variant",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter of length \\(10 a\\) and a right-facing semicircular arc of radius \\(5 a\\) centred at the origin. The arc has 2 times the linear density of the straight wire. Assume a&gt;0.</p><p>Find the y-coordinate of the centre.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\)</p>",
+      "solution_html": "<p>The wire and each density region are symmetric about the x-axis. Therefore \\(0\\).</p><p>\\(0\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "0",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "0",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-035"
+    },
+    {
+      "id": "eqb9231-short-036",
+      "family_uid": "fm-equilibrium-l3-short-arc-bisector",
+      "lesson": "wires",
+      "title": "Arc bisector",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform circular wire arc of radius 5 cm subtends \\(60^\\circ\\) at its centre O. Its symmetry bisector lies along the positive x-axis.</p><p>Find the arc length exactly.</p>",
+      "hint_html": "<p>Convert the angle to radians.</p>",
+      "answer_html": "<p>\\(\\frac{5 \\pi}{3}\\) cm</p>",
+      "solution_html": "<p>Full central angle in radians is \\(\\frac{\\pi}{3}\\), hence \\(L=r(2\\alpha)\\). Therefore \\(\\frac{5 \\pi}{3}\\) cm.</p><p>\\(\\frac{5 \\pi}{3}\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "5*pi/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "5*pi/3",
+            "variables": [],
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 \\pi}{3}\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-036"
+    },
+    {
+      "id": "eqb9231-short-037",
+      "family_uid": "fm-equilibrium-l3-short-point-masses-on-rod",
+      "lesson": "wires",
+      "title": "Point masses on rod",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rod of length 8 m and mass 5 kg has particles of masses 2 kg and 1 kg attached at its left and right ends respectively.</p><p>Find the total mass.</p>",
+      "hint_html": "<p>Include the rod mass.</p>",
+      "answer_html": "<p>\\(8\\) kg</p>",
+      "solution_html": "<p>\\(M_{total}=5+2+1\\). Therefore \\(8\\) kg.</p><p>\\(8\\) kg</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "8",
+            "precision": "3sf",
+            "unit": "kg"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(8\\) kg</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-037"
+    },
+    {
+      "id": "eqb9231-short-038",
+      "family_uid": "fm-equilibrium-l3-short-right-angle-wire",
+      "lesson": "wires",
+      "title": "Right angle wire",
+      "collection": "variant",
+      "prompt_html": "<p>A thin wire is formed from two straight uniform pieces joining (0,0) to (4,0) to (4,5) in metres. The vertical piece has 2 times the linear density of the horizontal piece.</p><p>Find the coordinates of its centre of mass.</p>",
+      "hint_html": "<p>Use a common origin and both component masses.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{24}{7}, \\  \\frac{25}{14}\\right)\\) m</p>",
+      "solution_html": "<p>Relative masses 4 and 10; component midpoints \\(\\left( 2, \\  0\\right)\\) and \\(\\left( 4, \\  \\frac{5}{2}\\right)\\). Apply weighted averages to both coordinates. Therefore \\(\\left( \\frac{24}{7}, \\  \\frac{25}{14}\\right)\\) m.</p><p>\\(\\left( \\frac{24}{7}, \\  \\frac{25}{14}\\right)\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(24/7,25/14)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "24/7",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "25/14",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{24}{7}, \\  \\frac{25}{14}\\right)\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-038"
+    },
+    {
+      "id": "eqb9231-short-039",
+      "family_uid": "fm-equilibrium-l3-short-triangular-wire",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "variant",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (8,0), (8,15) in centimetres.</p><p>Find the total length of wire.</p>",
+      "hint_html": "<p>Use Pythagoras.</p>",
+      "answer_html": "<p>\\(40\\) cm</p>",
+      "solution_html": "<p>The hypotenuse is \\(\\sqrt{8^2+15^2}=17\\). Add all three lengths. Therefore \\(40\\) cm.</p><p>\\(40\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "40",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "40",
+            "precision": "3sf",
+            "unit": "cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(40\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-039"
+    },
+    {
+      "id": "eqb9231-short-040",
+      "family_uid": "fm-equilibrium-l3-short-D-arc-wire-density",
+      "lesson": "wires",
+      "title": "D arc wire density",
+      "collection": "variant",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter of length \\(6 a\\) and a right-facing semicircular arc of radius \\(3 a\\) centred at the origin. The arc has 3 times the linear density of the straight wire. Assume a&gt;0.</p><p>Find the y-coordinate of the centre.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\)</p>",
+      "solution_html": "<p>The wire and each density region are symmetric about the x-axis. Therefore \\(0\\).</p><p>\\(0\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "0",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "0",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-040"
+    },
+    {
+      "id": "eqb9231-mc-022",
+      "family_uid": "fm-equilibrium-l3-mc-triangular-wire",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "short",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (10,0), (10,24) in centimetres.</p><p>Find the total length of wire.</p>",
+      "hint_html": "<p>Use Pythagoras.</p>",
+      "answer_html": "<p>\\(60\\) cm</p>",
+      "solution_html": "<p>The hypotenuse is \\(\\sqrt{10^2+24^2}=26\\). Add all three lengths. Therefore \\(60\\) cm.</p><p>\\(60\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(30\\) cm",
+            "1": "\\(60\\) cm",
+            "2": "\\(-60\\) cm",
+            "3": "\\(120\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(60\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-022"
+    },
+    {
+      "id": "eqb9231-mc-023",
+      "family_uid": "fm-equilibrium-l3-mc-D-arc-wire-density",
+      "lesson": "wires",
+      "title": "D arc wire density",
+      "collection": "short",
+      "prompt_html": "<p>A D-shaped wire consists of a vertical diameter of length \\(8 a\\) and a right-facing semicircular arc of radius \\(4 a\\) centred at the origin. The arc has 5 times the linear density of the straight wire. Assume a&gt;0.</p><p>Find the x-coordinate of the centre of mass of the complete wire.</p>",
+      "hint_html": "<p>Weight by linear density and arc/diameter lengths.</p>",
+      "answer_html": "<p>\\(\\frac{40 a}{2 + 5 \\pi}\\)</p>",
+      "solution_html": "<p>Relative masses \\(8 a\\) and \\(20 \\pi a\\); \\(\\bar x=\\frac{(20 \\pi a)(\\frac{8 a}{\\pi})}{4 a (2 + 5 \\pi)}\\). Therefore \\(\\frac{40 a}{2 + 5 \\pi}\\).</p><p>\\(\\frac{40 a}{2 + 5 \\pi}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(\\frac{40 a}{2 + 5 \\pi}\\)",
+            "1": "\\(- \\frac{40 a}{2 + 5 \\pi}\\)",
+            "2": "\\(\\frac{80 a}{2 + 5 \\pi}\\)",
+            "3": "\\(\\frac{20 a}{2 + 5 \\pi}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{40 a}{2 + 5 \\pi}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-023"
+    },
+    {
+      "id": "eqb9231-mc-024",
+      "family_uid": "fm-equilibrium-l3-mc-arc-bisector",
+      "lesson": "wires",
+      "title": "Arc bisector",
+      "collection": "short",
+      "prompt_html": "<p>A uniform circular wire arc of radius 6 cm subtends \\(90^\\circ\\) at its centre O. Its symmetry bisector lies along the positive x-axis.</p><p>Find the arc length exactly.</p>",
+      "hint_html": "<p>Convert the angle to radians.</p>",
+      "answer_html": "<p>\\(3 \\pi\\) cm</p>",
+      "solution_html": "<p>Full central angle in radians is \\(\\frac{\\pi}{2}\\), hence \\(L=r(2\\alpha)\\). Therefore \\(3 \\pi\\) cm.</p><p>\\(3 \\pi\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(3 \\pi\\) cm",
+            "1": "\\(6 \\pi\\) cm",
+            "2": "\\(\\frac{3 \\pi}{2}\\) cm",
+            "3": "\\(- 3 \\pi\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(3 \\pi\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-024"
+    },
+    {
+      "id": "eqb9231-mc-025",
+      "family_uid": "fm-equilibrium-l3-mc-point-masses-on-rod",
+      "lesson": "wires",
+      "title": "Point masses on rod",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rod of length 6 m and mass 6 kg has particles of masses 7 kg and 1 kg attached at its left and right ends respectively.</p><p>Find the total mass.</p>",
+      "hint_html": "<p>Include the rod mass.</p>",
+      "answer_html": "<p>\\(14\\) kg</p>",
+      "solution_html": "<p>\\(M_{total}=6+7+1\\). Therefore \\(14\\) kg.</p><p>\\(14\\) kg</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-14\\) kg",
+            "1": "\\(14\\) kg",
+            "2": "\\(7\\) kg",
+            "3": "\\(28\\) kg"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(14\\) kg</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-025"
+    },
+    {
+      "id": "eqb9231-mc-026",
+      "family_uid": "fm-equilibrium-l3-mc-right-angle-wire",
+      "lesson": "wires",
+      "title": "Right angle wire",
+      "collection": "short",
+      "prompt_html": "<p>A thin wire is formed from two straight uniform pieces joining (0,0) to (3,0) to (3,2) in metres. The vertical piece has 2 times the linear density of the horizontal piece.</p><p>Find the coordinates of its centre of mass.</p>",
+      "hint_html": "<p>Use a common origin and both component masses.</p>",
+      "answer_html": "<p>\\(\\left( \\frac{33}{14}, \\  \\frac{4}{7}\\right)\\) m</p>",
+      "solution_html": "<p>Relative masses 3 and 4; component midpoints \\(\\left( \\frac{3}{2}, \\  0\\right)\\) and \\(\\left( 3, \\  1\\right)\\). Apply weighted averages to both coordinates. Therefore \\(\\left( \\frac{33}{14}, \\  \\frac{4}{7}\\right)\\) m.</p><p>\\(\\left( \\frac{33}{14}, \\  \\frac{4}{7}\\right)\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\left( \\frac{33}{7}, \\  \\frac{8}{7}\\right)\\) m",
+            "1": "\\(\\left( \\frac{33}{14}, \\  \\frac{4}{7}\\right)\\) m",
+            "2": "\\(\\left( \\frac{33}{28}, \\  \\frac{2}{7}\\right)\\) m",
+            "3": "\\(\\left( \\frac{4}{7}, \\  \\frac{33}{14}\\right)\\) m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( \\frac{33}{14}, \\  \\frac{4}{7}\\right)\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-026"
+    },
+    {
+      "id": "eqb9231-mc-027",
+      "family_uid": "fm-equilibrium-l3-mc-triangular-wire",
+      "lesson": "wires",
+      "title": "Triangular wire",
+      "collection": "variant",
+      "prompt_html": "<p>A closed triangular frame of wire of constant linear density has vertices (0,0), (6,0), (6,8) in centimetres.</p><p>Find the centre of mass of the frame.</p>",
+      "hint_html": "<p>Treat each side as a separate mass at its midpoint.</p>",
+      "answer_html": "<p>\\(\\left( 4, \\  3\\right)\\) cm</p>",
+      "solution_html": "<p>The three masses are proportional to 6, 8, 10. Their midpoints are \\(\\left( 3, \\  0\\right)\\), \\(\\left( 6, \\  4\\right)\\), \\(\\left( 3, \\  4\\right)\\). Use signed first moments divided by total length. Therefore \\(\\left( 4, \\  3\\right)\\) cm.</p><p>\\(\\left( 4, \\  3\\right)\\) cm</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\left( 3, \\  4\\right)\\) cm",
+            "1": "\\(\\left( 8, \\  6\\right)\\) cm",
+            "2": "\\(\\left( 2, \\  \\frac{3}{2}\\right)\\) cm",
+            "3": "\\(\\left( 4, \\  3\\right)\\) cm"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\left( 4, \\  3\\right)\\) cm</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-027"
     }
   ]
 }

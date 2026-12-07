@@ -2,11 +2,11 @@
 import {useId,useState,type ReactNode} from "react";
 import katex from "katex";
 import {Button,Input} from "./controls";
-import {forceMoment,beamReactions} from "@/lib/equilibrium-exploration-model";
+import {forceMoment,beamReactions,dWire} from "@/lib/equilibrium-exploration-model";
 import styles from "./mechanics-explorer.module.css";
-export type EquilibriumExploration="moment"|"beam";
+export type EquilibriumExploration="moment"|"beam"|"wire";
 type Control=readonly[key:string,label:string,min:number,max:number,step:number,value:number];
-const controls:Record<EquilibriumExploration,Control[]>={beam:[["weight","Beam weight (N)",60,180,10,120],["load","Movable load (N)",20,300,10,200],["position","Load position (m)",0,8,.1,4]],moment:[["force","Force magnitude (N)",0,50,1,20],["distance","Distance OP (m)",0,5,.25,3],["angle","Force angle (degrees)",-180,180,5,40]]};
+const controls:Record<EquilibriumExploration,Control[]>={wire:[["radius","Wire radius (cm)",1,4,.25,2],["density","Arc/diameter density ratio",.5,4,.25,1]],beam:[["weight","Beam weight (N)",60,180,10,120],["load","Movable load (N)",20,300,10,200],["position","Load position (m)",0,8,.1,4]],moment:[["force","Force magnitude (N)",0,50,1,20],["distance","Distance OP (m)",0,5,.25,3],["angle","Force angle (degrees)",-180,180,5,40]]};
 const number=(n:number)=>Number(n.toPrecision(4)).toString().replace("-","−");
 const line=(x:number,y:number,X:number,Y:number,color="currentColor",dash?:string)=><line x1={x} y1={y} x2={X} y2={Y} stroke={color} strokeWidth="2" strokeDasharray={dash}/>;
 const label=(x:number,y:number,text:string)=><text x={x} y={y} textAnchor="middle">{text}</text>;
@@ -20,6 +20,8 @@ function model(mode:EquilibriumExploration,v:Record<string,number>,id:string):Vi
  }
 
  if(mode==="beam"){const b=beamReactions(v.weight,v.load,v.position),x=(n:number)=>30+n*37.5;return{drawing:<>{line(30,150,330,150)}{arrow(180,150,180,220,"#b74a24")}{label(180,245,"W")}{arrow(x(v.position),150,x(v.position),205,"#b74a24")}{label(x(v.position),225,"P")}{[2,6].map((n,i)=><g key={n}>{dot(x(n),155)}{label(x(n),185,(i?"B":"A")+" ("+n+" m)")}{(i?b.rb:b.ra)>=0?arrow(x(n),150,x(n),80):label(x(n),100,"No contact")}</g>)}{label(180,25,"8 m beam; unilateral supports")}</>,metrics:[["Left algebraic reaction",number(b.ra)+" N"],["Right algebraic reaction",number(b.rb)+" N"],["Combined centre from left",number(b.gx)+" m"],["State",b.valid?"Equilibrium possible":"Contact impossible"]],tex:String.raw`4R_B=2W+P(s-2),\quad R_A=W+P-R_B`,message:b.valid?"Both supports can push upwards. A zero reaction is the boundary of contact.":"A negative computed normal would require a support to pull. That static contact is impossible."};}
+
+ if(mode==="wire"){const w=dWire(v.radius,v.density),x=145+80*w.x/v.radius,a=145+80*w.arc/v.radius;return{drawing:<>{line(145,45,145,215)}<path d="M145 45A85 85 0 0 1 145 215" fill="none" stroke="#087f85" strokeWidth="3"/>{line(100,130,290,130,"#777","4 4")}{dot(145,130)}{dot(a,130,"#b36e14")}{dot(x,130)}{label(130,150,"O")}{label(a+15,95,"Arc G")}{label(x,175,"Combined G")}{label(90,45,"2r")}{label(260,55,"πr")}</>,metrics:[["Arc centre",number(w.arc)+" cm"],["Complete wire centre",number(w.x)+" cm"],["Symmetry coordinate y","0 cm"]],tex:String.raw`\bar x=\frac{2kr}{2+k\pi},\qquad \bar y=0`,message:"The diameter mass is proportional to 2r; the arc mass is proportional to kπr. The centroid stays between the two component centres. This is a wire, not a filled semicircle."};}
  throw Error("Unknown exploration.");
 }
 export default function EquilibriumExplorer({exploration}:{exploration:EquilibriumExploration}){

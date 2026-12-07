@@ -109,6 +109,13 @@ def verify_teaching(chapter,n):
   assert S.Rational(80*2,3)==S.Rational(160,3) and S.Rational(840-270,120)==S.Rational(19,4)
   assert S.simplify(S.Rational(48,2)/S.sin(S.pi/3))==16*S.sqrt(3) and S.Rational(60*S.Rational(5,2)+40*4,3)==S.Rational(310,3)
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
+ if (chapter,n)==('equilibrium',3):
+  assert S.Rational(18+48+30,24)==4 and S.Rational(32+40,24)==3
+  r=S.symbols('r',positive=True);assert S.simplify(2*S.pi*r*(2*r/S.pi)/(2*r+2*S.pi*r)-2*r/(1+S.pi))==0
+  assert S.simplify(r*S.sin(S.pi/4)/(S.pi/4)/S.sqrt(2)-2*r/S.pi)==0
+  assert S.Rational(4*2+3*4,7)==S.Rational(20,7) and S.Rational(3*S.Rational(3,2),7)==S.Rational(9,14)
+  assert S.Rational(3*3+2*6,5)==S.Rational(21,5)
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=6)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -243,3 +250,8 @@ TEACHING['equilibrium',2]=dict(stop=[choice('decision','Can tension through the 
 $$\sum M_A=0,\qquad H_x+T_x=0,\qquad H_y+T_y-W-P=0.$$
 For the 4 m rod, $4T\sin30^\circ=60(2)+40(4)$ gives $T=140$ N, $H_x=70\sqrt3$ N and $H_y=30$ N. Its reaction is $20\sqrt{39}$ N at $13.9^\circ$ above rightward horizontal.
 For a beam, solve both reactions and require each unilateral normal to be nonnegative. Keep a negative algebraic value to explain why the proposed contact is impossible.''',revision_check='For supports at 0 and 3 m, weight 60 N at 2.5 m and load 40 N at 4 m, obtain $R_B=310/3$ N and $R_A=-10/3$ N: contact fails.',yt_solutions=[r'About the hinge, $3T\sin60^\circ=48(1.5)$. Thus $T=16\sqrt3$ N. Horizontally $H_x=T\cos60^\circ=8\sqrt3$ N; vertically $H_y=48-T\sin60^\circ=24$ N.',r'About the left support, $3R_B=60(2.5)+40(4)=310$. So $R_B=310/3$ N and $R_A=100-310/3=-10/3$ N. The left support would have to pull down, so this contact configuration is impossible.'])
+
+TEACHING['equilibrium',3]=dict(stop=[choice('decision','Does G move if every linear density doubles?','No: all masses and first moments double together.','Yes: it moves towards the origin.')],yt=[[dict(key='centre',label='Ordered centre coordinates (x,y) in metres',type='pairs',expected='(20/7,9/14)',mechanics=pair(scalar('20/7','m'),scalar('9/14','m')))],[numeric('centre','Centre from left end','21/5','m')]],glossary=[('Linear density','Mass per unit length; multiply it by wire length.'),('First moment of mass','Mass multiplied by its signed coordinate.'),('Circular arc','A curved wire, not the enclosed sector.'),('Angle bisector','The symmetry direction locating an arc centroid.'),('Equivalent point mass','A replacement preserving total mass and first moments.')],explorer='wire',prerequisite='Use weighted means, midpoints, radian angle and arc length. Keep one coordinate origin for every component.',revision=r'''## Mass-weighted coordinates
+$$\bar x=\frac{\sum m_ix_i}{\sum m_i},\quad \bar y=\frac{\sum m_iy_i}{\sum m_i},\qquad m=\lambda L.$$
+A uniform arc of total angle $2\alpha$ has centroid distance $r\sin\alpha/\alpha$ along its bisector. A semicircular arc uses $2r/\pi$; a first-quadrant quarter arc has both coordinates $2r/\pi$.
+For a D-shaped wire with diameter density $\lambda$ and arc density $2\lambda$, $\bar x=2r/(1+\pi)$ and $\bar y=0$. A common density factor cancels; a density ratio does not.''',revision_check='For the 6,8,10 triangular wire frame with vertices $(0,0),(6,0),(6,8)$, length-weighted midpoints give $G=(4,3)$.',yt_solutions=[r'The horizontal rod has mass proxy 4 and centre $(2,0)$. The vertical has proxy 3 and centre $(4,3/2)$. Hence $\bar x=(8+12)/7=20/7$ and $\bar y=(9/2)/7=9/14$ m.',r'The rod centre is 3 m from the left. Therefore $\bar x=(3(3)+2(6))/(3+2)=21/5$ m, between the component centres.'])
