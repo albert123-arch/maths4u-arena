@@ -47,7 +47,10 @@ def answer_field(a,key='value',label='Requested result'):
  return dict(key=key,label=label,type='pairs'if kind=='pair'else'set'if kind in ['set','interval']else'polynomial'if kind=='symbolic'else'number',expected=expected,**({'variables':m['variables']}if kind=='symbolic'else{}),mechanics=m)
 def convert_question(q,chapter,images):
  n=q['lesson'];key,_,_=MAP[chapter][n-1];uid=q['id'];mode=q['mode'];convert=lambda s:md(s,images)
- prompt=convert(q['prompt_md']);hint=convert(q['hint_md'].replace('..','.'));parts=[]
+ source_prompt=q['prompt_md']
+ if 'these components'in source_prompt and 'ux'in q.get('parameters',{}):
+  source_prompt+=' Initial velocity components are $('+str(q['parameters']['ux'])+','+str(q['parameters']['uy'])+')$ m/s.'
+ prompt=convert(source_prompt);hint=convert(q['hint_md'].replace('..','.'));parts=[]
  if mode=='WRITTEN':
   rows=[];answers=[];solutions=[]
   for i,p in enumerate(q['parts']):
@@ -85,7 +88,7 @@ def lesson(chapter,n,old_study):
   else:blocks.append(dict(kind='key'if label.lower().startswith('key idea')else'text',**({'title':label}if not label.lower().startswith('key idea')else{}),html=convert(text)))
  if 'extra_example'in data:
   question,steps=data['extra_example'];examples.append(dict(title='Worked example '+str(len(examples)+1)+' — check the physical event',question=convert(question),solution=[convert(v)for v in steps]));blocks.append(dict(kind='example',index=len(examples)-1))
- mistake=re.search(r'\*\*Common mistake\.\*\* ([^\n]+)',raw)[1];tip=re.search(r'\*\*Exam tip\.\*\* ([^\n]+)',raw)[1];first=next(i for i,b in enumerate(blocks)if b['kind']=='example')+1
+ mistake_match=re.search(r'\*\*Common mistake\.\*\* ([^\n]+)',raw);mistake=mistake_match[1]if mistake_match else data['mistake'];tip=re.search(r'\*\*Exam tip\.\*\* ([^\n]+)',raw)[1];first=next(i for i,b in enumerate(blocks)if b['kind']=='example')+1
  optional=chapter=='projectiles'and n>=7;level='extension'if optional else'core';before=data['prerequisite'];old=old_study.get(ident,{})
  if optional:before='Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. '+before
  sections=[dict(id='understand-v1',label='Understand and try',title='What model should I use?',minutes=12,level=level,requirementStatus='optional'if optional else'required',previousIds=[s['id']for s in old.get('sections',[])],intro=convert(goal),blocks=[dict(kind='text',title='Before you begin',html=convert(before))]+blocks[:first]+[turns[0]]),dict(id='reason-v1',label='Examples and decisions',title='How do I justify the method?',minutes=18,level=level,requirementStatus='optional'if optional else'required',intro=convert('Predict the first step before opening the worked example. Keep exact values until the last calculation.'),blocks=blocks[first:]+[dict(kind='mistake',html=convert(mistake)),stop,dict(kind='tip',html=convert(tip))]),dict(id='independent-v1',label='Independent practice',title='Can I apply this independently?',minutes=15,level=level,requirementStatus='optional'if optional else'required',intro=convert('Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.'),blocks=[turns[1]])]
@@ -100,7 +103,7 @@ def build(chapter,through):
  for n in range(1,through+1):
   study,packaged,ledger,imgs=lesson(chapter,n,old_study);studies[packaged['id']]=study;lessons[packaged['id']]=packaged;ledgers[str(n)]=ledger;images.update(imgs)
  source=json.loads((SOURCE/chapter/'practice/questions.json').read_text(encoding='utf-8'));qs=[convert_question(q,chapter,images)for q in source['questions']if q['lesson']<=through]
- normalize=lambda s:re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',s)).strip().lower()
+ normalize=lambda s:re.sub(r'\s+',' ',re.sub(r'</?(?:p|div|span|h[1-6]|ol|ul|li|strong|em|figure|figcaption|img|table|thead|tbody|tr|td|th)\b[^>]*>','',s)).strip().lower()
  seen={normalize(q['prompt_html']):q['id']for q in base['questions']};held=[];unique=[]
  for q in qs:
   fingerprint=normalize(q['prompt_html'])

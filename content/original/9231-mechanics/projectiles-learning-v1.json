@@ -78,43 +78,35 @@
     {
       "key": "trajectories",
       "id": "fm_projectiles_trajectories",
-      "title": "Cartesian trajectories, targets and obstacles",
-      "summary": "Eliminate time, retain every launch angle and apply the precise contact rule.",
-      "objective": "Use a trajectory equation to find launch settings and complete physically valid obstacle intervals.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_projectiles_components\">components and flight events</a>. Review <a href=\"/courses/maths4u-9709-p1/topics/orig_quadratics_inequalities\">quadratic inequalities</a> and <a href=\"/courses/maths4u-9709-p1/topics/orig_quadratics_roots\">the discriminant</a>.</p>",
-      "ideas": "<h3>Eliminate the same time from both components</h3><p>If \\(a\\ne0\\), use \\(t=(x-x_0)/a\\) in the vertical equation:</p>\\[\\begin{gathered}y=y_0+\\frac ba(x-x_0)-\\frac g{2a^2}(x-x_0)^2\\end{gathered}\\]<p>For a rightward launch at an acute angle, set \\(z=\\tan\\theta\\gt 0\\). Since \\(a^2=u^2/(1+z^2)\\), the trajectory becomes</p>\\[\\begin{gathered}y=y_0+(x-x_0)z\\\\\\quad-\\frac{g(x-x_0)^2}{2u^2}(1+z^2)\\end{gathered}\\]<p>The horizontal coordinate must lie in the actual free-flight segment. A parabola drawn beyond impact is an algebraic continuation, not the subsequent motion.</p><h3>A target can give two launch angles</h3><p>For fixed speed and a specified point, substitution produces a quadratic in \\(z\\). Find all real positive roots, then check the required flight interval. To compare arrival times, use \\(t=(x-x_0)\\sqrt{1+z^2}/u\\). A larger angle can take longer and can be descending where the other trajectory is rising.</p>\\[\\begin{gathered}\\frac{dy}{dx}=z-\\frac{g(x-x_0)}{u^2}(1+z^2)\\end{gathered}\\]<p>For rightward motion the sign of this gradient identifies rising or falling. Alternatively evaluate the vertical velocity at the arrival time.</p><h3>A wall is a set of allowed contact points</h3><p>A vertical face of height \\(h\\) requires its horizontal coordinate and \\(0\\lt y\\le h\\) when top contact counts but ground contact does not. Combine this with any condition such as being later than a given point. Different wording changes the endpoints. For a finite inclined barrier, solve the line intersection and then check that its coordinate lies on the segment.</p><h3>Clearance and optimisation are separate steps</h3><p>First find the full angle interval that clears a wall; only then minimise or maximise the requested range over it. Compare endpoints and stationary values. If top contact is excluded, an endpoint value may be an unattained infimum. The formula \\(R=u^2\\sin2\\theta/g\\) assumes a return to the launch level.</p><h3>Test reachability at the specified target</h3><p>A negative discriminant for the target's angle equation means that point cannot be reached at the fixed speed. This conclusion needs no general envelope formula. If a discriminant is non-negative, positivity of \\(z\\) and the physical flight conditions still need checking.</p>",
-      "method": "<ol><li>Derive the trajectory from the component equations with the actual initial position.</li><li>Use the target, wall or given trajectory to obtain equations in the unknown settings.</li><li>Find every admissible root or interval, preserving strict and inclusive endpoints.</li><li>Check direction, arrival time and contact with any finite segment.</li><li>For optimisation, use only the feasible settings and justify the endpoint or stationary choice.</li></ol>",
+      "title": "Cartesian equation of a trajectory",
+      "summary": "Eliminate time, derive the MF19 result, use the trajectory to find positions and prove identities, and reconstruct launch parameters from a quadratic.",
+      "objective": "Eliminate time, derive the MF19 result, use the trajectory to find positions and prove identities, and reconstruct launch parameters from a quadratic.",
+      "before": "<p>Recall the common-time component equations, eliminating a variable and comparing quadratic coefficients. For horizontal or vertical projection, check which components can be zero.</p>",
+      "ideas": "<p>For \\(u_x>0\\), \\(t=\\frac{x}{u_x}\\). Substitute into the vertical displacement equation:</p><p>\\[y=u_y\\frac{x}{u_x}-\\frac{gx^2}{2u_x^2}.\\]</p><p>With \\(u_x=u\\cos\\theta\\), \\(u_y=u\\sin\\theta\\) this becomes</p><p>\\[\\boxed{y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}}.\\]</p><p>The formula is printed in MF19, but the syllabus requires its derivation. If \\(x,y\\) are measured from the launch point, this equation has zero constant term. If \\(H\\) is height above a floor and launch height is \\(h\\), use \\(H=h+y\\). Do not apply the equation for \\(u_x=0\\).</p><p>For \\(y=Ax-Cx^2\\) with \\(C>0\\), comparison gives</p><p>\\[\\tan\\theta=A,\\quad u_x=\\sqrt{\\frac{g}{2C}},\\quad u_y=Au_x,\\] \\[u=\\sqrt{\\frac{g(1+A^2)}{2C}}.\\]</p><p>A positive \\(A\\) means upward projection; a negative \\(A\\) means downward projection. For an upward same-level launch, the nonzero intercept is \\(\\frac{A}{C}\\), the vertex is at \\(\\frac{A}{2C}\\) and its height is \\(\\frac{A^2}{4C}\\). The extension of the parabola beyond impact is not part of the flight.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/03-cartesian.svg\" width=\"483\" height=\"216\" alt=\"Reconstruct initial components from a known trajectory.\"><figcaption>Reconstruct initial components from a known trajectory.</figcaption></figure><p>From \\(x=u_xt\\) and \\(y+\\frac{gt^2}{2}=u_yt\\), square and add:</p><p>\\[x^2+\\left(y+\\frac12gt^2\\right)^2=u^2t^2.\\]</p><p>This identity is useful when \\(u\\) and \\(t\\) or a position are known but the launch angle is not. It follows from \\(u_x^2+u_y^2=u^2\\), not from assuming the direction remains constant.</p>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
-        "A trajectory starting above ground needs its initial-height term.",
-        "A fixed-speed target equation can have two valid positive angle roots.",
-        "The sign of the trajectory gradient needs the direction of horizontal travel.",
-        "The wall-top and ground-contact boundaries can have different inclusions.",
-        "A minimum over a feasible interval is not found by optimising over all angles."
+        "The denominator contains the square of the horizontal component, not the square of the full speed. Replacing $u_x$ by $u$ changes the curvature and gives an incorrect launch speed.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
       ],
       "examples": [
         {
-          "title": "1 · Keep the launch-height term",
-          "question": "<p>A projectile starts at \\((0,2)\\) m with components \\((10,15)\\,\\mathrm{m\\,s^{-1}}\\). With \\(g=10\\), obtain its Cartesian trajectory and highest point.</p>",
-          "solution": "\\[\\begin{gathered}t=\\frac x{10},\\qquad y=2+15t-5t^2\\\\y=2+\\frac32x-\\frac{x^2}{20}\\\\\\frac{dy}{dx}=\\frac32-\\frac x{10}=0\\\\(x_{\\rm top},y_{\\rm top})=\\left(15,\\frac{53}{4}\\right)\\end{gathered}\\]<p>The same point is obtained at \\(t=15/10\\). The constant 2 records the height of the launch point.</p>",
-          "verification": "MPROJ-E-T1"
+          "title": "Worked example 1 — coefficient comparison",
+          "question": "<p>A projectile follows \\(y=\\frac34x-\\frac1{40}x^2\\) from horizontal ground. Find its initial speed and angle, its range and greatest height.</p>",
+          "solution": "<p>\\(A=\\frac{3}{4}\\), \\(C=\\frac{1}{40}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{40}}}=10\\sqrt2\\), \\(u_y=(\\frac{15}{2})\\sqrt2\\), and \\(u=(\\frac{25}{2})\\sqrt2=17.7\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The projection angle is \\(\\tan^{-1}(\\frac{3}{4})=36.9^\\circ\\).</p><p>The nonzero ground intercept is \\(30\\) m.</p><p>At \\(x=15\\) m the height is \\(\\frac{45}{8}=5.625\\) m.</p>",
+          "verification": "fm-projectiles-v1-l03-example-1"
         },
         {
-          "title": "2 · Both angles and both arrival times",
-          "question": "<p>A particle is projected from the origin with speed \\(20\\,\\mathrm{m\\,s^{-1}}\\). It must pass through \\((20,10)\\) m. With \\(g=10\\), find both acute launch angles and compare the arrival times and directions.</p>",
-          "solution": "\\[\\begin{gathered}10=20z-5(1+z^2),\\qquad z=\\tan\\theta\\\\z^2-4z+3=0,\\qquad z=1,3\\\\t=\\sqrt{1+z^2}\\\\t=\\sqrt2,\\sqrt{10}\\\\\\left.\\frac{dy}{dx}\\right|_{z=1}=0,\\qquad\\left.\\frac{dy}{dx}\\right|_{z=3}=-2\\end{gathered}\\]<p>The lower angle arrives first, at its highest point. The higher-angle shot is falling. Both reach a positive target height before their first ground return.</p>",
-          "verification": "MPROJ-E-T2"
+          "title": "Worked example 2 — use two points",
+          "question": "<p>A particle passes through \\((8,6)\\) and \\((24,6)\\) after projection from the origin. Find its trajectory and horizontal speed.</p>",
+          "solution": "<p>Write \\(y=Ax-Cx^2\\). Dividing each point equation by \\(x\\) gives \\(A-8C=\\frac{3}{4}\\) and \\(A-24C=\\frac{1}{4}\\).</p><p>Hence \\(C=\\frac{1}{32}\\), \\(A=1\\).</p><p>The equation is \\(y=x-\\frac{x^2}{32}\\), and \\(u_x=\\sqrt{160}=4\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Both points lie before the ground intercept at \\(x=32\\) m.</p>",
+          "verification": "fm-projectiles-v1-l03-example-2"
         },
         {
-          "title": "3 · A complete wall-position interval",
-          "question": "<p>A projectile follows \\(y=2x-\\frac{x^2}{10}\\), from \\((0,0)\\) towards increasing \\(x\\). After passing \\((10,10)\\), it strikes a vertical wall of height 6 m. Top contact counts; ground contact does not. Find all wall coordinates \\(D\\).</p>",
-          "solution": "\\[\\begin{gathered}0\\lt 2D-\\frac{D^2}{10}\\le6,\\qquad D\\gt 10\\\\y=6:\\quad D=10\\pm2\\sqrt{10}\\\\y=0:\\quad D=0,20\\\\10+2\\sqrt{10}\\le D\\lt 20\\end{gathered}\\]<p>On the descending branch after \\(x=10\\), the height decreases. The smaller height-6 root is on the earlier rising branch and does not satisfy the stated order of events.</p>",
-          "verification": "MPROJ-E-T3"
-        },
-        {
-          "title": "4 · A target that cannot be reached",
-          "question": "<p>A launcher has fixed speed \\(5\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). With \\(g=10\\), decide whether any acute angle can reach \\((20,15)\\) m from the origin.</p>",
-          "solution": "\\[\\begin{gathered}15=20z-8(1+z^2)\\\\8z^2-20z+23=0\\\\\\Delta=(-20)^2-4(8)(23)=-336\\lt 0\\end{gathered}\\]<p>There is no real launch-angle tangent. Thus the target is inaccessible at this speed. This is a calculation for this point only, without an envelope formula.</p>",
-          "verification": "MPROJ-E-T4"
+          "title": "Worked example 3 — check the physical event",
+          "question": "<p>A projectile follows \\(y=x-\\frac{x^2}{20}\\) from the origin to level ground. Recover the launch velocity and identify the physical interval.</p>",
+          "solution": "<p>\\(A=1\\) and \\(C=\\frac{1}{20}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{20}}}=10\\) and \\(u_y=10\\) m/s, giving speed \\(10\\sqrt2\\) m/s and angle \\(45^\\circ\\).</p><p>\\(y=x(1-\\frac{x}{20})=0\\) at \\(x=0,20\\). The physical flight is \\(0\\leq x\\leq20\\); its vertex is \\((10,5)\\).</p>",
+          "verification": "fm-projectiles-v1-l03-example-3"
         }
       ]
     },
@@ -3064,6 +3056,1575 @@
         }
       ],
       "verification": "prj9231-written-014"
+    },
+    {
+      "id": "prj9231-mc-019",
+      "family_uid": "fm-projectiles-l3-mc-conceptual-reasoning",
+      "lesson": "trajectories",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Which step is necessary to derive the Cartesian trajectory from component equations?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>Eliminate elapsed time using \\(t=\\frac{x}{u_x}\\)</p>",
+      "solution_html": "<p>Eliminate time between the two displacements.</p><p>Eliminate elapsed time using \\(t=\\frac{x}{u_x}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Set horizontal acceleration equal to \\(g\\)",
+            "1": "Eliminate elapsed time using \\(t=\\frac{x}{u_x}\\)",
+            "2": "Substitute the range formula for every x",
+            "3": "Set vertical velocity to zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Eliminate elapsed time using \\(t=\\frac{x}{u_x}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-019"
+    },
+    {
+      "id": "prj9231-mc-020",
+      "family_uid": "fm-projectiles-l3-mc-conceptual-reasoning",
+      "lesson": "trajectories",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>For \\(y=Ax-Cx^2\\) with \\(C>0\\), which determines the horizontal initial velocity?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>\\(C\\)</p>",
+      "solution_html": "<p>Compare \\(C=\\frac{g}{2u_x^2}\\).</p><p>\\(C\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Only \\(A\\)",
+            "1": "The total mass",
+            "2": "\\(C\\)",
+            "3": "The launch height only"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(C\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-020"
+    },
+    {
+      "id": "prj9231-mc-021",
+      "family_uid": "fm-projectiles-l3-mc-reconstruct-from-exact-trajectory",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{11}{8}x-\\frac{5}{64}x^2\\). Find its horizontal velocity component.</p>",
+      "hint_html": "<p>Compare the quadratic coefficient.</p>",
+      "answer_html": "<p>8 m/s</p>",
+      "solution_html": "<p>\\(\\frac{5}{u_x^2}=\\frac{5}{64}\\) gives \\(u_x=8\\) m/s.</p><p>8 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "4 m/s",
+            "1": "11 m/s",
+            "2": "64 m/s",
+            "3": "8 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 8 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-021"
+    },
+    {
+      "id": "prj9231-mc-022",
+      "family_uid": "fm-projectiles-l3-mc-trajectory-from-two-points",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "short",
+      "prompt_html": "<p>A particle projected from ground passes through \\((12,18)\\) and \\((21.6,25.2)\\), with coordinates in metres. Find its initial vertical velocity component.</p>",
+      "hint_html": "<p>Use both trajectory coefficients.</p>",
+      "answer_html": "<p>23 m/s</p>",
+      "solution_html": "<p>\\(A-12C=\\frac{18}{12}\\), \\(A-21.6C=\\frac{25.2}{21.6}\\). Subtract to obtain \\(C=\\frac{5}{144}\\) and \\(A=\\frac{23}{12}\\). Thus \\(y=(\\frac{23}{12})x-(\\frac{5}{144})x^2\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=12\\) and \\(u_y=Au_x=23\\) m/s.</p><p>23 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "23 m/s",
+            "1": "12 m/s",
+            "2": "35 m/s",
+            "3": "11.5 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 23 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-022"
+    },
+    {
+      "id": "prj9231-mc-023",
+      "family_uid": "fm-projectiles-l3-mc-cartesian-height-two-positions",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "short",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{10}{13}x-\\frac{5}{169}x^2\\). Find the horizontal displacement when the particle is descending through height 4.2 m.</p>",
+      "hint_html": "<p>Select the later of the two positive x roots.</p>",
+      "answer_html": "<p>18.2 m</p>",
+      "solution_html": "<p>The two displacements are \\(7.8\\) and \\(18.2\\) m. Horizontal velocity is positive, so the later, descending point is \\(18.2\\) m.</p><p>18.2 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "18.2 m",
+            "1": "7.8 m",
+            "2": "10.4 m",
+            "3": "26 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.2 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-023"
+    },
+    {
+      "id": "prj9231-mc-024",
+      "family_uid": "fm-projectiles-l3-mc-derive-cartesian",
+      "lesson": "trajectories",
+      "title": "Derive cartesian",
+      "collection": "short",
+      "prompt_html": "<p>A projectile is launched from \\(O\\) with speed \\(u\\) at angle \\(\\theta\\) above horizontal, with \\(0<\\theta<90^\\circ\\). For these components, find the nonzero horizontal intercept. Initial velocity components are \\((15,25)\\) m/s.</p>",
+      "hint_html": "<p>Factor the trajectory at y = 0.</p>",
+      "answer_html": "<p>75 m</p>",
+      "solution_html": "<p>\\(0=x(\\frac{25}{15}-\\frac{5x}{225})\\), so the nonzero root is \\(75\\) m.</p><p>75 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "75 m",
+            "1": "1.67 m",
+            "2": "15 m",
+            "3": "37.5 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 75 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-024"
+    },
+    {
+      "id": "prj9231-mc-025",
+      "family_uid": "fm-projectiles-l3-mc-eliminate-projection-angle",
+      "lesson": "trajectories",
+      "title": "Eliminate projection angle",
+      "collection": "short",
+      "prompt_html": "<p>At time 1.4 s after launch from ground, a projectile is at \\((22.4,11.2)\\) m. Find the initial speed.</p>",
+      "hint_html": "<p>Apply the identity at the given point and time.</p>",
+      "answer_html": "<p>21.9 m/s</p>",
+      "solution_html": "<p>\\(u=\\frac{\\sqrt{22.4^2+(11.2+5(1.4)^2)^2}}{1.4}=21.9\\) m/s.</p><p>21.9 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "15 m/s",
+            "1": "16 m/s",
+            "2": "17.9 m/s",
+            "3": "21.9 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.9 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-025"
+    },
+    {
+      "id": "prj9231-mc-026",
+      "family_uid": "fm-projectiles-l3-mc-reconstruct-from-exact-trajectory",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{20}{24}x-\\frac{5}{576}x^2\\). Find its horizontal velocity component.</p>",
+      "hint_html": "<p>Compare the quadratic coefficient.</p>",
+      "answer_html": "<p>24 m/s</p>",
+      "solution_html": "<p>\\(\\frac{5}{u_x^2}=\\frac{5}{576}\\) gives \\(u_x=24\\) m/s.</p><p>24 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "576 m/s",
+            "1": "24 m/s",
+            "2": "12 m/s",
+            "3": "20 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 24 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-026"
+    },
+    {
+      "id": "prj9231-mc-027",
+      "family_uid": "fm-projectiles-l3-mc-trajectory-from-two-points",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "variant",
+      "prompt_html": "<p>A particle projected from ground passes through \\((12,18)\\) and \\((19.2,24)\\), with coordinates in metres. Find its initial vertical velocity component.</p>",
+      "hint_html": "<p>Use both trajectory coefficients.</p>",
+      "answer_html": "<p>23 m/s</p>",
+      "solution_html": "<p>\\(A-12C=\\frac{18}{12}\\), \\(A-19.2C=\\frac{24}{19.2}\\). Subtract to obtain \\(C=\\frac{5}{144}\\) and \\(A=\\frac{23}{12}\\). Thus \\(y=(\\frac{23}{12})x-(\\frac{5}{144})x^2\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=12\\) and \\(u_y=Au_x=23\\) m/s.</p><p>23 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "12 m/s",
+            "1": "35 m/s",
+            "2": "11.5 m/s",
+            "3": "23 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 23 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-027"
+    },
+    {
+      "id": "prj9231-short-031",
+      "family_uid": "fm-projectiles-l3-short-reconstruct-from-exact-trajectory",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{23}{11}x-\\frac{5}{121}x^2\\). Find its horizontal velocity component.</p>",
+      "hint_html": "<p>Compare the quadratic coefficient.</p>",
+      "answer_html": "<p>11 m/s</p>",
+      "solution_html": "<p>\\(\\frac{5}{u_x^2}=\\frac{5}{121}\\) gives \\(u_x=11\\) m/s.</p><p>11 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "11.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "11.0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 11 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-031"
+    },
+    {
+      "id": "prj9231-short-032",
+      "family_uid": "fm-projectiles-l3-short-trajectory-from-two-points",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "short",
+      "prompt_html": "<p>A particle projected from ground passes through \\((20,19)\\) and \\((36,27)\\), with coordinates in metres. Find the equation of its trajectory in the form \\(y=Ax-Cx^2\\).</p>",
+      "hint_html": "<p>Divide each point equation by its nonzero x-coordinate and solve the simultaneous equations.</p>",
+      "answer_html": "<p>y = (6/5)x − (1/80)x²</p>",
+      "solution_html": "<p>\\(A-20C=\\frac{19}{20}\\), \\(A-36C=\\frac{27}{36}\\). Subtract to obtain \\(C=\\frac{5}{400}\\) and \\(A=\\frac{24}{20}\\). Thus \\(y=(\\frac{24}{20})x-(\\frac{5}{400})x^2\\).</p><p>y = (6/5)x − (1/80)x²</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "(6/5)*x-(1/80)*x^2",
+          "variables": [
+            "x"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "(6/5)*x-(1/80)*x^2",
+            "variables": [
+              "x"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: y = (6/5)x − (1/80)x²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-032"
+    },
+    {
+      "id": "prj9231-short-033",
+      "family_uid": "fm-projectiles-l3-short-cartesian-height-two-positions",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "short",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{14}{15}x-\\frac{5}{225}x^2\\). Find both horizontal displacements at height 8 m.</p>",
+      "hint_html": "<p>Solve the trajectory as a quadratic in x.</p>",
+      "answer_html": "<p>first = 12 m; second = 30 m</p>",
+      "solution_html": "<p>Set \\(y=8\\). The quadratic factors (up to a nonzero factor) as \\((x-12)(x-30)=0\\). Both points precede landing.</p><p>first = 12 m; second = 30 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "(12.0,30.0)",
+          "mechanics": {
+            "kind": "set",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "12.0",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "30.0",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: first = 12 m; second = 30 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-033"
+    },
+    {
+      "id": "prj9231-short-034",
+      "family_uid": "fm-projectiles-l3-short-derive-cartesian",
+      "lesson": "trajectories",
+      "title": "Derive cartesian",
+      "collection": "short",
+      "prompt_html": "<p>A projectile is launched from \\(O\\) with speed \\(u\\) at angle \\(\\theta\\) above horizontal, with \\(0<\\theta<90^\\circ\\). For initial components (13, 22) m/s, find the height when \\(x=10\\) m.</p>",
+      "hint_html": "<p>Apply the derived trajectory with the specified components.</p>",
+      "answer_html": "<p>14 m</p>",
+      "solution_html": "<p>\\(y=(\\frac{22}{13})(10)-\\frac{5(10)^2}{169}=14\\) m.</p><p>14 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "13.964497041420119",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "13.964497041420119",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 14 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-034"
+    },
+    {
+      "id": "prj9231-short-035",
+      "family_uid": "fm-projectiles-l3-short-eliminate-projection-angle",
+      "lesson": "trajectories",
+      "title": "Eliminate projection angle",
+      "collection": "short",
+      "prompt_html": "<p>At time 1.4 s after launch from ground, a projectile is at \\((29.4,23.8)\\) m. Find the initial speed.</p>",
+      "hint_html": "<p>Apply the identity at the given point and time.</p>",
+      "answer_html": "<p>31.9 m/s</p>",
+      "solution_html": "<p>\\(u=\\frac{\\sqrt{29.4^2+(23.8+5(1.4)^2)^2}}{1.4}=31.9\\) m/s.</p><p>31.9 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "31.89043743820395",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "31.89043743820395",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 31.9 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-035"
+    },
+    {
+      "id": "prj9231-short-036",
+      "family_uid": "fm-projectiles-l3-short-reconstruct-from-exact-trajectory",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{23}{20}x-\\frac{5}{400}x^2\\). Find the initial speed and angle.</p>",
+      "hint_html": "<p>Compare the linear coefficient, then reconstruct speed and angle.</p>",
+      "answer_html": "<p>speed = 30.5 m/s; angle = 49.0°</p>",
+      "solution_html": "<p>\\(u_x=20\\) and \\(u_y=(\\frac{23}{20})20=23\\). Hence \\(u=30.5\\) m/s and \\(\\theta=49.0^\\circ\\).</p><p>speed = 30.5 m/s; angle = 49.0°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(30.479501308256342,48.99091309842978)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "30.479501308256342",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "48.99091309842978",
+                "precision": "1dp",
+                "unit": "degree"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: speed = 30.5 m/s; angle = 49.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-036"
+    },
+    {
+      "id": "prj9231-short-037",
+      "family_uid": "fm-projectiles-l3-short-trajectory-from-two-points",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "variant",
+      "prompt_html": "<p>A particle projected from ground passes through \\((9.6,9.6)\\) and \\((21.6,12.6)\\), with coordinates in metres. Find its initial vertical velocity component.</p>",
+      "hint_html": "<p>Use both trajectory coefficients.</p>",
+      "answer_html": "<p>16 m/s</p>",
+      "solution_html": "<p>\\(A-9.6C=\\frac{9.6}{9.6}\\), \\(A-21.6C=\\frac{12.6}{21.6}\\). Subtract to obtain \\(C=\\frac{5}{144}\\) and \\(A=\\frac{16}{12}\\). Thus \\(y=(\\frac{16}{12})x-(\\frac{5}{144})x^2\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=12\\) and \\(u_y=Au_x=16\\) m/s.</p><p>16 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "16.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "16.0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 16 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-037"
+    },
+    {
+      "id": "prj9231-short-038",
+      "family_uid": "fm-projectiles-l3-short-cartesian-height-two-positions",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{14}{12}x-\\frac{5}{144}x^2\\). Find the horizontal displacement when the particle is descending through height 8 m.</p>",
+      "hint_html": "<p>Select the later of the two positive x roots.</p>",
+      "answer_html": "<p>24 m</p>",
+      "solution_html": "<p>The two displacements are \\(9.6\\) and \\(24\\) m. Horizontal velocity is positive, so the later, descending point is \\(24\\) m.</p><p>24 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "24.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "24.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 24 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-038"
+    },
+    {
+      "id": "prj9231-short-039",
+      "family_uid": "fm-projectiles-l3-short-derive-cartesian",
+      "lesson": "trajectories",
+      "title": "Derive cartesian",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile is launched from \\(O\\) with speed \\(u\\) at angle \\(\\theta\\) above horizontal, with \\(0<\\theta<90^\\circ\\). For these components, find the nonzero horizontal intercept. Initial velocity components are \\((14,22)\\) m/s.</p>",
+      "hint_html": "<p>Factor the trajectory at y = 0.</p>",
+      "answer_html": "<p>61.6 m</p>",
+      "solution_html": "<p>\\(0=x(\\frac{22}{14}-\\frac{5x}{196})\\), so the nonzero root is \\(61.6\\) m.</p><p>61.6 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "61.6",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "61.6",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 61.6 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-039"
+    },
+    {
+      "id": "prj9231-short-040",
+      "family_uid": "fm-projectiles-l3-short-eliminate-projection-angle",
+      "lesson": "trajectories",
+      "title": "Eliminate projection angle",
+      "collection": "variant",
+      "prompt_html": "<p>At time 0.8 s after launch from ground, a projectile is at \\((12.8,8.8)\\) m. Find the initial projection angle.</p>",
+      "hint_html": "<p>Use the ratio of corrected vertical and horizontal displacements.</p>",
+      "answer_html": "<p>43.2°</p>",
+      "solution_html": "<p>\\(\\tan\\theta=\\frac{(8.8+5(0.8)^2)}{12.8}=0.9375\\); \\(\\theta=43.2^\\circ\\).</p><p>43.2°</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "43.15238973400541",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "43.15238973400541",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 43.2°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-040"
+    },
+    {
+      "id": "prj9231-short-041",
+      "family_uid": "fm-projectiles-l3-short-reconstruct-from-exact-trajectory",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{10}{16}x-\\frac{5}{256}x^2\\). Find range and greatest height.</p>",
+      "hint_html": "<p>Use the ground intercept and the vertex.</p>",
+      "answer_html": "<p>range = 32 m; height = 5 m</p>",
+      "solution_html": "<p>The nonzero root is \\(x=\\frac{0.625}{0.01953125}=32\\) m, using the exact coefficients. Vertex height \\(\\frac{A^2}{4C}=5\\) m.</p><p>range = 32 m; height = 5 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(32.0,5.0)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "32.0",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "5.0",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: range = 32 m; height = 5 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-041"
+    },
+    {
+      "id": "prj9231-short-042",
+      "family_uid": "fm-projectiles-l3-short-trajectory-from-two-points",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "variant",
+      "prompt_html": "<p>A particle projected from ground passes through \\((4,6.8)\\) and \\((12,15.6)\\), with coordinates in metres. Find its greatest height.</p>",
+      "hint_html": "<p>Recover initial vertical speed, then use zero vertical velocity at the apex.</p>",
+      "answer_html": "<p>18.1 m</p>",
+      "solution_html": "<p>\\(A-4C=\\frac{6.8}{4}\\), \\(A-12C=\\frac{15.6}{12}\\). Subtract to obtain \\(C=\\frac{5}{100}\\) and \\(A=\\frac{19}{10}\\). Thus \\(y=(\\frac{19}{10})x-(\\frac{5}{100})x^2\\).</p><p>\\(u_x=\\sqrt{\\frac{5}{C}}=10\\) and \\(u_y=Au_x=19\\) m/s.</p><p>\\(H=\\frac{u_y^2}{20}=18.1\\) m.</p><p>18.1 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "18.05",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "18.05",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 18.1 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-042"
+    },
+    {
+      "id": "prj9231-short-043",
+      "family_uid": "fm-projectiles-l3-short-cartesian-height-two-positions",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "variant",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{15}{20}x-\\frac{5}{400}x^2\\). Find its speed when descending through height 8.8 m.</p>",
+      "hint_html": "<p>Recover the elapsed time and both velocity components.</p>",
+      "answer_html": "<p>21.2 m/s</p>",
+      "solution_html": "<p>\\(u_x=20\\), \\(t=2.2\\), \\(v_y=15-10t=-7\\). Speed \\(=21.2\\) m/s.</p><p>21.2 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21.18962010041709",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21.18962010041709",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.2 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-043"
+    },
+    {
+      "id": "prj9231-short-044",
+      "family_uid": "fm-projectiles-l3-short-derive-cartesian",
+      "lesson": "trajectories",
+      "title": "Derive cartesian",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile is launched from \\(O\\) with speed \\(u\\) at angle \\(\\theta\\) above horizontal, with \\(0<\\theta<90^\\circ\\). For initial components (11, 23) m/s, find the height when \\(x=6\\) m.</p>",
+      "hint_html": "<p>Apply the derived trajectory with the specified components.</p>",
+      "answer_html": "<p>11.1 m</p>",
+      "solution_html": "<p>\\(y=(\\frac{23}{11})(6)-\\frac{5(6)^2}{121}=11.1\\) m.</p><p>11.1 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "11.057851239669422",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "11.057851239669422",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 11.1 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-044"
+    },
+    {
+      "id": "prj9231-short-045",
+      "family_uid": "fm-projectiles-l3-short-eliminate-projection-angle",
+      "lesson": "trajectories",
+      "title": "Eliminate projection angle",
+      "collection": "variant",
+      "prompt_html": "<p>At time 1 s after launch from ground, a projectile is at \\((11,13)\\) m. Find the initial speed.</p>",
+      "hint_html": "<p>Apply the identity at the given point and time.</p>",
+      "answer_html": "<p>21.1 m/s</p>",
+      "solution_html": "<p>\\(u=\\frac{\\sqrt{11^2+(13+5(1)^2)^2}}{1}=21.1\\) m/s.</p><p>21.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21.095023109728988",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21.095023109728988",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-045"
+    },
+    {
+      "id": "prj9231-written-015",
+      "family_uid": "prj9231-written-015",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{14}{18}x-\\frac{5}{324}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find its horizontal velocity component.</p> <span>[2]</span></li><li><p>Find the initial speed and angle.</p> <span>[3]</span></li><li><p>Find range and greatest height.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>18 m/s</p><p><strong>(b)</strong></p><p>speed = 22.8 m/s; angle = 37.9°</p><p><strong>(c)</strong></p><p>range = 50.4 m; height = 9.8 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{5}{u_x^2}=\\frac{5}{324}\\) gives \\(u_x=18\\) m/s.</p><p>18 m/s</p><h3>Part (b)</h3><p>\\(u_x=18\\) and \\(u_y=(\\frac{14}{18})18=14\\). Hence \\(u=22.8\\) m/s and \\(\\theta=37.9^\\circ\\).</p><p>speed = 22.8 m/s; angle = 37.9°</p><h3>Part (c)</h3><p>The nonzero root is \\(x=\\frac{0.7777777778}{0.01543209877}=50.4\\) m, using the exact coefficients. Vertex height \\(\\frac{A^2}{4C}=9.8\\) m.</p><p>range = 50.4 m; height = 9.8 m</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the quadratic coefficient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the linear coefficient, then reconstruct speed and angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain speed = 22.8 m/s; angle = 37.9°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the ground intercept and the vertex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain range = 50.4 m; height = 9.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-015"
+    },
+    {
+      "id": "prj9231-written-016",
+      "family_uid": "prj9231-written-016",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "exam",
+      "prompt_html": "<p>A particle projected from ground passes through \\((20,10)\\) and \\((40,10)\\), with coordinates in metres.</p><ol class=\"exam-parts\"><li><p>Find the equation of its trajectory in the form \\(y=Ax-Cx^2\\).</p> <span>[4]</span></li><li><p>Find its initial vertical velocity component.</p> <span>[2]</span></li><li><p>Find its greatest height.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>y = (3/4)x − (1/80)x²</p><p><strong>(b)</strong></p><p>15 m/s</p><p><strong>(c)</strong></p><p>11.2 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A-20C=\\frac{10}{20}\\), \\(A-40C=\\frac{10}{40}\\). Subtract to obtain \\(C=\\frac{5}{400}\\) and \\(A=\\frac{15}{20}\\). Thus \\(y=(\\frac{15}{20})x-(\\frac{5}{400})x^2\\).</p><p>y = (3/4)x − (1/80)x²</p><h3>Part (b)</h3><p>\\(u_x=\\sqrt{\\frac{5}{C}}=20\\) and \\(u_y=Au_x=15\\) m/s.</p><p>15 m/s</p><h3>Part (c)</h3><p>\\(H=\\frac{u_y^2}{20}=11.2\\) m.</p><p>11.2 m</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide each point equation by its nonzero x-coordinate and solve the simultaneous equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain y = (3/4)x − (1/80)x²; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both trajectory coefficients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 15 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover initial vertical speed, then use zero vertical velocity at the apex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 11.2 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-016"
+    },
+    {
+      "id": "prj9231-written-017",
+      "family_uid": "prj9231-written-017",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "exam",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{13}{12}x-\\frac{5}{144}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find both horizontal displacements at height 6 m.</p> <span>[3]</span></li><li><p>Find the horizontal displacement when the particle is descending through height 6 m.</p> <span>[2]</span></li><li><p>Find its speed when descending through height 6 m.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>first = 7.2 m; second = 24 m</p><p><strong>(b)</strong></p><p>24 m</p><p><strong>(c)</strong></p><p>13.9 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Set \\(y=6\\). The quadratic factors (up to a nonzero factor) as \\((x-7.2)(x-24)=0\\). Both points precede landing.</p><p>first = 7.2 m; second = 24 m</p><h3>Part (b)</h3><p>The two displacements are \\(7.2\\) and \\(24\\) m. Horizontal velocity is positive, so the later, descending point is \\(24\\) m.</p><p>24 m</p><h3>Part (c)</h3><p>\\(u_x=12\\), \\(t=2\\), \\(v_y=13-10t=-7\\). Speed \\(=13.9\\) m/s.</p><p>13.9 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the trajectory as a quadratic in x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain first = 7.2 m; second = 24 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Select the later of the two positive x roots.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 24 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover the elapsed time and both velocity components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 13.9 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-017"
+    },
+    {
+      "id": "prj9231-written-018",
+      "family_uid": "prj9231-written-018",
+      "lesson": "trajectories",
+      "title": "Derive cartesian",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile is launched from \\(O\\) with speed \\(u\\) at angle \\(\\theta\\) above horizontal, with \\(0<\\theta<90^\\circ\\).</p><ol class=\"exam-parts\"><li><p>Derive the Cartesian equation of its trajectory from the horizontal and vertical displacement equations.</p> <span>[3]</span></li><li><p>For initial components (21, 18) m/s, find the height when \\(x=10\\) m.</p> <span>[2]</span></li><li><p>For these components, find the nonzero horizontal intercept.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\)</p><p><strong>(b)</strong></p><p>7.44 m</p><p><strong>(c)</strong></p><p>75.6 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(x=ut\\cos\\theta\\) and \\(y=ut\\sin\\theta-\\frac{gt^2}{2}\\). Hence \\(t=\\frac{x}{u\\cos\\theta}\\). Substitute into the second equation to obtain \\(y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\).</p><p>\\(y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\)</p><h3>Part (b)</h3><p>\\(y=(\\frac{18}{21})(10)-\\frac{5(10)^2}{441}=7.44\\) m.</p><p>7.44 m</p><h3>Part (c)</h3><p>\\(0=x(\\frac{18}{21}-\\frac{5x}{441})\\), so the nonzero root is \\(75.6\\) m.</p><p>75.6 m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Write both displacement equations and eliminate time explicitly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}\\); accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the derived trajectory with the specified components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 7.44 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factor the trajectory at y = 0.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 75.6 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-018"
+    },
+    {
+      "id": "prj9231-written-019",
+      "family_uid": "prj9231-written-019",
+      "lesson": "trajectories",
+      "title": "Eliminate projection angle",
+      "collection": "exam",
+      "prompt_html": "<p>At time 1.2 s after launch from ground, a projectile is at \\((22.8,24)\\) m.</p><ol class=\"exam-parts\"><li><p>Show that at any time \\(t\\), \\(x^2+(y+5t^2)^2=u^2t^2\\), where \\(u\\) is initial speed.</p> <span>[3]</span></li><li><p>Find the initial speed.</p> <span>[3]</span></li><li><p>Find the initial projection angle.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>Derivation using squared horizontal and vertical displacement equations.</p><p><strong>(b)</strong></p><p>32.2 m/s</p><p><strong>(c)</strong></p><p>53.8°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(x=u\\cos\\theta\\,t\\) and \\(y+5t^2=u\\sin\\theta\\,t\\). Squaring and adding gives \\(u^2t^2(\\cos^2\\theta+\\sin^2\\theta)=u^2t^2\\).</p><p>Derivation using squared horizontal and vertical displacement equations.</p><h3>Part (b)</h3><p>\\(u=\\frac{\\sqrt{22.8^2+(24+5(1.2)^2)^2}}{1.2}=32.2\\) m/s.</p><p>32.2 m/s</p><h3>Part (c)</h3><p>\\(\\tan\\theta=\\frac{(24+5(1.2)^2)}{22.8}=1.368421053\\); \\(\\theta=53.8^\\circ\\).</p><p>53.8°</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Square the two component displacement equations and add.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain Derivation using squared horizontal and vertical displacement equations.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the identity at the given point and time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 32.2 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the ratio of corrected vertical and horizontal displacements.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 53.8°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-019"
+    },
+    {
+      "id": "prj9231-written-020",
+      "family_uid": "prj9231-written-020",
+      "lesson": "trajectories",
+      "title": "Reconstruct from exact trajectory",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground follows \\(y=\\frac{14}{20}x-\\frac{5}{400}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find its horizontal velocity component.</p> <span>[2]</span></li><li><p>Find the initial speed and angle.</p> <span>[3]</span></li><li><p>Find range and greatest height.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>20 m/s</p><p><strong>(b)</strong></p><p>speed = 24.4 m/s; angle = 35.0°</p><p><strong>(c)</strong></p><p>range = 56 m; height = 9.8 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{5}{u_x^2}=\\frac{5}{400}\\) gives \\(u_x=20\\) m/s.</p><p>20 m/s</p><h3>Part (b)</h3><p>\\(u_x=20\\) and \\(u_y=(\\frac{14}{20})20=14\\). Hence \\(u=24.4\\) m/s and \\(\\theta=35.0^\\circ\\).</p><p>speed = 24.4 m/s; angle = 35.0°</p><h3>Part (c)</h3><p>The nonzero root is \\(x=\\frac{0.7}{0.0125}=56\\) m, using the exact coefficients. Vertex height \\(\\frac{A^2}{4C}=9.8\\) m.</p><p>range = 56 m; height = 9.8 m</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the quadratic coefficient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the linear coefficient, then reconstruct speed and angle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain speed = 24.4 m/s; angle = 35.0°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the ground intercept and the vertex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain range = 56 m; height = 9.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-020"
+    },
+    {
+      "id": "prj9231-written-021",
+      "family_uid": "prj9231-written-021",
+      "lesson": "trajectories",
+      "title": "Trajectory from two points",
+      "collection": "exam",
+      "prompt_html": "<p>A particle projected from ground passes through \\((8,6.8)\\) and \\((20,14)\\), with coordinates in metres.</p><ol class=\"exam-parts\"><li><p>Find the equation of its trajectory in the form \\(y=Ax-Cx^2\\).</p> <span>[4]</span></li><li><p>Find its initial vertical velocity component.</p> <span>[2]</span></li><li><p>Find its greatest height.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>y = (19/20)x − (1/80)x²</p><p><strong>(b)</strong></p><p>19 m/s</p><p><strong>(c)</strong></p><p>18.1 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A-8C=\\frac{6.8}{8}\\), \\(A-20C=\\frac{14}{20}\\). Subtract to obtain \\(C=\\frac{5}{400}\\) and \\(A=\\frac{19}{20}\\). Thus \\(y=(\\frac{19}{20})x-(\\frac{5}{400})x^2\\).</p><p>y = (19/20)x − (1/80)x²</p><h3>Part (b)</h3><p>\\(u_x=\\sqrt{\\frac{5}{C}}=20\\) and \\(u_y=Au_x=19\\) m/s.</p><p>19 m/s</p><h3>Part (c)</h3><p>\\(H=\\frac{u_y^2}{20}=18.1\\) m.</p><p>18.1 m</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide each point equation by its nonzero x-coordinate and solve the simultaneous equations.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain y = (19/20)x − (1/80)x²; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both trajectory coefficients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover initial vertical speed, then use zero vertical velocity at the apex.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18.1 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-021"
+    },
+    {
+      "id": "prj9231-written-022",
+      "family_uid": "prj9231-written-022",
+      "lesson": "trajectories",
+      "title": "Cartesian height two positions",
+      "collection": "exam",
+      "prompt_html": "<p>A particle from ground has trajectory \\(y=\\frac{8}{19}x-\\frac{5}{361}x^2\\).</p><ol class=\"exam-parts\"><li><p>Find both horizontal displacements at height 2.4 m.</p> <span>[3]</span></li><li><p>Find the horizontal displacement when the particle is descending through height 2.4 m.</p> <span>[2]</span></li><li><p>Find its speed when descending through height 2.4 m.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>first = 7.6 m; second = 22.8 m</p><p><strong>(b)</strong></p><p>22.8 m</p><p><strong>(c)</strong></p><p>19.4 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Set \\(y=2.4\\). The quadratic factors (up to a nonzero factor) as \\((x-7.6)(x-22.8)=0\\). Both points precede landing.</p><p>first = 7.6 m; second = 22.8 m</p><h3>Part (b)</h3><p>The two displacements are \\(7.6\\) and \\(22.8\\) m. Horizontal velocity is positive, so the later, descending point is \\(22.8\\) m.</p><p>22.8 m</p><h3>Part (c)</h3><p>\\(u_x=19\\), \\(t=1.2\\), \\(v_y=8-10t=-4\\). Speed \\(=19.4\\) m/s.</p><p>19.4 m/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the trajectory as a quadratic in x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain first = 7.6 m; second = 22.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Select the later of the two positive x roots.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 22.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover the elapsed time and both velocity components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19.4 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-022"
     }
   ]
 }

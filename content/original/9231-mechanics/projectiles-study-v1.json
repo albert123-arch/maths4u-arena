@@ -567,391 +567,403 @@
     ]
   },
   "fm_projectiles_trajectories": {
-    "updatedOn": "2026-11-22",
-    "description": "Eliminate time, recover unknown launch settings and use a trajectory to decide clearance and impact positions.",
+    "updatedOn": "2026-12-07",
+    "description": "Cartesian equation of a trajectory with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
-        "id": "eliminate-time",
-        "title": "How do I turn two time equations into one path?",
-        "label": "Eliminate time",
-        "intro": "<p>The two component equations describe a position at a given time. To describe the path directly, eliminate time using the simpler horizontal equation.</p>",
-        "minutes": 5,
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "eliminate-time",
+          "recover-launch-velocity",
+          "fit-two-target-coordinates",
+          "solve-a-clearance-interval",
+          "intersect-inclined-ground"
+        ],
+        "intro": "<p>Eliminate time, derive the MF19 result, use the trajectory to find positions and prove identities, and reconstruct launch parameters from a quadratic.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall the common-time component equations, eliminating a variable and comparing quadratic coefficients. For horizontal or vertical projection, check which components can be zero.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>For non-zero \\(u_x\\), \\(t=\\frac{x}{u_x}\\) gives \\(y=\\frac{u_y}{u_x}x-\\frac{g}{2u_x^2}x^2\\), relative to launch.</p>"
+            "html": "<p>For \\(u_x>0\\), \\(t=\\frac{x}{u_x}\\). Substitute into the vertical displacement equation:</p><p>\\[y=u_y\\frac{x}{u_x}-\\frac{gx^2}{2u_x^2}.\\]</p><p>With \\(u_x=u\\cos\\theta\\), \\(u_y=u\\sin\\theta\\) this becomes</p><p>\\[\\boxed{y=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}}.\\]</p><p>The formula is printed in MF19, but the syllabus requires its derivation. If \\(x,y\\) are measured from the launch point, this equation has zero constant term. If \\(H\\) is height above a floor and launch height is \\(h\\), use \\(H=h+y\\). Do not apply the equation for \\(u_x=0\\).</p><p>For \\(y=Ax-Cx^2\\) with \\(C>0\\), comparison gives</p><p>\\[\\tan\\theta=A,\\quad u_x=\\sqrt{\\frac{g}{2C}},\\quad u_y=Au_x,\\] \\[u=\\sqrt{\\frac{g(1+A^2)}{2C}}.\\]</p><p>A positive \\(A\\) means upward projection; a negative \\(A\\) means downward projection. For an upward same-level launch, the nonzero intercept is \\(\\frac{A}{C}\\), the vertex is at \\(\\frac{A}{2C}\\) and its height is \\(\\frac{A^2}{4C}\\). The extension of the parabola beyond impact is not part of the flight.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/03-cartesian.svg\" width=\"483\" height=\"216\" alt=\"Reconstruct initial components from a known trajectory.\"><figcaption>Reconstruct initial components from a known trajectory.</figcaption></figure>"
           },
           {
             "kind": "example",
             "index": 0
           },
           {
-            "kind": "text",
-            "title": "Modelling check · Check a range prediction against the model",
-            "html": "<p>A dense ball and a light shuttlecock are projected at the same speed and angle, landing at launch level in still air. The no-drag model predicts the same range. Explain which object is more likely to land short of that prediction and what assumption you would change.</p>"
-          },
-          {
-            "kind": "further",
-            "title": "Check your reasoning",
-            "html": "<p>The light shuttlecock is more affected by air resistance because its drag acceleration is larger relative to gravity. Its horizontal speed falls, so the constant-horizontal-speed calculation can overestimate its range. A drag model lets acceleration depend on velocity, and the simple parabolic trajectory no longer follows.</p>"
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l03-explorer",
+            "chapter": "projectiles",
+            "exploration": "trajectory"
           },
           {
             "kind": "check",
-            "id": "trajectories-eliminate-time-check",
-            "title": "Eliminate time to find a Cartesian trajectory",
-            "prompt": "<p>A practice ball is projected with horizontal velocity \\(9\\,\\mathrm{m\\,s^{-1}}\\) and upwards velocity \\(20\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Write the trajectory as \\(y=Ax-Cx^2\\). Find \\(A\\) and \\(C\\).</p>",
+            "id": "fm-projectiles-v1-l03-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(y=0.5x-0.02x^2\\). Find \\(u_x,u_y\\).</p>",
             "fields": [
               {
-                "key": "a",
-                "label": "Coefficient A",
+                "key": "ux",
+                "label": "Initial horizontal component",
                 "type": "number",
-                "expected": "20/9"
+                "expected": "5*sqrt(10)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "5*sqrt(10)",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
               },
               {
-                "key": "c",
-                "label": "Coefficient C",
+                "key": "uy",
+                "label": "Initial vertical component",
                 "type": "number",
-                "expected": "5/81",
-                "retry": [
-                  {
-                    "answer": "-5/81",
-                    "feedback": "<p>The formula already subtracts the quadratic term. C itself is positive.</p>"
-                  }
-                ]
+                "expected": "5*sqrt(10)/2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "5*sqrt(10)/2",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
               }
             ],
-            "hint": "<p>The horizontal equation is easiest to rearrange for time when the horizontal speed is non-zero.</p>",
-            "solution": "<p>The horizontal equation gives \\(t=\\frac{x}{9}\\).</p><p>Substitute for time in \\(y=- 5 t^{2} + 20 t\\). This gives \\(y=- \\frac{5 x^{2}}{81} + \\frac{20 x}{9}\\).</p><p>Thus \\(A=\\frac{20}{9}\\) and \\(C=\\frac{5}{81}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The coordinate equation describes the path only on the physically valid flight stage.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>\\(5\\sqrt{10}\\) and \\((\\frac{5}{2})\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
           }
         ]
       },
       {
-        "id": "recover-launch-velocity",
-        "title": "What do the trajectory coefficients tell me about launch?",
-        "label": "Read the coefficients",
-        "intro": "<p>The initial slope is the tangent of the launch angle for a rightward launch. The curvature coefficient also depends on horizontal speed, so the two coefficients together determine both components.</p>",
-        "minutes": 5,
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Read \\(C=\\frac{g}{2u_x^2}\\) and \\(A=\\frac{u_y}{u_x}\\) in \\(y=Ax-Cx^2\\).</p>"
-          },
           {
             "kind": "example",
             "index": 1
           },
           {
-            "kind": "check",
-            "id": "trajectories-recover-launch-velocity-check",
-            "title": "Recover the launch from its trajectory",
-            "prompt": "<p>A right-moving practice ball follows \\(y=- \\frac{5 x^{2}}{256} + \\frac{11 x}{16}\\), with coordinates measured from launch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its exact launch speed and the tangent of its launch angle above the horizontal.</p>",
-            "fields": [
-              {
-                "key": "speed",
-                "label": "Exact launch speed",
-                "type": "number",
-                "expected": "sqrt(377)",
-                "retry": [
-                  {
-                    "answer": "16",
-                    "feedback": "<p>The horizontal speed is one component of the launch velocity. Use both components.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "tan",
-                "label": "Tangent of launch angle",
-                "type": "number",
-                "expected": "11/16"
-              }
-            ],
-            "hint": "<p>Identify the quadratic coefficient to recover the horizontal speed, then use the slope at launch.</p>",
-            "solution": "<p>The quadratic coefficient in magnitude is \\(\\frac{g}{2u_x^2}\\). Taking the positive square root gives horizontal speed \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The linear coefficient is \\(\\frac{u_y}{u_x}\\), so the vertical component is \\(11\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The exact launch speed is \\(\\sqrt{377}\\,\\mathrm{m\\,s^{-1}}\\) and the tangent of the angle is \\(\\frac{11}{16}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The horizontal component by itself is not the launch speed unless the vertical component is zero.</p>"
-          }
-        ]
-      },
-      {
-        "id": "fit-two-target-coordinates",
-        "title": "How do I find the trajectory from two measured positions?",
-        "label": "Use two independent points",
-        "intro": "<p>When launch is the origin, the constant term is already known. Two distinct non-zero horizontal coordinates let you solve for the other two coefficients.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>At each observed point, divide by its non-zero \\(x\\)-coordinate to obtain \\(\\frac yx=A-Cx\\).</p>"
+            "kind": "text",
+            "title": "Show that — eliminate the angle as well",
+            "html": "<p>From \\(x=u_xt\\) and \\(y+\\frac{gt^2}{2}=u_yt\\), square and add:</p><p>\\[x^2+\\left(y+\\frac12gt^2\\right)^2=u^2t^2.\\]</p><p>This identity is useful when \\(u\\) and \\(t\\) or a position are known but the launch angle is not. It follows from \\(u_x^2+u_y^2=u^2\\), not from assuming the direction remains constant.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
-            "kind": "check",
-            "id": "trajectories-fit-two-target-coordinates-check",
-            "title": "Find an unknown trajectory from two positions",
-            "prompt": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((4,\\frac{44}{9})\\) and \\((8,\\frac{56}{9})\\). Find both coefficients.</p>",
-            "fields": [
-              {
-                "key": "a",
-                "label": "Coefficient A",
-                "type": "number",
-                "expected": "5/3"
-              },
-              {
-                "key": "c",
-                "label": "Coefficient C",
-                "type": "number",
-                "expected": "1/9"
-              }
-            ],
-            "hint": "<p>After dividing each equation by its x-coordinate, subtract to eliminate A.</p>",
-            "solution": "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p><p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 4 C=\\frac{11}{9}\\) and \\(A - 8 C=\\frac{7}{9}\\).</p><p>Subtract to find \\(C=\\frac{1}{9}\\), then substitute to find \\(A=\\frac{5}{3}\\).</p>"
-          },
-          {
             "kind": "mistake",
-            "html": "<p>The launch point alone does not constrain either coefficient beyond the known zero intercept.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
+            "html": "<p>The denominator contains the square of the horizontal component, not the square of the full speed. Replacing \\(u_x\\) by \\(u\\) changes the curvature and gives an incorrect launch speed.</p>"
           },
           {
             "kind": "check",
-            "id": "trajectories-fit-two-target-coordinates-follow-up",
-            "title": "Find an unknown trajectory from two positions",
-            "prompt": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((6,\\frac{118}{11})\\) and \\((10,\\frac{470}{33})\\). Find both coefficients.</p>",
+            "id": "fm-projectiles-v1-l03-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>What does \\(C\\) tell us if two particles have the same horizontal component but different vertical components?</p>",
             "fields": [
               {
-                "key": "a",
-                "label": "Coefficient A",
-                "type": "number",
-                "expected": "7/3"
-              },
-              {
-                "key": "c",
-                "label": "Coefficient C",
-                "type": "number",
-                "expected": "1/11"
+                "key": "decision",
+                "label": "What is shared when horizontal components agree?",
+                "type": "choice",
+                "expected": "2",
+                "options": {
+                  "0": "The time of flight must be equal.",
+                  "1": "The vertical velocity is constant.",
+                  "2": "The quadratic coefficient is the same; the linear coefficient can differ.",
+                  "3": "The whole trajectory is identical."
+                }
               }
             ],
-            "hint": "<p>After dividing each equation by its x-coordinate, subtract to eliminate A.</p>",
-            "solution": "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p><p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 6 C=\\frac{59}{33}\\) and \\(A - 10 C=\\frac{47}{33}\\).</p><p>Subtract to find \\(C=\\frac{1}{11}\\), then substitute to find \\(A=\\frac{7}{3}\\).</p>"
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>They have the same quadratic coefficient; their linear coefficients differ.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>To earn a derivation mark, write both component displacement equations, eliminate \\(t\\) explicitly, and simplify. Merely quoting MF19 is not a derivation.</p>"
           }
         ]
       },
       {
-        "id": "solve-a-clearance-interval",
-        "title": "Over which positions is the ball high enough?",
-        "label": "Solve a height inequality",
-        "intro": "<p>A level reference line can cut the trajectory at two positions. Find the intersection points, then check where the path lies above the line.</p>",
-        "minutes": 5,
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>For ‘at least’, solve \\(y(x)-h\\ge0\\), include equality, and restrict to the physical flight.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/projectiles/height-window.svg",
-              "alt": "The path crosses a fixed height line at two positions x₁ and x₂.",
-              "caption": "<p>A height clearance applies between the two intersections. Whether the endpoints count depends on the wording.</p>",
-              "width": 480,
-              "height": 265
-            }
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "trajectories-solve-a-clearance-interval-check",
-            "title": "Find the full interval clearing a height line",
-            "prompt": "<p>The height above level ground is \\(y=- \\frac{x^{2}}{8} + \\frac{15 x}{8}\\). On the flight, find the inclusive interval of horizontal positions where the height is at least \\(\\frac{9}{2}\\,\\mathrm m\\). Enter its two endpoints.</p>",
+            "id": "fm-projectiles-v1-l03-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A projectile from ground with components \\((10,15)\\) passes a marker at \\(x=12\\). Find the height.</p>",
             "fields": [
               {
-                "key": "left",
-                "label": "Left endpoint",
+                "key": "height",
+                "label": "Height at the marker",
                 "type": "number",
-                "expected": "3"
-              },
-              {
-                "key": "right",
-                "label": "Right endpoint",
-                "type": "number",
-                "expected": "12"
+                "expected": "10.8",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "10.8",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
               }
             ],
-            "hint": "<p>Solve the equality first, then determine the sign between the roots. At least includes equality.</p>",
-            "solution": "<p>Subtract the required height from the trajectory. The clearance inequality factors as \\(\\left(\\frac{3}{8} - \\frac{x}{8}\\right) \\left(x - 12\\right)\\ge0\\).</p><p>The downward-opening parabola is at or above the line between its two intersections, including the endpoints.</p><p>The interval is \\(3\\le x\\le 12\\). Both endpoints are inside the physical flight.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The roots delimit the interval. The answer is not just the two roots.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>\\(10.8\\) m.</p>"
           }
         ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cartesian trajectory",
+        "definition": "<p>A relation between the two position coordinates after eliminating time.</p>"
       },
       {
-        "id": "intersect-inclined-ground",
-        "title": "How does a sloping landing change the equation?",
-        "label": "Match both heights",
-        "intro": "<p>At landing, the projectile and the slope have the same vertical coordinate at the same horizontal coordinate.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Set \\(y_{\\rm path}(x)=y_{\\rm slope}(x)\\), then take the first physical point after launch.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "trajectories-intersect-inclined-ground-check",
-            "title": "Intersect the trajectory with rising ground",
-            "prompt": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{13} + \\frac{5 x}{3}\\) from the origin. A slope through launch has equation \\(y=\\frac{x}{2}\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
-            "fields": [
-              {
-                "key": "x",
-                "label": "Horizontal distance at impact",
-                "type": "number",
-                "expected": "91/6",
-                "retry": [
-                  {
-                    "answer": "65/3",
-                    "feedback": "<p>This is the level-ground root. Set the trajectory equal to the height of the slope.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "height",
-                "label": "Impact height",
-                "type": "number",
-                "expected": "91/12"
-              }
-            ],
-            "hint": "<p>For an inclined ground line the endpoint need not have zero vertical displacement.</p>",
-            "solution": "<p>Set the two height equations equal rather than using a level-ground range.</p><p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=\\frac{91}{6}\\).</p><p>The impact is at horizontal distance \\(\\frac{91}{6}\\,\\mathrm m\\) and height \\(\\frac{91}{12}\\,\\mathrm m\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Returning to launch height and meeting a sloped line are different events.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "trajectories-intersect-inclined-ground-follow-up",
-            "title": "Intersect the trajectory with rising ground",
-            "prompt": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{15} + \\frac{7 x}{3}\\) from the origin. A slope through launch has equation \\(y=x\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
-            "fields": [
-              {
-                "key": "x",
-                "label": "Horizontal distance at impact",
-                "type": "number",
-                "expected": "20",
-                "retry": [
-                  {
-                    "answer": "35",
-                    "feedback": "<p>This is the level-ground root. Set the trajectory equal to the height of the slope.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "height",
-                "label": "Impact height",
-                "type": "number",
-                "expected": "20"
-              }
-            ],
-            "hint": "<p>For an inclined ground line the endpoint need not have zero vertical displacement.</p>",
-            "solution": "<p>Set the two height equations equal rather than using a level-ground range.</p><p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=20\\).</p><p>The impact is at horizontal distance \\(20\\,\\mathrm m\\) and height \\(20\\,\\mathrm m\\).</p>"
-          }
-        ]
+        "term": "Linear coefficient",
+        "definition": "<p>The initial vertical-to-horizontal velocity ratio.</p>"
+      },
+      {
+        "term": "Quadratic coefficient",
+        "definition": "<p>A negative coefficient fixed by gravity and the horizontal speed.</p>"
+      },
+      {
+        "term": "Coefficient comparison",
+        "definition": "<p>Equating corresponding coefficients of two identical polynomial expressions.</p>"
+      },
+      {
+        "term": "Physical trajectory",
+        "definition": "<p>Only the part followed before the first impact.</p>"
       }
     ],
     "examples": [
       {
-        "title": "Eliminate time to find a Cartesian trajectory",
-        "question": "<p>A practice ball is projected with horizontal velocity \\(7\\,\\mathrm{m\\,s^{-1}}\\) and upwards velocity \\(17\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Write the trajectory as \\(y=Ax-Cx^2\\). Find \\(A\\) and \\(C\\).</p>",
+        "title": "Worked example 1 — coefficient comparison",
+        "question": "<p>A projectile follows \\(y=\\frac34x-\\frac1{40}x^2\\) from horizontal ground. Find its initial speed and angle, its range and greatest height.</p>",
         "solution": [
-          "<p>The horizontal equation gives \\(t=\\frac{x}{7}\\).</p>",
-          "<p>Substitute for time in \\(y=- 5 t^{2} + 17 t\\). This gives \\(y=- \\frac{5 x^{2}}{49} + \\frac{17 x}{7}\\).</p>",
-          "<p>Thus \\(A=\\frac{17}{7}\\) and \\(C=\\frac{5}{49}\\).</p>"
+          "<p>\\(A=\\frac{3}{4}\\), \\(C=\\frac{1}{40}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{40}}}=10\\sqrt2\\), \\(u_y=(\\frac{15}{2})\\sqrt2\\), and \\(u=(\\frac{25}{2})\\sqrt2=17.7\\,\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>The projection angle is \\(\\tan^{-1}(\\frac{3}{4})=36.9^\\circ\\).</p>",
+          "<p>The nonzero ground intercept is \\(30\\) m.</p>",
+          "<p>At \\(x=15\\) m the height is \\(\\frac{45}{8}=5.625\\) m.</p>"
         ]
       },
       {
-        "title": "Recover the launch from its trajectory",
-        "question": "<p>A right-moving practice ball follows \\(y=- \\frac{x^{2}}{45} + \\frac{3 x}{5}\\), with coordinates measured from launch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its exact launch speed and the tangent of its launch angle above the horizontal.</p>",
+        "title": "Worked example 2 — use two points",
+        "question": "<p>A particle passes through \\((8,6)\\) and \\((24,6)\\) after projection from the origin. Find its trajectory and horizontal speed.</p>",
         "solution": [
-          "<p>The quadratic coefficient in magnitude is \\(\\frac{g}{2u_x^2}\\). Taking the positive square root gives horizontal speed \\(15\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>The linear coefficient is \\(\\frac{u_y}{u_x}\\), so the vertical component is \\(9\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>The exact launch speed is \\(3 \\sqrt{34}\\,\\mathrm{m\\,s^{-1}}\\) and the tangent of the angle is \\(\\frac{3}{5}\\).</p>"
+          "<p>Write \\(y=Ax-Cx^2\\). Dividing each point equation by \\(x\\) gives \\(A-8C=\\frac{3}{4}\\) and \\(A-24C=\\frac{1}{4}\\).</p>",
+          "<p>Hence \\(C=\\frac{1}{32}\\), \\(A=1\\).</p>",
+          "<p>The equation is \\(y=x-\\frac{x^2}{32}\\), and \\(u_x=\\sqrt{160}=4\\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Both points lie before the ground intercept at \\(x=32\\) m.</p>"
         ]
       },
       {
-        "title": "Find an unknown trajectory from two positions",
-        "question": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((3,\\frac{23}{8})\\) and \\((7,\\frac{77}{24})\\). Find both coefficients.</p>",
+        "title": "Worked example 3 — check the physical event",
+        "question": "<p>A projectile follows \\(y=x-\\frac{x^2}{20}\\) from the origin to level ground. Recover the launch velocity and identify the physical interval.</p>",
         "solution": [
-          "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p>",
-          "<p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 3 C=\\frac{23}{24}\\) and \\(A - 7 C=\\frac{11}{24}\\).</p>",
-          "<p>Subtract to find \\(C=\\frac{1}{8}\\), then substitute to find \\(A=\\frac{4}{3}\\).</p>"
-        ]
-      },
-      {
-        "title": "Find an unknown trajectory from two positions",
-        "question": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((5,\\frac{15}{2})\\) and \\((9,\\frac{99}{10})\\). Find both coefficients.</p>",
-        "solution": [
-          "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p>",
-          "<p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 5 C=\\frac{3}{2}\\) and \\(A - 9 C=\\frac{11}{10}\\).</p>",
-          "<p>Subtract to find \\(C=\\frac{1}{10}\\), then substitute to find \\(A=2\\).</p>"
-        ]
-      },
-      {
-        "title": "Find the full interval clearing a height line",
-        "question": "<p>The height above level ground is \\(y=- \\frac{x^{2}}{7} + \\frac{11 x}{7}\\). On the flight, find the inclusive interval of horizontal positions where the height is at least \\(\\frac{18}{7}\\,\\mathrm m\\). Enter its two endpoints.</p>",
-        "solution": [
-          "<p>Subtract the required height from the trajectory. The clearance inequality factors as \\(\\left(\\frac{2}{7} - \\frac{x}{7}\\right) \\left(x - 9\\right)\\ge0\\).</p>",
-          "<p>The downward-opening parabola is at or above the line between its two intersections, including the endpoints.</p>",
-          "<p>The interval is \\(2\\le x\\le 9\\). Both endpoints are inside the physical flight.</p>"
-        ]
-      },
-      {
-        "title": "Intersect the trajectory with rising ground",
-        "question": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{12} + \\frac{4 x}{3}\\) from the origin. A slope through launch has equation \\(y=\\frac{x}{4}\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
-        "solution": [
-          "<p>Set the two height equations equal rather than using a level-ground range.</p>",
-          "<p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=13\\).</p>",
-          "<p>The impact is at horizontal distance \\(13\\,\\mathrm m\\) and height \\(\\frac{13}{4}\\,\\mathrm m\\).</p>"
-        ]
-      },
-      {
-        "title": "Intersect the trajectory with rising ground",
-        "question": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{14} + 2 x\\) from the origin. A slope through launch has equation \\(y=\\frac{3 x}{4}\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
-        "solution": [
-          "<p>Set the two height equations equal rather than using a level-ground range.</p>",
-          "<p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=\\frac{35}{2}\\).</p>",
-          "<p>The impact is at horizontal distance \\(\\frac{35}{2}\\,\\mathrm m\\) and height \\(\\frac{105}{8}\\,\\mathrm m\\).</p>"
+          "<p>\\(A=1\\) and \\(C=\\frac{1}{20}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{20}}}=10\\) and \\(u_y=10\\) m/s, giving speed \\(10\\sqrt2\\) m/s and angle \\(45^\\circ\\).</p>",
+          "<p>\\(y=x(1-\\frac{x}{20})=0\\) at \\(x=0,20\\). The physical flight is \\(0\\leq x\\leq20\\); its vertex is \\((10,5)\\).</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "revision": {
+      "body": "<h2>Eliminate the same time</h2><p>For \\(u_x\\ne0\\), substitute \\(t=\\frac{x}{u_x}\\) into \\(y=u_yt-\\frac{gt^2}{2}\\): \\[y=\\frac{u_y}{u_x}x-\\frac{g}{2u_x^2}x^2=x\\tan\\theta-\\frac{gx^2}{2u^2\\cos^2\\theta}.\\] For \\(y=Ax-Cx^2\\), \\(C>0\\): \\[u_x=\\sqrt{\\frac{g}{2C}},\\quad u_y=Au_x.\\] <strong>Example.</strong> \\(y=\\frac{3x}{4}-\\frac{x^2}{40}\\) gives \\((u_x,u_y)=(10\\sqrt2,\\frac{15\\sqrt2}{2})\\), speed \\(\\frac{25\\sqrt2}{2}\\), angle \\(36.9^\\circ\\), range \\(30\\) and greatest height \\(\\frac{45}{8}\\). A quoted formula alone is not its derivation. Use height \\(H=h+y\\) when the origin is above the floor.</p>",
+      "checks": "<p>For \\(y=\\frac{x}{2}-\\frac{x^2}{50}\\), recover \\(u_x=5\\sqrt{10}\\) and \\(u_y=\\frac{5\\sqrt{10}}{2}\\).</p>",
+      "examTip": "<p>To earn a derivation mark, write both component displacement equations, eliminate \\(t\\) explicitly, and simplify. Merely quoting MF19 is not a derivation.</p>"
+    },
+    "previousChecks": [
+      {
+        "kind": "check",
+        "id": "trajectories-eliminate-time-check",
+        "title": "Eliminate time to find a Cartesian trajectory",
+        "prompt": "<p>A practice ball is projected with horizontal velocity \\(9\\,\\mathrm{m\\,s^{-1}}\\) and upwards velocity \\(20\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Write the trajectory as \\(y=Ax-Cx^2\\). Find \\(A\\) and \\(C\\).</p>",
+        "fields": [
+          {
+            "key": "a",
+            "label": "Coefficient A",
+            "type": "number",
+            "expected": "20/9"
+          },
+          {
+            "key": "c",
+            "label": "Coefficient C",
+            "type": "number",
+            "expected": "5/81",
+            "retry": [
+              {
+                "answer": "-5/81",
+                "feedback": "<p>The formula already subtracts the quadratic term. C itself is positive.</p>"
+              }
+            ]
+          }
+        ],
+        "hint": "<p>The horizontal equation is easiest to rearrange for time when the horizontal speed is non-zero.</p>",
+        "solution": "<p>The horizontal equation gives \\(t=\\frac{x}{9}\\).</p><p>Substitute for time in \\(y=- 5 t^{2} + 20 t\\). This gives \\(y=- \\frac{5 x^{2}}{81} + \\frac{20 x}{9}\\).</p><p>Thus \\(A=\\frac{20}{9}\\) and \\(C=\\frac{5}{81}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-recover-launch-velocity-check",
+        "title": "Recover the launch from its trajectory",
+        "prompt": "<p>A right-moving practice ball follows \\(y=- \\frac{5 x^{2}}{256} + \\frac{11 x}{16}\\), with coordinates measured from launch. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its exact launch speed and the tangent of its launch angle above the horizontal.</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "Exact launch speed",
+            "type": "number",
+            "expected": "sqrt(377)",
+            "retry": [
+              {
+                "answer": "16",
+                "feedback": "<p>The horizontal speed is one component of the launch velocity. Use both components.</p>"
+              }
+            ]
+          },
+          {
+            "key": "tan",
+            "label": "Tangent of launch angle",
+            "type": "number",
+            "expected": "11/16"
+          }
+        ],
+        "hint": "<p>Identify the quadratic coefficient to recover the horizontal speed, then use the slope at launch.</p>",
+        "solution": "<p>The quadratic coefficient in magnitude is \\(\\frac{g}{2u_x^2}\\). Taking the positive square root gives horizontal speed \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The linear coefficient is \\(\\frac{u_y}{u_x}\\), so the vertical component is \\(11\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The exact launch speed is \\(\\sqrt{377}\\,\\mathrm{m\\,s^{-1}}\\) and the tangent of the angle is \\(\\frac{11}{16}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-fit-two-target-coordinates-check",
+        "title": "Find an unknown trajectory from two positions",
+        "prompt": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((4,\\frac{44}{9})\\) and \\((8,\\frac{56}{9})\\). Find both coefficients.</p>",
+        "fields": [
+          {
+            "key": "a",
+            "label": "Coefficient A",
+            "type": "number",
+            "expected": "5/3"
+          },
+          {
+            "key": "c",
+            "label": "Coefficient C",
+            "type": "number",
+            "expected": "1/9"
+          }
+        ],
+        "hint": "<p>After dividing each equation by its x-coordinate, subtract to eliminate A.</p>",
+        "solution": "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p><p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 4 C=\\frac{11}{9}\\) and \\(A - 8 C=\\frac{7}{9}\\).</p><p>Subtract to find \\(C=\\frac{1}{9}\\), then substitute to find \\(A=\\frac{5}{3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-fit-two-target-coordinates-follow-up",
+        "title": "Find an unknown trajectory from two positions",
+        "prompt": "<p>The trajectory from the origin is \\(y=Ax-Cx^2\\). In metre coordinates its path passes through \\((6,\\frac{118}{11})\\) and \\((10,\\frac{470}{33})\\). Find both coefficients.</p>",
+        "fields": [
+          {
+            "key": "a",
+            "label": "Coefficient A",
+            "type": "number",
+            "expected": "7/3"
+          },
+          {
+            "key": "c",
+            "label": "Coefficient C",
+            "type": "number",
+            "expected": "1/11"
+          }
+        ],
+        "hint": "<p>After dividing each equation by its x-coordinate, subtract to eliminate A.</p>",
+        "solution": "<p>Substitute the coordinates of each point. This gives two linear equations in the unknown coefficients.</p><p>Divide each fitted equation by its non-zero horizontal coordinate. The reduced equations are \\(A - 6 C=\\frac{59}{33}\\) and \\(A - 10 C=\\frac{47}{33}\\).</p><p>Subtract to find \\(C=\\frac{1}{11}\\), then substitute to find \\(A=\\frac{7}{3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-solve-a-clearance-interval-check",
+        "title": "Find the full interval clearing a height line",
+        "prompt": "<p>The height above level ground is \\(y=- \\frac{x^{2}}{8} + \\frac{15 x}{8}\\). On the flight, find the inclusive interval of horizontal positions where the height is at least \\(\\frac{9}{2}\\,\\mathrm m\\). Enter its two endpoints.</p>",
+        "fields": [
+          {
+            "key": "left",
+            "label": "Left endpoint",
+            "type": "number",
+            "expected": "3"
+          },
+          {
+            "key": "right",
+            "label": "Right endpoint",
+            "type": "number",
+            "expected": "12"
+          }
+        ],
+        "hint": "<p>Solve the equality first, then determine the sign between the roots. At least includes equality.</p>",
+        "solution": "<p>Subtract the required height from the trajectory. The clearance inequality factors as \\(\\left(\\frac{3}{8} - \\frac{x}{8}\\right) \\left(x - 12\\right)\\ge0\\).</p><p>The downward-opening parabola is at or above the line between its two intersections, including the endpoints.</p><p>The interval is \\(3\\le x\\le 12\\). Both endpoints are inside the physical flight.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-intersect-inclined-ground-check",
+        "title": "Intersect the trajectory with rising ground",
+        "prompt": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{13} + \\frac{5 x}{3}\\) from the origin. A slope through launch has equation \\(y=\\frac{x}{2}\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Horizontal distance at impact",
+            "type": "number",
+            "expected": "91/6",
+            "retry": [
+              {
+                "answer": "65/3",
+                "feedback": "<p>This is the level-ground root. Set the trajectory equal to the height of the slope.</p>"
+              }
+            ]
+          },
+          {
+            "key": "height",
+            "label": "Impact height",
+            "type": "number",
+            "expected": "91/12"
+          }
+        ],
+        "hint": "<p>For an inclined ground line the endpoint need not have zero vertical displacement.</p>",
+        "solution": "<p>Set the two height equations equal rather than using a level-ground range.</p><p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=\\frac{91}{6}\\).</p><p>The impact is at horizontal distance \\(\\frac{91}{6}\\,\\mathrm m\\) and height \\(\\frac{91}{12}\\,\\mathrm m\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "trajectories-intersect-inclined-ground-follow-up",
+        "title": "Intersect the trajectory with rising ground",
+        "prompt": "<p>A projected ball has trajectory \\(y=- \\frac{x^{2}}{15} + \\frac{7 x}{3}\\) from the origin. A slope through launch has equation \\(y=x\\). Find the non-zero horizontal displacement where the ball meets the slope and the height there.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Horizontal distance at impact",
+            "type": "number",
+            "expected": "20",
+            "retry": [
+              {
+                "answer": "35",
+                "feedback": "<p>This is the level-ground root. Set the trajectory equal to the height of the slope.</p>"
+              }
+            ]
+          },
+          {
+            "key": "height",
+            "label": "Impact height",
+            "type": "number",
+            "expected": "20"
+          }
+        ],
+        "hint": "<p>For an inclined ground line the endpoint need not have zero vertical displacement.</p>",
+        "solution": "<p>Set the two height equations equal rather than using a level-ground range.</p><p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=20\\).</p><p>The impact is at horizontal distance \\(20\\,\\mathrm m\\) and height \\(20\\,\\mathrm m\\).</p>"
+      },
       {
         "kind": "check",
         "id": "trajectories-eliminate-time-extra",
@@ -1079,31 +1091,6 @@
         ],
         "hint": "<p>For an inclined ground line the endpoint need not have zero vertical displacement.</p>",
         "solution": "<p>Set the two height equations equal rather than using a level-ground range.</p><p>Factor out \\(x\\). The zero root describes launch. The other solution is \\(x=\\frac{68}{3}\\).</p><p>The impact is at horizontal distance \\(\\frac{68}{3}\\,\\mathrm m\\) and height \\(\\frac{85}{3}\\,\\mathrm m\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Trajectory",
-        "definition": "<p>The path traced by the particle.</p>"
-      },
-      {
-        "term": "Clearance",
-        "definition": "<p>The amount by which the projectile lies above a stated height.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Path from origin</th><td>\\(y=Ax-Cx^2\\) with \\(A=\\frac{u_y}{u_x}\\) and \\(C=\\frac{g}{2u_x^2}\\).</td></tr><tr><th scope=\"row\">Recover components</th><td>Take positive \\(u_x=\\sqrt{\\frac{g}{2C}}\\) for a rightward launch, then \\(u_y=Au_x\\).</td></tr><tr><th scope=\"row\">Obstacle</th><td>Use the full height inequality and its physical interval.</td></tr><tr><th scope=\"row\">Slope</th><td>Equate the two height equations.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>If \\(y=x-\\frac{x^2}{20}\\), find the non-zero level-ground range.</p><p><strong>Check</strong> Setting \\(y=0\\) gives \\(x=20\\,\\mathrm m\\) after discarding the launch point.</p>",
-      "checks": "<ul><li>The coordinate equation describes the path only on the physically valid flight stage.</li><li>The horizontal component by itself is not the launch speed unless the vertical component is zero.</li></ul>",
-      "examTip": "<p>Use a clear origin, especially when the given heights are measured from different levels.</p>"
-    },
-    "related": [
-      {
-        "title": "Components, velocity and flight events",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_projectiles_components"
-      },
-      {
-        "title": "Meetings, rebounds and release into free flight",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_projectiles_stages"
       }
     ]
   },

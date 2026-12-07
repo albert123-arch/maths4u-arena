@@ -48,6 +48,13 @@ def verify_teaching(chapter,n):
   assert S.Rational(2*10,10)==2 and 18*2==36 and S.Rational(100,20)==5
   assert S.Rational(2*16,10)==S.Rational(16,5) and S.Rational(16**2,20)==S.Rational(64,5)
   return dict(sourceExamples=2,additionalExamples=1,stop=1,yourTurns=2,independentAssertions=10)
+ if (chapter,n)==('projectiles',3):
+  A,C=S.Rational(3,4),S.Rational(1,40);ux=S.sqrt(10/(2*C));uy=A*ux
+  assert S.simplify(ux-10*S.sqrt(2))==0 and S.simplify(uy-15*S.sqrt(2)/2)==0
+  assert S.simplify(S.sqrt(ux*ux+uy*uy)-25*S.sqrt(2)/2)==0 and A/C==30 and A*A/(4*C)==S.Rational(45,8)
+  assert S.solve([8*S.Symbol('A')-64*S.Symbol('C')-6,24*S.Symbol('A')-576*S.Symbol('C')-6],[S.Symbol('A'),S.Symbol('C')])=={S.Symbol('A'):1,S.Symbol('C'):S.Rational(1,32)}
+  assert S.simplify(S.sqrt(10/(2*S.Rational(1,50)))-5*S.sqrt(10))==0 and S.Rational(15,10)*12-S.Rational(1,20)*144==S.Rational(54,5)
+  return dict(sourceExamples=2,additionalExamples=1,stop=1,yourTurns=2,independentAssertions=8,sourceOmission='Common mistake supplied in native adaptation')
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -65,4 +72,21 @@ A downward release has maximum height $h$; discard times before launch or after 
  revision_check=r'From ground with components $(18,10)$: $T=2$ s, $R=36$ m and greatest height $5$ m.',
  explorer='heights',prerequisite='First complete components and the distinction between launch displacement and height above ground. Recall quadratic roots and the sign of a downward-opening quadratic.',
  extra_example=(r'An upward launch from level ground has components $(12,16)$ m/s. Derive its flight time, range and greatest height.',[r'$0=t(16-5t)$ gives $T=16/5=3.2$ s after discarding launch time.',r'$R=12(16/5)=38.4$ m. Set $v_y=16-10t=0$ at $t=1.6$ s; the height is $16^2/20=12.8$ m. The apex is halfway through this equal-level flight.'])
+)
+
+TEACHING['projectiles',3]=dict(
+ stop=[choice('decision','What is shared when horizontal components agree?', 'The quadratic coefficient is the same; the linear coefficient can differ.', 'The whole trajectory is identical.', 'The time of flight must be equal.', 'The vertical velocity is constant.')],
+ yt=[[numeric('ux','Initial horizontal component','5*sqrt(10)','m/s'),numeric('uy','Initial vertical component','5*sqrt(10)/2','m/s')],[numeric('height','Height at the marker','10.8','m')]],
+ glossary=[('Cartesian trajectory','A relation between the two position coordinates after eliminating time.'),('Linear coefficient','The initial vertical-to-horizontal velocity ratio.'),('Quadratic coefficient','A negative coefficient fixed by gravity and the horizontal speed.'),('Coefficient comparison','Equating corresponding coefficients of two identical polynomial expressions.'),('Physical trajectory','Only the part followed before the first impact.')],
+ revision=r'''## Eliminate the same time
+For $u_x\ne0$, substitute $t=x/u_x$ into $y=u_yt-gt^2/2$:
+$$y=\frac{u_y}{u_x}x-\frac{g}{2u_x^2}x^2=x\tan\theta-\frac{gx^2}{2u^2\cos^2\theta}.$$
+For $y=Ax-Cx^2$, $C>0$:
+$$u_x=\sqrt{\frac{g}{2C}},\quad u_y=Au_x.$$
+**Example.** $y=3x/4-x^2/40$ gives $(u_x,u_y)=(10\sqrt2,15\sqrt2/2)$, speed $25\sqrt2/2$, angle $36.9^\circ$, range $30$ and greatest height $45/8$.
+A quoted formula alone is not its derivation. Use height $H=h+y$ when the origin is above the floor.''',
+ revision_check=r'For $y=x/2-x^2/50$, recover $u_x=5\sqrt{10}$ and $u_y=5\sqrt{10}/2$.',
+ explorer='trajectory',prerequisite='Recall the common-time component equations, eliminating a variable and comparing quadratic coefficients. For horizontal or vertical projection, check which components can be zero.',
+ mistake='The denominator contains the square of the horizontal component, not the square of the full speed. Replacing $u_x$ by $u$ changes the curvature and gives an incorrect launch speed.',
+ extra_example=(r'A projectile follows $y=x-x^2/20$ from the origin to level ground. Recover the launch velocity and identify the physical interval.',[r'$A=1$ and $C=1/20$. Then $u_x=\sqrt{10/(2/20)}=10$ and $u_y=10$ m/s, giving speed $10\sqrt2$ m/s and angle $45^\circ$.',r'$y=x(1-x/20)=0$ at $x=0,20$. The physical flight is $0\leq x\leq20$; its vertex is $(10,5)$.'])
 )

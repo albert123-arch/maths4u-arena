@@ -44,7 +44,8 @@ export function sameMechanicsExpression(actual:string,expected:string,variables:
   const s=resultOnly(raw).replace(/\s+/g,"");const tokens=s.match(/sqrt|pi|\d+(?:\.\d*)?|\.\d+|[a-z]|[()+*/^\-]/g)??[];
   if(!s||tokens.join("")!==s||tokens.length>150||variables.length>3)return invalid();let at=0,depth=0,operations=0;
   const take=(t:string)=>tokens[at]===t?(at++,true):false;
-  function combine(a:R,b:R,op:string):R{if(++operations>100)return invalid();const r=op==="*"?{n:`(${a.n})*(${b.n})`,d:`(${a.d})*(${b.d})`}:op==="/"?{n:`(${a.n})*(${b.d})`,d:`(${a.d})*(${b.n})`}:{n:`(${a.n})*(${b.d})${op}(${b.n})*(${a.d})`,d:`(${a.d})*(${b.d})`};if(r.n.length+r.d.length>18000)return invalid();return r;}
+  const product=(a:string,b:string)=>a==="0"||b==="0"?"0":a==="1"?b:b==="1"?a:`(${a})*(${b})`;
+  function combine(a:R,b:R,op:string):R{if(++operations>100)return invalid();const r=op==="*"?{n:product(a.n,b.n),d:product(a.d,b.d)}:op==="/"?{n:product(a.n,b.d),d:product(a.d,b.n)}:a.d===b.d?{n:`(${a.n})${op}(${b.n})`,d:a.d}:{n:`(${product(a.n,b.d)})${op}(${product(b.n,a.d)})`,d:product(a.d,b.d)};if(r.n.length+r.d.length>18000)return invalid();return r;}
   function expr():R{let p=term();while(tokens[at]==="+"||tokens[at]==="-"){const op=tokens[at++];p=combine(p,term(),op);}return p;}
   function term():R{let p=unary();while(at<tokens.length){const t=tokens[at];if(t==="*"||t==="/"){at++;p=combine(p,unary(),t);}else if(t==="("||t==="sqrt"||t==="pi"||variables.includes(t)||/^(?:\d|\.)/.test(t))p=combine(p,unary(),"*");else break;}return p;}
   function unary():R{if(take("+"))return unary();if(take("-")){const p=unary();return{...p,n:`-(${p.n})`};}let p=atom();if(take("^")){const brackets=take("("),negative=take("-");const power=tokens[at++];if(!/^[0-6]$/.test(power??"")||brackets&&!take(")"))return invalid();if(negative)p={n:p.d,d:p.n};const base=p;p={n:"1",d:"1"};for(let i=0;i<Number(power);i++)p=combine(p,base,"*");}return p;}
