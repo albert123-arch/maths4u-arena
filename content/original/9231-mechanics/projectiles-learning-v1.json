@@ -35,7 +35,7 @@
         {
           "title": "Worked example 3 — check the physical event",
           "question": "<p>A projectile starts at the origin with components \\((8,12)\\) m/s. Find its position and direction at \\(t=2\\) s.</p>",
-          "solution": "<p>\\(x=8(2)=16\\) m and \\(y=12(2)-5(2)^2=4\\) m. The velocity is \\((8,-8)\\) m/s.</p><p>The speed is \\(8\\sqrt2\\) m/s and direction is \\(45^\\circ\\) below the horizontal. Its landing time is \\(2.4\\) s, so the requested event occurs before impact.</p>",
+          "solution": "<p>\\(x=8(2)=16\\) m and \\(y=12(2)-5(2)^2=4\\) m. The velocity is \\((8,-8)\\) m/s.</p><p>The speed is \\(8\\sqrt{2}\\) m/s and direction is \\(45^\\circ\\) below the horizontal. Its landing time is \\(2.4\\) s, so the requested event occurs before impact.</p>",
           "verification": "fm-projectiles-v1-l01-example-3"
         }
       ]
@@ -93,7 +93,7 @@
         {
           "title": "Worked example 1 — coefficient comparison",
           "question": "<p>A projectile follows \\(y=\\frac34x-\\frac1{40}x^2\\) from horizontal ground. Find its initial speed and angle, its range and greatest height.</p>",
-          "solution": "<p>\\(A=\\frac{3}{4}\\), \\(C=\\frac{1}{40}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{40}}}=10\\sqrt2\\), \\(u_y=(\\frac{15}{2})\\sqrt2\\), and \\(u=(\\frac{25}{2})\\sqrt2=17.7\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The projection angle is \\(\\tan^{-1}(\\frac{3}{4})=36.9^\\circ\\).</p><p>The nonzero ground intercept is \\(30\\) m.</p><p>At \\(x=15\\) m the height is \\(\\frac{45}{8}=5.625\\) m.</p>",
+          "solution": "<p>\\(A=\\frac{3}{4}\\), \\(C=\\frac{1}{40}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{40}}}=10\\sqrt{2}\\), \\(u_y=(\\frac{15}{2})\\sqrt{2}\\), and \\(u=(\\frac{25}{2})\\sqrt{2}=17.7\\,\\mathrm{m\\,s^{-1}}\\).</p><p>The projection angle is \\(\\tan^{-1}(\\frac{3}{4})=36.9^\\circ\\).</p><p>The nonzero ground intercept is \\(30\\) m.</p><p>At \\(x=15\\) m the height is \\(\\frac{45}{8}=5.625\\) m.</p>",
           "verification": "fm-projectiles-v1-l03-example-1"
         },
         {
@@ -105,8 +105,43 @@
         {
           "title": "Worked example 3 — check the physical event",
           "question": "<p>A projectile follows \\(y=x-\\frac{x^2}{20}\\) from the origin to level ground. Recover the launch velocity and identify the physical interval.</p>",
-          "solution": "<p>\\(A=1\\) and \\(C=\\frac{1}{20}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{20}}}=10\\) and \\(u_y=10\\) m/s, giving speed \\(10\\sqrt2\\) m/s and angle \\(45^\\circ\\).</p><p>\\(y=x(1-\\frac{x}{20})=0\\) at \\(x=0,20\\). The physical flight is \\(0\\leq x\\leq20\\); its vertex is \\((10,5)\\).</p>",
+          "solution": "<p>\\(A=1\\) and \\(C=\\frac{1}{20}\\). Then \\(u_x=\\sqrt{\\frac{10}{\\frac{2}{20}}}=10\\) and \\(u_y=10\\) m/s, giving speed \\(10\\sqrt{2}\\) m/s and angle \\(45^\\circ\\).</p><p>\\(y=x(1-\\frac{x}{20})=0\\) at \\(x=0,20\\). The physical flight is \\(0\\leq x\\leq20\\); its vertex is \\((10,5)\\).</p>",
           "verification": "fm-projectiles-v1-l03-example-3"
+        }
+      ]
+    },
+    {
+      "key": "inverse",
+      "id": "fm_projectiles_inverse",
+      "title": "Unknown angles and initial speed",
+      "summary": "Set up a quadratic in $\\tan\\theta$, recover both angles, choose valid solutions, and find unknown speed and angle using independent conditions.",
+      "objective": "Set up a quadratic in $\\tan\\theta$, recover both angles, choose valid solutions, and find unknown speed and angle using independent conditions.",
+      "before": "<p>Complete the Cartesian derivation. Recall the discriminant, solving a quadratic and \\(1+\\tan^2\\theta=\\sec^2\\theta\\). Use only the given launch-angle interval.</p>",
+      "ideas": "<p>The identity \\(\\sec^2\\theta=1+\\tan^2\\theta\\) rewrites the trajectory as</p><p>\\[y=xk-\\frac{gx^2}{2u^2}(1+k^2).\\]</p><p>For a known point \\((d,h)\\) with \\(d>0\\), let \\(a=\\frac{gd^2}{2u^2}\\). Then</p><p>\\[ak^2-dk+(h+a)=0.\\]</p><p>Solve for \\(k\\) first, then apply \\(\\theta=\\tan^{-1}k\\). With rightward launch, the signed angle belongs to \\((-90^\\circ,90^\\circ)\\); a specified upward launch restricts it further. The discriminant determines the number of algebraic roots for this particular point, but every root still needs physical checking (angle condition, time, floor and obstacles). No bounding parabola theory is required.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/04-two-angles.svg\" width=\"497\" height=\"266\" alt=\"Two trajectories to one target at the same initial speed.\"><figcaption>Two trajectories to one target at the same initial speed.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "Do not take $\\tan^{-1}$ before solving the quadratic; do not discard a steeper upward trajectory merely because it looks less natural.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 1 — two angles, two flight times",
+          "question": "<p>A particle is projected from horizontal ground at speed \\(20\\,\\mathrm{m\\,s^{-1}}\\) and passes through \\((16,8)\\). Find the two possible angles and state whether the particle is ascending or descending at that point.</p>",
+          "solution": "<p>\\(a=\\frac{10(16)^2}{2\\cdot20^2}=3.2\\). Thus \\(3.2k^2-16k+11.2=0\\), or \\(2k^2-10k+7=0\\).</p><p>The roots are \\(\\frac{(5\\pm\\sqrt{11})}{2}\\).</p><p>The angles are \\(40.1^\\circ\\) and \\(76.5^\\circ\\) (to 1 d.p.).</p><p>At the point the gradient is \\(k-\\frac{2a(1+k^2)}{16}\\); because \\(a(1+k^2)=16k-8\\), it simplifies to \\(1-k\\).</p><p>The smaller root is below 1, so it is ascending; the larger root is above 1, so it is descending. Both trajectories reach the positive-height target before landing.</p>",
+          "verification": "fm-projectiles-v1-l04-example-1"
+        },
+        {
+          "title": "Worked example 2 — unknown speed at a given angle",
+          "question": "<p>A ball leaves a platform at height 4 m, at angle \\(45^\\circ\\) above horizontal. It lands 24 m horizontally from the platform. Find the launch speed.</p>",
+          "solution": "<p>Relative to launch, \\(x=24,y=-4\\). Use \\(-4=24-\\frac{10(24)^2}{u^2}\\).</p><p>Hence \\(u^2=\\frac{5760}{28}=\\frac{1440}{7}\\) and \\(u=\\frac{12\\sqrt{70}}{7}=14.3\\,\\mathrm{m\\,s^{-1}}\\). Check: the denominator is positive, so the positive speed is meaningful. (The displayed exact form follows from \\(\\sqrt{\\frac{1440}{7}}\\); equivalently \\(\\frac{12\\sqrt{70}}{7}\\).)</p>",
+          "verification": "fm-projectiles-v1-l04-example-2"
+        },
+        {
+          "title": "Worked example 3 — unknown speed and angle together",
+          "question": "<p>The range of an upward same-level flight is 48 m and its greatest height is 9 m. Find \\(u\\) and \\(\\theta\\).</p>",
+          "solution": "<p>\\(u_y=\\sqrt{2g(9)}=6\\sqrt{5}\\). From \\(R=\\frac{2u_xu_y}{g}\\), \\(u_x=\\frac{40}{\\sqrt{5}}=8\\sqrt{5}\\). Thus \\(u=10\\sqrt{5}\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\theta=\\tan^{-1}(\\frac{3}{4})=36.9^\\circ\\).</p>",
+          "verification": "fm-projectiles-v1-l04-example-3"
         }
       ]
     },
@@ -4625,6 +4660,1852 @@
         }
       ],
       "verification": "prj9231-written-022"
+    },
+    {
+      "id": "prj9231-mc-028",
+      "family_uid": "fm-projectiles-l4-mc-conceptual-reasoning",
+      "lesson": "inverse",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Why use \\(k=\\tan\\theta\\) when the initial speed and a target point are known?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>It changes the trajectory equation into a quadratic in k</p>",
+      "solution_html": "<p>Use \\(\\sec^2\\theta=1+\\tan^2\\theta\\).</p><p>It changes the trajectory equation into a quadratic in k</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "It removes gravity from the model",
+            "1": "It changes the trajectory equation into a quadratic in k",
+            "2": "It makes the speed equal to k",
+            "3": "It guarantees exactly one angle"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It changes the trajectory equation into a quadratic in k</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-028"
+    },
+    {
+      "id": "prj9231-mc-029",
+      "family_uid": "fm-projectiles-l4-mc-conceptual-reasoning",
+      "lesson": "inverse",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A quadratic gives two positive roots for \\(k=\\tan\\theta\\). What should you do?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>Find both angles and check their physical validity</p>",
+      "solution_html": "<p>Both upward roots can describe physical trajectories.</p><p>Find both angles and check their physical validity</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Take only the larger angle",
+            "1": "Average the roots",
+            "2": "Always discard the larger root",
+            "3": "Find both angles and check their physical validity"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Find both angles and check their physical validity</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-029"
+    },
+    {
+      "id": "prj9231-mc-030",
+      "family_uid": "fm-projectiles-l4-mc-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 22 m/s and passes through the point \\((13,11.7)\\) m. Both possible projection angles are above horizontal. Find both possible angles of projection.</p>",
+      "hint_html": "<p>Solve the quadratic before applying inverse tangent.</p>",
+      "answer_html": "<p>smaller angle = 51.1°; larger angle = 80.8°</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(11.7=13k-\\frac{5\\cdot13^2}{22^2}(1+k^2)\\). Rearranging gives \\(\\frac{845}{484}k^2-13k+(11.7+\\frac{845}{484})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=1.241189876\\) or \\(6.20496397\\). Taking inverse tangent yields \\(51.1^\\circ\\) and \\(80.8^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 51.1°; larger angle = 80.8°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "9.2° and 38.9°",
+            "1": "51.1° and 66.0°",
+            "2": "66.0° and 80.8°",
+            "3": "51.1° and 80.8°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller angle = 51.1°; larger angle = 80.8°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-030"
+    },
+    {
+      "id": "prj9231-mc-031",
+      "family_uid": "fm-projectiles-l4-mc-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected at 30° above horizontal from a platform 4 m above horizontal ground and lands 16 m horizontally from the launch point. Find impact speed.</p>",
+      "hint_html": "<p>Use the change in vertical height.</p>",
+      "answer_html": "<p>14.5 m/s</p>",
+      "solution_html": "<p>\\(-4=16\\tan 30^\\circ-\\frac{5(16)^2}{u^2\\cos^2 30^\\circ}\\). Rearrange to obtain \\(u=11.4\\) m/s (positive root).</p><p>\\(v^2=u^2+20(4)\\), hence \\(v=14.5\\) m/s.</p><p>14.5 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "20.3 m/s",
+            "1": "14.5 m/s",
+            "2": "11.4 m/s",
+            "3": "8.94 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 14.5 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-031"
+    },
+    {
+      "id": "prj9231-mc-032",
+      "family_uid": "fm-projectiles-l4-mc-recover-speed-angle-range-height",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground has range 40 m and greatest height 7 m. Find the initial vertical velocity component.</p>",
+      "hint_html": "<p>Use zero vertical velocity at the highest point.</p>",
+      "answer_html": "<p>11.8 m/s</p>",
+      "solution_html": "<p>\\(u_y=\\sqrt{20(7)}=11.8\\) m/s.</p><p>11.8 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "7 m/s",
+            "1": "8.37 m/s",
+            "2": "23.7 m/s",
+            "3": "11.8 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 11.8 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-032"
+    },
+    {
+      "id": "prj9231-mc-033",
+      "family_uid": "fm-projectiles-l4-mc-recover-speed-angle-range-time",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 38 m away and remains in the air for 3 s. Find the angle of projection.</p>",
+      "hint_html": "<p>Use the ratio of initial components.</p>",
+      "answer_html": "<p>49.8°</p>",
+      "solution_html": "<p>\\(u_x=\\frac{38}{3}=12.7\\), and \\(0=u_y(3)-5(3)^2\\) gives \\(u_y=15\\) m/s.</p><p>\\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=49.8^\\circ\\).</p><p>49.8°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "24.9°",
+            "1": "49.8°",
+            "2": "0.0°",
+            "3": "40.2°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 49.8°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-033"
+    },
+    {
+      "id": "prj9231-mc-034",
+      "family_uid": "fm-projectiles-l4-mc-fixed-point-discriminant",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 35 m/s towards a point at horizontal distance 35 m. Find the angle that maximises the height at the stated fixed horizontal distance.</p>",
+      "hint_html": "<p>Take inverse tangent of the vertex k-value.</p>",
+      "answer_html": "<p>74.1°</p>",
+      "solution_html": "<p>\\(y=35k-5(1+k^2)=-5(k-3.5)^2+56.25\\). Its largest value is \\(56.2\\) m.</p><p>\\(k=3.5\\) at the vertex of the quadratic, so \\(\\theta=\\tan^{-1}3.5=74.1^\\circ\\).</p><p>74.1°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "148.1°",
+            "1": "15.9°",
+            "2": "74.1°",
+            "3": "45.0°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 74.1°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-034"
+    },
+    {
+      "id": "prj9231-mc-035",
+      "family_uid": "fm-projectiles-l4-mc-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 20 m/s and passes through the point \\((10,6.9)\\) m. Both possible projection angles are above horizontal. Find both possible angles of projection.</p>",
+      "hint_html": "<p>Solve the quadratic before applying inverse tangent.</p>",
+      "answer_html": "<p>smaller angle = 42.6°; larger angle = 82.0°</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(6.9=10k-\\frac{5\\cdot10^2}{20^2}(1+k^2)\\). Rearranging gives \\(\\frac{500}{400}k^2-10k+(6.9+\\frac{500}{400})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=0.9210391363\\) or \\(7.078960864\\). Taking inverse tangent yields \\(42.6^\\circ\\) and \\(82.0^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 42.6°; larger angle = 82.0°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "42.6° and 62.3°",
+            "1": "42.6° and 82.0°",
+            "2": "8.0° and 47.4°",
+            "3": "62.3° and 82.0°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller angle = 42.6°; larger angle = 82.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-035"
+    },
+    {
+      "id": "prj9231-mc-036",
+      "family_uid": "fm-projectiles-l4-mc-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected at 55° above horizontal from a platform 8 m above horizontal ground and lands 35 m horizontally from the launch point. Find time of flight.</p>",
+      "hint_html": "<p>Use the horizontal equation with the recovered initial speed.</p>",
+      "answer_html": "<p>3.41 s</p>",
+      "solution_html": "<p>\\(-8=35\\tan 55^\\circ-\\frac{5(35)^2}{u^2\\cos^2 55^\\circ}\\). Rearrange to obtain \\(u=17.9\\) m/s (positive root).</p><p>\\(T=\\frac{35}{u\\cos 55^\\circ}=3.41\\) s, using unrounded speed.</p><p>3.41 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "3.41 s",
+            "1": "1.95 s",
+            "2": "2.94 s",
+            "3": "1.7 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.41 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-036"
+    },
+    {
+      "id": "prj9231-mc-037",
+      "family_uid": "fm-projectiles-l4-mc-recover-speed-angle-range-height",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground has range 56 m and greatest height 8 m. Find its horizontal velocity component.</p>",
+      "hint_html": "<p>Recover total flight time from the vertical component.</p>",
+      "answer_html": "<p>22.1 m/s</p>",
+      "solution_html": "<p>\\(u_y=\\sqrt{20(8)}=12.6\\) m/s.</p><p>\\(T=\\frac{2u_y}{10}\\) and \\(u_x=\\frac{56}{T}=22.1\\) m/s.</p><p>22.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "22.1 m/s",
+            "1": "4.43 m/s",
+            "2": "11.1 m/s",
+            "3": "44.3 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 22.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-037"
+    },
+    {
+      "id": "prj9231-short-046",
+      "family_uid": "fm-projectiles-l4-short-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 25 m/s and passes through the point \\((25,18.4)\\) m. Both possible projection angles are above horizontal. Find both possible angles of projection.</p>",
+      "hint_html": "<p>Solve the quadratic before applying inverse tangent.</p>",
+      "answer_html": "<p>smaller angle = 51.3°; larger angle = 75.1°</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(18.4=25k-\\frac{5\\cdot25^2}{25^2}(1+k^2)\\). Rearranging gives \\(\\frac{3125}{625}k^2-25k+(18.4+\\frac{3125}{625})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=1.247003591\\) or \\(3.752996409\\). Taking inverse tangent yields \\(51.3^\\circ\\) and \\(75.1^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 51.3°; larger angle = 75.1°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "(51.27309602041805,75.07997227162888)",
+          "mechanics": {
+            "kind": "set",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "51.27309602041805",
+                "precision": "1dp",
+                "unit": "degree"
+              },
+              {
+                "kind": "scalar",
+                "expected": "75.07997227162888",
+                "precision": "1dp",
+                "unit": "degree"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller angle = 51.3°; larger angle = 75.1°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-046"
+    },
+    {
+      "id": "prj9231-short-047",
+      "family_uid": "fm-projectiles-l4-short-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected at 50° above horizontal from a platform 12 m above horizontal ground and lands 21 m horizontally from the launch point. Find the initial speed.</p>",
+      "hint_html": "<p>Use the vertical displacement relative to the platform.</p>",
+      "answer_html": "<p>12 m/s</p>",
+      "solution_html": "<p>\\(-12=21\\tan 50^\\circ-\\frac{5(21)^2}{u^2\\cos^2 50^\\circ}\\). Rearrange to obtain \\(u=12\\) m/s (positive root).</p><p>12 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "12.005453246822665",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "12.005453246822665",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 12 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-047"
+    },
+    {
+      "id": "prj9231-short-048",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-height",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "short",
+      "prompt_html": "<p>A projectile from horizontal ground has range 37 m and greatest height 6 m. Find the initial vertical velocity component.</p>",
+      "hint_html": "<p>Use zero vertical velocity at the highest point.</p>",
+      "answer_html": "<p>11 m/s</p>",
+      "solution_html": "<p>\\(u_y=\\sqrt{20(6)}=11\\) m/s.</p><p>11 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "10.954451150103322",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "10.954451150103322",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 11 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-048"
+    },
+    {
+      "id": "prj9231-short-049",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-time",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "short",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 61 m away and remains in the air for 2.4 s. Find the initial horizontal and vertical components.</p>",
+      "hint_html": "<p>Use both displacement equations at landing.</p>",
+      "answer_html": "<p>horizontal = 25.4 m/s; vertical = 12 m/s</p>",
+      "solution_html": "<p>\\(u_x=\\frac{61}{2.4}=25.4\\), and \\(0=u_y(2.4)-5(2.4)^2\\) gives \\(u_y=12\\) m/s.</p><p>horizontal = 25.4 m/s; vertical = 12 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(25.416666666666668,12.0)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "25.416666666666668",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "12.0",
+                "precision": "3sf",
+                "unit": "m/s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: horizontal = 25.4 m/s; vertical = 12 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-049"
+    },
+    {
+      "id": "prj9231-short-050",
+      "family_uid": "fm-projectiles-l4-short-fixed-point-discriminant",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 30 m/s towards a point at horizontal distance 30 m. Find the largest height at that particular horizontal distance, by completing the square in \\(k=\\tan\\theta\\).</p>",
+      "hint_html": "<p>Complete the square for this fixed distance only.</p>",
+      "answer_html": "<p>40 m</p>",
+      "solution_html": "<p>\\(y=30k-5(1+k^2)=-5(k-3)^2+40\\). Its largest value is \\(40\\) m.</p><p>40 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "40.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "40.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 40 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-050"
+    },
+    {
+      "id": "prj9231-short-051",
+      "family_uid": "fm-projectiles-l4-short-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 24 m/s and passes through the point \\((17,11.4)\\) m. Both possible projection angles are above horizontal. Find the ranges corresponding to the smaller and larger angles respectively.</p>",
+      "hint_html": "<p>Use the equal-level range formula for each root.</p>",
+      "answer_html": "<p>smaller-angle range = 57.5 m; larger-angle range = 19.2 m</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(11.4=17k-\\frac{5\\cdot17^2}{24^2}(1+k^2)\\). Rearranging gives \\(\\frac{1445}{576}k^2-17k+(11.4+\\frac{1445}{576})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=0.9518615635\\) or \\(5.824609025\\). Taking inverse tangent yields \\(43.6^\\circ\\) and \\(80.3^\\circ\\). Both are upward and the target is above ground.</p><p>\\(R=\\frac{u^2\\sin2\\theta}{10}\\) gives \\(57.5\\) m and \\(19.2\\) m, using unrounded angles.</p><p>smaller-angle range = 57.5 m; larger-angle range = 19.2 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(57.529971579004666,19.211865350535156)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "57.529971579004666",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "19.211865350535156",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller-angle range = 57.5 m; larger-angle range = 19.2 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-051"
+    },
+    {
+      "id": "prj9231-short-052",
+      "family_uid": "fm-projectiles-l4-short-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected at 45° above horizontal from a platform 13 m above horizontal ground and lands 30 m horizontally from the launch point. Find time of flight.</p>",
+      "hint_html": "<p>Use the horizontal equation with the recovered initial speed.</p>",
+      "answer_html": "<p>2.93 s</p>",
+      "solution_html": "<p>\\(-13=30\\tan 45^\\circ-\\frac{5(30)^2}{u^2\\cos^2 45^\\circ}\\). Rearrange to obtain \\(u=14.5\\) m/s (positive root).</p><p>\\(T=\\frac{30}{u\\cos 45^\\circ}=2.93\\) s, using unrounded speed.</p><p>2.93 s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2.9325756597230357",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2.9325756597230357",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.93 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-052"
+    },
+    {
+      "id": "prj9231-short-053",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-height",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground has range 46 m and greatest height 18 m. Find its horizontal velocity component.</p>",
+      "hint_html": "<p>Recover total flight time from the vertical component.</p>",
+      "answer_html": "<p>12.1 m/s</p>",
+      "solution_html": "<p>\\(u_y=\\sqrt{20(18)}=19\\) m/s.</p><p>\\(T=\\frac{2u_y}{10}\\) and \\(u_x=\\frac{46}{T}=12.1\\) m/s.</p><p>12.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "12.122064363978787",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "12.122064363978787",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 12.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-053"
+    },
+    {
+      "id": "prj9231-short-054",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-time",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 70 m away and remains in the air for 3.4 s. Find the initial speed.</p>",
+      "hint_html": "<p>Use Pythagoras on the initial components.</p>",
+      "answer_html": "<p>26.7 m/s</p>",
+      "solution_html": "<p>\\(u_x=\\frac{70}{3.4}=20.6\\), and \\(0=u_y(3.4)-5(3.4)^2\\) gives \\(u_y=17\\) m/s.</p><p>\\(u=\\sqrt{u_x^2+u_y^2}=26.7\\) m/s.</p><p>26.7 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "26.69972719946688",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "26.69972719946688",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 26.7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-054"
+    },
+    {
+      "id": "prj9231-short-055",
+      "family_uid": "fm-projectiles-l4-short-fixed-point-discriminant",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 40 m/s towards a point at horizontal distance 40 m. Find the angle that maximises the height at the stated fixed horizontal distance.</p>",
+      "hint_html": "<p>Take inverse tangent of the vertex k-value.</p>",
+      "answer_html": "<p>76.0°</p>",
+      "solution_html": "<p>\\(y=40k-5(1+k^2)=-5(k-4)^2+75\\). Its largest value is \\(75\\) m.</p><p>\\(k=4\\) at the vertex of the quadratic, so \\(\\theta=\\tan^{-1}4=76.0^\\circ\\).</p><p>76.0°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "75.96375653207353",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "75.96375653207353",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 76.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-055"
+    },
+    {
+      "id": "prj9231-short-056",
+      "family_uid": "fm-projectiles-l4-short-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 18 m/s and passes through the point \\((21,6.1)\\) m. Both possible projection angles are above horizontal. Find both possible angles of projection.</p>",
+      "hint_html": "<p>Solve the quadratic before applying inverse tangent.</p>",
+      "answer_html": "<p>smaller angle = 40.3°; larger angle = 65.9°</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(6.1=21k-\\frac{5\\cdot21^2}{18^2}(1+k^2)\\). Rearranging gives \\(\\frac{2205}{324}k^2-21k+(6.1+\\frac{2205}{324})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=0.8470973907\\) or \\(2.238616895\\). Taking inverse tangent yields \\(40.3^\\circ\\) and \\(65.9^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 40.3°; larger angle = 65.9°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "(40.26784824047023,65.92947471568263)",
+          "mechanics": {
+            "kind": "set",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "40.26784824047023",
+                "precision": "1dp",
+                "unit": "degree"
+              },
+              {
+                "kind": "scalar",
+                "expected": "65.92947471568263",
+                "precision": "1dp",
+                "unit": "degree"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller angle = 40.3°; larger angle = 65.9°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-056"
+    },
+    {
+      "id": "prj9231-short-057",
+      "family_uid": "fm-projectiles-l4-short-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected at 60° above horizontal from a platform 12 m above horizontal ground and lands 25 m horizontally from the launch point. Find impact speed.</p>",
+      "hint_html": "<p>Use the change in vertical height.</p>",
+      "answer_html": "<p>21.6 m/s</p>",
+      "solution_html": "<p>\\(-12=25\\tan 60^\\circ-\\frac{5(25)^2}{u^2\\cos^2 60^\\circ}\\). Rearrange to obtain \\(u=15\\) m/s (positive root).</p><p>\\(v^2=u^2+20(12)\\), hence \\(v=21.6\\) m/s.</p><p>21.6 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21.587834333227764",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21.587834333227764",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 21.6 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-057"
+    },
+    {
+      "id": "prj9231-short-058",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-height",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "variant",
+      "prompt_html": "<p>A projectile from horizontal ground has range 49 m and greatest height 11 m. Find the initial speed and projection angle.</p>",
+      "hint_html": "<p>Combine the two initial components.</p>",
+      "answer_html": "<p>speed = 22.2 m/s; angle = 41.9°</p>",
+      "solution_html": "<p>\\(u_y=\\sqrt{20(11)}=14.8\\) m/s.</p><p>\\(T=\\frac{2u_y}{10}\\) and \\(u_x=\\frac{49}{T}=16.5\\) m/s.</p><p>\\(u=\\sqrt{u_x^2+u_y^2}=22.2\\) m/s and \\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=41.9^\\circ\\).</p><p>speed = 22.2 m/s; angle = 41.9°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(22.200020475011033,41.92254460057563)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "22.200020475011033",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "41.92254460057563",
+                "precision": "1dp",
+                "unit": "degree"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: speed = 22.2 m/s; angle = 41.9°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-058"
+    },
+    {
+      "id": "prj9231-short-059",
+      "family_uid": "fm-projectiles-l4-short-recover-speed-angle-range-time",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "variant",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 47 m away and remains in the air for 3.6 s. Find the angle of projection.</p>",
+      "hint_html": "<p>Use the ratio of initial components.</p>",
+      "answer_html": "<p>54.0°</p>",
+      "solution_html": "<p>\\(u_x=\\frac{47}{3.6}=13.1\\), and \\(0=u_y(3.6)-5(3.6)^2\\) gives \\(u_y=18\\) m/s.</p><p>\\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=54.0^\\circ\\).</p><p>54.0°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "54.04629859056827",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "54.04629859056827",
+            "precision": "1dp",
+            "unit": "degree"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 54.0°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-059"
+    },
+    {
+      "id": "prj9231-short-060",
+      "family_uid": "fm-projectiles-l4-short-fixed-point-discriminant",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 40 m/s towards a point at horizontal distance 40 m. Find the largest height at that particular horizontal distance, by completing the square in \\(k=\\tan\\theta\\).</p>",
+      "hint_html": "<p>Complete the square for this fixed distance only.</p>",
+      "answer_html": "<p>75 m</p>",
+      "solution_html": "<p>\\(y=40k-5(1+k^2)=-5(k-4)^2+75\\). Its largest value is \\(75\\) m.</p><p>75 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "75.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "75.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 75 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-060"
+    },
+    {
+      "id": "prj9231-short-061",
+      "family_uid": "fm-projectiles-l4-short-quadratic-in-tan-two-angles",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 30 m/s and passes through the point \\((23,27.3)\\) m. Both possible projection angles are above horizontal. Find the ranges corresponding to the smaller and larger angles respectively.</p>",
+      "hint_html": "<p>Use the equal-level range formula for each root.</p>",
+      "answer_html": "<p>smaller-angle range = 79.3 m; larger-angle range = 28.5 m</p>",
+      "solution_html": "<p>Using \\(\\sec^2\\theta=1+k^2\\), \\(27.3=23k-\\frac{5\\cdot23^2}{30^2}(1+k^2)\\). Rearranging gives \\(\\frac{2645}{900}k^2-23k+(27.3+\\frac{2645}{900})=0\\).</p><p>Using the exact quadratic coefficients gives \\(k=1.671908875\\) or \\(6.154178082\\). Taking inverse tangent yields \\(59.1^\\circ\\) and \\(80.8^\\circ\\). Both are upward and the target is above ground.</p><p>\\(R=\\frac{u^2\\sin2\\theta}{10}\\) gives \\(79.3\\) m and \\(28.5\\) m, using unrounded angles.</p><p>smaller-angle range = 79.3 m; larger-angle range = 28.5 m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(79.29419017663834,28.496030259840033)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "79.29419017663834",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "28.496030259840033",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: smaller-angle range = 79.3 m; larger-angle range = 28.5 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-061"
+    },
+    {
+      "id": "prj9231-short-062",
+      "family_uid": "fm-projectiles-l4-short-unknown-speed-fixed-angle",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected at 55° above horizontal from a platform 8 m above horizontal ground and lands 22 m horizontally from the launch point. Find the initial speed.</p>",
+      "hint_html": "<p>Use the vertical displacement relative to the platform.</p>",
+      "answer_html": "<p>13.7 m/s</p>",
+      "solution_html": "<p>\\(-8=22\\tan 55^\\circ-\\frac{5(22)^2}{u^2\\cos^2 55^\\circ}\\). Rearrange to obtain \\(u=13.7\\) m/s (positive root).</p><p>13.7 m/s</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "13.660360771283395",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "13.660360771283395",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 13.7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-062"
+    },
+    {
+      "id": "prj9231-written-023",
+      "family_uid": "prj9231-written-023",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 20 m/s and passes through the point \\((11,9.9)\\) m. Both possible projection angles are above horizontal.</p><ol class=\"exam-parts\"><li><p>Obtain a quadratic equation in \\(k=\\tan\\theta\\).</p> <span>[3]</span></li><li><p>Find both possible angles of projection.</p> <span>[3]</span></li><li><p>Find the ranges corresponding to the smaller and larger angles respectively.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>(1.5125)k² - 11k + (11.4125) = 0 (or equivalent)</p><p><strong>(b)</strong></p><p>smaller angle = 51.4°; larger angle = 80.6°</p><p><strong>(c)</strong></p><p>smaller-angle range = 39 m; larger-angle range = 12.9 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Using \\(\\sec^2\\theta=1+k^2\\), \\(9.9=11k-\\frac{5\\cdot11^2}{20^2}(1+k^2)\\). Rearranging gives \\(\\frac{605}{400}k^2-11k+(9.9+\\frac{605}{400})=0\\).</p><p>(1.5125)k² - 11k + (11.4125) = 0 (or equivalent)</p><h3>Part (b)</h3><p>Using the exact quadratic coefficients gives \\(k=1.253574105\\) or \\(6.019153168\\). Taking inverse tangent yields \\(51.4^\\circ\\) and \\(80.6^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 51.4°; larger angle = 80.6°</p><h3>Part (c)</h3><p>\\(R=\\frac{u^2\\sin2\\theta}{10}\\) gives \\(39\\) m and \\(12.9\\) m, using unrounded angles.</p><p>smaller-angle range = 39 m; larger-angle range = 12.9 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the point into MF19 and use the secant identity.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain (1.5125)k² - 11k + (11.4125) = 0 (or equivalent); accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the quadratic before applying inverse tangent.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain smaller angle = 51.4°; larger angle = 80.6°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the equal-level range formula for each root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain smaller-angle range = 39 m; larger-angle range = 12.9 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-023"
+    },
+    {
+      "id": "prj9231-written-024",
+      "family_uid": "prj9231-written-024",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected at 55° above horizontal from a platform 10 m above horizontal ground and lands 26 m horizontally from the launch point.</p><ol class=\"exam-parts\"><li><p>Find the initial speed.</p> <span>[3]</span></li><li><p>Find time of flight.</p> <span>[2]</span></li><li><p>Find impact speed.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>14.8 m/s</p><p><strong>(b)</strong></p><p>3.07 s</p><p><strong>(c)</strong></p><p>20.4 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(-10=26\\tan 55^\\circ-\\frac{5(26)^2}{u^2\\cos^2 55^\\circ}\\). Rearrange to obtain \\(u=14.8\\) m/s (positive root).</p><p>14.8 m/s</p><h3>Part (b)</h3><p>\\(T=\\frac{26}{u\\cos 55^\\circ}=3.07\\) s, using unrounded speed.</p><p>3.07 s</p><h3>Part (c)</h3><p>\\(v^2=u^2+20(10)\\), hence \\(v=20.4\\) m/s.</p><p>20.4 m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical displacement relative to the platform.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 14.8 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the horizontal equation with the recovered initial speed.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 3.07 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the change in vertical height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 20.4 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-024"
+    },
+    {
+      "id": "prj9231-written-025",
+      "family_uid": "prj9231-written-025",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground has range 65 m and greatest height 18 m.</p><ol class=\"exam-parts\"><li><p>Find the initial vertical velocity component.</p> <span>[2]</span></li><li><p>Find its horizontal velocity component.</p> <span>[3]</span></li><li><p>Find the initial speed and projection angle.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>19 m/s</p><p><strong>(b)</strong></p><p>17.1 m/s</p><p><strong>(c)</strong></p><p>speed = 25.6 m/s; angle = 47.9°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u_y=\\sqrt{20(18)}=19\\) m/s.</p><p>19 m/s</p><h3>Part (b)</h3><p>\\(T=\\frac{2u_y}{10}\\) and \\(u_x=\\frac{65}{T}=17.1\\) m/s.</p><p>17.1 m/s</p><h3>Part (c)</h3><p>\\(u=\\sqrt{u_x^2+u_y^2}=25.6\\) m/s and \\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=47.9^\\circ\\).</p><p>speed = 25.6 m/s; angle = 47.9°</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use zero vertical velocity at the highest point.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover total flight time from the vertical component.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 17.1 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine the two initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain speed = 25.6 m/s; angle = 47.9°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-025"
+    },
+    {
+      "id": "prj9231-written-026",
+      "family_uid": "prj9231-written-026",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 65 m away and remains in the air for 3.2 s.</p><ol class=\"exam-parts\"><li><p>Find the initial horizontal and vertical components.</p> <span>[3]</span></li><li><p>Find the initial speed.</p> <span>[2]</span></li><li><p>Find the angle of projection.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>horizontal = 20.3 m/s; vertical = 16 m/s</p><p><strong>(b)</strong></p><p>25.9 m/s</p><p><strong>(c)</strong></p><p>38.2°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u_x=\\frac{65}{3.2}=20.3\\), and \\(0=u_y(3.2)-5(3.2)^2\\) gives \\(u_y=16\\) m/s.</p><p>horizontal = 20.3 m/s; vertical = 16 m/s</p><h3>Part (b)</h3><p>\\(u=\\sqrt{u_x^2+u_y^2}=25.9\\) m/s.</p><p>25.9 m/s</p><h3>Part (c)</h3><p>\\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=38.2^\\circ\\).</p><p>38.2°</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both displacement equations at landing.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = 20.3 m/s; vertical = 16 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Pythagoras on the initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 25.9 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the ratio of initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 38.2°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-026"
+    },
+    {
+      "id": "prj9231-written-027",
+      "family_uid": "prj9231-written-027",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 30 m/s towards a point at horizontal distance 30 m.</p><ol class=\"exam-parts\"><li><p>Find the largest height at that particular horizontal distance, by completing the square in \\(k=\\tan\\theta\\).</p> <span>[3]</span></li><li><p>Find the angle that maximises the height at the stated fixed horizontal distance.</p> <span>[2]</span></li><li><p>Explain whether the particle can pass through the point \\((30,43)\\).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>40 m</p><p><strong>(b)</strong></p><p>71.6°</p><p><strong>(c)</strong></p><p>No: the specified height exceeds the maximum at this horizontal distance.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(y=30k-5(1+k^2)=-5(k-3)^2+40\\). Its largest value is \\(40\\) m.</p><p>40 m</p><h3>Part (b)</h3><p>\\(k=3\\) at the vertex of the quadratic, so \\(\\theta=\\tan^{-1}3=71.6^\\circ\\).</p><p>71.6°</p><h3>Part (c)</h3><p>The quadratic expression at \\(x=30\\) is at most \\(40\\) m; \\(43\\) is larger. Equivalently the quadratic in k has negative discriminant.</p><p>No: the specified height exceeds the maximum at this horizontal distance.</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Complete the square for this fixed distance only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 40 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take inverse tangent of the vertex k-value.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 71.6°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the target height with the fixed-distance maximum.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain No: the specified height exceeds the maximum at this horizontal distance.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-027"
+    },
+    {
+      "id": "prj9231-written-028",
+      "family_uid": "prj9231-written-028",
+      "lesson": "inverse",
+      "title": "Quadratic in tan two angles",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from horizontal ground with speed 24 m/s and passes through the point \\((22,11.2)\\) m. Both possible projection angles are above horizontal.</p><ol class=\"exam-parts\"><li><p>Obtain a quadratic equation in \\(k=\\tan\\theta\\).</p> <span>[3]</span></li><li><p>Find both possible angles of projection.</p> <span>[3]</span></li><li><p>Find the ranges corresponding to the smaller and larger angles respectively.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>(4.201388889)k² - 22k + (15.40138889) = 0 (or equivalent)</p><p><strong>(b)</strong></p><p>smaller angle = 39.8°; larger angle = 77.2°</p><p><strong>(c)</strong></p><p>smaller-angle range = 56.6 m; larger-angle range = 24.9 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Using \\(\\sec^2\\theta=1+k^2\\), \\(11.2=22k-\\frac{5\\cdot22^2}{24^2}(1+k^2)\\). Rearranging gives \\(\\frac{2420}{576}k^2-22k+(11.2+\\frac{2420}{576})=0\\).</p><p>(4.201388889)k² - 22k + (15.40138889) = 0 (or equivalent)</p><h3>Part (b)</h3><p>Using the exact quadratic coefficients gives \\(k=0.832379223\\) or \\(4.403984413\\). Taking inverse tangent yields \\(39.8^\\circ\\) and \\(77.2^\\circ\\). Both are upward and the target is above ground.</p><p>smaller angle = 39.8°; larger angle = 77.2°</p><h3>Part (c)</h3><p>\\(R=\\frac{u^2\\sin2\\theta}{10}\\) gives \\(56.6\\) m and \\(24.9\\) m, using unrounded angles.</p><p>smaller-angle range = 56.6 m; larger-angle range = 24.9 m</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the point into MF19 and use the secant identity.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain (4.201388889)k² - 22k + (15.40138889) = 0 (or equivalent); accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the quadratic before applying inverse tangent.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain smaller angle = 39.8°; larger angle = 77.2°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the equal-level range formula for each root.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain smaller-angle range = 56.6 m; larger-angle range = 24.9 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-028"
+    },
+    {
+      "id": "prj9231-written-029",
+      "family_uid": "prj9231-written-029",
+      "lesson": "inverse",
+      "title": "Unknown speed fixed angle",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected at 30° above horizontal from a platform 13 m above horizontal ground and lands 36 m horizontally from the launch point.</p><ol class=\"exam-parts\"><li><p>Find the initial speed.</p> <span>[3]</span></li><li><p>Find time of flight.</p> <span>[2]</span></li><li><p>Find impact speed.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>16 m/s</p><p><strong>(b)</strong></p><p>2.6 s</p><p><strong>(c)</strong></p><p>22.7 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(-13=36\\tan 30^\\circ-\\frac{5(36)^2}{u^2\\cos^2 30^\\circ}\\). Rearrange to obtain \\(u=16\\) m/s (positive root).</p><p>16 m/s</p><h3>Part (b)</h3><p>\\(T=\\frac{36}{u\\cos 30^\\circ}=2.6\\) s, using unrounded speed.</p><p>2.6 s</p><h3>Part (c)</h3><p>\\(v^2=u^2+20(13)\\), hence \\(v=22.7\\) m/s.</p><p>22.7 m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical displacement relative to the platform.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 16 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the horizontal equation with the recovered initial speed.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.6 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the change in vertical height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 22.7 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-029"
+    },
+    {
+      "id": "prj9231-written-030",
+      "family_uid": "prj9231-written-030",
+      "lesson": "inverse",
+      "title": "Recover speed angle range height",
+      "collection": "exam",
+      "prompt_html": "<p>A projectile from horizontal ground has range 39 m and greatest height 8 m.</p><ol class=\"exam-parts\"><li><p>Find the initial vertical velocity component.</p> <span>[2]</span></li><li><p>Find its horizontal velocity component.</p> <span>[3]</span></li><li><p>Find the initial speed and projection angle.</p> <span>[3]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>12.6 m/s</p><p><strong>(b)</strong></p><p>15.4 m/s</p><p><strong>(c)</strong></p><p>speed = 19.9 m/s; angle = 39.4°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u_y=\\sqrt{20(8)}=12.6\\) m/s.</p><p>12.6 m/s</p><h3>Part (b)</h3><p>\\(T=\\frac{2u_y}{10}\\) and \\(u_x=\\frac{39}{T}=15.4\\) m/s.</p><p>15.4 m/s</p><h3>Part (c)</h3><p>\\(u=\\sqrt{u_x^2+u_y^2}=19.9\\) m/s and \\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=39.4^\\circ\\).</p><p>speed = 19.9 m/s; angle = 39.4°</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use zero vertical velocity at the highest point.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 12.6 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Recover total flight time from the vertical component.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 15.4 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine the two initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain speed = 19.9 m/s; angle = 39.4°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-030"
+    },
+    {
+      "id": "prj9231-written-031",
+      "family_uid": "prj9231-written-031",
+      "lesson": "inverse",
+      "title": "Recover speed angle range time",
+      "collection": "exam",
+      "prompt_html": "<p>A ball is projected upwards from horizontal ground, lands 67 m away and remains in the air for 3.2 s.</p><ol class=\"exam-parts\"><li><p>Find the initial horizontal and vertical components.</p> <span>[3]</span></li><li><p>Find the initial speed.</p> <span>[2]</span></li><li><p>Find the angle of projection.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>horizontal = 20.9 m/s; vertical = 16 m/s</p><p><strong>(b)</strong></p><p>26.4 m/s</p><p><strong>(c)</strong></p><p>37.4°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(u_x=\\frac{67}{3.2}=20.9\\), and \\(0=u_y(3.2)-5(3.2)^2\\) gives \\(u_y=16\\) m/s.</p><p>horizontal = 20.9 m/s; vertical = 16 m/s</p><h3>Part (b)</h3><p>\\(u=\\sqrt{u_x^2+u_y^2}=26.4\\) m/s.</p><p>26.4 m/s</p><h3>Part (c)</h3><p>\\(\\theta=\\tan^{-1}(\\frac{u_y}{u_x})=37.4^\\circ\\).</p><p>37.4°</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use both displacement equations at landing.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = 20.9 m/s; vertical = 16 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Pythagoras on the initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 26.4 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the ratio of initial components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 37.4°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-031"
+    },
+    {
+      "id": "prj9231-written-032",
+      "family_uid": "prj9231-written-032",
+      "lesson": "inverse",
+      "title": "Fixed point discriminant",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from ground with fixed speed 30 m/s towards a point at horizontal distance 30 m.</p><ol class=\"exam-parts\"><li><p>Find the largest height at that particular horizontal distance, by completing the square in \\(k=\\tan\\theta\\).</p> <span>[3]</span></li><li><p>Find the angle that maximises the height at the stated fixed horizontal distance.</p> <span>[2]</span></li><li><p>Explain whether the particle can pass through the point \\((30,41)\\).</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>40 m</p><p><strong>(b)</strong></p><p>71.6°</p><p><strong>(c)</strong></p><p>No: the specified height exceeds the maximum at this horizontal distance.</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(y=30k-5(1+k^2)=-5(k-3)^2+40\\). Its largest value is \\(40\\) m.</p><p>40 m</p><h3>Part (b)</h3><p>\\(k=3\\) at the vertex of the quadratic, so \\(\\theta=\\tan^{-1}3=71.6^\\circ\\).</p><p>71.6°</p><h3>Part (c)</h3><p>The quadratic expression at \\(x=30\\) is at most \\(40\\) m; \\(41\\) is larger. Equivalently the quadratic in k has negative discriminant.</p><p>No: the specified height exceeds the maximum at this horizontal distance.</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Complete the square for this fixed distance only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 40 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Take inverse tangent of the vertex k-value.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 71.6°; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Compare the target height with the fixed-distance maximum.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain No: the specified height exceeds the maximum at this horizontal distance.; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-032"
     }
   ]
 }

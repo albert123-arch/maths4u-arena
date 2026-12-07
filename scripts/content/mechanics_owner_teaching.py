@@ -55,6 +55,15 @@ def verify_teaching(chapter,n):
   assert S.solve([8*S.Symbol('A')-64*S.Symbol('C')-6,24*S.Symbol('A')-576*S.Symbol('C')-6],[S.Symbol('A'),S.Symbol('C')])=={S.Symbol('A'):1,S.Symbol('C'):S.Rational(1,32)}
   assert S.simplify(S.sqrt(10/(2*S.Rational(1,50)))-5*S.sqrt(10))==0 and S.Rational(15,10)*12-S.Rational(1,20)*144==S.Rational(54,5)
   return dict(sourceExamples=2,additionalExamples=1,stop=1,yourTurns=2,independentAssertions=8,sourceOmission='Common mistake supplied in native adaptation')
+ if (chapter,n)==('projectiles',4):
+  k=S.symbols('k');roots=S.solve(2*k*k-10*k+7,k);assert roots==[(5-S.sqrt(11))/2,(5+S.sqrt(11))/2]
+  for v in roots:assert S.simplify(16*v-S.Rational(16,5)*(1+v*v)-8)==0
+  assert roots[0]<1 and roots[1]>1
+  assert S.simplify(S.sqrt(S.Rational(1440,7))-12*S.sqrt(70)/7)==0
+  assert S.sqrt(2*10*9)==6*S.sqrt(5) and S.simplify(48*10/(12*S.sqrt(5))-8*S.sqrt(5))==0
+  assert S.sqrt((6*S.sqrt(5))**2+(8*S.sqrt(5))**2)==10*S.sqrt(5)
+  assert S.solve(5*k*k-20*k+15,k)==[1,3] and S.sqrt(12**2+15**2)==3*S.sqrt(41)
+  return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=10)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -89,4 +98,18 @@ A quoted formula alone is not its derivation. Use height $H=h+y$ when the origin
  explorer='trajectory',prerequisite='Recall the common-time component equations, eliminating a variable and comparing quadratic coefficients. For horizontal or vertical projection, check which components can be zero.',
  mistake='The denominator contains the square of the horizontal component, not the square of the full speed. Replacing $u_x$ by $u$ changes the curvature and gives an incorrect launch speed.',
  extra_example=(r'A projectile follows $y=x-x^2/20$ from the origin to level ground. Recover the launch velocity and identify the physical interval.',[r'$A=1$ and $C=1/20$. Then $u_x=\sqrt{10/(2/20)}=10$ and $u_y=10$ m/s, giving speed $10\sqrt2$ m/s and angle $45^\circ$.',r'$y=x(1-x/20)=0$ at $x=0,20$. The physical flight is $0\leq x\leq20$; its vertex is $(10,5)$.'])
+)
+
+TEACHING['projectiles',4]=dict(
+ stop=[choice('decision','How many above-horizontal launch angles remain?', 'One, if it reaches the target before any impact.', 'Two, because the equation is quadratic.', 'None, because one root is negative.', 'The negative root only.')],
+ yt=[[dict(key='angles',label='Both launch angles in degrees',type='set',expected='{45,71.56505117707799}',mechanics=dict(kind='set',items=[scalar('45','degree','1dp'),scalar('71.56505117707799','degree','1dp')]))],[numeric('speed','Initial speed','3*sqrt(41)','m/s'),numeric('theta','Launch angle in degrees','51.34019174590991','degree','1dp')]],
+ glossary=[('Inverse problem','Recovering the launch parameters from observations of the flight.'),('Tangent substitution',r'Writing $k=\tan\theta$ to obtain a quadratic.'),('Admissible root','A root meeting the stated angle, time and contact restrictions.'),('Two-angle solution','Two distinct launch directions reaching the same point at one speed.'),('Independent condition','A second relation carrying new information about unknown launch parameters.')],
+ revision=r'''## Find the tangent before the angle
+For target $(d,h)$ relative to launch, set $k=\tan\theta$ and $a=gd^2/(2u^2)$:
+$$ak^2-dk+(h+a)=0.$$
+Solve for every admissible $k$, then find its angle. Check the specified angle range, positive time and earlier impacts.
+**Example.** $u=20$, $(d,h)=(20,10)$ gives $5k^2-20k+15=0$, so $k=1,3$: $\theta=45.0^\circ,71.6^\circ$.
+Unknown speed and angle require two independent conditions. For equal-level range $R$ and greatest height $H$, find $u_y=\sqrt{2gH}$, then $u_x=Rg/(2u_y)$.''',
+ revision_check=r'Flight time $3$ s and range $36$ m give $(u_x,u_y)=(12,15)$, speed $3\sqrt{41}$ and angle $51.3^\circ$.',
+ explorer='two-angles',prerequisite=r'Complete the Cartesian derivation. Recall the discriminant, solving a quadratic and $1+\tan^2\theta=\sec^2\theta$. Use only the given launch-angle interval.'
 )

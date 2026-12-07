@@ -21,3 +21,11 @@ export function projectileFromTrajectory(linear:number,curvature:number,launchHe
  if(!Number.isFinite(linear)||!Number.isFinite(curvature)||curvature<=0)throw Error("Use y = Ax − Cx² with finite A and C > 0.");
  const ux=Math.sqrt(projectileGravity/(2*curvature)),uy=linear*ux;return projectileFlight(Math.hypot(ux,uy),Math.atan2(uy,ux)*180/Math.PI,launchHeight);
 }
+
+export function projectileTargetAngles(speed:number,distance:number,targetHeight:number,launchHeight=0){
+ if(![speed,distance,targetHeight,launchHeight].every(Number.isFinite)||speed<=0||speed>200||distance<=0||distance>1000||targetHeight<0||launchHeight<0)throw Error("Use positive speed and horizontal distance and non-negative heights.");
+ const a=projectileGravity*distance*distance/(2*speed*speed),b=targetHeight-launchHeight+a,disc=distance*distance-4*a*b;
+ if(disc< -1e-10*Math.max(1,distance*distance))return [];
+ const root=Math.sqrt(Math.abs(disc)<=1e-10*Math.max(1,distance*distance)?0:Math.max(0,disc));
+ return [...new Set([(distance-root)/(2*a),(distance+root)/(2*a)])].map(k=>{const angle=Math.atan(k)*180/Math.PI,flight=projectileFlight(speed,angle,launchHeight),time=distance/flight.ux;return {angle,k,flight,time,direction:Math.atan2(flight.uy-projectileGravity*time,flight.ux)*180/Math.PI};}).filter(v=>v.time>0&&v.time<=v.flight.time+1e-9);
+}

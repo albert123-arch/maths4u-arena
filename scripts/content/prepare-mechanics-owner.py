@@ -17,6 +17,7 @@ def md(raw,images=None):
  def formula(m):
   value=m[1]if m[1]is not None else m[2]
   value=value.replace(r'\tfrac',r'\frac').replace(r'\mathrm{m/s}',r'\mathrm{m\,s^{-1}}')
+  value=re.sub(r'\\sqrt\s*(\d+)',lambda x:r'\sqrt{'+x[1]+'}',value)
   value=stacked(value) if '/'in value else value
   return r'\('+value+r'\)'if m[1]is not None else r'\['+value+r'\]'
  return re.sub(r'\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]',formula,out)
