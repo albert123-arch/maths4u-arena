@@ -53,3 +53,5 @@ Keep the preceding source/study editions and immutable versions available. Rehea
 - Equilibrium lesson 3: All frame, D-wire and quarter-arc examples independently recalculated; line-density/half-angle distinctions, coordinate checking, complete solutions, SVG, A4 and density explorer integrated. Ten focused tests pass. 82 additions plus 80 retained = 162 questions; no duplicate prompts.
 
 - Equilibrium lesson 4: Sector/arc distinction, density factors, signed area moments and contained-hole geometry reviewed; all examples and both coordinate checks independently recalculated. Eleven focused tests pass, including exact symbolic coordinates, diagram containment and boundary cases. 113 additions plus 80 retained = 193 questions.
+
+- Equilibrium lesson 5: All MF19 references and seven independent calculations checked; source solids/frustum/cavity examples, exact symbolic checks, A4 and joined/removed solid explorer integrated. Twelve focused tests pass. 144 additions plus 80 retained = 224 questions.

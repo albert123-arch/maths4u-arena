@@ -12,3 +12,5 @@ export function dWire(radius:number,densityRatio:number){finite(radius,densityRa
 
 export function sectorCentre(radius:number,totalAngle:number){return 2*arcCentre(radius,totalAngle)/3;}
 export function rectangularLaminaHole(side:number,hx:number,hy:number){finite(side,hx,hy);if(side<=0||side>=8||hx-side/2<0||hx+side/2>10||hy-side/2<0||hy+side/2>8)throw Error("The square hole must be contained in the 10 by 8 rectangle.");const area=80-side*side;return {area,x:(400-side*side*hx)/area,y:(320-side*side*hy)/area};}
+
+export function axialCylinderHemisphere(height:number,densityRatio:number,cavityRadius:number=1,removed=false){finite(height,densityRatio,cavityRadius);if(height<=0||densityRatio<=0||cavityRadius<=0||cavityRadius>1||removed&&cavityRadius>height)throw Error("Use positive dimensions, density and a contained hemispherical cavity.");const mass=removed?-2*cavityRadius**3/3:2*densityRatio/3,component=removed?height-3*cavityRadius/8:height+3/8,total=height+mass;if(total<=0)throw Error("Remaining mass must be positive.");return {mass,total,component,centroid:(height*height/2+mass*component)/total};}

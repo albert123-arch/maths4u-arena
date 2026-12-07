@@ -922,321 +922,348 @@
     ]
   },
   "fm_equilibrium_solids": {
-    "updatedOn": "2026-11-21",
-    "description": "Use volume or surface-area weights, signed axial coordinates and the correct centroid formula for each piece.",
+    "updatedOn": "2026-12-08",
+    "description": "Centres of mass of composite solids with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
-        "id": "combine-axial-solids",
-        "title": "How do cone and hemisphere masses combine?",
-        "label": "Use one signed axial coordinate",
-        "intro": "<p>Objects sharing an axis often need one centre coordinate. Measure each constituent relative to the same joining plane.</p>",
-        "minutes": 5,
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "combine-axial-solids",
+          "distinguish-solid-and-shell",
+          "use-mass-per-area",
+          "subtract-a-cavity",
+          "solid-toppling-geometry"
+        ],
+        "intro": "<p>Distinguish solid and shell formulae, use volumes and density ratios, find axial centroids of joined bodies, cavities and frustums.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Use volume formulae, similar triangles and signed weighted means. All lengths and densities are positive; MF19 centroid formulae may be quoted without integration proofs.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>For equal-density solid pieces, weight the centroid coordinates by volume.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/equilibrium/axial-solids.svg",
-              "alt": "A cone and a solid hemisphere share a circular base. Their centres lie on different sides of the joining line.",
-              "caption": "<p>Measure the two centroid coordinates along one signed axis, with zero at the shared base.</p>",
-              "width": 480,
-              "height": 260
-            }
+            "html": "<p>For a uniform solid of volume \\(V\\), mass is \\(\\rho V\\). For a thin uniform shell, mass is surface area times surface density (not enclosed volume). If a composite solid has a common axis of symmetry, only the coordinate along that axis is needed. Always choose one origin and signed direction before locating any component centre.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Body</th><th scope=\"col\">Size / mass proxy at common density</th><th scope=\"col\">Centre of mass</th></tr></thead><tbody><tr><td>Solid cylinder</td><td>\\(\\pi r^2h\\)</td><td>midpoint of axis</td></tr><tr><td>Solid sphere</td><td>\\(\\frac{4\\pi r^3}{3}\\)</td><td>sphere centre</td></tr><tr><td>Solid hemisphere</td><td>\\(\\frac{2\\pi r^3}{3}\\)</td><td>\\(\\frac{3r}{8}\\) from flat face</td></tr><tr><td>Curved hemispherical shell (no disk)</td><td>\\(2\\pi r^2\\)</td><td>\\(\\frac{r}{2}\\) from sphere centre</td></tr><tr><td>Solid cone</td><td>\\(\\frac{\\pi r^2h}{3}\\)</td><td>\\(\\frac{3h}{4}\\) from vertex, \\(\\frac{h}{4}\\) from base</td></tr><tr><td>Solid pyramid</td><td>\\(\\frac{A_{\\rm base}h}{3}\\)</td><td>\\(\\frac{3h}{4}\\) from vertex towards base centroid</td></tr></tbody></table></div><p>The standard hemisphere, shell, cone and pyramid centroid results are supplied in MF19; proofs are not required. For a solid pyramid, the centroid lies on the segment joining the apex and base centroid; a perpendicular height of \\(\\frac{h}{4}\\) above the base follows. The table assumes the usual uniform bodies. Different density types cannot be cancelled against one another; use actual component masses when mixing a shell and a solid.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/05-solids.svg\" width=\"560\" height=\"221\" alt=\"Axial reference points and a frustum as a difference of similar cones.\"><figcaption>Axial reference points and a frustum as a difference of similar cones.</figcaption></figure>"
           },
           {
             "kind": "example",
             "index": 0
           },
           {
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l05-explorer",
+            "chapter": "equilibrium",
+            "exploration": "solid"
+          },
+          {
             "kind": "check",
-            "id": "solids-combine-axial-solids-check",
-            "title": "Combine a cone and a solid hemisphere",
-            "prompt": "<p>A uniform solid consists of a cone of height \\(8\\) joined to a solid hemisphere of radius \\(4\\) at their common base of that radius. Find its signed centre along the axis from the joining plane, positive into the cone.</p>",
+            "id": "fm-equilibrium-v1-l05-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A uniform cone of height \\(4r\\) and base radius \\(r\\) is joined at its base to a solid hemisphere of radius \\(r\\). Take positive \\(z\\) from the joint into the cone. Find \\(\\bar z\\).</p>",
             "fields": [
               {
                 "key": "centre",
-                "label": "Signed axial coordinate",
-                "type": "number",
-                "expected": "1/4"
+                "label": "Signed centre from the joint into the cone",
+                "type": "polynomial",
+                "expected": "13*r/24",
+                "variables": [
+                  "r"
+                ],
+                "mechanics": {
+                  "kind": "symbolic",
+                  "expected": "13*r/24",
+                  "variables": [
+                    "r"
+                  ],
+                  "unit": ""
+                }
               }
             ],
-            "hint": "<p>Use volume weights for equal-density solids, and measure both centres from the join.</p>",
-            "solution": "<p>The volume weights after cancelling the common factor \\(\\pi\\) are \\(\\frac{128}{3}\\) and \\(\\frac{128}{3}\\).</p><p>The cone centre is \\(2\\) from the base and the solid hemisphere centre is \\(- \\frac{3}{2}\\) on the signed axis.</p><p>The weighted mean is \\(\\frac{1}{4}\\). A positive answer is inside the cone side.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>An opposite side of the joining plane requires the opposite sign.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Use the joint as zero, positive into the cone. Divide volumes by \\(\\pi r^3\\): cone mass proxy \\(\\frac{4}{3}\\) at \\(r\\) and hemisphere proxy \\(\\frac{2}{3}\\) at \\(-\\frac{3r}{8}\\). Thus \\(\\bar z=\\frac{((\\frac{4}{3})r-(\\frac{2}{3})(\\frac{3r}{8}))}{2}=\\frac{13r}{24}\\).</p>"
           }
         ]
       },
       {
-        "id": "distinguish-solid-and-shell",
-        "title": "Which formula applies to a hemisphere?",
-        "label": "Read the material model",
-        "intro": "<p>A solid hemisphere fills space. A thin hemispherical shell carries mass on its curved surface.</p>",
-        "minutes": 5,
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>The centroid distances from the circular plane are \\(\\frac{3r}{8}\\) for a solid and \\(\\frac r2\\) for a thin open shell.</p>"
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "solids-distinguish-solid-and-shell-check",
-            "title": "Distinguish the solid and shell formulae",
-            "prompt": "<p>A solid hemisphere and a thin open hemispherical shell both have radius \\(4\\). Find the two distances of their centres from their circular planes.</p>",
-            "fields": [
-              {
-                "key": "solid",
-                "label": "Solid centre distance",
-                "type": "number",
-                "expected": "3/2"
-              },
-              {
-                "key": "shell",
-                "label": "Shell centre distance",
-                "type": "number",
-                "expected": "2"
-              }
-            ],
-            "hint": "<p>Identify how the material fills the body before choosing a formula.</p>",
-            "solution": "<p>The solid fills the interior. Its centre lies \\(\\frac{3r}{8}\\) from the plane.</p><p>The thin shell has mass only on the curved surface. Its centre lies \\(\\frac r2\\) from the plane.</p><p>For the given radius the distances are \\(\\frac{3}{2}\\) for the solid and \\(2\\) for the shell.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The drawing alone may not distinguish the two. Read the description.</p>"
-          }
-        ]
-      },
-      {
-        "id": "use-mass-per-area",
-        "title": "How does a lid affect a shell’s centre of mass?",
-        "label": "Use surface mass",
-        "intro": "<p>For thin pieces, use the stated mass per unit area and the surface area to find relative masses.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>A flat lid’s centre lies in its own plane. Its weight can shift the assembly’s centre nearer that plane.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
-            "kind": "check",
-            "id": "solids-use-mass-per-area-check",
-            "title": "Use surface area weights for a uniform shell",
-            "prompt": "<p>A thin uniform hemispherical shell of radius \\(4\\) is sealed by a uniform thin circular lid of radius \\(4\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
-            "fields": [
-              {
-                "key": "centre",
-                "label": "Axial coordinate",
-                "type": "number",
-                "expected": "1"
-              }
-            ],
-            "hint": "<p>Use the shell formula and account for the lid’s areal density.</p>",
-            "solution": "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p><p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(2\\) from the plane.</p><p>The centre of the assembly is \\(1\\) from the lid.</p>"
-          },
-          {
             "kind": "mistake",
-            "html": "<p>Do not use volume weights for a thin shell.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
+            "html": "<p>Do not measure the centroid of a cone from the wrong face. When removing a hole, use the density of the original material removed, not that of a separate joined component.</p>"
           },
           {
             "kind": "check",
-            "id": "solids-use-mass-per-area-follow-up",
-            "title": "Use surface area weights for a uniform shell",
-            "prompt": "<p>A thin uniform hemispherical shell of radius \\(6\\) is sealed by a uniform thin circular lid of radius \\(6\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
+            "id": "fm-equilibrium-v1-l05-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>A solid hemisphere and a curved hemispherical shell have equal radius. Which has the centre farther from the plane face?</p>",
             "fields": [
               {
-                "key": "centre",
-                "label": "Axial coordinate",
-                "type": "number",
-                "expected": "3/2"
+                "key": "decision",
+                "label": "Which equal-radius hemisphere has G farther from its plane face?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "The solid: its greater mass puts G farther away.",
+                  "1": "The curved shell: r/2 exceeds 3r/8."
+                }
               }
             ],
-            "hint": "<p>Use the shell formula and account for the lid’s areal density.</p>",
-            "solution": "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p><p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(3\\) from the plane.</p><p>The centre of the assembly is \\(\\frac{3}{2}\\) from the lid.</p>"
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>the shell, at \\(\\frac{r}{2}\\) rather than \\(\\frac{3r}{8}\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Sketch the axial section, label each centroid coordinate and retain exact factors of \\(\\pi\\) and symbolic dimensions until the end.</p>"
           }
         ]
       },
       {
-        "id": "subtract-a-cavity",
-        "title": "What happens if a hollow is away from the middle?",
-        "label": "Remove its first moment",
-        "intro": "<p>Treat a cavity as an imaginary piece removed from a full solid at the cavity's actual centre.</p>",
-        "minutes": 5,
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Subtract the cavity’s mass and its signed first moment before dividing.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "solids-subtract-a-cavity-check",
-            "title": "Subtract a spherical cavity",
-            "prompt": "<p>A homogeneous sphere of radius \\(12\\) has a spherical cavity of radius \\(4\\) whose centre lies \\(4\\) units along the positive axis from the original centre. Find the signed centre shift.</p>",
+            "id": "fm-equilibrium-v1-l05-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A uniform right square pyramid has height \\(8a\\) and base side \\(3a\\). Find its volume and centre height above the base.</p>",
             "fields": [
               {
-                "key": "centre",
-                "label": "Signed centre shift",
-                "type": "number",
-                "expected": "-2/13"
+                "key": "volume",
+                "label": "Pyramid volume",
+                "type": "polynomial",
+                "expected": "24*a^3",
+                "variables": [
+                  "a"
+                ],
+                "mechanics": {
+                  "kind": "symbolic",
+                  "expected": "24*a^3",
+                  "variables": [
+                    "a"
+                  ],
+                  "unit": ""
+                }
+              },
+              {
+                "key": "height",
+                "label": "Centre height above its base",
+                "type": "polynomial",
+                "expected": "2*a",
+                "variables": [
+                  "a"
+                ],
+                "mechanics": {
+                  "kind": "symbolic",
+                  "expected": "2*a",
+                  "variables": [
+                    "a"
+                  ],
+                  "unit": ""
+                }
               }
             ],
-            "hint": "<p>Remove the displaced cavity’s first moment as well as its mass.</p>",
-            "solution": "<p>The cavity lies wholly inside the original sphere. Relative masses are proportional to the cubes of the radii.</p><p>Take the negative weight at cavity coordinate \\(4\\), not at the original centre.</p><p>The signed location is \\(- \\frac{2}{13}\\). It is on the side opposite the cavity.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The centre shifts away from a removed piece, not towards it.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The square base area is \\(9a^2\\), so \\(V=\\frac{9a^2(8a)}{3}=24a^3\\). MF19 gives centre height \\(\\frac{h}{4}=2a\\) above the base.</p>"
           }
         ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Volume density",
+        "definition": "<p>Mass per unit volume, used for a solid component.</p>"
       },
       {
-        "id": "solid-toppling-geometry",
-        "title": "How does the 3D centre determine the tipping angle?",
-        "label": "Use the relevant cross-section",
-        "intro": "<p>A vertical plane through the centre, perpendicular to the lower edge, gives the geometry that governs the onset of toppling.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>When the vertical weight line meets the lower edge, the body is at its tipping threshold.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "solids-solid-toppling-geometry-check",
-            "title": "Apply a solid's centre to a toppling threshold",
-            "prompt": "<p>A uniform cuboid of height \\(5\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
-            "fields": [
-              {
-                "key": "tan",
-                "label": "Tangent of toppling inclination",
-                "type": "number",
-                "expected": "3/5"
-              }
-            ],
-            "hint": "<p>Use dimensions in the vertical cross-section that contains the steepest line of the surface.</p>",
-            "solution": "<p>The centre is halfway up and halfway along the face in this cross-section.</p><p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p><p>The required tangent is \\(\\frac{3}{5}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Use centre height, not the full height of a uniform cuboid.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "solids-solid-toppling-geometry-follow-up",
-            "title": "Apply a solid's centre to a toppling threshold",
-            "prompt": "<p>A uniform cuboid of height \\(7\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
-            "fields": [
-              {
-                "key": "tan",
-                "label": "Tangent of toppling inclination",
-                "type": "number",
-                "expected": "3/7"
-              }
-            ],
-            "hint": "<p>Use dimensions in the vertical cross-section that contains the steepest line of the surface.</p>",
-            "solution": "<p>The centre is halfway up and halfway along the face in this cross-section.</p><p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p><p>The required tangent is \\(\\frac{3}{7}\\).</p>"
-          }
-        ]
+        "term": "Curved shell",
+        "definition": "<p>A thin surface; its mass follows surface area, not enclosed volume.</p>"
+      },
+      {
+        "term": "Axial coordinate",
+        "definition": "<p>A signed distance from one stated reference along the common axis.</p>"
+      },
+      {
+        "term": "Frustum",
+        "definition": "<p>The body left after removing a similar smaller cone or pyramid.</p>"
+      },
+      {
+        "term": "Cavity",
+        "definition": "<p>Removed original material, represented by negative mass and moment.</p>"
       }
     ],
     "examples": [
       {
-        "title": "Combine a cone and a solid hemisphere",
-        "question": "<p>A uniform solid consists of a cone of height \\(6\\) joined to a solid hemisphere of radius \\(3\\) at their common base of that radius. Find its signed centre along the axis from the joining plane, positive into the cone.</p>",
+        "title": "Worked example 1 — cylinder and hemisphere",
+        "question": "<p>A solid cylinder of radius \\(r\\) and length \\(4r\\) has a solid hemisphere of radius \\(r\\) attached at one end. Both have the same volume density. Measure \\(z\\) from the other plane face towards the hemisphere. The relative volumes after cancelling \\(\\pi r^3\\) are \\(4\\) and \\(\\frac{2}{3}\\); the centroid coordinates are \\(2r\\) and \\((4+\\frac{3}{8})r\\). Thus</p>",
         "solution": [
-          "<p>The volume weights after cancelling the common factor \\(\\pi\\) are \\(18\\) and \\(18\\).</p>",
-          "<p>The cone centre is \\(\\frac{3}{2}\\) from the base and the solid hemisphere centre is \\(- \\frac{9}{8}\\) on the signed axis.</p>",
-          "<p>The weighted mean is \\(\\frac{3}{16}\\). A positive answer is inside the cone side.</p>"
+          "<p>\\[\\bar z=\\frac{4(2)+\\frac23(4+\\frac38)}{4+\\frac23}r=\\frac{131}{56}r.\\]</p>",
+          "<p>The centre is inside the cylinder, above its own midpoint. If densities differ, multiply each relative volume by its own density factor before taking the mean.</p>"
         ]
       },
       {
-        "title": "Distinguish the solid and shell formulae",
-        "question": "<p>A solid hemisphere and a thin open hemispherical shell both have radius \\(3\\). Find the two distances of their centres from their circular planes.</p>",
+        "title": "Worked example 2 — frustum by subtraction",
+        "question": "<p>A uniform cone of height \\(6a\\), base radius \\(3a\\), has a similar cone of height \\(2a\\) removed at its apex. By similarity the removed radius is \\(a\\). Use the original vertex as \\(z=0\\).</p>",
         "solution": [
-          "<p>The solid fills the interior. Its centre lies \\(\\frac{3r}{8}\\) from the plane.</p>",
-          "<p>The thin shell has mass only on the curved surface. Its centre lies \\(\\frac r2\\) from the plane.</p>",
-          "<p>For the given radius the distances are \\(\\frac{9}{8}\\) for the solid and \\(\\frac{3}{2}\\) for the shell.</p>"
+          "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Signed volume / \\(\\pi a^3\\)</th><th scope=\"col\">\\(\\frac{z}{a}\\)</th><th scope=\"col\">First moment / \\(\\pi a^4\\)</th></tr></thead><tbody><tr><td>Full cone</td><td>18</td><td>\\(\\frac{9}{2}\\)</td><td>81</td></tr><tr><td>Removed cone</td><td>\\(-\\frac{2}{3}\\)</td><td>\\(\\frac{3}{2}\\)</td><td>-1</td></tr><tr><td>Remaining</td><td>\\(\\frac{52}{3}\\)</td><td></td><td>80</td></tr></tbody></table></div>",
+          "<p>The centroid is \\(\\frac{60a}{13}\\) from the original apex. From the smaller plane face at \\(z=2a\\) the distance is \\(\\frac{34a}{13}\\); from the large base it is \\(\\frac{18a}{13}\\). The question's reference face matters.</p>"
         ]
       },
       {
-        "title": "Use surface area weights for a uniform shell",
-        "question": "<p>A thin uniform hemispherical shell of radius \\(3\\) is sealed by a uniform thin circular lid of radius \\(3\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
+        "title": "Worked example 3 — conical cavity in a cylinder",
+        "question": "<p>A uniform cylinder of radius \\(2a\\) and height \\(5a\\) has a coaxial conical cavity with radius \\(a\\) and depth \\(3a\\) opening at its upper face. Take \\(z=0\\) at the lower face. The cavity's centroid is \\(5a-\\frac{3a}{4}=\\frac{17a}{4}\\). The signed volumes are \\(20\\pi a^3\\) and \\(-\\pi a^3\\). Therefore</p>",
         "solution": [
-          "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p>",
-          "<p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(\\frac{3}{2}\\) from the plane.</p>",
-          "<p>The centre of the assembly is \\(\\frac{3}{4}\\) from the lid.</p>"
-        ]
-      },
-      {
-        "title": "Use surface area weights for a uniform shell",
-        "question": "<p>A thin uniform hemispherical shell of radius \\(5\\) is sealed by a uniform thin circular lid of radius \\(5\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
-        "solution": [
-          "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p>",
-          "<p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(\\frac{5}{2}\\) from the plane.</p>",
-          "<p>The centre of the assembly is \\(\\frac{5}{4}\\) from the lid.</p>"
-        ]
-      },
-      {
-        "title": "Subtract a spherical cavity",
-        "question": "<p>A homogeneous sphere of radius \\(9\\) has a spherical cavity of radius \\(3\\) whose centre lies \\(3\\) units along the positive axis from the original centre. Find the signed centre shift.</p>",
-        "solution": [
-          "<p>The cavity lies wholly inside the original sphere. Relative masses are proportional to the cubes of the radii.</p>",
-          "<p>Take the negative weight at cavity coordinate \\(3\\), not at the original centre.</p>",
-          "<p>The signed location is \\(- \\frac{3}{26}\\). It is on the side opposite the cavity.</p>"
-        ]
-      },
-      {
-        "title": "Apply a solid's centre to a toppling threshold",
-        "question": "<p>A uniform cuboid of height \\(4\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
-        "solution": [
-          "<p>The centre is halfway up and halfway along the face in this cross-section.</p>",
-          "<p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p>",
-          "<p>The required tangent is \\(\\frac{3}{4}\\).</p>"
-        ]
-      },
-      {
-        "title": "Apply a solid's centre to a toppling threshold",
-        "question": "<p>A uniform cuboid of height \\(6\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
-        "solution": [
-          "<p>The centre is halfway up and halfway along the face in this cross-section.</p>",
-          "<p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p>",
-          "<p>The required tangent is \\(\\frac{1}{2}\\).</p>"
+          "<p>\\[\\bar z=\\frac{20(\\frac{5}{2})-\\frac{17}{4}}{19}a=\\frac{183}{76}a.\\]</p>",
+          "<p>It moves downwards relative to the solid cylinder midpoint, as expected.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "revision": {
+      "body": "<h2>Fix the reference face before taking moments</h2><p>\\[\\bar z=\\frac{\\sum\\rho_iV_i z_i}{\\sum\\rho_iV_i}.\\] A solid hemisphere uses \\(\\frac{3r}{8}\\) from its flat face; the curved shell uses \\(\\frac{r}{2}\\). A cone or pyramid uses \\(\\frac{h}{4}\\) from its base, or \\(\\frac{3h}{4}\\) from its vertex. Different density types cannot be cancelled together. A cylinder of length \\(4r\\) plus equal-density hemisphere has mass proxies \\(4,\\frac{2}{3}\\) and centres \\(2r,\\frac{35r}{8}\\). Hence \\(\\bar z=\\frac{131r}{56}\\). For frustums, subtract similar cones using one original vertex.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/05-solids.svg\" width=\"560\" height=\"221\" alt=\"Axial reference points and a frustum as a difference of similar cones.\"><figcaption>Axial reference points and a frustum as a difference of similar cones.</figcaption></figure>",
+      "checks": "<p>A radius-\\(2a\\), height-\\(5a\\) cylinder with a radius-\\(a\\), depth-\\(3a\\) top conical cavity has signed proxies \\(20,-1\\) and centres \\(\\frac{5a}{2},\\frac{17a}{4}\\), giving \\(\\frac{183a}{76}\\).</p>",
+      "examTip": "<p>Sketch the axial section, label each centroid coordinate and retain exact factors of \\(\\pi\\) and symbolic dimensions until the end.</p>"
+    },
+    "previousChecks": [
+      {
+        "kind": "check",
+        "id": "solids-combine-axial-solids-check",
+        "title": "Combine a cone and a solid hemisphere",
+        "prompt": "<p>A uniform solid consists of a cone of height \\(8\\) joined to a solid hemisphere of radius \\(4\\) at their common base of that radius. Find its signed centre along the axis from the joining plane, positive into the cone.</p>",
+        "fields": [
+          {
+            "key": "centre",
+            "label": "Signed axial coordinate",
+            "type": "number",
+            "expected": "1/4"
+          }
+        ],
+        "hint": "<p>Use volume weights for equal-density solids, and measure both centres from the join.</p>",
+        "solution": "<p>The volume weights after cancelling the common factor \\(\\pi\\) are \\(\\frac{128}{3}\\) and \\(\\frac{128}{3}\\).</p><p>The cone centre is \\(2\\) from the base and the solid hemisphere centre is \\(- \\frac{3}{2}\\) on the signed axis.</p><p>The weighted mean is \\(\\frac{1}{4}\\). A positive answer is inside the cone side.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-distinguish-solid-and-shell-check",
+        "title": "Distinguish the solid and shell formulae",
+        "prompt": "<p>A solid hemisphere and a thin open hemispherical shell both have radius \\(4\\). Find the two distances of their centres from their circular planes.</p>",
+        "fields": [
+          {
+            "key": "solid",
+            "label": "Solid centre distance",
+            "type": "number",
+            "expected": "3/2"
+          },
+          {
+            "key": "shell",
+            "label": "Shell centre distance",
+            "type": "number",
+            "expected": "2"
+          }
+        ],
+        "hint": "<p>Identify how the material fills the body before choosing a formula.</p>",
+        "solution": "<p>The solid fills the interior. Its centre lies \\(\\frac{3r}{8}\\) from the plane.</p><p>The thin shell has mass only on the curved surface. Its centre lies \\(\\frac r2\\) from the plane.</p><p>For the given radius the distances are \\(\\frac{3}{2}\\) for the solid and \\(2\\) for the shell.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-use-mass-per-area-check",
+        "title": "Use surface area weights for a uniform shell",
+        "prompt": "<p>A thin uniform hemispherical shell of radius \\(4\\) is sealed by a uniform thin circular lid of radius \\(4\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
+        "fields": [
+          {
+            "key": "centre",
+            "label": "Axial coordinate",
+            "type": "number",
+            "expected": "1"
+          }
+        ],
+        "hint": "<p>Use the shell formula and account for the lid’s areal density.</p>",
+        "solution": "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p><p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(2\\) from the plane.</p><p>The centre of the assembly is \\(1\\) from the lid.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-use-mass-per-area-follow-up",
+        "title": "Use surface area weights for a uniform shell",
+        "prompt": "<p>A thin uniform hemispherical shell of radius \\(6\\) is sealed by a uniform thin circular lid of radius \\(6\\) and twice the shell’s mass per unit area. Find the centre measured perpendicular to the lid, towards the shell.</p>",
+        "fields": [
+          {
+            "key": "centre",
+            "label": "Axial coordinate",
+            "type": "number",
+            "expected": "3/2"
+          }
+        ],
+        "hint": "<p>Use the shell formula and account for the lid’s areal density.</p>",
+        "solution": "<p>The hemispherical surface area is \\(2\\pi r^2\\). The lid area is \\(\\pi r^2\\) but its mass per area is twice as large, so the two pieces have equal mass.</p><p>The lid's axial coordinate is zero. The thin hemisphere centre is \\(3\\) from the plane.</p><p>The centre of the assembly is \\(\\frac{3}{2}\\) from the lid.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-subtract-a-cavity-check",
+        "title": "Subtract a spherical cavity",
+        "prompt": "<p>A homogeneous sphere of radius \\(12\\) has a spherical cavity of radius \\(4\\) whose centre lies \\(4\\) units along the positive axis from the original centre. Find the signed centre shift.</p>",
+        "fields": [
+          {
+            "key": "centre",
+            "label": "Signed centre shift",
+            "type": "number",
+            "expected": "-2/13"
+          }
+        ],
+        "hint": "<p>Remove the displaced cavity’s first moment as well as its mass.</p>",
+        "solution": "<p>The cavity lies wholly inside the original sphere. Relative masses are proportional to the cubes of the radii.</p><p>Take the negative weight at cavity coordinate \\(4\\), not at the original centre.</p><p>The signed location is \\(- \\frac{2}{13}\\). It is on the side opposite the cavity.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-solid-toppling-geometry-check",
+        "title": "Apply a solid's centre to a toppling threshold",
+        "prompt": "<p>A uniform cuboid of height \\(5\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
+        "fields": [
+          {
+            "key": "tan",
+            "label": "Tangent of toppling inclination",
+            "type": "number",
+            "expected": "3/5"
+          }
+        ],
+        "hint": "<p>Use dimensions in the vertical cross-section that contains the steepest line of the surface.</p>",
+        "solution": "<p>The centre is halfway up and halfway along the face in this cross-section.</p><p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p><p>The required tangent is \\(\\frac{3}{5}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "solids-solid-toppling-geometry-follow-up",
+        "title": "Apply a solid's centre to a toppling threshold",
+        "prompt": "<p>A uniform cuboid of height \\(7\\) and length \\(3\\) in the slope direction stands flat on a tilted surface. It does not slip. Find the tangent of the inclination at the point of toppling about its lower edge.</p>",
+        "fields": [
+          {
+            "key": "tan",
+            "label": "Tangent of toppling inclination",
+            "type": "number",
+            "expected": "3/7"
+          }
+        ],
+        "hint": "<p>Use dimensions in the vertical cross-section that contains the steepest line of the surface.</p>",
+        "solution": "<p>The centre is halfway up and halfway along the face in this cross-section.</p><p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p><p>The required tangent is \\(\\frac{3}{7}\\).</p>"
+      },
       {
         "kind": "check",
         "id": "solids-combine-axial-solids-extra",
@@ -1322,35 +1349,6 @@
         ],
         "hint": "<p>Use dimensions in the vertical cross-section that contains the steepest line of the surface.</p>",
         "solution": "<p>The centre is halfway up and halfway along the face in this cross-section.</p><p>At impending toppling the vertical line through the centre just reaches the lower edge. The tangent is base half-length divided by centre height.</p><p>The required tangent is \\(\\frac{3}{8}\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Joining plane",
-        "definition": "<p>The common face used as a coordinate reference for joined pieces.</p>"
-      },
-      {
-        "term": "Shell",
-        "definition": "<p>Here a surface of negligible thickness carrying mass.</p>"
-      },
-      {
-        "term": "Cavity",
-        "definition": "<p>A region removed from a full solid.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Solid pieces</th><td>Use volume and density to obtain mass.</td></tr><tr><th scope=\"row\">Thin pieces</th><td>Use surface area and mass per unit area.</td></tr><tr><th scope=\"row\">Cavity</th><td>Subtract weight and first moment.</td></tr><tr><th scope=\"row\">Tip</th><td>Use the cross-section normal to the relevant tipping edge.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>For radius \\(8\\), compare the centroid distances of a solid hemisphere and a thin open shell.</p><p><strong>Check</strong> The distances are \\(3\\) and \\(4\\), respectively.</p>",
-      "checks": "<ul><li>An opposite side of the joining plane requires the opposite sign.</li><li>The drawing alone may not distinguish the two. Read the description.</li></ul>",
-      "examTip": "<p>Write all centroid coordinates on a single signed axis before calculating a weighted mean.</p>"
-    },
-    "related": [
-      {
-        "title": "Plane laminas, suspension and toppling",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_laminas"
-      },
-      {
-        "title": "Contact forces, friction and linked constraints",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_equilibrium_contacts"
       }
     ]
   },

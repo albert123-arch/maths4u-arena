@@ -123,6 +123,13 @@ def verify_teaching(chapter,n):
   assert S.Rational(12*3+6*2,18)==S.Rational(8,3) and S.Rational(12*1+6*S.Rational(8,3),18)==S.Rational(14,9)
   assert S.Rational(-3,25-1)==-S.Rational(1,8)
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=6)
+ if (chapter,n)==('equilibrium',5):
+  assert (4*2+S.Rational(2,3)*S.Rational(35,8))/(4+S.Rational(2,3))==S.Rational(131,56)
+  assert S.Rational(18*S.Rational(9,2)-S.Rational(2,3)*S.Rational(3,2),18-S.Rational(2,3))==S.Rational(60,13)
+  assert S.Rational(60,13)-2==S.Rational(34,13) and 6-S.Rational(60,13)==S.Rational(18,13)
+  assert (20*S.Rational(5,2)-S.Rational(17,4))/19==S.Rational(183,76)
+  assert (S.Rational(4,3)-S.Rational(2,3)*S.Rational(3,8))/2==S.Rational(13,24) and S.Rational(9*8,3)==24
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -267,3 +274,8 @@ TEACHING['equilibrium',4]=dict(stop=[choice('decision','Can G lie in a hole in t
 $$\bar x=\frac{\sum\sigma_i A_i x_i}{\sum\sigma_i A_i},\quad\bar y=\frac{\sum\sigma_i A_i y_i}{\sum\sigma_i A_i}.$$
 For a sector of full angle $2\alpha$, $OG=2r\sin\alpha/(3\alpha)$ and $A=r^2\alpha$. A semicircular lamina uses $4r/(3\pi)$; a quarter disk has both coordinates $4r/(3\pi)$.
 A hole has negative area and its original signed coordinates. A triangle centroid is the mean of its vertices. Check the hole is contained and total remaining mass is positive.''',revision_check='Remove a side-2 square centred at $(8,6)$ from a $10\times8$ rectangle. Signed moments give $G=(92/19,74/19)$ cm.',yt_solutions=[r'Take the rectangle $6\times2$ with area 12 and centre $(3,1)$. The upper triangle has area 6 and vertices $(0,2),(6,2),(0,4)$, hence centre $(2,8/3)$. Weighted means give $(8/3,14/9)$ cm.',r'Cancel $\pi a^2$ from the full disk and removed disk: mass proxies are 25 and $-1$, with centres $(0,0)$ and $(3a,0)$. Thus $\bar x=-3a/24=-a/8$ and $\bar y=0$. The hole is contained because $3a+a<5a$ for $a>0$.'])
+
+TEACHING['equilibrium',5]=dict(stop=[choice('decision','Which equal-radius hemisphere has G farther from its plane face?','The curved shell: r/2 exceeds 3r/8.','The solid: its greater mass puts G farther away.')],yt=[[symbolic_field('centre','Signed centre from the joint into the cone','13*r/24',['r'])],[symbolic_field('volume','Pyramid volume','24*a^3',['a']),symbolic_field('height','Centre height above its base','2*a',['a'])]],glossary=[('Volume density','Mass per unit volume, used for a solid component.'),('Curved shell','A thin surface; its mass follows surface area, not enclosed volume.'),('Axial coordinate','A signed distance from one stated reference along the common axis.'),('Frustum','The body left after removing a similar smaller cone or pyramid.'),('Cavity','Removed original material, represented by negative mass and moment.')],explorer='solid',prerequisite='Use volume formulae, similar triangles and signed weighted means. All lengths and densities are positive; MF19 centroid formulae may be quoted without integration proofs.',revision=r'''## Fix the reference face before taking moments
+$$\bar z=\frac{\sum\rho_iV_i z_i}{\sum\rho_iV_i}.$$
+A solid hemisphere uses $3r/8$ from its flat face; the curved shell uses $r/2$. A cone or pyramid uses $h/4$ from its base, or $3h/4$ from its vertex. Different density types cannot be cancelled together.
+A cylinder of length $4r$ plus equal-density hemisphere has mass proxies $4,2/3$ and centres $2r,35r/8$. Hence $\bar z=131r/56$. For frustums, subtract similar cones using one original vertex.''',revision_check='A radius-$2a$, height-$5a$ cylinder with a radius-$a$, depth-$3a$ top conical cavity has signed proxies $20,-1$ and centres $5a/2,17a/4$, giving $183a/76$.',yt_solutions=[r'Use the joint as zero, positive into the cone. Divide volumes by $\pi r^3$: cone mass proxy $4/3$ at $r$ and hemisphere proxy $2/3$ at $-3r/8$. Thus $\bar z=((4/3)r-(2/3)(3r/8))/2=13r/24$.',r'The square base area is $9a^2$, so $V=9a^2(8a)/3=24a^3$. MF19 gives centre height $h/4=2a$ above the base.'])

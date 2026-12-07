@@ -148,43 +148,35 @@
     {
       "key": "solids",
       "id": "fm_equilibrium_solids",
-      "title": "Composite solids, cavities and shells",
-      "summary": "Use volumes or surface areas consistently, and measure every centre from one reference.",
-      "objective": "Calculate centres of three-dimensional bodies and apply the correct suspension or toppling geometry.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_laminas\">signed first moments and toppling</a>. Review volumes, surface areas and similarity. Standard cone and hemisphere centre formulas may be used when stated; deriving them by integration is not required here.</p>",
-      "ideas": "<h3>Use the right physical measure</h3><p>For uniform solids of the same density, masses are proportional to volumes. For thin uniform shells of the same surface density, masses are proportional to material surface areas. An axial drawing shows geometry; its areas are not the masses of the three-dimensional components. Different densities must remain as factors.</p><h3>Standard centres and a common axial coordinate</h3><p>For a uniform cylinder the centre is halfway along its height. A solid cone of height h has its centre h/4 from the base, or 3h/4 from the vertex. A solid hemisphere of radius R has its centre 3R/8 from its plane face; a thin hemispherical shell has its centre R/2 from that face. These refer to different physical objects.</p>\\[\\begin{gathered}\\bar z=\\frac{\\sum m_i z_i}{\\sum m_i}\\end{gathered}\\]<p>Convert every quoted distance to the same origin and direction before combining it. A cone added above a cylinder has its centre above their joining plane, not above the cylinder's lower base by h/4 alone.</p><h3>Cavities and frusta</h3><p>A cavity subtracts mass and its own first moment. A blind bore has the centre of the removed cylinder at half its depth from the opening. A frustum can be treated as a larger cone minus a smaller similar cone. Use the cube of the linear scale factor for the solid-cone mass ratio.</p><h3>Count the shell surfaces actually present</h3><p>List lateral surfaces and each included end face separately. A circular joining face contributes mass only if the question retains it. A hemisphere's curved shell area is not its solid volume. The shell examples below state whether a hidden joining face exists.</p><h3>Equilibrium requires the right geometric projection</h3><p>For an axisymmetric body with centre height d above a circular base of radius R on a rough incline, downhill toppling occurs at \\(d\\tan\\alpha=R\\). Friction must also prevent sliding. When hanging from a rim point, use the centre's signed distance from the plane containing that rim. A curved contact can require a vertical through the contact point instead; the circular-base rule is not universal.</p>",
-      "method": "<ol><li>List real material components and removed regions with their density factors.</li><li>Choose one reference plane and write every component centre in that coordinate.</li><li>Use volume for solids and material area for shells.</li><li>Apply signed first moments and verify the remaining mass is positive.</li><li>Use the actual suspension point or support geometry and retain every admissible parameter root.</li></ol>",
+      "title": "Centres of mass of composite solids",
+      "summary": "Distinguish solid and shell formulae, use volumes and density ratios, find axial centroids of joined bodies, cavities and frustums.",
+      "objective": "Distinguish solid and shell formulae, use volumes and density ratios, find axial centroids of joined bodies, cavities and frustums.",
+      "before": "<p>Use volume formulae, similar triangles and signed weighted means. All lengths and densities are positive; MF19 centroid formulae may be quoted without integration proofs.</p>",
+      "ideas": "<p>For a uniform solid of volume \\(V\\), mass is \\(\\rho V\\). For a thin uniform shell, mass is surface area times surface density (not enclosed volume). If a composite solid has a common axis of symmetry, only the coordinate along that axis is needed. Always choose one origin and signed direction before locating any component centre.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Body</th><th scope=\"col\">Size / mass proxy at common density</th><th scope=\"col\">Centre of mass</th></tr></thead><tbody><tr><td>Solid cylinder</td><td>\\(\\pi r^2h\\)</td><td>midpoint of axis</td></tr><tr><td>Solid sphere</td><td>\\(\\frac{4\\pi r^3}{3}\\)</td><td>sphere centre</td></tr><tr><td>Solid hemisphere</td><td>\\(\\frac{2\\pi r^3}{3}\\)</td><td>\\(\\frac{3r}{8}\\) from flat face</td></tr><tr><td>Curved hemispherical shell (no disk)</td><td>\\(2\\pi r^2\\)</td><td>\\(\\frac{r}{2}\\) from sphere centre</td></tr><tr><td>Solid cone</td><td>\\(\\frac{\\pi r^2h}{3}\\)</td><td>\\(\\frac{3h}{4}\\) from vertex, \\(\\frac{h}{4}\\) from base</td></tr><tr><td>Solid pyramid</td><td>\\(\\frac{A_{\\rm base}h}{3}\\)</td><td>\\(\\frac{3h}{4}\\) from vertex towards base centroid</td></tr></tbody></table></div><p>The standard hemisphere, shell, cone and pyramid centroid results are supplied in MF19; proofs are not required. For a solid pyramid, the centroid lies on the segment joining the apex and base centroid; a perpendicular height of \\(\\frac{h}{4}\\) above the base follows. The table assumes the usual uniform bodies. Different density types cannot be cancelled against one another; use actual component masses when mixing a shell and a solid.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/05-solids.svg\" width=\"560\" height=\"221\" alt=\"Axial reference points and a frustum as a difference of similar cones.\"><figcaption>Axial reference points and a frustum as a difference of similar cones.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
-        "An axial cross-sectional area does not weight the masses of solid components.",
-        "A cone centre quoted from the vertex differs from the one quoted from its base.",
-        "A blind bore is not a hole through the full height.",
-        "A closed cylinder has end faces; an open joining rim does not create a new face.",
-        "A real algebraic root must still satisfy cavity-fit and geometric conditions."
+        "Do not measure the centroid of a cone from the wrong face. When removing a hole, use the density of the original material removed, not that of a separate joined component.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
       ],
       "examples": [
         {
-          "title": "1 · A cone above a cylinder",
-          "question": "<p>A solid cylinder of radius 2 cm and height 6 cm carries a coaxial solid cone of the same radius and height 3 cm. Both have the same density. Use the cone centre at one quarter of its height above its base. Find the combined centre height and the toppling inclination on a sufficiently rough plane.</p>",
-          "solution": "\\[\\begin{gathered}V_{\\rm cyl}=24\\pi,\\quad z_{\\rm cyl}=3\\\\V_{\\rm cone}=4\\pi,\\quad z_{\\rm cone}=6+\\frac34=\\frac{27}4\\\\\\bar z=\\frac{24(3)+4(27/4)}{28}=\\frac{99}{28}\\\\\\tan\\alpha_T=\\frac2{\\bar z}=\\frac{56}{99}\\end{gathered}\\]<p>The common density and π cancel. The cone centre must include the height of the cylinder underneath it.</p>",
-          "verification": "MEQU-E-S1"
+          "title": "Worked example 1 — cylinder and hemisphere",
+          "question": "<p>A solid cylinder of radius \\(r\\) and length \\(4r\\) has a solid hemisphere of radius \\(r\\) attached at one end. Both have the same volume density. Measure \\(z\\) from the other plane face towards the hemisphere. The relative volumes after cancelling \\(\\pi r^3\\) are \\(4\\) and \\(\\frac{2}{3}\\); the centroid coordinates are \\(2r\\) and \\((4+\\frac{3}{8})r\\). Thus</p>",
+          "solution": "<p>\\[\\bar z=\\frac{4(2)+\\frac23(4+\\frac38)}{4+\\frac23}r=\\frac{131}{56}r.\\]</p><p>The centre is inside the cylinder, above its own midpoint. If densities differ, multiply each relative volume by its own density factor before taking the mean.</p>",
+          "verification": "fm-equilibrium-v1-l05-example-1"
         },
         {
-          "title": "2 · A blind bore measured from the top",
-          "question": "<p>A cylinder of radius 3 cm and height 8 cm has a coaxial blind cylindrical bore of radius 1 cm and depth 4 cm, opening at the top. Find the remaining centre height above the base and its distance below the top.</p>",
-          "solution": "\\[\\begin{gathered}V_0=72\\pi,\\quad z_0=4\\\\V_h=4\\pi,\\quad z_h=8-\\frac42=6\\\\\\bar z=\\frac{72(4)-4(6)}{68}=\\frac{66}{17}\\\\d=8-\\bar z=\\frac{70}{17}\\end{gathered}\\]<p>The removed material is above the original centre, so the remaining centre moves down. Its distance below the top consequently increases.</p>",
-          "verification": "MEQU-E-S2"
+          "title": "Worked example 2 — frustum by subtraction",
+          "question": "<p>A uniform cone of height \\(6a\\), base radius \\(3a\\), has a similar cone of height \\(2a\\) removed at its apex. By similarity the removed radius is \\(a\\). Use the original vertex as \\(z=0\\).</p>",
+          "solution": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Signed volume / \\(\\pi a^3\\)</th><th scope=\"col\">\\(\\frac{z}{a}\\)</th><th scope=\"col\">First moment / \\(\\pi a^4\\)</th></tr></thead><tbody><tr><td>Full cone</td><td>18</td><td>\\(\\frac{9}{2}\\)</td><td>81</td></tr><tr><td>Removed cone</td><td>\\(-\\frac{2}{3}\\)</td><td>\\(\\frac{3}{2}\\)</td><td>-1</td></tr><tr><td>Remaining</td><td>\\(\\frac{52}{3}\\)</td><td></td><td>80</td></tr></tbody></table></div><p>The centroid is \\(\\frac{60a}{13}\\) from the original apex. From the smaller plane face at \\(z=2a\\) the distance is \\(\\frac{34a}{13}\\); from the large base it is \\(\\frac{18a}{13}\\). The question's reference face matters.</p>",
+          "verification": "fm-equilibrium-v1-l05-example-2"
         },
         {
-          "title": "3 · A frustum from two similar cones",
-          "question": "<p>A uniform solid frustum has lower radius \\(3r\\), upper radius r and height h. Find its centre height from the lower face. If \\(h=\\frac{13r}3\\) and it hangs from a lower rim point, find the tangent of the angle between a base diameter through that point and the downward vertical.</p>",
-          "solution": "\\[\\begin{gathered}H_{\\rm large}=\\frac32h,\\qquad H_{\\rm small}=\\frac12h\\\\m_{\\rm large}:m_{\\rm small}=27:1\\\\z_{\\rm large}=\\frac38h,\\qquad z_{\\rm small}=h+\\frac18h\\\\\\bar z=\\frac{27(3h/8)-9h/8}{26}=\\frac9{26}h\\\\\\tan\\phi=\\frac{\\bar z}{3r}=\\frac12\\end{gathered}\\]<p>The subtracted cone centre is measured from the lower face too. In the suspension calculation the horizontal offset is a radius, not a diameter.</p>",
-          "verification": "MEQU-E-S3"
-        },
-        {
-          "title": "4 · An open joining rim is not an extra disc",
-          "question": "<p>A thin cylindrical shell of radius a and height h has a lower circular face but no top face. A thin hemispherical cap of radius a joins its top rim; there is no internal circular face. All surfaces have the same mass per unit area. Use the cap centre a/2 above its plane face. Find the combined centre and the h-range for equilibrium on a rough incline with \\(\\tan\\alpha=\\frac12\\), assuming sliding is prevented.</p>",
-          "solution": "\\[\\begin{gathered}A_{\\rm side}=2\\pi ah,\\quad A_{\\rm bottom}=\\pi a^2\\\\A_{\\rm cap}=2\\pi a^2\\\\\\bar z=\\frac{ah^2+2a^2h+a^3}{2ah+3a^2}\\\\\\bar z=\\frac{(h+a)^2}{2h+3a}\\\\\\frac12\\bar z\\le a\\quad\\Longleftrightarrow\\quad h^2-2ah-5a^2\\le0\\\\0\\lt h\\le(1+\\sqrt6)a\\end{gathered}\\]<p>The top rim has no circular disc, so adding one would change both total mass and first moment. The upper endpoint is included because limiting toppling is allowed.</p>",
-          "verification": "MEQU-E-S4"
+          "title": "Worked example 3 — conical cavity in a cylinder",
+          "question": "<p>A uniform cylinder of radius \\(2a\\) and height \\(5a\\) has a coaxial conical cavity with radius \\(a\\) and depth \\(3a\\) opening at its upper face. Take \\(z=0\\) at the lower face. The cavity's centroid is \\(5a-\\frac{3a}{4}=\\frac{17a}{4}\\). The signed volumes are \\(20\\pi a^3\\) and \\(-\\pi a^3\\). Therefore</p>",
+          "solution": "<p>\\[\\bar z=\\frac{20(\\frac{5}{2})-\\frac{17}{4}}{19}a=\\frac{183}{76}a.\\]</p><p>It moves downwards relative to the solid cylinder midpoint, as expected.</p>",
+          "verification": "fm-equilibrium-v1-l05-example-3"
         }
       ]
     },
@@ -5266,6 +5258,1401 @@
         }
       ],
       "verification": "eqb9231-mc-036"
+    },
+    {
+      "id": "eqb9231-mc-037",
+      "family_uid": "fm-equilibrium-l5-mc-conceptual-reasoning",
+      "lesson": "solids",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Where is the centre of a uniform solid cone measured from its base?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>One quarter of its height</p>",
+      "solution_html": "<p>MF19 gives 3h/4 from the apex, hence h/4 from the base.</p><p>One quarter of its height</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "One quarter of its height",
+            "1": "Three quarters of its height",
+            "2": "Three eighths of its height",
+            "3": "Half its height"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: One quarter of its height</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-037"
+    },
+    {
+      "id": "eqb9231-mc-038",
+      "family_uid": "fm-equilibrium-l5-mc-conceptual-reasoning",
+      "lesson": "solids",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Which is the correct mass proxy for a thin curved hemispherical shell?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Curved surface area × surface density</p>",
+      "solution_html": "<p>A shell has area mass density, not a filled volume.</p><p>Curved surface area × surface density</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "Curved surface area × surface density",
+            "1": "Diameter × volume density",
+            "2": "Enclosed hemisphere volume × surface density",
+            "3": "Solid hemisphere volume only"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Curved surface area × surface density</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-038"
+    },
+    {
+      "id": "eqb9231-mc-039",
+      "family_uid": "fm-equilibrium-l5-mc-conceptual-reasoning",
+      "lesson": "solids",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>A small similar cone is removed at the apex to form a frustum. What reference simplifies the calculation?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>The original apex for both cone centroids</p>",
+      "solution_html": "<p>Use one reference, then subtract distances to report from the requested face.</p><p>The original apex for both cone centroids</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "The centre of the smaller cone only",
+            "1": "No reference is necessary",
+            "2": "The original apex for both cone centroids",
+            "3": "A different origin for each cone"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The original apex for both cone centroids</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-039"
+    },
+    {
+      "id": "eqb9231-written-023",
+      "family_uid": "eqb9231-written-023",
+      "lesson": "solids",
+      "title": "Cylinder hemisphere density",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cylinder of radius r and length \\(4r\\) is joined coaxially to a solid hemisphere of radius r at one plane face. The hemisphere has 1 times the cylinder density. Measure z from the free cylinder face towards the hemisphere; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the mass ratio hemisphere : cylinder, expressed as a single fraction.</p> <span>[2]</span></li><li><p>Find the centre of mass measured from the free cylinder face.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-023.svg\" width=\"364\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{1}{6}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{131 r}{56}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Volume proxies are 4 and \\(\\frac{2}{3}\\); the latter is multiplied by 1. Therefore \\(\\frac{1}{6}\\).</p><p>\\(\\frac{1}{6}\\)</p><h3>Part (b)</h3><p>Centroid coordinates \\(2 r\\) and \\(\\frac{35 r}{8}\\). Mass proxies 4 and \\(\\frac{2}{3}\\). Take their weighted mean. Therefore \\(\\frac{131 r}{56}\\).</p><p>\\(\\frac{131 r}{56}\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use volume density.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{6}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Both centroid coordinates correct.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use one axial origin and the hemisphere formula.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{131 r}{56}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-023"
+    },
+    {
+      "id": "eqb9231-written-024",
+      "family_uid": "eqb9231-written-024",
+      "lesson": "solids",
+      "title": "Cone frustum",
+      "collection": "exam",
+      "prompt_html": "<p>A solid uniform cone of height \\(9a\\) and base radius \\(3a\\) has a similar cone of height \\(4a\\) removed at its apex by a plane parallel to the base. The remaining frustum is uniform; a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the radius of its smaller plane face.</p> <span>[2]</span></li><li><p>Find its volume.</p> <span>[2]</span></li><li><p>Find the distance of G from its larger plane face.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-024.svg\" width=\"291\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{4 a}{3}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{665 \\pi a^{3}}{27}\\)</p><p><strong>(c)</strong></p><p>\\(\\frac{1005 a}{532}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>By similarity, \\(\\frac{r_s}{3a}=\\frac{4}{9}\\). Therefore \\(\\frac{4 a}{3}\\).</p><p>\\(\\frac{4 a}{3}\\)</p><h3>Part (b)</h3><p>Full and removed volumes are \\(27 \\pi a^{3}\\) and \\(\\frac{64 \\pi a^{3}}{27}\\). Subtract. Therefore \\(\\frac{665 \\pi a^{3}}{27}\\).</p><p>\\(\\frac{665 \\pi a^{3}}{27}\\)</p><h3>Part (c)</h3><p>Use the original apex as zero; signed volume proxies \\(27\\) and \\(- \\frac{64}{27}\\) and centroid coordinates \\(\\frac{27 a}{4}\\), \\(3 a\\). Then subtract the weighted coordinate from \\(9a\\). Therefore \\(\\frac{1005 a}{532}\\).</p><p>\\(\\frac{1005 a}{532}\\)</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use similar triangles.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{4 a}{3}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the cone volume formula twice.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{665 \\pi a^{3}}{27}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centroid coordinates relative to a shared origin.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use signed moments, then change reference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1005 a}{532}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-024"
+    },
+    {
+      "id": "eqb9231-written-025",
+      "family_uid": "eqb9231-written-025",
+      "lesson": "solids",
+      "title": "Conical cavity",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform solid cylinder of radius \\(2a\\) and length \\(5a\\) has a coaxial conical cavity of depth \\(4a\\) and opening radius \\(2a\\) removed from one end. Take positive z from the opposite end towards the cavity opening. a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the remaining volume.</p> <span>[2]</span></li><li><p>Find G measured from the opposite (unopened) face.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-025.svg\" width=\"253\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{44 \\pi a^{3}}{3}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{43 a}{22}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Subtract cone volume \\(\\frac{16 \\pi a^{3}}{3}\\) from cylinder volume \\(20 \\pi a^{3}\\). Therefore \\(\\frac{44 \\pi a^{3}}{3}\\).</p><p>\\(\\frac{44 \\pi a^{3}}{3}\\)</p><h3>Part (b)</h3><p>Cylinder centre \\(\\frac{5 a}{2}\\); cavity centre \\(4 a\\) (one-quarter depth from the opening). Signed volume proxies 20, \\(- \\frac{16}{3}\\). Take their weighted mean. Therefore \\(\\frac{43 a}{22}\\).</p><p>\\(\\frac{43 a}{22}\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use signed volumes.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{44 \\pi a^{3}}{3}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct cone centroid from the opening.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a negative mass for the cavity.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{43 a}{22}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-025"
+    },
+    {
+      "id": "eqb9231-written-026",
+      "family_uid": "eqb9231-written-026",
+      "lesson": "solids",
+      "title": "Hemispherical cavity",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform solid cylinder has radius \\(3a\\) and height \\(7a\\). A hemispherical cavity of radius \\(2a\\) is removed coaxially from its top plane face, with the cavity extending down into the cylinder. Measure heights from the bottom face; a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the volume removed.</p> <span>[2]</span></li><li><p>Find the height of the remaining centre of mass.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-026.svg\" width=\"253\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{16 \\pi a^{3}}{3}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{1123 a}{346}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(V_h=\\frac{2\\pi(2a)^3}{3}\\). Therefore \\(\\frac{16 \\pi a^{3}}{3}\\).</p><p>\\(\\frac{16 \\pi a^{3}}{3}\\)</p><h3>Part (b)</h3><p>Signed volumes in units \\(\\pi a^3\\): 63, \\(- \\frac{16}{3}\\). The centroids are at \\(\\frac{7 a}{2}\\) and \\(\\frac{25 a}{4}\\). Divide the signed first moment by remaining mass. Therefore \\(\\frac{1123 a}{346}\\).</p><p>\\(\\frac{1123 a}{346}\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a solid hemisphere volume.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{16 \\pi a^{3}}{3}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centroid coordinate of the cavity.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Measure the hemisphere centroid downwards from the top face.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1123 a}{346}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-026"
+    },
+    {
+      "id": "eqb9231-written-027",
+      "family_uid": "eqb9231-written-027",
+      "lesson": "solids",
+      "title": "Cone hemisphere join",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cone of base radius r and height \\(2r\\) is joined to a solid hemisphere of radius r at their common plane face. Cone density is 4 times hemisphere density. Take z=0 at the join, positive into the cone; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the mass of the cone divided by the mass of the hemisphere.</p> <span>[2]</span></li><li><p>Find the signed axial coordinate of G.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-027.svg\" width=\"259\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(4\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{13 r}{40}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Cancel \\(\\rho\\pi r^3\\): mass proxies \\(\\frac{8}{3}\\), \\(\\frac{2}{3}\\). Therefore \\(4\\).</p><p>\\(4\\)</p><h3>Part (b)</h3><p>Centroid coordinates \\(\\frac{r}{2}\\) into the cone and \\(- \\frac{3 r}{8}\\) into the hemisphere. Take the weighted mean with mass proxies \\(\\frac{8}{3}\\), \\(\\frac{2}{3}\\). Therefore \\(\\frac{13 r}{40}\\).</p><p>\\(\\frac{13 r}{40}\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use volume and density ratio.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(4\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Both correct component coordinates with signs.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use signed coordinates relative to the join.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{13 r}{40}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-027"
+    },
+    {
+      "id": "eqb9231-written-028",
+      "family_uid": "eqb9231-written-028",
+      "lesson": "solids",
+      "title": "Shell disk",
+      "collection": "exam",
+      "prompt_html": "<p>A thin uniform curved hemispherical shell of radius \\(3 a\\) (no plane face initially) is closed by a thin circular disk of the same radius. The disk has 1 times the mass per unit area of the curved shell. Take positive z into the hemisphere; a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the mass ratio disk : curved shell as a single fraction.</p> <span>[2]</span></li><li><p>Find the distance of G from the plane face.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-028.svg\" width=\"219\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{1}{2}\\)</p><p><strong>(b)</strong></p><p>\\(a\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>The curved area is \\(2\\pi r^2\\) and the disk area is \\(\\pi r^2\\), multiplied by density ratio 1. Therefore \\(\\frac{1}{2}\\).</p><p>\\(\\frac{1}{2}\\)</p><h3>Part (b)</h3><p>The shell centre is at \\(\\frac{3 a}{2}\\) by MF19, disk at zero; relative masses 2 and 1. Therefore \\(a\\).</p><p>\\(a\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use surface areas, not enclosed volumes.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{2}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use shell distance r/2, not solid hemisphere 3r/8.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the shell centroid and mass-weighted average.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(a\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-028"
+    },
+    {
+      "id": "eqb9231-written-029",
+      "family_uid": "eqb9231-written-029",
+      "lesson": "solids",
+      "title": "Pyramid",
+      "collection": "exam",
+      "prompt_html": "<p>A solid uniform right pyramid has square base of side \\(2a\\) and perpendicular height \\(12a\\). a&gt;0.</p><ol class=\"exam-parts\"><li><p>Find its volume.</p> <span>[2]</span></li><li><p>Find the centre height above the base.</p> <span>[2]</span></li><li><p>Find its perpendicular distance from the vertical symmetry axis.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-029.svg\" width=\"468\" height=\"142\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(16 a^{3}\\)</p><p><strong>(b)</strong></p><p>\\(3 a\\)</p><p><strong>(c)</strong></p><p>\\(0\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(V=\\frac{(2a)^2(12a)}{3}\\). Therefore \\(16 a^{3}\\).</p><p>\\(16 a^{3}\\)</p><h3>Part (b)</h3><p>From the apex the centre is three-quarters of the perpendicular height towards the base; from the base it is one-quarter, \\(3 a\\). Therefore \\(3 a\\).</p><p>\\(3 a\\)</p><h3>Part (c)</h3><p>Symmetry places G on that axis. Therefore \\(0\\).</p><p>\\(0\\)</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use one-third base area times height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(16 a^{3}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use MF19 with the correct reference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(3 a\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Symmetry places G on that axis. \\(0\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-029"
+    },
+    {
+      "id": "eqb9231-short-056",
+      "family_uid": "fm-equilibrium-l5-short-cone-frustum",
+      "lesson": "solids",
+      "title": "Cone frustum",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform cone of height \\(7a\\) and base radius \\(4a\\) has a similar cone of height \\(5a\\) removed at its apex by a plane parallel to the base. The remaining frustum is uniform; a&gt;0.</p><p>Find the distance of G from its larger plane face.</p>",
+      "hint_html": "<p>Use signed moments, then change reference.</p>",
+      "answer_html": "<p>\\(\\frac{97 a}{109}\\)</p>",
+      "solution_html": "<p>Use the original apex as zero; signed volume proxies \\(\\frac{112}{3}\\) and \\(- \\frac{2000}{147}\\) and centroid coordinates \\(\\frac{21 a}{4}\\), \\(\\frac{15 a}{4}\\). Then subtract the weighted coordinate from \\(7a\\). Therefore \\(\\frac{97 a}{109}\\).</p><p>\\(\\frac{97 a}{109}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "97*a/109",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "97*a/109",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{97 a}{109}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-056"
+    },
+    {
+      "id": "eqb9231-short-057",
+      "family_uid": "fm-equilibrium-l5-short-conical-cavity",
+      "lesson": "solids",
+      "title": "Conical cavity",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cylinder of radius \\(2a\\) and length \\(6a\\) has a coaxial conical cavity of depth \\(3a\\) and opening radius \\(2a\\) removed from one end. Take positive z from the opposite end towards the cavity opening. a&gt;0.</p><p>Find G measured from the opposite (unopened) face.</p>",
+      "hint_html": "<p>Use a negative mass for the cavity.</p>",
+      "answer_html": "<p>\\(\\frac{51 a}{20}\\)</p>",
+      "solution_html": "<p>Cylinder centre \\(3 a\\); cavity centre \\(\\frac{21 a}{4}\\) (one-quarter depth from the opening). Signed volume proxies 24, \\(-4\\). Take their weighted mean. Therefore \\(\\frac{51 a}{20}\\).</p><p>\\(\\frac{51 a}{20}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "51*a/20",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "51*a/20",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{51 a}{20}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-057"
+    },
+    {
+      "id": "eqb9231-short-058",
+      "family_uid": "fm-equilibrium-l5-short-hemispherical-cavity",
+      "lesson": "solids",
+      "title": "Hemispherical cavity",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cylinder has radius \\(3a\\) and height \\(4a\\). A hemispherical cavity of radius \\(1a\\) is removed coaxially from its top plane face, with the cavity extending down into the cylinder. Measure heights from the bottom face; a&gt;0.</p><p>Find the height of the remaining centre of mass.</p>",
+      "hint_html": "<p>Measure the hemisphere centroid downwards from the top face.</p>",
+      "answer_html": "<p>\\(\\frac{835 a}{424}\\)</p>",
+      "solution_html": "<p>Signed volumes in units \\(\\pi a^3\\): 36, \\(- \\frac{2}{3}\\). The centroids are at \\(2 a\\) and \\(\\frac{29 a}{8}\\). Divide the signed first moment by remaining mass. Therefore \\(\\frac{835 a}{424}\\).</p><p>\\(\\frac{835 a}{424}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "835*a/424",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "835*a/424",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{835 a}{424}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-058"
+    },
+    {
+      "id": "eqb9231-short-059",
+      "family_uid": "fm-equilibrium-l5-short-cone-hemisphere-join",
+      "lesson": "solids",
+      "title": "Cone hemisphere join",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of base radius r and height \\(6r\\) is joined to a solid hemisphere of radius r at their common plane face. Cone density is 4 times hemisphere density. Take z=0 at the join, positive into the cone; r&gt;0.</p><p>Find the mass of the cone divided by the mass of the hemisphere.</p>",
+      "hint_html": "<p>Use volume and density ratio.</p>",
+      "answer_html": "<p>\\(12\\)</p>",
+      "solution_html": "<p>Cancel \\(\\rho\\pi r^3\\): mass proxies \\(8\\), \\(\\frac{2}{3}\\). Therefore \\(12\\).</p><p>\\(12\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "12",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "12",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(12\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-059"
+    },
+    {
+      "id": "eqb9231-short-060",
+      "family_uid": "fm-equilibrium-l5-short-shell-disk",
+      "lesson": "solids",
+      "title": "Shell disk",
+      "collection": "short",
+      "prompt_html": "<p>A thin uniform curved hemispherical shell of radius \\(5 a\\) (no plane face initially) is closed by a thin circular disk of the same radius. The disk has 3 times the mass per unit area of the curved shell. Take positive z into the hemisphere; a&gt;0.</p><p>Find the distance of G from the plane face.</p>",
+      "hint_html": "<p>Use the shell centroid and mass-weighted average.</p>",
+      "answer_html": "<p>\\(a\\)</p>",
+      "solution_html": "<p>The shell centre is at \\(\\frac{5 a}{2}\\) by MF19, disk at zero; relative masses 2 and 3. Therefore \\(a\\).</p><p>\\(a\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "a",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "a",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(a\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-060"
+    },
+    {
+      "id": "eqb9231-short-061",
+      "family_uid": "fm-equilibrium-l5-short-pyramid",
+      "lesson": "solids",
+      "title": "Pyramid",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform right pyramid has square base of side \\(5a\\) and perpendicular height \\(8a\\). a&gt;0.</p><p>Find its perpendicular distance from the vertical symmetry axis.</p>",
+      "hint_html": "<p>Check the physical or geometrical condition.</p>",
+      "answer_html": "<p>\\(0\\)</p>",
+      "solution_html": "<p>Symmetry places G on that axis. Therefore \\(0\\).</p><p>\\(0\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "0",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "0",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-061"
+    },
+    {
+      "id": "eqb9231-short-062",
+      "family_uid": "fm-equilibrium-l5-short-cylinder-hemisphere-density",
+      "lesson": "solids",
+      "title": "Cylinder hemisphere density",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and length \\(6r\\) is joined coaxially to a solid hemisphere of radius r at one plane face. The hemisphere has 4 times the cylinder density. Measure z from the free cylinder face towards the hemisphere; r&gt;0.</p><p>Find the mass ratio hemisphere : cylinder, expressed as a single fraction.</p>",
+      "hint_html": "<p>Use volume density.</p>",
+      "answer_html": "<p>\\(\\frac{4}{9}\\)</p>",
+      "solution_html": "<p>Volume proxies are 6 and \\(\\frac{2}{3}\\); the latter is multiplied by 4. Therefore \\(\\frac{4}{9}\\).</p><p>\\(\\frac{4}{9}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "4/9",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "4/9",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4}{9}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-062"
+    },
+    {
+      "id": "eqb9231-short-063",
+      "family_uid": "fm-equilibrium-l5-short-cone-frustum",
+      "lesson": "solids",
+      "title": "Cone frustum",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform cone of height \\(8a\\) and base radius \\(3a\\) has a similar cone of height \\(3a\\) removed at its apex by a plane parallel to the base. The remaining frustum is uniform; a&gt;0.</p><p>Find the radius of its smaller plane face.</p>",
+      "hint_html": "<p>Use similar triangles.</p>",
+      "answer_html": "<p>\\(\\frac{9 a}{8}\\)</p>",
+      "solution_html": "<p>By similarity, \\(\\frac{r_s}{3a}=\\frac{3}{8}\\). Therefore \\(\\frac{9 a}{8}\\).</p><p>\\(\\frac{9 a}{8}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "9*a/8",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "9*a/8",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9 a}{8}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-063"
+    },
+    {
+      "id": "eqb9231-short-064",
+      "family_uid": "fm-equilibrium-l5-short-conical-cavity",
+      "lesson": "solids",
+      "title": "Conical cavity",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform solid cylinder of radius \\(2a\\) and length \\(7a\\) has a coaxial conical cavity of depth \\(3a\\) and opening radius \\(1a\\) removed from one end. Take positive z from the opposite end towards the cavity opening. a&gt;0.</p><p>Find G measured from the opposite (unopened) face.</p>",
+      "hint_html": "<p>Use a negative mass for the cavity.</p>",
+      "answer_html": "<p>\\(\\frac{367 a}{108}\\)</p>",
+      "solution_html": "<p>Cylinder centre \\(\\frac{7 a}{2}\\); cavity centre \\(\\frac{25 a}{4}\\) (one-quarter depth from the opening). Signed volume proxies 28, \\(-1\\). Take their weighted mean. Therefore \\(\\frac{367 a}{108}\\).</p><p>\\(\\frac{367 a}{108}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "367*a/108",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "367*a/108",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{367 a}{108}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-064"
+    },
+    {
+      "id": "eqb9231-short-065",
+      "family_uid": "fm-equilibrium-l5-short-hemispherical-cavity",
+      "lesson": "solids",
+      "title": "Hemispherical cavity",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform solid cylinder has radius \\(4a\\) and height \\(5a\\). A hemispherical cavity of radius \\(1a\\) is removed coaxially from its top plane face, with the cavity extending down into the cylinder. Measure heights from the bottom face; a&gt;0.</p><p>Find the height of the remaining centre of mass.</p>",
+      "hint_html": "<p>Measure the hemisphere centroid downwards from the top face.</p>",
+      "answer_html": "<p>\\(\\frac{139 a}{56}\\)</p>",
+      "solution_html": "<p>Signed volumes in units \\(\\pi a^3\\): 80, \\(- \\frac{2}{3}\\). The centroids are at \\(\\frac{5 a}{2}\\) and \\(\\frac{37 a}{8}\\). Divide the signed first moment by remaining mass. Therefore \\(\\frac{139 a}{56}\\).</p><p>\\(\\frac{139 a}{56}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "139*a/56",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "139*a/56",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{139 a}{56}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-065"
+    },
+    {
+      "id": "eqb9231-short-066",
+      "family_uid": "fm-equilibrium-l5-short-cone-hemisphere-join",
+      "lesson": "solids",
+      "title": "Cone hemisphere join",
+      "collection": "variant",
+      "prompt_html": "<p>A solid cone of base radius r and height \\(4r\\) is joined to a solid hemisphere of radius r at their common plane face. Cone density is 3 times hemisphere density. Take z=0 at the join, positive into the cone; r&gt;0.</p><p>Find the mass of the cone divided by the mass of the hemisphere.</p>",
+      "hint_html": "<p>Use volume and density ratio.</p>",
+      "answer_html": "<p>\\(6\\)</p>",
+      "solution_html": "<p>Cancel \\(\\rho\\pi r^3\\): mass proxies \\(4\\), \\(\\frac{2}{3}\\). Therefore \\(6\\).</p><p>\\(6\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "6",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "6",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(6\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-066"
+    },
+    {
+      "id": "eqb9231-short-067",
+      "family_uid": "fm-equilibrium-l5-short-shell-disk",
+      "lesson": "solids",
+      "title": "Shell disk",
+      "collection": "variant",
+      "prompt_html": "<p>A thin uniform curved hemispherical shell of radius \\(2 a\\) (no plane face initially) is closed by a thin circular disk of the same radius. The disk has 4 times the mass per unit area of the curved shell. Take positive z into the hemisphere; a&gt;0.</p><p>Find the mass ratio disk : curved shell as a single fraction.</p>",
+      "hint_html": "<p>Use surface areas, not enclosed volumes.</p>",
+      "answer_html": "<p>\\(2\\)</p>",
+      "solution_html": "<p>The curved area is \\(2\\pi r^2\\) and the disk area is \\(\\pi r^2\\), multiplied by density ratio 4. Therefore \\(2\\).</p><p>\\(2\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "2",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "2",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-067"
+    },
+    {
+      "id": "eqb9231-short-068",
+      "family_uid": "fm-equilibrium-l5-short-pyramid",
+      "lesson": "solids",
+      "title": "Pyramid",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform right pyramid has square base of side \\(3a\\) and perpendicular height \\(9a\\). a&gt;0.</p><p>Find the centre height above the base.</p>",
+      "hint_html": "<p>Use MF19 with the correct reference.</p>",
+      "answer_html": "<p>\\(\\frac{9 a}{4}\\)</p>",
+      "solution_html": "<p>From the apex the centre is three-quarters of the perpendicular height towards the base; from the base it is one-quarter, \\(\\frac{9 a}{4}\\). Therefore \\(\\frac{9 a}{4}\\).</p><p>\\(\\frac{9 a}{4}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "9*a/4",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "9*a/4",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9 a}{4}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-068"
+    },
+    {
+      "id": "eqb9231-short-069",
+      "family_uid": "fm-equilibrium-l5-short-cylinder-hemisphere-density",
+      "lesson": "solids",
+      "title": "Cylinder hemisphere density",
+      "collection": "variant",
+      "prompt_html": "<p>A solid cylinder of radius r and length \\(2r\\) is joined coaxially to a solid hemisphere of radius r at one plane face. The hemisphere has 4 times the cylinder density. Measure z from the free cylinder face towards the hemisphere; r&gt;0.</p><p>Find the mass ratio hemisphere : cylinder, expressed as a single fraction.</p>",
+      "hint_html": "<p>Use volume density.</p>",
+      "answer_html": "<p>\\(\\frac{4}{3}\\)</p>",
+      "solution_html": "<p>Volume proxies are 2 and \\(\\frac{2}{3}\\); the latter is multiplied by 4. Therefore \\(\\frac{4}{3}\\).</p><p>\\(\\frac{4}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "4/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "4/3",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-069"
+    },
+    {
+      "id": "eqb9231-short-070",
+      "family_uid": "fm-equilibrium-l5-short-cone-frustum",
+      "lesson": "solids",
+      "title": "Cone frustum",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform cone of height \\(7a\\) and base radius \\(2a\\) has a similar cone of height \\(5a\\) removed at its apex by a plane parallel to the base. The remaining frustum is uniform; a&gt;0.</p><p>Find the radius of its smaller plane face.</p>",
+      "hint_html": "<p>Use similar triangles.</p>",
+      "answer_html": "<p>\\(\\frac{10 a}{7}\\)</p>",
+      "solution_html": "<p>By similarity, \\(\\frac{r_s}{2a}=\\frac{5}{7}\\). Therefore \\(\\frac{10 a}{7}\\).</p><p>\\(\\frac{10 a}{7}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "10*a/7",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "10*a/7",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{10 a}{7}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-070"
+    },
+    {
+      "id": "eqb9231-mc-040",
+      "family_uid": "fm-equilibrium-l5-mc-conical-cavity",
+      "lesson": "solids",
+      "title": "Conical cavity",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cylinder of radius \\(3a\\) and length \\(8a\\) has a coaxial conical cavity of depth \\(2a\\) and opening radius \\(2a\\) removed from one end. Take positive z from the opposite end towards the cavity opening. a&gt;0.</p><p>Find the remaining volume.</p>",
+      "hint_html": "<p>Use signed volumes.</p>",
+      "answer_html": "<p>\\(\\frac{208 \\pi a^{3}}{3}\\)</p>",
+      "solution_html": "<p>Subtract cone volume \\(\\frac{8 \\pi a^{3}}{3}\\) from cylinder volume \\(72 \\pi a^{3}\\). Therefore \\(\\frac{208 \\pi a^{3}}{3}\\).</p><p>\\(\\frac{208 \\pi a^{3}}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{104 \\pi a^{3}}{3}\\)",
+            "1": "\\(\\frac{416 \\pi a^{3}}{3}\\)",
+            "2": "\\(- \\frac{208 \\pi a^{3}}{3}\\)",
+            "3": "\\(\\frac{208 \\pi a^{3}}{3}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{208 \\pi a^{3}}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-040"
+    },
+    {
+      "id": "eqb9231-mc-041",
+      "family_uid": "fm-equilibrium-l5-mc-hemispherical-cavity",
+      "lesson": "solids",
+      "title": "Hemispherical cavity",
+      "collection": "short",
+      "prompt_html": "<p>A uniform solid cylinder has radius \\(4a\\) and height \\(6a\\). A hemispherical cavity of radius \\(1a\\) is removed coaxially from its top plane face, with the cavity extending down into the cylinder. Measure heights from the bottom face; a&gt;0.</p><p>Find the volume removed.</p>",
+      "hint_html": "<p>Use a solid hemisphere volume.</p>",
+      "answer_html": "<p>\\(\\frac{2 \\pi a^{3}}{3}\\)</p>",
+      "solution_html": "<p>\\(V_h=\\frac{2\\pi(1a)^3}{3}\\). Therefore \\(\\frac{2 \\pi a^{3}}{3}\\).</p><p>\\(\\frac{2 \\pi a^{3}}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(\\frac{4 \\pi a^{3}}{3}\\)",
+            "1": "\\(\\frac{2 \\pi a^{3}}{3}\\)",
+            "2": "\\(- \\frac{2 \\pi a^{3}}{3}\\)",
+            "3": "\\(\\frac{\\pi a^{3}}{3}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2 \\pi a^{3}}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-041"
+    },
+    {
+      "id": "eqb9231-mc-042",
+      "family_uid": "fm-equilibrium-l5-mc-cone-hemisphere-join",
+      "lesson": "solids",
+      "title": "Cone hemisphere join",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of base radius r and height \\(2r\\) is joined to a solid hemisphere of radius r at their common plane face. Cone density is 1 times hemisphere density. Take z=0 at the join, positive into the cone; r&gt;0.</p><p>Find the signed axial coordinate of G.</p>",
+      "hint_html": "<p>Use signed coordinates relative to the join.</p>",
+      "answer_html": "<p>\\(\\frac{r}{16}\\)</p>",
+      "solution_html": "<p>Centroid coordinates \\(\\frac{r}{2}\\) into the cone and \\(- \\frac{3 r}{8}\\) into the hemisphere. Take the weighted mean with mass proxies \\(\\frac{2}{3}\\), \\(\\frac{2}{3}\\). Therefore \\(\\frac{r}{16}\\).</p><p>\\(\\frac{r}{16}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(- \\frac{r}{16}\\)",
+            "1": "\\(\\frac{r}{16}\\)",
+            "2": "\\(\\frac{r}{32}\\)",
+            "3": "\\(\\frac{r}{8}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{r}{16}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-042"
+    },
+    {
+      "id": "eqb9231-mc-043",
+      "family_uid": "fm-equilibrium-l5-mc-shell-disk",
+      "lesson": "solids",
+      "title": "Shell disk",
+      "collection": "short",
+      "prompt_html": "<p>A thin uniform curved hemispherical shell of radius \\(4 a\\) (no plane face initially) is closed by a thin circular disk of the same radius. The disk has 4 times the mass per unit area of the curved shell. Take positive z into the hemisphere; a&gt;0.</p><p>Find the mass ratio disk : curved shell as a single fraction.</p>",
+      "hint_html": "<p>Use surface areas, not enclosed volumes.</p>",
+      "answer_html": "<p>\\(2\\)</p>",
+      "solution_html": "<p>The curved area is \\(2\\pi r^2\\) and the disk area is \\(\\pi r^2\\), multiplied by density ratio 4. Therefore \\(2\\).</p><p>\\(2\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-2\\)",
+            "1": "\\(2\\)",
+            "2": "\\(1\\)",
+            "3": "\\(4\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-043"
+    },
+    {
+      "id": "eqb9231-mc-044",
+      "family_uid": "fm-equilibrium-l5-mc-pyramid",
+      "lesson": "solids",
+      "title": "Pyramid",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform right pyramid has square base of side \\(4a\\) and perpendicular height \\(6a\\). a&gt;0.</p><p>Find the centre height above the base.</p>",
+      "hint_html": "<p>Use MF19 with the correct reference.</p>",
+      "answer_html": "<p>\\(\\frac{3 a}{2}\\)</p>",
+      "solution_html": "<p>From the apex the centre is three-quarters of the perpendicular height towards the base; from the base it is one-quarter, \\(\\frac{3 a}{2}\\). Therefore \\(\\frac{3 a}{2}\\).</p><p>\\(\\frac{3 a}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{3 a}{4}\\)",
+            "1": "\\(- \\frac{3 a}{2}\\)",
+            "2": "\\(3 a\\)",
+            "3": "\\(\\frac{3 a}{2}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3 a}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-044"
+    },
+    {
+      "id": "eqb9231-mc-045",
+      "family_uid": "fm-equilibrium-l5-mc-cylinder-hemisphere-density",
+      "lesson": "solids",
+      "title": "Cylinder hemisphere density",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and length \\(5r\\) is joined coaxially to a solid hemisphere of radius r at one plane face. The hemisphere has 4 times the cylinder density. Measure z from the free cylinder face towards the hemisphere; r&gt;0.</p><p>Find the centre of mass measured from the free cylinder face.</p>",
+      "hint_html": "<p>Use one axial origin and the hemisphere formula.</p>",
+      "answer_html": "<p>\\(\\frac{7 r}{2}\\)</p>",
+      "solution_html": "<p>Centroid coordinates \\(\\frac{5 r}{2}\\) and \\(\\frac{43 r}{8}\\). Mass proxies 5 and \\(\\frac{8}{3}\\). Take their weighted mean. Therefore \\(\\frac{7 r}{2}\\).</p><p>\\(\\frac{7 r}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(- \\frac{7 r}{2}\\)",
+            "1": "\\(\\frac{7 r}{4}\\)",
+            "2": "\\(\\frac{7 r}{2}\\)",
+            "3": "\\(7 r\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{7 r}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-045"
     }
   ]
 }
