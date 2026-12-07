@@ -58,7 +58,8 @@ import previous9231Fp2Complex from "../../content/original/9231-fp2/complex-stud
 import study9231Fp2Complex from "../../content/original/9231-fp2/complex-study-v1.json";
 import previous9231Fp2Ode from "../../content/original/9231-fp2/ode-study.json";
 import study9231Fp2Ode from "../../content/original/9231-fp2/ode-study-v1.json";
-import study9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study.json";
+import previous9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study.json";
+import study9231MechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-study-v1.json";
 import study9231MechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-study.json";
 import study9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study.json";
 import study9231MechanicsHooke from "../../content/original/9231-mechanics/hooke-study.json";
@@ -144,6 +145,7 @@ import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision,
 import { mixedNumberFeedback } from "./mixed-number";
 import type { StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
 
+import {mechanicsInput} from "./mechanics-answer-spec";
 type Retry = { answer: string; feedback: string }[];
 type StudyField = ExactField & { inverseAngle?: InverseAngle; retry?: Retry; schoolDecimalPlaces?: 0 | 1 | 2 };
 type AuthoredCheck = { kind: "check"; solution: string } & Omit<StudyCheck, "fields"> & (
@@ -260,6 +262,7 @@ const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "s
 function lessonById(id: string, version?: string) {
   // An application release must not activate a new teaching edition ahead of
   // its fingerprint-approved database package. Historical task keys stay pinned.
+  if(version === "1.0.0" && Object.hasOwn(study9231MechanicsProjectiles,id))return (previous9231MechanicsProjectiles as Record<string,AuthoredLesson>)[id];
   if (version && /^1\.0\.[012]$/.test(version) && Object.hasOwn(study9231Fp1Roots, id)) {
     return (previous9231Fp1Roots as Record<string, AuthoredLesson>)[id];
   }
@@ -307,7 +310,7 @@ export function legacyQuadraticsStudy(lessonId: string) {
       "<h2>" + section.title + "</h2>",
       section.intro,
       ...section.blocks.flatMap(block => {
-        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration") return [];
+        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics") return [];
         return [
           ...("title" in block && block.title ? ["<h3>" + block.title + "</h3>"] : []),
           block.html,
@@ -336,7 +339,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     const { key, label, type, variables, dimension, rows, columns, vectorMode, geometry, options, inverseAngle } = field;
     const publicLabel = displayBankFieldLabel(label, key);
     return {
-      key, label: publicLabel, type, variables, dimension, ...(field.complex && { complex: true as const }), ...(field.pgf && { pgf: true as const }), ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
+      key, label: publicLabel, type, variables, dimension, ...(field.mechanics && {mechanicsInput:mechanicsInput(field.mechanics)}), ...(field.complex && { complex: true as const }), ...(field.pgf && { pgf: true as const }), ...(rows && columns && { rows, columns }), ...(vectorMode && { vectorMode }), ...(geometry && { geometry }), ...(field.constant && { constantKind: field.constant.kind }),
       ...(/[\\$]/.test(publicLabel) && { labelHtml: renderContent(publicLabel) }),
       ...(options && { options: displayStudyOptions(options, optionShift) }),
       ...(inverseAngle && { inverseAngle: true }),
@@ -351,14 +354,14 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
-  if (block.kind === "example" || block.kind === "exploration") return block;
+  if (block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics") return block;
   return {
     ...block,
     html: renderContent(block.html),
@@ -415,7 +418,7 @@ function studyAnswerMatches(field: StudyField, answer: string, prompt: string) {
 }
 
 function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, policy: LessonPrecision | undefined): StudyCheckResult | undefined {
-  const format = { ...field, ...(field.constant && {constantKind:field.constant.kind}), ...lessonAnswerPrecision(policy, check.id, field, check.prompt) };
+  const format = { ...field, ...(field.mechanics && {mechanicsInput:mechanicsInput(field.mechanics)}), ...(field.constant && {constantKind:field.constant.kind}), ...lessonAnswerPrecision(policy, check.id, field, check.prompt) };
   const { significantFigures, decimalPlaces, classroom } = format;
   const mixedFeedback = mixedNumberFeedback(format.mixedNumber, input);
   if (mixedFeedback) return { status: "retry", feedback: renderContent("<p>" + mixedFeedback + "</p>") };
@@ -485,7 +488,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

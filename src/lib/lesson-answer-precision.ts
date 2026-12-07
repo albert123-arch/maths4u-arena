@@ -50,6 +50,7 @@ function mechanicsAllowsRounding(id: string, field: ExactField, prompt: string) 
 }
 
 export function lessonAnswerPrecision(policy: LessonPrecision | undefined, id: string, field: ExactField & { schoolDecimalPlaces?: 0 | 1 | 2 }, prompt: string): AnswerPrecision {
+  if(field.mechanics)return {};
   if (policy === "additional-maths" && isOrderedVectorField(field)) return { vectorComponents: true };
   if (policy === "igcse" || policy === "lower-secondary" || policy === "additional-maths") {
     const kind = classroomAnswerKind(field.label, prompt);

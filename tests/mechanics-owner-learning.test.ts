@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync,existsSync} from "node:fs";
+import {contentPackage,packageTopic,bankRevision} from "../src/lib/content-package-content";
+import {gradeStudyCheck,studyLayout,studyCheckSolution,studyRevision} from "../src/lib/authored-study";
+import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows} from "../src/lib/square-content";
+import {renderContent} from "../src/lib/content";
+import type {ExactField} from "../src/lib/exact-answer";
+import type {PackageQuestion} from "../src/lib/content-package-schema";
+type Check={kind:string;id:string;fields:ExactField[]};
+type SourceLesson={sections:{blocks:Check[]}[];examples:unknown[];glossary:unknown[]};
+const root="content/original/9231-mechanics/";
+const answers=(fields:ExactField[])=>Object.fromEntries(fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
+for(const chapter of ["projectiles","equilibrium"]){
+ if(!existsSync(root+chapter+"-learning-v1.json"))continue;
+ const e=JSON.parse(readFileSync(root+chapter+"-learning-v1.json","utf8")) as {questions:PackageQuestion[];retiredQuestions:string[]};
+ const r=JSON.parse(readFileSync(root+chapter+"-owner-verification-v1.json","utf8"));
+ const rawStudy=JSON.parse(readFileSync(root+chapter+"-study-v1.json","utf8")) as Record<string,SourceLesson>;
+ const p=contentPackage("9231-mechanics-"+chapter),old=bankRevision(p.key)!.previous;
+ test(chapter+": all earlier questions, IDs, historical lessons and exact progress aliases retained",()=>{
+  assert.equal(p.questions.length,r.totalQuestionCount);assert.equal(e.questions.length,r.newQuestionCount);assert.equal(e.retiredQuestions.length,0);
+  for(const q of old.questions)assert.deepEqual(p.questions.find(x=>x.id===q.id),q,q.id);
+  for(const l of old.lessons){assert(p.lessons.some(x=>x.id===l.id&&x.key===l.key));assert(studyLayout(l.id,old.version));}
+ });
+ test(chapter+": every completed lesson check, separate solution, A4 and hidden-key DTO",()=>{
+  for(const l of p.lessons){const raw=rawStudy[l.id];const checks=raw.sections.flatMap(s=>s.blocks).filter(b=>b.kind==="check"&&b.id.startsWith("fm-"+chapter+"-v1-"));if(!checks.length)continue;
+   const layout=studyLayout(l.id,p.version)!;assert(layout);assert(studyRevision(l.id,p.version));assert(!/"(?:expected|retry|parameters)"\s*:/.test(JSON.stringify(layout)),l.id);
+   assert.equal(checks.length,3);assert(raw.examples.length>=3);assert(raw.glossary.length>=5);
+   for(const c of checks){const a=answers(c.fields);assert.equal(gradeStudyCheck(l.id,c.id,a,p.version)?.status,"correct",c.id);assert(studyCheckSolution(l.id,c.id,p.version)?.includes("katex")||studyCheckSolution(l.id,c.id,p.version)!.length>20);for(const f of c.fields){const missing={...a};delete missing[f.key];assert.notEqual(gradeStudyCheck(l.id,c.id,missing,p.version)?.status,"correct",c.id);const wrong=f.type==="choice"?Object.keys(f.options!).find(k=>k!==f.expected)!:"999";assert.notEqual(gradeStudyCheck(l.id,c.id,{...a,[f.key]:wrong},p.version)?.status,"correct",c.id);}}
+   const content=JSON.stringify(squarePublicLesson(packageTopic(l.id,p.version)!));assert(!content.includes('"expected"'));assert(!content.includes("katex-error"),l.id);
+  }
+ });
+ test(chapter+": complete new-bank keys, wrong/missing responses, multipart manual marking and rendered options",()=>{
+  for(const raw of e.questions){const q={...raw,provenance:undefined};assert.equal(squareMarkingRows(q).reduce((n,c)=>n+c.marks,0),q.marks,q.id);
+   for(const text of [q.prompt_html,q.hint_html,q.solution_html,q.answer_html,...q.fields.flatMap(f=>Object.values(f.options??{})),...q.parts.flatMap(p=>p.marking_criteria.map(c=>c.description_html))])assert(!renderContent(String(text)).includes("katex-error"),q.id+" "+text);
+   if(!q.fields.length){assert.equal(q.collection,"exam");assert(!gradeSquare(q,{}).valid);continue;}
+   const a=answers(q.fields);const g=gradeSquare(q,a);assert(g.correct,q.id+" "+JSON.stringify(g));for(const f of q.fields){const missing={...a};delete missing[f.key];assert(!gradeSquare(q,missing).correct,q.id);assert(!gradeSquare(q,{...a,[f.key]:f.type==="choice"?Object.keys(f.options!).find(k=>k!==f.expected)!:"999"}).correct,q.id);}
+   assert(squareHelp(q,"hint").length>10);assert(squareHelp(q,"solution").length>15);
+   for(const f of q.fields.filter(f=>f.options)){const options=Object.values(f.options!).map(s=>renderContent(s));assert.equal(new Set(options).size,options.length,q.id+" option collision");}
+  }
+ });
+}

@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {projectileFlight as flight,projectilePoint as point} from "../src/lib/projectiles-exploration-model";
+const close=(a:number,b:number)=>assert(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test("projectile components: manuscript examples, signed motion and first ground impact",()=>{const f=flight(25,Math.atan2(4,3)*180/Math.PI),p=point(f,1.2);close(p.x,18);close(p.y,16.8);close(p.vx,15);close(p.vy,8);close(p.speed,17);const down=flight(Math.hypot(12,-4),Math.atan2(-4,12)*180/Math.PI,18),d=point(down,1);close(d.y,9);close(d.vx,12);close(d.vy,-14);close(down.greatestHeight,18);close(point(f,999).time,f.time);close(point(f,999).y,0);});
+test("projectiles: zero flight, vertical motion, apex and invalid values",()=>{for(const a of [-45,0])close(flight(20,a).time,0);const v=flight(20,90);assert(v.vertical);close(v.range,0);close(v.greatestHeight,20);close(point(v,2).vy,0);assert.throws(()=>flight(NaN,40));assert.throws(()=>flight(20,40,-1));assert.throws(()=>flight(20,91));});

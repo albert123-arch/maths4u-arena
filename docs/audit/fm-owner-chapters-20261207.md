@@ -29,3 +29,5 @@ Keep the preceding source/study editions and immutable versions available. Rehea
 ## Stage log
 
 - Stage 0: package contracts, repository architecture, source hashes and native identity baseline recorded; supplied mathematical checks passed. Available storage before work: C 40.52 GiB, D 92.23 GiB. No application copy created.
+
+- Projectiles lesson 1: complete owner components/downward-launch examples, a third physical-event example, both Your turn checks, independent Stop and Think, SVG and A4 integrated; 30 added questions. Ten focused native tests, TypeScript and focused ESLint pass. Safe exact/rounded physical descriptors are opt-in; historical questions retain their checker. Desktop/mobile app journeys remain a final release gate, not claimed from source rendering.

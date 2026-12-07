@@ -1,0 +1,80 @@
+/** Opt-in physical answer descriptors. Historical assignments retain their grammar. */
+import {polynomialKey} from "./exact-answer";
+import {approximateConstantValue} from "./exact-expression-ast";
+import type {MechanicsAnswer} from "./mechanics-answer-spec";
+const invalid=():never=>{throw Error("Enter the requested value, coordinates, angle set or interval. Check the units and brackets.");};
+function normal(raw:string){
+ if(raw.length>400)return invalid();
+ let s=raw.trim().replace(/[−–]/g,"-").replace(/[×·]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/π|\\pi(?![a-z])/g,"pi").replace(/\\(?:left|right)/g,"").replace(/\\(?:cdot|times)/g,"*");
+ for(let i=0;i<6;i++)s=s.replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g,"(($1)/($2))").replace(/\\sqrt\{([^{}]+)\}/g,"sqrt($1)");
+ return s.replace(/√\(([^()]*)\)/g,"sqrt($1)").replace(/√(\d+)/g,"sqrt($1)").replace(/\*\*/g,"^");
+}
+function resultOnly(raw:string){return normal(raw).replace(/^\s*[A-Za-z][A-Za-z0-9_]{0,15}(?:\([a-z]\))?\s*=\s*/,"").trim();}
+const unitKey=(s:string)=>s.toLowerCase().replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2");
+function physical(raw:string,unit:string){
+ let s=resultOnly(raw);const direction=/\s+(above|below)(?:\s+the\s+horizontal)?$/i.exec(s);
+ if(direction){if(unitKey(unit)!=="degree")return undefined;s=s.slice(0,direction.index).trim();if(s.startsWith("-"))return undefined;}
+ const suffix=/\s*(degrees?|deg|°|radians?|rad|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm|mm|kg|N|J|m|s)\s*$/i.exec(s);
+ if(suffix){if(unitKey(suffix[1])!==unitKey(unit))return undefined;s=s.slice(0,suffix.index).trim();}
+ if(direction?.[1].toLowerCase()==="below")s="-("+s+")";
+ return s;
+}
+function numeric(raw:string){
+ const s=normal(raw).replace(/\s+/g,"");if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(s)){const v=Number(s);if(!Number.isFinite(v))return invalid();return v;}
+ try{return polynomialKey(s).reduce((sum,[power,terms])=>sum+Math.PI**Math.floor(power/49)*terms.reduce((n,[d,a,b])=>n+Number(a)/Number(b)*Math.sqrt(d),0),0);}
+ catch{return approximateConstantValue(s);}
+}
+const close=(a:number,b:number)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=2e-12*Math.max(1,Math.abs(a),Math.abs(b));
+function rounded(target:number,raw:string,precision:"3sf"|"1dp"){
+ const s=raw.replace(/\s+/g,"").replace(/^-\(([0-9.]+)\)$/,"-$1");const m=/^[+-]?(\d+(?:\.\d*)?|\.\d+)(?:e([+-]?\d{1,3}))?$/i.exec(s);if(!m)return false;
+ const value=Number(s);if(!Number.isFinite(value))return false;if(close(target,value))return true;
+ const magnitude=Math.abs(target);if(!magnitude)return value===0;
+ const places=precision==="1dp"?Math.max(1,(m[1].split(".")[1]??"").length-Number(m[2]??0)):Math.max(3,m[1].replace(".","").replace(/^0+/,"").length);
+ if(places>15)return false;const power=precision==="1dp"?-places:Math.floor(Math.log10(magnitude))-places+1;
+ const coefficient=magnitude/10**power;const answer=Number(`${Math.sign(target)*Math.floor(coefficient+.5+coefficient*Number.EPSILON)}e${power}`);
+ // A trailing zero is optional (45 and 45.0 denote the same degree angle).
+ const minimum=precision==="1dp"?Number((Math.round((target+Number.EPSILON)*10)/10).toFixed(1)):Number(target.toPrecision(3));
+ return close(value,answer)||close(value,minimum);
+}
+/** Convert bounded rational syntax to a numerator and denominator; compare exact
+ * multivariate radical polynomials by cross multiplication, never sampling. */
+export function sameMechanicsExpression(actual:string,expected:string,variables:string[]){
+ type R={n:string;d:string};
+ function parse(raw:string):R{
+  const s=resultOnly(raw).replace(/\s+/g,"");const tokens=s.match(/sqrt|pi|\d+(?:\.\d*)?|\.\d+|[a-z]|[()+*/^\-]/g)??[];
+  if(!s||tokens.join("")!==s||tokens.length>150||variables.length>3)return invalid();let at=0,depth=0,operations=0;
+  const take=(t:string)=>tokens[at]===t?(at++,true):false;
+  function combine(a:R,b:R,op:string):R{if(++operations>100)return invalid();const r=op==="*"?{n:`(${a.n})*(${b.n})`,d:`(${a.d})*(${b.d})`}:op==="/"?{n:`(${a.n})*(${b.d})`,d:`(${a.d})*(${b.n})`}:{n:`(${a.n})*(${b.d})${op}(${b.n})*(${a.d})`,d:`(${a.d})*(${b.d})`};if(r.n.length+r.d.length>18000)return invalid();return r;}
+  function expr():R{let p=term();while(tokens[at]==="+"||tokens[at]==="-"){const op=tokens[at++];p=combine(p,term(),op);}return p;}
+  function term():R{let p=unary();while(at<tokens.length){const t=tokens[at];if(t==="*"||t==="/"){at++;p=combine(p,unary(),t);}else if(t==="("||t==="sqrt"||t==="pi"||variables.includes(t)||/^(?:\d|\.)/.test(t))p=combine(p,unary(),"*");else break;}return p;}
+  function unary():R{if(take("+"))return unary();if(take("-")){const p=unary();return{...p,n:`-(${p.n})`};}let p=atom();if(take("^")){const brackets=take("("),negative=take("-");const power=tokens[at++];if(!/^[0-6]$/.test(power??"")||brackets&&!take(")"))return invalid();if(negative)p={n:p.d,d:p.n};const base=p;p={n:"1",d:"1"};for(let i=0;i<Number(power);i++)p=combine(p,base,"*");}return p;}
+  function atom():R{if(++depth>20)return invalid();let p:R;if(take("(")){p=expr();if(!take(")"))return invalid();}else if(take("sqrt")){if(!take("("))return invalid();const start=at;let nesting=1;while(at<tokens.length&&nesting){if(tokens[at]==="(")nesting++;if(tokens[at]===")")nesting--;if(nesting)at++;}if(nesting)return invalid();const arg=tokens.slice(start,at++).join("");polynomialKey("sqrt("+arg+")");p={n:"sqrt("+arg+")",d:"1"};}else{const t=tokens[at++];if(!variables.includes(t)&&t!=="pi"&&!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t??""))return invalid();p={n:t,d:"1"};}depth--;return p;}
+  const r=expr();if(at!==tokens.length||!polynomialKey(r.d,variables).length)return invalid();return r;
+ }
+ const a=parse(actual),b=parse(expected);
+ return JSON.stringify(polynomialKey(`(${a.n})*(${b.d})`,variables))===JSON.stringify(polynomialKey(`(${b.n})*(${a.d})`,variables));
+}
+function items(raw:string){
+ let s=resultOnly(raw).trim();if((s.startsWith("(")&&s.endsWith(")"))||(s.startsWith("{")&&s.endsWith("}")))s=s.slice(1,-1);
+ const result:string[]=[];let depth=0,start=0;for(let i=0;i<s.length;i++){if("([{".includes(s[i]))depth++;if(")]}".includes(s[i]))depth--;if(depth<0)return invalid();if(!depth&&",;".includes(s[i])){result.push(s.slice(start,i).trim());start=i+1;}}
+ if(depth)return invalid();result.push(s.slice(start).trim());return result;
+}
+export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
+ if(raw.length>400)return invalid();
+ if(spec.kind==="scalar"||spec.kind==="symbolic"){
+  const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
+  if(spec.kind==="symbolic")return sameMechanicsExpression(s,spec.expected,spec.variables);
+  if(spec.precision==="exact")return sameMechanicsExpression(s,spec.expected,[]);
+  const target=numeric(spec.expected),value=numeric(s);return close(value,target)||rounded(target,s,spec.precision);
+ }
+ if(spec.kind==="pair"||spec.kind==="set"){
+  const values=items(raw);if(values.length!==spec.items.length)return false;
+  if(spec.kind==="pair")return spec.items.every((v,i)=>checkMechanicsAnswer(v,values[i]));
+  const used=new Set<number>();return spec.items.every(v=>{const i=values.findIndex((a,k)=>!used.has(k)&&checkMechanicsAnswer(v,a));if(i<0)return false;used.add(i);return true;});
+ }
+ if(spec.kind!=="interval")return invalid();
+ let s=resultOnly(raw).replace(/≤/g,"<=").replace(/≥/g,">=").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
+ if(/^[[(]/.test(s)&&/[)\]]$/.test(s)){lc=s[0]==="[";hc=s.at(-1)==="]";s=s.slice(1,-1);const v=items(s);if(v.length!==2)return false;[lo,hi]=v;}
+ else {const match=new RegExp(`^(.+?)\\s*(<=|<)\\s*${spec.variable}\\s*(<=|<)\\s*(.+)$`).exec(s);if(!match)return invalid();lo=match[1];hi=match[4];lc=match[2]==="<=";hc=match[3]==="<=";}
+ return lc===spec.lowerInclusive&&hc===spec.upperInclusive&&checkMechanicsAnswer(spec.lower,lo)&&checkMechanicsAnswer(spec.upper,hi);
+}

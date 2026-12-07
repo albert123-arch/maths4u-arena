@@ -29,6 +29,7 @@ import mechanicsMomentum from "../../content/original/9231-mechanics/momentum-v1
 import mechanicsHooke from "../../content/original/9231-mechanics/hooke-v1.json";
 import mechanicsCircular from "../../content/original/9231-mechanics/circular-v1.json";
 import mechanicsEquilibrium from "../../content/original/9231-mechanics/equilibrium-v1.json";
+import mechanicsProjectilesLearningV1 from "../../content/original/9231-mechanics/projectiles-learning-v1.json";
 import mechanicsProjectiles from "../../content/original/9231-mechanics/projectiles-v1.json";
 import fp2OdeLearningV1 from "../../content/original/9231-fp2/ode-learning-v1.json";
 import fp2Ode from "../../content/original/9231-fp2/ode-v1.json";
@@ -216,6 +217,7 @@ const crvCurriculumRevision = reviseQuestionBank(statsCrv, crvCurriculum);
 const inductionNotationRevision = reviseQuestionBank(induction, inductionCurriculum);
 type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean };
 const bankRevisions = new Map<string, BankRevision>([
+  reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(fp2Matrices2, fp2Matrices2LearningV2),
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
