@@ -5,7 +5,7 @@ import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsFor
 import {packageTask} from "../src/lib/content-packages";
 import {readPackageAssets} from "../src/lib/content-package-assets";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
-const p=contentPackage("9231-stats-pgf");
+const p=contentPackage("9231-stats-pgf","1.0.1");
 test("Further Statistics PGF: all 50 owner tasks, 167 parts and 437 marks, with five complete lessons",async()=>{
  const written=p.questions.filter(q=>q.collection==="exam");assert.equal(written.length,50);assert.equal(written.reduce((n,q)=>n+q.parts.length,0),167);assert.equal(written.reduce((n,q)=>n+q.marks,0),437);
  assert.equal(written.filter(q=>q.provenance).length,50);assert.equal(p.source.supplied,50);assert.deepEqual(p.source.held,[]);assert.equal(p.lessons.length,5);assert.equal((await readPackageAssets(p)).length,0);
@@ -23,11 +23,11 @@ test("PGF: full probability polynomials and rational functions, factorial moment
 });
 test("PGF: every complete key, every omission and wrong field, hidden provenance, rendering and fresh review",()=>{
  for(const l of p.lessons){
-  const dto=squarePublicLesson(packageTopic(l.id)!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
+  const dto=squarePublicLesson(packageTopic(l.id,p.version)!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   for(const hidden of ['"expected"','"source_uid"','"ownerProvenance"','"verification"','Maths4U Original'])assert(!JSON.stringify(dto).includes(hidden));
   for(const text of [dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution])])assert(!text.includes("katex-error"),l.id);
   for(const e of dto.examples)assert(e.question.includes('class="katex"'),e.title+" question has typeset mathematics");
-  for(const q of questionsForTopic(l.id)){
+  for(const q of questionsForTopic(l.id,p.version)){
    assert.equal(squareMarkingRows(q).reduce((sum,c)=>sum+c.marks,0),q.marks);
    for(const value of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(c=>c.html)])assert(!value.includes("katex-error"),q.id);
    if(!q.fields.length){assert.equal(gradeSquare(q,{}).valid,false);continue;}

@@ -122,6 +122,11 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
     ru: "Введите точные элементы матрицы на своих местах. Можно использовать дроби и sqrt(...), вставить строки через точку с запятой или скопировать из таблицы.",
     placeholder: "Exact entry",
   };
+  if (f.type === "expression" && f.pgf) return {
+    en: "Enter the complete exact function in " + (f.variables?.[0] ?? "t") + ". Equivalent fractions, integer powers, exp(...) and e^(...) are accepted. Use brackets around a whole exponent or denominator.",
+    ru: "Введите точную функцию от " + (f.variables?.[0] ?? "t") + ". Можно использовать дроби, целые степени, exp(...) и e^(...). Показатель степени и знаменатель заключайте в скобки.",
+    placeholder: "Exact function in " + (f.variables?.[0] ?? "t"),
+  };
   if (f.type === "expression") return {
     en: "Enter the complete expression. Equivalent sums of fractions and single fractions are accepted. Use brackets in denominators.",
     ru: "Введите выражение целиком. Можно использовать сумму дробей или одну дробь; знаменатели заключайте в скобки.",

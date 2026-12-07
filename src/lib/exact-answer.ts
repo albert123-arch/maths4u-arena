@@ -3,6 +3,7 @@ import { isCoordinateField, normaliseAnswerLabel, rangeOutputs, scalarLabels, se
 import { approximateConstantValue, constantAst, constantAstText, type ConstantAst } from "./exact-expression-ast";
 import { matrixCells } from "./matrix-answer";
 import { sameRationalFunction } from "./rational-function-answer";
+import { samePgfExpression } from "./pgf-expression-answer";
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
 type Poly = Map<number, Scalar>; // base-7 exponents: first two variables, exact pi, then a third declared variable
@@ -387,7 +388,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -687,6 +688,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if (typeof input !== "string" || !input.trim() || input.length > 400) fail();
   input = scalarAnswerValue(field, input);
   if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();
+  if(field.pgf&&(field.type!=="expression"||field.variables?.length!==1||field.constant||field.form))return fail();
   if(field.constant){if(field.type!=="number"||typeof field.expected!=="string"||field.variables?.length||field.form)return fail();return sameExactConstant(input,field.expected,field.constant);}
   // Opt-in descriptor is saved in the assigned immutable version. Existing
   // exact fields never acquire a tolerance through a later content package.
@@ -741,6 +743,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
       : same(poly(value),poly(expected[i][j]))));
   }
   if (field.type === "expression") {
+    if(field.pgf){if(typeof field.expected!=="string")return fail();return samePgfExpression(input,field.expected,field.variables![0]);}
     if (typeof field.expected !== "string" || field.variables?.length !== 1) return fail();
     const labels: Record<string,string[]> = { sn:["Sn","S_n","S_{n}","S(n)"], rn:["Rn","R_n","R_{n}","R(n)"], ur:["ur","u_r","u_{r}","u(r)"] };
     const assignment = /^\s*([^=]+?)\s*=\s*/.exec(input);

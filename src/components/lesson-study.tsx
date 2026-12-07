@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
@@ -14,6 +15,8 @@ import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-pro
 import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
 import styles from "./lesson-study.module.css";
+
+const PgfExplorer = dynamic(()=>import("./pgf-explorer"));
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
@@ -164,6 +167,8 @@ function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlo
   switch (block.kind) {
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
+    case "exploration":
+      return <PgfExplorer exploration={block.exploration} moments={block.moments} />;
     case "check":
       return <YourTurn check={block} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
     case "further":

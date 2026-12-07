@@ -253,3 +253,7 @@ FS-CHI-OWNER-V1 — implemented locally for /courses/maths4u-9231-statistics/cha
 ## 2026-12-07 — FS-NP owner update
 
 FS-NP-OWNER-V1 — implemented locally. Student-impacting confirmed defects: a long two-sided p-value table overflowed a 375 px reader; three-significant-figure variances above 1,000 exceeded the old absolute tolerance cap; concatenated generated TeX could render an unknown command in red. Fixes are independently tested and scoped to the new teaching presentation or explicit immutable numeric descriptors. All ten owner lessons retain complete examples, checks and fresh Review partners. Existing authored exams, history and progress are preserved. Publication remains outside this stage; no confirmed chapter defect remains after local verification. [FS Non-parametric owner report](fs-nonparam-owner-v1-20261207.md). Commit: containing local implementation commit.
+
+## 2026-12-07 — PGF source integration
+
+Implemented locally: FS section 4.5, all eight owner lessons; 30 worked examples; 31 Your turn, eight Stop and Think, twelve diagnostic and four mixed-review checks; 70 MC + 120 SHORT + 38 written additions. Fixed three source math-delimiter defects and two A4 model mismatches. Added bounded exact PGF equivalence, independent-source verification, 44 fresh Review families, HTML tables and 14 SVG diagrams. Preserve all 90 old questions, five previous routes, archive and progress. Production publication remains outside this request. [Status/evidence](fs-pgf-owner-v1-20261207.md). Commit: containing local implementation commit.

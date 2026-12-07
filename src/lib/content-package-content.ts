@@ -18,6 +18,7 @@ import statsChi2 from "../../content/original/9231-statistics/chi2-v1.0.1.json";
 import statsChi2LearningV1 from "../../content/original/9231-statistics/chi2-learning-v1.json";
 import statsNonparamLearningV1 from "../../content/original/9231-statistics/nonparam-learning-v1.json";
 import statsNonparam from "../../content/original/9231-statistics/nonparam-v1.json";
+import statsPgfLearningV1 from "../../content/original/9231-statistics/pgf-learning-v1.json";
 import statsPgf from "../../content/original/9231-statistics/pgf-v1.json";
 import fp2HyperbolicLearningV2 from "../../content/original/9231-fp2/hyperbolic-learning-v2.json";
 import fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-v1.json";
@@ -232,6 +233,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(statsInference, statsInferenceLearningV1),
   reviseLearningChapter(statsChi2, statsChi2LearningV1),
   reviseLearningChapter(statsNonparam, statsNonparamLearningV1),
+  reviseLearningChapter(statsPgf, statsPgfLearningV1),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),

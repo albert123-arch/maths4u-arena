@@ -43,10 +43,12 @@ export function reviseLearningChapter(source: unknown, edition: {
   questions: unknown[];
   retiredQuestions: string[];
   preserveRetiredProgress?: boolean;
+  preserveAllQuestions?: boolean;
+  practicePool?: boolean;
 }) {
   const previous = contentPackageSchema.parse(source);
   const retired = new Set(edition.retiredQuestions);
-  if (!retired.size || retired.size !== edition.retiredQuestions.length
+  if ((!retired.size && !edition.preserveAllQuestions) || (retired.size > 0 && edition.preserveAllQuestions) || retired.size !== edition.retiredQuestions.length
     || edition.version === previous.version) throw Error("CHAPTER_EDITION_INVALID");
   for (const id of retired) {
     const question = previous.questions.find(q => q.id === id);
@@ -54,7 +56,7 @@ export function reviseLearningChapter(source: unknown, edition: {
       throw Error("CHAPTER_EDITION_PROTECTED_QUESTION: " + id);
   }
   const current = contentPackageSchema.parse({
-    ...previous, version: edition.version, lessons: edition.lessons,
+    ...previous, ...(edition.practicePool && {practice_pool:true}), version: edition.version, lessons: edition.lessons,
     questions: [...previous.questions.filter(q => !retired.has(q.id)), ...edition.questions],
   });
   for (const lesson of previous.lessons) {

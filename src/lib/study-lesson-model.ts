@@ -18,6 +18,7 @@ export type StudyCheck = {
 };
 
 export type StudyBlock =
+  | {kind:"exploration";id:string;exploration:"pgf-builder"|"pgf-convolution"|"pgf-transform"|"pgf-series";moments?:boolean}
   | { kind: "text" | "further"; title?: string; id?: string; html: string }
   | { kind: "key" | "mistake" | "tip"; html: string; figure?: StudyFigure }
   | { kind: "example"; index: number; tryFirst?: boolean }

@@ -1,0 +1,2427 @@
+{
+  "stats_pgf_construct": {
+    "updatedOn": "2026-12-07",
+    "description": "Construct and interpret probability generating functions, read missing powers and test validity in Cambridge 9231 Further Statistics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 10,
+        "level": "core",
+        "intro": "<p>Construct a PGF from a probability distribution, read the support and probabilities, determine missing constants and check validity.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall discrete probability, non-negative integer outcomes, powers and coefficients. Use the optional diagnostic below to choose which prerequisite to revise.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For a non-negative integer-valued random variable \\(X\\), its probability generating function (PGF) is</p><p>\\[G_X(t)=E(t^X)=\\sum_{r=0}^{\\infty}P(X=r)t^r.\\]</p><p>The sum is finite when only finitely many outcomes are possible. The variable \\(t\\) is a dummy variable: it is not an observed value of \\(X\\). The power records the outcome; its coefficient records the probability. We write \\([t^r]G_X(t)\\) for the coefficient of \\(t^r\\) in the expansion of \\(G_X\\).</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/coefficients.svg\" width=\"340\" height=\"185\" alt=\"Parcel probabilities at 0, 1, 2 and 4\"><figcaption><p>The bar at outcome \\(r\\) has height \\(P(X=r)\\); the missing bar at 3 has probability zero.</p></figcaption></figure><p>\\[G_X(t)=0.15+0.35t+0.30t^2+0.20t^4.\\]</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "exploration",
+            "id": "fs-pgf-v1-l01-explorer",
+            "exploration": "pgf-builder"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l01-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Construct \\(G_X(t)\\) for \\(P(X=0)=\\frac{1}{4}, P(X=2)=\\frac{1}{2}, P(X=5)=\\frac{1}{4}\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "t^5/4 + t^2/2 + 1/4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>use the outcome as the exponent.</p>",
+            "solution": "<p>The outcomes are 0, 2 and 5. Attach each probability to its own power: \\[G_X(t)=\\frac14+\\frac12t^2+\\frac14t^5.\\] At 1 the three probabilities add to 1.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 10,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Normalisation and validity",
+            "html": "<p>Since total probability is 1, \\(G_X(1)=1\\). For a non-negative integer-valued variable, \\(G_X(0)=P(X=0)\\). A valid PGF must have non-negative coefficients and coefficients summing to 1. Checking \\(G(1)\\) alone does not establish validity.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>\\(P(X=2)\\) is not \\(G_X(2)\\). It is the coefficient of \\(t^2\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l01-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Is \\(\\frac{(2+2t-t^2)}{3}\\) a valid PGF?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: its value at 1 is 1.",
+                  "1": "No: a negative coefficient cannot be a probability."
+                }
+              }
+            ],
+            "hint": "<p>List outcomes and probabilities. Attach each mass to the corresponding power. Check non-negativity and total mass. Read the required coefficient or event.</p>",
+            "solution": "<p>No. It equals 1 at \\(t=1\\) but has a negative coefficient for outcome 2.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l01-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>\\(G_Y(t)=k(1+2t+4t^4)\\). Find \\(k\\) and \\(P(Y\\ge2)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "k",
+                "label": "Normalising constant k",
+                "type": "number",
+                "expected": "1/7"
+              },
+              {
+                "key": "prob",
+                "label": "Probability of at least 2",
+                "type": "number",
+                "expected": "4/7"
+              }
+            ],
+            "hint": "<p>evaluate at 1.</p>",
+            "solution": "<p>At \\(t=1\\), \\(k(1+2+4)=1\\), so \\(k=\\frac17\\). The only supported outcome at least 2 is 4: \\(P(Y\\geq2)=4k=\\frac47\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If a PGF is not expanded, find a suitable expansion before reading the probabilities. Always check the support first.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 10,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l01-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>\\(G_Z(t)=0.2+0.5t^2+0.3t^6\\). Find \\(P(Z=1)\\) and \\(P(Z<6)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "one",
+                "label": "Probability Z = 1",
+                "type": "number",
+                "expected": "0"
+              },
+              {
+                "key": "below",
+                "label": "Probability Z < 6",
+                "type": "number",
+                "expected": "7/10"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>There is no \\(t\\) term, so \\(P(Z=1)=0\\). Below 6 the possible outcomes are 0 and 2. Add their masses: \\(P(Z<6)=0.2+0.5=0.7\\).</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Build and read a PGF",
+        "question": "<p>A delivery locker receives 0, 1, 2 or 4 parcels during a short interval with respective probabilities \\(0.15,0.35,0.30,0.20\\). Let \\(X\\) be the number of parcels.</p>",
+        "solution": [
+          "<p><strong>Step 1.</strong> Attach a power \\(t^r\\) to each probability.</p><p>\\[G_X(t)=0.15+0.35t+0.30t^2+0.20t^4.\\]</p>",
+          "<p><strong>Step 2.</strong> Read probabilities directly: \\(P(X=3)=0\\) (no \\(t^3\\) term); \\(P(X\\ge2)=0.30+0.20=0.50\\). The support is \\(\\{0,1,2,4\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Find a normalising constant",
+        "question": "<p>A game has PGF \\(G_X(t)=k(2+3t+5t^3)\\). Find \\(k\\) and \\(P(X>1)\\).</p>",
+        "solution": [
+          "<p>Set \\(t=1\\): \\(10k=1\\), so \\(k=\\frac{1}{10}\\). The only outcome above 1 is 3; hence \\(P(X>1)=5k=\\frac{1}{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "3 · A missing coefficient",
+        "question": "<p>Suppose \\(G_X(t)=a+0.4t+0.1t^2+0.2t^5\\). Find \\(a\\) and \\(P(1<X\\le 5)\\).</p>",
+        "solution": [
+          "<p>The coefficients sum to 1, so \\(a=0.3\\). The required event consists of outcomes 2 and 5, giving \\(0.1+0.2=0.3\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-1",
+        "title": "Prerequisite check 1",
+        "prompt": "<p>A random variable takes values 0, 1, 3 with probabilities \\(\\frac{1}{4},\\frac{1}{2},\\frac{1}{4}\\). Find its mean.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "mean",
+            "label": "Mean",
+            "type": "number",
+            "expected": "5/4"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Differentiate before substituting:</p><p>\\[G'(t)=\\frac{3 t^{2}}{4} + \\frac{1}{2},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=\\frac{3 t}{2}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=\\frac{5}{4},\\qquad G^{\\prime\\prime}(1)=\\frac{3}{2}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{3}{2}+\\frac{5}{4}-(\\frac{5}{4})^2=\\frac{19}{16}.\\]</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-2",
+        "title": "Prerequisite check 2",
+        "prompt": "<p>For the same variable find its variance.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "variance",
+            "label": "Variance",
+            "type": "number",
+            "expected": "19/16"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Differentiate before substituting:</p><p>\\[G'(t)=\\frac{3 t^{2}}{4} + \\frac{1}{2},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=\\frac{3 t}{2}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=\\frac{5}{4},\\qquad G^{\\prime\\prime}(1)=\\frac{3}{2}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{3}{2}+\\frac{5}{4}-(\\frac{5}{4})^2=\\frac{19}{16}.\\]</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-3",
+        "title": "Prerequisite check 3",
+        "prompt": "<p>If \\(X\\sim\\mathrm{Bin}(5,0.3)\\), find \\(P(X=2)\\).</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "prob",
+            "label": "Probability",
+            "type": "number",
+            "expected": "3087/10000"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Use \\(\\binom52(0.3)^2(0.7)^3=0.3087\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-4",
+        "title": "Prerequisite check 4",
+        "prompt": "<p>If \\(X\\sim\\mathrm{Geo}(0.4)\\) counts trials to first success, find \\(P(X=3)\\).</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "prob",
+            "label": "Probability",
+            "type": "number",
+            "expected": "18/125"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Two failures precede the first success: \\(P(X=3)=0.6^2(0.4)=0.144\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-5",
+        "title": "Prerequisite check 5",
+        "prompt": "<p>If \\(X\\sim\\mathrm{Po}(2)\\), find \\(P(X=3)\\) exactly.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "prob",
+            "label": "Exact probability",
+            "type": "number",
+            "expected": "4*exp(-2)/3",
+            "constant": {
+              "kind": "exp",
+              "argument": "1"
+            }
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Use the Poisson mass function: \\[P(X=3)=e^{-2}\\frac{2^3}{3!}=\\frac{4e^{-2}}3.\\]</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-6",
+        "title": "Prerequisite check 6",
+        "prompt": "<p>Sum \\(1+t+t^2+t^3\\) in closed form.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "sum",
+            "label": "Closed-form finite sum in t",
+            "type": "expression",
+            "expected": "(1 - t^4)/(1 - t)",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "one",
+            "label": "Value of the original sum at t = 1",
+            "type": "number",
+            "expected": "4"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Multiply the finite sum by \\(1-t\\): all middle terms cancel, leaving \\(1-t^4\\). At \\(t=1\\) the original sum is \\(4\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-7",
+        "title": "Prerequisite check 7",
+        "prompt": "<p>Sum \\(1+0.4t+(0.4t)^2+\\cdots\\) where it converges.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "sum",
+            "label": "Closed-form infinite sum in t",
+            "type": "expression",
+            "expected": "1/(1 - 2*t/5)",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "bound",
+            "label": "Convergence bound: |t| <",
+            "type": "number",
+            "expected": "5/2"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>The common ratio is \\(0.4t\\). The sum is \\(\\frac1{1-0.4t}\\) when \\(|0.4t|<1\\), equivalently \\(|t|<\\frac52\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-8",
+        "title": "Prerequisite check 8",
+        "prompt": "<p>Find the coefficient of \\(t^2\\) in \\((2+t)^5\\).</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "coefficient",
+            "label": "Coefficient of t squared",
+            "type": "number",
+            "expected": "80"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Choose two factors contributing \\(t\\) and three contributing 2: \\(\\binom52 2^3=80\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-9",
+        "title": "Prerequisite check 9",
+        "prompt": "<p>Expand \\((1-t)^{-2}\\) up to degree 3.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "poly",
+            "label": "Polynomial through degree 3",
+            "type": "expression",
+            "expected": "4*t^3 + 3*t^2 + 2*t + 1",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>For the expansion \\((1-t)^{-2}\\), the coefficient of \\(t^r\\) is \\(r+1\\). Through degree 3 this gives \\(1+2t+3t^2+4t^3\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-10",
+        "title": "Prerequisite check 10",
+        "prompt": "<p>Expand \\(e^{2t}\\) up to degree 3.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "poly",
+            "label": "Polynomial through degree 3",
+            "type": "expression",
+            "expected": "4*t^3/3 + 2*t^2 + 2*t + 1",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Use \\(e^u=1+u+\\frac{u^2}{2!}+\\frac{u^3}{3!}+\\cdots\\), with \\(u=2t\\). The cubic coefficient is \\(\\frac8{6}=\\frac43\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-11",
+        "title": "Prerequisite check 11",
+        "prompt": "<p>Differentiate \\(\\frac{t}{3-2t}\\) twice.</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "first",
+            "label": "First derivative in t",
+            "type": "expression",
+            "expected": "3/(3 - 2*t)^2",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "second",
+            "label": "Second derivative in t",
+            "type": "expression",
+            "expected": "12/(3 - 2*t)^3",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>The quotient rule gives \\[\\frac{d}{dt}\\frac t{3-2t}=\\frac{3-2t+2t}{(3-2t)^2}=\\frac3{(3-2t)^2}.\\] Differentiate this using the chain rule to obtain \\(\\frac{12}{(3-2t)^3}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l01-diagnostic-12",
+        "title": "Prerequisite check 12",
+        "prompt": "<p>Independent \\(X,Y\\) have means 2, 3 and variances 4, 5. Find the mean and variance of \\(2X-Y\\).</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "mean",
+            "label": "Mean",
+            "type": "number",
+            "expected": "1"
+          },
+          {
+            "key": "variance",
+            "label": "Variance",
+            "type": "number",
+            "expected": "21"
+          }
+        ],
+        "hint": "<p>Use the probability or series rule named in the question before calculating.</p>",
+        "solution": "<p>Linearity of expectation gives \\(2(2)-3=1\\). Independence gives variance \\(2^2(4)+(-1)^2(5)=21\\).</p>"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "PGF",
+        "definition": "<p>The expectation \\(E(t^X)\\), encoding outcomes as powers and masses as coefficients.</p>"
+      },
+      {
+        "term": "Dummy variable",
+        "definition": "<p>The algebraic input \\(t\\), not an observed outcome of \\(X\\).</p>"
+      },
+      {
+        "term": "Support",
+        "definition": "<p>The values with strictly positive probability.</p>"
+      },
+      {
+        "term": "Normalisation",
+        "definition": "<p>The requirement \\(G_X(1)=1\\).</p>"
+      },
+      {
+        "term": "Coefficient",
+        "definition": "<p>The multiplier of a particular power of \\(t\\).</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Outcomes become powers</h2><p>\\[G_X(t)=\\sum_{r\\geq0}P(X=r)t^r,\\quad G_X(1)=1.\\] Check all coefficients are non-negative. For non-negative support, \\(G_X(0)=P(X=0)\\). Missing powers mean impossible outcomes. <strong>Example shown below.</strong> \\(G_X(t)=0.15+0.35t+0.30t^2+0.20t^4\\). Its coefficients sum to 1. The missing cubic term gives \\(P(X=3)=0\\); adding the masses at 2 and 4 gives \\(P(X\\geq2)=0.50\\). <strong>Check.</strong> Substituting \\(t=2\\) does not give \\(P(X=2)\\).</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/coefficients.svg\" width=\"340\" height=\"185\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>List outcomes and probabilities. Attach each mass to the corresponding power. Check non-negativity and total mass. Read the required coefficient or event.</p>",
+      "examTip": "<p>If a PGF is not expanded, find a suitable expansion before reading the probabilities. Always check the support first.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "PGFs of standard distributions",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_standard"
+      }
+    ]
+  },
+  "stats_pgf_standard": {
+    "updatedOn": "2026-12-07",
+    "description": "Derive uniform, binomial, geometric and Poisson PGFs and distinguish trials from failures in Cambridge 9231 Further Statistics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Recognise and derive the four syllabus PGFs; identify the support and distinguish the two geometric counting conventions.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall the PGF definition, finite and infinite geometric series, binomial expansion and the exponential series.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/geometric-trials.svg\" width=\"350\" height=\"205\" alt=\"With p=0.3, trials start at 1; shown masses continue beyond 5.\"><figcaption><p>With \\(p=0.3\\), trials start at 1; shown masses continue beyond 5.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fs-pgf-v1/geometric-failures.svg\" width=\"350\" height=\"205\" alt=\"Failures start at 0, with the same geometric decay; shown masses continue beyond 4.\"><figcaption><p>Failures start at 0, with the same geometric decay; shown masses continue beyond 4.</p></figcaption></figure>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let \\(q=1-p\\). The following standard forms are not supplied as PGFs in MF19; understand their derivations rather than memorising them without context.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Distribution</th><th scope=\"col\">Details</th></tr></thead><tbody><tr><td>Discrete uniform on \\(1,\\ldots,n\\)</td><td><p><strong>Support:</strong> \\(1,\\ldots,n\\)</p><p><strong>PGF:</strong> \\(\\dfrac{t(1-t^n)}{n(1-t)}\\)</p></td></tr><tr><td>\\(\\mathrm{Bin}(n,p)\\)</td><td><p><strong>Support:</strong> \\(0,\\ldots,n\\)</p><p><strong>PGF:</strong> \\((q+pt)^n\\)</p></td></tr><tr><td>\\(\\mathrm{Geo}(p)\\) (trials to first success)</td><td><p><strong>Support:</strong> \\(1,2,\\ldots\\)</p><p><strong>PGF:</strong> \\(\\dfrac{pt}{1-qt}\\)</p></td></tr><tr><td>\\(\\mathrm{Po}(\\lambda)\\)</td><td><p><strong>Support:</strong> \\(0,1,\\ldots\\)</p><p><strong>PGF:</strong> \\(e^{\\lambda(t-1)}\\)</p></td></tr></tbody></table></div>"
+          },
+          {
+            "kind": "text",
+            "title": "Discrete uniform — a finite geometric series",
+            "html": "<p>For equally likely integers \\(a,a+1,\\ldots,b\\), let \\(n=b-a+1\\). Then</p><p>\\[G_X(t)=\\frac{t^a}{n}(1+t+\\cdots+t^{n-1})=\\frac{t^a(1-t^n)}{n(1-t)}.\\]</p><p>At \\(t=1\\), use the original sum or the limit; the apparent \\(\\frac{0}{0}\\) is removable.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l02-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Find a closed form for a fair integer chosen from \\(0,1,2,3,4\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "Closed-form PGF in t",
+                "type": "expression",
+                "expected": "(1 - t^5)/(5 - 5*t)",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Each of the five integers has probability \\(\\frac15\\). \\[G_X(t)=\\frac15(1+t+t^2+t^3+t^4)=\\frac{1-t^5}{5(1-t)}.\\] The fraction is used for \\(t\\ne1\\); the original polynomial gives \\(G_X(1)=1\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 20,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Binomial — a binomial expansion",
+            "html": "<p>If \\(X\\sim\\mathrm{Bin}(n,p)\\), then</p><p>\\[G_X(t)=\\sum_{r=0}^n\\binom nr q^{n-r}(pt)^r=(q+pt)^n.\\]</p><p>A single Bernoulli trial has PGF \\(q+pt\\); repeated independent trials multiply these factors.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Geometric — an infinite geometric series",
+            "html": "<p>If \\(X\\) counts independent trials up to and including the first success,</p><p>\\[G_X(t)=pt+pqt^2+pq^2t^3+\\cdots=\\frac{pt}{1-qt}.\\]</p><p>The geometric series converges when \\(|qt|<1\\); for \\(0<p\\le1\\) it includes \\(t=1\\). If \\(F=X-1\\) counts failures before the first success, then \\(G_F(t)=\\frac{p}{1-qt}\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "text",
+            "title": "Poisson — the exponential series",
+            "html": "<p>For \\(X\\sim\\mathrm{Po}(\\lambda)\\),</p><p>\\[G_X(t)=e^{-\\lambda}\\sum_{r=0}^{\\infty}\\frac{(\\lambda t)^r}{r!}=e^{-\\lambda}e^{\\lambda t}=e^{\\lambda(t-1)}.\\]</p>"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Forgetting the leading \\(t\\) for trials to first success or using \\(p\\) in place of \\(q\\) as the geometric ratio.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l02-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Which is the PGF for the number of failures before success with probability \\(\\frac{1}{5}\\): \\(\\frac{t}{5-4t}\\) or \\(\\frac{1}{5-4t}\\)?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "The expression without the leading t.",
+                  "1": "The expression with a leading t."
+                }
+              }
+            ],
+            "hint": "<p>Start from the probability mass function and its support. Select a finite geometric, binomial, geometric or exponential series. Sum and check the value at 1.</p>",
+            "solution": "<p>the second; zero failures is possible.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l02-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Four independent items each pass a check with probability \\(0.8\\). Construct the PGF of the number passing.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "(4*t/5 + 1/5)^4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>One item contributes \\(0.2+0.8t\\): failure adds 0, success adds 1. The four independent factors multiply: \\[G_X(t)=(0.2+0.8t)^4.\\] This is the binomial PGF with \\(n=4\\), \\(p=0.8\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>For a 'show that' question, start from the probability mass function and use the appropriate series; simply quoting the result may not earn the method marks.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l02-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>Derive the PGF of \\(\\mathrm{Po}(3)\\).</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "exp(3*t - 3)",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Start from the mass function, not the final named PGF:</p><p>\\[G_X(t)=\\sum_{r=0}^{\\infty}t^re^{-3}\\frac{3^r}{r!}=e^{-3}\\sum_{r=0}^{\\infty}\\frac{(3t)^r}{r!}=e^{-3}e^{3t}=e^{3(t-1)}.\\] Explain the exponential-series step in your working.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l02-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>Identify the distribution with PGF \\(\\frac{2t}{5-3t}\\).</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "law",
+                "label": "Distribution",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "Geometric: trials including the first success.",
+                  "1": "Geometric: failures before the first success.",
+                  "2": "Binomial."
+                }
+              },
+              {
+                "key": "p",
+                "label": "Success probability p",
+                "type": "number",
+                "expected": "2/5"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Rewrite \\[\\frac{2t}{5-3t}=\\frac{\\frac25t}{1-\\frac35t}.\\] The numerator contains \\(t\\), so the support starts at 1. This is \\(\\mathrm{Geo}(\\frac25)\\), counting trials including success.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · A non-standard die",
+        "question": "<p>A fair four-sided die is labelled 3, 4, 5, 6. Find its PGF in closed form.</p>",
+        "solution": [
+          "<p>\\[G_X(t)=\\frac{t^3+t^4+t^5+t^6}{4}=\\frac{t^3(1-t^4)}{4(1-t)}.\\]</p>",
+          "<p>If the faces are not consecutive, sum their individual powers; do not blindly use the consecutive-uniform formula.</p>"
+        ]
+      },
+      {
+        "title": "2 · Identify the convention",
+        "question": "<p>A sensor independently detects a signal with probability \\(0.3\\) per scan. Let \\(X\\) be the number of scans up to detection and \\(F\\) the number of unsuccessful scans.</p>",
+        "solution": [
+          "<p>\\[G_X(t)=\\frac{0.3t}{1-0.7t},\\qquad G_F(t)=\\frac{0.3}{1-0.7t}.\\]</p>",
+          "<p>The former has no constant term, because at least one scan occurs; the latter has constant term \\(0.3\\).</p>"
+        ]
+      },
+      {
+        "title": "3 · Recognise a distribution",
+        "question": "<p>Given \\(G_Y(t)=(0.65+0.35t)^7\\), identify the distribution of \\(Y\\). Also identify the distribution with PGF \\(e^{2.4t-2.4}\\).</p>",
+        "solution": [
+          "<p>Given \\(G_Y(t)=(0.65+0.35t)^7\\), identify \\(Y\\). Compare the PGF to \\((q+pt)^n\\): \\(Y\\sim\\mathrm{Bin}(7,0.35)\\). Similarly, \\(e^{2.4t-2.4}\\) is the PGF of \\(\\mathrm{Po}(2.4)\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "Trials to first success",
+        "definition": "<p>A geometric count with support \\(1,2,\\ldots\\).</p>"
+      },
+      {
+        "term": "Failures before success",
+        "definition": "<p>The preceding count minus one; its support includes zero.</p>"
+      },
+      {
+        "term": "Geometric ratio",
+        "definition": "<p>The factor repeated by a geometric series; its absolute value must be below 1.</p>"
+      },
+      {
+        "term": "Removable singularity",
+        "definition": "<p>An apparent undefined point in a fraction where the original finite sum still has a value.</p>"
+      },
+      {
+        "term": "Standard PGF",
+        "definition": "<p>A function obtained by inserting a named mass function into the PGF definition.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Derive the standard forms</h2><p>\\[\\begin{gathered}G_{\\mathrm{Bin}(n,p)}(t)=(1-p+pt)^n\\\\G_{\\mathrm{Geo}(p)}(t)=\\frac{pt}{1-(1-p)t}\\\\G_{\\mathrm{Po}(\\lambda)}(t)=e^{\\lambda(t-1)}.\\end{gathered}\\] For consecutive uniform values \\(a,\\ldots,b\\), put \\(n=b-a+1\\): \\[G(t)=\\frac{t^a(1-t^n)}{n(1-t)}\\quad(t\\ne1).\\] At 1 use the finite sum, giving 1. A geometric trial count includes success; failures before success remove the leading \\(t\\). <strong>Example.</strong> Detection probability \\(0.3\\) gives \\(\\frac{0.3t}{1-0.7t}\\) for scans, or \\(\\frac{0.3}{1-0.7t}\\) for failed scans.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/geometric-trials.svg\" width=\"350\" height=\"205\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Start from the probability mass function and its support. Select a finite geometric, binomial, geometric or exponential series. Sum and check the value at 1.</p>",
+      "examTip": "<p>For a 'show that' question, start from the probability mass function and use the appropriate series; simply quoting the result may not earn the method marks.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Recovering probabilities from PGFs",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_coefficients"
+      }
+    ]
+  },
+  "stats_pgf_coefficients": {
+    "updatedOn": "2026-12-07",
+    "description": "Extract exact and cumulative probabilities from PGFs using suitable expansions, partial fractions and support checks for Cambridge 9231.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Extract exact and cumulative probabilities; choose between binomial, geometric, exponential and partial-fraction expansions; handle gaps in the support.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall standard PGFs and the expansions of a binomial power, a geometric sum and an exponential. Keep an event separate from the dummy variable.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/recovering.svg\" width=\"350\" height=\"205\" alt=\"For G_X(t)=4/(3-t)^2, the highlighted coefficient is P(X=3)=16/243.\"><figcaption><p>For \\(G_X(t)=\\frac{4}{(3-t)^2}\\), the highlighted coefficient is \\(P(X=3)=\\frac{16}{243}\\).</p></figcaption></figure>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>\\[P(X=r)=[t^r]G_X(t).\\]</p><p>For a PGF analytic at zero, an alternative is \\(P(X=r)=\\frac{G_X^{(r)}(0)}{r!}\\). Usually expanding only the terms needed is shorter. Do not differentiate a high-order polynomial repeatedly if the coefficient can be read directly. If negative powers occur, use Laurent coefficients or first shift a bounded-below support to non-negative values (Lesson 6).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Form</th><th scope=\"col\">Efficient method</th></tr></thead><tbody><tr><td>Expanded polynomial</td><td>Read the required coefficient</td></tr><tr><td>\\((a+bt)^n\\)</td><td>Binomial coefficient</td></tr><tr><td>\\(\\frac{A}{1-bt}\\)</td><td>Geometric series</td></tr><tr><td>\\(\\frac{A}{(1-bt)^m}\\)</td><td>Negative integer binomial expansion</td></tr><tr><td>\\(Ae^{bt}\\)</td><td>Exponential series</td></tr><tr><td>Rational product</td><td>Multiply truncated series or use partial fractions</td></tr><tr><td>\\(\\frac{A(t)}{1-bt^k}\\)</td><td>Expand in powers of \\(t^k\\); track support</td></tr></tbody></table></div>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l03-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(G_X(t)=\\frac{2}{5-3t}\\). Find \\(P(X=2)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Exact probability",
+                "type": "number",
+                "expected": "18/125"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Expand only as far as the requested degree:</p><p>\\[G(t)=\\frac{18 t^{2}}{125} + \\frac{6 t}{25} + \\frac{2}{5}+O(t^{3}).\\]</p><p>The probability is the coefficient, not the value at the outcome:</p><p>\\[P(X=2)=\\frac{18}{125}.\\]</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 25,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "text",
+            "title": "Cumulative events",
+            "html": "<p>For non-negative \\(X\\), \\(P(X\\le r)=\\sum_{j=0}^r[t^j]G_X(t)\\), and \\(P(X\\ge r)=1-P(X\\le r-1)\\). Use the complement when it is shorter.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Expanding the denominator without first making its constant term 1, or forgetting a factor such as \\(e^{-\\lambda}\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l03-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Which is faster for \\(P(X=4)\\) when \\(G(t)=(0.8+0.2t)^{10}\\): four derivatives or a binomial coefficient?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "Read the binomial coefficient directly.",
+                  "1": "Differentiate four times."
+                }
+              }
+            ],
+            "hint": "<p>Identify the support and required degree. Choose the shortest valid expansion. Retain only contributing degrees. Read or sum coefficients and check the event boundaries.</p>",
+            "solution": "<p>the latter gives \\(\\binom{10}{4}0.2^4 0.8^6\\) directly.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l03-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>\\(G_X(t)=\\frac{(1+t^2)e^{t-1}}{2}\\). Find \\(P(X=3)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Exact probability",
+                "type": "number",
+                "expected": "7*exp(-1)/12",
+                "constant": {
+                  "kind": "exp",
+                  "argument": "1"
+                }
+              }
+            ],
+            "hint": "<p>use terms of degrees 3 and 1 in the exponential.</p>",
+            "solution": "<p>Expand only as far as the requested degree:</p><p>\\[G(t)=\\frac{7 t^{3}}{12 e} + \\frac{3 t^{2}}{4 e} + \\frac{t}{2 e} + \\frac{1}{2 e}+O(t^{4}).\\]</p><p>The probability is the coefficient, not the value at the outcome:</p><p>\\[P(X=3)=\\frac{7}{12 e}.\\]</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the term or coefficient that generates the requested probability. For rational products, partial fractions are an option, not mandatory when a truncated product is shorter.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l03-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>\\(G_X(t)=\\frac{\\frac{2}{4-t^2}\\cdot 3}{2}=\\frac{3}{4-t^2}\\). Find \\(P(X=4)\\) and \\(P(X=3)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "four",
+                "label": "Probability X = 4",
+                "type": "number",
+                "expected": "3/64"
+              },
+              {
+                "key": "three",
+                "label": "Probability X = 3",
+                "type": "number",
+                "expected": "0"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Expand only as far as the requested degree:</p><p>\\[G(t)=\\frac{3 t^{4}}{64} + \\frac{3 t^{2}}{16} + \\frac{3}{4}+O(t^{5}).\\]</p><p>The probability is the coefficient, not the value at the outcome:</p><p>\\[P(X=4)=\\frac{3}{64}.\\] Only even powers occur; therefore \\(P(X=3)=0\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l03-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>\\(G_X(t)=\\frac{2}{3-t}\\); find \\(P(X\\ge3)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Probability X >= 3",
+                "type": "number",
+                "expected": "1/27"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>\\[G_X(t)=\\frac23\\sum_{r=0}^{\\infty}(\\frac t3)^r.\\] Add the tail from 3, or subtract the coefficients at 0, 1 and 2: \\[P(X\\geq3)=1-\\frac23(1+\\frac13+\\frac19)=\\frac1{27}.\\]</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Negative binomial expansion as an algebraic tool",
+        "question": "<p>Given \\(G_X(t)=\\frac{4}{(3-t)^2}\\), find \\(P(X=3)\\) and \\(P(X\\le1)\\).</p>",
+        "solution": [
+          "<p>\\[G_X(t)=\\frac49(1-\\frac{t}{3})^{-2}=\\frac49(1+\\frac{2t}{3}+\\frac{3t^2}{9}+\\frac{4t^3}{27}+\\cdots).\\]</p>",
+          "<p>Thus \\(P(X=3)=\\frac{16}{243}\\) and \\(P(X\\le1)=\\frac{4}{9}+\\frac{8}{27}=\\frac{20}{27}\\). In general, \\([t^r](1-at)^{-m}=\\binom{m+r-1}{r}a^r\\) for positive integer \\(m\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Polynomial times exponential",
+        "question": "<p>Suppose \\(G_X(t)=\\frac{(1+t)e^{2(t-1)}}{2}\\). Find \\(P(X=2)\\).</p>",
+        "solution": [
+          "<p>Only terms up to degree 2 are needed:</p>",
+          "<p>\\[G_X(t)=\\frac{e^{-2}}2(1+t)(1+2t+2t^2+\\cdots).\\]</p>",
+          "<p>The coefficient of \\(t^2\\) is \\(\\frac{e^{-2}(2+2)}{2}=2e^{-2}\\). No higher term contributes.</p>"
+        ]
+      },
+      {
+        "title": "3 · Partial fractions",
+        "question": "<p>Let \\(G_X(t)=\\frac{3}{(2-t)(4-t)}\\). This has \\(G_X(1)=1\\). Find \\(P(X=r)\\) for \\(r\\ge0\\).</p>",
+        "solution": [
+          "<p>Write</p>",
+          "<p>\\[G_X(t)=\\frac{\\frac{3}{2}}{2-t}-\\frac{\\frac{3}{2}}{4-t}=\n\\frac{\\frac{3}{4}}{1-\\frac{t}{2}}-\\frac{\\frac{3}{8}}{1-\\frac{t}{4}}.\\]</p>",
+          "<p>Expand each term separately:</p>",
+          "<p>\\[P(X=r)=\\frac34(\\frac12)^r-\\frac38(\\frac14)^r.\\]</p>",
+          "<p>For example, \\(P(X=2)=\\frac{21}{128}\\). Although one partial-fraction term has a minus sign, the combined coefficients are non-negative.</p>"
+        ]
+      },
+      {
+        "title": "4 · Odd and even powers",
+        "question": "<p>Given \\(G_X(t)=\\frac{(t+t^2)}{3-t^2}\\), describe its probabilities at odd and even values. Find \\(P(X=5)\\).</p>",
+        "solution": [
+          "<p>Let \\(G_X(t)=\\frac{(t+t^2)}{3-t^2}\\). Then</p>",
+          "<p>\\[G_X(t)=\\frac13(t+t^2)\\sum_{j=0}^{\\infty}(\\frac{t^2}{3})^j.\\]</p>",
+          "<p>Hence \\(P(X=2j+1)=P(X=2j+2)=3^{-(j+1)}\\) for \\(j\\ge0\\). In particular \\(P(X=5)=\\frac{1}{27}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "Coefficient extraction",
+        "definition": "<p>Reading \\(P(X=r)\\) as the coefficient \\([t^r]G_X(t)\\).</p>"
+      },
+      {
+        "term": "Truncated expansion",
+        "definition": "<p>Keeping only the degrees able to contribute to the event.</p>"
+      },
+      {
+        "term": "Cumulative event",
+        "definition": "<p>An event involving the sum of several supported masses.</p>"
+      },
+      {
+        "term": "Partial fractions",
+        "definition": "<p>Splitting a rational function into terms with simpler expansions.</p>"
+      },
+      {
+        "term": "Gapped support",
+        "definition": "<p>A support omitting some integer values, represented by missing powers.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Choose the coefficient method</h2><p>Use binomial coefficients for \\((a+bt)^n\\), geometric or negative-integer binomial expansion for rational factors, and the exponential series for \\(e^{bt}\\). Shift the target degree for every leading power. <strong>Example.</strong> For \\(G(t)=\\frac4{(3-t)^2}\\), \\[P(X=3)=\\frac49\\cdot4(\\frac13)^3=\\frac{16}{243}.\\] A general coefficient is \\(\\binom{m+r-1}{r}a^r\\) in \\((1-at)^{-m}\\). Derivatives at zero divide by \\(r!\\); derivatives at one are for moments.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/recovering.svg\" width=\"350\" height=\"205\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Identify the support and required degree. Choose the shortest valid expansion. Retain only contributing degrees. Read or sum coefficients and check the event boundaries.</p>",
+      "examTip": "<p>Show the term or coefficient that generates the requested probability. For rational products, partial fractions are an option, not mandatory when a truncated product is shorter.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Expected value, variance and unknown parameters",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_moments"
+      }
+    ]
+  },
+  "stats_pgf_moments": {
+    "updatedOn": "2026-12-07",
+    "description": "Use PGF derivatives to find means and variances and recover unknown probabilities in Cambridge 9231 Further Statistics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Apply the MF19 identities, explain why they work, differentiate before substitution and solve inverse problems involving unknown probabilities.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall the power, product, chain and quotient differentiation rules. Know the difference between a first moment and a variance.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/moments.svg\" width=\"350\" height=\"205\" alt=\"For G_X(t)=0.2+0.3t+0.5t^3, the mean is 1.8, between supported outcomes.\"><figcaption><p>For \\(G_X(t)=0.2+0.3t+0.5t^3\\), the mean is \\(1.8\\), between supported outcomes.</p></figcaption></figure>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For finite first and second moments,</p><p>\\[E(X)=G'_X(1),\\qquad G''_X(1)=E[X(X-1)].\\]</p><p>The second identity follows by differentiating \\(\\sum p_rt^r\\) twice; a term becomes \\(r(r-1)p_rt^{r-2}\\). Therefore</p><p>\\[E(X^2)=G''_X(1)+G'_X(1),\\]</p><p>\\[\\operatorname{Var}(X)=G''_X(1)+G'_X(1)-[G'_X(1)]^2.\\]</p><p>MF19 supplies the mean and variance formulae. It does not turn the second derivative alone into a variance.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "exploration",
+            "id": "fs-pgf-v1-l04-explorer",
+            "exploration": "pgf-builder",
+            "moments": true
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l04-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(G_X(t)=\\frac{(1+2t+t^2)}{4}\\). Find \\(E(X)\\) and \\(\\operatorname{Var}(X)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "mean",
+                "label": "Mean",
+                "type": "number",
+                "expected": "1"
+              },
+              {
+                "key": "variance",
+                "label": "Variance",
+                "type": "number",
+                "expected": "1/2"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Differentiate before substituting:</p><p>\\[G'(t)=\\frac{t}{2} + \\frac{1}{2},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=\\frac{1}{2}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=1,\\qquad G^{\\prime\\prime}(1)=\\frac{1}{2}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{1}{2}+1-(1)^2=\\frac{1}{2}.\\]</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 20,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Substituting \\(t=1\\) before differentiating turns the PGF into a constant and destroys the moment information.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l04-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>A student obtains \\(G'(1)=2\\) and \\(G''(1)=5\\). Is the variance 5?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: the second derivative at 1 is the variance.",
+                  "1": "No: the variance is 3."
+                }
+              }
+            ],
+            "hint": "<p>Differentiate before substitution. Find the first and second derivatives at 1. Add the mean to the second factorial moment, then subtract its square. Check any recovered parameters.</p>",
+            "solution": "<p>No, it is \\(5+2-4=3\\). The second derivative gives \\(E[X(X-1)]\\), so add the mean before subtracting its square.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l04-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>\\(G_Y(t)=\\frac{4}{5-t}\\). Find its mean and variance using derivatives.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "mean",
+                "label": "Mean",
+                "type": "number",
+                "expected": "1/4"
+              },
+              {
+                "key": "variance",
+                "label": "Variance",
+                "type": "number",
+                "expected": "5/16"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Differentiate before substituting:</p><p>\\[G'(t)=\\frac{4}{(5 - t)^{2}},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=- \\frac{8}{(t - 5)^{3}}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=\\frac{1}{4},\\qquad G^{\\prime\\prime}(1)=\\frac{1}{8}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{1}{8}+\\frac{1}{4}-(\\frac{1}{4})^2=\\frac{5}{16}.\\]</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If the instruction is 'using the PGF', show the relevant derivatives and their values at 1. A standard distribution formula alone does not demonstrate the required method.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l04-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>\\(G_Z(t)=a+bt+ct^2\\), \\(E(Z)=1.2\\), \\(\\operatorname{Var}(Z)=0.56\\). Find the coefficients.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "a",
+                "label": "Coefficient a",
+                "type": "number",
+                "expected": "1/5"
+              },
+              {
+                "key": "b",
+                "label": "Coefficient b",
+                "type": "number",
+                "expected": "2/5"
+              },
+              {
+                "key": "c",
+                "label": "Coefficient c",
+                "type": "number",
+                "expected": "2/5"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Normalisation and the mean give \\(a+b+c=1\\), \\(b+2c=1.2\\). Rearrange the variance formula: \\[2c=G\\!\\,{}^{\\prime\\prime}(1)=0.56+1.2^2-1.2=0.8.\\] Thus \\(c=0.4\\), \\(b=1.2-0.8=0.4\\), \\(a=1-0.4-0.4=0.2\\). All probabilities are non-negative.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l04-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>\\(G_W(t)=(0.75+0.25t)^8\\). Prove using derivatives that its mean is 2 and variance is 1.5.</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "first",
+                "label": "First derivative in t",
+                "type": "expression",
+                "expected": "2*(t/4 + 3/4)^7",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              },
+              {
+                "key": "second",
+                "label": "Second derivative in t",
+                "type": "expression",
+                "expected": "7*(t + 3)^6/8192",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              },
+              {
+                "key": "variance",
+                "label": "Variance",
+                "type": "number",
+                "expected": "3/2"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Differentiate before substituting:</p><p>\\[G'(t)=2 (\\frac{t}{4} + \\frac{3}{4})^{7},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=\\frac{7 (t + 3)^{6}}{8192}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=2,\\qquad G^{\\prime\\prime}(1)=\\frac{7}{2}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{7}{2}+2-(2)^2=\\frac{3}{2}.\\]</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Polynomial and independent cross-check",
+        "question": "<p>For \\(G_X(t)=0.2+0.3t+0.5t^3\\), use derivatives to find the mean and variance. Check using the distribution.</p>",
+        "solution": [
+          "<p>Let \\(G_X(t)=0.2+0.3t+0.5t^3\\).</p>",
+          "<p>\\[G'_X(t)=0.3+1.5t^2,\\quad G''_X(t)=3t.\\]</p>",
+          "<p>At 1 these are \\(1.8\\) and \\(3\\). Thus \\(E(X)=1.8\\) and \\(\\operatorname{Var}(X)=3+1.8-1.8^2=1.56\\).</p>",
+          "<p>Cross-check using the distribution: \\(E(X^2)=0.3+9(0.5)=4.8\\); subtract \\(1.8^2\\) to get \\(1.56\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Rational PGF",
+        "question": "<p>Let \\(G_Y(t)=\\frac{3t}{5-2t}\\). Differentiate before setting \\(t=1\\):</p>",
+        "solution": [
+          "<p>\\[G'_Y(t)=\\frac{15}{(5-2t)^2},\\quad G''_Y(t)=\\frac{60}{(5-2t)^3}.\\]</p>",
+          "<p>\\[E(Y)=\\frac53,\\qquad \\operatorname{Var}(Y)=\\frac{20}{9}+\\frac53-\\frac{25}{9}=\\frac{10}{9}.\\]</p>"
+        ]
+      },
+      {
+        "title": "3 · Recover three probabilities",
+        "question": "<p>Let \\(G_X(t)=a+bt+ct^2\\), with \\(E(X)=0.9\\) and \\(\\operatorname{Var}(X)=0.49\\). Find \\(a,b,c\\).</p>",
+        "solution": [
+          "<p>Normalisation gives \\(a+b+c=1\\). Also \\(G'_X(1)=b+2c=0.9\\), and</p>",
+          "<p>\\[G''_X(1)=0.49+0.9^2-0.9=0.4=2c.\\]</p>",
+          "<p>Thus \\(c=0.2\\), \\(b=0.5\\), \\(a=0.3\\). Verify all are non-negative and sum to 1.</p>"
+        ]
+      },
+      {
+        "title": "4 · A proof for Poisson",
+        "question": "<p>For a Poisson variable with PGF \\(e^{\\lambda(t-1)}\\), prove using derivatives that its mean and variance are both \\(\\lambda\\).</p>",
+        "solution": [
+          "<p>If \\(G_X(t)=e^{\\lambda(t-1)}\\), then \\(G'_X(t)=\\lambda G_X(t)\\) and \\(G''_X(t)=\\lambda^2G_X(t)\\). Evaluating at 1 gives \\(\\lambda\\) and \\(\\lambda^2\\), so \\(E(X)=\\lambda\\) and \\(\\operatorname{Var}(X)=\\lambda\\). This is a derivation using the PGF, not just a quotation of known moments.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "First moment",
+        "definition": "<p>The mean \\(G_X'(1)\\), when finite.</p>"
+      },
+      {
+        "term": "Second factorial moment",
+        "definition": "<p>The value \\(G_X^{\\prime\\prime}(1)=E[X(X-1)]\\).</p>"
+      },
+      {
+        "term": "Second moment",
+        "definition": "<p>\\(E(X^2)=G_X^{\\prime\\prime}(1)+G_X'(1)\\).</p>"
+      },
+      {
+        "term": "Variance",
+        "definition": "<p>\\(G_X^{\\prime\\prime}(1)+G_X'(1)-[G_X'(1)]^2\\).</p>"
+      },
+      {
+        "term": "Inverse moment problem",
+        "definition": "<p>Recovering unknown probabilities from normalisation and moments.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Differentiate before substituting</h2><p>\\[\\begin{gathered}\\mu=G_X'(1),\\quad G_X^{\\prime\\prime}(1)=E[X(X-1)]\\\\\\operatorname{Var}(X)=G_X^{\\prime\\prime}(1)+\\mu-\\mu^2.\\end{gathered}\\] These identities require the relevant finite moments. For unknown coefficients use normalisation as a separate equation. <strong>Example.</strong> \\(G_X(t)=0.2+0.3t+0.5t^3\\) has \\(G_X'(1)=1.8\\), \\(G_X^{\\prime\\prime}(1)=3\\), so variance \\(3+1.8-1.8^2=1.56\\). <strong>Check.</strong> The second derivative alone is not the variance.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/moments.svg\" width=\"350\" height=\"205\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Differentiate before substitution. Find the first and second derivatives at 1. Add the mean to the second factorial moment, then subtract its square. Check any recovered parameters.</p>",
+      "examTip": "<p>If the instruction is 'using the PGF', show the relevant derivatives and their values at 1. A standard distribution formula alone does not demonstrate the required method.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Sums of independent random variables",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_sums"
+      }
+    ]
+  },
+  "stats_pgf_sums": {
+    "updatedOn": "2026-12-07",
+    "description": "Combine independent count distributions, extract probabilities and recover a missing summand with PGFs for Cambridge 9231.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Explain convolution, calculate a probability from the product PGF, identify closure of standard distributions and recover a missing summand.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall independent events, polynomial multiplication and the coefficient interpretation of a PGF.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For independent integer-valued \\(X,Y\\),</p><p>\\[G_{X+Y}(t)=E(t^Xt^Y)=E(t^X)E(t^Y)=G_X(t)G_Y(t).\\]</p><p>If \\(p_i=P(X=i)\\) and \\(q_j=P(Y=j)\\), the coefficient of \\(t^r\\) in the product is \\(\\sum_i p_iq_{r-i}\\). Each product corresponds to an independent pair of outcomes with total \\(r\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Pair \\((X,Y)\\)</th><th scope=\"col\">Independent probability</th></tr></thead><tbody><tr><td>\\((0,0)\\)</td><td>\\(\\frac{1}{5}\\times \\frac{3}{5}=\\frac{3}{25}\\)</td></tr><tr><td>\\((0,1)\\)</td><td>\\(\\frac{1}{5}\\times \\frac{2}{5}=\\frac{2}{25}\\)</td></tr><tr><td>\\((1,0)\\)</td><td>\\(\\frac{3}{10}\\times \\frac{3}{5}=\\frac{9}{50}\\)</td></tr><tr><td>\\((1,1)\\) <strong>Included</strong></td><td>\\(\\frac{3}{10}\\times \\frac{2}{5}=\\frac{3}{25}\\)</td></tr><tr><td>\\((2,0)\\) <strong>Included</strong></td><td>\\(\\frac{1}{2}\\times \\frac{3}{5}=\\frac{3}{10}\\)</td></tr><tr><td>\\((2,1)\\)</td><td>\\(\\frac{1}{2}\\times \\frac{2}{5}=\\frac{1}{5}\\)</td></tr></tbody></table></div><p>For total 2 include \\((1,1)\\) and \\((2,0)\\): \\[P(X+Y=2)=0.12+0.30=0.42.\\]</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "exploration",
+            "id": "fs-pgf-v1-l05-explorer",
+            "exploration": "pgf-convolution"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l05-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(G_X=\\frac{(1+t)}{2}\\), \\(G_Y=\\frac{(1+2t^2)}{3}\\), independent. Find \\(P(X+Y=3)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Probability of total 3",
+                "type": "number",
+                "expected": "1/3"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Independence gives \\[G_{X+Y}(t)=\\frac{(1+t)(1+2t^2)}6=\\frac{1+t+2t^2+2t^3}6.\\] The coefficient of \\(t^3\\) is \\(\\frac26=\\frac13\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 20,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "text",
+            "title": "Moments of sums",
+            "html": "<p>Differentiate the product, using \\(G_X(1)=G_Y(1)=1\\):</p><p>\\[G'_S(1)=G'_X(1)+G'_Y(1),\\] \\[G''_S(1)=G''_X(1)+2G'_X(1)G'_Y(1)+G''_Y(1).\\]</p><p>Substitution into the variance formula cancels the cross term: \\(\\operatorname{Var}(S)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)\\) for independent variables. Expectations add even without independence.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding the PGFs instead of multiplying; the resulting value at \\(t=1\\) would be 2 rather than 1.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l05-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If \\(X\\sim\\mathrm{Bin}(3,0.2)\\) and \\(Y\\sim\\mathrm{Bin}(4,0.8)\\) independently, is \\(X+Y\\sim\\mathrm{Bin}(7,0.5)\\)?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "No: the success probabilities differ.",
+                  "1": "Yes: averaging their success probabilities is sufficient."
+                }
+              }
+            ],
+            "hint": "<p>Justify independence. Multiply the component PGFs. Include every pair with the required total. Identify a named law only when all its parameters and form agree.</p>",
+            "solution": "<p>No; the individual success probabilities differ.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l05-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Independent \\(X\\sim\\mathrm{Po}(2)\\) and \\(Y\\sim\\mathrm{Po}(3)\\). Use PGFs to identify \\(X+Y\\) and find \\(P(X+Y=1)\\).</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF of the sum in t",
+                "type": "expression",
+                "expected": "exp(5*t - 5)",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              },
+              {
+                "key": "prob",
+                "label": "Probability of total 1",
+                "type": "number",
+                "expected": "5*exp(-5)",
+                "constant": {
+                  "kind": "exp",
+                  "argument": "1"
+                }
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Multiply the independent Poisson PGFs: \\[G_{X+Y}(t)=e^{2(t-1)}e^{3(t-1)}=e^{5(t-1)}.\\] This identifies \\(\\mathrm{Po}(5)\\). The coefficient of \\(t\\) is \\(5e^{-5}\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If asked only for the minimum possible sum or its probability, use the lowest non-zero powers and their coefficients; do not expand a large product unnecessarily.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l05-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>Independent \\(X\\sim\\mathrm{Bin}(2,\\frac{1}{2})\\), \\(Y\\sim\\mathrm{Po}(1)\\). Find \\(P(X+Y=1)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Exact probability of total 1",
+                "type": "number",
+                "expected": "3*exp(-1)/4",
+                "constant": {
+                  "kind": "exp",
+                  "argument": "1"
+                }
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Expand only as far as the requested degree:</p><p>\\[G(t)=\\frac{3 t}{4 e} + \\frac{1}{4 e}+O(t^{2}).\\]</p><p>The probability is the coefficient, not the value at the outcome:</p><p>\\[P(X=1)=\\frac{3}{4 e}.\\] Equivalently add the pairs \\((X,Y)=(0,1),(1,0)\\), whose probabilities are \\(\\frac1{4e}\\) and \\(\\frac1{2e}\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l05-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>\\(G_{X+Y}=\\frac{(1+t)^3}{8}\\), \\(G_X=\\frac{(1+t)}{2}\\), with independence. Find \\(G_Y\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF of Y in t",
+                "type": "expression",
+                "expected": "(t + 1)^2/4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>For independent summands, divide by the known factor: \\[G_Y(t)=\\frac{(1+t)^3}{8}\\div\\frac{1+t}2=\\frac{(1+t)^2}4.\\] Its coefficients are non-negative and sum to 1; it is a valid binomial PGF.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Finite distributions",
+        "question": "<p>Let \\(G_X(t)=0.2+0.3t+0.5t^2\\) and \\(G_Y(t)=0.6+0.4t\\), with independence.</p>",
+        "solution": [
+          "<p>\\[G_S(t)=(0.2+0.3t+0.5t^2)(0.6+0.4t)\\] \\[=0.12+0.26t+0.42t^2+0.20t^3.\\]</p>",
+          "<p>Thus \\(P(S=2)=0.3(0.4)+0.5(0.6)=0.42\\). The two pairs are \\((1,1)\\) and \\((2,0)\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Recognise the resulting law",
+        "question": "<p>If \\(X\\sim\\mathrm{Po}(1.5)\\) and \\(Y\\sim\\mathrm{Po}(2.5)\\) independently, then \\(G_S(t)=e^{4(t-1)}\\), so \\(S\\sim\\mathrm{Po}(4)\\). Likewise independent \\(\\mathrm{Bin}(m,p)\\) and \\(\\mathrm{Bin}(n,p)\\) sum to \\(\\mathrm{Bin}(m+n,p)\\). If the success probabilities differ, this binomial closure does not generally apply.</p>",
+        "solution": [
+          "<p>If \\(X\\sim\\mathrm{Po}(1.5)\\) and \\(Y\\sim\\mathrm{Po}(2.5)\\) independently, then \\(G_S(t)=e^{4(t-1)}\\), so \\(S\\sim\\mathrm{Po}(4)\\). Likewise independent \\(\\mathrm{Bin}(m,p)\\) and \\(\\mathrm{Bin}(n,p)\\) sum to \\(\\mathrm{Bin}(m+n,p)\\). If the success probabilities differ, this binomial closure does not generally apply.</p>"
+        ]
+      },
+      {
+        "title": "3 · Two different geometric distributions",
+        "question": "<p>Let independent \\(X\\sim\\mathrm{Geo}(\\frac{1}{2})\\) and \\(Y\\sim\\mathrm{Geo}(\\frac{1}{4})\\). Find \\(P(X+Y=4)\\).</p>",
+        "solution": [
+          "<p>\\[G_S(t)=\\frac{t^2}{(2-t)(4-3t)}.\\]</p>",
+          "<p>The coefficient of \\(t^4\\) is the coefficient of \\(t^2\\) in \\(\\frac{1}{(2-t)(4-3t)}\\). Expand each factor only to degree 2:</p>",
+          "<p>\\[P(S=4)=\\frac18(\\frac14+\\frac38+\\frac9{16})=\\frac{19}{128}.\\]</p>",
+          "<p>If a general formula is required, write \\(\\frac{1}{(2-t)(4-3t)}=-\\frac{1}{2(2-t)}+\\frac{3}{2(4-3t)}\\) and expand the two geometric series.</p>"
+        ]
+      },
+      {
+        "title": "4 · Recover a summand",
+        "question": "<p>Suppose independent \\(X,Y\\) satisfy \\(G_{X+Y}(t)=(0.7+0.3t)^6\\) and \\(G_X(t)=(0.7+0.3t)^2\\). Divide to obtain \\(G_Y(t)=(0.7+0.3t)^4\\). Thus \\(Y\\sim\\mathrm{Bin}(4,0.3)\\). Check that the quotient is a valid PGF; independence is essential.</p>",
+        "solution": [
+          "<p>Suppose independent \\(X,Y\\) satisfy \\(G_{X+Y}(t)=(0.7+0.3t)^6\\) and \\(G_X(t)=(0.7+0.3t)^2\\). Divide to obtain \\(G_Y(t)=(0.7+0.3t)^4\\). Thus \\(Y\\sim\\mathrm{Bin}(4,0.3)\\). Check that the quotient is a valid PGF; independence is essential.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "Independence",
+        "definition": "<p>The condition allowing \\(E(t^Xt^Y)\\) to factor into separate expectations.</p>"
+      },
+      {
+        "term": "Convolution",
+        "definition": "<p>Adding the probabilities of every independent pair with the same total.</p>"
+      },
+      {
+        "term": "Product PGF",
+        "definition": "<p>The generating function \\(G_X(t)G_Y(t)\\) for an independent sum.</p>"
+      },
+      {
+        "term": "Closure",
+        "definition": "<p>A sum retaining a named distribution under the required common parameters.</p>"
+      },
+      {
+        "term": "Missing summand",
+        "definition": "<p>An independent component recovered by division followed by a validity check.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Multiply independent PGFs</h2><p>\\[G_{X+Y}(t)=G_X(t)G_Y(t).\\] Include every contributing pair. Means always add when finite; variances add here under independence. <strong>Example.</strong> If \\(G_X=0.2+0.3t+0.5t^2\\) and \\(G_Y=0.6+0.4t\\), the pairs for total 2 are \\((1,1)\\) and \\((2,0)\\): \\[P(X+Y=2)=0.3(0.4)+0.5(0.6)=0.42.\\] Poisson parameters add. Binomial trial counts add only when their success probabilities agree. Recover a missing independent factor by division and check it is a valid PGF.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Pair \\((X,Y)\\)</th><th scope=\"col\">Independent probability</th></tr></thead><tbody><tr><td>\\((0,0)\\)</td><td>\\(\\frac{1}{5}\\times \\frac{3}{5}=\\frac{3}{25}\\)</td></tr><tr><td>\\((0,1)\\)</td><td>\\(\\frac{1}{5}\\times \\frac{2}{5}=\\frac{2}{25}\\)</td></tr><tr><td>\\((1,0)\\)</td><td>\\(\\frac{3}{10}\\times \\frac{3}{5}=\\frac{9}{50}\\)</td></tr><tr><td>\\((1,1)\\) <strong>Included</strong></td><td>\\(\\frac{3}{10}\\times \\frac{2}{5}=\\frac{3}{25}\\)</td></tr><tr><td>\\((2,0)\\) <strong>Included</strong></td><td>\\(\\frac{1}{2}\\times \\frac{3}{5}=\\frac{3}{10}\\)</td></tr><tr><td>\\((2,1)\\)</td><td>\\(\\frac{1}{2}\\times \\frac{2}{5}=\\frac{1}{5}\\)</td></tr></tbody></table></div><p>For total 2 include \\((1,1)\\) and \\((2,0)\\): \\[P(X+Y=2)=0.12+0.30=0.42.\\]</p>",
+      "checks": "<p>Justify independence. Multiply the component PGFs. Include every pair with the required total. Identify a named law only when all its parameters and form agree.</p>",
+      "examTip": "<p>If asked only for the minimum possible sum or its probability, use the lowest non-zero powers and their coefficients; do not expand a large product unnecessarily.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Transformations and linear combinations",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_transform"
+      }
+    ]
+  },
+  "stats_pgf_transform": {
+    "updatedOn": "2026-12-07",
+    "description": "Shift, scale and combine integer-valued variables with PGFs; distinguish transformed observations from independent copies for Cambridge 9231.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 12,
+        "level": "core",
+        "intro": "<p>Construct PGFs after shifts, scaling and integer linear combinations; distinguish a transformed variable from independent copies; use signed powers correctly.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall PGF coefficients and independent sums. Distinguish reusing one observation from collecting new independent observations.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For integers \\(a,b\\), wherever the expectation exists,</p><p>\\[G_{aX+b}(t)=E(t^{aX+b})=t^bG_X(t^a).\\]</p><p>Shifting adds to every exponent; scaling multiplies every exponent. When \\(a=0\\), the variable is constant \\(b\\) and its generating function is \\(t^b\\).</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/transform-1.svg\" width=\"364\" height=\"141\" alt=\"Original distribution: P(X=0)=0.2, P(X=1)=0.3, P(X=2)=0.5.\"><figcaption><p>Original distribution: \\(P(X=0)=0.2\\), \\(P(X=1)=0.3\\), \\(P(X=2)=0.5\\).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fs-pgf-v1/transform-2.svg\" width=\"364\" height=\"141\" alt=\"Subtract 1 from each outcome; keep its probability.\"><figcaption><p>Subtract 1 from each outcome; keep its probability.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fs-pgf-v1/transform-3.svg\" width=\"364\" height=\"141\" alt=\"Double each outcome; keep its probability.\"><figcaption><p>Double each outcome; keep its probability.</p></figcaption></figure><figure><img src=\"/assets/study/9231/fs-pgf-v1/transform-4.svg\" width=\"364\" height=\"141\" alt=\"For 2-X, reflect the outcomes about 1.\"><figcaption><p>For \\(2-X\\), reflect the outcomes about 1.</p></figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "exploration",
+            "id": "fs-pgf-v1-l06-explorer",
+            "exploration": "pgf-transform"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l06-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(G_X=\\frac{(1+3t)}{4}\\). Find \\(G_{2X+3}\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "3*t^5/4 + t^3/4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Use \\(G_{aX+b}(t)=t^bG_X(t^a)\\): \\[G_{2X+3}(t)=t^3\\frac{1+3t^2}4=\\frac{t^3+3t^5}4.\\] The two outcomes become 3 and 5 with their original probabilities.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "text",
+            "title": "General rule and independence",
+            "html": "<p>For mutually independent integer-valued variables \\(X_i\\) and integer coefficients \\(a_i,c\\),</p><p>\\[G_{c+\\sum_i a_iX_i}(t)=t^c\\prod_iG_{X_i}(t^{a_i})\\]</p><p>where defined. In particular \\(G_{X-Y}(t)=G_X(t)G_Y(t^{-1})\\) for independent \\(X,Y\\). If the support extends negatively, use coefficient reasoning where the Laurent series converges; at \\(t=1\\) the required derivatives need finite moments. No advanced theory of complex generating functions is needed.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/copies-1.svg\" width=\"380\" height=\"202\" alt=\"Independent copies\"><figcaption><p>Two independent copies: \\(G_{X_1+X_2}(t)=\\frac{(1+t)^2}{4}\\).</p></figcaption></figure><figure><img src=\"/assets/study/9231/fs-pgf-v1/copies-2.svg\" width=\"380\" height=\"202\" alt=\"Doubling one observation\"><figcaption><p>One reused observation: \\(G_{2X}(t)=\\frac{(1+t^2)}{2}\\). No total of 1 is possible.</p></figcaption></figure>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing \\(aG_X(t)+b\\) for a transformation. PGFs encode powers of outcomes, not expected values directly.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l06-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Is \\(G_{X-Y}=\\frac{G_X}{G_Y}\\)?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: divide the two PGFs.",
+                  "1": "No: replace t by its reciprocal in the second factor."
+                }
+              }
+            ],
+            "hint": "<p>Transform the powers with the integer coefficients. Multiply different variables only under independence. Simplify cancelled powers and inspect the resulting support.</p>",
+            "solution": "<p>No. Subtracting outcomes means replacing \\(t\\) by \\(t^{-1}\\) in the second generating function, with independence required for multiplication.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l06-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>\\(G_X=\\frac{(1+2t+t^2)}{4}\\). Find \\(G_{2-X}\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "t^2/4 + t/2 + 1/4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Reflect the support, preserving probabilities: \\[G_{2-X}(t)=t^2\\frac{1+2t^{-1}+t^{-2}}4=\\frac{t^2+2t+1}4.\\] This particular distribution is symmetric about 1, so its PGF is unchanged.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Simplify cancelled powers before extracting coefficients, and explicitly state independence when multiplying different variables' PGFs.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l06-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>Independent \\(G_X=\\frac{(1+t)}{2}\\) and \\(G_Y=\\frac{(1+t^2)}{2}\\). Find \\(G_{X-Y}\\) and \\(P(X-Y=-1)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "Generating function in t",
+                "type": "expression",
+                "expected": "(1 + t^(-2))*(t + 1)/4",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              },
+              {
+                "key": "prob",
+                "label": "Probability of difference -1",
+                "type": "number",
+                "expected": "1/4"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>By independence, \\[G_{X-Y}(t)=G_X(t)G_Y(t^{-1})=\\frac{1+t+t^{-2}+t^{-1}}4.\\] Read the coefficient of \\(t^{-1}\\) to get \\(\\frac14\\). The negative powers prevent substitution at zero.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l06-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>\\(G_X=\\frac{(2+t)}{3}\\). Compare \\(G_{3X}\\) and \\(G_{X_1+X_2+X_3}\\) for independent copies.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "scaled",
+                "label": "Generating function of 3X in t",
+                "type": "expression",
+                "expected": "t^3/3 + 2/3",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              },
+              {
+                "key": "copies",
+                "label": "PGF of three independent copies in t",
+                "type": "expression",
+                "expected": "(t + 2)^3/27",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Reusing one observation multiplies its exponent: \\(G_{3X}(t)=G_X(t^3)=\\frac{2+t^3}3\\). Independent observations multiply PGFs: \\(G_{X_1+X_2+X_3}(t)=G_X(t)^3=\\frac{(2+t)^3}{27}\\). Their supports and intermediate probabilities differ.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · A scoring rule",
+        "question": "<p>Let \\(G_X(t)=\\frac{(1+2t+t^2)}{4}\\) and \\(Y=3X+2\\). Find \\(G_Y(t)\\), the support of \\(Y\\), \\(P(Y=5)\\) and \\(P(Y=6)\\).</p>",
+        "solution": [
+          "<p>Let \\(G_X(t)=\\frac{(1+2t+t^2)}{4}\\), and \\(Y=3X+2\\). Then</p>",
+          "<p>\\[G_Y(t)=t^2G_X(t^3)=\\frac{t^2+2t^5+t^8}{4}.\\]</p>",
+          "<p>So \\(P(Y=5)=\\frac{1}{2}\\) and \\(P(Y=6)=0\\). The support is \\(\\{2,5,8\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Negative values",
+        "question": "<p>Let \\(G_X(t)=\\frac{(2+t+3t^2)}{6}\\) and \\(Y=1-2X\\). The transformed support is \\(\\{1,-1,-3\\}\\) and</p>",
+        "solution": [
+          "<p>\\[G_Y(t)=tG_X(t^{-2})=\\frac{2t+t^{-1}+3t^{-3}}6.\\]</p>",
+          "<p>Consequently \\(P(Y=-3)=\\frac{1}{2}\\). This is a generating function with negative powers (a Laurent polynomial). Do not evaluate it at zero or apply the ordinary Maclaurin coefficient rule there. Here \\(G_Y(1)=1\\), and the mean/variance derivative identities remain valid at 1 because the moments exist.</p>"
+        ]
+      },
+      {
+        "title": "3 · Linear combination of independent variables",
+        "question": "<p>Let independent \\(X\\sim\\mathrm{Bin}(2,\\frac{1}{2})\\) and \\(Y\\sim\\mathrm{Geo}(\\frac{1}{3})\\). Find the generating function of \\(W=2X+Y-1\\).</p>",
+        "solution": [
+          "<p>\\[G_W(t)=t^{-1}G_X(t^2)G_Y(t)=\\frac{(1+t^2)^2}{4(3-2t)}.\\]</p>",
+          "<p>The factor \\(t^{-1}\\) cancels the leading \\(t\\) from \\(G_Y(t)\\). Thus \\(P(W=0)=\\frac{1}{12}\\). Although the transformation includes a negative shift, the resulting support is non-negative.</p>"
+        ]
+      },
+      {
+        "title": "4 · Dependence trap",
+        "question": "<p>Let \\(X\\) be a fair Bernoulli variable. Compare the PGFs of \\(2X\\) and \\(X_1+X_2\\) for two independent copies. Compare their probabilities of total 1.</p>",
+        "solution": [
+          "<p>If \\(X\\) is a fair Bernoulli variable, then \\(G_{2X}(t)=\\frac{(1+t^2)}{2}\\). For two independent copies, \\(G_{X_1+X_2}(t)=\\frac{(1+2t+t^2)}{4}\\). In the first case the probability of total 1 is 0, in the second it is \\(\\frac{1}{2}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "Shift",
+        "definition": "<p>Adding an integer to every exponent while retaining each probability.</p>"
+      },
+      {
+        "term": "Scaling",
+        "definition": "<p>Multiplying every exponent by an integer.</p>"
+      },
+      {
+        "term": "Laurent polynomial",
+        "definition": "<p>A finite expression that may contain negative integer powers.</p>"
+      },
+      {
+        "term": "Independent copies",
+        "definition": "<p>New mutually independent observations with the same distribution.</p>"
+      },
+      {
+        "term": "Linear combination",
+        "definition": "<p>A constant plus integer-weighted random variables.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Change exponents, retain probabilities</h2><p>\\[G_{aX+b}(t)=t^bG_X(t^a).\\] For independent \\(X,Y\\), use \\(t^cG_X(t^a)G_Y(t^b)\\) for \\(aX+bY+c\\). Integer negative outcomes produce signed powers; do not evaluate those at zero. <strong>Example shown below.</strong> If \\(G_X=0.2+0.3t+0.5t^2\\) and \\(Y=2X\\), \\[G_Y(t)=0.2+0.3t^2+0.5t^4.\\] Thus \\(P(Y=2)=0.3\\) and \\(P(Y=3)=0\\). Distinguish \\(G_X(t^2)\\) for one doubled observation from \\(G_X(t)^2\\) for independent copies.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/transform-3.svg\" width=\"364\" height=\"141\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Transform the powers with the integer coefficients. Multiply different variables only under independence. Simplify cancelled powers and inspect the resulting support.</p>",
+      "examTip": "<p>Simplify cancelled powers before extracting coefficients, and explicitly state independence when multiplying different variables' PGFs.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Repeated independent observations",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_copies"
+      }
+    ]
+  },
+  "stats_pgf_copies": {
+    "updatedOn": "2026-12-07",
+    "description": "Use powers of PGFs for repeated independent observations, selected coefficients and reconstruction in Cambridge 9231 Further Statistics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 12,
+        "level": "core",
+        "intro": "<p>Construct PGFs for repeated independent observations, extract selected probabilities efficiently, recognise the earliest possible outcomes and solve inverse problems.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall independent products, standard distributions, lowest non-zero powers and integer binomial coefficients.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/repeated-geometric.svg\" width=\"350\" height=\"205\" alt=\"Three independent \\mathrm{Geo}(0.4) counts have minimum total 3; the highlighted mass at 5 is 0.13824. The tail continues.\"><figcaption><p>Three independent \\(\\mathrm{Geo}(0.4)\\) counts have minimum total 3; the highlighted mass at 5 is \\(0.13824\\). The tail continues.</p></figcaption></figure>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For \\(n\\) independent copies \\(X_1,\\ldots,X_n\\) of \\(X\\),</p><p>\\[G_{S_n}(t)=[G_X(t)]^n,\\qquad S_n=X_1+\\cdots+X_n.\\]</p><p>If the moments exist, \\(E(S_n)=nE(X)\\) and \\(\\operatorname{Var}(S_n)=n\\operatorname{Var}(X)\\). Do not confuse the variance of the sum with \\(\\operatorname{Var}(nX)=n^2\\operatorname{Var}(X)\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "exploration",
+            "id": "fs-pgf-v1-l07-explorer",
+            "exploration": "pgf-series"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l07-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>\\(G_X=\\frac{(1+2t)}{3}\\). Find the PGF of the sum of five independent copies.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "(2*t + 1)^5/243",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Independence of the five copies allows multiplication: \\[G_S(t)=(\\frac{1+2t}3)^5=\\frac{(1+2t)^5}{243}.\\] Raising the PGF is different from replacing its input by \\(t^5\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Ignoring the leading power in geometric sums and extracting degree \\(r\\) rather than degree \\(r-n\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l07-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If the minimum of \\(X\\) is 2, can the sum of three independent copies be 5?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "0",
+                "options": {
+                  "0": "No: every total is at least 6.",
+                  "1": "Yes: independence allows the total to drop below 6."
+                }
+              }
+            ],
+            "hint": "<p>Raise the individual PGF to the number of independent copies. Remove leading powers before extracting a coefficient. Check minimum totals and validate any reconstructed root.</p>",
+            "solution": "<p>No, the minimum is 6. Every observation is at least 2. Adding three such values gives a total at least \\(2+2+2=6\\); 5 is impossible.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l07-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Four independent \\(\\mathrm{Geo}(\\frac{1}{2})\\) counts are added. Find \\(P(S=5)\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "prob",
+                "label": "Probability of total 5",
+                "type": "number",
+                "expected": "1/8"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>The minimum total is 4. After factoring \\(t^4\\), only degree 1 is needed: \\[G_S(t)=\\frac{t^4}{16}(1-\\frac t2)^{-4}.\\] \\[P(S=5)=\\frac1{16}\\binom41\\frac12=\\frac18.\\] One count is 2 and the other three are 1; there are four choices for that count.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>For a large number of copies, keep the PGF factorised and use the binomial coefficient or the first few terms needed.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l07-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>The sum of two independent identically distributed variables has PGF \\((0.3+0.7t)^8\\). Identify each law.</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "n",
+                "label": "Binomial number of trials n",
+                "type": "number",
+                "expected": "4"
+              },
+              {
+                "key": "p",
+                "label": "Binomial success probability p",
+                "type": "number",
+                "expected": "7/10"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>On \\(0\\leq t\\leq1\\) take the non-negative square root: \\[G_X(t)=(0.3+0.7t)^4.\\] Its coefficients form a valid PGF, identifying \\(X\\sim\\mathrm{Bin}(4,0.7)\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l07-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>If \\(E(X)=2\\), \\(\\operatorname{Var}(X)=3\\), compare the variance of four independent copies with the variance of \\(4X\\).</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "copies",
+                "label": "Variance of the independent sum",
+                "type": "number",
+                "expected": "12"
+              },
+              {
+                "key": "scaled",
+                "label": "Variance of 4X",
+                "type": "number",
+                "expected": "48"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>For independent copies the variances add: \\(4(3)=12\\). Reusing the same variable scales variance by the square: \\(\\operatorname{Var}(4X)=4^2(3)=48\\). Independence applies only in the first construction.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Minimum and next possible total",
+        "question": "<p>A fair spinner has scores 2, 4 and 7. Four independent spins are made. Find the minimum and next possible totals and their probabilities.</p>",
+        "solution": [
+          "<p>A fair spinner has scores 2, 4 and 7. Four independent spins are made. The smallest total is \\(8\\) and its probability is \\((\\frac{1}{3})^4=\\frac{1}{81}\\). The next possible total is \\(10\\), when exactly one score is 4 and the rest are 2; the coefficient of \\(t^{10}\\) in \\(\\frac{(t^2+t^4+t^7)^4}{81}\\) is \\(\\frac{4}{81}\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · Repeated geometric trials",
+        "question": "<p>Three independent observations from \\(\\mathrm{Geo}(0.4)\\) are added. Then</p>",
+        "solution": [
+          "<p>\\[G_S(t)=\\frac{0.4^3t^3}{(1-0.6t)^3}.\\]</p>",
+          "<p>Find \\(P(S=5)\\). The leading factor is \\(t^3\\), so extract the coefficient of \\(t^2\\) in \\((1-0.6t)^{-3}\\):</p>",
+          "<p>\\[P(S=5)=0.4^3\\binom42(0.6)^2=0.13824.\\]</p>",
+          "<p>More generally, for \\(n\\) independent geometric counts with parameter \\(p\\),</p>",
+          "<p>\\[P(S_n=n+k)=p^n\\binom{n+k-1}{k}q^k\\quad(k=0,1,\\ldots).\\]</p>",
+          "<p>This follows from the expansion; learning a separate named distribution is not required by 4.5.</p>"
+        ]
+      },
+      {
+        "title": "3 · Recover the individual law",
+        "question": "<p>Three independent identically distributed counts sum to \\(S\\) with PGF \\((0.4+0.6t)^9\\). Find the individual PGF and distribution, explaining the choice of root.</p>",
+        "solution": [
+          "<p>Three independent identically distributed variables sum to \\(S\\), with PGF \\(G_S(t)=(0.4+0.6t)^9\\). On \\(0\\le t\\le1\\), the PGF of each variable is non-negative, so the real non-negative cube root is \\((0.4+0.6t)^3\\). Each variable has distribution \\(\\mathrm{Bin}(3,0.6)\\). Check the root is a valid PGF, rather than choosing a formal algebraic root arbitrarily.</p>"
+        ]
+      },
+      {
+        "title": "4 · Mixed weights",
+        "question": "<p>Let \\(X_1,X_2,X_3\\) be independent fair Bernoulli variables and \\(S=X_1+2X_2+3X_3\\). Find \\(G_S(t)\\) and \\(P(S=3)\\).</p>",
+        "solution": [
+          "<p>Let \\(X_1,X_2,X_3\\) be independent fair Bernoulli variables and \\(S=X_1+2X_2+3X_3\\).</p>",
+          "<p>\\[G_S(t)=\\frac{(1+t)(1+t^2)(1+t^3)}8.\\]</p>",
+          "<p>Two selections give total 3: the weight-3 item only, or the weight-1 and weight-2 items. Therefore \\(P(S=3)=\\frac{2}{8}=\\frac{1}{4}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "glossary": [
+      {
+        "term": "Independent repeated observations",
+        "definition": "<p>Mutually independent variables sharing one probability law.</p>"
+      },
+      {
+        "term": "Leading power",
+        "definition": "<p>The lowest non-zero power, which determines the minimum possible sum.</p>"
+      },
+      {
+        "term": "Selected coefficient",
+        "definition": "<p>One probability obtained without expanding a whole large product.</p>"
+      },
+      {
+        "term": "Non-negative root",
+        "definition": "<p>The real PGF candidate selected on \\(0\\leq t\\leq1\\), then checked for validity.</p>"
+      },
+      {
+        "term": "Weighted copies",
+        "definition": "<p>Independent copies whose exponents are scaled separately before multiplication.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Independent copies give powers</h2><p>\\[G_{S_n}(t)=G_X(t)^n,\\quad E(S_n)=nE(X).\\] Under independence, \\(\\operatorname{Var}(S_n)=n\\operatorname{Var}(X)\\); a reused variable \\(nX\\) has variance \\(n^2\\operatorname{Var}(X)\\). <strong>Example.</strong> Three independent geometric trial counts with \\(p=0.4\\) have minimum total 3. For total 5, \\[P(S=5)=0.4^3\\binom42(0.6)^2=0.13824.\\] The leading \\(t^3\\) means extracting degree 2 from the remaining factor. For reconstruction take the non-negative root and check its coefficients and normalisation.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/repeated-geometric.svg\" width=\"350\" height=\"205\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Raise the individual PGF to the number of independent copies. Remove leading powers before extracting a coefficient. Check minimum totals and validate any reconstructed root.</p>",
+      "examTip": "<p>For a large number of copies, keep the PGF factorised and use the binomial coefficient or the first few terms needed.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      },
+      {
+        "title": "Unfamiliar distributions and exam modelling",
+        "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_modelling"
+      }
+    ]
+  },
+  "stats_pgf_modelling": {
+    "updatedOn": "2026-12-07",
+    "description": "Build PGFs for alternating trials, capped attempts, mixtures and conditional counts in Cambridge 9231 Further Statistics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What is the mathematical idea?",
+        "minutes": 15,
+        "level": "core",
+        "intro": "<p>Build a PGF directly from a probability model, distinguish stopping rules, use series and derivatives, and solve multi-part unfamiliar questions.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall support, normalisation, expansions, conditional probability, derivatives and independent products. Start a new model from its stopping rule.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/alternating-distribution.svg\" width=\"350\" height=\"205\" alt=\"With alternating success probabilities \\frac13 and \\frac12, the first two masses are each \\frac13; each failed pair multiplies later masses by \\frac13. The tail continues.\"><figcaption><p>With alternating success probabilities \\(\\frac13\\) and \\(\\frac12\\), the first two masses are each \\(\\frac13\\); each failed pair multiplies later masses by \\(\\frac13\\). The tail continues.</p></figcaption></figure>"
+          },
+          {
+            "kind": "text",
+            "title": "A reliable modelling workflow",
+            "html": "<ol><li>Define the random variable and check whether zero is possible.</li><li>List the first few probabilities or describe mutually exclusive cases.</li><li>Find a pattern; decide whether the model is finite, geometric, periodic or a mixture.</li><li>Encode probabilities as coefficients and simplify the PGF.</li><li>Verify \\(G(1)=1\\) and support. Extract the requested coefficient or differentiate, depending on the question.</li></ol>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l08-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A and B alternate, starting with A. Their independent success probabilities are \\(\\frac{1}{2}\\) and \\(\\frac{1}{4}\\). Find the PGF of the number of trials to first success.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "(t^2 + 4*t)/(8 - 3*t^2)",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>failed pair probability is \\(\\frac{3}{8}\\).</p>",
+            "solution": "<p>One failed pair has probability \\(\\frac12\\frac34=\\frac38\\) and adds two trials. The first-cycle stops contribute \\(\\frac12t+\\frac18t^2\\). Hence \\[G_X(t)=\\frac{\\frac12t+\\frac18t^2}{1-\\frac38t^2}=\\frac{4t+t^2}{8-3t^2}.\\] Check \\(G_X(1)=1\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I choose and justify the method?",
+        "minutes": 25,
+        "level": "core",
+        "intro": "<p>Pause before the steps. Choose a method and predict the first line before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/assets/study/9231/fs-pgf-v1/alternating.svg\" width=\"320\" height=\"308\" alt=\"Each failed A test leads to B; a failed B test starts another A-B pair\"><figcaption><p>Two failures have probability \\(\\frac23\\times\\frac12=\\frac13\\). They add two trials, giving repeat factor \\(\\frac{t^2}{3}\\).</p></figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Assuming every waiting-time problem has an ordinary geometric distribution. Check whether the success probability is constant and whether there is a cap.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l08-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Which operation models choosing one of two games at random, and which models adding the scores of two independent games?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Choose the justified conclusion",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Product for a choice; weighted sum for an independent sum.",
+                  "1": "Weighted sum for a choice; product for an independent sum."
+                }
+              }
+            ],
+            "hint": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+            "solution": "<p>A weighted sum for the choice; a product for the sum.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l08-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Up to four independent attempts are made, success probability \\(\\frac{1}{2}\\), stopping on success. Let \\(N\\) count attempts.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "t^4/8 + t^3/8 + t^2/4 + t/2",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>The probabilities at 1, 2 and 3 are \\(\\frac12,\\frac14,\\frac18\\). Four attempts occur whenever the first three fail, whether the fourth succeeds or fails: \\(P(N=4)=\\frac18\\). Thus \\[G_N(t)=\\frac t2+\\frac{t^2}4+\\frac{t^3}8+\\frac{t^4}8.\\]</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A 'hence' instruction asks you to use an earlier result. A 'show that' instruction requires visible algebraic steps. Give exact answers unless rounding is requested or appropriate under the paper's general instructions.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 20,
+        "level": "core",
+        "intro": "<p>Write complete working first. Use the named fields to check your results. Practice provides additional questions with fresh data; Review revisits the same skills later.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l08-your-turn-3",
+            "title": "Your turn 3",
+            "prompt": "<p>Choose one of two Bernoulli models with probabilities \\(\\frac{1}{3},\\frac{2}{3}\\); their success probabilities are \\(\\frac{1}{4},\\frac{3}{4}\\). Find the PGF of the result.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "g",
+                "label": "PGF in t",
+                "type": "expression",
+                "expected": "7*t/12 + 5/12",
+                "variables": [
+                  "t"
+                ],
+                "pgf": true
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>Condition on which model is chosen: \\[G_X(t)=\\frac13(\\frac34+\\frac14t)+\\frac23(\\frac14+\\frac34t)=\\frac5{12}+\\frac7{12}t.\\] Only one model is selected, so take a weighted sum rather than a product.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fs-pgf-v1-l08-your-turn-4",
+            "title": "Your turn 4",
+            "prompt": "<p>For \\(G(t)=\\frac{(t^2+t^3)}{4-2t^2}\\), check whether it is valid and find \\(P(X=5)\\).</p><p>Write the full argument on paper. These fields check the named results; compare your reasoning with the worked solution.</p><p>Give exact values.</p>",
+            "fields": [
+              {
+                "key": "valid",
+                "label": "Is it valid?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "No: the denominator cannot contain a square.",
+                  "1": "Yes: non-negative coefficients and total probability 1.",
+                  "2": "No: a missing constant term is forbidden."
+                }
+              },
+              {
+                "key": "prob",
+                "label": "Probability X = 5",
+                "type": "number",
+                "expected": "1/8"
+              }
+            ],
+            "hint": "<p>Read the support first, then decide whether the question asks for a coefficient, a PGF or a moment.</p>",
+            "solution": "<p>\\[G(t)=\\frac{t^2+t^3}4\\sum_{j=0}^{\\infty}(\\frac{t^2}2)^j.\\] Every coefficient is non-negative and \\(G(1)=1\\). The term of degree 5 comes from \\(t^3\\) times \\(\\frac{t^2}2\\), with coefficient \\(\\frac14\\frac12=\\frac18\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Chapter revision checklist",
+            "html": "<ul><li>Definition and coefficients; \\(G(1)=1\\); \\(G(0)=P(X=0)\\) for non-negative support.</li><li>Derive uniform, binomial, geometric and Poisson PGFs; distinguish geometric trials and failures.</li><li>Extract coefficients by choosing the right expansion; use partial fractions when helpful.</li><li>MF19: mean \\(G'(1)\\) and variance \\(G''(1)+G'(1)-[G'(1)]^2\\).</li><li>Product for independent sums; \\(t^bG_X(t^a)\\) for transformations; \\(G_X(t)^n\\) for independent copies.</li><li>Model a new process from its probabilities before selecting an algebraic method.</li></ul>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "1 · Alternating trials",
+        "question": "<p>Two independent devices A and B are tested alternately, starting with A. Each A test succeeds with probability \\(\\frac{1}{3}\\) and each B test with probability \\(\\frac{1}{2}\\). The process stops at the first success. Let \\(X\\) be the number of tests. Find the PGF, mean, variance and probability of exactly four tests.</p>",
+        "solution": [
+          "<p>A failed pair has probability \\((\\frac{2}{3})(\\frac{1}{2})=\\frac{1}{3}\\).</p>",
+          "<p>\\[P(X=2j+1)=\\frac13(\\frac13)^j,\\qquad P(X=2j+2)=\\frac23\\cdot\\frac12(\\frac13)^j\\]</p>",
+          "<p>for \\(j=0,1,\\ldots\\). Thus</p>",
+          "<p>\\[G_X(t)=\\frac{\\frac{(t+t^2)}{3}}{1-\\frac{t^2}{3}}=\\frac{t+t^2}{3-t^2}.\\]</p>",
+          "<p>Both parities must be included. Differentiating,</p>",
+          "<p>\\[G'_X(t)=\\frac{t^2+6t+3}{(3-t^2)^2},\\qquad G'_X(1)=\\frac52.\\]</p>",
+          "<p>A second derivative gives \\(G''_X(1)=7\\), hence \\(\\operatorname{Var}(X)=7+2.5-2.5^2=\\frac{13}{4}\\). Also \\(P(X=4)=\\frac{1}{9}\\).</p>"
+        ]
+      },
+      {
+        "title": "2 · A capped process",
+        "question": "<p>A student may attempt a quiz at most three times, stopping on the first pass. Attempts independently pass with probability \\(0.6\\). Let \\(N\\) be the number attempted, not the number passed.</p>",
+        "solution": [
+          "<p>\\(P(N=1)=0.6\\), \\(P(N=2)=0.4(0.6)=0.24\\), and \\(P(N=3)=0.4^2=0.16\\). The last probability includes both success and failure on the third attempt, since the third attempt is made in either case.</p>",
+          "<p>\\[G_N(t)=0.6t+0.24t^2+0.16t^3.\\]</p>",
+          "<p>So \\(E(N)=0.6+0.48+0.48=1.56\\). Do not use an uncapped geometric PGF.</p>"
+        ]
+      },
+      {
+        "title": "3 · A mixture is not a sum",
+        "question": "<p>A factory chooses machine A with probability \\(\\frac{1}{4}\\) and machine B with probability \\(\\frac{3}{4}\\). The selected machine produces a number of flaws with distribution \\(\\mathrm{Po}(1)\\) or \\(\\mathrm{Po}(3)\\) respectively. Let \\(X\\) be the number of flaws from the selected machine. Find its PGF, mean and variance.</p>",
+        "solution": [
+          "<p>Condition on the choice:</p>",
+          "<p>\\[G_X(t)=\\tfrac14e^{t-1}+\\tfrac34e^{3(t-1)}.\\]</p>",
+          "<p>This is a weighted sum of PGFs, not a product: only one machine is selected. At 1, \\(G'_X(1)=\\frac{5}{2}\\) and \\(G''_X(1)=7\\). Thus \\(\\operatorname{Var}(X)=7+\\frac{5}{2}-\\frac{25}{4}=\\frac{13}{4}\\).</p>"
+        ]
+      },
+      {
+        "title": "4 · Conditional distribution",
+        "question": "<p>Let \\(Y\\) have the distribution of \\(X\\sim\\mathrm{Po}(2)\\) conditional on \\(X>0\\). Find its PGF and the probability of a count of 2.</p>",
+        "solution": [
+          "<p>Remove the zero term and renormalise:</p>",
+          "<p>\\[G_Y(t)=\\frac{e^{2(t-1)}-e^{-2}}{1-e^{-2}}=\\frac{e^{2t}-1}{e^2-1}.\\]</p>",
+          "<p>It has \\(G_Y(0)=0\\), \\(G_Y(1)=1\\), and \\(P(Y=2)=\\frac{2}{e^2-1}\\). This is an application of conditional probability to the PGF definition, not a new syllabus distribution.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l08-mixed-1",
+        "title": "Mixed review 1",
+        "prompt": "<p>A discrete random variable has PGF \\(G(t)=k(2+t+3t^2)\\). (a) Find \\(k\\). [1] (b) Find \\(E(X)\\) and \\(\\operatorname{Var}(X)\\) using the PGF. [4]</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "k",
+            "label": "Normalising k",
+            "type": "number",
+            "expected": "1/6"
+          },
+          {
+            "key": "mean",
+            "label": "Mean",
+            "type": "number",
+            "expected": "7/6"
+          },
+          {
+            "key": "variance",
+            "label": "Variance",
+            "type": "number",
+            "expected": "29/36"
+          }
+        ],
+        "hint": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+        "solution": "<p>Normalise: \\(6k=1\\), so \\(k=\\frac16\\) (B1).</p><p>Differentiate before substituting:</p><p>\\[G'(t)=t + \\frac{1}{6},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=1.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=\\frac{7}{6},\\qquad G^{\\prime\\prime}(1)=1\\]</p><p>\\[\\operatorname{Var}(X)=1+\\frac{7}{6}-(\\frac{7}{6})^2=\\frac{29}{36}.\\]</p><p><strong>Mark allocation:</strong> (a) B1 for \\(k\\); (b) M1 for derivatives, A1 for mean, M1 for variance substitution, A1 for variance. <strong>5 marks</strong>.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l08-mixed-2",
+        "title": "Mixed review 2",
+        "prompt": "<p>Independent \\(X\\sim\\mathrm{Geo}(\\frac{1}{2})\\), \\(Y\\sim\\mathrm{Po}(2)\\). (a) Find \\(G_{X+Y}(t)\\). [2] (b) Find \\(P(X+Y=2)\\) exactly. [3]</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "g",
+            "label": "PGF of the sum in t",
+            "type": "expression",
+            "expected": "t*exp(2*t - 2)/(2 - t)",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "prob",
+            "label": "Exact probability of total 2",
+            "type": "number",
+            "expected": "5*exp(-2)/4",
+            "constant": {
+              "kind": "exp",
+              "argument": "1"
+            }
+          }
+        ],
+        "hint": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+        "solution": "<p>Independence gives \\[G_S(t)=\\frac t{2-t}e^{2(t-1)}.\\] (M1 A1). The possible pairs are \\((1,1)\\) and \\((2,0)\\) (M1). Their probabilities are \\(\\frac12(2e^{-2})\\) and \\(\\frac14e^{-2}\\) (M1), so \\[P(S=2)=\\frac{5e^{-2}}4.\\] (A1). <strong>5 marks</strong>.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l08-mixed-3",
+        "title": "Mixed review 3",
+        "prompt": "<p>Three independent observations of a count with PGF \\(\\frac{(2+t^2)}{3}\\) are added. (a) Find the PGF of the sum. [2] (b) Find \\(P(S=4)\\). [2] (c) Compare with \\(P(3X=4)\\). [1]</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "g",
+            "label": "PGF of the independent sum in t",
+            "type": "expression",
+            "expected": "(t^2 + 2)^3/27",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "sum",
+            "label": "Probability S = 4",
+            "type": "number",
+            "expected": "2/9"
+          },
+          {
+            "key": "scaled",
+            "label": "Probability 3X = 4",
+            "type": "number",
+            "expected": "0"
+          }
+        ],
+        "hint": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+        "solution": "<p>Multiply the three independent PGFs: \\(G_S(t)=\\frac{(2+t^2)^3}{27}\\) (M1 A1). Total 4 requires two scores of 2 and one of 0: \\[P(S=4)=\\binom32(\\frac13)^2\\frac23=\\frac29.\\] (M1 A1). A single reused observation \\(3X\\) can only be 0 or 6, so its probability of 4 is 0 (B1). <strong>5 marks</strong>.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fs-pgf-v1-l08-mixed-4",
+        "title": "Mixed review 4",
+        "prompt": "<p>Independent trials pass with probability \\(\\frac{1}{4}\\) up to a maximum of three attempts, stopping at the first pass. Let \\(N\\) count attempts. (a) Find the PGF. [3] (b) Use the PGF to find its mean and variance. [4]</p><p>Give exact values.</p>",
+        "fields": [
+          {
+            "key": "g",
+            "label": "PGF in t",
+            "type": "expression",
+            "expected": "9*t^3/16 + 3*t^2/16 + t/4",
+            "variables": [
+              "t"
+            ],
+            "pgf": true
+          },
+          {
+            "key": "mean",
+            "label": "Mean",
+            "type": "number",
+            "expected": "37/16"
+          },
+          {
+            "key": "variance",
+            "label": "Variance",
+            "type": "number",
+            "expected": "183/256"
+          }
+        ],
+        "hint": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+        "solution": "<p>The masses are \\(\\frac14\\), \\(\\frac34\\frac14=\\frac3{16}\\), and \\((\\frac34)^2=\\frac9{16}\\) (M1 A1). Thus \\(G_N(t)=\\frac t4+\\frac{3t^2}{16}+\\frac{9t^3}{16}\\) (A1).</p><p>Differentiate before substituting:</p><p>\\[G'(t)=\\frac{27 t^{2}}{16} + \\frac{3 t}{8} + \\frac{1}{4},\\qquad G\\!\\,{}^{\\prime\\prime}(t)=\\frac{3 (9 t + 1)}{8}.\\]</p><p>At \\(t=1\\),</p><p>\\[E(X)=\\frac{37}{16},\\qquad G^{\\prime\\prime}(1)=\\frac{15}{4}\\]</p><p>\\[\\operatorname{Var}(X)=\\frac{15}{4}+\\frac{37}{16}-(\\frac{37}{16})^2=\\frac{183}{256}.\\]</p><p><strong>Moment allocation:</strong> M1 for derivatives, A1 for their values at 1, M1 for variance substitution, A1 for variance. <strong>7 marks</strong>.</p>"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Alternating trials",
+        "definition": "<p>A stopping process with two success probabilities used in turn.</p>"
+      },
+      {
+        "term": "Cap",
+        "definition": "<p>A final allowed attempt, whose mass includes both success and failure at that attempt.</p>"
+      },
+      {
+        "term": "Mixture",
+        "definition": "<p>Choosing one law first, producing a weighted sum of its PGFs.</p>"
+      },
+      {
+        "term": "Conditional law",
+        "definition": "<p>Removing excluded masses and dividing by the remaining total probability.</p>"
+      },
+      {
+        "term": "Model check",
+        "definition": "<p>Verifying the support, coefficients and total mass before using the generating function.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<h2>Build the stopping rule before the PGF</h2><p>List mutually exclusive paths, then encode each probability. A cap includes every path that reaches the final attempt. A mixture uses a weighted sum, while adding independent counts uses a product. <strong>Example.</strong> Alternating success probabilities \\(\\frac13,\\frac12\\) produce repeat probability \\(\\frac13\\) after two failures: \\[G_X(t)=\\frac{t+t^2}{3-t^2}.\\] Derivatives give mean \\(\\frac52\\) and variance \\(\\frac{13}4\\). For a Poisson count conditioned to be positive, remove the zero mass and renormalise: \\[G_{X\\mid X>0}(t)=\\frac{e^{\\lambda t}-1}{e^\\lambda-1}.\\] Check \\(G(0)=0\\), \\(G(1)=1\\) and all requested moments.</p><figure><img src=\"/assets/study/9231/fs-pgf-v1/alternating-distribution.svg\" width=\"350\" height=\"205\" alt=\"Revision probability model\"><figcaption><p>Read the support and keep each probability attached to its outcome.</p></figcaption></figure>",
+      "checks": "<p>Define the count. List the first mutually exclusive paths. Encode the stopping or selection rule. Sum the series, check validity and use coefficients or derivatives as requested.</p>",
+      "examTip": "<p>A 'hence' instruction asks you to use an earlier result. A 'show that' instruction requires visible algebraic steps. Give exact answers unless rounding is requested or appropriate under the paper's general instructions.</p>"
+    },
+    "related": [
+      {
+        "title": "Probability generating functions: all lessons",
+        "href": "/courses/maths4u-9231-statistics/chapters/probability-generating-functions"
+      }
+    ]
+  }
+}
