@@ -8,4 +8,3 @@ for lesson in lessons:
 cols=3 if chapter=='equilibrium'else 4;canvas=Image.new('RGB',(cols*310,((len(tiles)+cols-1)//cols)*450),'white')
 for i,im in enumerate(tiles):canvas.paste(im,((i%cols)*310,(i//cols)*450))
 canvas.save(p/(chapter+'-a4-contact.png'));(p/(chapter+'-prints-qa.json')).write_text(json.dumps(report,indent=2));print(report)
-

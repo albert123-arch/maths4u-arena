@@ -90,3 +90,88 @@ The final practice screenshots exposed a presentation defect inherited from the 
 Local QA also found that the existing database clone had records for the 55 historical assets but no matching private files. Copied only those exact source bytes into its existing, validated private test-storage directory, without database writes or overwrites. All 55 files, including protected solution images, now pass HTTP and SHA-256 readback. No production storage was accessed.
 
 Reproducible HTTP, full-lesson, practice/review/resume, explorer-boundary, SVG, legacy-asset and A4 harnesses are saved under `scripts/qa/mechanics-owner-*`; see `scripts/qa/README-mechanics-owner.md`. They are loopback-only and contain no database configuration, credentials or material tokens.
+
+
+## Final chapter inventory and coverage
+
+315 Projectiles questions = 51 retained + 264 additions: 80 MC, 140 SHORT, 95 WRITTEN. 340 Equilibrium questions = 80 retained + 260 additions: 90 MC, 150 SHORT, 100 WRITTEN. Total 655, including all 131 historical questions and 524 additions. Normalized full-prompt matching and parameter/model/answer matching found zero collisions; no source question was discarded. Intentional related variants remain grouped for fresh practice rather than being counted as duplicate records.
+
+Projectiles has 24 worked examples (21 supplied plus three necessary native additions), 24 source Stop/Your Turn checks, 14 optional entry diagnostics, eight static teaching SVGs, nine native exploration modes and eight A4 sheets. Three separately marked mixed review problems are learning resources additional to the 315-question bank. Equilibrium has 27 worked examples (26 supplied plus one addition), 27 source checks, 15 optional diagnostics, all 61 supplied SVGs (nine teaching and 52 question illustrations), nine native explorations and nine A4 sheets. Historical images are preserved separately; they are not counted as new SVGs.
+
+| Syllabus outcome / priority | Lessons and evidence |
+|---|---|
+| 3.1 model assumptions, signed component equations, position/velocity/speed | Components; flight events. Distinguishes launch-relative displacement and ground height; includes horizontal/downward/vertical and no-positive-flight cases. |
+| Cartesian trajectory and inverse reconstruction | Cartesian trajectories; inverse problems. Complete elimination, coefficient recovery, unknown speed and both admissible unknown-angle roots. No bounding-parabola theory. |
+| Direction at an event and normal impact | Direction lesson. Velocity components and tangent gradient are distinguished from the chord; perpendicular impact uses the actual impact velocity and first physical intersection. |
+| Obstacles and inclined landing | Constraints lesson. Correct closed/open inequalities, wall/minimum-speed conditions, earlier impacts, and invalid below-plane launches. |
+| Optional combined projectile mechanics | Meetings/rebounds and combined mechanics. Separate clocks, normal restitution, tangent release and subsequent free flight; existing prerequisite links. These lessons do not gate 3.1 core mastery. |
+| 3.2 moment, weight at G, symmetry and equilibrium conditions | Moments and beams. Perpendicular arms, signed moments, force components, hinge reactions, admissible unilateral supports. |
+| MF19 centroids and composite bodies | Wires, laminas and solids. Circular arcs versus sectors, triangular lamina, appropriate solid/shell references, line/area/volume densities, signed moments for holes/cavities, frustums and joined solids. No required integration proofs. |
+| Suspension | Suspension lesson. Arbitrary pivot, body-fixed centroid, angle to the correct axis, stable G below the pivot and neutral case. |
+| Contact, friction and stability | Contacts and toppling. Required friction versus its bound, sign reversal, contact feasibility, reaction location at the edge, independent sliding/toppling limits and simultaneous onset. No post-limit dynamic simulation. |
+| Combined inverse and parameter modelling | Modelling lesson. Recover density/geometry/load parameters, exact coordinates, signed reactions and valid closed/open parameter intervals. Single rigid-body scope; no compulsory 3D vector mechanics. |
+
+### Projectiles
+
+| Lesson | Retained | Added | MC | SHORT | WRITTEN | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Projectile motion and components | 17 | 30 | 11 | 21 | 15 | 47 |
+| Time of flight, range and maximum height | 0 | 32 | 9 | 15 | 8 | 32 |
+| Cartesian equation of a trajectory | 17 | 32 | 11 | 21 | 17 | 49 |
+| Unknown angles and initial speed | 0 | 37 | 10 | 17 | 10 | 37 |
+| Velocity and direction of motion | 0 | 37 | 10 | 17 | 10 | 37 |
+| Targets, obstacles and inclined planes | 0 | 37 | 10 | 17 | 10 | 37 |
+| Multiple projectiles and rebounds | 17 | 28 | 10 | 19 | 16 | 45 |
+| Combined mechanics and exam modelling | 0 | 31 | 9 | 13 | 9 | 31 |
+
+### Equilibrium
+
+| Lesson | Retained | Added | MC | SHORT | WRITTEN | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Moments and equilibrium conditions | 18 | 25 | 11 | 18 | 14 | 43 |
+| Beams, hinges and support reactions | 0 | 30 | 9 | 15 | 6 | 30 |
+| Centres of mass of rods and wires | 0 | 27 | 9 | 13 | 5 | 27 |
+| Centres of mass of composite laminas | 21 | 31 | 11 | 21 | 20 | 52 |
+| Centres of mass of composite solids | 17 | 31 | 11 | 21 | 16 | 48 |
+| Suspension of rigid bodies | 0 | 29 | 9 | 14 | 6 | 29 |
+| Contact forces and limiting friction | 24 | 29 | 11 | 21 | 21 | 53 |
+| Sliding, toppling and stability | 0 | 33 | 9 | 17 | 7 | 33 |
+| Advanced equilibrium and exam modelling | 0 | 25 | 10 | 10 | 5 | 25 |
+
+
+## Lesson-stage commits
+
+| Stage | Local commit |
+|---|---|
+| Source inventory and preservation baseline | e9741d0c |
+| Projectiles 1–8, in order | b7ac421c, a08596a1, 8752f965, 8f7389f3, 985661c0, df37ba09, c3027289, c8db547b |
+| Equilibrium 1–9, in order | cb656b6d, 01bb41c3, f95f7983, c5f29d9d, 6c74a5cf, eb57bf5b, 0afd62ae, fad0ca69, b6c33dec |
+| Hydration/hidden formula/rounding corrections | 561cfdd7, 56b72a64 |
+| Bounded velocity arrows, typeset hints, selectors/optional time, exact zero arms | 0703cefd, 100a9dea, 50bb1d96, 5c8baee0 |
+| Given dimensions in SVG; retained hybrid-skill mapping | 63452342, 30c7498b |
+| Complete-solution-first display, typeset final answers, reproducible QA harnesses | fed891a8 |
+
+Each lesson stage includes its independent mathematics/checker/rendering/model tests. Full database and browser acceptance is additional to these stage checks. No commit in this task was pushed or deployed.
+
+
+## Completed final acceptance
+
+Application build: `fed891a8` (the subsequent acceptance commit changes documentation and one QA-only whitespace line). Both packages have passed the following on the final locally built application:
+
+| Gate | Actual result |
+|---|---|
+| Supplied mathematics QA | Projectiles 1,890 assertions; Equilibrium 2,869, including 325 independently recomputed model answers. |
+| Unchanged source preview tests | Projectiles 23 states; Equilibrium 83 checks. Browser-launch compatibility only is adapted for installed Chrome. |
+| Native regression suite | 100 passed, zero failures/skips. Includes original neighbouring mechanics editions, content packages, exact answers and archive boundary regressions. |
+| Native localhost checker and support | All 80 teaching/diagnostic checks; 460 automatic questions with correct, wrong and missing answers; 195 manual written items; 1,965 Hint/Solution/Guidance requests. Multipart guidance totals equal declared marks. |
+| All-lesson browser acceptance | 68 views at 360 and 1280 px in light and dark modes, 204 successful source-check submissions, all worked-example steps/reveals. Zero page errors, duplicate IDs, missing open controls, KaTeX errors, failed images or page overflow. |
+| Practice and review journeys | 34 desktop/mobile lesson journeys, each exercising MC, SHORT and WRITTEN, separate support panels, paper-completion gating, fresh variants, reload/resume and review. Representative automatic/written historical IDs still open and check. All 13 distinct prerequisite links return 200. |
+| Native explorations | All 18 modes; 54 boundary/keyboard checks. Includes no real target, vertical/zero velocity, invalid wall/incline flight, restitution endpoints, invalid holes, lost support, reversed moments, suspension pivots, insufficient friction and simultaneous first limits. |
+| Illustrations | All 69 new SVGs return valid SVG content, no raster/script payload; visual contact sheets reviewed. All 55 historical image/support files match original source and HTTP SHA-256. |
+| A4 | All 17 final PDFs have one page, text inside page bounds, loaded vector diagrams and rendered mathematics; rendered sheets reviewed. |
+| Types/build | TypeScript and ESLint pass. Node 22 Webpack/Hostinger build passes; artifact audit: 33,971 files, no private dotenv, test fixtures or detected credentials. |
+| Preservation/replay | All 21 protected tables match the pre-import/pre-browser baseline; all 131 original task/version/content/lesson hashes and progress aliases preserved. Repeat import: ALREADY_APPLIED, create/update/retire/lesson changes all zero. |
+
+Sanitized machine-readable result: `docs/audit/fm-owner-acceptance-20261207.json`. Detailed screenshots, PDFs and loopback API logs stay in `.local`, not in release files. Last measured free space: C 40.21 GiB, D 91.84 GiB. One canonical repository and one existing QA database were reused; no user program was closed.
+
+No unresolved functional or mathematical defect was found in the completed checks. Proofs, derivations, sketches and method marks intentionally require teacher/self-assessment; an accepted final value is not full method credit. A later production release still requires separate owner approval and the existing backup/import procedure. The public site, private live archive, production progress and maths4u.sbs were not modified.
