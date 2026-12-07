@@ -352,4 +352,10 @@ _EQ_HINTS=[
  ('Use the solid hemisphere centre height 3r/8 above its plane face, not r/2.','Compare the horizontal pushing force at toppling with the candidate sliding force mu W.'),
  ('Find the common-axis centroid first, then compare its height with the support radius.','Use signed areas to find G, then form the triangle from the specified suspension corner.')]
 for chapter,hints in [('projectiles',_PROJECTILE_HINTS),('equilibrium',_EQ_HINTS)]:
- for n,values in enumerate(hints,1):TEACHING[chapter,n]['yt_hints']=values
+ for n,values in enumerate(hints,1):
+  replacements=[('H=h+u_y t-5t^2',r'$H=h+u_y t-5t^2$'),('g/(2u_x²)',r'$\frac{g}{2u_x^2}$'),('k=tan(theta)',r'$k=\tan\theta$'),('tan(theta)',r'$\tan\theta$'),('coefficient of x with','coefficient of $x$ with'),('coefficient of x² with',r'coefficient of $x^2$ with'),('Use y and v_y','Use $y$ and $v_y$'),('v_y=u_y-gt',r'$v_y=u_y-gt$'),('at the stated x.','at the stated $x$.'),('xFy-yFx',r'$xF_y-yF_x$'),('at x=0','at $x=0$'),('Ah/3',r'$\frac{Ah}{3}$'),('h/4',r'$\frac{h}{4}$'),('20-P',r'$20-P$'),('mu R',r'$\mu R$'),('mu W',r'$\mu W$'),('3r/8',r'$\frac{3r}{8}$'),('r/2',r'$\frac{r}{2}$')]
+  formatted=[]
+  for value in values:
+   for old,new in replacements:value=value.replace(old,new)
+   formatted.append(value)
+  TEACHING[chapter,n]['yt_hints']=formatted
