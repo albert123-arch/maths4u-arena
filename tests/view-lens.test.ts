@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inRequestView, type RequestView } from "../src/lib/request-view";
 import { guardViewRequest } from "../src/lib/view-lens";
+import { gradeStudyCheck, studyCheckSolution } from "../src/lib/authored-study";
 import { freshIndependent } from "../src/lib/dashboard-evidence";
 import type { Evidence } from "../src/lib/square-model";
 
@@ -17,6 +18,23 @@ test("role preview allows only ephemeral check/help operations", () => {
   for (const route of ["learning/square/check", "learning/quadratics/factorisation/help", "learning/square/open", "catalog/tasks/t/support", "view/preview/works/w/check", "view/preview/tasks/t/check"]) assert.doesNotThrow(() => call("ROLE", route));
   for (const route of ["study/start", "attempts/a/save", "attempts/a/submit", "learning/square/import", "learning/square/self-assess", "profile", "basket", "classes", "works", "admin/users/u", "auth/login", "auth/register", "view/enter"]) assert.throws(() => call("ROLE", route), /PREVIEW_NO_WRITES/);
 });
+test("role preview can read the exact public PGF worked solution without recording an answer", () => {
+  const route = "learning/study-solution";
+  assert.doesNotThrow(() => call("ROLE", route));
+  assert.doesNotThrow(() => call(null, route));
+  assert.throws(() => call("USER", route), /VIEW_READ_ONLY/);
+  assert.throws(() => call("ROLE", route, "POST", "stale"), /VIEW_CHANGED/);
+  assert.throws(() => call("ROLE", route, "POST", ""), /VIEW_CHANGED/);
+  for (const method of ["PATCH", "DELETE"]) assert.throws(() => call("ROLE", route, method), /PREVIEW_NO_WRITES/);
+  for (const forged of [route + "/admin", "exam-archive/questions/q/mark-scheme", "admin/content-packages/p/apply"])
+    assert.throws(() => call("ROLE", forged), /PREVIEW_NO_WRITES/);
+  const lesson = "stats_pgf_construct", id = "fs-pgf-v1-l01-your-turn-2", version = "1.1.0";
+  assert.equal(gradeStudyCheck(lesson, id, { k: "1/7", prob: "4/7" }, version)?.status, "correct");
+  const html = studyCheckSolution(lesson, id, version);
+  assert(html && html.includes("katex") && html.includes("At"));
+  assert(!html.includes("katex-error"));
+});
+
 test("stale and missing nonces cannot write as a different account or after timeout", () => {
   for (const method of ["GET", "POST", "PATCH", "DELETE"]) {
     assert.throws(() => call("USER", "learning/home", method, ""), /VIEW_CHANGED/);
