@@ -150,6 +150,13 @@ def verify_teaching(chapter,n):
   sliding=40/(S.sqrt(3)/2+S.Rational(1,5));toppling=100/S.sqrt(3);assert sliding<toppling and 100-sliding/2>0
   assert abs(float(S.atan(S.Rational(8,3))*180/S.pi)-69.4)<.05 and S.Rational(1,3)==S.Rational(1,1)/3
   return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
+ if (chapter,n)==('equilibrium',9):
+  assert (2*1+S.Rational(2,3)*S.Rational(19,8))/(2+S.Rational(2,3))==S.Rational(43,32)
+  assert S.Rational(2,3)*S.Rational(3,8)/S.Rational(3,4)==S.Rational(1,3)
+  assert S.Rational(16*2-4*3,12)==S.Rational(5,3) and S.Rational(5,3)/(4-S.Rational(5,3))==S.Rational(5,7)
+  assert S.Rational(131,56)>2 and S.Rational(56,131)<S.Rational(1,2)
+  assert (50*S.Rational(4,5)-40)==0 and (360-50*S.Rational(36,5))==0
+  return dict(sourceExamples=3,stop=1,yourTurns=2,independentAssertions=7)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -316,3 +323,10 @@ For weight and contact forces only, with half-base $b$ and centre height $H$:
 $$R=W\cos\alpha,\quad F=W\sin\alpha,\quad d=b-H\tan\alpha.$$
 Static balance requires $|F|\leq\mu R$ and $0\leq d\leq2b$. Candidate angles are $\tan\alpha_s=\mu$ and $\tan\alpha_t=b/H$. The smaller is reached first. At toppling, the normal is at an edge, not generally zero.
 An applied force changes the moment equation. For a 160 N block with half-width 0.3 m pushed at height 0.8 m, $P_t=60$ N; with $\mu=0.4$, $P_s=64$ N, so toppling is first.''',revision_check='A width-4, height-8 block has b/H=1/2: mu<1/2 slides first, mu=1/2 is simultaneous, mu>1/2 topples first.',yt_solutions=[r'A solid hemisphere has $H=3r/8$ above its plane base and support half-width $b=r$. At the candidate toppling limit $\tan\alpha=b/H=8/3$, so $\alpha=69.4^\circ$. Actual first failure still depends on friction.',r'Moments about the forward edge give $P_t(3a)=Wa$, hence $P_t=W/3$. The candidate sliding force is $P_s=\mu W$. Simultaneous onset requires $\mu W=W/3$, so $\mu=1/3$.'])
+
+TEACHING['equilibrium',9]=dict(stop=[choice('decision','Can the body stay static when the required reaction lies outside its base?','No: the support condition fails independently of friction.','Yes: if friction remains below its maximum.')],yt=[[symbolic_field('centre','Centre from the free cylinder base','43*r/32',['r']),numeric('angle','Candidate toppling angle in degrees',str(S.N(180*S.atan(S.Rational(32,43))/S.pi,16)),'degree','1dp')],[dict(key='centre',label='Ordered centroid coordinates in terms of a',type='pairs',expected='(5*a/3,5*a/3)',mechanics=pair(symbolic('5*a/3',['a']),symbolic('5*a/3',['a']))),numeric('angle','Left edge acute angle to vertical',str(S.N(180*S.atan(S.Rational(5,7))/S.pi,16)),'degree','1dp')]],glossary=[('Model selection','Choosing geometry, external forces and the relevant physical event.'),('Inverse parameter','An unknown density, dimension or loading found from an imposed condition.'),('Common reference','One origin and signed axis for every component centre.'),('Physical feasibility','All tension, reaction, friction and support conditions hold together.'),('Method marks','Credit for justified steps that final-answer checking cannot assess.')],explorer='fbd',prerequisite='Combine the preceding eight lessons. Use one rigid body under coplanar forces and keep exact centroids until the final angle calculation.',mistake='A correct centroid alone does not settle suspension or stability: the named angle, reaction location and first limiting condition still need justification.',revision=r'''## Geometry → centre → equilibrium → feasibility
+1. Draw the geometry; use signed masses with the correct density type.
+2. Find $G$ using MF19 and one reference axis.
+3. Resolve forces and take moments; use $AG$ vertical for free suspension.
+4. Test $|F|\leq\mu R$, $R\geq0$, support position and any positive-parameter conditions.
+For a cylinder of height $4r$ plus an equal-density hemisphere, $G=131r/56$ from the free base. Candidate toppling satisfies $\tan\alpha_t=56/131$, so $\alpha_t=23.1^\circ$. With $\mu=0.5$, the sliding candidate is $26.6^\circ$: toppling is first.''',revision_check=r'An 8 m beam, W=120 N, supports x=2,6 and P=200 N has $R_B=50s-40$, $R_A=360-50s$. The complete feasible range is $0.8\leq s\leq7.2$ m.',yt_solutions=[r'Cancel $\rho\pi r^3$. The cylinder mass is 2 at $r$ and hemisphere mass $2/3$ at $19r/8$. Thus $\bar z=(2+(2/3)(19/8))/(8/3)r=43r/32$. At candidate tipping, $\tan\alpha=r/\bar z=32/43$, hence $36.7^\circ$.',r'The full square has mass proxy $16a^2$ at $(2a,2a)$ and the removed square proxy $-4a^2$ at $(3a,3a)$. Both centroid coordinates are $(32-12)a/12=5a/3$. From the suspension point the offsets are $5a/3$ across and $7a/3$ down, so $\theta=\tan^{-1}(5/7)=35.5^\circ$.'])

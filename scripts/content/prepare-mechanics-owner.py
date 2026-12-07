@@ -85,8 +85,8 @@ def lesson(chapter,n,old_study):
  main=raw[:stop_match.start()];tokens=list(re.finditer(r'^## ([^\n]+)\n',main,re.M));blocks=[];examples=[]
  for i,t in enumerate(tokens):
   text=main[t.end():tokens[i+1].start()if i+1<len(tokens)else len(main)].strip();label=t[1]
-  if label.lower().startswith('worked example'):
-   question,body=text.split('\n\n',1)if'\n\n'in text else re.split(r'(?<=\.)\s+',text,maxsplit=1);body=re.sub(r'^\*\*(?:Method|Solution)\.\*\*\s*','',body)
+  if label.lower().startswith('worked '):
+   question,body=text.split('**Solution and authored marking guidance.**',1)if'**Solution and authored marking guidance.**'in text else text.split('\n\n',1)if'\n\n'in text else re.split(r'(?<=\.)\s+',text,maxsplit=1);body=re.sub(r'^\*\*(?:Method|Solution)\.\*\*\s*','',body)
    steps=[v.strip()for v in re.split(r'\n\s*\n',body)if v.strip()]
    if len(steps)==1:steps=[v.strip()for v in re.split(r'(?<=\.) (?=(?:Therefore|The |Its |Using |A |So |Find |At |Taking |Hence ))',body)if v.strip()]
    if chapter=='equilibrium'and n==7 and len(examples)==2:label='Optional single-body two-contact application — '+label
@@ -113,6 +113,9 @@ def build(chapter,through):
   from mechanics_owner_supplements import projectiles_diagnostic,projectiles_mixed
   studies[MAP[chapter][0][1]]['extraPractice']=projectiles_diagnostic(md,SOURCE/chapter)
   if through==8:studies[MAP[chapter][7][1]]['examPractice']=projectiles_mixed(md,SOURCE/chapter)
+ if chapter=='equilibrium':
+  from mechanics_owner_supplements import equilibrium_diagnostic
+  studies[MAP[chapter][0][1]]['extraPractice']=equilibrium_diagnostic(md,SOURCE/chapter)
  source=json.loads((SOURCE/chapter/'practice/questions.json').read_text(encoding='utf-8'));qs=[convert_question(q,chapter,images)for q in source['questions']if q['lesson']<=through]
  normalize=lambda s:re.sub(r'\s+',' ',re.sub(r'</?(?:p|div|span|h[1-6]|ol|ul|li|strong|em|figure|figcaption|img|table|thead|tbody|tr|td|th)\b[^>]*>','',s)).strip().lower()
  seen={normalize(q['prompt_html']):q['id']for q in base['questions']};held=[];unique=[]

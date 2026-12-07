@@ -10,11 +10,11 @@ function normal(raw:string){
  return s.replace(/√\(([^()]*)\)/g,"sqrt($1)").replace(/√(\d+)/g,"sqrt($1)").replace(/\*\*/g,"^");
 }
 function resultOnly(raw:string){return normal(raw).replace(/^\s*[A-Za-z][A-Za-z0-9_]{0,15}(?:\([a-z]\))?\s*=\s*/,"").trim();}
-const unitKey=(s:string)=>s.toLowerCase().replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2");
+const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/radians?|rad/g,"radian").replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2");
 function physical(raw:string,unit:string){
  let s=resultOnly(raw);const direction=/\s+(above|below)(?:\s+the\s+horizontal)?$/i.exec(s);
  if(direction){if(unitKey(unit)!=="degree")return undefined;s=s.slice(0,direction.index).trim();if(s.startsWith("-"))return undefined;}
- const suffix=/\s*(degrees?|deg|°|radians?|rad|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm|mm|kg|N|J|m|s)\s*$/i.exec(s);
+ const suffix=/\s*(degrees?|deg|°|radians?|rad|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
  if(suffix){if(unitKey(suffix[1])!==unitKey(unit))return undefined;s=s.slice(0,suffix.index).trim();}
  if(direction?.[1].toLowerCase()==="below")s="-("+s+")";
  return s;

@@ -34,3 +34,5 @@ test("mechanics descriptors are strict, opt-in, and public descriptors contain n
 });
 
 test("physical parameter intervals accept named uppercase variables, units and strict endpoint distinctions",()=>{const s={kind:"interval" as const,lower:{kind:"scalar" as const,expected:"5",precision:"exact" as const,unit:"N"},upper:{kind:"scalar" as const,expected:"35",precision:"exact" as const,unit:"N"},variable:"P",lowerInclusive:true,upperInclusive:true};assert(check(s,"5 ≤ P ≤ 35 N"));assert(check(s,"[5,35] N"));assert(!check(s,"5 < P ≤ 35"));assert(!check(s,"[5,35] m"));});
+
+test("physical units: square/cubic measures and radian conversion",()=>{assert(check(scalar("20*pi","cm^3"),"20pi cm³"));assert(check(scalar("6*pi","cm^2"),"18.8 cm²"));assert(!check(scalar("20*pi","cm^3"),"20pi cm²"));assert(check(scalar("2*pi/3","radian","exact"),"2pi/3 radians"));assert(!check(scalar("2*pi/3","radian","exact"),"120°"));});

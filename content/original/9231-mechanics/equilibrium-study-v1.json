@@ -458,6 +458,398 @@
         "hint": "<p>Find the greatest location for which the left support need not pull down.</p>",
         "solution": "<p>The combined line of action is at \\(x_G=\\frac{560+24x}{80}\\) from the left end.</p><p>Both supporting reactions must be non-negative. This puts the line of action at or left of the right support, so \\(x\\le 20\\). The left condition already holds at \\(x=0\\).</p><p>Intersect this bound with the length of the bar. The maximum valid position is \\(20\\,\\mathrm m\\) from the left end.</p>"
       }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-1",
+        "title": "Optional prerequisite 1",
+        "prompt": "<p>A body has mass 7 kg. Find its weight in newtons.</p>",
+        "fields": [
+          {
+            "key": "weight",
+            "label": "Weight",
+            "type": "number",
+            "expected": "70",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "70",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: 9709 Mechanics: mass and weight</p>",
+        "solution": "<p>\\(W=mg=7(10)=70\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-2",
+        "title": "Optional prerequisite 2",
+        "prompt": "<p>A 20 N force is inclined at \\(30^\\circ\\) above the horizontal. Find its horizontal and vertical components.</p>",
+        "fields": [
+          {
+            "key": "horizontal",
+            "label": "Horizontal component",
+            "type": "number",
+            "expected": "10*sqrt(3)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10*sqrt(3)",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          },
+          {
+            "key": "vertical",
+            "label": "Vertical component",
+            "type": "number",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Resolving a force</p>",
+        "solution": "<p>\\(F_x=20\\cos30^\\circ=10\\sqrt{3}\\) N and \\(F_y=20\\sin30^\\circ=10\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-3",
+        "title": "Optional prerequisite 3",
+        "prompt": "<p>A body of weight 50 N is on a plane inclined at \\(30^\\circ\\). Find the components of weight parallel and perpendicular to the plane.</p>",
+        "fields": [
+          {
+            "key": "parallel",
+            "label": "Down-slope weight component",
+            "type": "number",
+            "expected": "25",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "25",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          },
+          {
+            "key": "normal",
+            "label": "Into-plane weight component",
+            "type": "number",
+            "expected": "25*sqrt(3)",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "25*sqrt(3)",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Resolving on inclined planes</p>",
+        "solution": "<p>Parallel to the plane the weight component is \\(50\\sin30^\\circ=25\\) N downwards. Perpendicular into the plane it is \\(50\\cos30^\\circ=25\\sqrt{3}\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-4",
+        "title": "Optional prerequisite 4",
+        "prompt": "<p>A normal reaction is 80 N and \\(\\mu=0.35\\). Find the maximum static friction.</p>",
+        "fields": [
+          {
+            "key": "maximum",
+            "label": "Maximum static friction",
+            "type": "number",
+            "expected": "28",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "28",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Static friction</p>",
+        "solution": "<p>\\(F_{\\max}=\\mu R=0.35(80)=28\\) N; actual friction can be smaller.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-5",
+        "title": "Optional prerequisite 5",
+        "prompt": "<p>A 12 N force points right and a 5 N force points upwards. Find their resultant magnitude and its angle above the horizontal.</p>",
+        "fields": [
+          {
+            "key": "magnitude",
+            "label": "Resultant magnitude",
+            "type": "number",
+            "expected": "13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "13",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          },
+          {
+            "key": "angle",
+            "label": "Angle above horizontal",
+            "type": "number",
+            "expected": "22.61986494804043",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "22.61986494804043",
+              "precision": "1dp",
+              "unit": "degree"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Pythagoras and inverse tangent</p>",
+        "solution": "<p>\\(R=\\sqrt{12^2+5^2}=13\\) N; \\(\\theta=\\tan^{-1}(\\frac{5}{12})=22.6^\\circ\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-6",
+        "title": "Optional prerequisite 6",
+        "prompt": "<p>A triangle has vertices \\((0,0),(6,0),(0,3)\\). Find its area.</p>",
+        "fields": [
+          {
+            "key": "area",
+            "label": "Triangle area",
+            "type": "number",
+            "expected": "9",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "9",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Triangle area</p>",
+        "solution": "<p>Triangle area is \\(\\frac{6(3)}{2}=9\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-7",
+        "title": "Optional prerequisite 7",
+        "prompt": "<p>Convert \\(120^\\circ\\) to radians.</p>",
+        "fields": [
+          {
+            "key": "angle",
+            "label": "Angle in radians",
+            "type": "number",
+            "expected": "2*pi/3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "2*pi/3",
+              "precision": "exact",
+              "unit": "radian"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Radian measure</p>",
+        "solution": "<p>\\(\\frac{120\\pi}{180}=\\frac{2\\pi}{3}\\) radians.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-8",
+        "title": "Optional prerequisite 8",
+        "prompt": "<p>Find the length of an arc of radius 3 cm and angle \\(\\frac{2\\pi}{3}\\).</p>",
+        "fields": [
+          {
+            "key": "length",
+            "label": "Arc length",
+            "type": "number",
+            "expected": "2*pi",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "2*pi",
+              "precision": "3sf",
+              "unit": "cm"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Arc length \\(r\\theta\\)</p>",
+        "solution": "<p>\\(L=r\\theta=3(\\frac{2\\pi}{3})=2\\pi\\) cm.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-9",
+        "title": "Optional prerequisite 9",
+        "prompt": "<p>Find the area of a sector of radius 6 cm and central angle \\(\\frac{\\pi}{3}\\).</p>",
+        "fields": [
+          {
+            "key": "area",
+            "label": "Sector area",
+            "type": "number",
+            "expected": "6*pi",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "6*pi",
+              "precision": "3sf",
+              "unit": "cm^2"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Sector area \\(\\frac{r^2\\theta}{2}\\)</p>",
+        "solution": "<p>\\(A=\\frac{r^2\\theta}{2}=\\frac{36(\\frac{\\pi}{3})}{2}=6\\pi\\) cm².</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-10",
+        "title": "Optional prerequisite 10",
+        "prompt": "<p>Find the volume of a cylinder of radius 2 cm and height 5 cm.</p>",
+        "fields": [
+          {
+            "key": "volume",
+            "label": "Cylinder volume",
+            "type": "number",
+            "expected": "20*pi",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "20*pi",
+              "precision": "3sf",
+              "unit": "cm^3"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Cylinder volume</p>",
+        "solution": "<p>\\(V=\\pi r^2h=\\pi(4)(5)=20\\pi\\) cm³.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-11",
+        "title": "Optional prerequisite 11",
+        "prompt": "<p>Find the volume of a cone of base radius 3 cm and height 4 cm.</p>",
+        "fields": [
+          {
+            "key": "volume",
+            "label": "Cone volume",
+            "type": "number",
+            "expected": "12*pi",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12*pi",
+              "precision": "3sf",
+              "unit": "cm^3"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Cone volume</p>",
+        "solution": "<p>\\(V=\\frac{\\pi r^2h}{3}=\\frac{\\pi(9)(4)}{3}=12\\pi\\) cm³.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-12",
+        "title": "Optional prerequisite 12",
+        "prompt": "<p>Find the volume of a solid hemisphere of radius 3 cm.</p>",
+        "fields": [
+          {
+            "key": "volume",
+            "label": "Hemisphere volume",
+            "type": "number",
+            "expected": "18*pi",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "18*pi",
+              "precision": "3sf",
+              "unit": "cm^3"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Hemisphere volume</p>",
+        "solution": "<p>\\(V=\\frac{2\\pi r^3}{3}=\\frac{2\\pi(27)}{3}=18\\pi\\) cm³.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-13",
+        "title": "Optional prerequisite 13",
+        "prompt": "<p>Find the angle \\(\\theta\\) between the horizontal and a line whose upward gradient is \\(\\frac{5}{12}\\).</p>",
+        "fields": [
+          {
+            "key": "angle",
+            "label": "Angle above horizontal",
+            "type": "number",
+            "expected": "22.61986494804043",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "22.61986494804043",
+              "precision": "1dp",
+              "unit": "degree"
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Gradient and tangent</p>",
+        "solution": "<p>\\(\\tan\\theta=\\frac{5}{12}\\) for an upward slope, hence \\(\\theta=22.6^\\circ\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-14",
+        "title": "Optional prerequisite 14",
+        "prompt": "<p>Solve simultaneously \\(x+y=20\\), \\(3x+7y=100\\).</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Value of x",
+            "type": "number",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": ""
+            }
+          },
+          {
+            "key": "y",
+            "label": "Value of y",
+            "type": "number",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Simultaneous equations</p>",
+        "solution": "<p>Subtract \\(3(x+y)=60\\) from the second equation: \\(4y=40\\). Thus \\(y=10\\) and \\(x=10\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "fm-equilibrium-v1-diagnostic-15",
+        "title": "Optional prerequisite 15",
+        "prompt": "<p>Solve \\(|12-P|\\leq8\\) for \\(P\\geq0\\).</p>",
+        "fields": [
+          {
+            "key": "range",
+            "label": "Complete range of P",
+            "type": "set",
+            "expected": "[4,20]",
+            "mechanics": {
+              "kind": "interval",
+              "lower": {
+                "kind": "scalar",
+                "expected": "4",
+                "precision": "exact",
+                "unit": ""
+              },
+              "upper": {
+                "kind": "scalar",
+                "expected": "20",
+                "precision": "exact",
+                "unit": ""
+              },
+              "variable": "P",
+              "lowerInclusive": true,
+              "upperInclusive": true
+            }
+          }
+        ],
+        "hint": "<p>Review the prerequisite: Absolute-value inequalities</p>",
+        "solution": "<p>\\(-8\\leq12-P\\leq8\\) gives \\(4\\leq P\\leq20\\). This already satisfies \\(P\\geq0\\).</p>"
+      }
     ]
   },
   "fm_equilibrium_laminas": {
@@ -2692,6 +3084,247 @@
       "body": "<h2>Check two independent conditions</h2><p>For weight and contact forces only, with half-base \\(b\\) and centre height \\(H\\): \\[R=W\\cos\\alpha,\\quad F=W\\sin\\alpha,\\quad d=b-H\\tan\\alpha.\\] Static balance requires \\(|F|\\leq\\mu R\\) and \\(0\\leq d\\leq2b\\). Candidate angles are \\(\\tan\\alpha_s=\\mu\\) and \\(\\tan\\alpha_t=\\frac{b}{H}\\). The smaller is reached first. At toppling, the normal is at an edge, not generally zero. An applied force changes the moment equation. For a 160 N block with half-width 0.3 m pushed at height 0.8 m, \\(P_t=60\\) N; with \\(\\mu=0.4\\), \\(P_s=64\\) N, so toppling is first.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/08-toppling.svg\" width=\"574\" height=\"257\" alt=\"On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.\"><figcaption>On a rough plane, the vertical line of weight intersects the base; at the tipping limit it passes through the downhill edge.</figcaption></figure>",
       "checks": "<p>A width-4, height-8 block has b/H=1/2: mu&lt;1/2 slides first, mu=1/2 is simultaneous, mu&gt;1/2 topples first.</p>",
       "examTip": "<p>State both candidate thresholds, compare them and verify the remaining contact conditions at the lower threshold. Do not just quote the smaller number without saying which mode it represents.</p>"
+    },
+    "previousChecks": []
+  },
+  "fm_equilibrium_modelling": {
+    "updatedOn": "2026-12-08",
+    "description": "Advanced equilibrium and exam modelling with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
+    "sections": [
+      {
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Combine geometry, signed masses, moment equations, suspension and limiting conditions; solve inverse parameters and justify ranges. All problems involve one rigid body under coplanar forces. No rotational dynamics is required.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Combine the preceding eight lessons. Use one rigid body under coplanar forces and keep exact centroids until the final angle calculation.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Exam strategy — four steps",
+            "html": "<ol><li><strong>Geometry:</strong> redraw the body in a useful orientation; define coordinates and all lengths. Determine area, volume, length or mass ratios, including removed pieces.</li><li><strong>Equivalent centre:</strong> use symmetry and MF19, then take a signed weighted mean. Convert to the reference requested.</li><li><strong>Equilibrium:</strong> draw the external forces. Resolve and take moments about a point that removes unknown reactions. For free suspension use \\(AG\\) vertical.</li><li><strong>Interpret:</strong> apply \\(|F|\\leq\\mu R\\), \\(R\\geq0\\) and the support interval; check units, positive dimensions and density, boundary equality and the first limiting event.</li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/09-combined.svg\" width=\"530\" height=\"250\" alt=\"One composite-body problem connects the centroid with the tipping threshold.\"><figcaption>One composite-body problem connects the centroid with the tipping threshold.</figcaption></figure>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-equilibrium-v1-l09-explorer",
+            "chapter": "equilibrium",
+            "exploration": "fbd"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l09-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A solid cylinder of radius \\(r\\), height \\(2r\\), is joined to a solid hemisphere of radius \\(r\\) (same density). Find the centre from the free cylinder base, then the toppling angle if sliding is prevented.</p>",
+            "fields": [
+              {
+                "key": "centre",
+                "label": "Centre from the free cylinder base",
+                "type": "polynomial",
+                "expected": "43*r/32",
+                "variables": [
+                  "r"
+                ],
+                "mechanics": {
+                  "kind": "symbolic",
+                  "expected": "43*r/32",
+                  "variables": [
+                    "r"
+                  ],
+                  "unit": ""
+                }
+              },
+              {
+                "key": "angle",
+                "label": "Candidate toppling angle in degrees",
+                "type": "number",
+                "expected": "36.65610841596691",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "36.65610841596691",
+                  "precision": "1dp",
+                  "unit": "degree"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Cancel \\(\\rho\\pi r^3\\). The cylinder mass is 2 at \\(r\\) and hemisphere mass \\(\\frac{2}{3}\\) at \\(\\frac{19r}{8}\\). Thus \\(\\bar z=\\frac{(2+(\\frac{2}{3})(\\frac{19}{8}))}{\\frac{8}{3}}r=\\frac{43r}{32}\\). At candidate tipping, \\(\\tan\\alpha=\\frac{r}{\\bar} z=\\frac{32}{43}\\), hence \\(36.7^\\circ\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A correct centroid alone does not settle suspension or stability: the named angle, reaction location and first limiting condition still need justification.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l09-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If a solution says a body would need a normal reaction outside its base but friction is below its maximum, can it stay in equilibrium?</p>",
+            "fields": [
+              {
+                "key": "decision",
+                "label": "Can the body stay static when the required reaction lies outside its base?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "Yes: if friction remains below its maximum.",
+                  "1": "No: the support condition fails independently of friction."
+                }
+              }
+            ],
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>no; the toppling condition fails independently of friction.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Cambridge can assess a result in one part and its application in the next. Keep exact expressions, label each step and show reasoning for a 'show that' or 'justify' question. Final-answer checking is not a substitute for method marks.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-equilibrium-v1-l09-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A uniform square lamina occupies \\(0\\leq x,y\\leq4a\\) and a square of side \\(2a\\) centred at \\((3a,3a)\\) is removed. Find its centre and the acute angle its remaining left edge makes with vertical when suspended from \\((0,4a)\\).</p>",
+            "fields": [
+              {
+                "key": "centre",
+                "label": "Ordered centroid coordinates in terms of a",
+                "type": "pairs",
+                "expected": "(5*a/3,5*a/3)",
+                "mechanics": {
+                  "kind": "pair",
+                  "items": [
+                    {
+                      "kind": "symbolic",
+                      "expected": "5*a/3",
+                      "variables": [
+                        "a"
+                      ],
+                      "unit": ""
+                    },
+                    {
+                      "kind": "symbolic",
+                      "expected": "5*a/3",
+                      "variables": [
+                        "a"
+                      ],
+                      "unit": ""
+                    }
+                  ]
+                }
+              },
+              {
+                "key": "angle",
+                "label": "Left edge acute angle to vertical",
+                "type": "number",
+                "expected": "35.53767779197438",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "35.53767779197438",
+                  "precision": "1dp",
+                  "unit": "degree"
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The full square has mass proxy \\(16a^2\\) at \\((2a,2a)\\) and the removed square proxy \\(-4a^2\\) at \\((3a,3a)\\). Both centroid coordinates are \\(\\frac{(32-12)a}{12}=\\frac{5a}{3}\\). From the suspension point the offsets are \\(\\frac{5a}{3}\\) across and \\(\\frac{7a}{3}\\) down, so \\(\\theta=\\tan^{-1}(\\frac{5}{7})=35.5^\\circ\\).</p>"
+          }
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Model selection",
+        "definition": "<p>Choosing geometry, external forces and the relevant physical event.</p>"
+      },
+      {
+        "term": "Inverse parameter",
+        "definition": "<p>An unknown density, dimension or loading found from an imposed condition.</p>"
+      },
+      {
+        "term": "Common reference",
+        "definition": "<p>One origin and signed axis for every component centre.</p>"
+      },
+      {
+        "term": "Physical feasibility",
+        "definition": "<p>All tension, reaction, friction and support conditions hold together.</p>"
+      },
+      {
+        "term": "Method marks",
+        "definition": "<p>Credit for justified steps that final-answer checking cannot assess.</p>"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked exam-style example 1 — composite body, two limits [8]",
+        "question": "<p>A uniform cylinder of radius \\(r\\), height \\(4r\\) and a uniform solid hemisphere of radius \\(r\\) are joined by plane faces. They are made of the same material. The body rests on the cylinder's other plane face on a plane whose inclination increases slowly from zero. The coefficient of friction is \\(0.5\\).</p><p>(a) Find the height of \\(G\\) from the supporting face. [4]</p><p>(b) Find the angle at impending toppling if sliding is prevented. [2]</p><p>(c) Determine which limit occurs first, justifying your answer. [2]</p>",
+        "solution": [
+          "<p>(a) Relative masses \\(4\\) and \\(\\frac{2}{3}\\) after division by \\(\\rho\\pi r^3\\) [B1]. Centroid coordinates \\(2r\\) and \\(\\frac{35r}{8}\\) [B1]. Take weighted moments [M1]:</p>",
+          "<p>\\[\\bar z=\\frac{4(2)+\\frac23(\\frac{35}{8})}{4+\\frac23}r=\\frac{131}{56}r\\quad\\text{[A1]}.\\]</p>",
+          "<p>(b) The line of weight passes through the downhill rim [M1], so \\(\\tan\\alpha_t=\\frac{56}{131}\\) and \\(\\alpha_t=23.1^\\circ\\) [A1].</p>",
+          "<p>(c) From \\(\\frac{F}{R}=\\tan\\alpha\\), \\(\\alpha_s=\\tan^{-1}(0.5)=26.6^\\circ\\) [M1]. Since \\(\\alpha_t<\\alpha_s\\), toppling is the first limiting condition [A1]. The normal force remains positive and friction is sufficient at that angle.</p>"
+        ]
+      },
+      {
+        "title": "Worked exam-style example 2 — unknown density [5]",
+        "question": "<p>A uniform solid cone of base radius \\(r\\) and height \\(3r\\) is joined coaxially at its base to a solid hemisphere of radius \\(r\\). The cone density is \\(k\\rho\\) and the hemisphere density is \\(\\rho\\). Find \\(k\\) so that \\(G\\) lies exactly in the common plane face. Explain whether the body could then hang in equilibrium with its axis horizontal from a rim point of that face.</p>",
+        "solution": [
+          "<p>The masses are \\(k\\pi r^3\\rho\\) and \\(\\frac23\\pi r^3\\rho\\) [B1]. Measured from the joint into the cone, the coordinates are \\(\\frac{3r}{4}\\) and \\(-\\frac{3r}{8}\\) [B1]. Equate opposite moments [M1]:</p>",
+          "<p>\\[k\\left(\\frac34\\right)=\\frac23\\left(\\frac38\\right),\\qquad k=\\frac13\\quad\\text{[A1]}.\\]</p>",
+          "<p>With the axis horizontal, the common plane is vertical. If the rim suspension point is vertically above its centre, \\(AG\\) is vertical and \\(G\\) lies below \\(A\\); equilibrium is possible [B1].</p>"
+        ]
+      },
+      {
+        "title": "Worked exam-style example 3 — load interval [6]",
+        "question": "<p>A uniform 8 m beam of weight 120 N rests on unilateral supports at \\(x=2\\) and \\(x=6\\) m measured from its left end. A 200 N load is moved along the beam to coordinate \\(s\\). Find the complete range of \\(s\\) for equilibrium.</p>",
+        "solution": [
+          "<p>Taking moments about the left support gives \\(4R_B=120(2)+200(s-2)\\) [M1]. Thus \\(R_B=50s-40\\) [A1]. Resolving vertically gives \\(R_A=360-50s\\) [B1]. Require \\(R_A,R_B\\geq0\\) [M1], giving \\(s\\leq7.2\\) and \\(s\\geq0.8\\). Intersect with \\(0\\leq s\\leq8\\) [M1]. Answer \\(0.8\\leq s\\leq7.2\\) m [A1].</p>",
+          "<p>At either endpoint one support is just losing contact; do not discard equality.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Geometry → centre → equilibrium → feasibility</h2><ol><li>Draw the geometry; use signed masses with the correct density type.</li><li>Find \\(G\\) using MF19 and one reference axis.</li><li>Resolve forces and take moments; use \\(AG\\) vertical for free suspension.</li><li>Test \\(|F|\\leq\\mu R\\), \\(R\\geq0\\), support position and any positive-parameter conditions.</li></ol><p>For a cylinder of height \\(4r\\) plus an equal-density hemisphere, \\(G=\\frac{131r}{56}\\) from the free base. Candidate toppling satisfies \\(\\tan\\alpha_t=\\frac{56}{131}\\), so \\(\\alpha_t=23.1^\\circ\\). With \\(\\mu=0.5\\), the sliding candidate is \\(26.6^\\circ\\): toppling is first.</p><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/09-combined.svg\" width=\"530\" height=\"250\" alt=\"One composite-body problem connects the centroid with the tipping threshold.\"><figcaption>One composite-body problem connects the centroid with the tipping threshold.</figcaption></figure>",
+      "checks": "<p>An 8 m beam, W=120 N, supports x=2,6 and P=200 N has \\(R_B=50s-40\\), \\(R_A=360-50s\\). The complete feasible range is \\(0.8\\leq s\\leq7.2\\) m.</p>",
+      "examTip": "<p>Cambridge can assess a result in one part and its application in the next. Keep exact expressions, label each step and show reasoning for a 'show that' or 'justify' question. Final-answer checking is not a substitute for method marks.</p>"
     },
     "previousChecks": []
   }

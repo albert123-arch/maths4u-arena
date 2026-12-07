@@ -284,6 +284,41 @@
           "verification": "fm-equilibrium-v1-l08-example-3"
         }
       ]
+    },
+    {
+      "key": "modelling",
+      "id": "fm_equilibrium_modelling",
+      "title": "Advanced equilibrium and exam modelling",
+      "summary": "Combine geometry, signed masses, moment equations, suspension and limiting conditions; solve inverse parameters and justify ranges. All problems involve one rigid body under coplanar forces. No rotational dynamics is required.",
+      "objective": "Combine geometry, signed masses, moment equations, suspension and limiting conditions; solve inverse parameters and justify ranges. All problems involve one rigid body under coplanar forces. No rotational dynamics is required.",
+      "before": "<p>Combine the preceding eight lessons. Use one rigid body under coplanar forces and keep exact centroids until the final angle calculation.</p>",
+      "ideas": "<ol><li><strong>Geometry:</strong> redraw the body in a useful orientation; define coordinates and all lengths. Determine area, volume, length or mass ratios, including removed pieces.</li><li><strong>Equivalent centre:</strong> use symmetry and MF19, then take a signed weighted mean. Convert to the reference requested.</li><li><strong>Equilibrium:</strong> draw the external forces. Resolve and take moments about a point that removes unknown reactions. For free suspension use \\(AG\\) vertical.</li><li><strong>Interpret:</strong> apply \\(|F|\\leq\\mu R\\), \\(R\\geq0\\) and the support interval; check units, positive dimensions and density, boundary equality and the first limiting event.</li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/09-combined.svg\" width=\"530\" height=\"250\" alt=\"One composite-body problem connects the centroid with the tipping threshold.\"><figcaption>One composite-body problem connects the centroid with the tipping threshold.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
+      "mistakes": [
+        "A correct centroid alone does not settle suspension or stability: the named angle, reaction location and first limiting condition still need justification.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
+      ],
+      "examples": [
+        {
+          "title": "Worked exam-style example 1 — composite body, two limits [8]",
+          "question": "<p>A uniform cylinder of radius \\(r\\), height \\(4r\\) and a uniform solid hemisphere of radius \\(r\\) are joined by plane faces. They are made of the same material. The body rests on the cylinder's other plane face on a plane whose inclination increases slowly from zero. The coefficient of friction is \\(0.5\\).</p><p>(a) Find the height of \\(G\\) from the supporting face. [4]</p><p>(b) Find the angle at impending toppling if sliding is prevented. [2]</p><p>(c) Determine which limit occurs first, justifying your answer. [2]</p>",
+          "solution": "<p>(a) Relative masses \\(4\\) and \\(\\frac{2}{3}\\) after division by \\(\\rho\\pi r^3\\) [B1]. Centroid coordinates \\(2r\\) and \\(\\frac{35r}{8}\\) [B1]. Take weighted moments [M1]:</p><p>\\[\\bar z=\\frac{4(2)+\\frac23(\\frac{35}{8})}{4+\\frac23}r=\\frac{131}{56}r\\quad\\text{[A1]}.\\]</p><p>(b) The line of weight passes through the downhill rim [M1], so \\(\\tan\\alpha_t=\\frac{56}{131}\\) and \\(\\alpha_t=23.1^\\circ\\) [A1].</p><p>(c) From \\(\\frac{F}{R}=\\tan\\alpha\\), \\(\\alpha_s=\\tan^{-1}(0.5)=26.6^\\circ\\) [M1]. Since \\(\\alpha_t<\\alpha_s\\), toppling is the first limiting condition [A1]. The normal force remains positive and friction is sufficient at that angle.</p>",
+          "verification": "fm-equilibrium-v1-l09-example-1"
+        },
+        {
+          "title": "Worked exam-style example 2 — unknown density [5]",
+          "question": "<p>A uniform solid cone of base radius \\(r\\) and height \\(3r\\) is joined coaxially at its base to a solid hemisphere of radius \\(r\\). The cone density is \\(k\\rho\\) and the hemisphere density is \\(\\rho\\). Find \\(k\\) so that \\(G\\) lies exactly in the common plane face. Explain whether the body could then hang in equilibrium with its axis horizontal from a rim point of that face.</p>",
+          "solution": "<p>The masses are \\(k\\pi r^3\\rho\\) and \\(\\frac23\\pi r^3\\rho\\) [B1]. Measured from the joint into the cone, the coordinates are \\(\\frac{3r}{4}\\) and \\(-\\frac{3r}{8}\\) [B1]. Equate opposite moments [M1]:</p><p>\\[k\\left(\\frac34\\right)=\\frac23\\left(\\frac38\\right),\\qquad k=\\frac13\\quad\\text{[A1]}.\\]</p><p>With the axis horizontal, the common plane is vertical. If the rim suspension point is vertically above its centre, \\(AG\\) is vertical and \\(G\\) lies below \\(A\\); equilibrium is possible [B1].</p>",
+          "verification": "fm-equilibrium-v1-l09-example-2"
+        },
+        {
+          "title": "Worked exam-style example 3 — load interval [6]",
+          "question": "<p>A uniform 8 m beam of weight 120 N rests on unilateral supports at \\(x=2\\) and \\(x=6\\) m measured from its left end. A 200 N load is moved along the beam to coordinate \\(s\\). Find the complete range of \\(s\\) for equilibrium.</p>",
+          "solution": "<p>Taking moments about the left support gives \\(4R_B=120(2)+200(s-2)\\) [M1]. Thus \\(R_B=50s-40\\) [A1]. Resolving vertically gives \\(R_A=360-50s\\) [B1]. Require \\(R_A,R_B\\geq0\\) [M1], giving \\(s\\leq7.2\\) and \\(s\\geq0.8\\). Intersect with \\(0\\leq s\\leq8\\) [M1]. Answer \\(0.8\\leq s\\leq7.2\\) m [A1].</p><p>At either endpoint one support is just losing contact; do not discard equality.</p>",
+          "verification": "fm-equilibrium-v1-l09-example-3"
+        }
+      ]
     }
   ],
   "questions": [
@@ -10786,6 +10821,1181 @@
         }
       ],
       "verification": "eqb9231-mc-072"
+    },
+    {
+      "id": "eqb9231-mc-073",
+      "family_uid": "fm-equilibrium-l9-mc-conceptual-reasoning",
+      "lesson": "modelling",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Which should be checked after obtaining a formal equilibrium solution?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Normal forces, friction limits and contact location</p>",
+      "solution_html": "<p>The algebraic solution must also satisfy physical feasibility.</p><p>Normal forces, friction limits and contact location</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Only the number of equations",
+            "1": "Only whether a numerical answer exists",
+            "2": "Only the sign of the total weight",
+            "3": "Normal forces, friction limits and contact location"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Normal forces, friction limits and contact location</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-073"
+    },
+    {
+      "id": "eqb9231-mc-074",
+      "family_uid": "fm-equilibrium-l9-mc-conceptual-reasoning",
+      "lesson": "modelling",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>Why keep a symbolic centroid until a later tipping calculation?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Avoid premature rounding and preserve ratios</p>",
+      "solution_html": "<p>Later geometry may depend sensitively on the exact centroid.</p><p>Avoid premature rounding and preserve ratios</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "It removes the need for moments",
+            "1": "The mass must be unknown",
+            "2": "Avoid premature rounding and preserve ratios",
+            "3": "Cambridge never allows decimals"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Avoid premature rounding and preserve ratios</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-074"
+    },
+    {
+      "id": "eqb9231-mc-075",
+      "family_uid": "fm-equilibrium-l9-mc-conceptual-reasoning",
+      "lesson": "modelling",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>What is assessed by a justify question on which mode occurs first?</p>",
+      "hint_html": "<p>Identify the relevant definition or physical constraint.</p>",
+      "answer_html": "<p>Compare candidate limits and explain the conclusion</p>",
+      "solution_html": "<p>The conclusion must follow from both physical limiting conditions.</p><p>Compare candidate limits and explain the conclusion</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Write only a mode name",
+            "1": "State the larger threshold only",
+            "2": "Compare candidate limits and explain the conclusion",
+            "3": "Ignore the friction coefficient"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Compare candidate limits and explain the conclusion</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-075"
+    },
+    {
+      "id": "eqb9231-written-048",
+      "family_uid": "eqb9231-written-048",
+      "lesson": "modelling",
+      "title": "Composite body two limits",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(5r\\) has a coaxial solid hemisphere of radius r attached to its top face. The hemisphere density is 1 times that of the cylinder. The body rests on its free cylindrical base on a plane with coefficient of friction \\(\\frac{68}{193}\\). The plane is slowly tilted from horizontal; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the height of G above the base exactly.</p> <span>[4]</span></li><li><p>Find the candidate toppling angle.</p> <span>[2]</span></li><li><p>Find the candidate sliding angle.</p> <span>[2]</span></li><li><p>State which limiting condition occurs first, with justification.</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-048.svg\" width=\"427\" height=\"218\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{193 r}{68}\\)</p><p><strong>(b)</strong></p><p>19.4°</p><p><strong>(c)</strong></p><p>19.4°</p><p><strong>(d)</strong></p><p>Simultaneous limiting conditions</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Volume-density proxies 5 and \\(\\frac{2}{3}\\); centroid coordinates \\(\\frac{5 r}{2}\\) and \\(\\frac{43 r}{8}\\). Take weighted mean. Therefore \\(\\frac{193 r}{68}\\).</p><p>\\(\\frac{193 r}{68}\\)</p><h3>Part (b)</h3><p>Tipping occurs when the weight line reaches the downhill rim. \\(\\tan\\alpha_t=\\frac{r}{\\frac{193 r}{68}}=\\frac{68}{193}\\). Therefore 19.4°.</p><p>19.4°</p><h3>Part (c)</h3><p>\\(\\tan\\alpha_s=\\frac{68}{193}\\). Therefore 19.4°.</p><p>19.4°</p><h3>Part (d)</h3><p>Compare the unrounded tangent values \\(\\frac{68}{193}\\) (sliding) and \\(\\frac{68}{193}\\) (toppling). Therefore Simultaneous limiting conditions.</p><p>Simultaneous limiting conditions</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct mass ratio.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct two component centroid coordinates.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use volumes, densities and a common reference.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{193 r}{68}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the centroid result and base radius.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the friction limit.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 19.4° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare the unrounded tangent values \\(\\frac{68}{193}\\) (sliding) and \\(\\frac{68}{193}\\) (toppling). Simultaneous limiting conditions</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-048"
+    },
+    {
+      "id": "eqb9231-written-049",
+      "family_uid": "eqb9231-written-049",
+      "lesson": "modelling",
+      "title": "Balance unknown cone density",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cone of height \\(5r\\) and base radius r is joined at its base to a solid hemisphere of radius r. Their densities are kρ and ρ respectively. Take positive axial coordinate from the common plane into the cone; r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the mass of the cone divided by the mass of the hemisphere when k=1.</p> <span>[2]</span></li><li><p>Find k for the composite centre of mass to lie in the common plane.</p> <span>[3]</span></li><li><p>For this k, could the body hang with its axis horizontal from the upper rim of the common face?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-049.svg\" width=\"452\" height=\"222\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{5}{2}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{3}{25}\\)</p><p><strong>(c)</strong></p><p>Yes</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Cancel \\(\\pi\\rho r^3\\): volumes \\(\\frac{5}{3}\\) and \\(\\frac{2}{3}\\). Therefore \\(\\frac{5}{2}\\).</p><p>\\(\\frac{5}{2}\\)</p><h3>Part (b)</h3><p>Centroid positions are \\(\\frac{5 r}{4}\\) and \\(- \\frac{3 r}{8}\\). Balance moments: \\((k\\frac{5}{3})(\\frac{5}{4})=(\\frac{2}{3})(\\frac{3}{8})\\). Therefore \\(\\frac{3}{25}\\).</p><p>\\(\\frac{3}{25}\\)</p><h3>Part (c)</h3><p>The centre of mass is at the face centre, vertically below the upper rim in that orientation. Therefore Yes.</p><p>Yes</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use volume ratios.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{5}{2}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Both signed centroid positions correct.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Balance signed first moments about the join.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{25}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>The centre of mass is at the face centre, vertically below the upper rim in that orientation. Yes</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-049"
+    },
+    {
+      "id": "eqb9231-written-050",
+      "family_uid": "eqb9231-written-050",
+      "lesson": "modelling",
+      "title": "Lamina hole then suspension",
+      "collection": "exam",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 6,0\\leq y\\leq 8\\) cm. Its upper-right corner square of side 4 cm is removed (sides parallel to axes). The remaining lamina is suspended from A=(0,8).</p><ol class=\"exam-parts\"><li><p>Find the area remaining.</p> <span>[2]</span></li><li><p>Find the coordinates of G.</p> <span>[3]</span></li><li><p>Find the acute angle the left edge makes with the vertical on suspension.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-050.svg\" width=\"156\" height=\"216\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(32\\) cm²</p><p><strong>(b)</strong></p><p>\\(\\left( \\frac{5}{2}, \\  3\\right)\\) cm</p><p><strong>(c)</strong></p><p>26.6°</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A=6(8)-4^2\\). Therefore \\(32\\) cm².</p><p>\\(32\\) cm²</p><h3>Part (b)</h3><p>Signed areas 48 and -16 at \\(\\left( 3, \\  4\\right)\\) and \\(\\left( 4, \\  6\\right)\\). Take the two signed weighted means. Therefore \\(\\left( \\frac{5}{2}, \\  3\\right)\\) cm.</p><p>\\(\\left( \\frac{5}{2}, \\  3\\right)\\) cm</p><h3>Part (c)</h3><p>Use \\(AG\\) vertical, \\(\\tan\\theta=\\frac{\\bar x}{8-\\bar y}=\\frac{1}{2}\\). Therefore 26.6°.</p><p>26.6°</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the corner square.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(32\\) cm² with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct removed square centroid.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the original rectangle minus corner.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\left( \\frac{5}{2}, \\  3\\right)\\) cm with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use displacement from A.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 26.6° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-050"
+    },
+    {
+      "id": "eqb9231-written-051",
+      "family_uid": "eqb9231-written-051",
+      "lesson": "modelling",
+      "title": "Frustum then tipping",
+      "collection": "exam",
+      "prompt_html": "<p>A solid uniform cone of height \\(7a\\) and base radius \\(3a\\) has a similar cone of height \\(2a\\) cut away at the apex. The frustum stands on its larger plane face on a rough plane. The coefficient of friction is \\(\\frac{804}{445}\\); a&gt;0. The plane is slowly tilted.</p><ol class=\"exam-parts\"><li><p>Find the radius of the smaller face.</p> <span>[2]</span></li><li><p>Find G measured from the larger face.</p> <span>[4]</span></li><li><p>Find the candidate toppling angle.</p> <span>[2]</span></li><li><p>Which limiting condition occurs first?</p> <span>[1]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-051.svg\" width=\"240\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{6 a}{7}\\)</p><p><strong>(b)</strong></p><p>\\(\\frac{445 a}{268}\\)</p><p><strong>(c)</strong></p><p>61.0°</p><p><strong>(d)</strong></p><p>Simultaneous limiting conditions</p>",
+      "solution_html": "<h3>Part (a)</h3><p>By similarity \\(r_s=3a(\\frac{2}{7})\\). Therefore \\(\\frac{6 a}{7}\\).</p><p>\\(\\frac{6 a}{7}\\)</p><h3>Part (b)</h3><p>Use volume proxies \\(21\\) and \\(- \\frac{24}{49}\\) at axial coordinates \\(\\frac{21 a}{4}\\), \\(\\frac{3 a}{2}\\) from original apex. Subtract the resulting coordinate from \\(7a\\). Therefore \\(\\frac{445 a}{268}\\).</p><p>\\(\\frac{445 a}{268}\\)</p><h3>Part (c)</h3><p>\\(\\tan\\alpha_t=\\frac{(3a)}{\\frac{445 a}{268}}\\). Therefore 61.0°.</p><p>61.0°</p><h3>Part (d)</h3><p>Compare \\(\\tan\\alpha_t=\\frac{804}{445}\\) and \\(\\tan\\alpha_s=\\frac{804}{445}\\). Therefore Simultaneous limiting conditions.</p><p>Simultaneous limiting conditions</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the height ratio.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{6 a}{7}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct component volume proxies.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct centroid positions.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the similar cone and change origin.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{445 a}{268}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use base radius divided by perpendicular centroid height.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 61.0° with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Compare \\(\\tan\\alpha_t=\\frac{804}{445}\\) and \\(\\tan\\alpha_s=\\frac{804}{445}\\). Simultaneous limiting conditions</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-051"
+    },
+    {
+      "id": "eqb9231-written-052",
+      "family_uid": "eqb9231-written-052",
+      "lesson": "modelling",
+      "title": "Cone height for balance",
+      "collection": "exam",
+      "prompt_html": "<p>A solid cone of unknown height h and base radius r is joined at its base to a solid hemisphere of radius r. The cone has volume density \\(\\frac{4}{3}\\)ρ and the hemisphere density ρ. The complete body balances with its centre of mass at the centre of the common plane face. r&gt;0.</p><ol class=\"exam-parts\"><li><p>Find the ratio h/r exactly.</p> <span>[4]</span></li><li><p>Find the ratio of the cone mass to the hemisphere mass.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-052.svg\" width=\"378\" height=\"215\" alt=\"Diagram of the geometry in the question; use the stated dimensions and conditions.\"><figcaption>Diagram of the geometry in the question; use the stated dimensions and conditions.</figcaption></figure>",
+      "hint_html": "<p>Draw the geometry, choose a common origin, then identify the needed balance or centroid equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3}{2}\\)</p><p><strong>(b)</strong></p><p>\\(1\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Let \\(k=\\frac{h}{r}>0\\). The cone mass divided by \\(\\rho\\pi r^3\\) is \\(\\frac{(\\frac{4}{3})k}{3}\\) and its centroid distance from the base is \\(\\frac{kr}{4}\\). The hemisphere has mass proxy \\(\\frac{2}{3}\\) and distance \\(\\frac{3r}{8}\\). Opposite moments give \\(\\frac{(\\frac{4}{3})k^2}{12}=\\frac{1}{4}\\). Take the positive root. Therefore \\(\\frac{3}{2}\\).</p><p>\\(\\frac{3}{2}\\)</p><h3>Part (b)</h3><p>The ratio is \\(\\frac{(\\frac{4}{3})(\\frac{h}{r})}{2}\\). Substitute the positive ratio found. Therefore \\(1\\).</p><p>\\(1\\)</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct expression for cone mass in terms of h/r.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct distances of the component centres from the joint.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the unknown height in both mass and centroid.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{2}\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use volume and density.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(1\\) with the requested sign, units or interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-written-052"
+    },
+    {
+      "id": "eqb9231-short-117",
+      "family_uid": "fm-equilibrium-l9-short-balance-unknown-cone-density",
+      "lesson": "modelling",
+      "title": "Balance unknown cone density",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of height \\(6r\\) and base radius r is joined at its base to a solid hemisphere of radius r. Their densities are kρ and ρ respectively. Take positive axial coordinate from the common plane into the cone; r&gt;0.</p><p>Find k for the composite centre of mass to lie in the common plane.</p>",
+      "hint_html": "<p>Balance signed first moments about the join.</p>",
+      "answer_html": "<p>\\(\\frac{1}{12}\\)</p>",
+      "solution_html": "<p>Centroid positions are \\(\\frac{3 r}{2}\\) and \\(- \\frac{3 r}{8}\\). Balance moments: \\((k2)(\\frac{3}{2})=(\\frac{2}{3})(\\frac{3}{8})\\). Therefore \\(\\frac{1}{12}\\).</p><p>\\(\\frac{1}{12}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "1/12",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "1/12",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{12}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-117"
+    },
+    {
+      "id": "eqb9231-short-118",
+      "family_uid": "fm-equilibrium-l9-short-lamina-hole-then-suspension",
+      "lesson": "modelling",
+      "title": "Lamina hole then suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 8,0\\leq y\\leq 6\\) cm. Its upper-right corner square of side 2 cm is removed (sides parallel to axes). The remaining lamina is suspended from A=(0,6).</p><p>Find the area remaining.</p>",
+      "hint_html": "<p>Subtract the corner square.</p>",
+      "answer_html": "<p>\\(44\\) cm²</p>",
+      "solution_html": "<p>\\(A=8(6)-2^2\\). Therefore \\(44\\) cm².</p><p>\\(44\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "44",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "44",
+            "precision": "3sf",
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(44\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-118"
+    },
+    {
+      "id": "eqb9231-short-119",
+      "family_uid": "fm-equilibrium-l9-short-frustum-then-tipping",
+      "lesson": "modelling",
+      "title": "Frustum then tipping",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform cone of height \\(9a\\) and base radius \\(2a\\) has a similar cone of height \\(2a\\) cut away at the apex. The frustum stands on its larger plane face on a rough plane. The coefficient of friction is \\(\\frac{824}{903}\\); a&gt;0. The plane is slowly tilted.</p><p>Find the radius of the smaller face.</p>",
+      "hint_html": "<p>Use the height ratio.</p>",
+      "answer_html": "<p>\\(\\frac{4 a}{9}\\)</p>",
+      "solution_html": "<p>By similarity \\(r_s=2a(\\frac{2}{9})\\). Therefore \\(\\frac{4 a}{9}\\).</p><p>\\(\\frac{4 a}{9}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "4*a/9",
+          "variables": [
+            "a"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "4*a/9",
+            "variables": [
+              "a"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4 a}{9}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-119"
+    },
+    {
+      "id": "eqb9231-short-120",
+      "family_uid": "fm-equilibrium-l9-short-inverse-centroid-range",
+      "lesson": "modelling",
+      "title": "Inverse centroid range",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 8 m and weight 150 N is supported at positions \\(2\\) m and \\(6\\) m from its left end. A 600 N load can move along the beam to position x. The supports are unilateral.</p><p>Find the complete range of x for equilibrium.</p>",
+      "hint_html": "<p>Use the support interval and weighted centroid.</p>",
+      "answer_html": "<p>\\(\\frac{3}{2}\\leq x\\leq \\frac{13}{2}\\) m</p>",
+      "solution_html": "<p>The centre must lie between the supports: \\(\\frac{2\\leq(150(\\frac{8}{2})+600x)}{750}\\leq6\\). Solve and intersect with \\([0,8]\\). Therefore \\(\\frac{3}{2}\\leq x\\leq \\frac{13}{2}\\) m.</p><p>\\(\\frac{3}{2}\\leq x\\leq \\frac{13}{2}\\) m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[3/2,13/2]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "3/2",
+              "unit": "m",
+              "precision": "exact"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "13/2",
+              "unit": "m",
+              "precision": "exact"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "x"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{2}\\leq x\\leq \\frac{13}{2}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-120"
+    },
+    {
+      "id": "eqb9231-short-121",
+      "family_uid": "fm-equilibrium-l9-short-cone-height-for-balance",
+      "lesson": "modelling",
+      "title": "Cone height for balance",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of unknown height h and base radius r is joined at its base to a solid hemisphere of radius r. The cone has volume density \\(3\\)ρ and the hemisphere density ρ. The complete body balances with its centre of mass at the centre of the common plane face. r&gt;0.</p><p>Find the ratio of the cone mass to the hemisphere mass.</p>",
+      "hint_html": "<p>Use volume and density.</p>",
+      "answer_html": "<p>\\(\\frac{3}{2}\\)</p>",
+      "solution_html": "<p>The ratio is \\(\\frac{(3)(\\frac{h}{r})}{2}\\). Substitute the positive ratio found. Therefore \\(\\frac{3}{2}\\).</p><p>\\(\\frac{3}{2}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "3/2",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "3/2",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{2}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-121"
+    },
+    {
+      "id": "eqb9231-short-122",
+      "family_uid": "fm-equilibrium-l9-short-composite-body-two-limits",
+      "lesson": "modelling",
+      "title": "Composite body two limits",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(4r\\) has a coaxial solid hemisphere of radius r attached to its top face. The hemisphere density is 1 times that of the cylinder. The body rests on its free cylindrical base on a plane with coefficient of friction \\(\\frac{84}{131}\\). The plane is slowly tilted from horizontal; r&gt;0.</p><p>Find the height of G above the base exactly.</p>",
+      "hint_html": "<p>Use volumes, densities and a common reference.</p>",
+      "answer_html": "<p>\\(\\frac{131 r}{56}\\)</p>",
+      "solution_html": "<p>Volume-density proxies 4 and \\(\\frac{2}{3}\\); centroid coordinates \\(2 r\\) and \\(\\frac{35 r}{8}\\). Take weighted mean. Therefore \\(\\frac{131 r}{56}\\).</p><p>\\(\\frac{131 r}{56}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "131*r/56",
+          "variables": [
+            "r"
+          ],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "131*r/56",
+            "variables": [
+              "r"
+            ],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{131 r}{56}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-122"
+    },
+    {
+      "id": "eqb9231-short-123",
+      "family_uid": "fm-equilibrium-l9-short-balance-unknown-cone-density",
+      "lesson": "modelling",
+      "title": "Balance unknown cone density",
+      "collection": "variant",
+      "prompt_html": "<p>A solid cone of height \\(3r\\) and base radius r is joined at its base to a solid hemisphere of radius r. Their densities are kρ and ρ respectively. Take positive axial coordinate from the common plane into the cone; r&gt;0.</p><p>Find k for the composite centre of mass to lie in the common plane.</p>",
+      "hint_html": "<p>Balance signed first moments about the join.</p>",
+      "answer_html": "<p>\\(\\frac{1}{3}\\)</p>",
+      "solution_html": "<p>Centroid positions are \\(\\frac{3 r}{4}\\) and \\(- \\frac{3 r}{8}\\). Balance moments: \\((k1)(\\frac{3}{4})=(\\frac{2}{3})(\\frac{3}{8})\\). Therefore \\(\\frac{1}{3}\\).</p><p>\\(\\frac{1}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "polynomial",
+          "expected": "1/3",
+          "variables": [],
+          "mechanics": {
+            "kind": "symbolic",
+            "expected": "1/3",
+            "variables": [],
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{1}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-123"
+    },
+    {
+      "id": "eqb9231-short-124",
+      "family_uid": "fm-equilibrium-l9-short-lamina-hole-then-suspension",
+      "lesson": "modelling",
+      "title": "Lamina hole then suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 10,0\\leq y\\leq 10\\) cm. Its upper-right corner square of side 2 cm is removed (sides parallel to axes). The remaining lamina is suspended from A=(0,10).</p><p>Find the area remaining.</p>",
+      "hint_html": "<p>Subtract the corner square.</p>",
+      "answer_html": "<p>\\(96\\) cm²</p>",
+      "solution_html": "<p>\\(A=10(10)-2^2\\). Therefore \\(96\\) cm².</p><p>\\(96\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "96",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "96",
+            "precision": "3sf",
+            "unit": "cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(96\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-124"
+    },
+    {
+      "id": "eqb9231-short-125",
+      "family_uid": "fm-equilibrium-l9-short-frustum-then-tipping",
+      "lesson": "modelling",
+      "title": "Frustum then tipping",
+      "collection": "variant",
+      "prompt_html": "<p>A solid uniform cone of height \\(7a\\) and base radius \\(3a\\) has a similar cone of height \\(1a\\) cut away at the apex. The frustum stands on its larger plane face on a rough plane. The coefficient of friction is \\(\\frac{19}{22}\\); a&gt;0. The plane is slowly tilted.</p><p>Find the candidate toppling angle.</p>",
+      "hint_html": "<p>Use base radius divided by perpendicular centroid height.</p>",
+      "answer_html": "<p>59.9°</p>",
+      "solution_html": "<p>\\(\\tan\\alpha_t=\\frac{(3a)}{\\frac{33 a}{19}}\\). Therefore 59.9°.</p><p>59.9°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "59.93141717813755",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "59.93141717813755",
+            "precision": "1dp",
+            "unit": "°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 59.9°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-125"
+    },
+    {
+      "id": "eqb9231-short-126",
+      "family_uid": "fm-equilibrium-l9-short-inverse-centroid-range",
+      "lesson": "modelling",
+      "title": "Inverse centroid range",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform beam of length 12 m and weight 90 N is supported at positions \\(3\\) m and \\(9\\) m from its left end. A 180 N load can move along the beam to position x. The supports are unilateral.</p><p>Find the distance of the combined G from the left end when the load is at x=0.</p>",
+      "hint_html": "<p>Find the combined centre of mass.</p>",
+      "answer_html": "<p>\\(2\\) m</p>",
+      "solution_html": "<p>\\(\\bar x=\\frac{(90(\\frac{12}{2})+180(0))}{270}\\). Therefore \\(2\\) m.</p><p>\\(2\\) m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-short-126"
+    },
+    {
+      "id": "eqb9231-mc-076",
+      "family_uid": "fm-equilibrium-l9-mc-lamina-hole-then-suspension",
+      "lesson": "modelling",
+      "title": "Lamina hole then suspension",
+      "collection": "short",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 8,0\\leq y\\leq 6\\) cm. Its upper-right corner square of side 3 cm is removed (sides parallel to axes). The remaining lamina is suspended from A=(0,6).</p><p>Find the acute angle the left edge makes with the vertical on suspension.</p>",
+      "hint_html": "<p>Use displacement from A.</p>",
+      "answer_html": "<p>45.7°</p>",
+      "solution_html": "<p>Use \\(AG\\) vertical, \\(\\tan\\theta=\\frac{\\bar x}{6-\\bar y}=\\frac{89}{87}\\). Therefore 45.7°.</p><p>45.7°</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "45.7°",
+            "1": "44.3°",
+            "2": "91.3°",
+            "3": "22.8°"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 45.7°</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-076"
+    },
+    {
+      "id": "eqb9231-mc-077",
+      "family_uid": "fm-equilibrium-l9-mc-frustum-then-tipping",
+      "lesson": "modelling",
+      "title": "Frustum then tipping",
+      "collection": "short",
+      "prompt_html": "<p>A solid uniform cone of height \\(5a\\) and base radius \\(3a\\) has a similar cone of height \\(1a\\) cut away at the apex. The frustum stands on its larger plane face on a rough plane. The coefficient of friction is \\(\\frac{93}{76}\\); a&gt;0. The plane is slowly tilted.</p><p>Find G measured from the larger face.</p>",
+      "hint_html": "<p>Subtract the similar cone and change origin.</p>",
+      "answer_html": "<p>\\(\\frac{38 a}{31}\\)</p>",
+      "solution_html": "<p>Use volume proxies \\(15\\) and \\(- \\frac{3}{25}\\) at axial coordinates \\(\\frac{15 a}{4}\\), \\(\\frac{3 a}{4}\\) from original apex. Subtract the resulting coordinate from \\(5a\\). Therefore \\(\\frac{38 a}{31}\\).</p><p>\\(\\frac{38 a}{31}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{19 a}{31}\\)",
+            "1": "\\(- \\frac{38 a}{31}\\)",
+            "2": "\\(\\frac{76 a}{31}\\)",
+            "3": "\\(\\frac{38 a}{31}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{38 a}{31}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-077"
+    },
+    {
+      "id": "eqb9231-mc-078",
+      "family_uid": "fm-equilibrium-l9-mc-inverse-centroid-range",
+      "lesson": "modelling",
+      "title": "Inverse centroid range",
+      "collection": "short",
+      "prompt_html": "<p>A uniform beam of length 20 m and weight 150 N is supported at positions \\(5\\) m and \\(15\\) m from its left end. A 600 N load can move along the beam to position x. The supports are unilateral.</p><p>Find the distance of the combined G from the left end when the load is at x=0.</p>",
+      "hint_html": "<p>Find the combined centre of mass.</p>",
+      "answer_html": "<p>\\(2\\) m</p>",
+      "solution_html": "<p>\\(\\bar x=\\frac{(150(\\frac{20}{2})+600(0))}{750}\\). Therefore \\(2\\) m.</p><p>\\(2\\) m</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "\\(2\\) m",
+            "1": "\\(4\\) m",
+            "2": "\\(-2\\) m",
+            "3": "\\(1\\) m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-078"
+    },
+    {
+      "id": "eqb9231-mc-079",
+      "family_uid": "fm-equilibrium-l9-mc-cone-height-for-balance",
+      "lesson": "modelling",
+      "title": "Cone height for balance",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of unknown height h and base radius r is joined at its base to a solid hemisphere of radius r. The cone has volume density \\(12\\)ρ and the hemisphere density ρ. The complete body balances with its centre of mass at the centre of the common plane face. r&gt;0.</p><p>Find the ratio of the cone mass to the hemisphere mass.</p>",
+      "hint_html": "<p>Use volume and density.</p>",
+      "answer_html": "<p>\\(3\\)</p>",
+      "solution_html": "<p>The ratio is \\(\\frac{(12)(\\frac{h}{r})}{2}\\). Substitute the positive ratio found. Therefore \\(3\\).</p><p>\\(3\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(-3\\)",
+            "1": "\\(3\\)",
+            "2": "\\(\\frac{3}{2}\\)",
+            "3": "\\(6\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(3\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-079"
+    },
+    {
+      "id": "eqb9231-mc-080",
+      "family_uid": "fm-equilibrium-l9-mc-composite-body-two-limits",
+      "lesson": "modelling",
+      "title": "Composite body two limits",
+      "collection": "short",
+      "prompt_html": "<p>A solid cylinder of radius r and height \\(3r\\) has a coaxial solid hemisphere of radius r attached to its top face. The hemisphere density is 1 times that of the cylinder. The body rests on its free cylindrical base on a plane with coefficient of friction \\(\\frac{44}{81}\\). The plane is slowly tilted from horizontal; r&gt;0.</p><p>Find the height of G above the base exactly.</p>",
+      "hint_html": "<p>Use volumes, densities and a common reference.</p>",
+      "answer_html": "<p>\\(\\frac{81 r}{44}\\)</p>",
+      "solution_html": "<p>Volume-density proxies 3 and \\(\\frac{2}{3}\\); centroid coordinates \\(\\frac{3 r}{2}\\) and \\(\\frac{27 r}{8}\\). Take weighted mean. Therefore \\(\\frac{81 r}{44}\\).</p><p>\\(\\frac{81 r}{44}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(\\frac{81 r}{22}\\)",
+            "1": "\\(- \\frac{81 r}{44}\\)",
+            "2": "\\(\\frac{81 r}{44}\\)",
+            "3": "\\(\\frac{81 r}{88}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{81 r}{44}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-080"
+    },
+    {
+      "id": "eqb9231-mc-081",
+      "family_uid": "fm-equilibrium-l9-mc-balance-unknown-cone-density",
+      "lesson": "modelling",
+      "title": "Balance unknown cone density",
+      "collection": "short",
+      "prompt_html": "<p>A solid cone of height \\(8r\\) and base radius r is joined at its base to a solid hemisphere of radius r. Their densities are kρ and ρ respectively. Take positive axial coordinate from the common plane into the cone; r&gt;0.</p><p>Find k for the composite centre of mass to lie in the common plane.</p>",
+      "hint_html": "<p>Balance signed first moments about the join.</p>",
+      "answer_html": "<p>\\(\\frac{3}{64}\\)</p>",
+      "solution_html": "<p>Centroid positions are \\(2 r\\) and \\(- \\frac{3 r}{8}\\). Balance moments: \\((k\\frac{8}{3})(2)=(\\frac{2}{3})(\\frac{3}{8})\\). Therefore \\(\\frac{3}{64}\\).</p><p>\\(\\frac{3}{64}\\)</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{3}{32}\\)",
+            "1": "\\(- \\frac{3}{64}\\)",
+            "2": "\\(\\frac{3}{128}\\)",
+            "3": "\\(\\frac{3}{64}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{64}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-081"
+    },
+    {
+      "id": "eqb9231-mc-082",
+      "family_uid": "fm-equilibrium-l9-mc-lamina-hole-then-suspension",
+      "lesson": "modelling",
+      "title": "Lamina hole then suspension",
+      "collection": "variant",
+      "prompt_html": "<p>A uniform rectangle occupies \\(0\\leq x\\leq 10,0\\leq y\\leq 8\\) cm. Its upper-right corner square of side 3 cm is removed (sides parallel to axes). The remaining lamina is suspended from A=(0,8).</p><p>Find the area remaining.</p>",
+      "hint_html": "<p>Subtract the corner square.</p>",
+      "answer_html": "<p>\\(71\\) cm²</p>",
+      "solution_html": "<p>\\(A=10(8)-3^2\\). Therefore \\(71\\) cm².</p><p>\\(71\\) cm²</p>",
+      "marks": 1,
+      "difficulty": 4,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "\\(-71\\) cm²",
+            "1": "\\(\\frac{71}{2}\\) cm²",
+            "2": "\\(71\\) cm²",
+            "3": "\\(142\\) cm²"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(71\\) cm²</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "eqb9231-mc-082"
     }
   ]
 }
