@@ -59,3 +59,15 @@ export function projectileWallThreshold(angle:number,distance:number,wallHeight:
  const a=angle*Math.PI/180,vertical=launchHeight+distance*Math.tan(a)-wallHeight;
  if(vertical<=0)return undefined;return Math.sqrt(projectileGravity*distance**2/(2*Math.cos(a)**2*vertical));
 }
+
+export function smoothSurfaceRebound(vx:number,vy:number,surfaceAngle:number,restitution:number){
+ if(![vx,vy,surfaceAngle,restitution].every(Number.isFinite)||restitution<0||restitution>1)throw Error("Use finite components and 0 ≤ e ≤ 1.");
+ const a=surfaceAngle*Math.PI/180,nx=-Math.sin(a),ny=Math.cos(a),normal=vx*nx+vy*ny,tangent=vx*Math.cos(a)+vy*Math.sin(a);
+ if(normal>=0)throw Error("The incident velocity must approach the chosen outward normal.");
+ return {vx:vx-(1+restitution)*normal*nx,vy:vy-(1+restitution)*normal*ny,normal,tangent};
+}
+export function projectileFloorRebound(ux:number,uy:number,restitution:number,launchHeight=0){
+ if(![ux,uy,restitution,launchHeight].every(Number.isFinite)||ux<0||uy<0||restitution<0||restitution>1)throw Error("Use non-negative launch components and 0 ≤ e ≤ 1.");
+ const first=projectileFlight(Math.hypot(ux,uy),Math.atan2(uy,ux)*180/Math.PI,launchHeight),impact=projectilePoint(first,first.time),outgoingY=-restitution*impact.vy,second=projectileFlight(Math.hypot(ux,outgoingY),Math.atan2(outgoingY,ux)*180/Math.PI);
+ return {first,impact,outgoingX:ux,outgoingY,second,totalTime:first.time+second.time,totalRange:impact.x+second.range};
+}

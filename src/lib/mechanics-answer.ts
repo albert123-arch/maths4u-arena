@@ -69,7 +69,8 @@ export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
   const target=numeric(spec.expected),value=numeric(s);return close(value,target)||rounded(target,s,spec.precision);
  }
  if(spec.kind==="pair"||spec.kind==="set"){
-  const values=items(raw);if(values.length!==spec.items.length)return false;
+  const commonUnit=spec.items[0].unit;const shared=spec.items.every(item=>item.unit===commonUnit);const text=shared?physical(raw,commonUnit):raw;if(text===undefined)return false;
+  const values=items(text);if(values.length!==spec.items.length)return false;
   if(spec.kind==="pair")return spec.items.every((v,i)=>checkMechanicsAnswer(v,values[i]));
   const used=new Set<number>();return spec.items.every(v=>{const i=values.findIndex((a,k)=>!used.has(k)&&checkMechanicsAnswer(v,a));if(i<0)return false;used.add(i);return true;});
  }

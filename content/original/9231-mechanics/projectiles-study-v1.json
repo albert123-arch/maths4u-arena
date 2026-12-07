@@ -1095,395 +1095,445 @@
     ]
   },
   "fm_projectiles_stages": {
-    "updatedOn": "2026-11-21",
-    "description": "Synchronise meeting events, start a new stage after contact or release, and check the first physical event.",
+    "updatedOn": "2026-12-07",
+    "description": "Multiple projectiles and rebounds with worked examples, diagrams and independent practice for Cambridge 9231 Further Mechanics.",
     "sections": [
       {
-        "id": "meet-at-the-same-time",
-        "title": "What does it mean for two projectiles to meet?",
-        "label": "Use one common clock",
-        "intro": "<p>Equal height alone is insufficient. Compare both position coordinates on a clock common to the two balls.</p>",
-        "minutes": 5,
-        "level": "core",
+        "id": "understand-v1",
+        "label": "Understand and try",
+        "title": "What model should I use?",
+        "minutes": 12,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "previousIds": [
+          "meet-at-the-same-time",
+          "account-for-a-launch-delay",
+          "restart-after-a-bounce",
+          "use-the-velocity-at-release",
+          "compare-the-first-events"
+        ],
+        "intro": "<p>Synchronise clocks for different launch times, check meetings using both coordinates, and restart free flight after a collision with a smooth surface.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. Optional cross-topic work. Learn coefficient of restitution and smooth oblique impact in the Momentum chapter before using the collision step. Keep component equations and separate local clocks for free flight.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>For simultaneous launches, use the same elapsed time \\(t\\) in both flights and test both coordinate equations.</p>"
+            "html": "<p>If particle B launches \\(\\delta\\) seconds after A, its elapsed flight time is \\(t-\\delta\\) (valid only for \\(t\\ge\\delta\\)). Write both positions in a common coordinate system, including different launch positions. At a meeting, both horizontal and vertical coordinates agree at the same global time, and both particles are in their respective flight intervals. Two paths crossing geometrically does not mean the particles collide.</p><p>For simultaneous launches under identical gravitational acceleration, subtracting vertical position equations cancels the quadratic terms. For delayed launches, expand the shifted time before comparing.</p>"
           },
           {
             "kind": "example",
             "index": 0
           },
           {
-            "kind": "check",
-            "id": "stages-meet-at-the-same-time-check",
-            "title": "Synchronise two airborne balls",
-            "prompt": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(7\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Ball B begins at the same time and level \\(6\\,\\mathrm m\\) to the right, with initial components \\(4\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
-            "fields": [
-              {
-                "key": "time",
-                "label": "Time from A's launch",
-                "type": "number",
-                "expected": "2"
-              },
-              {
-                "key": "height",
-                "label": "Meeting height",
-                "type": "number",
-                "expected": "22"
-              }
-            ],
-            "hint": "<p>For a meeting both coordinates must agree at one clock time.</p>",
-            "solution": "<p>Use clock time \\(t\\) for A and \\(t\\) for B.</p><p>Equating horizontal positions gives \\(7 t=4 t + 6\\), so \\(t=2\\). At this time both balls have been launched.</p><p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(22\\,\\mathrm m\\). The meeting occurs \\(2\\,\\mathrm s\\) after A launches.</p>"
+            "kind": "mechanics",
+            "id": "fm-projectiles-v1-l07-explorer",
+            "chapter": "projectiles",
+            "exploration": "rebound"
           },
           {
-            "kind": "mistake",
-            "html": "<p>Identical horizontal positions can occur while the objects remain vertically separated.</p>"
+            "kind": "check",
+            "id": "fm-projectiles-v1-l07-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Simultaneously launch A from \\((0,0)\\) with \\((8,20)\\) and B from \\((24,0)\\) with \\((-4,20)\\). Do they meet in flight?</p>",
+            "fields": [
+              {
+                "key": "meeting",
+                "label": "Do the particles meet in flight?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "No.",
+                  "1": "Yes."
+                }
+              },
+              {
+                "key": "time",
+                "label": "Global meeting time",
+                "type": "number",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              },
+              {
+                "key": "position",
+                "label": "Meeting coordinates (x,y)",
+                "type": "pairs",
+                "expected": "(16,20)",
+                "mechanics": {
+                  "kind": "pair",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "expected": "16",
+                      "precision": "3sf",
+                      "unit": "m"
+                    },
+                    {
+                      "kind": "scalar",
+                      "expected": "20",
+                      "precision": "3sf",
+                      "unit": "m"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>Use a single global clock: \\(8t=24-4t\\), hence \\(t=2\\) s. Both heights equal \\(20(2)-5(2)^2=20\\) m. Thus the meeting is at \\((16,20)\\) before either equal-level flight ends at \\(t=4\\) s.</p>"
           }
         ]
       },
       {
-        "id": "account-for-a-launch-delay",
-        "title": "How does a delayed launch change the equations?",
-        "label": "Use the correct elapsed times",
-        "intro": "<p>If the second launch occurs \\(d\\) seconds later, a common time \\(t\\) from the first launch corresponds to \\(t-d\\) for the second.</p>",
-        "minutes": 5,
-        "level": "core",
+        "id": "reason-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the method?",
+        "minutes": 18,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Predict the first step before opening the worked example. Keep exact values until the last calculation.</p>",
         "blocks": [
           {
             "kind": "key",
-            "html": "<p>Check \\(t\\ge d\\) before using the second ball's flight formula. Substitute the two elapsed times into their own vertical equations.</p>"
+            "html": "<p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^-<0\\), the upward rebound component is \\(v_y^+=-ev_y^-\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>"
           },
           {
             "kind": "example",
             "index": 1
           },
           {
-            "kind": "check",
-            "id": "stages-account-for-a-launch-delay-check",
-            "title": "Synchronise two airborne balls",
-            "prompt": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(7\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Ball B is thrown right from the same origin \\(1\\,\\mathrm s\\) later with components \\(14\\,\\mathrm{m\\,s^{-1}}\\) and \\(27\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
-            "fields": [
-              {
-                "key": "time",
-                "label": "Time from A's launch",
-                "type": "number",
-                "expected": "2",
-                "retry": [
-                  {
-                    "answer": "1",
-                    "feedback": "<p>That is the time from B's launch. Use the common clock starting with A.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "height",
-                "label": "Meeting height",
-                "type": "number",
-                "expected": "22"
-              }
-            ],
-            "hint": "<p>For a meeting both coordinates must agree at one clock time.</p>",
-            "solution": "<p>Use clock time \\(t\\) for A and \\(t-1\\) for B.</p><p>Equating horizontal positions gives \\(7 t=14 t - 14\\), so \\(t=2\\). At this time both balls have been launched.</p><p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(22\\,\\mathrm m\\). The meeting occurs \\(2\\,\\mathrm s\\) after A launches.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Substituting one elapsed time into both models ignores the launch delay.</p>"
-          }
-        ]
-      },
-      {
-        "id": "restart-after-a-bounce",
-        "title": "What carries over into a rebound on a smooth floor?",
-        "label": "Restart the flight",
-        "intro": "<p>A smooth horizontal floor changes only the vertical velocity during the impact. The ball starts the second flight at the contact point.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>With coefficient of restitution \\(e\\), the upward component after impact equals \\(e\\) times the incoming downward speed.</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/projectiles/two-flight-stages.svg",
-              "alt": "A descending arc reaches B on the ground, then a rising arc leads to the next landing.",
-              "caption": "<p>Use the velocity immediately after the bounce to begin the second free-flight calculation.</p>",
-              "width": 480,
-              "height": 265
-            }
-          },
-          {
             "kind": "example",
             "index": 2
           },
           {
-            "kind": "check",
-            "id": "stages-restart-after-a-bounce-check",
-            "title": "Start a new stage after a smooth-floor bounce",
-            "prompt": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(11\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(18\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{4}{9}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
-            "fields": [
-              {
-                "key": "uy",
-                "label": "Vertical speed just after impact",
-                "type": "number",
-                "expected": "8",
-                "retry": [
-                  {
-                    "answer": "-8",
-                    "feedback": "<p>The rebound has positive vertical velocity because the floor impulse has reversed it.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "range",
-                "label": "Distance before the next landing",
-                "type": "number",
-                "expected": "88/5"
-              }
-            ],
-            "hint": "<p>Apply restitution to the vertical component only. Then use ordinary projectile motion with the new initial velocity.</p>",
-            "solution": "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Restart time at the bounce. The condition \\(- 5 t^{2} + 8 t=0\\) has a non-zero solution \\(\\frac{8}{5}\\,\\mathrm s\\).</p><p>The upwards speed after impact is \\(8\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(\\frac{88}{5}\\,\\mathrm m\\).</p>"
-          },
-          {
             "kind": "mistake",
-            "html": "<p>Do not multiply the whole velocity or the horizontal component by the coefficient of restitution.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
+            "html": "<p>Geometrically crossing paths do not prove a meeting. Compare both coordinates at the same global time. After a collision, reset elapsed time and alter only the physically affected velocity component.</p>"
           },
           {
             "kind": "check",
-            "id": "stages-restart-after-a-bounce-follow-up",
-            "title": "Start a new stage after a smooth-floor bounce",
-            "prompt": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(15\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(24\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{2}{3}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
+            "id": "fm-projectiles-v1-l07-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>If the first impact speed is \\(v\\), is the rebound speed always \\(ev\\)?</p>",
             "fields": [
               {
-                "key": "uy",
-                "label": "Vertical speed just after impact",
-                "type": "number",
-                "expected": "16",
-                "retry": [
-                  {
-                    "answer": "-16",
-                    "feedback": "<p>The rebound has positive vertical velocity because the floor impulse has reversed it.</p>"
-                  }
-                ]
-              },
-              {
-                "key": "range",
-                "label": "Distance before the next landing",
-                "type": "number",
-                "expected": "48"
+                "key": "decision",
+                "label": "Is the whole rebound speed always multiplied by e?",
+                "type": "choice",
+                "expected": "1",
+                "options": {
+                  "0": "The tangential component always reverses.",
+                  "1": "No: only the normal component is affected by restitution.",
+                  "2": "Yes: every velocity component is multiplied by e.",
+                  "3": "Only the horizontal component changes."
+                }
               }
             ],
-            "hint": "<p>Apply restitution to the vertical component only. Then use ordinary projectile motion with the new initial velocity.</p>",
-            "solution": "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Restart time at the bounce. The condition \\(- 5 t^{2} + 16 t=0\\) has a non-zero solution \\(\\frac{16}{5}\\,\\mathrm s\\).</p><p>The upwards speed after impact is \\(16\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(48\\,\\mathrm m\\).</p>"
+            "hint": "<p>Use the signed model and the stated event.</p>",
+            "solution": "<p>No. Only the normal component is multiplied by \\(e\\) on a smooth fixed surface.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Separate collision calculations from free-flight calculations. This lesson is an application and a bridge to Momentum, not an extra independent requirement of §3.1.</p>"
           }
         ]
       },
       {
-        "id": "use-the-velocity-at-release",
-        "title": "Which initial velocity is used after release?",
-        "label": "Use the tangent at release",
-        "intro": "<p>A smooth guide can steer an object before it is released. Its launch position and the tangent velocity at release become the starting data for free flight.</p>",
-        "minutes": 5,
-        "level": "core",
+        "id": "independent-v1",
+        "label": "Independent practice",
+        "title": "Can I apply this independently?",
+        "minutes": 15,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Write complete working on paper. These fields check the requested final results; they do not assess a proof or award method marks.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Use a local clock beginning at release. Gravity acts vertically after release, and the horizontal component then stays constant.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "stages-use-the-velocity-at-release-check",
-            "title": "Use the tangent velocity at release",
-            "prompt": "<p>A ball leaves a guide with speed \\(2 \\sqrt{41}\\,\\mathrm{m\\,s^{-1}}\\). The tangent direction at release is right and upwards with tangent \\(\\frac{4}{5}\\). The ball then moves freely. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the horizontal and vertical displacements \\(2\\,\\mathrm s\\) after it leaves the guide.</p>",
+            "id": "fm-projectiles-v1-l07-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Incoming components \\((10,-12)\\), floor smooth, \\(e=0.75\\). Find rebound range and maximum height above floor.</p>",
             "fields": [
               {
-                "key": "x",
-                "label": "Horizontal displacement from release",
+                "key": "range",
+                "label": "Range of the rebound flight",
                 "type": "number",
-                "expected": "20"
+                "expected": "18",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "18",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
               },
               {
-                "key": "y",
-                "label": "Vertical displacement from release",
+                "key": "height",
+                "label": "Greatest rebound height",
                 "type": "number",
-                "expected": "-4"
+                "expected": "4.05",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4.05",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
               }
             ],
-            "hint": "<p>Start a fresh clock at the instant the ball leaves the guide. Use its tangent, not an old direction within the guide.</p>",
-            "solution": "<p>The free-flight initial velocity is the tangent velocity at release. Its rightwards and upwards components are \\(10\\,\\mathrm{m\\,s^{-1}}\\) and \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Once free, the ball’s horizontal velocity is constant and its vertical acceleration is \\(-g\\).</p><p>The rightwards displacement is \\(20\\,\\mathrm m\\) and the signed upwards displacement is \\(-4\\,\\mathrm m\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>An acceleration formula for the guide is no longer the flight model after release.</p>"
+            "hint": "<p>Choose axes, draw the model and apply the relevant equation.</p>",
+            "solution": "<p>The tangential component remains \\(10\\) m/s. The outward normal component becomes \\(-0.75(-12)=9\\) m/s. The new flight lasts \\(\\frac{2(9)}{10}=1.8\\) s, giving range \\(18\\) m and greatest height \\(\\frac{9^2}{20}=4.05\\) m.</p>"
           }
         ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Global clock",
+        "definition": "<p>Time measured from the first launch for comparing two particles.</p>"
       },
       {
-        "id": "compare-the-first-events",
-        "title": "How do I find which contact happens first?",
-        "label": "Choose the earliest valid time",
-        "intro": "<p>Find candidate times for each boundary while assuming free flight. Reject those that are negative or occur after another boundary is reached.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>The earliest valid contact ends the current stage. A root of a later hypothetical event is not part of that flight.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "stages-compare-the-first-events-check",
-            "title": "Compare two candidate first events",
-            "prompt": "<p>A ball is launched \\(\\frac{75}{4}\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(10\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(30\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
-            "fields": [
-              {
-                "key": "event",
-                "label": "First event",
-                "type": "choice",
-                "expected": "ground",
-                "options": {
-                  "screen": "Screen",
-                  "ground": "Ground"
-                }
-              },
-              {
-                "key": "time",
-                "label": "Time to the first event",
-                "type": "number",
-                "expected": "5/2",
-                "retry": [
-                  {
-                    "answer": "3",
-                    "feedback": "<p>That is the later candidate. The assumed free flight ends at the first valid contact.</p>"
-                  }
-                ]
-              }
-            ],
-            "hint": "<p>Find both candidate times on the same clock and stop the free-flight equations at the earliest physical event.</p>",
-            "solution": "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + \\frac{75}{4}\\). Ground contact has one positive time, \\(\\frac{5}{2}\\,\\mathrm s\\).</p><p>The screen's horizontal position would be reached at \\(3\\,\\mathrm s\\). Compare before substituting the final height.</p><p>The first event is the ground at \\(\\frac{5}{2}\\,\\mathrm s\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Solving one boundary equation in isolation can overlook a prior contact.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "stages-compare-the-first-events-follow-up",
-            "title": "Compare two candidate first events",
-            "prompt": "<p>A ball is launched \\(\\frac{175}{4}\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(12\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(48\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
-            "fields": [
-              {
-                "key": "event",
-                "label": "First event",
-                "type": "choice",
-                "expected": "ground",
-                "options": {
-                  "screen": "Screen",
-                  "ground": "Ground"
-                }
-              },
-              {
-                "key": "time",
-                "label": "Time to the first event",
-                "type": "number",
-                "expected": "7/2",
-                "retry": [
-                  {
-                    "answer": "4",
-                    "feedback": "<p>That is the later candidate. The assumed free flight ends at the first valid contact.</p>"
-                  }
-                ]
-              }
-            ],
-            "hint": "<p>Find both candidate times on the same clock and stop the free-flight equations at the earliest physical event.</p>",
-            "solution": "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + \\frac{175}{4}\\). Ground contact has one positive time, \\(\\frac{7}{2}\\,\\mathrm s\\).</p><p>The screen's horizontal position would be reached at \\(4\\,\\mathrm s\\). Compare before substituting the final height.</p><p>The first event is the ground at \\(\\frac{7}{2}\\,\\mathrm s\\).</p>"
-          }
-        ]
+        "term": "Local flight time",
+        "definition": "<p>Elapsed time since a particular launch or rebound.</p>"
+      },
+      {
+        "term": "Coefficient of restitution",
+        "definition": "<p>The ratio of separation to approach speeds along the normal for a smooth fixed surface.</p>"
+      },
+      {
+        "term": "Tangential component",
+        "definition": "<p>The component parallel to the smooth impact surface, unchanged at impact.</p>"
+      },
+      {
+        "term": "Normal component",
+        "definition": "<p>The component perpendicular to the impact surface, reversed and scaled by e.</p>"
       }
     ],
     "examples": [
       {
-        "title": "Synchronise two airborne balls",
-        "question": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(6\\,\\mathrm{m\\,s^{-1}}\\) and \\(18\\,\\mathrm{m\\,s^{-1}}\\). Ball B begins at the same time and level \\(\\frac{9}{2}\\,\\mathrm m\\) to the right, with initial components \\(3\\,\\mathrm{m\\,s^{-1}}\\) and \\(18\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
+        "title": "Worked example 1 — delayed launch",
+        "question": "<p>A starts at ground origin with components \\((10,15)\\). One second later B starts at \\((20,0)\\) with components \\((-10,20)\\). Determine whether they meet before either lands.</p>",
         "solution": [
-          "<p>Use clock time \\(t\\) for A and \\(t\\) for B.</p>",
-          "<p>Equating horizontal positions gives \\(6 t=3 t + \\frac{9}{2}\\), so \\(t=\\frac{3}{2}\\). At this time both balls have been launched.</p>",
-          "<p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(\\frac{63}{4}\\,\\mathrm m\\). The meeting occurs \\(\\frac{3}{2}\\,\\mathrm s\\) after A launches.</p>"
+          "<p>At global time \\(t\\ge1\\), \\(x_A=10t\\), \\(x_B=20-10(t-1)\\). Equality gives \\(t=1.5\\) s. Heights: \\(y_A=15(1.5)-5(1.5)^2=11.25\\) m; \\(y_B=20(0.5)-5(0.5)^2=8.75\\) m. They do not meet; they merely share a horizontal coordinate. Both are airborne at this time, so the failure is the unequal heights, not a domain issue.</p>"
         ]
       },
       {
-        "title": "Synchronise two airborne balls",
-        "question": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(6\\,\\mathrm{m\\,s^{-1}}\\) and \\(18\\,\\mathrm{m\\,s^{-1}}\\). Ball B is thrown right from the same origin \\(\\frac{1}{2}\\,\\mathrm s\\) later with components \\(9\\,\\mathrm{m\\,s^{-1}}\\) and \\(\\frac{83}{4}\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
+        "title": "Worked example 2 — horizontal rebound",
+        "question": "<p>A projectile starts at ground level with \\((8,15)\\); the ground is smooth and \\(e=0.6\\). Find the position of the second landing and the greatest height during the second flight.</p>",
         "solution": [
-          "<p>Use clock time \\(t\\) for A and \\(t-\\frac{1}{2}\\) for B.</p>",
-          "<p>Equating horizontal positions gives \\(6 t=9 t - \\frac{9}{2}\\), so \\(t=\\frac{3}{2}\\). At this time both balls have been launched.</p>",
-          "<p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(\\frac{63}{4}\\,\\mathrm m\\). The meeting occurs \\(\\frac{3}{2}\\,\\mathrm s\\) after A launches.</p>"
+          "<p>First flight: \\(T_1=3\\) s, first landing \\(x=24\\) m, incoming components \\((8,-15)\\). After impact components are \\((8,9)\\). New flight time \\(T_2=1.8\\) s, additional range \\(14.4\\) m, second landing \\(x=38.4\\) m. Greatest rebound height \\(=\\frac{9^2}{20}=4.05\\) m.</p>"
         ]
       },
       {
-        "title": "Start a new stage after a smooth-floor bounce",
-        "question": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(9\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(15\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{1}{3}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
+        "title": "Worked example 3 — smooth inclined surface",
+        "question": "<p>Just before impact on an upward smooth plane at \\(30^\\circ\\) to horizontal, the velocity components are \\((6,-8)\\). Given \\(e=\\frac{1}{2}\\), find the post-impact components.</p>",
         "solution": [
-          "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(5\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Restart time at the bounce. The condition \\(- 5 t^{2} + 5 t=0\\) has a non-zero solution \\(1\\,\\mathrm s\\).</p>",
-          "<p>The upwards speed after impact is \\(5\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(9\\,\\mathrm m\\).</p>"
-        ]
-      },
-      {
-        "title": "Start a new stage after a smooth-floor bounce",
-        "question": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(13\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(21\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{5}{9}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
-        "solution": [
-          "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(\\frac{35}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Restart time at the bounce. The condition \\(- 5 t^{2} + \\frac{35 t}{3}=0\\) has a non-zero solution \\(\\frac{7}{3}\\,\\mathrm s\\).</p>",
-          "<p>The upwards speed after impact is \\(\\frac{35}{3}\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(\\frac{91}{3}\\,\\mathrm m\\).</p>"
-        ]
-      },
-      {
-        "title": "Use the tangent velocity at release",
-        "question": "<p>A ball leaves a guide with speed \\(10\\,\\mathrm{m\\,s^{-1}}\\). The tangent direction at release is right and upwards with tangent \\(\\frac{3}{4}\\). The ball then moves freely. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the horizontal and vertical displacements \\(1\\,\\mathrm s\\) after it leaves the guide.</p>",
-        "solution": [
-          "<p>The free-flight initial velocity is the tangent velocity at release. Its rightwards and upwards components are \\(8\\,\\mathrm{m\\,s^{-1}}\\) and \\(6\\,\\mathrm{m\\,s^{-1}}\\).</p>",
-          "<p>Once free, the ball’s horizontal velocity is constant and its vertical acceleration is \\(-g\\).</p>",
-          "<p>The rightwards displacement is \\(8\\,\\mathrm m\\) and the signed upwards displacement is \\(1\\,\\mathrm m\\).</p>"
-        ]
-      },
-      {
-        "title": "Compare two candidate first events",
-        "question": "<p>A ball is launched \\(10\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(9\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(\\frac{27}{2}\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
-        "solution": [
-          "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + 10\\). Ground contact has one positive time, \\(2\\,\\mathrm s\\).</p>",
-          "<p>The screen's horizontal position would be reached at \\(\\frac{3}{2}\\,\\mathrm s\\). Compare before substituting the final height.</p>",
-          "<p>The first event is the screen at \\(\\frac{3}{2}\\,\\mathrm s\\).</p>"
-        ]
-      },
-      {
-        "title": "Compare two candidate first events",
-        "question": "<p>A ball is launched \\(30\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(11\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(\\frac{55}{2}\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
-        "solution": [
-          "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + 30\\). Ground contact has one positive time, \\(3\\,\\mathrm s\\).</p>",
-          "<p>The screen's horizontal position would be reached at \\(\\frac{5}{2}\\,\\mathrm s\\). Compare before substituting the final height.</p>",
-          "<p>The first event is the screen at \\(\\frac{5}{2}\\,\\mathrm s\\).</p>"
+          "<p>Resolve along the plane: \\(v_s=6\\cos30^\\circ-8\\sin30^\\circ=3\\sqrt{3}-4\\). Resolve along the outward normal: \\(v_n=-6\\sin30^\\circ-8\\cos30^\\circ=-3-4\\sqrt{3}\\). After impact \\(v'_s=v_s\\), \\(v'_n=-\\frac{v_n}{2}=\\frac{(3+4\\sqrt{3})}{2}\\). Resolve back:</p>",
+          "<p>\\[v'_x=v'_s\\cos30^\\circ-v'_n\\sin30^\\circ=\\frac{15}{4}-3\\sqrt{3},\\] \\[v'_y=v'_s\\sin30^\\circ+v'_n\\cos30^\\circ=1+\\frac{9\\sqrt{3}}{4}.\\]</p>",
+          "<p>The horizontal component is negative, so the next flight goes leftwards. Set new coordinates with a consistent sign convention; do not assume every rebound travels rightwards.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "revision": {
+      "body": "<h2>Restart the model after an event</h2><p>A particle launched \\(\\delta\\) seconds later has local time \\(t-\\delta\\). A meeting needs both coordinates equal at the same global time and both particles airborne. At a smooth fixed surface: \\[v_s^+=v_s^-,\\qquad v_n^+=-ev_n^-.\\] <strong>Example.</strong> Initial components \\((8,15)\\) reach the floor after \\(3\\) s at \\(x=24\\). For \\(e=0.6\\), new components are \\((8,9)\\), so the next flight lasts \\(1.8\\) s, lands at \\(x=38.4\\) and rises \\(4.05\\) m. Only the normal component is scaled by \\(e\\). For \\(e=0\\) there is no new airborne rebound arc from a horizontal floor.</p>",
+      "checks": "<p>Simultaneous launches \\((8,20)\\) from \\((0,0)\\) and \\((-4,20)\\) from \\((24,0)\\) meet at \\(t=2\\), point \\((16,20)\\).</p>",
+      "examTip": "<p>Separate collision calculations from free-flight calculations. This lesson is an application and a bridge to Momentum, not an extra independent requirement of §3.1.</p>"
+    },
+    "previousChecks": [
+      {
+        "kind": "check",
+        "id": "stages-meet-at-the-same-time-check",
+        "title": "Synchronise two airborne balls",
+        "prompt": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(7\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Ball B begins at the same time and level \\(6\\,\\mathrm m\\) to the right, with initial components \\(4\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Time from A's launch",
+            "type": "number",
+            "expected": "2"
+          },
+          {
+            "key": "height",
+            "label": "Meeting height",
+            "type": "number",
+            "expected": "22"
+          }
+        ],
+        "hint": "<p>For a meeting both coordinates must agree at one clock time.</p>",
+        "solution": "<p>Use clock time \\(t\\) for A and \\(t\\) for B.</p><p>Equating horizontal positions gives \\(7 t=4 t + 6\\), so \\(t=2\\). At this time both balls have been launched.</p><p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(22\\,\\mathrm m\\). The meeting occurs \\(2\\,\\mathrm s\\) after A launches.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-account-for-a-launch-delay-check",
+        "title": "Synchronise two airborne balls",
+        "prompt": "<p>Ball A is thrown right from the origin with initial horizontal and upwards velocity components \\(7\\,\\mathrm{m\\,s^{-1}}\\) and \\(21\\,\\mathrm{m\\,s^{-1}}\\). Ball B is thrown right from the same origin \\(1\\,\\mathrm s\\) later with components \\(14\\,\\mathrm{m\\,s^{-1}}\\) and \\(27\\,\\mathrm{m\\,s^{-1}}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the time from A's launch to their meeting and its height above launch.</p>",
+        "fields": [
+          {
+            "key": "time",
+            "label": "Time from A's launch",
+            "type": "number",
+            "expected": "2",
+            "retry": [
+              {
+                "answer": "1",
+                "feedback": "<p>That is the time from B's launch. Use the common clock starting with A.</p>"
+              }
+            ]
+          },
+          {
+            "key": "height",
+            "label": "Meeting height",
+            "type": "number",
+            "expected": "22"
+          }
+        ],
+        "hint": "<p>For a meeting both coordinates must agree at one clock time.</p>",
+        "solution": "<p>Use clock time \\(t\\) for A and \\(t-1\\) for B.</p><p>Equating horizontal positions gives \\(7 t=14 t - 14\\), so \\(t=2\\). At this time both balls have been launched.</p><p>Substitute each ball's own elapsed time into its vertical equation. Both heights equal \\(22\\,\\mathrm m\\). The meeting occurs \\(2\\,\\mathrm s\\) after A launches.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-restart-after-a-bounce-check",
+        "title": "Start a new stage after a smooth-floor bounce",
+        "prompt": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(11\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(18\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{4}{9}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
+        "fields": [
+          {
+            "key": "uy",
+            "label": "Vertical speed just after impact",
+            "type": "number",
+            "expected": "8",
+            "retry": [
+              {
+                "answer": "-8",
+                "feedback": "<p>The rebound has positive vertical velocity because the floor impulse has reversed it.</p>"
+              }
+            ]
+          },
+          {
+            "key": "range",
+            "label": "Distance before the next landing",
+            "type": "number",
+            "expected": "88/5"
+          }
+        ],
+        "hint": "<p>Apply restitution to the vertical component only. Then use ordinary projectile motion with the new initial velocity.</p>",
+        "solution": "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Restart time at the bounce. The condition \\(- 5 t^{2} + 8 t=0\\) has a non-zero solution \\(\\frac{8}{5}\\,\\mathrm s\\).</p><p>The upwards speed after impact is \\(8\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(\\frac{88}{5}\\,\\mathrm m\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-restart-after-a-bounce-follow-up",
+        "title": "Start a new stage after a smooth-floor bounce",
+        "prompt": "<p>A ball meets a fixed smooth horizontal floor with horizontal speed \\(15\\,\\mathrm{m\\,s^{-1}}\\) and downwards speed \\(24\\,\\mathrm{m\\,s^{-1}}\\). The coefficient of restitution is \\(\\frac{2}{3}\\). Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find its upwards speed immediately after the bounce and horizontal distance to its next landing on the floor.</p>",
+        "fields": [
+          {
+            "key": "uy",
+            "label": "Vertical speed just after impact",
+            "type": "number",
+            "expected": "16",
+            "retry": [
+              {
+                "answer": "-16",
+                "feedback": "<p>The rebound has positive vertical velocity because the floor impulse has reversed it.</p>"
+              }
+            ]
+          },
+          {
+            "key": "range",
+            "label": "Distance before the next landing",
+            "type": "number",
+            "expected": "48"
+          }
+        ],
+        "hint": "<p>Apply restitution to the vertical component only. Then use ordinary projectile motion with the new initial velocity.</p>",
+        "solution": "<p>The floor impulse is vertical. The horizontal component remains unchanged, and restitution gives upwards component \\(16\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Restart time at the bounce. The condition \\(- 5 t^{2} + 16 t=0\\) has a non-zero solution \\(\\frac{16}{5}\\,\\mathrm s\\).</p><p>The upwards speed after impact is \\(16\\,\\mathrm{m\\,s^{-1}}\\) and the horizontal distance in the second flight is \\(48\\,\\mathrm m\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-use-the-velocity-at-release-check",
+        "title": "Use the tangent velocity at release",
+        "prompt": "<p>A ball leaves a guide with speed \\(2 \\sqrt{41}\\,\\mathrm{m\\,s^{-1}}\\). The tangent direction at release is right and upwards with tangent \\(\\frac{4}{5}\\). The ball then moves freely. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Find the horizontal and vertical displacements \\(2\\,\\mathrm s\\) after it leaves the guide.</p>",
+        "fields": [
+          {
+            "key": "x",
+            "label": "Horizontal displacement from release",
+            "type": "number",
+            "expected": "20"
+          },
+          {
+            "key": "y",
+            "label": "Vertical displacement from release",
+            "type": "number",
+            "expected": "-4"
+          }
+        ],
+        "hint": "<p>Start a fresh clock at the instant the ball leaves the guide. Use its tangent, not an old direction within the guide.</p>",
+        "solution": "<p>The free-flight initial velocity is the tangent velocity at release. Its rightwards and upwards components are \\(10\\,\\mathrm{m\\,s^{-1}}\\) and \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p><p>Once free, the ball’s horizontal velocity is constant and its vertical acceleration is \\(-g\\).</p><p>The rightwards displacement is \\(20\\,\\mathrm m\\) and the signed upwards displacement is \\(-4\\,\\mathrm m\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-compare-the-first-events-check",
+        "title": "Compare two candidate first events",
+        "prompt": "<p>A ball is launched \\(\\frac{75}{4}\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(10\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(30\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
+        "fields": [
+          {
+            "key": "event",
+            "label": "First event",
+            "type": "choice",
+            "expected": "ground",
+            "options": {
+              "screen": "Screen",
+              "ground": "Ground"
+            }
+          },
+          {
+            "key": "time",
+            "label": "Time to the first event",
+            "type": "number",
+            "expected": "5/2",
+            "retry": [
+              {
+                "answer": "3",
+                "feedback": "<p>That is the later candidate. The assumed free flight ends at the first valid contact.</p>"
+              }
+            ]
+          }
+        ],
+        "hint": "<p>Find both candidate times on the same clock and stop the free-flight equations at the earliest physical event.</p>",
+        "solution": "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + \\frac{75}{4}\\). Ground contact has one positive time, \\(\\frac{5}{2}\\,\\mathrm s\\).</p><p>The screen's horizontal position would be reached at \\(3\\,\\mathrm s\\). Compare before substituting the final height.</p><p>The first event is the ground at \\(\\frac{5}{2}\\,\\mathrm s\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "stages-compare-the-first-events-follow-up",
+        "title": "Compare two candidate first events",
+        "prompt": "<p>A ball is launched \\(\\frac{175}{4}\\,\\mathrm m\\) above horizontal ground with rightwards speed \\(12\\,\\mathrm{m\\,s^{-1}}\\) and upwards speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). A vertical screen begins at ground level \\(48\\,\\mathrm m\\) horizontally from launch and extends above the whole path. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\). Which does the ball hit first, and at what time?</p>",
+        "fields": [
+          {
+            "key": "event",
+            "label": "First event",
+            "type": "choice",
+            "expected": "ground",
+            "options": {
+              "screen": "Screen",
+              "ground": "Ground"
+            }
+          },
+          {
+            "key": "time",
+            "label": "Time to the first event",
+            "type": "number",
+            "expected": "7/2",
+            "retry": [
+              {
+                "answer": "4",
+                "feedback": "<p>That is the later candidate. The assumed free flight ends at the first valid contact.</p>"
+              }
+            ]
+          }
+        ],
+        "hint": "<p>Find both candidate times on the same clock and stop the free-flight equations at the earliest physical event.</p>",
+        "solution": "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + \\frac{175}{4}\\). Ground contact has one positive time, \\(\\frac{7}{2}\\,\\mathrm s\\).</p><p>The screen's horizontal position would be reached at \\(4\\,\\mathrm s\\). Compare before substituting the final height.</p><p>The first event is the ground at \\(\\frac{7}{2}\\,\\mathrm s\\).</p>"
+      },
       {
         "kind": "check",
         "id": "stages-meet-at-the-same-time-extra",
@@ -1615,31 +1665,6 @@
         ],
         "hint": "<p>Find both candidate times on the same clock and stop the free-flight equations at the earliest physical event.</p>",
         "solution": "<p>The absolute height is \\(Y=- 5 t^{2} + 5 t + 60\\). Ground contact has one positive time, \\(4\\,\\mathrm s\\).</p><p>The screen's horizontal position would be reached at \\(\\frac{7}{2}\\,\\mathrm s\\). Compare before substituting the final height.</p><p>The first event is the screen at \\(\\frac{7}{2}\\,\\mathrm s\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Impact",
-        "definition": "<p>A brief contact that can change velocity abruptly.</p>"
-      },
-      {
-        "term": "Restitution",
-        "definition": "<p>The ratio of normal separation speed to normal approach speed.</p>"
-      },
-      {
-        "term": "Local clock",
-        "definition": "<p>Elapsed time measured from the start of the current stage.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Meeting</th><td>Check both coordinates at the same common clock time.</td></tr><tr><th scope=\"row\">Delay</th><td>Use \\(t-d\\) for the motion that starts at time \\(d\\).</td></tr><tr><th scope=\"row\">Smooth-floor impact</th><td>Keep horizontal velocity and reverse and scale the vertical component.</td></tr><tr><th scope=\"row\">Release</th><td>Use the actual tangent velocity at the release point.</td></tr><tr><th scope=\"row\">First event</th><td>Compare all valid times before starting the next stage.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>A ball hits a smooth floor with vertical velocity \\(-12\\,\\mathrm{m\\,s^{-1}}\\) and \\(e=\\frac34\\). Find the new vertical velocity.</p><p><strong>Check</strong> It is \\(9\\,\\mathrm{m\\,s^{-1}}\\) upwards.</p>",
-      "checks": "<ul><li>Identical horizontal positions can occur while the objects remain vertically separated.</li><li>Substituting one elapsed time into both models ignores the launch delay.</li></ul>",
-      "examTip": "<p>Before calculating a later stage, write its starting position, velocity components and zero time.</p>"
-    },
-    "related": [
-      {
-        "title": "Cartesian trajectories, targets and obstacles",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_projectiles_trajectories"
       }
     ]
   },

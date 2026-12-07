@@ -81,6 +81,14 @@ def verify_teaching(chapter,n):
   assert S.sqrt(S.Rational(10*18**2,18-6))==3*S.sqrt(30)
   assert 15*2-5*4==S.Rational(1,2)*10*2
   return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=7)
+ if (chapter,n)==('projectiles',7):
+  t=S.Rational(3,2);assert 10*t==20-10*(t-1) and 15*t-5*t*t==S.Rational(45,4) and 20*(t-1)-5*(t-1)**2==S.Rational(35,4)
+  assert 8*(3+S.Rational(18,10))==S.Rational(192,5) and S.Rational(9**2,20)==S.Rational(81,20)
+  vs=3*S.sqrt(3)-4;vn=(3+4*S.sqrt(3))/2
+  assert S.simplify(vs*S.sqrt(3)/2-vn/2-(S.Rational(15,4)-3*S.sqrt(3)))==0
+  assert S.simplify(vs/2+vn*S.sqrt(3)/2-(1+9*S.sqrt(3)/4))==0
+  assert 8*2==24-4*2 and 20*2-5*4==20 and 10*S.Rational(18,10)==18
+  return dict(sourceExamples=3,additionalExamples=0,stop=1,yourTurns=2,independentAssertions=9)
  raise ValueError(('Unreviewed lesson',chapter,n))
 
 TEACHING['projectiles',2]=dict(
@@ -167,3 +175,19 @@ TEACHING['projectiles',3]['yt_solutions']=[r'Compare $C=0.02=1/50$ with $g/(2u_x
 TEACHING['projectiles',4]['yt_solutions']=[r'Set $k=\tan\theta$. Here $a=10(20)^2/(2(20)^2)=5$, so $5k^2-20k+15=0$. Factor to get $(k-1)(k-3)=0$. Thus $\theta=45.0^\circ$ or $\tan^{-1}3\approx71.6^\circ$. Both angles are upward and reach the positive-height target before landing.',r'Horizontal motion gives $u_x=36/3=12$ m/s. Equal-level vertical motion gives $u_y=gT/2=15$ m/s. Thus $u=\sqrt{12^2+15^2}=3\sqrt{41}\approx19.2$ m/s and $\theta=\tan^{-1}(15/12)\approx51.3^\circ$.']
 TEACHING['projectiles',5]['yt_solutions']=[r'Below horizontal means negative vertical velocity. At $45^\circ$ below, $v_y=-v_x=-12$ m/s. Solve $16-10t=-12$ to get $t=2.8$ s. The equal-level landing time is $3.2$ s, so the event is physical.',r'The tangent gradient at $x=30$ is $dy/dx=0.8-0.04(30)=-0.4$. Therefore the signed direction is $\tan^{-1}(-0.4)\approx-21.8^\circ$, or $21.8^\circ$ below horizontal.']
 TEACHING['projectiles',6]['yt_solutions']=[r'At the threshold $6=18-10(18)^2/u^2$. Hence $u^2=3240/12=270$, so the minimum positive speed is $u=3\sqrt{30}\approx16.4$ m/s. Equality is allowed by "reach height".',r'At impact on $y=x/2$, use $15t-5t^2=(10t)/2$. This gives $5t(2-t)=0$. Discard launch time; $t=2$ s and $x=10(2)=20$ m.']
+
+TEACHING['projectiles',7]=dict(
+ stop=[choice('decision','Is the whole rebound speed always multiplied by e?', 'No: only the normal component is affected by restitution.', 'Yes: every velocity component is multiplied by e.', 'Only the horizontal component changes.', 'The tangential component always reverses.')],
+ yt=[[choice('meeting','Do the particles meet in flight?','Yes.','No.'),numeric('time','Global meeting time','2','s'),dict(key='position',label='Meeting coordinates (x,y)',type='pairs',expected='(16,20)',mechanics=pair(scalar('16','m'),scalar('20','m')))],[numeric('range','Range of the rebound flight','18','m'),numeric('height','Greatest rebound height','4.05','m')]],
+ yt_solutions=[r'Use a single global clock: $8t=24-4t$, hence $t=2$ s. Both heights equal $20(2)-5(2)^2=20$ m. Thus the meeting is at $(16,20)$ before either equal-level flight ends at $t=4$ s.',r'The tangential component remains $10$ m/s. The outward normal component becomes $-0.75(-12)=9$ m/s. The new flight lasts $2(9)/10=1.8$ s, giving range $18$ m and greatest height $9^2/20=4.05$ m.'],
+ glossary=[('Global clock','Time measured from the first launch for comparing two particles.'),('Local flight time','Elapsed time since a particular launch or rebound.'),('Coefficient of restitution','The ratio of separation to approach speeds along the normal for a smooth fixed surface.'),('Tangential component','The component parallel to the smooth impact surface, unchanged at impact.'),('Normal component','The component perpendicular to the impact surface, reversed and scaled by e.')],
+ revision=r'''## Restart the model after an event
+A particle launched $\delta$ seconds later has local time $t-\delta$. A meeting needs both coordinates equal at the same global time and both particles airborne.
+At a smooth fixed surface:
+$$v_s^+=v_s^-,\qquad v_n^+=-ev_n^-.$$
+**Example.** Initial components $(8,15)$ reach the floor after $3$ s at $x=24$. For $e=0.6$, new components are $(8,9)$, so the next flight lasts $1.8$ s, lands at $x=38.4$ and rises $4.05$ m.
+Only the normal component is scaled by $e$. For $e=0$ there is no new airborne rebound arc from a horizontal floor.''',
+ revision_check=r'Simultaneous launches $(8,20)$ from $(0,0)$ and $(-4,20)$ from $(24,0)$ meet at $t=2$, point $(16,20)$.',
+ explorer='rebound',prerequisite='Optional cross-topic work. Learn coefficient of restitution and smooth oblique impact in the Momentum chapter before using the collision step. Keep component equations and separate local clocks for free flight.',
+ mistake='Geometrically crossing paths do not prove a meeting. Compare both coordinates at the same global time. After a collision, reset elapsed time and alter only the physically affected velocity component.'
+)

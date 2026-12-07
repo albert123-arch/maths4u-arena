@@ -218,43 +218,35 @@
     {
       "key": "stages",
       "id": "fm_projectiles_stages",
-      "title": "Meetings, rebounds and release into free flight",
-      "summary": "Use a common event, a separate clock for each stage and the correct transition conditions.",
-      "objective": "Connect projectile segments without losing timing, velocity signs or the physical contact boundaries.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_projectiles_components\">components</a> and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_projectiles_trajectories\">trajectories</a>. The rebound problems also use the coefficient of restitution. The string-cut problem additionally uses energy and radial force in circular motion; these prerequisites are summarised below and belong to later Mechanics chapters.</p>",
-      "ideas": "<h3>One meeting instant can mean two elapsed times</h3><p>Write a position equation for each object at the same physical instant. If the second launch occurs \\(d\\) seconds later and its elapsed time is \\(s\\), the first object has flown for \\(s+d\\). Set both coordinates equal and check that both objects are still in flight.</p><p>Equal gravitational accelerations cancel in a relative-position equation only when the time origins are handled correctly. A powered target maintaining height is not in free fall: use its stated motion rather than adding a gravitational drop.</p><h3>Start a new clock after an impact</h3><p>Position is continuous at the collision. The post-impact velocity becomes the initial velocity for a new projectile segment. For a fixed smooth plane, the tangential component stays unchanged while the signed normal component reverses and is multiplied by the coefficient \\(e\\), with \\(0\\le e\\le1\\):</p>\\[\\begin{gathered}v_{\\parallel}^{+}=v_{\\parallel}^{-},\\qquad v_{\\perp}^{+}=-e v_{\\perp}^{-}\\end{gathered}\\]<p>A vertical wall changes horizontal velocity only; a horizontal platform changes vertical velocity only. For an inclined wall at angle \\(\\phi\\), resolve along the wall and a chosen perpendicular, apply the two rules and resolve back:</p>\\[\\begin{gathered}p=v_x\\cos\\phi+v_y\\sin\\phi\\\\n=-v_x\\sin\\phi+v_y\\cos\\phi\\\\v_x^+=p\\cos\\phi+en\\sin\\phi\\\\v_y^+=p\\sin\\phi-en\\cos\\phi\\end{gathered}\\]<p>Keep signed components through this calculation. Restitution scales the normal component, not the entire speed. For a finite barrier, a later intersection with its infinite line is another impact only if it lies on the actual segment.</p><h3>Release from a circle starts a projectile, not another circular arc</h3><p>Immediately after a deliberate cut, velocity is tangent to the circle and is continuous. The launch position is the cut point. Gravity then supplies the free-flight acceleration; tension is zero after the cut. For radius vector \\((X,Y)\\) of length \\(a\\), a left-and-up unit tangent on the upper-right arc is \\((-Y/a,X/a)\\).</p><h3>Check the pre-release circular motion separately</h3><p>For a particle attached by a light string, measured relative to the circle centre, conservation of energy relates the speed \\(w\\) at the bottom to the speed \\(v\\) at height \\(y\\). The radial equation gives the tension \\(\\mathcal T\\):</p>\\[\\begin{gathered}v^2=w^2-2g(y+a)\\\\\\mathcal T=\\frac{mv^2}{a}-\\frac{mgy}{a}\\\\\\mathcal T=\\frac{mw^2}{a}-2mg-\\frac{3mgy}{a}\\end{gathered}\\]<p>Along the rising arc this tension decreases with height, so its value just before the cut is the minimum over that arc. A string cannot supply compression: establish non-negative tension throughout. A deliberate cut does not require zero tension beforehand.</p><h3>Finish with physical consistency</h3><p>Check every meeting or contact occurs before first landing. Distinguish horizontal distance travelled from signed displacement after a leftward rebound. A second root belonging to a different stage or to a line extension is not automatically a physical event.</p>",
-      "method": "<ol><li>Draw or describe the objects, stages, axes and common event.</li><li>Give each flight its own elapsed time and write both component equations.</li><li>At a collision or release, retain position and determine the new signed velocity.</li><li>Solve the next segment and check all ground, segment and string constraints.</li><li>State distance or displacement as requested, with exact values and units.</li></ol>",
+      "title": "Multiple projectiles and rebounds",
+      "summary": "Synchronise clocks for different launch times, check meetings using both coordinates, and restart free flight after a collision with a smooth surface.",
+      "objective": "Synchronise clocks for different launch times, check meetings using both coordinates, and restart free flight after a collision with a smooth surface.",
+      "before": "<p>Optional cross-topic application. Complete the linked momentum/energy/circular-motion prerequisites first. This is not required for section 3.1 mastery. Optional cross-topic work. Learn coefficient of restitution and smooth oblique impact in the Momentum chapter before using the collision step. Keep component equations and separate local clocks for free flight.</p>",
+      "ideas": "<p>If particle B launches \\(\\delta\\) seconds after A, its elapsed flight time is \\(t-\\delta\\) (valid only for \\(t\\ge\\delta\\)). Write both positions in a common coordinate system, including different launch positions. At a meeting, both horizontal and vertical coordinates agree at the same global time, and both particles are in their respective flight intervals. Two paths crossing geometrically does not mean the particles collide.</p><p>For simultaneous launches under identical gravitational acceleration, subtracting vertical position equations cancels the quadratic terms. For delayed launches, expand the shifted time before comparing.</p><p>For a smooth fixed surface the tangential component of velocity remains unchanged, and the normal component reverses direction and is multiplied in magnitude by \\(e\\), the coefficient of restitution (\\(0\\le e\\le1\\)). After a horizontal floor impact with \\(v_y^-<0\\), the upward rebound component is \\(v_y^+=-ev_y^-\\). The new flight begins at the impact point with a new elapsed time. For a smooth oblique surface, resolve the incident velocity along and perpendicular to the surface; apply restitution only to the normal component, then resolve back to horizontal/vertical. Rough impact requires extra information and is not covered by this rule.</p><figure><img src=\"/assets/study/9231-mechanics/projectiles-v1/07-rebound.svg\" width=\"497\" height=\"237\" alt=\"Rebound on a smooth horizontal floor.\"><figcaption>Rebound on a smooth horizontal floor.</figcaption></figure>",
+      "method": "<p>Define the model and sign convention. Select the event. Solve the equations, check physical constraints and round only at the end.</p>",
       "mistakes": [
-        "Delayed launches have different elapsed flight times at the meeting.",
-        "A powered target holding height does not acquire a free-fall vertical displacement.",
-        "Restitution applies to the normal component, not the whole velocity.",
-        "The cut-point height is not automatically the ground or the circle centre.",
-        "A line-extension crossing or negative tension can invalidate a proposed event."
+        "Geometrically crossing paths do not prove a meeting. Compare both coordinates at the same global time. After a collision, reset elapsed time and alter only the physically affected velocity component.",
+        "Check the sign convention and units.",
+        "Reject a root outside the physical model."
       ],
       "examples": [
         {
-          "title": "1 · A later launch uses a shorter clock",
-          "question": "<p>From a point 40 m above ground, \\(P\\) is launched with components \\((12,18)\\). One second later \\(Q\\) is launched from the same point. They meet two seconds after \\(Q\\) starts. With \\(g=10\\), find the initial components of \\(Q\\) and the meeting height.</p>",
-          "solution": "\\[\\begin{gathered}P:\\quad t=3,\\quad(x,y)=(36,9)\\\\Q:\\quad 2a=36,\\qquad2b-5(2)^2=9\\\\a=18,\\qquad b=\\frac{29}{2}\\\\h_{\\rm meet}=40+9=49\\end{gathered}\\]<p>The two particles have flown for 3 s and 2 s. Both begin above ground and meet above ground; concavity of their height functions rules out an earlier landing.</p>",
-          "verification": "MPROJ-E-S1"
+          "title": "Worked example 1 — delayed launch",
+          "question": "<p>A starts at ground origin with components \\((10,15)\\). One second later B starts at \\((20,0)\\) with components \\((-10,20)\\). Determine whether they meet before either lands.</p>",
+          "solution": "<p>At global time \\(t\\ge1\\), \\(x_A=10t\\), \\(x_B=20-10(t-1)\\). Equality gives \\(t=1.5\\) s. Heights: \\(y_A=15(1.5)-5(1.5)^2=11.25\\) m; \\(y_B=20(0.5)-5(0.5)^2=8.75\\) m. They do not meet; they merely share a horizontal coordinate. Both are airborne at this time, so the failure is the unequal heights, not a domain issue.</p>",
+          "verification": "fm-projectiles-v1-l07-example-1"
         },
         {
-          "title": "2 · A powered target does not fall",
-          "question": "<p>A target stays 18 m high and moves left at \\(4\\,\\mathrm{m\\,s^{-1}}\\), starting 44 m to the right of the origin. A ball is launched from the origin at the same instant, with \\(\\tan\\theta=\\frac{19}{18}\\). With \\(g=10\\), find its initial speed and interception time.</p>",
-          "solution": "\\[\\begin{gathered}x_{\\rm target}=44-4t,\\qquad y_{\\rm target}=18\\\\x_{\\rm ball}=at,\\qquad y_{\\rm ball}=\\frac{19}{18}at-5t^2\\\\18=\\frac{19}{18}(44-4t)-5t^2\\\\(t-2)(45t+128)=0\\\\t=2,\\quad a=18,\\quad b=19,\\quad u=\\sqrt{685}\\end{gathered}\\]<p>Discard the negative time. At interception the ball has vertical component \\(-1\\), so it is just descending; the target still has zero vertical velocity because its height is actively maintained.</p>",
-          "verification": "MPROJ-E-S2"
+          "title": "Worked example 2 — horizontal rebound",
+          "question": "<p>A projectile starts at ground level with \\((8,15)\\); the ground is smooth and \\(e=0.6\\). Find the position of the second landing and the greatest height during the second flight.</p>",
+          "solution": "<p>First flight: \\(T_1=3\\) s, first landing \\(x=24\\) m, incoming components \\((8,-15)\\). After impact components are \\((8,9)\\). New flight time \\(T_2=1.8\\) s, additional range \\(14.4\\) m, second landing \\(x=38.4\\) m. Greatest rebound height \\(=\\frac{9^2}{20}=4.05\\) m.</p>",
+          "verification": "fm-projectiles-v1-l07-example-2"
         },
         {
-          "title": "3 · Resolve the rebound, then restart the flight",
-          "question": "<p>A ball reaches a smooth vertical wall at height 12 m with velocity \\((10,-2)\\,\\mathrm{m\\,s^{-1}}\\). The restitution coefficient is \\(3/5\\). With \\(g=10\\), find its post-impact velocity and horizontal distance travelled before ground contact.</p>",
-          "solution": "\\[\\begin{gathered}v_x^+=-\\frac35(10)=-6,\\qquad v_y^+=-2\\\\y=12-2s-5s^2\\\\s=\\frac{\\sqrt{61}-1}{5}\\\\\\text{horizontal distance}=\\frac{6(\\sqrt{61}-1)}5\\end{gathered}\\]<p>Here \\(s\\) is time since impact. The leftward displacement has the negative of this distance. As the ball moves away from a vertical wall with constant negative horizontal component, it cannot hit the same wall again during this segment.</p>",
-          "verification": "MPROJ-E-S3"
-        },
-        {
-          "title": "4 · A cut preserves tangential velocity",
-          "question": "<p>A particle moves up the right-hand side of a circle of radius \\(a\\), on a string fixed at its centre. The string is cut at \\((\\frac{3a}{5},\\frac{4a}{5})\\), with left-and-up tangent speed \\(V\\). Its subsequent flight passes through \\((0,a)\\). Find \\(V^2\\) and check whether the preceding arc from the bottom can have a taut string.</p>",
-          "solution": "\\[\\begin{gathered}(v_x,v_y)=\\left(-\\frac45V,\\frac35V\\right)\\\\t=\\frac{3a}{4V},\\qquad\\frac a5=\\frac35Vt-\\frac12gt^2\\\\V^2=\\frac98ag\\\\w^2=V^2+\\frac{18}{5}ag=\\frac{189}{40}ag\\\\\\mathcal T_B=\\frac{229}{40}mg,\\qquad\\mathcal T_D=\\frac{13}{40}mg\\gt 0\\end{gathered}\\]<p>Energy uses the rise \\(\\frac{9a}{5}\\) from the bottom to the cut. Tension decreases along that rising arc, so its positive value just before the cut proves the string can stay taut throughout. Immediately afterwards the motion is a projectile; the old circular force equation no longer applies.</p>",
-          "verification": "MPROJ-E-S4"
+          "title": "Worked example 3 — smooth inclined surface",
+          "question": "<p>Just before impact on an upward smooth plane at \\(30^\\circ\\) to horizontal, the velocity components are \\((6,-8)\\). Given \\(e=\\frac{1}{2}\\), find the post-impact components.</p>",
+          "solution": "<p>Resolve along the plane: \\(v_s=6\\cos30^\\circ-8\\sin30^\\circ=3\\sqrt{3}-4\\). Resolve along the outward normal: \\(v_n=-6\\sin30^\\circ-8\\cos30^\\circ=-3-4\\sqrt{3}\\). After impact \\(v'_s=v_s\\), \\(v'_n=-\\frac{v_n}{2}=\\frac{(3+4\\sqrt{3})}{2}\\). Resolve back:</p><p>\\[v'_x=v'_s\\cos30^\\circ-v'_n\\sin30^\\circ=\\frac{15}{4}-3\\sqrt{3},\\] \\[v'_y=v'_s\\sin30^\\circ+v'_n\\cos30^\\circ=1+\\frac{9\\sqrt{3}}{4}.\\]</p><p>The horizontal component is negative, so the next flight goes leftwards. Set new coordinates with a consistent sign convention; do not assume every rebound travels rightwards.</p>",
+          "verification": "fm-projectiles-v1-l07-example-3"
         }
       ]
     }
@@ -10255,6 +10247,1421 @@
         }
       ],
       "verification": "prj9231-written-052"
+    },
+    {
+      "id": "prj9231-mc-058",
+      "family_uid": "fm-projectiles-l7-mc-conceptual-reasoning",
+      "lesson": "stages",
+      "title": "Conceptual reasoning",
+      "collection": "short",
+      "prompt_html": "<p>Two projectiles trace curves that cross. What must also hold for a collision?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>They reach the intersection at the same global time</p>",
+      "solution_html": "<p>A collision requires simultaneous equality of both coordinates.</p><p>They reach the intersection at the same global time</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "They must have equal speed",
+            "1": "They must have equal horizontal velocity",
+            "2": "They reach the intersection at the same global time",
+            "3": "They must have equal launch angles"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: They reach the intersection at the same global time</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-058"
+    },
+    {
+      "id": "prj9231-mc-059",
+      "family_uid": "fm-projectiles-l7-mc-conceptual-reasoning",
+      "lesson": "stages",
+      "title": "Conceptual reasoning",
+      "collection": "variant",
+      "prompt_html": "<p>On impact with a fixed smooth plane, which velocity component is unchanged?</p>",
+      "hint_html": "<p>Identify the physical or mathematical condition.</p>",
+      "answer_html": "<p>Tangential component</p>",
+      "solution_html": "<p>Restitution acts on the normal component; the smooth-plane tangential component is unchanged.</p><p>Tangential component</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "Normal component",
+            "1": "Both components",
+            "2": "Tangential component",
+            "3": "Neither component in every case"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Tangential component</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-059"
+    },
+    {
+      "id": "prj9231-mc-060",
+      "family_uid": "fm-projectiles-l7-mc-simultaneous-meeting",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "short",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (16, 17) m/s and B from \\(x=26.4\\) with components (-6, 17) m/s. The positive x-direction is rightwards. Find the time when their horizontal coordinates agree.</p>",
+      "hint_html": "<p>Use a common global clock and signed horizontal velocities.</p>",
+      "answer_html": "<p>1.2 s</p>",
+      "solution_html": "<p>\\(16t=26.4-6t\\), giving \\(t=1.2\\) s.</p><p>1.2 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "1.2 s",
+            "1": "0.6 s",
+            "2": "1.65 s",
+            "3": "4.4 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.2 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-060"
+    },
+    {
+      "id": "prj9231-mc-061",
+      "family_uid": "fm-projectiles-l7-mc-delayed-launch-meeting",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "short",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (14, 22) m/s. After 0.8 s, B is launched from ground at \\(x=39.2\\) with horizontal component -6 m/s and unknown upward component \\(w\\). They meet while airborne. Find the required vertical component \\(w\\) for B.</p>",
+      "hint_html": "<p>Equate vertical positions using separate elapsed times.</p>",
+      "answer_html": "<p>24.3 m/s</p>",
+      "solution_html": "<p>At meeting, \\(y_A=22(2.2)-5(2.2)^2=24.2\\). B has elapsed time 1.4 s. Thus \\(w(1.4)-5(1.4)^2=24.2\\), so \\(w=24.3\\) m/s.</p><p>24.3 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "17.3 m/s",
+            "1": "11 m/s",
+            "2": "24.3 m/s",
+            "3": "22 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 24.3 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-061"
+    },
+    {
+      "id": "prj9231-mc-062",
+      "family_uid": "fm-projectiles-l7-mc-horizontal-rebound",
+      "lesson": "stages",
+      "title": "Horizontal rebound",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(8\\) and \\(25\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.4. Find horizontal distance from launch to the first impact.</p>",
+      "hint_html": "<p>Use the positive ground-intercept time.</p>",
+      "answer_html": "<p>40 m</p>",
+      "solution_html": "<p>\\(T_1=\\frac{25}{5}=5\\) s, so \\(R_1=8T_1=40\\) m.</p><p>40 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "16 m",
+            "1": "20 m",
+            "2": "40 m",
+            "3": "80 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 40 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-062"
+    },
+    {
+      "id": "prj9231-mc-063",
+      "family_uid": "fm-projectiles-l7-mc-smooth-oblique-rebound",
+      "lesson": "stages",
+      "title": "Smooth oblique rebound",
+      "collection": "short",
+      "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 45° above the rightward horizontal, a particle has components (5, -12) m/s. It strikes the upper side. The coefficient of restitution is 0.7. Find the speed immediately after impact.</p>",
+      "hint_html": "<p>Find the magnitude after applying restitution.</p>",
+      "answer_html": "<p>9.76 m/s</p>",
+      "solution_html": "<p>\\(v_s=5\\cos45^\\circ+(-12)\\sin45^\\circ=-4.95\\), \\(v_n=-5\\sin45^\\circ+(-12)\\cos45^\\circ=-12\\).</p><p>\\(v^+=\\sqrt{(v_s)^2+(0.7v_n)^2}=9.76\\) m/s.</p><p>9.76 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "4.95 m/s",
+            "1": "9.76 m/s",
+            "2": "9.1 m/s",
+            "3": "13 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 9.76 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-063"
+    },
+    {
+      "id": "prj9231-mc-064",
+      "family_uid": "fm-projectiles-l7-mc-horizontal-release-then-rebound",
+      "lesson": "stages",
+      "title": "Horizontal release then rebound",
+      "collection": "short",
+      "prompt_html": "<p>A particle is released horizontally at 17 m/s from height 10 m above a smooth floor. The coefficient of restitution is 0.5. Find the horizontal distance between the first and second impacts.</p>",
+      "hint_html": "<p>Horizontal component is unchanged by the smooth floor.</p>",
+      "answer_html": "<p>24 m</p>",
+      "solution_html": "<p>Upward rebound speed component \\(=0.5\\sqrt{20(10)}\\). Second flight time \\(=\\frac{2e\\sqrt{20h}}{10}=1.41\\) s.</p><p>\\(\\Delta x=17T_2=24\\) m.</p><p>24 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "25 m",
+            "1": "24 m",
+            "2": "48.1 m",
+            "3": "12 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 24 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-064"
+    },
+    {
+      "id": "prj9231-mc-065",
+      "family_uid": "fm-projectiles-l7-mc-simultaneous-meeting",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "variant",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (10, 19) m/s and B from \\(x=30.4\\) with components (-9, 19) m/s. The positive x-direction is rightwards. Find the time when their horizontal coordinates agree.</p>",
+      "hint_html": "<p>Use a common global clock and signed horizontal velocities.</p>",
+      "answer_html": "<p>1.6 s</p>",
+      "solution_html": "<p>\\(10t=30.4-9t\\), giving \\(t=1.6\\) s.</p><p>1.6 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "1.6 s",
+            "1": "3.38 s",
+            "2": "0.8 s",
+            "3": "3.04 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.6 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-mc-065"
+    },
+    {
+      "id": "prj9231-short-097",
+      "family_uid": "fm-projectiles-l7-short-simultaneous-meeting",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "short",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (14, 22) m/s and B from \\(x=32.4\\) with components (-13, 22) m/s. The positive x-direction is rightwards. Find the time when their horizontal coordinates agree.</p>",
+      "hint_html": "<p>Use a common global clock and signed horizontal velocities.</p>",
+      "answer_html": "<p>1.2 s</p>",
+      "solution_html": "<p>\\(14t=32.4-13t\\), giving \\(t=1.2\\) s.</p><p>1.2 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.2",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.2 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-097"
+    },
+    {
+      "id": "prj9231-short-098",
+      "family_uid": "fm-projectiles-l7-short-delayed-launch-meeting",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "short",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (8, 18) m/s. After 0.6 s, B is launched from ground at \\(x=20.8\\) with horizontal component -12 m/s and unknown upward component \\(w\\). They meet while airborne. Find the time after A is launched when their horizontal positions agree.</p>",
+      "hint_html": "<p>Use elapsed time \\(t-\\delta\\) for B.</p>",
+      "answer_html": "<p>1.4 s</p>",
+      "solution_html": "<p>\\(8t=20.8-12(t-0.6)\\). Solve to get \\(t=1.4\\) s; this is after B launches.</p><p>1.4 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.4",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.4 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-098"
+    },
+    {
+      "id": "prj9231-short-099",
+      "family_uid": "fm-projectiles-l7-short-horizontal-rebound",
+      "lesson": "stages",
+      "title": "Horizontal rebound",
+      "collection": "short",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(17\\) and \\(25\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.4. Find horizontal distance from launch to the first impact.</p>",
+      "hint_html": "<p>Use the positive ground-intercept time.</p>",
+      "answer_html": "<p>85 m</p>",
+      "solution_html": "<p>\\(T_1=\\frac{25}{5}=5\\) s, so \\(R_1=17T_1=85\\) m.</p><p>85 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "85.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "85.0",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 85 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-099"
+    },
+    {
+      "id": "prj9231-short-100",
+      "family_uid": "fm-projectiles-l7-short-smooth-oblique-rebound",
+      "lesson": "stages",
+      "title": "Smooth oblique rebound",
+      "collection": "short",
+      "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 45° above the rightward horizontal, a particle has components (13, -8) m/s. It strikes the upper side. The coefficient of restitution is 0.4. Find the incident components along the upward plane and along the outward normal.</p>",
+      "hint_html": "<p>Resolve into tangential and normal directions.</p>",
+      "answer_html": "<p>along plane = 3.54 m/s; outward normal = -14.8 m/s</p>",
+      "solution_html": "<p>\\(v_s=13\\cos45^\\circ+(-8)\\sin45^\\circ=3.54\\), \\(v_n=-13\\sin45^\\circ+(-8)\\cos45^\\circ=-14.8\\).</p><p>along plane = 3.54 m/s; outward normal = -14.8 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(3.5355339059327395,-14.849242404917497)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "3.5355339059327395",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "-14.849242404917497",
+                "precision": "3sf",
+                "unit": "m/s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: along plane = 3.54 m/s; outward normal = -14.8 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-100"
+    },
+    {
+      "id": "prj9231-short-101",
+      "family_uid": "fm-projectiles-l7-short-horizontal-release-then-rebound",
+      "lesson": "stages",
+      "title": "Horizontal release then rebound",
+      "collection": "short",
+      "prompt_html": "<p>A particle is released horizontally at 13 m/s from height 12 m above a smooth floor. The coefficient of restitution is 0.8. Find the magnitude of the vertical component immediately before first impact.</p>",
+      "hint_html": "<p>Use vertical motion from rest.</p>",
+      "answer_html": "<p>15.5 m/s</p>",
+      "solution_html": "<p>\\(v_y^2=20(12)\\), so its magnitude is \\(15.5\\) m/s.</p><p>15.5 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "15.491933384829668",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "15.491933384829668",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 15.5 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-101"
+    },
+    {
+      "id": "prj9231-short-102",
+      "family_uid": "fm-projectiles-l7-short-simultaneous-meeting",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "variant",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (16, 16) m/s and B from \\(x=25.2\\) with components (-5, 16) m/s. The positive x-direction is rightwards. Show that they meet in flight, and find the point of meeting.</p>",
+      "hint_html": "<p>Check both coordinates and the physical flight interval.</p>",
+      "answer_html": "<p>x = 19.2 m; y = 12 m</p>",
+      "solution_html": "<p>The vertical equations are identical. At \\(t=1.2\\), \\(x=19.2\\), \\(y=16t-5t^2=12>0\\), so both are airborne at the common point.</p><p>x = 19.2 m; y = 12 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(19.2,12.0)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "19.2",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "12.0",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: x = 19.2 m; y = 12 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-102"
+    },
+    {
+      "id": "prj9231-short-103",
+      "family_uid": "fm-projectiles-l7-short-delayed-launch-meeting",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "variant",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (11, 19) m/s. After 1 s, B is launched from ground at \\(x=38.6\\) with horizontal component -12 m/s and unknown upward component \\(w\\). They meet while airborne. Find the required vertical component \\(w\\) for B.</p>",
+      "hint_html": "<p>Equate vertical positions using separate elapsed times.</p>",
+      "answer_html": "<p>20.7 m/s</p>",
+      "solution_html": "<p>At meeting, \\(y_A=19(2.2)-5(2.2)^2=17.6\\). B has elapsed time 1.2 s. Thus \\(w(1.2)-5(1.2)^2=17.6\\), so \\(w=20.7\\) m/s.</p><p>20.7 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "20.666666666666668",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "20.666666666666668",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 20.7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-103"
+    },
+    {
+      "id": "prj9231-short-104",
+      "family_uid": "fm-projectiles-l7-short-horizontal-rebound",
+      "lesson": "stages",
+      "title": "Horizontal rebound",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(16\\) and \\(23\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.8. Find the velocity components immediately after the first impact.</p>",
+      "hint_html": "<p>Apply restitution to the normal component only.</p>",
+      "answer_html": "<p>horizontal = 16 m/s; vertical = 18.4 m/s</p>",
+      "solution_html": "<p>Incoming components are \\((16,-23)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.8(23)=18.4\\).</p><p>horizontal = 16 m/s; vertical = 18.4 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(16.0,18.400000000000002)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "16.0",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "18.400000000000002",
+                "precision": "3sf",
+                "unit": "m/s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: horizontal = 16 m/s; vertical = 18.4 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-104"
+    },
+    {
+      "id": "prj9231-short-105",
+      "family_uid": "fm-projectiles-l7-short-smooth-oblique-rebound",
+      "lesson": "stages",
+      "title": "Smooth oblique rebound",
+      "collection": "variant",
+      "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 45° above the rightward horizontal, a particle has components (11, -9) m/s. It strikes the upper side. The coefficient of restitution is 0.6. Find the horizontal and upward vertical velocity components immediately after impact.</p>",
+      "hint_html": "<p>Reverse and scale only the normal component, then resolve back.</p>",
+      "answer_html": "<p>horizontal = -5 m/s; vertical = 7 m/s</p>",
+      "solution_html": "<p>\\(v_s=11\\cos45^\\circ+(-9)\\sin45^\\circ=1.41\\), \\(v_n=-11\\sin45^\\circ+(-9)\\cos45^\\circ=-14.1\\).</p><p>\\(v_s^+=v_s\\), \\(v_n^+=-0.6v_n\\). Resolve back: \\(v_x^+=v_s\\cos45^\\circ-v_n^+\\sin45^\\circ=-5\\), \\(v_y^+=v_s\\sin45^\\circ+v_n^+\\cos45^\\circ=7\\) m/s.</p><p>horizontal = -5 m/s; vertical = 7 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(-4.999999999999998,7.0)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "-4.999999999999998",
+                "precision": "3sf",
+                "unit": "m/s"
+              },
+              {
+                "kind": "scalar",
+                "expected": "7.0",
+                "precision": "3sf",
+                "unit": "m/s"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: horizontal = -5 m/s; vertical = 7 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-105"
+    },
+    {
+      "id": "prj9231-short-106",
+      "family_uid": "fm-projectiles-l7-short-horizontal-release-then-rebound",
+      "lesson": "stages",
+      "title": "Horizontal release then rebound",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is released horizontally at 8 m/s from height 7 m above a smooth floor. The coefficient of restitution is 0.5. Find the time between first and second impacts.</p>",
+      "hint_html": "<p>Apply restitution then equal-level flight time.</p>",
+      "answer_html": "<p>1.18 s</p>",
+      "solution_html": "<p>Upward rebound speed component \\(=0.5\\sqrt{20(7)}\\). Second flight time \\(=\\frac{2e\\sqrt{20h}}{10}=1.18\\) s.</p><p>1.18 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "1.1832159566199232",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "1.1832159566199232",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.18 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-106"
+    },
+    {
+      "id": "prj9231-short-107",
+      "family_uid": "fm-projectiles-l7-short-simultaneous-meeting",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "variant",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (15, 24) m/s and B from \\(x=52.2\\) with components (-14, 24) m/s. The positive x-direction is rightwards. Find the relative horizontal speed.</p>",
+      "hint_html": "<p>Subtract the signed horizontal components.</p>",
+      "answer_html": "<p>29 m/s</p>",
+      "solution_html": "<p>They move in opposite horizontal directions, so relative horizontal speed is \\(15+14=29\\) m/s.</p><p>29 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "29.0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "29.0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 29 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-107"
+    },
+    {
+      "id": "prj9231-short-108",
+      "family_uid": "fm-projectiles-l7-short-delayed-launch-meeting",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "variant",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (13, 21) m/s. After 0.5 s, B is launched from ground at \\(x=20.9\\) with horizontal component -5 m/s and unknown upward component \\(w\\). They meet while airborne. Find the meeting coordinates.</p>",
+      "hint_html": "<p>Use A’s position at the meeting time.</p>",
+      "answer_html": "<p>x = 16.9 m; y = 18.9 m</p>",
+      "solution_html": "<p>\\(13t=20.9-5(t-0.5)\\). Solve to get \\(t=1.3\\) s; this is after B launches.</p><p>\\(x=13(1.3)=16.9\\), \\(y=18.85\\) m, both above ground.</p><p>x = 16.9 m; y = 18.9 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(16.900000000000002,18.85)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "16.900000000000002",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "18.85",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: x = 16.9 m; y = 18.9 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-108"
+    },
+    {
+      "id": "prj9231-short-109",
+      "family_uid": "fm-projectiles-l7-short-horizontal-rebound",
+      "lesson": "stages",
+      "title": "Horizontal rebound",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(13\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.5. Find the horizontal distance from launch to the second landing and the greatest height during the second flight.</p>",
+      "hint_html": "<p>Restart the clock at impact and add distances.</p>",
+      "answer_html": "<p>total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>",
+      "solution_html": "<p>\\(T_1=\\frac{13}{5}=2.6\\) s, so \\(R_1=19T_1=49.4\\) m.</p><p>Incoming components are \\((19,-13)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.5(13)=6.5\\).</p><p>Second flight time \\(T_2=\\frac{2(0.5)(13)}{10}=1.3\\) s. Total distance \\(=74.1\\) m; second height \\(=\\frac{(0.5\\cdot13)^2}{20}=2.11\\) m.</p><p>total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "pairs",
+          "expected": "(74.1,2.1125)",
+          "mechanics": {
+            "kind": "pair",
+            "items": [
+              {
+                "kind": "scalar",
+                "expected": "74.1",
+                "precision": "3sf",
+                "unit": "m"
+              },
+              {
+                "kind": "scalar",
+                "expected": "2.1125",
+                "precision": "3sf",
+                "unit": "m"
+              }
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: total horizontal distance = 74.1 m; second-flight maximum height = 2.11 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-short-109"
+    },
+    {
+      "id": "prj9231-written-053",
+      "family_uid": "prj9231-written-053",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "exam",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (15, 18) m/s and B from \\(x=32.4\\) with components (-12, 18) m/s. The positive x-direction is rightwards.</p><ol class=\"exam-parts\"><li><p>Find the time when their horizontal coordinates agree.</p> <span>[3]</span></li><li><p>Show that they meet in flight, and find the point of meeting.</p> <span>[3]</span></li><li><p>Find the relative horizontal speed.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>1.2 s</p><p><strong>(b)</strong></p><p>x = 18 m; y = 14.4 m</p><p><strong>(c)</strong></p><p>27 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(15t=32.4-12t\\), giving \\(t=1.2\\) s.</p><p>1.2 s</p><h3>Part (b)</h3><p>The vertical equations are identical. At \\(t=1.2\\), \\(x=18\\), \\(y=18t-5t^2=14.4>0\\), so both are airborne at the common point.</p><p>x = 18 m; y = 14.4 m</p><h3>Part (c)</h3><p>They move in opposite horizontal directions, so relative horizontal speed is \\(15+12=27\\) m/s.</p><p>27 m/s</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a common global clock and signed horizontal velocities.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.2 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Check both coordinates and the physical flight interval.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 18 m; y = 14.4 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the signed horizontal components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 27 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-053"
+    },
+    {
+      "id": "prj9231-written-054",
+      "family_uid": "prj9231-written-054",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "exam",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (13, 18) m/s. After 1 s, B is launched from ground at \\(x=34.6\\) with horizontal component -5 m/s and unknown upward component \\(w\\). They meet while airborne.</p><ol class=\"exam-parts\"><li><p>Find the time after A is launched when their horizontal positions agree.</p> <span>[3]</span></li><li><p>Find the required vertical component \\(w\\) for B.</p> <span>[3]</span></li><li><p>Find the meeting coordinates.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.2 s</p><p><strong>(b)</strong></p><p>18.8 m/s</p><p><strong>(c)</strong></p><p>x = 28.6 m; y = 15.4 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(13t=34.6-5(t-1)\\). Solve to get \\(t=2.2\\) s; this is after B launches.</p><p>2.2 s</p><h3>Part (b)</h3><p>At meeting, \\(y_A=18(2.2)-5(2.2)^2=15.4\\). B has elapsed time 1.2 s. Thus \\(w(1.2)-5(1.2)^2=15.4\\), so \\(w=18.8\\) m/s.</p><p>18.8 m/s</p><h3>Part (c)</h3><p>\\(x=13(2.2)=28.6\\), \\(y=15.4\\) m, both above ground.</p><p>x = 28.6 m; y = 15.4 m</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use elapsed time \\(t-\\delta\\) for B.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.2 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equate vertical positions using separate elapsed times.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 18.8 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use A’s position at the meeting time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 28.6 m; y = 15.4 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-054"
+    },
+    {
+      "id": "prj9231-written-055",
+      "family_uid": "prj9231-written-055",
+      "lesson": "stages",
+      "title": "Horizontal rebound",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is projected from a point on horizontal ground. Its initial horizontal and signed upward vertical velocity components are \\(19\\) and \\(21\\) m/s, respectively. The floor is smooth and the coefficient of restitution with the floor is 0.6.</p><ol class=\"exam-parts\"><li><p>Find horizontal distance from launch to the first impact.</p> <span>[2]</span></li><li><p>Find the velocity components immediately after the first impact.</p> <span>[3]</span></li><li><p>Find the horizontal distance from launch to the second landing and the greatest height during the second flight.</p> <span>[4]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>79.8 m</p><p><strong>(b)</strong></p><p>horizontal = 19 m/s; vertical = 12.6 m/s</p><p><strong>(c)</strong></p><p>total horizontal distance = 128 m; second-flight maximum height = 7.94 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T_1=\\frac{21}{5}=4.2\\) s, so \\(R_1=19T_1=79.8\\) m.</p><p>79.8 m</p><h3>Part (b)</h3><p>Incoming components are \\((19,-21)\\). Smooth floor leaves horizontal velocity unchanged; restitution gives \\(v_y^+=0.6(21)=12.6\\).</p><p>horizontal = 19 m/s; vertical = 12.6 m/s</p><h3>Part (c)</h3><p>Second flight time \\(T_2=\\frac{2(0.6)(21)}{10}=2.52\\) s. Total distance \\(=128\\) m; second height \\(=\\frac{(0.6\\cdot21)^2}{20}=7.94\\) m.</p><p>total horizontal distance = 128 m; second-flight maximum height = 7.94 m</p>",
+      "marks": 9,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the positive ground-intercept time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 79.8 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply restitution to the normal component only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = 19 m/s; vertical = 12.6 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Restart the clock at impact and add distances.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain total horizontal distance = 128 m; second-flight maximum height = 7.94 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-055"
+    },
+    {
+      "id": "prj9231-written-056",
+      "family_uid": "prj9231-written-056",
+      "lesson": "stages",
+      "title": "Smooth oblique rebound",
+      "collection": "exam",
+      "prompt_html": "<p>Immediately before impact with a fixed smooth plane inclined at 40° above the rightward horizontal, a particle has components (7, -8) m/s. It strikes the upper side. The coefficient of restitution is 0.5.</p><ol class=\"exam-parts\"><li><p>Find the incident components along the upward plane and along the outward normal.</p> <span>[3]</span></li><li><p>Find the horizontal and upward vertical velocity components immediately after impact.</p> <span>[4]</span></li><li><p>Find the speed immediately after impact.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>along plane = 0.22 m/s; outward normal = -10.6 m/s</p><p><strong>(b)</strong></p><p>horizontal = -3.25 m/s; vertical = 4.21 m/s</p><p><strong>(c)</strong></p><p>5.32 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_s=7\\cos40^\\circ+(-8)\\sin40^\\circ=0.22\\), \\(v_n=-7\\sin40^\\circ+(-8)\\cos40^\\circ=-10.6\\).</p><p>along plane = 0.22 m/s; outward normal = -10.6 m/s</p><h3>Part (b)</h3><p>\\(v_s^+=v_s\\), \\(v_n^+=-0.5v_n\\). Resolve back: \\(v_x^+=v_s\\cos40^\\circ-v_n^+\\sin40^\\circ=-3.25\\), \\(v_y^+=v_s\\sin40^\\circ+v_n^+\\cos40^\\circ=4.21\\) m/s.</p><p>horizontal = -3.25 m/s; vertical = 4.21 m/s</p><h3>Part (c)</h3><p>\\(v^+=\\sqrt{(v_s)^2+(0.5v_n)^2}=5.32\\) m/s.</p><p>5.32 m/s</p>",
+      "marks": 9,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve into tangential and normal directions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain along plane = 0.22 m/s; outward normal = -10.6 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Reverse and scale only the normal component, then resolve back.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the second independent condition or complete the algebraic elimination as shown in the solution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain horizontal = -3.25 m/s; vertical = 4.21 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Find the magnitude after applying restitution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 5.32 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-056"
+    },
+    {
+      "id": "prj9231-written-057",
+      "family_uid": "prj9231-written-057",
+      "lesson": "stages",
+      "title": "Horizontal release then rebound",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is released horizontally at 12 m/s from height 22 m above a smooth floor. The coefficient of restitution is 0.5.</p><ol class=\"exam-parts\"><li><p>Find the magnitude of the vertical component immediately before first impact.</p> <span>[2]</span></li><li><p>Find the time between first and second impacts.</p> <span>[3]</span></li><li><p>Find the horizontal distance between the first and second impacts.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>21 m/s</p><p><strong>(b)</strong></p><p>2.1 s</p><p><strong>(c)</strong></p><p>25.2 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_y^2=20(22)\\), so its magnitude is \\(21\\) m/s.</p><p>21 m/s</p><h3>Part (b)</h3><p>Upward rebound speed component \\(=0.5\\sqrt{20(22)}\\). Second flight time \\(=\\frac{2e\\sqrt{20h}}{10}=2.1\\) s.</p><p>2.1 s</p><h3>Part (c)</h3><p>\\(\\Delta x=12T_2=25.2\\) m.</p><p>25.2 m</p>",
+      "marks": 7,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use vertical motion from rest.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 21 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply restitution then equal-level flight time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.1 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Horizontal component is unchanged by the smooth floor.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 25.2 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-057"
+    },
+    {
+      "id": "prj9231-written-058",
+      "family_uid": "prj9231-written-058",
+      "lesson": "stages",
+      "title": "Simultaneous meeting",
+      "collection": "exam",
+      "prompt_html": "<p>A and B are launched simultaneously from ground, A from \\(x=0\\) with components (16, 14) m/s and B from \\(x=28.8\\) with components (-8, 14) m/s. The positive x-direction is rightwards.</p><ol class=\"exam-parts\"><li><p>Find the time when their horizontal coordinates agree.</p> <span>[3]</span></li><li><p>Show that they meet in flight, and find the point of meeting.</p> <span>[3]</span></li><li><p>Find the relative horizontal speed.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>1.2 s</p><p><strong>(b)</strong></p><p>x = 19.2 m; y = 9.6 m</p><p><strong>(c)</strong></p><p>24 m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(16t=28.8-8t\\), giving \\(t=1.2\\) s.</p><p>1.2 s</p><h3>Part (b)</h3><p>The vertical equations are identical. At \\(t=1.2\\), \\(x=19.2\\), \\(y=14t-5t^2=9.6>0\\), so both are airborne at the common point.</p><p>x = 19.2 m; y = 9.6 m</p><h3>Part (c)</h3><p>They move in opposite horizontal directions, so relative horizontal speed is \\(16+8=24\\) m/s.</p><p>24 m/s</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a common global clock and signed horizontal velocities.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 1.2 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Check both coordinates and the physical flight interval.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 19.2 m; y = 9.6 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the signed horizontal components.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 24 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-058"
+    },
+    {
+      "id": "prj9231-written-059",
+      "family_uid": "prj9231-written-059",
+      "lesson": "stages",
+      "title": "Delayed launch meeting",
+      "collection": "exam",
+      "prompt_html": "<p>A is launched from ground at \\(x=0\\) with components (10, 18) m/s. After 1 s, B is launched from ground at \\(x=35.2\\) with horizontal component -8 m/s and unknown upward component \\(w\\). They meet while airborne.</p><ol class=\"exam-parts\"><li><p>Find the time after A is launched when their horizontal positions agree.</p> <span>[3]</span></li><li><p>Find the required vertical component \\(w\\) for B.</p> <span>[3]</span></li><li><p>Find the meeting coordinates.</p> <span>[2]</span></li></ol>",
+      "hint_html": "<p>Choose the event and set up equations before calculating.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>2.4 s</p><p><strong>(b)</strong></p><p>17.3 m/s</p><p><strong>(c)</strong></p><p>x = 24 m; y = 14.4 m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(10t=35.2-8(t-1)\\). Solve to get \\(t=2.4\\) s; this is after B launches.</p><p>2.4 s</p><h3>Part (b)</h3><p>At meeting, \\(y_A=18(2.4)-5(2.4)^2=14.4\\). B has elapsed time 1.4 s. Thus \\(w(1.4)-5(1.4)^2=14.4\\), so \\(w=17.3\\) m/s.</p><p>17.3 m/s</p><h3>Part (c)</h3><p>\\(x=10(2.4)=24\\), \\(y=14.4\\) m, both above ground.</p><p>x = 24 m; y = 14.4 m</p>",
+      "marks": 8,
+      "difficulty": 2,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use elapsed time \\(t-\\delta\\) for B.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 2.4 s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equate vertical positions using separate elapsed times.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct intermediate quantities or simplified relation shown in the worked solution, with the relevant physical root or sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 17.3 m/s; accept equivalent correct form and units.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use A’s position at the meeting time.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain x = 24 m; y = 14.4 m; accept equivalent correct form and units.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "prj9231-written-059"
     }
   ]
 }
