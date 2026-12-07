@@ -139,6 +139,8 @@ def build(chapter,through):
  order=[l[1]for l in MAP[chapter]]
  edition=dict(version='1.1.0',preserveAllQuestions=True,preserveRetiredProgress=True,practicePool=True,retiredQuestions=[],lessons=[lessons[i]for i in order if i in lessons],questions=unique)
  dump(OUT/(chapter+'-study-v1.json'),studies);dump(OUT/(chapter+'-learning-v1.json'),edition)
+ from mechanics_owner_presentation import prepare
+ prepare(chapter,md,OUT,SOURCE)
  report=dict(chapter=chapter,completedLessons=through,sourceQuestionCount=len(source['questions']),newQuestionCount=len(unique),retainedQuestionCount=len(base['questions']),totalQuestionCount=len(unique)+len(base['questions']),heldDuplicates=held,lessonVerification=ledgers,sourceSha256=hashlib.sha256((SOURCE/chapter/'practice/questions.json').read_bytes()).hexdigest())
  dump(OUT/(chapter+'-owner-verification-v1.json'),report);print(json.dumps({k:v for k,v in report.items()if k not in ['lessonVerification','sourceSha256']}))
 if __name__=='__main__':

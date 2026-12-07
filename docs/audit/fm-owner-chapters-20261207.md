@@ -81,3 +81,12 @@ Visual review of all 61 supplied Equilibrium SVGs found four generic radius labe
 ## Legacy skill mapping without moving saved work
 
 Old topic groups combine methods that are separated in the new sequence (for example wire centroid plus suspension, or solid centroid plus toppling). Canonical question objects, question/topic IDs and task versions remain unchanged. In the native 1.1.0 presentation, the owner package's graduated practice leads; retained hybrid questions link to the specific later methods and appear in mixed practice where appropriate. Historical versions retain their original order. Existing resume IDs and drafts still resolve. Elastic-string applications link explicitly to the existing Hooke's law chapter and are not introduced as compulsory section 3.2 theory. The optional projectile applications link to the existing momentum/circular-motion/energy prerequisites. This maps the earlier skills into the new lessons without rewriting student attempts or assignments.
+
+
+## Final visual correction: complete solutions first
+
+The final practice screenshots exposed a presentation defect inherited from the shared help renderer: it prepended the short answer to a complete authored solution. Several Projectiles final answers were also plain Unicode formula text. A separate, deterministic display projection now typesets declared numerical/symbolic answers and exact inverse-angle quadratic coefficients. It also applies those formulae to the authored criteria. Only the new owner question IDs use the complete-solution-first reveal. Canonical package JSONs, task fingerprints, accepted answers and old lesson/question versions are unchanged. Added two regressions covering all displayed answers/solutions/criteria and the specific inverse-angle equation and wall inequality. The related native suite now passes 100 tests.
+
+Local QA also found that the existing database clone had records for the 55 historical assets but no matching private files. Copied only those exact source bytes into its existing, validated private test-storage directory, without database writes or overwrites. All 55 files, including protected solution images, now pass HTTP and SHA-256 readback. No production storage was accessed.
+
+Reproducible HTTP, full-lesson, practice/review/resume, explorer-boundary, SVG, legacy-asset and A4 harnesses are saved under `scripts/qa/mechanics-owner-*`; see `scripts/qa/README-mechanics-owner.md`. They are loopback-only and contain no database configuration, credentials or material tokens.

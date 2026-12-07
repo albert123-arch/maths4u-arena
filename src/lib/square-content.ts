@@ -1,3 +1,4 @@
+import {mechanicsOwnerQuestion} from './mechanics-owner-presentation';
 import {mechanicsInput} from "./mechanics-answer-spec";
 import { splitIndependentMatrixDisplays } from "./matrix-display";
 // Server-only content. Do not import this module into a client component.
@@ -208,7 +209,7 @@ export function squareHelp(q: SourceQuestion, kind: SupportKind) {
   if (kind !== "solution") return "";
   const figures = q.revisedBank ? undefined : practiceFigures[q.id];
   const solution = projectSolutionImages(q.solution_html, q.id).html;
-  const html = q.answer_html + replacePracticeImages(solution, figures?.solutionImages) + (figures?.solution ?? "");
+  const html = (mechanicsOwnerQuestion(q.id) ? "" : q.answer_html) + replacePracticeImages(solution, figures?.solutionImages) + (figures?.solution ?? "");
   // Natural logarithms in these new exact-answer exercises use Cambridge ln notation.
   const typeset = q.id.startsWith("M4U-9231-POL-V1-") && q.fields.some(f=>f.constant?.kind==="log") ? html.replace(/\\log\b/g,"\\ln") : html;
   return renderContent(q.id.startsWith("M4U-9231-MAT-V1-") ? splitIndependentMatrixDisplays(typeset) : typeset);

@@ -1,0 +1,9 @@
+// Local preservation QA. No authenticated account or production URL.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {contentPackage} from '../../src/lib/content-package-content';
+const base='http://127.0.0.1:3160',out='.local/mechanics-owner-qa';mkdirSync(out,{recursive:true});const report=[];
+for(const chapter of ['projectiles','equilibrium']){const p=contentPackage('9231-mechanics-'+chapter);let count=0;for(const asset of p.assets??[]){let token:string|undefined;if(asset.role!=='STATEMENT'){const q=p.questions.find(q=>q.id===asset.question_uid)!,lesson=p.lessons.find(l=>l.key===q.lesson)!,r=await fetch(base+'/api/learning/packages/'+lesson.id+'/help',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({uid:q.id,version:p.version,kind:'solution',...(q.fields.length?{access:'attempt',answers:Object.fromEntries(q.fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(';'):f.expected]))}:{access:'paper'})})});assert.equal(r.status,200);const j=await r.json(),data=j.data??j;token=data.assets?.find((a:{id:string})=>a.id===asset.file_id)?.accessToken;if(!token){const match=String(data.html??'').match(new RegExp('/api/files/'+asset.file_id+'\\?support=([^\"\\s<>]+)'));token=match?.[1];}}
+ const r=await fetch(base+'/api/files/'+asset.file_id+(token?'?support='+encodeURIComponent(token):''));assert.equal(r.status,200,chapter+' '+asset.role);assert.equal(createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),asset.sha256);assert.equal(createHash('sha256').update(readFileSync(asset.path)).digest('hex'),asset.sha256);count++;}report.push({chapter,retainedAssets:count,allBytesMatch:true});}
+writeFileSync(out+'/legacy-assets.json',JSON.stringify(report,null,2));console.log(report);

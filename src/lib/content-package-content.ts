@@ -1,3 +1,4 @@
+import {mechanicsOwnerPresentation} from './mechanics-owner-presentation';
 // Server-only registry: never import package JSON from a client component.
 import roots from "../../content/original/9231-fp1/roots-v1.json";
 import rootsLearningV3 from "../../content/original/9231-fp1/roots-learning-v3.json";
@@ -348,7 +349,8 @@ export function packageQuestions(key:string, version?: string) {
   // methods taught in the new mechanics sequence, before the retained hybrids.
   const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium"].includes(p.key)?bankRevision(p.key,p.version):undefined;
   if(mechanicsRevision){const earlier=new Set(mechanicsRevision.previous.questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
-  return questions.map(q=>{
+  return questions.map(original=>{
+    const q=mechanicsOwnerPresentation(original);
     const precisionPolicy = practicePrecisionPolicy(p.key, q.collection);
     return {id:q.id,family_uid:q.family_uid,title:q.title,collection:q.collection,prompt_html:q.prompt_html,
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
