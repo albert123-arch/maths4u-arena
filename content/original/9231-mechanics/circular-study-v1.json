@@ -1,19 +1,32 @@
 {
   "fm_circular_horizontal": {
-    "updatedOn": "2026-11-21",
-    "description": "Convert angular speed and period, identify the inward force and check friction and contact on horizontal paths.",
+    "updatedOn": "2026-12-08",
+    "description": "Horizontal circles and friction for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
     "sections": [
       {
-        "id": "link-speed-period",
-        "title": "How are linear speed, angular speed and period related?",
-        "label": "Convert the rates",
-        "intro": "<p>One complete revolution is two pi radians. Period is the time per revolution.</p>",
-        "minutes": 5,
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "link-speed-period",
+          "identify-the-inward-resultant",
+          "string-as-inward-resultant",
+          "friction-and-maximum-rate",
+          "separate-wall-and-platform-reactions"
+        ],
+        "intro": "<p>Calculate the friction needed for co-rotation; model two particles independently; derive feasible ranges, including a reversal of friction.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall vertical equilibrium, Newton II and the static-friction inequality. Use separate diagrams for connected particles.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Use \\(\\omega=\\frac{2\\pi}{T}\\) and \\(v=r\\omega\\).</p>"
+            "html": "<p>For a particle on a horizontal rotating disc, \\(R=mg\\). With no other horizontal forces and constant angular speed, static friction provides \\(F=mr\\omega^2\\). Thus \\(\\omega\\leq\\sqrt{\\frac{\\mu g}{r}}\\). This model assumes no tangential acceleration and no relative slipping. The inequality is essential; equality occurs only at the limiting speed.</p><p>On the inside of an upright rotating cylinder (no floor support), the normal reaction is inward, \\(R=mr\\omega^2\\); vertical friction balances weight. So \\(mg\\leq\\mu R\\), giving \\(\\omega\\geq\\sqrt{\\frac{g}{\\mu r}}\\) when \\(\\mu>0\\). Here increasing speed helps maintain contact against gravity.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/02-disc.svg\" width=\"277\" height=\"189\" alt=\"Connected particle on a rough disc and hanging counterweight.\"><figcaption>Connected particle on a rough disc and hanging counterweight.</figcaption></figure>"
           },
           {
             "kind": "example",
@@ -21,416 +34,341 @@
           },
           {
             "kind": "check",
-            "id": "horizontal-link-speed-period-check",
-            "title": "Convert revolutions into period and speed",
-            "prompt": "<p>A marker at radius \\(1\\) metres completes \\(60\\) revolutions per minute. Find the period in seconds and the exact speed.</p>",
+            "id": "fm-circular-v1-l02-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A 2 kg particle at radius 0.8 m supports a stationary 1 kg hanging mass, with \\(\\mu=0.2\\). Find its angular speed range.</p>",
             "fields": [
               {
-                "key": "period",
-                "label": "Period in seconds",
-                "type": "number",
-                "expected": "1"
-              },
-              {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "2*pi"
+                "key": "range",
+                "label": "Angular-speed range",
+                "type": "set",
+                "expected": "[sqrt(15)/2,sqrt(35)/2]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "sqrt(15)/2",
+                    "unit": "rad/s",
+                    "precision": "3sf"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "sqrt(35)/2",
+                    "unit": "rad/s",
+                    "precision": "3sf"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "omega"
+                }
               }
             ],
-            "hint": "<p>Convert minutes to seconds before finding the duration of one revolution.</p>",
-            "solution": "<p>A revolution takes \\(1\\) seconds. The angular speed is \\(2 \\pi\\,\\mathrm{rad\\,s^{-1}}\\).</p><p>Multiply angular speed by its radius. The period is \\(1\\) seconds and the speed is \\(2 \\pi\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Convert revolutions per minute before using seconds.</p>"
+            "hint": "<p>Find \\(T\\) and \\(\\mu R\\) separately, then solve \\(-\\mu R\\leq mr\\omega^2-T\\leq\\mu R\\).</p>",
+            "solution": "<p>The hanging mass gives \\(T=10\\) N. On the disc, \\(R=20\\) N and \\(|F|\\leq4\\) N. Since \\(F=(\\frac{8}{5})\\omega^2-10\\), \\(6\\leq(\\frac{8}{5})\\omega^2\\leq14\\). Thus \\(\\frac{\\frac{\\sqrt{15}}{2}\\leq\\omega\\leq\\sqrt{35}}{2}\\) rad/s.</p>"
           }
         ]
       },
       {
-        "id": "identify-the-inward-resultant",
-        "title": "Why is there acceleration at constant speed?",
-        "label": "Resolve towards the centre",
-        "intro": "<p>The direction of the velocity changes continually. The instantaneous acceleration needed for uniform circular motion is radial and inward.</p>",
-        "minutes": 5,
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>\\(a_r=\\frac{v^2}{r}=r\\omega^2\\). The combined inward component of the real forces equals \\(ma_r\\).</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/circular/inward-and-tangent.svg",
-              "alt": "At P on a circle the acceleration points to centre O while velocity is tangent.",
-              "caption": "<p>The radial direction points to the centre. The tangent velocity points along the motion.</p>",
-              "width": 480,
-              "height": 260
-            }
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "horizontal-identify-the-inward-resultant-check",
-            "title": "Use the radial force equation",
-            "prompt": "<p>A particle of mass \\(5\\) kilograms moves at speed \\(5\\,\\mathrm{m\\,s^{-1}}\\) in a horizontal circle of radius \\(2\\) metres. Find the magnitude of acceleration and the inward resultant force.</p>",
-            "fields": [
-              {
-                "key": "acceleration",
-                "label": "Inward acceleration",
-                "type": "number",
-                "expected": "25/2"
-              },
-              {
-                "key": "force",
-                "label": "Inward resultant force",
-                "type": "number",
-                "expected": "125/2"
-              }
-            ],
-            "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
-            "solution": "<p>The velocity changes direction. Its acceleration is inward, with magnitude \\(\\frac{v^2}{r}\\).</p><p>The acceleration is \\(\\frac{25}{2}\\,\\mathrm{m\\,s^{-2}}\\). Multiply by mass; the inward resultant is \\(\\frac{125}{2}\\,\\mathrm N\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not draw ‘centripetal force’ as an extra force.</p>"
-          }
-        ]
-      },
-      {
-        "id": "string-as-inward-resultant",
-        "title": "How can tension reveal speed?",
-        "label": "Use the horizontal tension",
-        "intro": "<p>On a smooth horizontal table, the normal balances weight. For a taut horizontal string fixed at the centre, tension supplies the radial force.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Write \\(T=\\frac{mv^2}{r}\\) when it is the only radial force.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l02-explorer",
+            "chapter": "circular",
+            "exploration": "friction"
+          },
+          {
             "kind": "check",
-            "id": "horizontal-string-as-inward-resultant-check",
-            "title": "Use the radial force equation",
-            "prompt": "<p>A particle of mass \\(5\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(2\\) metres fixed at the centre. The tension is \\(\\frac{125}{2}\\,\\mathrm N\\). Find the exact speed.</p>",
+            "id": "fm-circular-v1-l02-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>In the counterweight example, the angular speed is below the speed at which no friction is required. Which way must friction act on the particle on the disc?</p>",
             "fields": [
               {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "5"
+                "key": "direction",
+                "label": "Static friction direction",
+                "type": "choice",
+                "options": {
+                  "A": "Inward, because the particle is rotating.",
+                  "B": "Outward, because tension alone exceeds the needed inward resultant.",
+                  "C": "Tangentially against the circular velocity."
+                },
+                "expected": "B"
               }
             ],
-            "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
-            "solution": "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p><p>Use a positive square root. The speed is \\(5\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>For the disc particle \\(T+F=mr\\omega^2\\), with \\(F\\) positive inward. Below the friction-free speed, \\(mr\\omega^2<T\\), so \\(F<0\\): outward friction.</p>"
           },
           {
             "kind": "mistake",
-            "html": "<p>Use radius, not diameter, in the denominator.</p>"
+            "html": "<p>Do not assume friction always points inward or always equals \\(\\mu R\\). It opposes the tendency to slip relative to the surface.</p>"
           },
           {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "horizontal-string-as-inward-resultant-follow-up",
-            "title": "Use the radial force equation",
-            "prompt": "<p>A particle of mass \\(9\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(\\frac{8}{3}\\) metres fixed at the centre. The tension is \\(\\frac{1323}{8}\\,\\mathrm N\\). Find the exact speed.</p>",
-            "fields": [
-              {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "7"
-              }
-            ],
-            "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
-            "solution": "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p><p>Use a positive square root. The speed is \\(7\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+            "kind": "tip",
+            "html": "<p>Draw each particle separately. Do not combine unequal radii into one total-mass equation.</p>"
           }
         ]
       },
       {
-        "id": "friction-and-maximum-rate",
-        "title": "Can static friction provide the whole inward force?",
-        "label": "Check the friction capacity",
-        "intro": "<p>A body that rotates with a horizontal disc needs inward static friction even if it is at rest relative to the disc.</p>",
-        "minutes": 5,
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>Demand is \\(mr\\omega^2\\) and capacity is \\(\\mu mg\\) for this level arrangement.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "horizontal-friction-and-maximum-rate-check",
-            "title": "Find the minimum friction on a turntable",
-            "prompt": "<p>A token remains fixed relative to a rough horizontal disc at radius \\(\\frac{3}{4}\\) metres, rotating at \\(1\\,\\mathrm{rad\\,s^{-1}}\\). Find the least coefficient of static friction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l02-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A \\(1.5\\) kg particle at radius \\(1\\) m on a rough disc supports a stationary \\(0.5\\) kg hanging mass through a smooth central guide. Take \\(\\mu=0.2\\). Find signed inward friction at \\(\\omega=\\sqrt{2}\\) rad/s, and the feasible angular-speed range.</p>",
             "fields": [
               {
-                "key": "mu",
-                "label": "Minimum coefficient of friction",
+                "key": "friction",
+                "label": "Signed inward friction",
                 "type": "number",
-                "expected": "3/40"
-              }
-            ],
-            "hint": "<p>Balance weight vertically, then use friction as the inward force.</p>",
-            "solution": "<p>The vertical normal reaction equals weight. Static friction is the only inward horizontal force.</p><p>Its required magnitude is \\(mr\\omega^2\\). At the minimum coefficient, the limit is equal to the demand.</p><p>Divide by \\(mg\\) to get coefficient \\(\\frac{3}{40}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not assume the friction is limiting before the threshold is requested.</p>"
-          }
-        ]
-      },
-      {
-        "id": "separate-wall-and-platform-reactions",
-        "title": "Which contact points towards the centre?",
-        "label": "Identify the real contact forces",
-        "intro": "<p>A smooth upright wall has a horizontal contact reaction. A horizontal surface underneath has a separate vertical reaction.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>Resolve along the horizontal radius and vertically as two different equations.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "horizontal-separate-wall-and-platform-reactions-check",
-            "title": "Identify the inward force at a circular wall",
-            "prompt": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{5}{3}\\) kilograms, radius \\(3\\) metres, and speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
+                "expected": "-2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-2",
+                  "unit": "N",
+                  "precision": "3sf"
+                }
+              },
               {
-                "key": "normal",
-                "label": "Wall force in newtons",
-                "type": "number",
-                "expected": "125/9"
+                "key": "range",
+                "label": "Angular-speed range",
+                "type": "set",
+                "expected": "[2/sqrt(3),4/sqrt(3)]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "2/sqrt(3)",
+                    "unit": "rad/s",
+                    "precision": "3sf"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "4/sqrt(3)",
+                    "unit": "rad/s",
+                    "precision": "3sf"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "omega"
+                }
               }
             ],
-            "hint": "<p>Separate the vertical reaction of the platform from horizontal contact with the upright wall.</p>",
-            "solution": "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p><p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{125}{9}\\,\\mathrm N\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Only the components towards or away from the centre enter the radial equation.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "horizontal-separate-wall-and-platform-reactions-follow-up",
-            "title": "Identify the inward force at a circular wall",
-            "prompt": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{7}{3}\\) kilograms, radius \\(4\\) metres, and speed \\(7\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "normal",
-                "label": "Wall force in newtons",
-                "type": "number",
-                "expected": "343/12"
-              }
-            ],
-            "hint": "<p>Separate the vertical reaction of the platform from horizontal contact with the upright wall.</p>",
-            "solution": "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p><p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{343}{12}\\,\\mathrm N\\).</p>"
+            "hint": "<p>Use signed \\(F=mr\\omega^2-Mg\\). Apply the friction inequality before taking square roots.</p>",
+            "solution": "<p>\\(T=5\\) N, \\(R=15\\) N and \\(\\mu R=3\\) N. At \\(\\omega=\\sqrt{2}\\), \\(F=(\\frac{3}{2})(2)-5=-2\\) N, outward. Generally \\(-3\\leq(\\frac{3}{2})\\omega^2-5\\leq3\\), giving \\(\\frac{\\frac{4}{3}\\leq\\omega^2\\leq16}{3}\\), hence \\(\\frac{\\frac{2}{\\sqrt{3}}\\leq\\omega\\leq4}{\\sqrt{3}}\\).</p>"
           }
         ]
       }
     ],
     "examples": [
       {
-        "title": "Convert revolutions into period and speed",
-        "question": "<p>A marker at radius \\(\\frac{3}{4}\\) metres completes \\(45\\) revolutions per minute. Find the period in seconds and the exact speed.</p>",
+        "title": "Worked example 2A — two directions of friction",
+        "question": "<p>A particle \\(P\\) of mass 2 kg rotates on a rough horizontal disc at radius 1.5 m. A light inextensible string passes through a smooth central hole and supports a hanging 3 kg particle \\(Q\\) that remains at rest. The coefficient of friction is 0.4. Find the feasible angular speeds and the speed at which friction vanishes.</p>",
         "solution": [
-          "<p>A revolution takes \\(\\frac{4}{3}\\) seconds. The angular speed is \\(\\frac{3 \\pi}{2}\\,\\mathrm{rad\\,s^{-1}}\\).</p>",
-          "<p>Multiply angular speed by its radius. The period is \\(\\frac{4}{3}\\) seconds and the speed is \\(\\frac{9 \\pi}{8}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+          "<p>For \\(Q\\), \\(T=30\\) N. For \\(P\\), \\(R=20\\) N. Let \\(F\\) be positive inward. Then</p>",
+          "<p>\\[T+F=mr\\omega^2,\\quad F=3\\omega^2-30.\\]</p>",
+          "<p>As \\(|F|\\leq8\\), \\(22\\leq3\\omega^2\\leq38\\). Therefore</p>",
+          "<p>\\[\\sqrt{\\frac{22}{3}}\\leq\\omega\\leq\\sqrt{\\frac{38}{3}}\\quad(2.71\\text{ to }3.56\\ \\mathrm{rad\\,s^{-1}}).\\]</p>",
+          "<p>At the lower bound friction is outward, opposing inward relative slip; at the upper bound it is inward. Friction is zero at \\(\\omega=\\sqrt{10}\\). If \\(M<\\mu m\\), the lower bound on \\(\\omega^2\\) is negative; replace it by zero, not an imaginary speed.</p>"
         ]
       },
       {
-        "title": "Use the radial force equation",
-        "question": "<p>A particle of mass \\(3\\) kilograms moves at speed \\(4\\,\\mathrm{m\\,s^{-1}}\\) in a horizontal circle of radius \\(\\frac{5}{3}\\) metres. Find the magnitude of acceleration and the inward resultant force.</p>",
+        "title": "Worked example 2B — two rotating particles",
+        "question": "<p>Two particles of masses 1 kg and 2 kg lie on the same radius of a smooth horizontal disc at 0.5 m and 1.5 m from the centre. The inner particle is joined to the centre by one string; another joins the particles. Both rotate with \\(\\omega=2\\). Find the tensions.</p>",
         "solution": [
-          "<p>The velocity changes direction. Its acceleration is inward, with magnitude \\(\\frac{v^2}{r}\\).</p>",
-          "<p>The acceleration is \\(\\frac{48}{5}\\,\\mathrm{m\\,s^{-2}}\\). Multiply by mass; the inward resultant is \\(\\frac{144}{5}\\,\\mathrm N\\).</p>"
+          "<p>Outer: \\(T_2=2(1.5)2^2=12\\) N. Inner: \\(T_1-T_2=1(0.5)2^2=2\\) N, so \\(T_1=14\\) N. Do not use the total mass with a single radius.</p>"
         ]
       },
       {
-        "title": "Use the radial force equation",
-        "question": "<p>A particle of mass \\(3\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(\\frac{5}{3}\\) metres fixed at the centre. The tension is \\(\\frac{144}{5}\\,\\mathrm N\\). Find the exact speed.</p>",
+        "title": "Worked example 2C — rotating cylinder",
+        "question": "<p>A \\(0.5\\) kg particle remains at fixed height inside an upright rough rotating cylinder of radius \\(1.6\\) m, with \\(\\mu=0.4\\). Find the minimum angular speed. Check feasibility at \\(\\omega=5\\) rad/s.</p>",
         "solution": [
-          "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p>",
-          "<p>Use a positive square root. The speed is \\(4\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-        ]
-      },
-      {
-        "title": "Use the radial force equation",
-        "question": "<p>A particle of mass \\(7\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(\\frac{7}{3}\\) metres fixed at the centre. The tension is \\(108\\,\\mathrm N\\). Find the exact speed.</p>",
-        "solution": [
-          "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p>",
-          "<p>Use a positive square root. The speed is \\(6\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-        ]
-      },
-      {
-        "title": "Find the minimum friction on a turntable",
-        "question": "<p>A token remains fixed relative to a rough horizontal disc at radius \\(\\frac{5}{8}\\) metres, rotating at \\(\\frac{2}{3}\\,\\mathrm{rad\\,s^{-1}}\\). Find the least coefficient of static friction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>The vertical normal reaction equals weight. Static friction is the only inward horizontal force.</p>",
-          "<p>Its required magnitude is \\(mr\\omega^2\\). At the minimum coefficient, the limit is equal to the demand.</p>",
-          "<p>Divide by \\(mg\\) to get coefficient \\(\\frac{1}{36}\\).</p>"
-        ]
-      },
-      {
-        "title": "Identify the inward force at a circular wall",
-        "question": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{4}{3}\\) kilograms, radius \\(\\frac{5}{2}\\) metres, and speed \\(4\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p>",
-          "<p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{128}{15}\\,\\mathrm N\\).</p>"
-        ]
-      },
-      {
-        "title": "Identify the inward force at a circular wall",
-        "question": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(2\\) kilograms, radius \\(\\frac{7}{2}\\) metres, and speed \\(6\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p>",
-          "<p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{144}{7}\\,\\mathrm N\\).</p>"
+          "<p>Vertically \\(F=mg=5\\) N. Radially \\(R=mr\\omega^2=0.8\\omega^2\\) N.</p>",
+          "<p>\\(mg\\leq\\mu mr\\omega^2\\) gives \\(\\frac{\\omega^2\\geq125}{8}\\), so \\(\\frac{\\omega\\geq5\\sqrt{10}}{4}\\) rad/s.</p>",
+          "<p>At \\(\\omega=5\\), \\(R=20\\) N and \\(\\mu R=8\\) N exceeds the required \\(5\\) N. Friction is upwards; the normal is horizontal and inward.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "glossary": [
+      {
+        "term": "Required friction",
+        "definition": "<p>The friction obtained from the force equations, including its sign.</p>"
+      },
+      {
+        "term": "Limiting friction",
+        "definition": "<p>Maximum available static magnitude \\(\\mu R\\), not the actual force in every situation.</p>"
+      },
+      {
+        "term": "Co-rotation",
+        "definition": "<p>No slipping relative to the disc, with the same angular speed.</p>"
+      },
+      {
+        "term": "Smooth guide",
+        "definition": "<p>Changes a light string direction without changing its tension.</p>"
+      },
+      {
+        "term": "Connected particles",
+        "definition": "<p>Model each mass using its own radius, acceleration and forces.</p>"
+      },
+      {
+        "term": "Lower speed bound",
+        "definition": "<p>Clamp a negative required squared speed to zero, not to an imaginary value.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Rough disc: \\(R=mg\\), \\(|mr\\omega^2-T|\\leq\\mu mg\\). A stationary hanging mass \\(M\\) gives \\(T=Mg\\). Inward friction may be negative. Bounds on \\(\\omega^2\\): \\(\\frac{\\max(0,\\frac{(T-\\mu mg)}{mr})\\leq\\omega^2\\leq(T+\\mu mg)}{mr}\\). Cylinder: \\(R=mr\\omega^2\\) and \\(mg\\leq\\mu R\\). Linked smooth-disc masses: \\(T_2=m_2r_2\\omega^2\\), \\(T_1-T_2=m_1r_1\\omega^2\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/02-disc.svg\" width=\"277\" height=\"189\" alt=\"Connected particle on a rough disc and hanging counterweight.\"><figcaption>Connected particle on a rough disc and hanging counterweight.</figcaption></figure>",
+      "checks": "<p>For \\(m=2\\), \\(r=1.5\\), \\(M=3\\), \\(\\mu=0.4\\), check \\(F=3\\omega^2-30\\) and \\(\\sqrt{\\frac{22}{3}}\\leq\\omega\\leq\\sqrt{\\frac{38}{3}}\\).</p>",
+      "examTip": "<p>Draw each particle separately. Do not combine unequal radii into one total-mass equation.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [],
+    "previousChecks": [
       {
         "kind": "check",
-        "id": "horizontal-link-speed-period-extra",
+        "id": "horizontal-link-speed-period-check",
         "title": "Convert revolutions into period and speed",
-        "prompt": "<p>A marker at radius \\(\\frac{5}{4}\\) metres completes \\(75\\) revolutions per minute. Find the period in seconds and the exact speed.</p>",
+        "prompt": "<p>A marker at radius \\(1\\) metres completes \\(60\\) revolutions per minute. Find the period in seconds and the exact speed.</p>",
         "fields": [
           {
             "key": "period",
             "label": "Period in seconds",
             "type": "number",
-            "expected": "4/5"
+            "expected": "1"
           },
           {
             "key": "speed",
             "label": "Exact speed",
             "type": "number",
-            "expected": "25*pi/8"
+            "expected": "2*pi"
           }
         ],
         "hint": "<p>Convert minutes to seconds before finding the duration of one revolution.</p>",
-        "solution": "<p>A revolution takes \\(\\frac{4}{5}\\) seconds. The angular speed is \\(\\frac{5 \\pi}{2}\\,\\mathrm{rad\\,s^{-1}}\\).</p><p>Multiply angular speed by its radius. The period is \\(\\frac{4}{5}\\) seconds and the speed is \\(\\frac{25 \\pi}{8}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        "solution": "<p>A revolution takes \\(1\\) seconds. The angular speed is \\(2 \\pi\\,\\mathrm{rad\\,s^{-1}}\\).</p><p>Multiply angular speed by its radius. The period is \\(1\\) seconds and the speed is \\(2 \\pi\\,\\mathrm{m\\,s^{-1}}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "horizontal-identify-the-inward-resultant-extra",
+        "id": "horizontal-identify-the-inward-resultant-check",
         "title": "Use the radial force equation",
-        "prompt": "<p>A particle of mass \\(7\\) kilograms moves at speed \\(6\\,\\mathrm{m\\,s^{-1}}\\) in a horizontal circle of radius \\(\\frac{7}{3}\\) metres. Find the magnitude of acceleration and the inward resultant force.</p>",
+        "prompt": "<p>A particle of mass \\(5\\) kilograms moves at speed \\(5\\,\\mathrm{m\\,s^{-1}}\\) in a horizontal circle of radius \\(2\\) metres. Find the magnitude of acceleration and the inward resultant force.</p>",
         "fields": [
           {
             "key": "acceleration",
             "label": "Inward acceleration",
             "type": "number",
-            "expected": "108/7"
+            "expected": "25/2"
           },
           {
             "key": "force",
             "label": "Inward resultant force",
             "type": "number",
-            "expected": "108"
+            "expected": "125/2"
           }
         ],
         "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
-        "solution": "<p>The velocity changes direction. Its acceleration is inward, with magnitude \\(\\frac{v^2}{r}\\).</p><p>The acceleration is \\(\\frac{108}{7}\\,\\mathrm{m\\,s^{-2}}\\). Multiply by mass; the inward resultant is \\(108\\,\\mathrm N\\).</p>"
+        "solution": "<p>The velocity changes direction. Its acceleration is inward, with magnitude \\(\\frac{v^2}{r}\\).</p><p>The acceleration is \\(\\frac{25}{2}\\,\\mathrm{m\\,s^{-2}}\\). Multiply by mass; the inward resultant is \\(\\frac{125}{2}\\,\\mathrm N\\).</p>"
       },
       {
         "kind": "check",
-        "id": "horizontal-string-as-inward-resultant-extra",
+        "id": "horizontal-string-as-inward-resultant-check",
         "title": "Use the radial force equation",
-        "prompt": "<p>A particle of mass \\(11\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(3\\) metres fixed at the centre. The tension is \\(\\frac{704}{3}\\,\\mathrm N\\). Find the exact speed.</p>",
+        "prompt": "<p>A particle of mass \\(5\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(2\\) metres fixed at the centre. The tension is \\(\\frac{125}{2}\\,\\mathrm N\\). Find the exact speed.</p>",
         "fields": [
           {
             "key": "speed",
             "label": "Exact speed",
             "type": "number",
-            "expected": "8"
+            "expected": "5"
           }
         ],
         "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
-        "solution": "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p><p>Use a positive square root. The speed is \\(8\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        "solution": "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p><p>Use a positive square root. The speed is \\(5\\,\\mathrm{m\\,s^{-1}}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "horizontal-friction-and-maximum-rate-extra",
+        "id": "horizontal-string-as-inward-resultant-follow-up",
+        "title": "Use the radial force equation",
+        "prompt": "<p>A particle of mass \\(9\\) kilograms moves on a smooth horizontal table, attached to a taut string of length \\(\\frac{8}{3}\\) metres fixed at the centre. The tension is \\(\\frac{1323}{8}\\,\\mathrm N\\). Find the exact speed.</p>",
+        "fields": [
+          {
+            "key": "speed",
+            "label": "Exact speed",
+            "type": "number",
+            "expected": "7"
+          }
+        ],
+        "hint": "<p>Centripetal force is the combined inward effect of actual forces.</p>",
+        "solution": "<p>The horizontal radial resultant is the tension. Set it equal to \\(\\frac{mv^2}{r}\\).</p><p>Use a positive square root. The speed is \\(7\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "horizontal-friction-and-maximum-rate-check",
         "title": "Find the minimum friction on a turntable",
-        "prompt": "<p>A token remains fixed relative to a rough horizontal disc at radius \\(\\frac{7}{8}\\) metres, rotating at \\(\\frac{4}{3}\\,\\mathrm{rad\\,s^{-1}}\\). Find the least coefficient of static friction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A token remains fixed relative to a rough horizontal disc at radius \\(\\frac{3}{4}\\) metres, rotating at \\(1\\,\\mathrm{rad\\,s^{-1}}\\). Find the least coefficient of static friction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "mu",
             "label": "Minimum coefficient of friction",
             "type": "number",
-            "expected": "7/45"
+            "expected": "3/40"
           }
         ],
         "hint": "<p>Balance weight vertically, then use friction as the inward force.</p>",
-        "solution": "<p>The vertical normal reaction equals weight. Static friction is the only inward horizontal force.</p><p>Its required magnitude is \\(mr\\omega^2\\). At the minimum coefficient, the limit is equal to the demand.</p><p>Divide by \\(mg\\) to get coefficient \\(\\frac{7}{45}\\).</p>"
+        "solution": "<p>The vertical normal reaction equals weight. Static friction is the only inward horizontal force.</p><p>Its required magnitude is \\(mr\\omega^2\\). At the minimum coefficient, the limit is equal to the demand.</p><p>Divide by \\(mg\\) to get coefficient \\(\\frac{3}{40}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "horizontal-separate-wall-and-platform-reactions-extra",
+        "id": "horizontal-separate-wall-and-platform-reactions-check",
         "title": "Identify the inward force at a circular wall",
-        "prompt": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{8}{3}\\) kilograms, radius \\(\\frac{9}{2}\\) metres, and speed \\(8\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{5}{3}\\) kilograms, radius \\(3\\) metres, and speed \\(5\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "normal",
             "label": "Wall force in newtons",
             "type": "number",
-            "expected": "1024/27"
+            "expected": "125/9"
           }
         ],
         "hint": "<p>Separate the vertical reaction of the platform from horizontal contact with the upright wall.</p>",
-        "solution": "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p><p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{1024}{27}\\,\\mathrm N\\).</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Period",
-        "definition": "<p>Time taken for one complete revolution.</p>"
+        "solution": "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p><p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{125}{9}\\,\\mathrm N\\).</p>"
       },
       {
-        "term": "Radial",
-        "definition": "<p>Along a radius, towards or away from the centre.</p>"
-      },
-      {
-        "term": "Tangential",
-        "definition": "<p>Along the instantaneous direction of motion.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Rate</th><td>\\(v=r\\omega\\) and \\(T=\\frac{2\\pi}{\\omega}\\).</td></tr><tr><th scope=\"row\">Inward acceleration</th><td>\\(\\frac{v^2}{r}\\) or \\(r\\omega^2\\).</td></tr><tr><th scope=\"row\">Force demand</th><td>Use the total inward component of actual forces.</td></tr><tr><th scope=\"row\">Static friction</th><td>Check required \\(|F|\\le\\mu R\\).</td></tr></tbody></table></div><h2>Try a quick check</h2><p>A particle travels at \\(6\\,\\mathrm{m\\,s^{-1}}\\) on radius \\(3\\,\\mathrm m\\). Find inward acceleration.</p><p><strong>Check</strong> \\(12\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-      "checks": "<ul><li>Convert revolutions per minute before using seconds.</li><li>Do not draw ‘centripetal force’ as an extra force.</li></ul>",
-      "examTip": "<p>Label the radial and perpendicular axes before writing Newton's second law.</p>"
-    },
-    "related": [
-      {
-        "title": "Conical pendulums, linked strings and elastic constraints",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_conical"
+        "kind": "check",
+        "id": "horizontal-separate-wall-and-platform-reactions-follow-up",
+        "title": "Identify the inward force at a circular wall",
+        "prompt": "<p>A small particle on a smooth horizontal platform is kept in a circle by contact with the inside face of a smooth vertical circular wall. Mass is \\(\\frac{7}{3}\\) kilograms, radius \\(4\\) metres, and speed \\(7\\,\\mathrm{m\\,s^{-1}}\\). Find the wall force and explain its direction. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "fields": [
+          {
+            "key": "normal",
+            "label": "Wall force in newtons",
+            "type": "number",
+            "expected": "343/12"
+          }
+        ],
+        "hint": "<p>Separate the vertical reaction of the platform from horizontal contact with the upright wall.</p>",
+        "solution": "<p>The wall’s force is perpendicular to the wall and points horizontally towards the centre. The platform's reaction balances the weight.</p><p>The inward radial resultant is the wall's normal force. Its magnitude is \\(\\frac{343}{12}\\,\\mathrm N\\).</p>"
       }
     ]
   },

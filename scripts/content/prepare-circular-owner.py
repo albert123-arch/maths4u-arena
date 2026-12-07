@@ -16,12 +16,15 @@ def adapted(a):
  a=copy.deepcopy(a)
  if a['type']=='numeric'and re.search(r'\b(?:acos|asin|atan|cos|sin)\(',a['expression']):assert not a.get('exact_required');a['expression']=str(a['numeric_value'])
  if a['type']=='interval':
+  a['variable']='omega'if a.get('unit')=='rad/s'else'v'
+  a['display']=re.sub(r'\bz\b',lambda m:r'\omega'if a['variable']=='omega'else'v',a['display'])
   lo=dict(type='numeric',expression=a['lower_expression'],unit=a.get('unit',''),rounding=a.get('rounding'),exact_required=a.get('exact_required',False));hi={**lo,'expression':a['upper_expression']}
   return dict(type='interval',lower=lo,upper=hi,lower_inclusive=a['include_lower'],upper_inclusive=a['include_upper'],variable=a['variable'],display=a['display'])
  return a
 
 def question(raw,images):
  q=copy.deepcopy(raw);q.setdefault('hint_md',' '.join('('+chr(97+i)+') '+p['hint_md']for i,p in enumerate(q.get('parts',[]))));n=q['lesson'];q['answer']=adapted(q['answer'])if'answer'in q else None
+ for part in q.get('parts',[]):part['answer']=adapted(part['answer'])
  if q.get('diagram'):
   q['diagram_path']=q['diagram']['path'];q['diagram_alt']=q['diagram']['alt']
  # Reuse the reviewed field/markdown/marking adapter, with this chapter's stable mapping.

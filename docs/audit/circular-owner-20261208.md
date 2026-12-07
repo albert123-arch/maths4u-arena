@@ -36,3 +36,5 @@ Rollback: keep 1.0.1 source/study and exact stored versions. Local import must c
 ## Lesson stages
 
 1. Angular motion: complete source example, two independently recomputed supplemental examples, Stop & Think, source Your Turn and fresh independent check, SVG, native angular explorer and A4. Added 21 source questions; all 103 old questions unchanged (124 total at this stage). Seventeen focused native/historical/model/SSR tests, TypeScript and focused ESLint pass. New rad/s, Hz and N/kg support is opt-in to physical descriptors. Corrected source double-escaped command names during native rendering only; raw source stays untouched.
+
+2. Horizontal friction: full source counterweight and linked-particle examples plus a checked cylinder example; four native model choices. Inward/outward friction, zero lower bound and separate radii verified. Forty-five additions plus 103 retained = 148. Eighteen focused tests, TypeScript and ESLint pass. Physical intervals accept omega, and source z is displayed as the requested physical variable.
