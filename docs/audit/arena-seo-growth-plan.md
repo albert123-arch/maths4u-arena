@@ -195,3 +195,8 @@ Five existing lesson routes remain and five coherent substantive lessons are add
 ## 2026-12-06 — FS inference learning edition
 
 Retain the existing chapter URL and six canonical lesson URLs; add six substantive sampling/hypothesis/pooling/inverse-interval/model-selection/mixed topics. Individual descriptions stay within 160 characters. The complete formula reference stays inside the mixed lesson as selectable KaTeX/HTML. Existing canonical and A4 noindex rules are reused; no archive, AI or query-state exposure is introduced. No production publication, indexing submission or analytics claim. [Verification status](fs-inference-owner-v1-20261206.md).
+
+
+## 2026-12-07 — FS Chi-squared teaching edition
+
+Keep the chapter route and all four existing canonical topic routes, adding six substantive lessons rather than duplicate query pages. All ten descriptions are at most 160 characters. Keep the full formula reference inside the mixed lesson. Existing canonical, server-rendered mathematics and A4 noindex rules are reused; the private archive is unchanged. No production publication, indexing submission or traffic claim. [Local verification](fs-chi2-owner-v1-20261207.md).

@@ -244,3 +244,8 @@ DONE locally — FP2 Differentiation owner edition: nine full lessons, complete 
 ## 2026-12-06 — FS-INF owner update (complete locally)
 
 Implemented locally: /courses/maths4u-9231-statistics/chapters/inferential-statistics. Full twelve-lesson manuscript, meaningful staged checks, complete written solutions and twelve A4 sheets replace only the former teaching edition. Source-box tail omission fixed and regression-tested. Explicit three-significant-figure and MF19-table precision policies preserve separate method/decision checks. All 67 authored exams unchanged; only 48 training identities retire reversibly. All source checks, 24 desktop/mobile runs, 72 API flows, twelve one-page A4 sheets and preservation verification pass: [FS-INF report](fs-inference-owner-v1-20261206.md). No push/deploy.
+
+
+## 2026-12-07 — FS-CHI owner update
+
+FS-CHI-OWNER-V1 — implemented locally for /courses/maths4u-9231-statistics/chapters/chi-squared-tests. Medium learner impact: the shorter former pathway omitted the owner's full fitting/normal/merger/interpretation practice. Complete edition preserves all source material and adds three fresh practice families per lesson. Valid alternative pooling and tied contributions are handled explicitly; seven embedded heat-map rasters are replaced with native geometry. All 35 authored exams and old progress are retained; only 32 old training identities retire reversibly. Publication remains outside this stage. [Actual verification results](fs-chi2-owner-v1-20261207.md). Commit: containing local implementation commit.

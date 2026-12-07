@@ -38,13 +38,14 @@ H.md=md
 
 def source(name,chapter):
  path=OUT/(name+'-source-v1.md');raw=path.read_text(encoding='utf-8-sig');text=re.sub(r'\{width=\d+%\}','',raw)
- text=text.split('## Teacher notes and implementation',1)[0]
+ text=re.split(r'^## Teacher (?:notes and implementation|and implementation notes)\s*$',text,maxsplit=1,flags=re.M)[0]
  text=re.sub(r'\*\*Learning objectives\.\*\*','**Learning goals.**',text)
  text=text.replace('## Teacher solutions\n','## Teacher solutions and self-assessment\n')
  text=re.sub(r'^### (?:Independent [Pp]ractice|[Mm]ixed examination practice|Examination practice)\s*$','### Independent Practice',text,flags=re.M)
- if chapter==2:
-  text=re.sub(r'^\*\*2\.\d+-S\.\*\*','**Stop and Think.**',text,flags=re.M)
+ if chapter>=2:
+  text=re.sub(r'^\*\*'+str(chapter)+r'\.\d+-S\.\*\*','**Stop and Think.**',text,flags=re.M)
   text=re.sub(r'### Stop and Think\n\n\*\*Stop and Think\.\*\* ([\s\S]*?)(?=\n### Your Turn)',lambda m:'### Stop and Think\n\n::: {.tipbox title="Stop and Think"}\n\n'+m[1].strip()+'\n\n:::\n',text)
+ text=re.sub(r'^### Lesson (\d+\.\d+) answers\s*$',r'### Lesson \1: Answers',text,flags=re.M)
  return path,raw,text,parse_review_source(text,chapter)
 
 Sx,Sy=S.symbols('x y',real=True)

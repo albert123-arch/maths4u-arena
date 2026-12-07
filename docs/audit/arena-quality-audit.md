@@ -223,3 +223,8 @@ Implemented the supplied full 10-lesson edition locally. Confirmed defects fixed
 ## 2026-12-06 — FS Inferential statistics owner edition
 
 Complete twelve-lesson owner edition implemented locally. Confirmed medium-impact converter defect: ordinary prose and graphs after MF19 inset boxes were lost; an opt-in fix preserves all three affected tails and leaves the committed CRV output identical. All 42 examples, 114 source forms, 36+36 new Practice/Review tasks and 34 native SVG diagrams retained. Preserved all 67 authored examination tasks, old editions, private archive and progress. Final verification tracked in the [chapter report](fs-inference-owner-v1-20261206.md). Commit: containing local implementation commit.
+
+
+## 2026-12-07 — FS Chi-squared tests owner edition
+
+Complete ten-lesson manuscript replaces only the former four-lesson teaching edition. All 39 worked examples, 96 source forms, 30+30 fresh Practice/Review tasks and 33 native SVG figures are retained or implemented. Confirmed clarifications cover alternative valid pooling, tied largest contributions and the positive-expectation condition. Authored exams, archive and progress are preserved. Local-only verification and evidence: [chapter report](fs-chi2-owner-v1-20261207.md). Commit: containing local implementation commit.

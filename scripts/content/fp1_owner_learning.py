@@ -207,7 +207,7 @@ def build(config):
   first=next(i for i,b in enumerate(blocks)if b['kind']=='example')+1
   if first<len(blocks)and blocks[first]['kind']=='text'and '<img'in blocks[first].get('html',''):first+=1
   firstblocks=blocks[:first]+[yt[0]];applyblocks=blocks[first:]+[stop,yt[1]]
-  study[lid]=dict(updatedOn='2026-12-06',description=config['descriptions'][idx],sections=[
+  study[lid]=dict(updatedOn=config.get('updatedOn','2026-12-06'),description=config['descriptions'][idx],sections=[
    dict(id='understand-'+config['edition'],label='Understand and try',title=config['headings'][idx][0],minutes=12,level='core',intro=convert(goals),blocks=firstblocks),
    dict(id='reason-'+config['edition'],label='Examples and decisions',title=config['headings'][idx][1],minutes=18,level='core',intro=convert('Pause before each solution. Predict the next step, then compare it with your own working.'),blocks=applyblocks),
    dict(id='independent-'+config['edition'],label='Independent practice',title='Can I apply this independently?',minutes=25 if n==len(parsed)else 20,level='core',intro=convert('Work through the questions in order, including the remaining independent questions below. Use Practice for new data and Review to return to the skills later.'),blocks=independent[:2])
