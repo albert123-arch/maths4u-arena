@@ -184,42 +184,34 @@
       "key": "vertical",
       "id": "fm_circular_vertical",
       "title": "Vertical circles: energy and signed radial forces",
-      "summary": "Use one height convention to link speed, tension, reaction and complete-circle conditions.",
-      "objective": "Combine energy with the signed radial equation, and distinguish strings, one-sided surfaces and bilateral guides.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_horizontal\">radial force models</a>. Review conservation of mechanical energy for smooth motion with a fixed centre: tension or a smooth guide force is perpendicular to the instantaneous motion and does no work.</p>",
-      "ideas": "<h3>Choose height and angle explicitly</h3><p>Use upward height y from the centre of a circle of radius a. A point at angle θ to the upward vertical has y=a cosθ; an angle φ to the downward vertical gives y=−a cosφ. This convention prevents the same cosine sign being used on both halves of a diagram.</p><h3>Energy determines speed, not the radial force</h3>\\[\\begin{gathered}v^2=u^2+2g(y_0-y)\\end{gathered}\\]<p>This follows by equating one half mv² plus mgy at the two points. It applies while the same smooth fixed constraint holds. An impact or an external release can start a new stage; conservation of energy alone cannot determine the impulse in an inelastic collision.</p><h3>Resolve towards the centre</h3><p>For a tension T, or inward reaction N from an inside surface, weight has inward component mgy/a. Therefore</p>\\[\\begin{gathered}T+\\frac{mgy}{a}=\\frac{mv^2}{a}\\\\T=\\frac{mv^2}{a}-\\frac{mgy}{a}\\end{gathered}\\]<p>The same expression gives an inward signed reaction for a bead threaded on a wire. A negative value then means an outward reaction, which the wire can supply. An ordinary string and a one-sided inner surface cannot supply a negative value.</p><h3>A useful dimensionless energy constant</h3>\\[\\begin{gathered}K=\\frac{u^2}{ag}+\\frac{2y_0}{a}\\\\\\frac{v^2}{ag}=K-\\frac{2y}{a}\\\\\\frac{T}{mg}=K-\\frac{3y}{a}\\end{gathered}\\]<p>These are derived shortcuts, not new physical laws. They apply to one fixed radius and one energy stage. At the bottom, tension is (K+3)mg; at the top it is (K−3)mg. The greatest and least tensions differ by 6mg whenever a complete string circle is possible.</p><h3>Reaching the top and keeping a constraint are different tests</h3><p>For a string or inside one-sided surface, the limiting complete-circle condition is K≥3: the top speed squared is at least ag and the top tension is non-negative. From the bottom this becomes u²≥5ag. Equality allows zero tension at the top instant. A rigid light rod or threaded wire can sustain an outward radial force, so this string criterion must not be imposed on it. Check positive speed all the way round; a zero-speed unstable top state is not an ordinary completed revolution.</p><h3>Change of centre starts a new geometry</h3><p>If a string catches a smooth peg with no impulsive change of tangential speed, the new radius and centre must be used immediately afterwards. The speed is continuous, but the tension generally jumps because v²/r changes. Recompute the complete-circle condition using the new radius.</p>",
-      "method": "<ol><li>Fix an upward height origin and identify the direction of the radial component of weight.</li><li>Use energy to express speed at each requested point.</li><li>Apply the inward signed force equation with the actual radius.</li><li>For a complete orbit, check the whole arc, especially the top and bottom.</li><li>For rods or wires, interpret a negative signed reaction correctly; for pegs, reset the centre.</li></ol>",
+      "summary": "Obtain speed and force expressions at arbitrary angular positions; solve inverse equations and compare forces at different points.",
+      "objective": "Obtain speed and force expressions at arbitrary angular positions; solve inverse equations and compare forces at different points.",
+      "before": "<p>Recall conservation of mechanical energy on a smooth path and signed components of weight.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/06-vertical.svg\" width=\"203\" height=\"200\" alt=\"Angle measured from the downward vertical, with an inward constraint.\"><figcaption>Angle measured from the downward vertical, with an inward constraint.</figcaption></figure><p>Let \\(O\\) be the centre, \\(r\\) the radius and \\(\\theta\\) the angle from the downward vertical. A particle moving up the right side has coordinates \\((r\\sin\\theta,-r\\cos\\theta)\\) with origin at \\(O\\). Its height above the bottom is \\(r(1-\\cos\\theta)\\). If it starts with speed \\(u\\) at angle \\(\\theta_0\\), conservation of energy gives</p><p>\\[v^2=u^2+2gr(\\cos\\theta-\\cos\\theta_0).\\]</p><p>Let \\(Q\\) denote the signed radial force of the constraint, positive towards the centre. Weight has radial component \\(-mg\\cos\\theta\\). Thus</p><p>\\[Q-mg\\cos\\theta=\\frac{mv^2}{r},\\] \\[Q=m\\left(\\frac{u^2}{r}-2g\\cos\\theta_0+3g\\cos\\theta\\right).\\]</p><p>A taut string or inside smooth surface needs \\(Q\\geq0\\); a rigid rod or threaded bead can have either sign. A negative signed \\(Q\\) is outward; for a one-sided inward constraint it signals an invalid continuation. With varying speed, total acceleration need not be purely radial.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
       "mistakes": [
-        "Energy gives speed but does not by itself give tension.",
-        "The weight component changes sign between the upper and lower halves.",
-        "Positive speed does not guarantee a taut string.",
-        "A threaded wire can push outwards; a string cannot.",
-        "After a peg catches, the speed can stay continuous while tension jumps."
+        "Do not assume every radial force is tension or replace a signed force by its magnitude. Energy gives speed; the radial equation gives force.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
       ],
       "examples": [
         {
-          "title": "1 · The top has a smaller force as well as a smaller speed",
-          "question": "<p>A particle starts from the bottom of a vertical circle of radius a with speed \\(\\sqrt{8ag}\\), attached by a string. Find its top speed, greatest tension and least tension.</p>",
-          "solution": "\\[\\begin{gathered}K=8-2=6\\\\v_{\\rm top}^2=(6-2)ag=4ag\\\\T_{\\max}=9mg,\\qquad T_{\\min}=3mg\\end{gathered}\\]<p>The minimum tension is positive, so the string stays taut throughout. The difference in tensions is 6mg, not the difference in kinetic energies.</p>",
-          "verification": "MCIRC-E-V1"
+          "title": "Worked example 6A — inverse force ratio",
+          "question": "<p>A 0.5 kg particle on a string of length 1.2 m is projected from the lowest point. The tension at the bottom is five times the tension at the top. Find \\(u\\) and both tensions, assuming complete circles.</p>",
+          "solution": "<p>Write \\(k=\\frac{u^2}{gr}\\). At the bottom \\(T_b=mg(k+1)\\), at the top \\(T_t=mg(k-5)\\). Then \\(k+1=5(k-5)\\), so \\(k=6.5\\). Thus \\(u=\\sqrt{78}\\) m/s, \\(T_b=37.5\\) N, \\(T_t=7.5\\) N. Both positive, and \\(k>5\\), so the assumption is consistent. The difference is \\(6mg\\) for this specific bottom-to-top comparison, independent of \\(u\\).</p>",
+          "verification": "fm-circular-v1-l06-example-1"
         },
         {
-          "title": "2 · Opposite ends of an inclined diameter",
-          "question": "<p>At a lower point A, \\(y_A=-\\frac35a\\), a string-constrained particle has speed \\(\\sqrt{6ag}\\). B is diametrically opposite A. Find its speed squared at B and \\(T_A:T_B\\), and check a complete turn is possible.</p>",
-          "solution": "\\[\\begin{gathered}K=6-\\frac65=\\frac{24}5\\\\v_B^2=\\left(\\frac{24}5-\\frac65\\right)ag=\\frac{18}5ag\\\\T_A=\\frac{33}5mg,\\qquad T_B=3mg\\\\T_A:T_B=11:5\\\\T_{\\rm top}=\\frac95mg\\gt0\\end{gathered}\\]<p>The speed difference uses the full height rise 6a/5. The radial weight components have opposite signs at the two endpoints.</p>",
-          "verification": "MCIRC-E-V2"
+          "title": "Worked example 6B — arbitrary starting point",
+          "question": "<p>A particle on the inside of a smooth fixed circular track of radius 2 m passes the point \\(\\theta_0=60^\\circ\\) travelling upwards at 8 m/s. Find its speed and normal force per unit mass at \\(120^\\circ\\).</p>",
+          "solution": "<p>\\[v^2=64+40(-\\frac{1}{2}-\\frac{1}{2})=24,\\] \\[\\frac{R}{m}=\\frac{24}{2}+10(-\\frac{1}{2})=7\\ \\mathrm{m\\,s^{-2}}.\\]</p><p>The speed is \\(2\\sqrt{6}\\) m/s; since the reaction decreases monotonically along this arc and is still positive, the point is reached in contact.</p>",
+          "verification": "fm-circular-v1-l06-example-2"
         },
         {
-          "title": "3 · A complete interval under a force cap",
-          "question": "<p>At height \\(\\frac a2\\) above the centre, a particle has speed u. It must complete a string-constrained circle, allowing the limiting zero top tension, while the tension must never exceed \\(9mg\\). Find the complete interval for \\(\\frac{u^2}{ag}\\).</p>",
-          "solution": "\\[\\begin{gathered}K=\\frac{u^2}{ag}+1\\\\K\\ge3,\\qquad K+3\\le9\\\\2\\le\\frac{u^2}{ag}\\le5\\end{gathered}\\]<p>Both boundaries are included. The lower one tests the top; the upper one tests the bottom. Checking only the starting tension would miss the largest force.</p>",
-          "verification": "MCIRC-E-V3"
-        },
-        {
-          "title": "4 · A threaded wire can reverse its reaction",
-          "question": "<p>A bead is threaded on a smooth vertical circular wire. Its bottom speed squared is \\(\\frac92ag\\). Find the speed squared and signed inward reaction at \\(y=\\frac9{10}a\\). Can it complete the circle?</p>",
-          "solution": "\\[\\begin{gathered}K=\\frac92-2=\\frac52\\\\v^2=\\left(\\frac52-\\frac95\\right)ag=\\frac7{10}ag\\\\R_{\\rm inward}=\\left(\\frac52-\\frac{27}{10}\\right)mg=-\\frac15mg\\\\v_{\\rm top}^2=\\frac12ag\\gt0\\end{gathered}\\]<p>The reaction is outward with magnitude mg/5. A threaded wire can supply it, and the speed stays positive. A one-sided inner surface or a string would lose its constraint before reaching this point.</p>",
-          "verification": "MCIRC-E-V4"
+          "title": "Worked example 6C — outward signed wire force",
+          "question": "<p>A \\(0.4\\) kg bead is threaded on a smooth vertical circular wire of radius \\(1\\) m. It passes the bottom with speed \\(\\sqrt{44}\\) m/s. Find its speed and signed inward wire force at the top.</p>",
+          "solution": "<p>Energy gives \\(v^2=44-4gr=4\\), so top speed is \\(2\\) m/s.</p><p>\\(Q+mg=\\frac{mv^2}{r}\\) at the top, hence \\(Q=(\\frac{2}{5})(4-10)=-\\frac{12}{5}\\) N. The wire force is outward.</p><p>The bilateral wire can carry this signed force and \\(44>4gr\\) permits a full revolution. An inward-only string could not follow the same whole path.</p>",
+          "verification": "fm-circular-v1-l06-example-3"
         }
       ]
     },
@@ -5447,6 +5439,1109 @@
         }
       ],
       "verification": "cm9231-written-017"
+    },
+    {
+      "id": "cm9231-mc-041",
+      "family_uid": "fm-circular-l6-mc-vertical-energy-radial",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "short",
+      "prompt_html": "<p>In a vertical circle, why does the speed usually vary?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Gravity changes kinetic energy</p>",
+      "solution_html": "<p>Gravity does work along the tangent; ideal radial constraints do no work.</p><p>Gravity changes kinetic energy</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "A centripetal force supplies work",
+            "1": "The mass changes",
+            "2": "The radius must change",
+            "3": "Gravity changes kinetic energy"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Gravity changes kinetic energy</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-041"
+    },
+    {
+      "id": "cm9231-mc-042",
+      "family_uid": "fm-circular-l6-mc-vertical-energy-radial",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg is attached to a light string of length \\(\\frac{7}{2}\\) m and projected horizontally from the bottom with speed \\(5 \\sqrt{14}\\) m/s. At P the angle theta from the downward vertical satisfies \\(\\cos\\theta=\\frac{1}{2}\\). Find the tension at P. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve towards the centre after finding speed.</p>",
+      "answer_html": "<p>285 N</p>",
+      "solution_html": "<p>\\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\); \\(T=285\\) N. Since \\(\\frac{u^2}{gr}=10>5\\), the path is feasible.</p><p>285 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "142 N",
+            "1": "285 N",
+            "2": "8.12e+04 N",
+            "3": "570 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 285 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-042"
+    },
+    {
+      "id": "cm9231-short-061",
+      "family_uid": "fm-circular-l6-short-vertical-energy-radial",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg is attached to a light string of length \\(2\\) m and projected horizontally from the bottom with speed \\(2 \\sqrt{35}\\) m/s. At P the angle theta from the downward vertical satisfies \\(\\cos\\theta=- \\frac{1}{2}\\). Find the height of P above the bottom.</p>",
+      "hint_html": "<p>Use the vertical projection of the radius.</p>",
+      "answer_html": "<p>\\(3\\) m</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\theta)=3\\) m.</p><p>\\(3\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(3\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-061"
+    },
+    {
+      "id": "cm9231-short-062",
+      "family_uid": "fm-circular-l6-short-vertical-energy-radial",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg is attached to a light string of length \\(\\frac{5}{2}\\) m and projected horizontally from the bottom with speed \\(10 \\sqrt{2}\\) m/s. At P the angle theta from the downward vertical satisfies \\(\\cos\\theta=\\frac{1}{2}\\). Find the speed at P.</p>",
+      "hint_html": "<p>Apply conservation of energy.</p>",
+      "answer_html": "<p>\\(5 \\sqrt{7}\\) m/s</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\theta)=\\frac{5}{4}\\) m.</p><p>\\(v^2=u^2-2gr(1-\\cos\\theta)=175\\).</p><p>\\(5 \\sqrt{7}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(7)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(7)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5 \\sqrt{7}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-062"
+    },
+    {
+      "id": "cm9231-short-063",
+      "family_uid": "fm-circular-l6-short-vertical-energy-radial",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg is attached to a light string of length \\(3\\) m and projected horizontally from the bottom with speed \\(3 \\sqrt{30}\\) m/s. At P the angle theta from the downward vertical satisfies \\(\\cos\\theta=- \\frac{1}{2}\\). Find the tension at P.</p>",
+      "hint_html": "<p>Resolve towards the centre after finding speed.</p>",
+      "answer_html": "<p>\\(\\frac{275}{2}\\) N</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\theta)=\\frac{9}{2}\\) m.</p><p>\\(v^2=u^2-2gr(1-\\cos\\theta)=180\\).</p><p>\\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\); \\(T=\\frac{275}{2}\\) N. Since \\(\\frac{u^2}{gr}=9>5\\), the path is feasible.</p><p>\\(\\frac{275}{2}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "275/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "275/2",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{275}{2}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-063"
+    },
+    {
+      "id": "cm9231-written-018",
+      "family_uid": "cm9231-written-018",
+      "lesson": "vertical",
+      "title": "Vertical energy radial",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg is attached to a light string of length \\(\\frac{3}{2}\\) m and projected horizontally from the bottom with speed \\(3 \\sqrt{10}\\) m/s. At P the angle theta from the downward vertical satisfies \\(\\cos\\theta=\\frac{1}{2}\\).</p><ol class=\"exam-parts\"><li><p>Find the height of P above the bottom.</p> <span>[2]</span></li><li><p>Find the speed at P.</p> <span>[2]</span></li><li><p>Find the tension at P.</p> <span>[3]</span></li><li><p>Derive the general tension formula for a bottom launch with speed u and radius r.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-018.svg\" width=\"440\" height=\"240\" alt=\"vertical energy radial schematic; refer to the written data for dimensions.\"><figcaption>vertical energy radial schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use the vertical projection of the radius. (b) Apply conservation of energy. (c) Resolve towards the centre after finding speed. (d) Use energy followed by inward Newton equation.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3}{4}\\) m</p><p><strong>(b)</strong></p><p>\\(5 \\sqrt{3}\\) m/s</p><p><strong>(c)</strong></p><p>\\(55\\) N</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(h=r(1-\\cos\\theta)=\\frac{3}{4}\\) m.</p><p>\\(\\frac{3}{4}\\) m</p><h3>Part (b)</h3><p>\\(v^2=u^2-2gr(1-\\cos\\theta)=75\\).</p><p>\\(5 \\sqrt{3}\\) m/s</p><h3>Part (c)</h3><p>\\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\); \\(T=55\\) N. Since \\(\\frac{u^2}{gr}=6>5\\), the path is feasible.</p><p>\\(55\\) N</p><h3>Part (d)</h3><p>\\(v^2=u^2-2gr(1-\\cos\\theta)\\); \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\). Substitution gives \\(T=m(\\frac{u^2}{r}-2g+3g\\cos\\theta)\\).</p><p>Manual proof / justification</p>",
+      "marks": 10,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the vertical projection of the radius.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{4}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply conservation of energy.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5 \\sqrt{3}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve towards the centre after finding speed.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(55\\) N with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy followed by inward Newton equation.</p>"
+            },
+            {
+              "code": "A2",
+              "marks": 2,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-018"
+    },
+    {
+      "id": "cm9231-mc-043",
+      "family_uid": "fm-circular-l6-mc-inverse-tension-ratio",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "short",
+      "prompt_html": "<p>A particle on a taut string completes energy-conserving vertical circles. Where is its tension greatest?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>At the bottom</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\) is greatest at the bottom.</p><p>At the bottom</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "At the horizontal radius",
+            "1": "At every point equally",
+            "2": "At the top",
+            "3": "At the bottom"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: At the bottom</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-043"
+    },
+    {
+      "id": "cm9231-mc-044",
+      "family_uid": "fm-circular-l6-mc-inverse-tension-ratio",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A 5 kg particle on a light taut string of length \\(3\\) m completes vertical circles after projection from the lowest point. The tension at the bottom is 6 times the tension at the top. Find the greatest tension. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use the radial equation at the bottom.</p>",
+      "answer_html": "<p>360 N</p>",
+      "solution_html": "<p>\\(T_{max}=mg(k+1)=360\\) N.</p><p>360 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "1.3e+05 N",
+            "1": "720 N",
+            "2": "360 N",
+            "3": "180 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 360 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-044"
+    },
+    {
+      "id": "cm9231-short-064",
+      "family_uid": "fm-circular-l6-short-inverse-tension-ratio",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "short",
+      "prompt_html": "<p>A 2 kg particle on a light taut string of length \\(\\frac{3}{2}\\) m completes vertical circles after projection from the lowest point. The tension at the bottom is 3 times the tension at the top. Find the least tension.</p>",
+      "hint_html": "<p>Use the radial equation at the top.</p>",
+      "answer_html": "<p>\\(60\\) N</p>",
+      "solution_html": "<p>Let \\(k=\\frac{u^2}{gr}\\). Then \\(T_b=mg(k+1)\\) and \\(T_t=mg(k-5)\\). So \\(k+1=3(k-5)\\), giving \\(k=8\\) and \\(u=2 \\sqrt{30}\\).</p><p>\\(T_{min}=mg(k-5)=60\\) N.</p><p>\\(60\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "60",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "60",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(60\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-064"
+    },
+    {
+      "id": "cm9231-short-065",
+      "family_uid": "fm-circular-l6-short-inverse-tension-ratio",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A 3 kg particle on a light taut string of length \\(2\\) m completes vertical circles after projection from the lowest point. The tension at the bottom is 4 times the tension at the top. Find the greatest tension.</p>",
+      "hint_html": "<p>Use the radial equation at the bottom.</p>",
+      "answer_html": "<p>\\(240\\) N</p>",
+      "solution_html": "<p>Let \\(k=\\frac{u^2}{gr}\\). Then \\(T_b=mg(k+1)\\) and \\(T_t=mg(k-5)\\). So \\(k+1=4(k-5)\\), giving \\(k=7\\) and \\(u=2 \\sqrt{35}\\).</p><p>\\(T_{min}=mg(k-5)=60\\) N.</p><p>\\(T_{max}=mg(k+1)=240\\) N.</p><p>\\(240\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "240",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "240",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(240\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-065"
+    },
+    {
+      "id": "cm9231-short-066",
+      "family_uid": "fm-circular-l6-short-inverse-tension-ratio",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A 4 kg particle on a light taut string of length \\(\\frac{5}{2}\\) m completes vertical circles after projection from the lowest point. The tension at the bottom is 5 times the tension at the top. Find the initial speed.</p>",
+      "hint_html": "<p>Use energy and radial equations at bottom and top.</p>",
+      "answer_html": "<p>\\(\\frac{5 \\sqrt{26}}{2}\\) m/s</p>",
+      "solution_html": "<p>Let \\(k=\\frac{u^2}{gr}\\). Then \\(T_b=mg(k+1)\\) and \\(T_t=mg(k-5)\\). So \\(k+1=5(k-5)\\), giving \\(k=\\frac{13}{2}\\) and \\(u=\\frac{5 \\sqrt{26}}{2}\\).</p><p>\\(\\frac{5 \\sqrt{26}}{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(26)/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(26)/2",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 \\sqrt{26}}{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-066"
+    },
+    {
+      "id": "cm9231-written-019",
+      "family_uid": "cm9231-written-019",
+      "lesson": "vertical",
+      "title": "Inverse tension ratio",
+      "collection": "exam",
+      "prompt_html": "<p>A 1 kg particle on a light taut string of length \\(1\\) m completes vertical circles after projection from the lowest point. The tension at the bottom is 2 times the tension at the top.</p><ol class=\"exam-parts\"><li><p>Find the initial speed.</p> <span>[3]</span></li><li><p>Find the least tension.</p> <span>[2]</span></li><li><p>Find the greatest tension.</p> <span>[2]</span></li><li><p>Show that the difference between greatest and least tensions for any full circle of this kind is \\(6mg\\).</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-019.svg\" width=\"440\" height=\"240\" alt=\"inverse tension ratio schematic; refer to the written data for dimensions.\"><figcaption>inverse tension ratio schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy and radial equations at bottom and top. (b) Use the radial equation at the top. (c) Use the radial equation at the bottom. (d) Use the general force expression at the extrema.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\sqrt{110}\\) m/s</p><p><strong>(b)</strong></p><p>\\(60\\) N</p><p><strong>(c)</strong></p><p>\\(120\\) N</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>Let \\(k=\\frac{u^2}{gr}\\). Then \\(T_b=mg(k+1)\\) and \\(T_t=mg(k-5)\\). So \\(k+1=2(k-5)\\), giving \\(k=11\\) and \\(u=\\sqrt{110}\\).</p><p>\\(\\sqrt{110}\\) m/s</p><h3>Part (b)</h3><p>\\(T_{min}=mg(k-5)=60\\) N.</p><p>\\(60\\) N</p><h3>Part (c)</h3><p>\\(T_{max}=mg(k+1)=120\\) N.</p><p>\\(120\\) N</p><h3>Part (d)</h3><p>\\(T_b=\\frac{mu^2}{r}+mg\\). At the top \\(v_t^2=u^2-4gr\\) and \\(T_t=\\frac{mv_t^2}{r}-mg=\\frac{mu^2}{r}-5mg\\). Subtract to obtain \\(6mg\\). The cosine expression is monotonic over the accessible ascending half.</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy and radial equations at bottom and top.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{110}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the radial equation at the top.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(60\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the radial equation at the bottom.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(120\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the general force expression at the extrema.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-019"
+    },
+    {
+      "id": "cm9231-mc-045",
+      "family_uid": "fm-circular-l6-mc-arbitrary-starting-point",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "short",
+      "prompt_html": "<p>A vertical-circle energy equation starts at a general angle theta0. Which height change from theta0 to theta is correct when measured from downward vertical?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(r(\\cos\\theta_0-\\cos\\theta)\\)</p>",
+      "solution_html": "<p>Height relative to O is \\(-r\\cos\\theta\\).</p><p>\\(r(\\cos\\theta_0-\\cos\\theta)\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(r(1+\\cos\\theta)\\)",
+            "1": "\\(r(\\cos\\theta-\\cos\\theta_0)\\)",
+            "2": "\\(r\\sin\\theta\\)",
+            "3": "\\(r(\\cos\\theta_0-\\cos\\theta)\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(r(\\cos\\theta_0-\\cos\\theta)\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-045"
+    },
+    {
+      "id": "cm9231-mc-046",
+      "family_uid": "fm-circular-l6-mc-arbitrary-starting-point",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg travels up the inside of a smooth vertical circular track of radius \\(4\\) m. At angle theta0 from the downward vertical with \\(\\cos\\theta_0=\\frac{3}{5}\\), its speed is \\(4 \\sqrt{10}\\) m/s. It then reaches P where \\(\\cos\\theta=-\\frac{1}{5}\\). Find the reaction at P. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve inward with the signed weight component.</p>",
+      "answer_html": "<p>110 N</p>",
+      "solution_html": "<p>\\(R=m(\\frac{v^2}{r}+g\\cos\\theta)=110\\) N. Reaction decreases over this arc and stays positive.</p><p>110 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "110 N",
+            "1": "55 N",
+            "2": "220 N",
+            "3": "1.21e+04 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 110 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-046"
+    },
+    {
+      "id": "cm9231-short-067",
+      "family_uid": "fm-circular-l6-short-arbitrary-starting-point",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg travels up the inside of a smooth vertical circular track of radius \\(\\frac{5}{2}\\) m. At angle theta0 from the downward vertical with \\(\\cos\\theta_0=\\frac{3}{5}\\), its speed is \\(10\\) m/s. It then reaches P where \\(\\cos\\theta=-\\frac{1}{5}\\). Find the reaction at P.</p>",
+      "hint_html": "<p>Resolve inward with the signed weight component.</p>",
+      "answer_html": "<p>\\(44\\) N</p>",
+      "solution_html": "<p>\\(\\Delta h=r(\\cos\\theta_0-\\cos\\theta)=2\\).</p><p>\\(v^2=u^2-2g\\Delta h=60\\).</p><p>\\(R=m(\\frac{v^2}{r}+g\\cos\\theta)=44\\) N. Reaction decreases over this arc and stays positive.</p><p>\\(44\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "44",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "44",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(44\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-067"
+    },
+    {
+      "id": "cm9231-short-068",
+      "family_uid": "fm-circular-l6-short-arbitrary-starting-point",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg travels up the inside of a smooth vertical circular track of radius \\(3\\) m. At angle theta0 from the downward vertical with \\(\\cos\\theta_0=\\frac{3}{5}\\), its speed is \\(2 \\sqrt{30}\\) m/s. It then reaches P where \\(\\cos\\theta=-\\frac{1}{5}\\). Find the vertical rise between the two points.</p>",
+      "hint_html": "<p>Subtract vertical coordinates relative to the centre.</p>",
+      "answer_html": "<p>\\(\\frac{12}{5}\\) m</p>",
+      "solution_html": "<p>\\(\\Delta h=r(\\cos\\theta_0-\\cos\\theta)=\\frac{12}{5}\\).</p><p>\\(\\frac{12}{5}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "12/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "12/5",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{12}{5}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-068"
+    },
+    {
+      "id": "cm9231-short-069",
+      "family_uid": "fm-circular-l6-short-arbitrary-starting-point",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg travels up the inside of a smooth vertical circular track of radius \\(\\frac{7}{2}\\) m. At angle theta0 from the downward vertical with \\(\\cos\\theta_0=\\frac{3}{5}\\), its speed is \\(2 \\sqrt{35}\\) m/s. It then reaches P where \\(\\cos\\theta=-\\frac{1}{5}\\). Find the speed at P.</p>",
+      "hint_html": "<p>Use conservation of energy from the specified starting point.</p>",
+      "answer_html": "<p>\\(2 \\sqrt{21}\\) m/s</p>",
+      "solution_html": "<p>\\(\\Delta h=r(\\cos\\theta_0-\\cos\\theta)=\\frac{14}{5}\\).</p><p>\\(v^2=u^2-2g\\Delta h=84\\).</p><p>\\(2 \\sqrt{21}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(21)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(21)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{21}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-069"
+    },
+    {
+      "id": "cm9231-written-020",
+      "family_uid": "cm9231-written-020",
+      "lesson": "vertical",
+      "title": "Arbitrary starting point",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg travels up the inside of a smooth vertical circular track of radius \\(2\\) m. At angle theta0 from the downward vertical with \\(\\cos\\theta_0=\\frac{3}{5}\\), its speed is \\(4 \\sqrt{5}\\) m/s. It then reaches P where \\(\\cos\\theta=-\\frac{1}{5}\\).</p><ol class=\"exam-parts\"><li><p>Find the vertical rise between the two points.</p> <span>[2]</span></li><li><p>Find the speed at P.</p> <span>[2]</span></li><li><p>Find the reaction at P.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-020.svg\" width=\"440\" height=\"240\" alt=\"arbitrary starting point schematic; refer to the written data for dimensions.\"><figcaption>arbitrary starting point schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Subtract vertical coordinates relative to the centre. (b) Use conservation of energy from the specified starting point. (c) Resolve inward with the signed weight component.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{8}{5}\\) m</p><p><strong>(b)</strong></p><p>\\(4 \\sqrt{3}\\) m/s</p><p><strong>(c)</strong></p><p>\\(22\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\Delta h=r(\\cos\\theta_0-\\cos\\theta)=\\frac{8}{5}\\).</p><p>\\(\\frac{8}{5}\\) m</p><h3>Part (b)</h3><p>\\(v^2=u^2-2g\\Delta h=48\\).</p><p>\\(4 \\sqrt{3}\\) m/s</p><h3>Part (c)</h3><p>\\(R=m(\\frac{v^2}{r}+g\\cos\\theta)=22\\) N. Reaction decreases over this arc and stays positive.</p><p>\\(22\\) N</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract vertical coordinates relative to the centre.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{8}{5}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use conservation of energy from the specified starting point.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(4 \\sqrt{3}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve inward with the signed weight component.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(22\\) N with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-020"
+    },
+    {
+      "id": "cm9231-mc-047",
+      "family_uid": "fm-circular-l6-mc-inverse-measured-reaction",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "short",
+      "prompt_html": "<p>At the top of a vertical circle on a string, which equation is correct?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(T+mg=\\frac{mv^2}{r}\\)</p>",
+      "solution_html": "<p>Both tension and weight are inward at the top.</p><p>\\(T+mg=\\frac{mv^2}{r}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(T-mg=\\frac{mv^2}{r}\\)",
+            "1": "\\(mg-T=\\frac{mv^2}{r}\\)",
+            "2": "\\(T=mg\\)",
+            "3": "\\(T+mg=\\frac{mv^2}{r}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(T+mg=\\frac{mv^2}{r}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-047"
+    },
+    {
+      "id": "cm9231-mc-048",
+      "family_uid": "fm-circular-l6-mc-inverse-measured-reaction",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg on the inside of a smooth vertical circular track of radius \\(\\frac{7}{2}\\) m starts at the bottom. Its measured normal reaction at angle theta, where \\(\\cos\\theta=-\\frac{3}{5}\\), is \\(141\\) N. Find the greatest reaction over a full revolution. Choose the best rounded value.</p>",
+      "hint_html": "<p>Show that \\(R\\) increases with \\(\\cos\\theta\\).</p>",
+      "answer_html": "<p>285 N</p>",
+      "solution_html": "<p>\\(\\frac{R}{mg}=k-2+3\\cos\\theta\\). Since \\(k=\\frac{17}{2}>5\\), the whole circle is accessible; the maximum is at the bottom, \\(mg(k+1)=285\\) N.</p><p>285 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "285 N",
+            "1": "142 N",
+            "2": "8.12e+04 N",
+            "3": "570 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 285 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-048"
+    },
+    {
+      "id": "cm9231-short-070",
+      "family_uid": "fm-circular-l6-short-inverse-measured-reaction",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg on the inside of a smooth vertical circular track of radius \\(2\\) m starts at the bottom. Its measured normal reaction at angle theta, where \\(\\cos\\theta=-\\frac{3}{5}\\), is \\(48\\) N. Find the speed at that position.</p>",
+      "hint_html": "<p>Rearrange the radial equation.</p>",
+      "answer_html": "<p>\\(2 \\sqrt{19}\\) m/s</p>",
+      "solution_html": "<p>\\(\\frac{mv^2}{r}=R-mg\\cos\\theta\\). Thus \\(v^2=76\\).</p><p>\\(2 \\sqrt{19}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(19)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(19)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{19}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-070"
+    },
+    {
+      "id": "cm9231-short-071",
+      "family_uid": "fm-circular-l6-short-inverse-measured-reaction",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg on the inside of a smooth vertical circular track of radius \\(\\frac{5}{2}\\) m starts at the bottom. Its measured normal reaction at angle theta, where \\(\\cos\\theta=-\\frac{3}{5}\\), is \\(74\\) N. Find the speed at the bottom.</p>",
+      "hint_html": "<p>Use energy between that position and the bottom.</p>",
+      "answer_html": "<p>\\(\\frac{5 \\sqrt{30}}{2}\\) m/s</p>",
+      "solution_html": "<p>\\(\\frac{mv^2}{r}=R-mg\\cos\\theta\\). Thus \\(v^2=\\frac{215}{2}\\).</p><p>\\(u^2=v^2+2gr(1-\\cos\\theta)=\\frac{375}{2}\\).</p><p>\\(\\frac{5 \\sqrt{30}}{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(30)/2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(30)/2",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 \\sqrt{30}}{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-071"
+    },
+    {
+      "id": "cm9231-short-072",
+      "family_uid": "fm-circular-l6-short-inverse-measured-reaction",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg on the inside of a smooth vertical circular track of radius \\(3\\) m starts at the bottom. Its measured normal reaction at angle theta, where \\(\\cos\\theta=-\\frac{3}{5}\\), is \\(105\\) N. Find the greatest reaction over a full revolution.</p>",
+      "hint_html": "<p>Show that \\(R\\) increases with \\(\\cos\\theta\\).</p>",
+      "answer_html": "<p>\\(225\\) N</p>",
+      "solution_html": "<p>\\(\\frac{mv^2}{r}=R-mg\\cos\\theta\\). Thus \\(v^2=144\\).</p><p>\\(u^2=v^2+2gr(1-\\cos\\theta)=240\\).</p><p>\\(\\frac{R}{mg}=k-2+3\\cos\\theta\\). Since \\(k=8>5\\), the whole circle is accessible; the maximum is at the bottom, \\(mg(k+1)=225\\) N.</p><p>\\(225\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "225",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "225",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(225\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-072"
+    },
+    {
+      "id": "cm9231-written-021",
+      "family_uid": "cm9231-written-021",
+      "lesson": "vertical",
+      "title": "Inverse measured reaction",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg on the inside of a smooth vertical circular track of radius \\(\\frac{3}{2}\\) m starts at the bottom. Its measured normal reaction at angle theta, where \\(\\cos\\theta=-\\frac{3}{5}\\), is \\(27\\) N.</p><ol class=\"exam-parts\"><li><p>Find the speed at that position.</p> <span>[2]</span></li><li><p>Find the speed at the bottom.</p> <span>[3]</span></li><li><p>Find the greatest reaction over a full revolution.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-021.svg\" width=\"440\" height=\"240\" alt=\"inverse measured reaction schematic; refer to the written data for dimensions.\"><figcaption>inverse measured reaction schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Rearrange the radial equation. (b) Use energy between that position and the bottom. (c) Show that \\(R\\) increases with \\(\\cos\\theta\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3 \\sqrt{22}}{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{\\sqrt{390}}{2}\\) m/s</p><p><strong>(c)</strong></p><p>\\(75\\) N</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{mv^2}{r}=R-mg\\cos\\theta\\). Thus \\(v^2=\\frac{99}{2}\\).</p><p>\\(\\frac{3 \\sqrt{22}}{2}\\) m/s</p><h3>Part (b)</h3><p>\\(u^2=v^2+2gr(1-\\cos\\theta)=\\frac{195}{2}\\).</p><p>\\(\\frac{\\sqrt{390}}{2}\\) m/s</p><h3>Part (c)</h3><p>\\(\\frac{R}{mg}=k-2+3\\cos\\theta\\). Since \\(k=\\frac{13}{2}>5\\), the whole circle is accessible; the maximum is at the bottom, \\(mg(k+1)=75\\) N.</p><p>\\(75\\) N</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Rearrange the radial equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3 \\sqrt{22}}{2}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy between that position and the bottom.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{390}}{2}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Show that \\(R\\) increases with \\(\\cos\\theta\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(75\\) N with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-021"
     }
   ]
 }

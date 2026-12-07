@@ -796,27 +796,33 @@
     ]
   },
   "fm_circular_vertical": {
-    "updatedOn": "2026-11-21",
-    "description": "Use energy to find speeds and the signed radial equation to check string, rod and contact force models.",
+    "updatedOn": "2026-12-08",
+    "description": "Vertical circles: energy and signed radial forces for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
     "sections": [
       {
-        "id": "use-height-from-bottom",
-        "title": "How does height change the speed?",
-        "label": "Conserve mechanical energy",
-        "intro": "<p>With no dissipation, normal or tension forces do no work while the particle moves tangent to a fixed circle.</p>",
-        "minutes": 5,
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [
+          "use-height-from-bottom",
+          "sign-the-radial-weight",
+          "identify-rod-compression",
+          "find-minimum-complete-circle",
+          "verify-the-full-circle-model"
+        ],
+        "intro": "<p>Obtain speed and force expressions at arbitrary angular positions; solve inverse equations and compare forces at different points.</p>",
         "blocks": [
           {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall conservation of mechanical energy on a smooth path and signed components of weight.</p>"
+          },
+          {
             "kind": "key",
-            "html": "<p>Using angle \\(\\theta\\) from downward vertical, the rise is \\(r(1-\\cos\\theta)\\).</p>",
-            "figure": {
-              "src": "/assets/study/9231/mechanics/circular/height-from-bottom.svg",
-              "alt": "The vertical circle marks the bottom, centre and a higher point P. A vertical guide shows the height rise.",
-              "caption": "<p>With \\(\\theta\\) measured from the downward vertical, the rise from the bottom is \\(r(1-\\cos\\theta)\\).</p>",
-              "width": 480,
-              "height": 260
-            }
+            "html": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/06-vertical.svg\" width=\"203\" height=\"200\" alt=\"Angle measured from the downward vertical, with an inward constraint.\"><figcaption>Angle measured from the downward vertical, with an inward constraint.</figcaption></figure><p>Let \\(O\\) be the centre, \\(r\\) the radius and \\(\\theta\\) the angle from the downward vertical. A particle moving up the right side has coordinates \\((r\\sin\\theta,-r\\cos\\theta)\\) with origin at \\(O\\). Its height above the bottom is \\(r(1-\\cos\\theta)\\). If it starts with speed \\(u\\) at angle \\(\\theta_0\\), conservation of energy gives</p><p>\\[v^2=u^2+2gr(\\cos\\theta-\\cos\\theta_0).\\]</p><p>Let \\(Q\\) denote the signed radial force of the constraint, positive towards the centre. Weight has radial component \\(-mg\\cos\\theta\\). Thus</p><p>\\[Q-mg\\cos\\theta=\\frac{mv^2}{r},\\] \\[Q=m\\left(\\frac{u^2}{r}-2g\\cos\\theta_0+3g\\cos\\theta\\right).\\]</p><p>A taut string or inside smooth surface needs \\(Q\\geq0\\); a rigid rod or threaded bead can have either sign. A negative signed \\(Q\\) is outward; for a one-sided inward constraint it signals an invalid continuation. With varying speed, total acceleration need not be purely radial.</p>"
           },
           {
             "kind": "example",
@@ -824,390 +830,284 @@
           },
           {
             "kind": "check",
-            "id": "vertical-use-height-from-bottom-check",
-            "title": "Combine height change with radial mechanics",
-            "prompt": "<p>A particle on a smooth circular track of radius \\(2\\) metres starts at the bottom with speed \\(\\sqrt{130}\\,\\mathrm{m\\,s^{-1}}\\). At a later point the angle from the downward vertical has cosine \\(\\frac{3}{5}\\). Find the vertical rise and exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l06-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A mass \\(m\\) on a string of length \\(a\\) starts at the bottom with \\(u^2=7ga\\). Find \\(v^2\\) and \\(T\\) at \\(120^\\circ\\).</p>",
             "fields": [
               {
-                "key": "rise",
-                "label": "Vertical rise",
-                "type": "number",
-                "expected": "4/5"
+                "key": "v2",
+                "label": "Speed squared",
+                "type": "polynomial",
+                "expected": "4*g*a",
+                "mechanics": {
+                  "kind": "formula",
+                  "expected": "4*g*a",
+                  "variables": [
+                    "g",
+                    "a"
+                  ],
+                  "positive": [
+                    "g",
+                    "a"
+                  ],
+                  "unit": "m^2/s^2"
+                }
               },
               {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "sqrt(114)"
+                "key": "T",
+                "label": "Tension",
+                "type": "polynomial",
+                "expected": "7*m*g/2",
+                "mechanics": {
+                  "kind": "formula",
+                  "expected": "7*m*g/2",
+                  "variables": [
+                    "m",
+                    "g"
+                  ],
+                  "positive": [
+                    "m",
+                    "g"
+                  ],
+                  "unit": "N"
+                }
               }
             ],
-            "hint": "<p>Use the same angle convention in the height rise and the signed radial weight component.</p>",
-            "solution": "<p>The rise is \\(r(1-\\cos\\theta)\\), here \\(\\frac{4}{5}\\) metres.</p><p>Only gravity does work, so \\(v^2=114\\). The exact speed is \\(\\sqrt{114}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>The vertical height is not the arc length.</p>"
+            "hint": "<p>Use energy to find \\(v^2\\) first, then substitute into the signed radial equation at \\(120^\\circ\\).</p>",
+            "solution": "<p>At \\(\\theta=120^\\circ\\), \\(\\cos\\theta=-\\frac{1}{2}\\). Energy from the bottom gives \\(v^2=7ga+2ga(-\\frac{1}{2}-1)=4ga\\). Radially \\(T=m(\\frac{v^2}{a}+g\\cos\\theta)=m(4g-\\frac{g}{2})=\\frac{7mg}{2}\\). Both speed squared and tension are positive at this accessible point.</p>"
           }
         ]
       },
       {
-        "id": "sign-the-radial-weight",
-        "title": "How does weight enter the radial equation?",
-        "label": "Resolve weight along the radius",
-        "intro": "<p>The inward component of weight changes sign as the mass rises past a horizontal radius.</p>",
-        "minutes": 5,
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
         "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>For a string, \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\) when \\(\\theta\\) is measured from the downward vertical.</p>"
-          },
           {
             "kind": "example",
             "index": 1
-          },
-          {
-            "kind": "check",
-            "id": "vertical-sign-the-radial-weight-check",
-            "title": "Combine height change with radial mechanics",
-            "prompt": "<p>A particle of mass \\(\\frac{3}{2}\\) kilograms on a taut string of length \\(2\\) metres starts a vertical circle at the bottom with speed \\(\\sqrt{130}\\,\\mathrm{m\\,s^{-1}}\\). Find its exact speed and tension where the radius from the centre has cosine \\(\\frac{3}{5}\\) with the downward vertical. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "speed",
-                "label": "Exact speed",
-                "type": "number",
-                "expected": "sqrt(114)"
-              },
-              {
-                "key": "tension",
-                "label": "Tension",
-                "type": "number",
-                "expected": "189/2"
-              }
-            ],
-            "hint": "<p>Use the same angle convention in the height rise and the signed radial weight component.</p>",
-            "solution": "<p>The height gain is \\(r(1-\\cos\\theta)\\). Conservation of energy gives \\(v^2=114\\).</p><p>The weight component towards the centre is \\(-mg\\cos\\theta\\). Hence \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\).</p><p>The speed is \\(\\sqrt{114}\\,\\mathrm{m\\,s^{-1}}\\) and tension is \\(\\frac{189}{2}\\,\\mathrm N\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Do not use a fixed sign for full weight at every point.</p>"
-          }
-        ]
-      },
-      {
-        "id": "identify-rod-compression",
-        "title": "Can the radial constraint reverse its force?",
-        "label": "Read the type of constraint",
-        "intro": "<p>A light rigid rod can pull or push. Its signed inward force can be negative, indicating outward thrust.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>A string cannot provide outward thrust. A one-sided normal force also has a specified direction.</p>"
           },
           {
             "kind": "example",
             "index": 2
           },
           {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l06-explorer",
+            "chapter": "circular",
+            "exploration": "vertical"
+          },
+          {
             "kind": "check",
-            "id": "vertical-identify-rod-compression-check",
-            "title": "Recognise compression in a rigid rod",
-            "prompt": "<p>A particle of mass \\(\\frac{5}{2}\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(\\frac{5}{2}\\) metres, at speed \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l06-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>At the top of a vertical circle on a taut string, does weight oppose tension?</p>",
             "fields": [
               {
-                "key": "magnitude",
-                "label": "Force magnitude",
-                "type": "number",
-                "expected": "50/3"
-              },
-              {
-                "key": "sense",
-                "label": "Sense of rod force",
+                "key": "top",
+                "label": "Top radial directions",
                 "type": "choice",
-                "expected": "out",
                 "options": {
-                  "in": "Towards the centre",
-                  "out": "Away from the centre"
-                }
+                  "A": "Yes: weight is outward.",
+                  "B": "Only tension contributes radially.",
+                  "C": "No: both weight and tension act towards the centre."
+                },
+                "expected": "C"
               }
             ],
-            "hint": "<p>A negative signed inward force represents an outward thrust from a rod. A string cannot provide that thrust.</p>",
-            "solution": "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p><p>The value is \\(- \\frac{50}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{50}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>The centre lies below the particle at the top. Both tension and weight point downwards, giving \\(T+mg=\\frac{mv^2}{r}\\). Equivalently \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\) with \\(\\theta=\\pi\\).</p>"
           },
           {
             "kind": "mistake",
-            "html": "<p>Do not replace a negative answer by its absolute value and keep the same force direction.</p>"
+            "html": "<p>Do not assume every radial force is tension or replace a signed force by its magnitude. Energy gives speed; the radial equation gives force.</p>"
           },
           {
-            "kind": "example",
-            "index": 3,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "vertical-identify-rod-compression-follow-up",
-            "title": "Recognise compression in a rigid rod",
-            "prompt": "<p>A particle of mass \\(\\frac{7}{2}\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(\\frac{7}{2}\\) metres, at speed \\(\\frac{\\sqrt{210}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "magnitude",
-                "label": "Force magnitude",
-                "type": "number",
-                "expected": "35/3"
-              },
-              {
-                "key": "sense",
-                "label": "Sense of rod force",
-                "type": "choice",
-                "expected": "out",
-                "options": {
-                  "in": "Towards the centre",
-                  "out": "Away from the centre"
-                }
-              }
-            ],
-            "hint": "<p>A negative signed inward force represents an outward thrust from a rod. A string cannot provide that thrust.</p>",
-            "solution": "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p><p>The value is \\(- \\frac{35}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{35}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
+            "kind": "tip",
+            "html": "<p>State the starting angle and height datum. Check the intervening arc before trusting a requested later point.</p>"
           }
         ]
       },
       {
-        "id": "find-minimum-complete-circle",
-        "title": "Why is the top the critical point for a string?",
-        "label": "Combine energy and force conditions",
-        "intro": "<p>In a complete lossless ascent from the bottom, speed and inward string tension are least at the top.</p>",
-        "minutes": 5,
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
         "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
         "blocks": [
           {
-            "kind": "key",
-            "html": "<p>At the top \\(T\\ge0\\) requires \\(v^2\\ge gr\\). Energy adds \\(4gr\\) to the required squared speed at the bottom.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 4
-          },
-          {
             "kind": "check",
-            "id": "vertical-find-minimum-complete-circle-check",
-            "title": "Check whether the circle is possible",
-            "prompt": "<p>A particle on a light string of length \\(\\frac{5}{3}\\) metres starts at the bottom of a vertical circle. Find the minimum initial speed that allows one complete taut revolution in the ideal energy model. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+            "id": "fm-circular-v1-l06-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A particle on a \\(1.5\\) m string has measured tensions \\(22\\) N at the bottom and \\(4\\) N at the top of a complete vertical circle. Find its mass and initial bottom speed. Which measured tension is the minimum?</p>",
             "fields": [
               {
-                "key": "speed",
-                "label": "Minimum bottom speed",
+                "key": "m",
+                "label": "Mass",
                 "type": "number",
-                "expected": "5*sqrt(30)/3"
-              }
-            ],
-            "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
-            "solution": "<p>At the top, a taut string needs \\(T\\ge0\\). In the limiting case \\(T=0\\), so \\(v_{\\rm top}^2=gr\\).</p><p>The height gain is twice the radius, so the energy equation gives bottom squared speed \\(\\frac{250}{3}\\). The minimum speed is \\(\\frac{5 \\sqrt{30}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>Non-zero predicted speed at the top does not by itself guarantee tension.</p>"
-          }
-        ]
-      },
-      {
-        "id": "verify-the-full-circle-model",
-        "title": "How do I decide if a given launch completes the circle?",
-        "label": "Test the top inequality",
-        "intro": "<p>Use energy for the hypothetical top speed, then test the contact or tension requirement before accepting it.</p>",
-        "minutes": 7,
-        "level": "core",
-        "blocks": [
-          {
-            "kind": "key",
-            "html": "<p>For a taut string from the bottom, compare \\(u^2\\) to \\(5gr\\).</p>"
-          },
-          {
-            "kind": "example",
-            "index": 5
-          },
-          {
-            "kind": "check",
-            "id": "vertical-verify-the-full-circle-model-check",
-            "title": "Check whether the circle is possible",
-            "prompt": "<p>A ball on a taut light string of length \\(\\frac{5}{3}\\) metres starts at the lowest point at speed \\(\\frac{5 \\sqrt{33}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "top",
-                "label": "Predicted squared speed at top",
-                "type": "number",
-                "expected": "25"
+                "expected": "3/10",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "3/10",
+                  "unit": "kg",
+                  "precision": "3sf"
+                }
               },
               {
-                "key": "circle",
-                "label": "Full circle",
-                "type": "choice",
-                "expected": "yes",
-                "options": {
-                  "yes": "Yes",
-                  "no": "No"
+                "key": "u",
+                "label": "Bottom speed",
+                "type": "number",
+                "expected": "sqrt(95)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(95)",
+                  "unit": "m/s",
+                  "precision": "3sf"
+                }
+              },
+              {
+                "key": "min",
+                "label": "Minimum tension",
+                "type": "number",
+                "expected": "4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4",
+                  "unit": "N",
+                  "precision": "3sf"
                 }
               }
             ],
-            "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
-            "solution": "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p><p>The top's energy-only prediction is \\(v_{\\rm top}^2=25\\). Contact at the top needs at least \\(\\frac{50}{3}\\).</p><p>The answer is yes. The top inequality holds.</p>"
-          },
-          {
-            "kind": "mistake",
-            "html": "<p>An energy-only calculation can describe a point not reached under the actual constraint.</p>"
-          },
-          {
-            "kind": "example",
-            "index": 6,
-            "tryFirst": true
-          },
-          {
-            "kind": "check",
-            "id": "vertical-verify-the-full-circle-model-follow-up",
-            "title": "Check whether the circle is possible",
-            "prompt": "<p>A ball on a taut light string of length \\(\\frac{7}{3}\\) metres starts at the lowest point at speed \\(\\frac{\\sqrt{1155}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-            "fields": [
-              {
-                "key": "top",
-                "label": "Predicted squared speed at top",
-                "type": "number",
-                "expected": "35"
-              },
-              {
-                "key": "circle",
-                "label": "Full circle",
-                "type": "choice",
-                "expected": "yes",
-                "options": {
-                  "yes": "Yes",
-                  "no": "No"
-                }
-              }
-            ],
-            "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
-            "solution": "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p><p>The top's energy-only prediction is \\(v_{\\rm top}^2=35\\). Contact at the top needs at least \\(\\frac{70}{3}\\).</p><p>The answer is yes. The top inequality holds.</p>"
+            "hint": "<p>First subtract top tension from bottom tension, then recover \\(m\\) before solving the bottom radial equation.</p>",
+            "solution": "<p>The difference is \\(6mg\\), so \\(18=60m\\) and \\(m=\\frac{3}{10}\\) kg. From \\(22=m(\\frac{u^2}{r}+g)\\), \\(u^2=95\\). Thus \\(u=\\sqrt{95}\\) m/s and \\(k=\\frac{u^2}{gr}=\\frac{19}{3}>5\\). Tension decreases with \\(\\cos\\theta\\) on ascent, so its minimum is the top value \\(4\\) N.</p>"
           }
         ]
       }
     ],
     "examples": [
       {
-        "title": "Combine height change with radial mechanics",
-        "question": "<p>A particle on a smooth circular track of radius \\(\\frac{3}{2}\\) metres starts at the bottom with speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). At a later point the angle from the downward vertical has cosine \\(- \\frac{4}{5}\\). Find the vertical rise and exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 6A — inverse force ratio",
+        "question": "<p>A 0.5 kg particle on a string of length 1.2 m is projected from the lowest point. The tension at the bottom is five times the tension at the top. Find \\(u\\) and both tensions, assuming complete circles.</p>",
         "solution": [
-          "<p>The rise is \\(r(1-\\cos\\theta)\\), here \\(\\frac{27}{10}\\) metres.</p>",
-          "<p>Only gravity does work, so \\(v^2=36\\). The exact speed is \\(6\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+          "<p>Write \\(k=\\frac{u^2}{gr}\\). At the bottom \\(T_b=mg(k+1)\\), at the top \\(T_t=mg(k-5)\\). Then \\(k+1=5(k-5)\\), so \\(k=6.5\\). Thus \\(u=\\sqrt{78}\\) m/s, \\(T_b=37.5\\) N, \\(T_t=7.5\\) N. Both positive, and \\(k>5\\), so the assumption is consistent. The difference is \\(6mg\\) for this specific bottom-to-top comparison, independent of \\(u\\).</p>"
         ]
       },
       {
-        "title": "Combine height change with radial mechanics",
-        "question": "<p>A particle of mass \\(1\\) kilograms on a taut string of length \\(\\frac{3}{2}\\) metres starts a vertical circle at the bottom with speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Find its exact speed and tension where the radius from the centre has cosine \\(- \\frac{4}{5}\\) with the downward vertical. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 6B — arbitrary starting point",
+        "question": "<p>A particle on the inside of a smooth fixed circular track of radius 2 m passes the point \\(\\theta_0=60^\\circ\\) travelling upwards at 8 m/s. Find its speed and normal force per unit mass at \\(120^\\circ\\).</p>",
         "solution": [
-          "<p>The height gain is \\(r(1-\\cos\\theta)\\). Conservation of energy gives \\(v^2=36\\).</p>",
-          "<p>The weight component towards the centre is \\(-mg\\cos\\theta\\). Hence \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\).</p>",
-          "<p>The speed is \\(6\\,\\mathrm{m\\,s^{-1}}\\) and tension is \\(16\\,\\mathrm N\\).</p>"
+          "<p>\\[v^2=64+40(-\\frac{1}{2}-\\frac{1}{2})=24,\\] \\[\\frac{R}{m}=\\frac{24}{2}+10(-\\frac{1}{2})=7\\ \\mathrm{m\\,s^{-2}}.\\]</p>",
+          "<p>The speed is \\(2\\sqrt{6}\\) m/s; since the reaction decreases monotonically along this arc and is still positive, the point is reached in contact.</p>"
         ]
       },
       {
-        "title": "Recognise compression in a rigid rod",
-        "question": "<p>A particle of mass \\(2\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(2\\) metres, at speed \\(\\frac{\\sqrt{30}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "title": "Worked example 6C — outward signed wire force",
+        "question": "<p>A \\(0.4\\) kg bead is threaded on a smooth vertical circular wire of radius \\(1\\) m. It passes the bottom with speed \\(\\sqrt{44}\\) m/s. Find its speed and signed inward wire force at the top.</p>",
         "solution": [
-          "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p>",
-          "<p>The value is \\(- \\frac{50}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{50}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
-        ]
-      },
-      {
-        "title": "Recognise compression in a rigid rod",
-        "question": "<p>A particle of mass \\(3\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(3\\) metres, at speed \\(\\sqrt{15}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p>",
-          "<p>The value is \\(-15\\,\\mathrm N\\), so the rod is in compression. Its force is \\(15\\,\\mathrm N\\) upwards and away from the centre.</p>"
-        ]
-      },
-      {
-        "title": "Check whether the circle is possible",
-        "question": "<p>A particle on a light string of length \\(\\frac{4}{3}\\) metres starts at the bottom of a vertical circle. Find the minimum initial speed that allows one complete taut revolution in the ideal energy model. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>At the top, a taut string needs \\(T\\ge0\\). In the limiting case \\(T=0\\), so \\(v_{\\rm top}^2=gr\\).</p>",
-          "<p>The height gain is twice the radius, so the energy equation gives bottom squared speed \\(\\frac{200}{3}\\). The minimum speed is \\(\\frac{10 \\sqrt{6}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
-        ]
-      },
-      {
-        "title": "Check whether the circle is possible",
-        "question": "<p>A ball on a taut light string of length \\(\\frac{4}{3}\\) metres starts at the lowest point at speed \\(2 \\sqrt{15}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p>",
-          "<p>The top's energy-only prediction is \\(v_{\\rm top}^2=\\frac{20}{3}\\). Contact at the top needs at least \\(\\frac{40}{3}\\).</p>",
-          "<p>The answer is no. The ball would need an outward string force by the top, so it cannot remain constrained throughout.</p>"
-        ]
-      },
-      {
-        "title": "Check whether the circle is possible",
-        "question": "<p>A ball on a taut light string of length \\(2\\) metres starts at the lowest point at speed \\(3 \\sqrt{10}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
-        "solution": [
-          "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p>",
-          "<p>The top's energy-only prediction is \\(v_{\\rm top}^2=10\\). Contact at the top needs at least \\(20\\).</p>",
-          "<p>The answer is no. The ball would need an outward string force by the top, so it cannot remain constrained throughout.</p>"
+          "<p>Energy gives \\(v^2=44-4gr=4\\), so top speed is \\(2\\) m/s.</p>",
+          "<p>\\(Q+mg=\\frac{mv^2}{r}\\) at the top, hence \\(Q=(\\frac{2}{5})(4-10)=-\\frac{12}{5}\\) N. The wire force is outward.</p>",
+          "<p>The bilateral wire can carry this signed force and \\(44>4gr\\) permits a full revolution. An inward-only string could not follow the same whole path.</p>"
         ]
       }
     ],
-    "extraPractice": [
+    "glossary": [
+      {
+        "term": "Signed radial force",
+        "definition": "<p>Constraint force taken positive inward; a negative value means outward.</p>"
+      },
+      {
+        "term": "Energy datum",
+        "definition": "<p>Height reference; \\(r(1-\\cos\\theta)\\) is measured above the bottom.</p>"
+      },
+      {
+        "term": "Starting angle",
+        "definition": "<p>Use the actual \\(\\theta_0\\) in the energy equation, not an assumed bottom start.</p>"
+      },
+      {
+        "term": "Bilateral constraint",
+        "definition": "<p>A rod or threaded wire may exert either sign of radial force.</p>"
+      },
+      {
+        "term": "Inverse force measurement",
+        "definition": "<p>Use measured forces to reconstruct speed, mass or geometry.</p>"
+      },
+      {
+        "term": "Accessible arc",
+        "definition": "<p>The portion reached before a turn, slackening, contact loss or endpoint.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Angle \\(\\theta\\) is from downward vertical. For speed \\(u\\) at \\(\\theta_0\\), \\(v^2=u^2+2gr(\\cos\\theta-\\cos\\theta_0)\\). Signed inward \\(Q\\) satisfies \\(Q-mg\\cos\\theta=\\frac{mv^2}{r}\\). Hence \\(Q=m(\\frac{u^2}{r}-2g\\cos\\theta_0+3g\\cos\\theta)\\). A unilateral inward constraint requires \\(Q\\geq0\\). For a complete bottom-start circle, \\(T_b-T_t=6mg\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/06-vertical.svg\" width=\"203\" height=\"200\" alt=\"Angle measured from the downward vertical, with an inward constraint.\"><figcaption>Angle measured from the downward vertical, with an inward constraint.</figcaption></figure>",
+      "checks": "<p>With \\(u^2=7ga\\) at the bottom, check at \\(120^\\circ\\): \\(v^2=4ga\\), \\(T=\\frac{7mg}{2}\\).</p>",
+      "examTip": "<p>State the starting angle and height datum. Check the intervening arc before trusting a requested later point.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [],
+    "previousChecks": [
       {
         "kind": "check",
-        "id": "vertical-use-height-from-bottom-extra",
+        "id": "vertical-use-height-from-bottom-check",
         "title": "Combine height change with radial mechanics",
-        "prompt": "<p>A particle on a smooth circular track of radius \\(\\frac{5}{2}\\) metres starts at the bottom with speed \\(5 \\sqrt{7}\\,\\mathrm{m\\,s^{-1}}\\). At a later point the angle from the downward vertical has cosine \\(- \\frac{4}{5}\\). Find the vertical rise and exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A particle on a smooth circular track of radius \\(2\\) metres starts at the bottom with speed \\(\\sqrt{130}\\,\\mathrm{m\\,s^{-1}}\\). At a later point the angle from the downward vertical has cosine \\(\\frac{3}{5}\\). Find the vertical rise and exact speed. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "rise",
             "label": "Vertical rise",
             "type": "number",
-            "expected": "9/2"
+            "expected": "4/5"
           },
           {
             "key": "speed",
             "label": "Exact speed",
             "type": "number",
-            "expected": "sqrt(85)"
+            "expected": "sqrt(114)"
           }
         ],
         "hint": "<p>Use the same angle convention in the height rise and the signed radial weight component.</p>",
-        "solution": "<p>The rise is \\(r(1-\\cos\\theta)\\), here \\(\\frac{9}{2}\\) metres.</p><p>Only gravity does work, so \\(v^2=85\\). The exact speed is \\(\\sqrt{85}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        "solution": "<p>The rise is \\(r(1-\\cos\\theta)\\), here \\(\\frac{4}{5}\\) metres.</p><p>Only gravity does work, so \\(v^2=114\\). The exact speed is \\(\\sqrt{114}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "vertical-sign-the-radial-weight-extra",
+        "id": "vertical-sign-the-radial-weight-check",
         "title": "Combine height change with radial mechanics",
-        "prompt": "<p>A particle of mass \\(2\\) kilograms on a taut string of length \\(\\frac{5}{2}\\) metres starts a vertical circle at the bottom with speed \\(5 \\sqrt{7}\\,\\mathrm{m\\,s^{-1}}\\). Find its exact speed and tension where the radius from the centre has cosine \\(- \\frac{4}{5}\\) with the downward vertical. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A particle of mass \\(\\frac{3}{2}\\) kilograms on a taut string of length \\(2\\) metres starts a vertical circle at the bottom with speed \\(\\sqrt{130}\\,\\mathrm{m\\,s^{-1}}\\). Find its exact speed and tension where the radius from the centre has cosine \\(\\frac{3}{5}\\) with the downward vertical. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "speed",
             "label": "Exact speed",
             "type": "number",
-            "expected": "sqrt(85)"
+            "expected": "sqrt(114)"
           },
           {
             "key": "tension",
             "label": "Tension",
             "type": "number",
-            "expected": "52"
+            "expected": "189/2"
           }
         ],
         "hint": "<p>Use the same angle convention in the height rise and the signed radial weight component.</p>",
-        "solution": "<p>The height gain is \\(r(1-\\cos\\theta)\\). Conservation of energy gives \\(v^2=85\\).</p><p>The weight component towards the centre is \\(-mg\\cos\\theta\\). Hence \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\).</p><p>The speed is \\(\\sqrt{85}\\,\\mathrm{m\\,s^{-1}}\\) and tension is \\(52\\,\\mathrm N\\).</p>"
+        "solution": "<p>The height gain is \\(r(1-\\cos\\theta)\\). Conservation of energy gives \\(v^2=114\\).</p><p>The weight component towards the centre is \\(-mg\\cos\\theta\\). Hence \\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\).</p><p>The speed is \\(\\sqrt{114}\\,\\mathrm{m\\,s^{-1}}\\) and tension is \\(\\frac{189}{2}\\,\\mathrm N\\).</p>"
       },
       {
         "kind": "check",
-        "id": "vertical-identify-rod-compression-extra",
+        "id": "vertical-identify-rod-compression-check",
         "title": "Recognise compression in a rigid rod",
-        "prompt": "<p>A particle of mass \\(4\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(4\\) metres, at speed \\(\\frac{10 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A particle of mass \\(\\frac{5}{2}\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(\\frac{5}{2}\\) metres, at speed \\(\\frac{5 \\sqrt{3}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "magnitude",
             "label": "Force magnitude",
             "type": "number",
-            "expected": "20/3"
+            "expected": "50/3"
           },
           {
             "key": "sense",
@@ -1221,41 +1121,67 @@
           }
         ],
         "hint": "<p>A negative signed inward force represents an outward thrust from a rod. A string cannot provide that thrust.</p>",
-        "solution": "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p><p>The value is \\(- \\frac{20}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{20}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
+        "solution": "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p><p>The value is \\(- \\frac{50}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{50}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
       },
       {
         "kind": "check",
-        "id": "vertical-find-minimum-complete-circle-extra",
+        "id": "vertical-identify-rod-compression-follow-up",
+        "title": "Recognise compression in a rigid rod",
+        "prompt": "<p>A particle of mass \\(\\frac{7}{2}\\) kilograms passes through the highest point of a vertical circle on a light rigid rod of length \\(\\frac{7}{2}\\) metres, at speed \\(\\frac{\\sqrt{210}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Find the force magnitude and state its sense. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "fields": [
+          {
+            "key": "magnitude",
+            "label": "Force magnitude",
+            "type": "number",
+            "expected": "35/3"
+          },
+          {
+            "key": "sense",
+            "label": "Sense of rod force",
+            "type": "choice",
+            "expected": "out",
+            "options": {
+              "in": "Towards the centre",
+              "out": "Away from the centre"
+            }
+          }
+        ],
+        "hint": "<p>A negative signed inward force represents an outward thrust from a rod. A string cannot provide that thrust.</p>",
+        "solution": "<p>At the top, weight is inward. Set \\(F+mg=\\frac{mv^2}{r}\\) for a signed inward rod force.</p><p>The value is \\(- \\frac{35}{3}\\,\\mathrm N\\), so the rod is in compression. Its force is \\(\\frac{35}{3}\\,\\mathrm N\\) upwards and away from the centre.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "vertical-find-minimum-complete-circle-check",
         "title": "Check whether the circle is possible",
-        "prompt": "<p>A particle on a light string of length \\(2\\) metres starts at the bottom of a vertical circle. Find the minimum initial speed that allows one complete taut revolution in the ideal energy model. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A particle on a light string of length \\(\\frac{5}{3}\\) metres starts at the bottom of a vertical circle. Find the minimum initial speed that allows one complete taut revolution in the ideal energy model. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "speed",
             "label": "Minimum bottom speed",
             "type": "number",
-            "expected": "10"
+            "expected": "5*sqrt(30)/3"
           }
         ],
         "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
-        "solution": "<p>At the top, a taut string needs \\(T\\ge0\\). In the limiting case \\(T=0\\), so \\(v_{\\rm top}^2=gr\\).</p><p>The height gain is twice the radius, so the energy equation gives bottom squared speed \\(100\\). The minimum speed is \\(10\\,\\mathrm{m\\,s^{-1}}\\).</p>"
+        "solution": "<p>At the top, a taut string needs \\(T\\ge0\\). In the limiting case \\(T=0\\), so \\(v_{\\rm top}^2=gr\\).</p><p>The height gain is twice the radius, so the energy equation gives bottom squared speed \\(\\frac{250}{3}\\). The minimum speed is \\(\\frac{5 \\sqrt{30}}{3}\\,\\mathrm{m\\,s^{-1}}\\).</p>"
       },
       {
         "kind": "check",
-        "id": "vertical-verify-the-full-circle-model-extra",
+        "id": "vertical-verify-the-full-circle-model-check",
         "title": "Check whether the circle is possible",
-        "prompt": "<p>A ball on a taut light string of length \\(\\frac{8}{3}\\) metres starts at the lowest point at speed \\(2 \\sqrt{30}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "prompt": "<p>A ball on a taut light string of length \\(\\frac{5}{3}\\) metres starts at the lowest point at speed \\(\\frac{5 \\sqrt{33}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
         "fields": [
           {
             "key": "top",
             "label": "Predicted squared speed at top",
             "type": "number",
-            "expected": "40/3"
+            "expected": "25"
           },
           {
             "key": "circle",
             "label": "Full circle",
             "type": "choice",
-            "expected": "no",
+            "expected": "yes",
             "options": {
               "yes": "Yes",
               "no": "No"
@@ -1263,36 +1189,33 @@
           }
         ],
         "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
-        "solution": "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p><p>The top's energy-only prediction is \\(v_{\\rm top}^2=\\frac{40}{3}\\). Contact at the top needs at least \\(\\frac{80}{3}\\).</p><p>The answer is no. The ball would need an outward string force by the top, so it cannot remain constrained throughout.</p>"
-      }
-    ],
-    "glossary": [
-      {
-        "term": "Tension",
-        "definition": "<p>Pull along a string towards its support.</p>"
+        "solution": "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p><p>The top's energy-only prediction is \\(v_{\\rm top}^2=25\\). Contact at the top needs at least \\(\\frac{50}{3}\\).</p><p>The answer is yes. The top inequality holds.</p>"
       },
       {
-        "term": "Thrust",
-        "definition": "<p>A push, such as from a light rod in compression.</p>"
-      },
-      {
-        "term": "Constrained motion",
-        "definition": "<p>Motion required to follow a specified path until its force conditions fail.</p>"
-      }
-    ],
-    "revision": {
-      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Height</th><td>\\(h=r(1-\\cos\\theta)\\) from the bottom.</td></tr><tr><th scope=\"row\">Energy</th><td>\\(v^2=u^2-2gh\\).</td></tr><tr><th scope=\"row\">Inward</th><td>\\(T-mg\\cos\\theta=\\frac{mv^2}{r}\\) for a string.</td></tr><tr><th scope=\"row\">Circle</th><td>Minimum bottom speed \\(\\sqrt{5gr}\\) for a taut string.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>At the top with \\(v^2=gr\\), find the string tension.</p><p><strong>Check</strong> \\(T=0\\), the limiting complete-circle condition.</p>",
-      "checks": "<ul><li>The vertical height is not the arc length.</li><li>Do not use a fixed sign for full weight at every point.</li></ul>",
-      "examTip": "<p>State which vertical reference defines the angle before resolving weight.</p>"
-    },
-    "related": [
-      {
-        "title": "Conical pendulums, linked strings and elastic constraints",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_conical"
-      },
-      {
-        "title": "Slack strings, turning points and loss of contact",
-        "href": "/courses/maths4u-9231-mechanics/topics/fm_circular_contact"
+        "kind": "check",
+        "id": "vertical-verify-the-full-circle-model-follow-up",
+        "title": "Check whether the circle is possible",
+        "prompt": "<p>A ball on a taut light string of length \\(\\frac{7}{3}\\) metres starts at the lowest point at speed \\(\\frac{\\sqrt{1155}}{3}\\,\\mathrm{m\\,s^{-1}}\\). Can it complete the vertical circle with the string taut throughout? Give the squared speed the energy equation predicts at the top. Take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\).</p>",
+        "fields": [
+          {
+            "key": "top",
+            "label": "Predicted squared speed at top",
+            "type": "number",
+            "expected": "35"
+          },
+          {
+            "key": "circle",
+            "label": "Full circle",
+            "type": "choice",
+            "expected": "yes",
+            "options": {
+              "yes": "Yes",
+              "no": "No"
+            }
+          }
+        ],
+        "hint": "<p>Combine the top force condition with energy from the bottom.</p>",
+        "solution": "<p>A taut string requires non-negative tension. The least tension is at the top for an orbit continuing without losses.</p><p>The top's energy-only prediction is \\(v_{\\rm top}^2=35\\). Contact at the top needs at least \\(\\frac{70}{3}\\).</p><p>The answer is yes. The top inequality holds.</p>"
       }
     ]
   },
