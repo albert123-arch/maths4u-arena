@@ -72,3 +72,5 @@ The first full Equilibrium API pass found a malformed hidden Your turn solution:
 The workstation also injects a Kaspersky script into HTTP browser pages. QA isolates that external head node in its own temporary browser context, without changing antivirus settings or app code. Test navigation keeps the actual loopback response (synthetic route fulfilment can trigger Chrome local-network access protection). Local dev hit its memory restart threshold; final app flows use the production build on loopback. No live-site or production write is part of this work.
 
 The all-lesson browser gate also caught a diagram marker ID colliding with the beam-weight input. Marker IDs now have separate explicit suffixes; an SSR regression covers all 18 native exploration modes, their IDs and marker references before the final browser replay.
+
+Projectile velocity arrows now share a fixed per-flight scale based on the greatest physical speed. This keeps the component diagram visible and inside its viewport at the upper speed/height settings; it does not alter the motion or numerical answers.
