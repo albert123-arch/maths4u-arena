@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {contentPackage,packageTopic,bankRevision} from "../src/lib/content-package-content";
+import {contentPackage,packageTopic,bankRevision,packageQuestions} from "../src/lib/content-package-content";
 import {gradeStudyCheck,studyLayout,studyCheckSolution,studyRevision} from "../src/lib/authored-study";
 import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows} from "../src/lib/square-content";
 import {renderContent} from "../src/lib/content";
@@ -48,3 +48,5 @@ test("reviewed mechanics SVG paths survive rendering without widening private/ex
 });
 
 test("equilibrium figures label the actual supplied radii and an exact fractional width",()=>{const cases={"014":"a","019":"2a","028":"3a","032":"4 cm"};for(const [id,label]of Object.entries(cases)){const svg=readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-"+id+".svg","utf8");assert(svg.includes(">"+label+"</text>"));assert(!svg.includes(">r</text>"));}assert(readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-045.svg","utf8").includes("⅔ m"));});
+
+test("new mechanics practice leads while retained hybrid tasks keep IDs and link to the required methods",()=>{for(const chapter of["projectiles","equilibrium"]){const p=contentPackage("9231-mechanics-"+chapter),revision=bankRevision(p.key)!,oldIds=new Set(revision.previous.questions.map(q=>q.id));for(const lesson of p.lessons){const questions=packageQuestions(lesson.id,p.version)!;assert(!oldIds.has(questions[0].id),lesson.id);assert.equal(questions.length,p.questions.filter(q=>q.lesson===lesson.key).length);const layout=studyLayout(lesson.id,p.version)!;for(const targets of Object.values(layout.study.examPractice?.needs??{}))for(const target of targets)assert(p.lessons.some(l=>l.id===target)||layout.study.related?.some(l=>l.href===target),target);for(const q of revision.previous.questions.filter(q=>q.lesson===lesson.key))assert(questions.some(x=>x.id===q.id),q.id);}assert.equal(packageQuestions(revision.previous.lessons[0].id,revision.previous.version)![0].id,revision.previous.questions.find(q=>q.lesson===revision.previous.lessons[0].key)!.id);}});

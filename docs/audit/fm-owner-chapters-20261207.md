@@ -76,3 +76,8 @@ The all-lesson browser gate also caught a diagram marker ID colliding with the b
 Projectile velocity arrows now share a fixed per-flight scale based on the greatest physical speed. This keeps the component diagram visible and inside its viewport at the upper speed/height settings; it does not alter the motion or numerical answers.
 
 Visual review of all 61 supplied Equilibrium SVGs found four generic radius labels that did not use the corresponding question’s given parameter/value. Native copies now read a, 2a, 3a and 4 cm, respectively; the fractional block width is shown exactly as ⅔ m. The supplied raw SVGs remain unchanged. A regression protects these question/diagram correspondences. Model/pivot selectors now use separate labels, and entirely optional lessons show their actual optional duration rather than a zero-minute core block.
+
+
+## Legacy skill mapping without moving saved work
+
+Old topic groups combine methods that are separated in the new sequence (for example wire centroid plus suspension, or solid centroid plus toppling). Canonical question objects, question/topic IDs and task versions remain unchanged. In the native 1.1.0 presentation, the owner package's graduated practice leads; retained hybrid questions link to the specific later methods and appear in mixed practice where appropriate. Historical versions retain their original order. Existing resume IDs and drafts still resolve. Elastic-string applications link explicitly to the existing Hooke's law chapter and are not introduced as compulsory section 3.2 theory. The optional projectile applications link to the existing momentum/circular-motion/energy prerequisites. This maps the earlier skills into the new lessons without rewriting student attempts or assignments.

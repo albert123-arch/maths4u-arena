@@ -237,6 +237,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
 
 function ExamPrerequisites({ lesson, family }: { lesson: SquareLesson; family: string }) {
   const links = (lesson.study?.examPractice?.needs[family] ?? []).flatMap(target => {
+    const related=lesson.study?.related?.find(item=>item.href===target);if(related)return [related];
     const [key, section] = target.split("#");
     const topic = lesson.navigation?.topics.find(item => item.key === key);
     if (!topic) return [];

@@ -39,3 +39,35 @@ def equilibrium_diagnostic(convert,source):
  assert S.Rational(120,180)==S.Rational(2,3) and S.Rational(36,2*3)==6
  assert S.Rational(9*4,3)==12 and S.Rational(2*27,3)==18 and 3*10+7*10==100
  return [dict(kind='check',id='fm-equilibrium-v1-diagnostic-'+str(n),title='Optional prerequisite '+str(n),prompt=convert(prompts[n]),fields=fields[n-1],hint=convert('Review the prerequisite: '+skills[n]),solution=convert(solutions[n-1]))for n in range(1,16)]
+
+
+def legacy_review_paths(chapter,base,studies,mapping,root):
+ # Presentation only: canonical old question/lesson objects are never changed.
+ if chapter=='projectiles':
+  short={'C2':[2],'C3':[2],'T2':[4],'T3':[6],'T4':[6],'S3':[8]}
+  written={3:[2,4],4:[5],5:[2],8:[3],10:[2],11:[2],12:[5],13:[2],14:[2,5],16:[6],17:[6],18:[4,5],22:[4,6],23:[4],24:[4,5],25:[8],26:[4],27:[4]}
+  prefix='M4U-9231-MPROJ-';wprefix='maths4u_9231_mechanics_01_original_'
+ else:
+  short={'M2':[2],'M3':[3,6],'L2':[6],'L3':[8],'S1':[8],'S3':[6],'C3':[2]}
+  written={1:[2],2:[3],3:[2],4:[3,6],5:[3,6],6:[3,8],7:[3,8],8:[8],9:[8],10:[8],11:[8],12:[6],13:[6],14:[6],15:[8],17:[8],19:[8],20:[8],21:[2,5],22:[3,6],24:[2,9],25:[8],26:[6],28:[8],29:[8],30:[6],31:[6],32:[6],33:[8],34:[2],40:[2],41:[2]}
+  prefix='M4U-9231-MEQU-';wprefix='maths4u_9231_mechanics_02_variant_'
+ hooke='/courses/maths4u-9231-mechanics/chapters/hookes-law'
+ for q in base['questions']:
+  family=q['family_uid'];numbers=short.get(family.removeprefix(prefix),[])if family.startswith(prefix)else written.get(int(family.removeprefix(wprefix).split('_')[0]),[])if family.startswith(wprefix)else[]
+  targets=[mapping[n-1][1]for n in numbers if mapping[n-1][1]in studies and mapping[n-1][0]!=q['lesson']]
+  ident=next(i for key,i,_ in mapping if key==q['lesson']);study=studies[ident]
+  if chapter=='equilibrium'and re.search(r'\belastic\b',q['prompt_html'],re.I):
+   targets.append(hooke);related=study.setdefault('related',[])
+   if not any(x['href']==hooke for x in related):related.append(dict(title="Hooke's law — optional cross-topic application",href=hooke))
+  if targets:
+   study.setdefault('examPractice',dict(starters=[],needs={}))['needs'][family]=list(dict.fromkeys(targets))
+ if chapter=='projectiles':
+  for n,files in [(7,['momentum-v1.json']),(8,['circular-v1.json'])]:
+   ident=mapping[n-1][1]
+   if ident not in studies:continue
+   related=studies[ident].setdefault('related',[])
+   for file in files:
+    p=__import__('json').loads((root/'content/original/9231-mechanics'/file).read_text(encoding='utf-8'));related.append(dict(title=p['chapter']['title']+' — optional prerequisite',href='/courses/'+p['course']['slug']+'/chapters/'+p['chapter']['slug']))
+   energy=root/'content/original/9709-m1/energy-work-power-v1.json'
+   if n==8 and energy.exists():
+    p=__import__('json').loads(energy.read_text(encoding='utf-8'));related.append(dict(title='Energy and work — prerequisite',href='/courses/'+p['course']['slug']+'/chapters/'+p['chapter']['slug']))

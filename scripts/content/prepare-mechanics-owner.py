@@ -123,6 +123,8 @@ def build(chapter,through):
  if chapter=='equilibrium':
   from mechanics_owner_supplements import equilibrium_diagnostic
   studies[MAP[chapter][0][1]]['extraPractice']=equilibrium_diagnostic(md,SOURCE/chapter)
+ from mechanics_owner_supplements import legacy_review_paths
+ legacy_review_paths(chapter,base,studies,MAP[chapter],ROOT)
  source=json.loads((SOURCE/chapter/'practice/questions.json').read_text(encoding='utf-8'));qs=[convert_question(q,chapter,images)for q in source['questions']if q['lesson']<=through]
  normalize=lambda s:re.sub(r'\s+',' ',re.sub(r'</?(?:p|div|span|h[1-6]|ol|ul|li|strong|em|figure|figcaption|img|table|thead|tbody|tr|td|th)\b[^>]*>','',s)).strip().lower()
  seen={normalize(q['prompt_html']):q['id']for q in base['questions']};held=[];unique=[]

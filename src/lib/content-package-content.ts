@@ -343,7 +343,12 @@ export function packageQuestions(key:string, version?: string) {
   const t=packageTopic(key,version);if(!t)return undefined;
   const p=contentPackage(t.packageKey!,t.version),l=p.lessons.find(l=>l.id===key)!;
   const revisedQuestions = new Set(t.revisedQuestions);
-  return p.questions.filter(q=>q.lesson===l.key).map(q=>{
+  const questions=p.questions.filter(q=>q.lesson===l.key);
+  // Keep canonical versions/assignments intact; new learners start with the
+  // methods taught in the new mechanics sequence, before the retained hybrids.
+  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium"].includes(p.key)?bankRevision(p.key,p.version):undefined;
+  if(mechanicsRevision){const earlier=new Set(mechanicsRevision.previous.questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
+  return questions.map(q=>{
     const precisionPolicy = practicePrecisionPolicy(p.key, q.collection);
     return {id:q.id,family_uid:q.family_uid,title:q.title,collection:q.collection,prompt_html:q.prompt_html,
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
