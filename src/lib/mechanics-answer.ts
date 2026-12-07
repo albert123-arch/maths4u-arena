@@ -1,3 +1,4 @@
+import {samePhysicalFormula} from './mechanics-symbolic';
 /** Opt-in physical answer descriptors. Historical assignments retain their grammar. */
 import {polynomialKey} from "./exact-answer";
 import {approximateConstantValue} from "./exact-expression-ast";
@@ -64,6 +65,7 @@ function items(raw:string){
 }
 export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  if(raw.length>400)return invalid();
+ if(spec.kind==='formula'){const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
  if(spec.kind==="scalar"||spec.kind==="symbolic"){
   const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
   if(spec.kind==="symbolic")return sameMechanicsExpression(s,spec.expected,spec.variables);

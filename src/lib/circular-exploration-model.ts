@@ -11,3 +11,6 @@ export function horizontalCircle(mode:HorizontalModel,m:number,r:number,w:number
  const tension=mode==='counterweight'?otherMass*g:0,normal=m*g,friction=m*r*w*w-tension,maximum=mu*normal;
  return{normal,friction,maximum,tension,feasible:Math.abs(friction)<=maximum+1e-10,direction:Math.abs(friction)<1e-10?'Zero':friction>0?'Inward':'Outward',lower:Math.sqrt(Math.max(0,(tension-maximum)/(m*r))),upper:Math.sqrt((tension+maximum)/(m*r))};
 }
+
+export type OrbitModel='pendulum'|'bowl'|'cone';
+export function conicalOrbit(mode:OrbitModel,size:number,depth:number,mass:number,alpha=30){valid([size,depth,mass,alpha],[size,depth,mass]);const g=CIRCULAR_G;if(mode==='cone'){if(alpha<=0||alpha>=90)throw Error('Use a semi-vertical angle strictly between zero and ninety degrees.');const a=alpha*Math.PI/180,r=depth*Math.tan(a),v=Math.sqrt(g*depth),omega=v/r;return{radius:r,depth,omega,speed:v,force:mass*g/Math.sin(a),period:2*Math.PI/omega,angle:a};}if(depth>=size)throw Error('The depth must be below the length/radius and positive. The zero-radius static case is not a horizontal orbit.');const radius=Math.sqrt(size*size-depth*depth),omega=Math.sqrt(g/depth);return{radius,depth,omega,speed:radius*omega,force:mass*g*size/depth,period:2*Math.PI/omega,angle:Math.acos(depth/size)};}

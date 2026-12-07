@@ -78,43 +78,35 @@
     {
       "key": "conical",
       "id": "fm_circular_conical",
-      "title": "Conical pendulums, linked strings and elastic constraints",
-      "summary": "Resolve the three-dimensional geometry into vertical balance and horizontal radial motion.",
-      "objective": "Determine radii, tensions and angular speeds, checking that every string is stretched and can pull.",
-      "before": "<p>Complete <a href=\"/courses/maths4u-9231-mechanics/topics/fm_circular_horizontal\">horizontal radial dynamics</a>. Review right-triangle geometry and <a href=\"/courses/maths4u-9231-mechanics/topics/fm_equilibrium_contacts\">Hooke’s law for a light elastic string</a>. Elastic questions are cross-topic applications: the necessary law is also stated here.</p>",
-      "ideas": "<h3>A conical pendulum has no vertical acceleration</h3><p>For a particle of mass m attached by a taut string of length ℓ, let θ be its angle to the downward vertical. The particle moves steadily in a horizontal circle of radius r=ℓ sinθ, while its depth below the pivot is ℓ cosθ. Resolve the same tension in two directions:</p>\\[\\begin{gathered}T\\cos\\theta=mg\\\\T\\sin\\theta=mr\\omega^2\\\\T=m\\ell\\omega^2\\\\\\omega^2=\\frac{g}{\\ell\\cos\\theta}\\end{gathered}\\]<p>The cancellation of sinθ assumes a nonzero radius. Vertical hanging is not itself a nonzero circular orbit. For a taut ordinary string, 0&lt;θ&lt;π/2. Tension exceeds mg and the orbit radius is smaller than the string length.</p><h3>Normals and additional strings change the equations</h3><p>For a particle inside a cone whose generator makes angle α with the vertical, the inward normal has vertical component N sinα and horizontal component N cosα. Add any string force with its actual direction. With no other force apart from weight, N sinα=mg and N cosα=mrω². Use the cone geometry r=h tanα to relate radius to height.</p><h3>Linked particles need separate force diagrams</h3><p>A shared light string over a smooth guide has a common tension, but different particles can have different orbit radii, angular speeds and masses. For successive strings, the lower particle pulls the upper one outwards and downwards. Write both particles’ equations, rather than applying a single-pendulum formula to each without accounting for the connecting force.</p><h3>Two strings can produce an inward sum</h3><p>When a particle is joined to fixed points above and below its horizontal orbit, both strings pull inwards. Their vertical components oppose each other. Solve the vertical difference and radial sum, then check both tensions are non-negative. A negative lower tension means that string cannot remain taut.</p><h3>An elastic length is an unknown</h3>\\[\\begin{gathered}T=\\lambda\\frac{\\ell-\\ell_0}{\\ell_0}\\end{gathered}\\]<p>Here ℓ₀ is natural length and λ is modulus, measured in units of force. For a conical elastic string, combine this law with T=mℓω² and T cosθ=mg. Find ℓ first, then the angle and radius. Reject any result with negative extension, cosθ outside its physical interval or an inconsistent hanging length.</p>",
-      "method": "<ol><li>Identify the vertical axis and express each radius and depth geometrically.</li><li>Draw a separate force diagram for each connected particle.</li><li>Resolve vertically using zero acceleration and horizontally towards its own circle centre.</li><li>Add any fixed-length, common-tension or elastic law constraints.</li><li>Check all tensions, extensions, angles and unused geometric restrictions.</li></ol>",
+      "title": "Conical pendulums and smooth surfaces",
+      "summary": "Find the orbit radius rather than assuming it equals a slant length; resolve forces vertically and radially; solve inverse geometry problems.",
+      "objective": "Find the orbit radius rather than assuming it equals a slant length; resolve forces vertically and radially; solve inverse geometry problems.",
+      "before": "<p>Recall resolving a force vertically and horizontally, Pythagoras and radian angular speed.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/03-conical.svg\" width=\"576\" height=\"189\" alt=\"Three horizontal orbits: conical pendulum, spherical bowl and cone.\"><figcaption>Three horizontal orbits: conical pendulum, spherical bowl and cone.</figcaption></figure><p>A string of length \\(L\\) attached to a fixed point makes angle \\(\\theta\\) with the downward vertical. The particle moves in a horizontal circle of radius \\(r=L\\sin\\theta\\), at vertical depth \\(d=L\\cos\\theta\\). For a nonzero radius and \\(0<\\theta<90^\\circ\\):</p><p>\\[T\\cos\\theta=mg,\\qquad T\\sin\\theta=mr\\omega^2.\\]</p><p>Hence \\(T=mL\\omega^2\\), \\(\\omega^2=\\frac{g}{d}\\) and \\(v^2=rg\\tan\\theta\\). The period depends on depth, not directly on mass. A zero-radius static state is a different case; do not cancel \\(\\sin\\theta=0\\).</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
       "mistakes": [
-        "The angle to the vertical and the angle to the horizontal are complementary.",
-        "The inward force is not the full tension when the string is sloping.",
-        "A common string tension does not imply equal angular speeds.",
-        "Use natural length in the denominator of Hooke’s law.",
-        "Negative tension is not a permissible compression force in a string."
+        "Do not substitute the slant length or sphere radius for the horizontal path radius. Do not cancel a zero-radius state.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
       ],
       "examples": [
         {
-          "title": "1 · Geometry before the angular speed",
-          "question": "<p>A conical pendulum has length \\(13a\\), and its string makes angle θ with the vertical, where \\(\\cos\\theta=\\frac{12}{13}\\). Find its circle radius, tension, angular speed and speed squared.</p>",
-          "solution": "\\[\\begin{gathered}r=5a,\\qquad T=\\frac{13}{12}mg\\\\\\omega^2=\\frac{g}{12a}\\\\v^2=\\frac{25}{12}ag\\end{gathered}\\]<p>The depth is 12a but the orbit radius is 5a. Neither can be replaced by the full length 13a in the radial acceleration.</p>",
-          "verification": "MCIRC-E-C1"
+          "title": "Worked example 3A — reconstructing the geometry",
+          "question": "<p>A conical pendulum has length 2.5 m and period \\(\\frac{\\pi\\sqrt{2}}{2}\\) s. Find its depth, radius and speed.</p>",
+          "solution": "<p>\\(\\omega=2\\sqrt{2}\\); \\(d=\\frac{10}{8}=1.25\\) m. Thus \\(r=\\sqrt{2.5^2-1.25^2}=\\frac{5\\sqrt{3}}{4}\\) m, \\(v=r\\omega=\\frac{5\\sqrt{6}}{2}\\) m/s. The depth is less than the length, as required.</p>",
+          "verification": "fm-circular-v1-l03-example-1"
         },
         {
-          "title": "2 · A horizontal orbit inside a cone",
-          "question": "<p>A particle circles inside a fixed smooth cone at height h above its vertex. The generator makes angle α with the upward axis, with \\(\\tan\\alpha=\\frac43\\). There are no strings. Find the normal reaction and angular speed.</p>",
-          "solution": "\\[\\begin{gathered}r=\\frac43h\\\\\\frac45N=mg,\\qquad N=\\frac54mg\\\\\\frac35N=mr\\omega^2\\\\\\omega^2=\\frac{9g}{16h}\\end{gathered}\\]<p>The normal is perpendicular to the generator. Its vertical and inward components use sine and cosine respectively, because α is measured from the axis.</p>",
-          "verification": "MCIRC-E-C2"
+          "title": "Worked example 3B — horizontal circle inside a bowl",
+          "question": "<p>A particle of mass 0.8 kg moves inside a smooth fixed spherical bowl of radius 2 m. The orbit plane is 1.2 m below the sphere centre. Find the orbit radius, reaction and speed.</p>",
+          "solution": "<p>The reaction points towards that centre, not towards the centre of the horizontal orbit. Set \\(\\cos\\theta=\\frac{1.2}{2}=\\frac{3}{5}\\), \\(\\sin\\theta=\\frac{4}{5}\\). The orbit radius is 1.6 m. Vertical: \\(R\\cos\\theta=8\\), so \\(R=\\frac{40}{3}\\) N. Horizontal: \\(R\\sin\\theta=0.8(1.6)\\omega^2\\). Hence \\(\\omega^2=\\frac{25}{3}\\) and \\(v=\\frac{8}{\\sqrt{3}}\\) m/s.</p><p>For two different horizontal orbits in the same bowl, \\(\\frac{\\omega_1}{\\omega}_2=\\sqrt{\\frac{d_2}{d_1}}\\).</p>",
+          "verification": "fm-circular-v1-l03-example-2"
         },
         {
-          "title": "3 · Find the stretched length first",
-          "question": "<p>A light elastic string has natural length \\(2a\\) and modulus \\(4mg\\). A particle of mass m forms a conical pendulum with angular speed \\(\\sqrt{\\frac ga}\\). Find the stretched length, extension, tension and radius.</p>",
-          "solution": "\\[\\begin{gathered}T=m\\ell\\omega^2=\\frac{mg\\ell}{a}\\\\T=4mg\\frac{\\ell-2a}{2a}\\\\\\ell=4a,\\qquad e=2a,\\qquad T=4mg\\\\\\cos\\theta=\\frac14\\\\r=\\ell\\sin\\theta=\\sqrt{15}a\\end{gathered}\\]<p>The resulting angle is real and acute, and the extension is positive. Using natural length as the orbit radius would satisfy neither geometry nor the force equations.</p>",
-          "verification": "MCIRC-E-C3"
-        },
-        {
-          "title": "4 · Both strings must remain taut",
-          "question": "<p>A particle of mass m is joined by two strings, each of length \\(5a\\), to points \\(8a\\) apart on a vertical axis. It circles in the mid-plane with angular speed \\(\\sqrt{\\frac ga}\\). Find both tensions.</p>",
-          "solution": "\\[\\begin{gathered}r=3a\\\\\\frac45(T_U-T_L)=mg\\\\\\frac35(T_U+T_L)=3mg\\\\T_U=\\frac{25}8mg,\\qquad T_L=\\frac{15}8mg\\end{gathered}\\]<p>Both tensions are positive. Each horizontal component is inward, while their vertical components have opposite signs.</p>",
-          "verification": "MCIRC-E-C4"
+          "title": "Worked example 3C — inside a smooth cone",
+          "question": "<p>A fixed cone has vertical axis and semi-vertical angle \\(\\alpha=30^\\circ\\). Its vertex is below the particle. A particle moves at height \\(h=3\\) m above the vertex. Find the radius, speed and normal reaction.</p>",
+          "solution": "<p>The horizontal radius is \\(r=h\\tan\\alpha=\\sqrt{3}\\) m. The normal to the sloping surface has vertical component \\(R\\sin\\alpha\\) and inward component \\(R\\cos\\alpha\\). Therefore \\(R=\\frac{mg}{\\sin}\\alpha\\) and \\(v^2=rg\\cot\\alpha=gh=30\\). The speed is \\(\\sqrt{30}\\) m/s. The cone and bowl have different geometry: do not interchange their normal-force angles.</p>",
+          "verification": "fm-circular-v1-l03-example-3"
         }
       ]
     },
@@ -2155,6 +2147,1079 @@
         }
       ],
       "verification": "cm9231-written-005"
+    },
+    {
+      "id": "cm9231-mc-017",
+      "family_uid": "fm-circular-l3-mc-conical-pendulum-geometry",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "short",
+      "prompt_html": "<p>A conical pendulum has string length L and angle theta to downward vertical. What is its orbit radius?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(L\\sin\\theta\\)</p>",
+      "solution_html": "<p>The orbit radius is horizontal.</p><p>\\(L\\sin\\theta\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(L\\)",
+            "1": "\\(L\\sin\\theta\\)",
+            "2": "\\(L\\tan\\theta\\)",
+            "3": "\\(L\\cos\\theta\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(L\\sin\\theta\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-017"
+    },
+    {
+      "id": "cm9231-mc-018",
+      "family_uid": "fm-circular-l3-mc-conical-pendulum-geometry",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{7}{2}\\) kg is attached to a light inextensible string of length \\(\\frac{9}{2}\\) m. It moves in a horizontal circle with the string making angle theta to the downward vertical, where \\(\\cos\\theta=\\frac{3}{5}\\). Find the speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Combine vertical and radial equations.</p>",
+      "answer_html": "<p>6.93 m/s</p>",
+      "solution_html": "<p>\\(T\\sin\\theta=\\frac{mv^2}{r}\\); \\(\\omega^2=\\frac{g}{L\\cos\\theta}\\), so \\(v=r\\omega=4 \\sqrt{3}\\).</p><p>6.93 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "13.9 m/s",
+            "1": "3.46 m/s",
+            "2": "48 m/s",
+            "3": "6.93 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 6.93 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-018"
+    },
+    {
+      "id": "cm9231-short-025",
+      "family_uid": "fm-circular-l3-short-conical-pendulum-geometry",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg is attached to a light inextensible string of length \\(3\\) m. It moves in a horizontal circle with the string making angle theta to the downward vertical, where \\(\\cos\\theta=\\frac{4}{5}\\). Find the orbit radius.</p>",
+      "hint_html": "<p>Use \\(r=L\\sin\\theta\\).</p>",
+      "answer_html": "<p>\\(\\frac{9}{5}\\) m</p>",
+      "solution_html": "<p>\\(r=L\\sqrt{1-\\cos^2\\theta}=\\frac{9}{5}\\).</p><p>\\(\\frac{9}{5}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "9/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "9/5",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{9}{5}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-025"
+    },
+    {
+      "id": "cm9231-short-026",
+      "family_uid": "fm-circular-l3-short-conical-pendulum-geometry",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg is attached to a light inextensible string of length \\(\\frac{7}{2}\\) m. It moves in a horizontal circle with the string making angle theta to the downward vertical, where \\(\\cos\\theta=\\frac{3}{5}\\). Find the tension.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(\\frac{125}{3}\\) N</p>",
+      "solution_html": "<p>\\(r=L\\sqrt{1-\\cos^2\\theta}=\\frac{14}{5}\\).</p><p>\\(T\\cos\\theta=mg\\), giving \\(T=\\frac{125}{3}\\).</p><p>\\(\\frac{125}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "125/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "125/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{125}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-026"
+    },
+    {
+      "id": "cm9231-short-027",
+      "family_uid": "fm-circular-l3-short-conical-pendulum-geometry",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg is attached to a light inextensible string of length \\(4\\) m. It moves in a horizontal circle with the string making angle theta to the downward vertical, where \\(\\cos\\theta=\\frac{4}{5}\\). Find the speed.</p>",
+      "hint_html": "<p>Combine vertical and radial equations.</p>",
+      "answer_html": "<p>\\(3 \\sqrt{2}\\) m/s</p>",
+      "solution_html": "<p>\\(r=L\\sqrt{1-\\cos^2\\theta}=\\frac{12}{5}\\).</p><p>\\(T\\cos\\theta=mg\\), giving \\(T=\\frac{75}{2}\\).</p><p>\\(T\\sin\\theta=\\frac{mv^2}{r}\\); \\(\\omega^2=\\frac{g}{L\\cos\\theta}\\), so \\(v=r\\omega=3 \\sqrt{2}\\).</p><p>\\(3 \\sqrt{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3*sqrt(2)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(3 \\sqrt{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-027"
+    },
+    {
+      "id": "cm9231-written-006",
+      "family_uid": "cm9231-written-006",
+      "lesson": "conical",
+      "title": "Conical pendulum geometry",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg is attached to a light inextensible string of length \\(\\frac{5}{2}\\) m. It moves in a horizontal circle with the string making angle theta to the downward vertical, where \\(\\cos\\theta=\\frac{3}{5}\\).</p><ol class=\"exam-parts\"><li><p>Find the orbit radius.</p> <span>[2]</span></li><li><p>Find the tension.</p> <span>[2]</span></li><li><p>Find the speed.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-006.svg\" width=\"440\" height=\"240\" alt=\"conical pendulum geometry schematic; refer to the written data for dimensions.\"><figcaption>conical pendulum geometry schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use \\(r=L\\sin\\theta\\). (b) Resolve vertically. (c) Combine vertical and radial equations.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(2\\) m</p><p><strong>(b)</strong></p><p>\\(25\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{4 \\sqrt{15}}{3}\\) m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(r=L\\sqrt{1-\\cos^2\\theta}=2\\).</p><p>\\(2\\) m</p><h3>Part (b)</h3><p>\\(T\\cos\\theta=mg\\), giving \\(T=25\\).</p><p>\\(25\\) N</p><h3>Part (c)</h3><p>\\(T\\sin\\theta=\\frac{mv^2}{r}\\); \\(\\omega^2=\\frac{g}{L\\cos\\theta}\\), so \\(v=r\\omega=\\frac{4 \\sqrt{15}}{3}\\).</p><p>\\(\\frac{4 \\sqrt{15}}{3}\\) m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(r=L\\sin\\theta\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(25\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine vertical and radial equations.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{4 \\sqrt{15}}{3}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-006"
+    },
+    {
+      "id": "cm9231-mc-019",
+      "family_uid": "fm-circular-l3-mc-conical-inverse",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "short",
+      "prompt_html": "<p>At fixed nonzero conical-pendulum depth d, what happens to angular speed when the mass doubles?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>It stays the same</p>",
+      "solution_html": "<p>Mass cancels from \\(\\omega^2=\\frac{g}{d}\\).</p><p>It stays the same</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "It stays the same",
+            "1": "It doubles",
+            "2": "It increases by a factor of square root of 2",
+            "3": "It halves"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It stays the same</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-019"
+    },
+    {
+      "id": "cm9231-mc-020",
+      "family_uid": "fm-circular-l3-mc-conical-inverse",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "variant",
+      "prompt_html": "<p>A conical pendulum consists of a 5 kg particle attached to a string of length \\(4\\) m. It rotates with angular speed \\(\\frac{5 \\sqrt{6}}{6}\\) rad/s, with nonzero orbit radius. Find the period. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(P=\\frac{2\\pi}{\\omega}\\).</p>",
+      "answer_html": "<p>3.08 s</p>",
+      "solution_html": "<p>\\(P=\\frac{2\\pi}{\\omega}=\\frac{2 \\sqrt{6} \\pi}{5}\\).</p><p>3.08 s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "3.08 s",
+            "1": "1.54 s",
+            "2": "6.16 s",
+            "3": "9.47 s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 3.08 s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-020"
+    },
+    {
+      "id": "cm9231-short-028",
+      "family_uid": "fm-circular-l3-short-conical-inverse",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "short",
+      "prompt_html": "<p>A conical pendulum consists of a 2 kg particle attached to a string of length \\(\\frac{5}{2}\\) m. It rotates with angular speed \\(\\frac{2 \\sqrt{15}}{3}\\) rad/s, with nonzero orbit radius. Find the orbit radius.</p>",
+      "hint_html": "<p>Use Pythagoras with the depth.</p>",
+      "answer_html": "<p>\\(2\\) m</p>",
+      "solution_html": "<p>\\(T\\cos\\theta=mg\\), \\(T=mL\\omega^2\\), hence \\(d=\\frac{g}{\\omega^2}=\\frac{3}{2}\\).</p><p>\\(r=\\sqrt{L^2-d^2}=2\\).</p><p>\\(2\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-028"
+    },
+    {
+      "id": "cm9231-short-029",
+      "family_uid": "fm-circular-l3-short-conical-inverse",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "variant",
+      "prompt_html": "<p>A conical pendulum consists of a 3 kg particle attached to a string of length \\(3\\) m. It rotates with angular speed \\(\\frac{5 \\sqrt{2}}{3}\\) rad/s, with nonzero orbit radius. Find the period.</p>",
+      "hint_html": "<p>Use \\(P=\\frac{2\\pi}{\\omega}\\).</p>",
+      "answer_html": "<p>\\(\\frac{3 \\sqrt{2} \\pi}{5}\\) s</p>",
+      "solution_html": "<p>\\(T\\cos\\theta=mg\\), \\(T=mL\\omega^2\\), hence \\(d=\\frac{g}{\\omega^2}=\\frac{9}{5}\\).</p><p>\\(r=\\sqrt{L^2-d^2}=\\frac{12}{5}\\).</p><p>\\(P=\\frac{2\\pi}{\\omega}=\\frac{3 \\sqrt{2} \\pi}{5}\\).</p><p>\\(\\frac{3 \\sqrt{2} \\pi}{5}\\) s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3*sqrt(2)*pi/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3*sqrt(2)*pi/5",
+            "precision": "3sf",
+            "unit": "s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3 \\sqrt{2} \\pi}{5}\\) s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-029"
+    },
+    {
+      "id": "cm9231-short-030",
+      "family_uid": "fm-circular-l3-short-conical-inverse",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "variant",
+      "prompt_html": "<p>A conical pendulum consists of a 4 kg particle attached to a string of length \\(\\frac{7}{2}\\) m. It rotates with angular speed \\(\\frac{10 \\sqrt{21}}{21}\\) rad/s, with nonzero orbit radius. Find its depth below the pivot.</p>",
+      "hint_html": "<p>Eliminate tension to obtain \\(d=\\frac{g}{\\omega^2}\\).</p>",
+      "answer_html": "<p>\\(\\frac{21}{10}\\) m</p>",
+      "solution_html": "<p>\\(T\\cos\\theta=mg\\), \\(T=mL\\omega^2\\), hence \\(d=\\frac{g}{\\omega^2}=\\frac{21}{10}\\).</p><p>\\(\\frac{21}{10}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "21/10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "21/10",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{21}{10}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-030"
+    },
+    {
+      "id": "cm9231-written-007",
+      "family_uid": "cm9231-written-007",
+      "lesson": "conical",
+      "title": "Conical inverse",
+      "collection": "exam",
+      "prompt_html": "<p>A conical pendulum consists of a 1 kg particle attached to a string of length \\(2\\) m. It rotates with angular speed \\(\\frac{5 \\sqrt{3}}{3}\\) rad/s, with nonzero orbit radius.</p><ol class=\"exam-parts\"><li><p>Find its depth below the pivot.</p> <span>[2]</span></li><li><p>Find the orbit radius.</p> <span>[2]</span></li><li><p>Find the period.</p> <span>[2]</span></li><li><p>Show that for any nonzero conical orbit, the angular speed depends on the vertical depth d according to \\(\\omega^2=\\frac{g}{d}\\).</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-007.svg\" width=\"440\" height=\"240\" alt=\"conical inverse schematic; refer to the written data for dimensions.\"><figcaption>conical inverse schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Eliminate tension to obtain \\(d=\\frac{g}{\\omega^2}\\). (b) Use Pythagoras with the depth. (c) Use \\(P=\\frac{2\\pi}{\\omega}\\). (d) Resolve horizontally and vertically.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{6}{5}\\) m</p><p><strong>(b)</strong></p><p>\\(\\frac{8}{5}\\) m</p><p><strong>(c)</strong></p><p>\\(\\frac{2 \\sqrt{3} \\pi}{5}\\) s</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T\\cos\\theta=mg\\), \\(T=mL\\omega^2\\), hence \\(d=\\frac{g}{\\omega^2}=\\frac{6}{5}\\).</p><p>\\(\\frac{6}{5}\\) m</p><h3>Part (b)</h3><p>\\(r=\\sqrt{L^2-d^2}=\\frac{8}{5}\\).</p><p>\\(\\frac{8}{5}\\) m</p><h3>Part (c)</h3><p>\\(P=\\frac{2\\pi}{\\omega}=\\frac{2 \\sqrt{3} \\pi}{5}\\).</p><p>\\(\\frac{2 \\sqrt{3} \\pi}{5}\\) s</p><h3>Part (d)</h3><p>\\(T\\cos\\theta=mg\\) and \\(T\\sin\\theta=mL\\sin\\theta\\,\\omega^2\\). Since \\(\\sin\\theta>0\\), \\(T=mL\\omega^2\\). Substitution gives \\(L\\cos\\theta\\,\\omega^2=g\\) and \\(d=L\\cos\\theta\\).</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Eliminate tension to obtain \\(d=\\frac{g}{\\omega^2}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{6}{5}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Pythagoras with the depth.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{8}{5}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(P=\\frac{2\\pi}{\\omega}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{2 \\sqrt{3} \\pi}{5}\\) s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve horizontally and vertically.</p>"
+            },
+            {
+              "code": "A2",
+              "marks": 2,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-007"
+    },
+    {
+      "id": "cm9231-mc-021",
+      "family_uid": "fm-circular-l3-mc-bowl-orbit-ratio",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "short",
+      "prompt_html": "<p>A particle moves in a horizontal circle inside a smooth spherical bowl. Where does the normal reaction point?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Towards the sphere centre</p>",
+      "solution_html": "<p>The surface normal is a radius of the sphere, not generally horizontal.</p><p>Towards the sphere centre</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Towards the centre of the horizontal orbit",
+            "1": "Towards the sphere centre",
+            "2": "Away from the sphere centre",
+            "3": "Vertically upwards"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Towards the sphere centre</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-021"
+    },
+    {
+      "id": "cm9231-mc-022",
+      "family_uid": "fm-circular-l3-mc-bowl-orbit-ratio",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg moves inside a fixed smooth hemispherical bowl of radius 6 m. The horizontal orbit is \\(\\frac{18}{5}\\) m below the sphere centre. A second orbit is \\(\\frac{24}{5}\\) m below the centre. Find the ratio of angular speeds of the first to the second. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(\\omega^2=\\frac{g}{d}\\) for each orbit.</p>",
+      "answer_html": "<p>1.15</p>",
+      "solution_html": "<p>\\(\\frac{\\omega_1}{\\omega}_2=\\sqrt{\\frac{d_2}{d_1}}=\\frac{2 \\sqrt{3}}{3}\\).</p><p>1.15</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "2.31",
+            "1": "1.33",
+            "2": "0.577",
+            "3": "1.15"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.15</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-022"
+    },
+    {
+      "id": "cm9231-short-031",
+      "family_uid": "fm-circular-l3-short-bowl-orbit-ratio",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg moves inside a fixed smooth hemispherical bowl of radius 3 m. The horizontal orbit is \\(\\frac{9}{5}\\) m below the sphere centre. A second orbit is \\(\\frac{12}{5}\\) m below the centre. Find the ratio of angular speeds of the first to the second.</p>",
+      "hint_html": "<p>Use \\(\\omega^2=\\frac{g}{d}\\) for each orbit.</p>",
+      "answer_html": "<p>\\(\\frac{2 \\sqrt{3}}{3}\\)</p>",
+      "solution_html": "<p>\\(r=\\sqrt{a^2-d^2}=\\frac{12}{5}\\).</p><p>\\(R(\\frac{d}{a})=mg\\), hence \\(R=25\\) N.</p><p>\\(\\frac{\\omega_1}{\\omega}_2=\\sqrt{\\frac{d_2}{d_1}}=\\frac{2 \\sqrt{3}}{3}\\).</p><p>\\(\\frac{2 \\sqrt{3}}{3}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(3)/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(3)/3",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2 \\sqrt{3}}{3}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-031"
+    },
+    {
+      "id": "cm9231-short-032",
+      "family_uid": "fm-circular-l3-short-bowl-orbit-ratio",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg moves inside a fixed smooth hemispherical bowl of radius 4 m. The horizontal orbit is \\(\\frac{12}{5}\\) m below the sphere centre. Find the orbit radius.</p>",
+      "hint_html": "<p>Use a right triangle in the axial cross-section.</p>",
+      "answer_html": "<p>\\(\\frac{16}{5}\\) m</p>",
+      "solution_html": "<p>\\(r=\\sqrt{a^2-d^2}=\\frac{16}{5}\\).</p><p>\\(\\frac{16}{5}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "16/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "16/5",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{16}{5}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-032"
+    },
+    {
+      "id": "cm9231-short-033",
+      "family_uid": "fm-circular-l3-short-bowl-orbit-ratio",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg moves inside a fixed smooth hemispherical bowl of radius 5 m. The horizontal orbit is \\(3\\) m below the sphere centre. Find the normal reaction.</p>",
+      "hint_html": "<p>Resolve its vertical component.</p>",
+      "answer_html": "<p>\\(\\frac{125}{3}\\) N</p>",
+      "solution_html": "<p>\\(r=\\sqrt{a^2-d^2}=4\\).</p><p>\\(R(\\frac{d}{a})=mg\\), hence \\(R=\\frac{125}{3}\\) N.</p><p>\\(\\frac{125}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "125/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "125/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{125}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-033"
+    },
+    {
+      "id": "cm9231-written-008",
+      "family_uid": "cm9231-written-008",
+      "lesson": "conical",
+      "title": "Bowl orbit ratio",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg moves inside a fixed smooth hemispherical bowl of radius 2 m. The horizontal orbit is \\(\\frac{6}{5}\\) m below the sphere centre.</p><ol class=\"exam-parts\"><li><p>Find the orbit radius.</p> <span>[2]</span></li><li><p>Find the normal reaction.</p> <span>[2]</span></li><li><p>A second orbit is \\(\\frac{8}{5}\\) m below the centre. Find the ratio of angular speeds of the first to the second.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-008.svg\" width=\"440\" height=\"240\" alt=\"bowl orbit ratio schematic; refer to the written data for dimensions.\"><figcaption>bowl orbit ratio schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use a right triangle in the axial cross-section. (b) Resolve its vertical component. (c) Use \\(\\omega^2=\\frac{g}{d}\\) for each orbit.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{8}{5}\\) m</p><p><strong>(b)</strong></p><p>\\(\\frac{50}{3}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{2 \\sqrt{3}}{3}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(r=\\sqrt{a^2-d^2}=\\frac{8}{5}\\).</p><p>\\(\\frac{8}{5}\\) m</p><h3>Part (b)</h3><p>\\(R(\\frac{d}{a})=mg\\), hence \\(R=\\frac{50}{3}\\) N.</p><p>\\(\\frac{50}{3}\\) N</p><h3>Part (c)</h3><p>\\(\\frac{\\omega_1}{\\omega}_2=\\sqrt{\\frac{d_2}{d_1}}=\\frac{2 \\sqrt{3}}{3}\\).</p><p>\\(\\frac{2 \\sqrt{3}}{3}\\)</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a right triangle in the axial cross-section.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{8}{5}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve its vertical component.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{50}{3}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(\\omega^2=\\frac{g}{d}\\) for each orbit.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{2 \\sqrt{3}}{3}\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-008"
+    },
+    {
+      "id": "cm9231-mc-023",
+      "family_uid": "fm-circular-l3-mc-smooth-conical-surface",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "short",
+      "prompt_html": "<p>A cone has vertical axis, semi-vertical angle alpha, and vertex below the particle. Which is the upward component of the normal reaction on its inside?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(R\\sin\\alpha\\)</p>",
+      "solution_html": "<p>The normal is perpendicular to the cone generator.</p><p>\\(R\\sin\\alpha\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(R\\)",
+            "1": "\\(R\\sin\\alpha\\)",
+            "2": "\\(R\\tan\\alpha\\)",
+            "3": "\\(R\\cos\\alpha\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(R\\sin\\alpha\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-023"
+    },
+    {
+      "id": "cm9231-mc-024",
+      "family_uid": "fm-circular-l3-mc-smooth-conical-surface",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg describes horizontal circles on the inside of a smooth fixed cone with vertical axis, vertex at the bottom. The semi-vertical angle alpha satisfies \\(\\sin\\alpha=\\frac{3}{5}\\). The orbit is 6 m above the vertex. Find the speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve inward: \\(R\\cos\\alpha=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p>7.75 m/s</p>",
+      "solution_html": "<p>\\(v^2=rg\\cot\\alpha=gh=60\\).</p><p>7.75 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "60 m/s",
+            "1": "15.5 m/s",
+            "2": "7.75 m/s",
+            "3": "3.87 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 7.75 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-024"
+    },
+    {
+      "id": "cm9231-short-034",
+      "family_uid": "fm-circular-l3-short-smooth-conical-surface",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(1\\) kg describes horizontal circles on the inside of a smooth fixed cone with vertical axis, vertex at the bottom. The semi-vertical angle alpha satisfies \\(\\sin\\alpha=\\frac{5}{13}\\). The orbit is 3 m above the vertex. Find the orbit radius.</p>",
+      "hint_html": "<p>Use \\(r=h\\tan\\alpha\\).</p>",
+      "answer_html": "<p>\\(\\frac{5}{4}\\) m</p>",
+      "solution_html": "<p>\\(r=\\frac{h\\sin\\alpha}{\\cos}\\alpha=\\frac{5}{4}\\).</p><p>\\(\\frac{5}{4}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5/4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5/4",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5}{4}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-034"
+    },
+    {
+      "id": "cm9231-short-035",
+      "family_uid": "fm-circular-l3-short-smooth-conical-surface",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{4}{3}\\) kg describes horizontal circles on the inside of a smooth fixed cone with vertical axis, vertex at the bottom. The semi-vertical angle alpha satisfies \\(\\sin\\alpha=\\frac{3}{5}\\). The orbit is 4 m above the vertex. Find the reaction.</p>",
+      "hint_html": "<p>The normal has vertical component \\(R\\sin\\alpha\\).</p>",
+      "answer_html": "<p>\\(\\frac{200}{9}\\) N</p>",
+      "solution_html": "<p>\\(r=\\frac{h\\sin\\alpha}{\\cos}\\alpha=3\\).</p><p>\\(R=\\frac{mg}{\\sin}\\alpha=\\frac{200}{9}\\).</p><p>\\(\\frac{200}{9}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "200/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "200/9",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{200}{9}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-035"
+    },
+    {
+      "id": "cm9231-short-036",
+      "family_uid": "fm-circular-l3-short-smooth-conical-surface",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{3}\\) kg describes horizontal circles on the inside of a smooth fixed cone with vertical axis, vertex at the bottom. The semi-vertical angle alpha satisfies \\(\\sin\\alpha=\\frac{5}{13}\\). The orbit is 5 m above the vertex. Find the speed.</p>",
+      "hint_html": "<p>Resolve inward: \\(R\\cos\\alpha=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p>\\(5 \\sqrt{2}\\) m/s</p>",
+      "solution_html": "<p>\\(r=\\frac{h\\sin\\alpha}{\\cos}\\alpha=\\frac{25}{12}\\).</p><p>\\(R=\\frac{mg}{\\sin}\\alpha=\\frac{130}{3}\\).</p><p>\\(v^2=rg\\cot\\alpha=gh=50\\).</p><p>\\(5 \\sqrt{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(2)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5 \\sqrt{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-036"
+    },
+    {
+      "id": "cm9231-written-009",
+      "family_uid": "cm9231-written-009",
+      "lesson": "conical",
+      "title": "Smooth conical surface",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(\\frac{2}{3}\\) kg describes horizontal circles on the inside of a smooth fixed cone with vertical axis, vertex at the bottom. The semi-vertical angle alpha satisfies \\(\\sin\\alpha=\\frac{3}{5}\\). The orbit is 2 m above the vertex.</p><ol class=\"exam-parts\"><li><p>Find the orbit radius.</p> <span>[2]</span></li><li><p>Find the reaction.</p> <span>[2]</span></li><li><p>Find the speed.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-009.svg\" width=\"440\" height=\"240\" alt=\"smooth conical surface schematic; refer to the written data for dimensions.\"><figcaption>smooth conical surface schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use \\(r=h\\tan\\alpha\\). (b) The normal has vertical component \\(R\\sin\\alpha\\). (c) Resolve inward: \\(R\\cos\\alpha=\\frac{mv^2}{r}\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{3}{2}\\) m</p><p><strong>(b)</strong></p><p>\\(\\frac{100}{9}\\) N</p><p><strong>(c)</strong></p><p>\\(2 \\sqrt{5}\\) m/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(r=\\frac{h\\sin\\alpha}{\\cos}\\alpha=\\frac{3}{2}\\).</p><p>\\(\\frac{3}{2}\\) m</p><h3>Part (b)</h3><p>\\(R=\\frac{mg}{\\sin}\\alpha=\\frac{100}{9}\\).</p><p>\\(\\frac{100}{9}\\) N</p><h3>Part (c)</h3><p>\\(v^2=rg\\cot\\alpha=gh=20\\).</p><p>\\(2 \\sqrt{5}\\) m/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(r=h\\tan\\alpha\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{2}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The normal has vertical component \\(R\\sin\\alpha\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{100}{9}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve inward: \\(R\\cos\\alpha=\\frac{mv^2}{r}\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 \\sqrt{5}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-009"
     }
   ]
 }
