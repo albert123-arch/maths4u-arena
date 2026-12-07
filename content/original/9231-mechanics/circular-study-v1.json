@@ -2838,5 +2838,261 @@
     },
     "related": [],
     "previousChecks": []
+  },
+  "fm_circular_connected": {
+    "updatedOn": "2026-12-08",
+    "description": "Multiple strings and elastic constraints for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
+    "sections": [
+      {
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Find tensions in unequal strings, detect slackening, and use actual stretched length in Hooke's law problems.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Resolve each tension using its own length and vertical separation. The Hooke application is optional and does not gate section 3.3.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/05-strings.svg\" width=\"153\" height=\"203\" alt=\"Two taut strings with different lengths and vertical components.\"><figcaption>Two taut strings with different lengths and vertical components.</figcaption></figure><p>Suppose a particle moves at horizontal radius \\(r\\), with its upper and lower fixed attachments at vertical distances \\(h_1\\) above and \\(h_2\\) below it. The taut lengths are \\(L_1=\\sqrt{r^2+h_1^2}\\) and \\(L_2=\\sqrt{r^2+h_2^2}\\). Define \\(c_i=\\frac{h_i}{L_i}\\) and \\(s_i=\\frac{r}{L_i}\\). If the particle lies between attachment levels,</p><p>\\[c_1T_1-c_2T_2=mg,\\qquad s_1T_1+s_2T_2=mr\\omega^2.\\]</p><p>Solve and require both tensions nonnegative. When a calculated tension would be negative, that two-taut-string configuration is infeasible; do not simply put zero into all the old equations and keep the same geometry.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l05-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>Equal strings of length 5 m attach to points 8 m apart vertically; a 1 kg particle rotates midway between their levels with \\(\\omega=2\\). Find both tensions.</p>",
+            "fields": [
+              {
+                "key": "upper",
+                "label": "Upper tension",
+                "type": "number",
+                "expected": "65/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "65/4",
+                  "unit": "N",
+                  "precision": "3sf"
+                }
+              },
+              {
+                "key": "lower",
+                "label": "Lower tension",
+                "type": "number",
+                "expected": "15/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "15/4",
+                  "unit": "N",
+                  "precision": "3sf"
+                }
+              }
+            ],
+            "hint": "<p>Find the radius first. The vertical tension components oppose each other; their inward components add.</p>",
+            "solution": "<p>The particle is midway, so \\(h_1=h_2=4\\) m and \\(r=\\sqrt{25-16}=3\\) m. Put \\(A=\\frac{T_1}{5}\\), \\(B=\\frac{T_2}{5}\\). Then \\(4A-4B=10\\) and \\(A+B=4\\), giving \\(A=\\frac{13}{4}\\), \\(B=\\frac{3}{4}\\). Thus \\(T_1=\\frac{65}{4}\\), \\(T_2=\\frac{15}{4}\\) N.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l05-explorer",
+            "chapter": "circular",
+            "exploration": "strings"
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l05-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Two strings connect a particle at a knot to different fixed points. Must their tensions be equal?</p>",
+            "fields": [
+              {
+                "key": "equal",
+                "label": "Tensions at a knot",
+                "type": "choice",
+                "options": {
+                  "A": "Yes, because both strings are light.",
+                  "B": "No: two different string constraints can exert different tensions.",
+                  "C": "Yes, whenever the particle has constant speed."
+                },
+                "expected": "B"
+              }
+            ],
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>Light strings have no mass, but they are different constraints. Only a single freely sliding light string through a smooth guide has equal tension along it. Solve the two force components before comparing \\(T_1,T_2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A negative required tension is not compression in a string. The old two-taut-string geometry must not be silently continued.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use separate lengths and tensions. Keep the optional elastic calculation separate, and use actual stretched length there.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l05-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>Equal strings of length \\(5\\) m attach to supports \\(6\\) m apart vertically. A \\(2\\) kg particle rotates midway with \\(\\omega=2\\) rad/s. Find both tensions and the minimum angular speed for this two-taut-string configuration.</p>",
+            "fields": [
+              {
+                "key": "upper",
+                "label": "Upper tension",
+                "type": "number",
+                "expected": "110/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "110/3",
+                  "unit": "N",
+                  "precision": "3sf"
+                }
+              },
+              {
+                "key": "lower",
+                "label": "Lower tension",
+                "type": "number",
+                "expected": "10/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "10/3",
+                  "unit": "N",
+                  "precision": "3sf"
+                }
+              },
+              {
+                "key": "minimum",
+                "label": "Minimum angular speed",
+                "type": "number",
+                "expected": "sqrt(10/3)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "sqrt(10/3)",
+                  "unit": "rad/s",
+                  "precision": "3sf"
+                }
+              }
+            ],
+            "hint": "<p>Use separate vertical separations and lengths. The lower-string boundary is \\(T_2=0\\), not \\(T_1=0\\).</p>",
+            "solution": "<p>Now \\(h_1=h_2=3\\) and \\(r=4\\). With \\(A=\\frac{T_1}{5}\\), \\(B=\\frac{T_2}{5}\\), \\(3A-3B=20\\) and \\(A+B=8\\). Thus \\(A=\\frac{22}{3}\\), \\(B=\\frac{2}{3}\\), so \\(T_1=\\frac{110}{3}\\), \\(T_2=\\frac{10}{3}\\) N. At \\(T_2=0\\), \\(\\omega^2=\\frac{g}{h_1}=\\frac{10}{3}\\), giving the minimum \\(\\sqrt{\\frac{10}{3}}\\) rad/s.</p>"
+          }
+        ]
+      },
+      {
+        "id": "optional-circular-v1",
+        "label": "Optional cross-topic application",
+        "title": "Optional: elastic conical motion (section 3.4)",
+        "minutes": 12,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Review Hooke's law first. This extension is separate from the core inextensible-string checks.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 5A — asymmetric strings",
+        "question": "<p>A \\(2\\) kg particle rotates horizontally at radius \\(3\\) m between two fixed supports. Their vertical separations above and below the particle are \\(4\\) m and \\(\\sqrt{7}\\) m. At \\(\\omega=3\\) rad/s, find both tensions and the limiting angular speed when the lower tension is zero.</p>",
+        "solution": [
+          "<p>\\[\\frac45T_1-\\frac{\\sqrt{7}}{4}T_2=20,\\qquad \\frac35T_1+\\frac34T_2=54.\\]</p>",
+          "<p>Equivalently set \\(A=\\frac{T_1}{5}\\), \\(B=\\frac{T_2}{4}\\). Then \\(4A-\\sqrt{7}B=20\\) and \\(A+B=18\\). Hence \\(B=\\frac{52}{4+\\sqrt{7}}\\), \\(A=18-B\\). Thus \\(T_1\\approx50.9\\) N, \\(T_2\\approx31.3\\) N. Both are positive. At the limiting speed with lower string just slack, \\(B=0\\), \\(A=5\\), so \\(\\omega^2=\\frac{5}{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5B — elastic conical pendulum (cross-topic §3.4)",
+        "question": "<p>An elastic string has natural length 1 m and modulus 60 N. A 2 kg particle moves in a horizontal circle with the stretched string at angle \\(60^\\circ\\) to the vertical. Find the extension, orbit radius and angular speed.</p>",
+        "solution": [
+          "<p>\\[T=\\frac{mg}{\\cos}60^\\circ=40,\\qquad T=\\frac{60x}{1}\\quad\\Rightarrow\\quad x=\\frac{2}{3.}\\]</p>",
+          "<p>The stretched length is \\(L=\\frac{5}{3}\\), not \\(\\frac{2}{3}\\). Hence \\(r=\\frac{5\\sqrt{3}}{6}\\) m and \\(\\omega^2=\\frac{T}{mL}=12\\). A further mixed application is a particle on a rough disc attached by a horizontal elastic string to the centre: the extension is \\(r-l>0\\), \\(T=\\frac{\\lambda(r-l)}{l}\\), and \\(|mr\\omega^2-T|\\leq\\mu mg\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5C — reconstruct speed from a measured tension",
+        "question": "<p>A \\(2.25\\) kg particle rotates at radius \\(2\\) m between fixed supports. The upper vertical separation is \\(3\\) m and the lower is \\(1.5\\) m. The lower tension is \\(2.5\\) N. Find angular speed and upper tension.</p>",
+        "solution": [
+          "<p>\\(L_1=\\sqrt{13}\\), \\(L_2=\\frac{5}{2}\\), so \\(B=\\frac{T_2}{L_2}=1\\) N/m. Vertically \\(3A-(\\frac{3}{2})B=\\frac{45}{2}\\), hence \\(A=8\\) N/m.</p>",
+          "<p>Radially \\(A+B=m\\omega^2\\), so \\(9=(\\frac{9}{4})\\omega^2\\) and \\(\\omega=2\\) rad/s.</p>",
+          "<p>\\(T_1=AL_1=8\\sqrt{13}\\) N; both tensions are nonnegative.</p>"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Taut string",
+        "definition": "<p>A string at its full length that can exert tension but cannot push.</p>"
+      },
+      {
+        "term": "Unequal constraints",
+        "definition": "<p>Different strings may have different slopes and tensions.</p>"
+      },
+      {
+        "term": "Vertical separation",
+        "definition": "<p>Use each signed height difference in its vertical tension component.</p>"
+      },
+      {
+        "term": "Slackening boundary",
+        "definition": "<p>Zero required tension marks a candidate boundary; a negative tension invalidates the assumed geometry.</p>"
+      },
+      {
+        "term": "Natural length",
+        "definition": "<p>Unstretched length of an elastic string, used only in the optional Hooke application.</p>"
+      },
+      {
+        "term": "Stretched length",
+        "definition": "<p>Natural length plus extension, the actual slant length in the geometry.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>For two taut strings, \\(L_i=\\sqrt{r^2+h_i^2}\\), \\(A=\\frac{T_1}{L_1}\\), \\(B=\\frac{T_2}{L_2}\\). Then \\(h_1A-h_2B=mg\\), \\(A+B=m\\omega^2\\). Require \\(T_1,T_2\\geq0\\); when both supports straddle the orbit, the lower boundary is \\(\\omega^2=\\frac{g}{h_1}\\). Optional §3.4: \\(T=\\frac{\\lambda x}{l}\\) and actual length \\(L=l+x\\). Never use extension alone as the slant length.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/05-strings.svg\" width=\"153\" height=\"203\" alt=\"Two taut strings with different lengths and vertical components.\"><figcaption>Two taut strings with different lengths and vertical components.</figcaption></figure>",
+      "checks": "<p>Equal \\(5\\) m strings, support gap \\(8\\) m, mass \\(1\\) kg, \\(\\omega=2\\): check \\(r=3\\), \\(T_1=\\frac{65}{4}\\), \\(T_2=\\frac{15}{4}\\) N.</p>",
+      "examTip": "<p>Use separate lengths and tensions. Keep the optional elastic calculation separate, and use actual stretched length there.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [
+      {
+        "title": "Hooke's law — prerequisite for optional elastic strings",
+        "href": "/courses/maths4u-9231-mechanics/chapters/hookes-law"
+      }
+    ],
+    "previousChecks": []
   }
 }

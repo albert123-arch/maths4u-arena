@@ -146,6 +146,41 @@
       ]
     },
     {
+      "key": "connected",
+      "id": "fm_circular_connected",
+      "title": "Multiple strings and elastic constraints",
+      "summary": "Find tensions in unequal strings, detect slackening, and use actual stretched length in Hooke's law problems.",
+      "objective": "Find tensions in unequal strings, detect slackening, and use actual stretched length in Hooke's law problems.",
+      "before": "<p>Resolve each tension using its own length and vertical separation. The Hooke application is optional and does not gate section 3.3.</p>",
+      "ideas": "<figure><img src=\"/assets/study/9231-mechanics/circular-v1/05-strings.svg\" width=\"153\" height=\"203\" alt=\"Two taut strings with different lengths and vertical components.\"><figcaption>Two taut strings with different lengths and vertical components.</figcaption></figure><p>Suppose a particle moves at horizontal radius \\(r\\), with its upper and lower fixed attachments at vertical distances \\(h_1\\) above and \\(h_2\\) below it. The taut lengths are \\(L_1=\\sqrt{r^2+h_1^2}\\) and \\(L_2=\\sqrt{r^2+h_2^2}\\). Define \\(c_i=\\frac{h_i}{L_i}\\) and \\(s_i=\\frac{r}{L_i}\\). If the particle lies between attachment levels,</p><p>\\[c_1T_1-c_2T_2=mg,\\qquad s_1T_1+s_2T_2=mr\\omega^2.\\]</p><p>Solve and require both tensions nonnegative. When a calculated tension would be negative, that two-taut-string configuration is infeasible; do not simply put zero into all the old equations and keep the same geometry.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
+      "mistakes": [
+        "A negative required tension is not compression in a string. The old two-taut-string geometry must not be silently continued.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 5A — asymmetric strings",
+          "question": "<p>A \\(2\\) kg particle rotates horizontally at radius \\(3\\) m between two fixed supports. Their vertical separations above and below the particle are \\(4\\) m and \\(\\sqrt{7}\\) m. At \\(\\omega=3\\) rad/s, find both tensions and the limiting angular speed when the lower tension is zero.</p>",
+          "solution": "<p>\\[\\frac45T_1-\\frac{\\sqrt{7}}{4}T_2=20,\\qquad \\frac35T_1+\\frac34T_2=54.\\]</p><p>Equivalently set \\(A=\\frac{T_1}{5}\\), \\(B=\\frac{T_2}{4}\\). Then \\(4A-\\sqrt{7}B=20\\) and \\(A+B=18\\). Hence \\(B=\\frac{52}{4+\\sqrt{7}}\\), \\(A=18-B\\). Thus \\(T_1\\approx50.9\\) N, \\(T_2\\approx31.3\\) N. Both are positive. At the limiting speed with lower string just slack, \\(B=0\\), \\(A=5\\), so \\(\\omega^2=\\frac{5}{2}\\).</p>",
+          "verification": "fm-circular-v1-l05-example-1"
+        },
+        {
+          "title": "Worked example 5B — elastic conical pendulum (cross-topic §3.4)",
+          "question": "<p>An elastic string has natural length 1 m and modulus 60 N. A 2 kg particle moves in a horizontal circle with the stretched string at angle \\(60^\\circ\\) to the vertical. Find the extension, orbit radius and angular speed.</p>",
+          "solution": "<p>\\[T=\\frac{mg}{\\cos}60^\\circ=40,\\qquad T=\\frac{60x}{1}\\quad\\Rightarrow\\quad x=\\frac{2}{3.}\\]</p><p>The stretched length is \\(L=\\frac{5}{3}\\), not \\(\\frac{2}{3}\\). Hence \\(r=\\frac{5\\sqrt{3}}{6}\\) m and \\(\\omega^2=\\frac{T}{mL}=12\\). A further mixed application is a particle on a rough disc attached by a horizontal elastic string to the centre: the extension is \\(r-l>0\\), \\(T=\\frac{\\lambda(r-l)}{l}\\), and \\(|mr\\omega^2-T|\\leq\\mu mg\\).</p>",
+          "verification": "fm-circular-v1-l05-example-2"
+        },
+        {
+          "title": "Worked example 5C — reconstruct speed from a measured tension",
+          "question": "<p>A \\(2.25\\) kg particle rotates at radius \\(2\\) m between fixed supports. The upper vertical separation is \\(3\\) m and the lower is \\(1.5\\) m. The lower tension is \\(2.5\\) N. Find angular speed and upper tension.</p>",
+          "solution": "<p>\\(L_1=\\sqrt{13}\\), \\(L_2=\\frac{5}{2}\\), so \\(B=\\frac{T_2}{L_2}=1\\) N/m. Vertically \\(3A-(\\frac{3}{2})B=\\frac{45}{2}\\), hence \\(A=8\\) N/m.</p><p>Radially \\(A+B=m\\omega^2\\), so \\(9=(\\frac{9}{4})\\omega^2\\) and \\(\\omega=2\\) rad/s.</p><p>\\(T_1=AL_1=8\\sqrt{13}\\) N; both tensions are nonnegative.</p>",
+          "verification": "fm-circular-v1-l05-example-3"
+        }
+      ]
+    },
+    {
       "key": "vertical",
       "id": "fm_circular_vertical",
       "title": "Vertical circles: energy and signed radial forces",
@@ -4337,6 +4372,1081 @@
         }
       ],
       "verification": "cm9231-written-013"
+    },
+    {
+      "id": "cm9231-mc-033",
+      "family_uid": "fm-circular-l5-mc-asymmetric-strings",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "short",
+      "prompt_html": "<p>A two-taut-string calculation yields a negative tension for the lower string. What does this mean?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>That assumed geometry cannot be maintained by the two taut strings</p>",
+      "solution_html": "<p>An ordinary string cannot transmit compression.</p><p>That assumed geometry cannot be maintained by the two taut strings</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "That assumed geometry cannot be maintained by the two taut strings",
+            "1": "Both tensions must be negated",
+            "2": "The radial acceleration is negative",
+            "3": "The string pushes the particle"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: That assumed geometry cannot be maintained by the two taut strings</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-033"
+    },
+    {
+      "id": "cm9231-mc-034",
+      "family_uid": "fm-circular-l5-mc-asymmetric-strings",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg describes a horizontal circle of radius 7 m. Its two strings connect to fixed points on the axis at distances \\(\\frac{28}{3}\\) m above and \\(\\frac{21}{4}\\) m below the orbit plane. Both are taut. The angular speed is 7 rad/s. Find the least angular speed for both strings to be at full extension in this geometry. Choose the best rounded value.</p>",
+      "hint_html": "<p>Put \\(T_2=0\\) and check \\(T_1>0\\).</p>",
+      "answer_html": "<p>1.04 rad/s</p>",
+      "solution_html": "<p>\\(B\\geq0\\) requires \\(\\frac{\\omega^2\\geq g}{h_1}\\), giving the limiting value \\(\\frac{\\sqrt{210}}{14}\\).</p><p>1.04 rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "1.04 rad/s",
+            "1": "1.07 rad/s",
+            "2": "2.07 rad/s",
+            "3": "0.518 rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.04 rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-034"
+    },
+    {
+      "id": "cm9231-short-049",
+      "family_uid": "fm-circular-l5-short-asymmetric-strings",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg describes a horizontal circle of radius 4 m. Its two strings connect to fixed points on the axis at distances \\(\\frac{16}{3}\\) m above and \\(3\\) m below the orbit plane. Both are taut. The angular speed is 4 rad/s. Find the least angular speed for both strings to be at full extension in this geometry.</p>",
+      "hint_html": "<p>Put \\(T_2=0\\) and check \\(T_1>0\\).</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{30}}{4}\\) rad/s</p>",
+      "solution_html": "<p>\\(A+B=m\\omega^2=32\\), \\(h_1A-h_2B=mg=20\\). Solving gives \\(A=\\frac{348}{25}\\), so \\(T_1=L_1A=\\frac{464}{5}\\) N.</p><p>\\(B=\\frac{m(h_1\\omega^2-g)}{h_1+h_2}=\\frac{452}{25}\\). Hence \\(T_2=L_2B=\\frac{452}{5}\\) N.</p><p>\\(B\\geq0\\) requires \\(\\frac{\\omega^2\\geq g}{h_1}\\), giving the limiting value \\(\\frac{\\sqrt{30}}{4}\\).</p><p>\\(\\frac{\\sqrt{30}}{4}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(30)/4",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(30)/4",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{\\sqrt{30}}{4}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-049"
+    },
+    {
+      "id": "cm9231-short-050",
+      "family_uid": "fm-circular-l5-short-asymmetric-strings",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg describes a horizontal circle of radius 5 m. Its two strings connect to fixed points on the axis at distances \\(\\frac{20}{3}\\) m above and \\(\\frac{15}{4}\\) m below the orbit plane. Both are taut. The angular speed is 5 rad/s. Find the upper tension.</p>",
+      "hint_html": "<p>Set \\(A=\\frac{T_1}{L_1},B=\\frac{T_2}{L_2}\\) and resolve.</p>",
+      "answer_html": "<p>\\(249\\) N</p>",
+      "solution_html": "<p>\\(A+B=m\\omega^2=75\\), \\(h_1A-h_2B=mg=30\\). Solving gives \\(A=\\frac{747}{25}\\), so \\(T_1=L_1A=249\\) N.</p><p>\\(249\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "249",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "249",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(249\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-050"
+    },
+    {
+      "id": "cm9231-short-051",
+      "family_uid": "fm-circular-l5-short-asymmetric-strings",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg describes a horizontal circle of radius 6 m. Its two strings connect to fixed points on the axis at distances \\(8\\) m above and \\(\\frac{9}{2}\\) m below the orbit plane. Both are taut. The angular speed is 6 rad/s. Find the lower tension.</p>",
+      "hint_html": "<p>Use the same two force equations.</p>",
+      "answer_html": "<p>\\(\\frac{3336}{5}\\) N</p>",
+      "solution_html": "<p>\\(A+B=m\\omega^2=144\\), \\(h_1A-h_2B=mg=40\\). Solving gives \\(A=\\frac{1376}{25}\\), so \\(T_1=L_1A=\\frac{2752}{5}\\) N.</p><p>\\(B=\\frac{m(h_1\\omega^2-g)}{h_1+h_2}=\\frac{2224}{25}\\). Hence \\(T_2=L_2B=\\frac{3336}{5}\\) N.</p><p>\\(\\frac{3336}{5}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3336/5",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3336/5",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3336}{5}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-051"
+    },
+    {
+      "id": "cm9231-written-014",
+      "family_uid": "cm9231-written-014",
+      "lesson": "connected",
+      "title": "Asymmetric strings",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg describes a horizontal circle of radius 3 m. Its two strings connect to fixed points on the axis at distances \\(4\\) m above and \\(\\frac{9}{4}\\) m below the orbit plane. Both are taut. The angular speed is 3 rad/s.</p><ol class=\"exam-parts\"><li><p>Find the upper tension.</p> <span>[3]</span></li><li><p>Find the lower tension.</p> <span>[3]</span></li><li><p>Find the least angular speed for both strings to be at full extension in this geometry.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-014.svg\" width=\"440\" height=\"240\" alt=\"asymmetric strings schematic; refer to the written data for dimensions.\"><figcaption>asymmetric strings schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Set \\(A=\\frac{T_1}{L_1},B=\\frac{T_2}{L_2}\\) and resolve. (b) Use the same two force equations. (c) Put \\(T_2=0\\) and check \\(T_1>0\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{121}{5}\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{78}{5}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{\\sqrt{10}}{2}\\) rad/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(A+B=m\\omega^2=9\\), \\(h_1A-h_2B=mg=10\\). Solving gives \\(A=\\frac{121}{25}\\), so \\(T_1=L_1A=\\frac{121}{5}\\) N.</p><p>\\(\\frac{121}{5}\\) N</p><h3>Part (b)</h3><p>\\(B=\\frac{m(h_1\\omega^2-g)}{h_1+h_2}=\\frac{104}{25}\\). Hence \\(T_2=L_2B=\\frac{78}{5}\\) N.</p><p>\\(\\frac{78}{5}\\) N</p><h3>Part (c)</h3><p>\\(B\\geq0\\) requires \\(\\frac{\\omega^2\\geq g}{h_1}\\), giving the limiting value \\(\\frac{\\sqrt{10}}{2}\\).</p><p>\\(\\frac{\\sqrt{10}}{2}\\) rad/s</p>",
+      "marks": 8,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set \\(A=\\frac{T_1}{L_1},B=\\frac{T_2}{L_2}\\) and resolve.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{121}{5}\\) N with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the same two force equations.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{78}{5}\\) N with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Put \\(T_2=0\\) and check \\(T_1>0\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{10}}{2}\\) rad/s.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-014"
+    },
+    {
+      "id": "cm9231-mc-035",
+      "family_uid": "fm-circular-l5-mc-smooth-ring-counterweight",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "short",
+      "prompt_html": "<p>A single light string passes freely through a smooth guide. Which statement is valid?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>The tension is equal on the two sides of the guide</p>",
+      "solution_html": "<p>The ideal light string and smooth guide imply equal tension.</p><p>The tension is equal on the two sides of the guide</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "The tension is equal on the two sides of the guide",
+            "1": "The masses must be equal",
+            "2": "The two tensions are unrelated",
+            "3": "Both particles must accelerate equally"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The tension is equal on the two sides of the guide</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-035"
+    },
+    {
+      "id": "cm9231-mc-036",
+      "family_uid": "fm-circular-l5-mc-smooth-ring-counterweight",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "variant",
+      "prompt_html": "<p>A light inextensible string passes freely through a fixed smooth ring O. A mass 12 kg hangs stationary on one end. The other end supports a mass 6 kg rotating in a horizontal circle of radius \\(4\\) m below O. Find its angular speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(T=mL\\omega^2\\) for the conical motion.</p>",
+      "answer_html": "<p>2.08 rad/s</p>",
+      "solution_html": "<p>\\(\\omega^2=\\frac{T}{mL}=\\frac{5 \\sqrt{3}}{2}\\).</p><p>2.08 rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "4.16 rad/s",
+            "1": "2.08 rad/s",
+            "2": "1.04 rad/s",
+            "3": "4.33 rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 2.08 rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-036"
+    },
+    {
+      "id": "cm9231-short-052",
+      "family_uid": "fm-circular-l5-short-smooth-ring-counterweight",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "short",
+      "prompt_html": "<p>A light inextensible string passes freely through a fixed smooth ring O. A mass 6 kg hangs stationary on one end. The other end supports a mass 3 kg rotating in a horizontal circle of radius \\(\\frac{5}{2}\\) m below O. Find the tension.</p>",
+      "hint_html": "<p>Balance the stationary hanging mass.</p>",
+      "answer_html": "<p>\\(60\\) N</p>",
+      "solution_html": "<p>\\(T=Mg=60\\) N.</p><p>\\(60\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "60",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "60",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(60\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-052"
+    },
+    {
+      "id": "cm9231-short-053",
+      "family_uid": "fm-circular-l5-short-smooth-ring-counterweight",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "variant",
+      "prompt_html": "<p>A light inextensible string passes freely through a fixed smooth ring O. A mass 8 kg hangs stationary on one end. The other end supports a mass 4 kg rotating in a horizontal circle of radius \\(3\\) m below O. Find the length of the rotating segment.</p>",
+      "hint_html": "<p>Use \\(T\\cos\\theta=mg\\) and \\(r=L\\sin\\theta\\).</p>",
+      "answer_html": "<p>\\(2 \\sqrt{3}\\) m</p>",
+      "solution_html": "<p>\\(T=Mg=80\\) N.</p><p>\\(\\cos\\theta=\\frac{m}{M}=\\frac{1}{2}\\), \\(L=\\frac{r}{\\sqrt{1-\\cos^2\\theta}}=2 \\sqrt{3}\\).</p><p>\\(2 \\sqrt{3}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(3)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(3)",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{3}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-053"
+    },
+    {
+      "id": "cm9231-short-054",
+      "family_uid": "fm-circular-l5-short-smooth-ring-counterweight",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "variant",
+      "prompt_html": "<p>A light inextensible string passes freely through a fixed smooth ring O. A mass 10 kg hangs stationary on one end. The other end supports a mass 5 kg rotating in a horizontal circle of radius \\(\\frac{7}{2}\\) m below O. Find its angular speed.</p>",
+      "hint_html": "<p>Use \\(T=mL\\omega^2\\) for the conical motion.</p>",
+      "answer_html": "<p>\\(\\frac{2 \\sqrt[4]{3} \\sqrt{35}}{7}\\) rad/s</p>",
+      "solution_html": "<p>\\(T=Mg=100\\) N.</p><p>\\(\\cos\\theta=\\frac{m}{M}=\\frac{1}{2}\\), \\(L=\\frac{r}{\\sqrt{1-\\cos^2\\theta}}=\\frac{7 \\sqrt{3}}{3}\\).</p><p>\\(\\omega^2=\\frac{T}{mL}=\\frac{20 \\sqrt{3}}{7}\\).</p><p>\\(\\frac{2 \\sqrt[4]{3} \\sqrt{35}}{7}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*3**(1/4)*sqrt(35)/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*3**(1/4)*sqrt(35)/7",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2 \\sqrt[4]{3} \\sqrt{35}}{7}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-054"
+    },
+    {
+      "id": "cm9231-written-015",
+      "family_uid": "cm9231-written-015",
+      "lesson": "connected",
+      "title": "Smooth ring counterweight",
+      "collection": "exam",
+      "prompt_html": "<p>A light inextensible string passes freely through a fixed smooth ring O. A mass 4 kg hangs stationary on one end. The other end supports a mass 2 kg rotating in a horizontal circle of radius \\(2\\) m below O.</p><ol class=\"exam-parts\"><li><p>Find the tension.</p> <span>[1]</span></li><li><p>Find the length of the rotating segment.</p> <span>[2]</span></li><li><p>Find its angular speed.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-015.svg\" width=\"440\" height=\"240\" alt=\"smooth ring counterweight schematic; refer to the written data for dimensions.\"><figcaption>smooth ring counterweight schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Balance the stationary hanging mass. (b) Use \\(T\\cos\\theta=mg\\) and \\(r=L\\sin\\theta\\). (c) Use \\(T=mL\\omega^2\\) for the conical motion.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(40\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{4 \\sqrt{3}}{3}\\) m</p><p><strong>(c)</strong></p><p>\\(\\sqrt[4]{3} \\sqrt{5}\\) rad/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T=Mg=40\\) N.</p><p>\\(40\\) N</p><h3>Part (b)</h3><p>\\(\\cos\\theta=\\frac{m}{M}=\\frac{1}{2}\\), \\(L=\\frac{r}{\\sqrt{1-\\cos^2\\theta}}=\\frac{4 \\sqrt{3}}{3}\\).</p><p>\\(\\frac{4 \\sqrt{3}}{3}\\) m</p><h3>Part (c)</h3><p>\\(\\omega^2=\\frac{T}{mL}=5 \\sqrt{3}\\).</p><p>\\(\\sqrt[4]{3} \\sqrt{5}\\) rad/s</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(40\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(T\\cos\\theta=mg\\) and \\(r=L\\sin\\theta\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{4 \\sqrt{3}}{3}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(T=mL\\omega^2\\) for the conical motion.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt[4]{3} \\sqrt{5}\\) rad/s.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-015"
+    },
+    {
+      "id": "cm9231-mc-037",
+      "family_uid": "fm-circular-l5-mc-elastic-conical-pendulum",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>An elastic string has natural length l and extension x. Which length is used to find the radius of a conical orbit?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(l+x\\)</p>",
+      "solution_html": "<p>Use the actual stretched geometry.</p><p>\\(l+x\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "\\(x\\)",
+            "1": "\\(l+x\\)",
+            "2": "\\(l\\)",
+            "3": "\\(l-x\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(l+x\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-037"
+    },
+    {
+      "id": "cm9231-mc-038",
+      "family_uid": "fm-circular-l5-mc-elastic-conical-pendulum",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A particle of mass 5 kg moves as a conical pendulum on an elastic string of natural length \\(\\frac{7}{2}\\) m and modulus 60 N. Its stretched string makes angle theta to the downward vertical, with \\(\\cos\\theta=\\frac{3}{5}\\). Find the angular speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use the stretched length \\(L=l+x\\) in \\(T=mL\\omega^2\\).</p>",
+      "answer_html": "<p>1.41 rad/s</p>",
+      "solution_html": "<p>\\(L=\\frac{301}{36}\\) m; \\(\\omega^2=\\frac{T}{mL}=\\frac{600}{301}\\).</p><p>1.41 rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "2.82 rad/s",
+            "1": "1.41 rad/s",
+            "2": "0.706 rad/s",
+            "3": "1.99 rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.41 rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-038"
+    },
+    {
+      "id": "cm9231-short-055",
+      "family_uid": "fm-circular-l5-short-elastic-conical-pendulum",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A particle of mass 2 kg moves as a conical pendulum on an elastic string of natural length \\(2\\) m and modulus 30 N. Its stretched string makes angle theta to the downward vertical, with \\(\\cos\\theta=\\frac{3}{5}\\). Find the extension.</p>",
+      "hint_html": "<p>Use Hooke’s law, \\(T=\\frac{\\lambda x}{l}\\).</p>",
+      "answer_html": "<p>\\(\\frac{20}{9}\\) m</p>",
+      "solution_html": "<p>\\(T=\\frac{mg}{\\frac{3}{5}}=\\frac{100}{3}\\) N.</p><p>\\(x=\\frac{Tl}{\\lambda}=\\frac{20}{9}\\) m.</p><p>\\(\\frac{20}{9}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "20/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "20/9",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{20}{9}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-055"
+    },
+    {
+      "id": "cm9231-short-056",
+      "family_uid": "fm-circular-l5-short-elastic-conical-pendulum",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A particle of mass 3 kg moves as a conical pendulum on an elastic string of natural length \\(\\frac{5}{2}\\) m and modulus 40 N. Its stretched string makes angle theta to the downward vertical, with \\(\\cos\\theta=\\frac{3}{5}\\). Find the angular speed.</p>",
+      "hint_html": "<p>Use the stretched length \\(L=l+x\\) in \\(T=mL\\omega^2\\).</p>",
+      "answer_html": "<p>\\(\\frac{4 \\sqrt{15}}{9}\\) rad/s</p>",
+      "solution_html": "<p>\\(T=\\frac{mg}{\\frac{3}{5}}=50\\) N.</p><p>\\(x=\\frac{Tl}{\\lambda}=\\frac{25}{8}\\) m.</p><p>\\(L=\\frac{45}{8}\\) m; \\(\\omega^2=\\frac{T}{mL}=\\frac{80}{27}\\).</p><p>\\(\\frac{4 \\sqrt{15}}{9}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4*sqrt(15)/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4*sqrt(15)/9",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{4 \\sqrt{15}}{9}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-056"
+    },
+    {
+      "id": "cm9231-short-057",
+      "family_uid": "fm-circular-l5-short-elastic-conical-pendulum",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A particle of mass 4 kg moves as a conical pendulum on an elastic string of natural length \\(3\\) m and modulus 50 N. Its stretched string makes angle theta to the downward vertical, with \\(\\cos\\theta=\\frac{3}{5}\\). Find the tension.</p>",
+      "hint_html": "<p>Resolve vertically.</p>",
+      "answer_html": "<p>\\(\\frac{200}{3}\\) N</p>",
+      "solution_html": "<p>\\(T=\\frac{mg}{\\frac{3}{5}}=\\frac{200}{3}\\) N.</p><p>\\(\\frac{200}{3}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "200/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "200/3",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{200}{3}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-057"
+    },
+    {
+      "id": "cm9231-written-016",
+      "family_uid": "cm9231-written-016",
+      "lesson": "connected",
+      "title": "Elastic conical pendulum",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A particle of mass 1 kg moves as a conical pendulum on an elastic string of natural length \\(\\frac{3}{2}\\) m and modulus 20 N. Its stretched string makes angle theta to the downward vertical, with \\(\\cos\\theta=\\frac{3}{5}\\).</p><ol class=\"exam-parts\"><li><p>Find the tension.</p> <span>[2]</span></li><li><p>Find the extension.</p> <span>[2]</span></li><li><p>Find the angular speed.</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-016.svg\" width=\"440\" height=\"240\" alt=\"elastic conical pendulum schematic; refer to the written data for dimensions.\"><figcaption>elastic conical pendulum schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Resolve vertically. (b) Use Hooke’s law, \\(T=\\frac{\\lambda x}{l}\\). (c) Use the stretched length \\(L=l+x\\) in \\(T=mL\\omega^2\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{50}{3}\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{5}{4}\\) m</p><p><strong>(c)</strong></p><p>\\(\\frac{10 \\sqrt{66}}{33}\\) rad/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T=\\frac{mg}{\\frac{3}{5}}=\\frac{50}{3}\\) N.</p><p>\\(\\frac{50}{3}\\) N</p><h3>Part (b)</h3><p>\\(x=\\frac{Tl}{\\lambda}=\\frac{5}{4}\\) m.</p><p>\\(\\frac{5}{4}\\) m</p><h3>Part (c)</h3><p>\\(L=\\frac{11}{4}\\) m; \\(\\omega^2=\\frac{T}{mL}=\\frac{200}{33}\\).</p><p>\\(\\frac{10 \\sqrt{66}}{33}\\) rad/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{50}{3}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use Hooke’s law, \\(T=\\frac{\\lambda x}{l}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{5}{4}\\) m.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the stretched length \\(L=l+x\\) in \\(T=mL\\omega^2\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{10 \\sqrt{66}}{33}\\) rad/s with the required interpretation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-016"
+    },
+    {
+      "id": "cm9231-mc-039",
+      "family_uid": "fm-circular-l5-mc-elastic-rough-disc",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A horizontal elastic string has modulus lambda, natural length l and actual length r greater than l. What is its tension?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\frac{\\lambda(r-l)}{l}\\)</p>",
+      "solution_html": "<p>Hooke’s law uses extension divided by natural length.</p><p>\\(\\frac{\\lambda(r-l)}{l}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\frac{\\lambda l}{r-l}\\)",
+            "1": "\\(\\frac{\\lambda(r-l)}{r}\\)",
+            "2": "\\(\\frac{\\lambda r}{l}\\)",
+            "3": "\\(\\frac{\\lambda(r-l)}{l}\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{\\lambda(r-l)}{l}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-039"
+    },
+    {
+      "id": "cm9231-mc-040",
+      "family_uid": "fm-circular-l5-mc-elastic-rough-disc",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A mass 6 kg is on a rough horizontal disc at radius \\(\\frac{7}{2}\\) m, joined to its centre by a horizontal elastic string of natural length \\(3\\) m and modulus 50 N. The coefficient of friction is 0.2. It rotates uniformly without slipping. Find the no-friction angular speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Set \\(mr\\omega^2=T\\).</p>",
+      "answer_html": "<p>0.63 rad/s</p>",
+      "solution_html": "<p>\\(\\omega=\\sqrt{\\frac{T}{mr}}=\\frac{5 \\sqrt{7}}{21}\\).</p><p>0.63 rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "0.397 rad/s",
+            "1": "1.26 rad/s",
+            "2": "0.315 rad/s",
+            "3": "0.63 rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.63 rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-040"
+    },
+    {
+      "id": "cm9231-short-058",
+      "family_uid": "fm-circular-l5-short-elastic-rough-disc",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A mass 3 kg is on a rough horizontal disc at radius \\(2\\) m, joined to its centre by a horizontal elastic string of natural length \\(\\frac{3}{2}\\) m and modulus 35 N. The coefficient of friction is 0.2. It rotates uniformly without slipping. Find the no-friction angular speed.</p>",
+      "hint_html": "<p>Set \\(mr\\omega^2=T\\).</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{70}}{6}\\) rad/s</p>",
+      "solution_html": "<p>\\(T=\\frac{\\lambda(r-l)}{l}=\\frac{35}{3}\\) N.</p><p>\\(|mr z^2-\\frac{T|\\leq mg}{5}\\). Thus \\(\\frac{17}{18}\\leq z^2\\leq \\frac{53}{18}\\) after restricting to nonnegative \\(z^2\\). Take square roots.</p><p>\\(\\omega=\\sqrt{\\frac{T}{mr}}=\\frac{\\sqrt{70}}{6}\\).</p><p>\\(\\frac{\\sqrt{70}}{6}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "sqrt(70)/6",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "sqrt(70)/6",
+            "precision": "3sf",
+            "unit": "rad/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{\\sqrt{70}}{6}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-058"
+    },
+    {
+      "id": "cm9231-short-059",
+      "family_uid": "fm-circular-l5-short-elastic-rough-disc",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A mass 4 kg is on a rough horizontal disc at radius \\(\\frac{5}{2}\\) m, joined to its centre by a horizontal elastic string of natural length \\(2\\) m and modulus 40 N. The coefficient of friction is 0.2. It rotates uniformly without slipping. Find the elastic tension.</p>",
+      "hint_html": "<p>Use the extension \\(r-l\\).</p>",
+      "answer_html": "<p>\\(10\\) N</p>",
+      "solution_html": "<p>\\(T=\\frac{\\lambda(r-l)}{l}=10\\) N.</p><p>\\(10\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "10",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "10",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(10\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-059"
+    },
+    {
+      "id": "cm9231-short-060",
+      "family_uid": "fm-circular-l5-short-elastic-rough-disc",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "variant",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A mass 5 kg is on a rough horizontal disc at radius \\(3\\) m, joined to its centre by a horizontal elastic string of natural length \\(\\frac{5}{2}\\) m and modulus 45 N. The coefficient of friction is 0.2. It rotates uniformly without slipping. Find the interval of possible angular speeds z.</p>",
+      "hint_html": "<p>Resolve inward with signed friction and impose its magnitude limit.</p>",
+      "answer_html": "<p>\\(0\\leq \\omega \\leq\\frac{\\sqrt{285}}{15}\\) rad/s</p>",
+      "solution_html": "<p>\\(T=\\frac{\\lambda(r-l)}{l}=9\\) N.</p><p>\\(|mr z^2-\\frac{T|\\leq mg}{5}\\). Thus \\(0\\leq z^2\\leq \\frac{19}{15}\\) after restricting to nonnegative \\(z^2\\). Take square roots.</p><p>\\(0\\leq \\omega \\leq\\frac{\\sqrt{285}}{15}\\) rad/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[0,sqrt(285)/15]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "0",
+              "precision": "3sf",
+              "unit": "rad/s"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "sqrt(285)/15",
+              "precision": "3sf",
+              "unit": "rad/s"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "omega"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\leq \\omega \\leq\\frac{\\sqrt{285}}{15}\\) rad/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-060"
+    },
+    {
+      "id": "cm9231-written-017",
+      "family_uid": "cm9231-written-017",
+      "lesson": "connected",
+      "title": "Elastic rough disc",
+      "collection": "exam",
+      "prompt_html": "<p><strong>Optional cross-topic 3.4</strong>. Review the linked prerequisite first.</p><p>A mass 2 kg is on a rough horizontal disc at radius \\(\\frac{3}{2}\\) m, joined to its centre by a horizontal elastic string of natural length \\(1\\) m and modulus 30 N. The coefficient of friction is 0.2. It rotates uniformly without slipping.</p><ol class=\"exam-parts\"><li><p>Find the elastic tension.</p> <span>[2]</span></li><li><p>Find the interval of possible angular speeds z.</p> <span>[3]</span></li><li><p>Find the no-friction angular speed.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-017.svg\" width=\"440\" height=\"240\" alt=\"elastic rough disc schematic; refer to the written data for dimensions.\"><figcaption>elastic rough disc schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use the extension \\(r-l\\). (b) Resolve inward with signed friction and impose its magnitude limit. (c) Set \\(mr\\omega^2=T\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(15\\) N</p><p><strong>(b)</strong></p><p>\\(\\frac{\\sqrt{33}}{3}\\leq \\omega \\leq\\frac{\\sqrt{57}}{3}\\) rad/s</p><p><strong>(c)</strong></p><p>\\(\\sqrt{5}\\) rad/s</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(T=\\frac{\\lambda(r-l)}{l}=15\\) N.</p><p>\\(15\\) N</p><h3>Part (b)</h3><p>\\(|mr z^2-\\frac{T|\\leq mg}{5}\\). Thus \\(\\frac{11}{3}\\leq z^2\\leq \\frac{19}{3}\\) after restricting to nonnegative \\(z^2\\). Take square roots.</p><p>\\(\\frac{\\sqrt{33}}{3}\\leq \\omega \\leq\\frac{\\sqrt{57}}{3}\\) rad/s</p><h3>Part (c)</h3><p>\\(\\omega=\\sqrt{\\frac{T}{mr}}=\\sqrt{5}\\).</p><p>\\(\\sqrt{5}\\) rad/s</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the extension \\(r-l\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(15\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve inward with signed friction and impose its magnitude limit.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{33}}{3}\\leq z \\leq\\frac{\\sqrt{57}}{3}\\) rad/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set \\(mr\\omega^2=T\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{5}\\) rad/s.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-017"
     }
   ]
 }
