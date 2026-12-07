@@ -3017,5 +3017,283 @@
       }
     ],
     "previousChecks": []
+  },
+  "fm_circular_events": {
+    "updatedOn": "2026-12-08",
+    "description": "Complete circles, turning points and slackness for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
+    "sections": [
+      {
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Compare physical events, handle boundary cases, distinguish strings, rods, surfaces and threaded beads.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Recall energy and signed radial force. Compare the first physically reachable root, not just algebraic zeros.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For a particle projected from the bottom with a taut string, put \\(k=\\frac{u^2}{gr}\\). While constrained,</p><p>\\[\\frac{v^2}{gr}=k-2+2\\cos\\theta,\\qquad \\frac{T}{mg}=k-2+3\\cos\\theta.\\]</p><p>Both expressions must be nonnegative. On the ascending half, \\(\\theta\\) increases from 0 to \\(\\pi\\) and both expressions decrease. Solve candidate conditions and compare their reachability.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/07-events.svg\" width=\"542\" height=\"188\" alt=\"Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.\"><figcaption>Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.</figcaption></figure><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Initial \\(k\\)</th><th scope=\"col\">First event / motion</th></tr></thead><tbody><tr><td>\\(0<k<2\\)</td><td>\\(v=0\\) below horizontal, tension positive; turns back</td></tr><tr><td>\\(k=2\\)</td><td>\\(v=T=0\\) at horizontal radius; limiting turning case</td></tr><tr><td>\\(2<k<5\\)</td><td>\\(T=0\\) above horizontal, with positive speed; slackens</td></tr><tr><td>\\(k=5\\)</td><td>\\(T=0\\) only at top, \\(v^2=gr\\); limiting full circle</td></tr><tr><td>\\(k>5\\)</td><td>Positive tension throughout a complete circle</td></tr></tbody></table></div><p>At \\(k=2\\) the particle can reverse along the taut arc; at \\(k=5\\) the string can remain at full extension through the top. Zero tension at an isolated instant is not sufficient to conclude that a finite free-flight phase follows. If a problem explicitly requires strictly positive tension throughout, use \\(k>5\\) instead of \\(k\\geq5\\).</p><p>A rigid light rod can transmit compression. A bead threaded onto a fixed smooth circular wire cannot leave merely because the radial force becomes zero. These bilateral constraints permit passage over the top when \\(u^2>4gr\\). At \\(u^2=4gr\\) the ideal motion approaches the unstable top with zero speed, not a completed revolution. A one-sided inside surface behaves like the taut string until contact fails.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l07-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>For \\(k=4\\), find the first slackening angle and speed in terms of \\(g,r\\).</p>",
+            "fields": [
+              {
+                "key": "cos",
+                "label": "Cosine of first slackening angle",
+                "type": "number",
+                "expected": "-2/3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-2/3",
+                  "unit": "",
+                  "precision": "exact"
+                }
+              },
+              {
+                "key": "theta",
+                "label": "Slackening angle in degrees",
+                "type": "number",
+                "expected": "131.81031489577862",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "131.81031489577862",
+                  "unit": "degrees",
+                  "precision": "1dp"
+                }
+              },
+              {
+                "key": "speed",
+                "label": "Speed at slackening",
+                "type": "polynomial",
+                "expected": "sqrt(2*g*r/3)",
+                "mechanics": {
+                  "kind": "formula",
+                  "expected": "sqrt(2*g*r/3)",
+                  "variables": [
+                    "g",
+                    "r"
+                  ],
+                  "positive": [
+                    "g",
+                    "r"
+                  ],
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Solve the force condition first, then check \\(v^2\\) there. Use degrees to one decimal place for the angle.</p>",
+            "solution": "<p>For \\(k=4\\), \\(\\frac{T}{mg}=2+3\\cos\\theta=0\\), so \\(\\cos\\theta=-\\frac{2}{3}\\) and \\(\\theta=131.8^\\circ\\). Energy gives \\(\\frac{v^2}{gr}=2+2\\cos\\theta=\\frac{2}{3}\\), hence \\(v=\\sqrt{\\frac{2gr}{3}}>0\\). A positive-speed release precedes the top.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l07-explorer",
+            "chapter": "circular",
+            "exploration": "events"
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l07-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>Is \\(u=2\\sqrt{gr}\\) sufficient for a string to complete a circle? For a rigid rod, does equality at that energy threshold give a finite-time revolution?</p>",
+            "fields": [
+              {
+                "key": "string",
+                "label": "String at u² = 4gr",
+                "type": "choice",
+                "options": {
+                  "A": "Yes: having enough energy alone is sufficient.",
+                  "B": "No: the string slackens before the top."
+                },
+                "expected": "B"
+              },
+              {
+                "key": "rod",
+                "label": "Rigid rod at u² = 4gr",
+                "type": "choice",
+                "options": {
+                  "A": "The top is passed in finite time.",
+                  "B": "The top is approached asymptotically; no finite revolution."
+                },
+                "expected": "B"
+              }
+            ],
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>The string needs \\(k\\geq5\\), so \\(k=4\\) is insufficient. A rigid rod requires \\(k>4\\) to pass the top in finite time; at equality its speed tends to zero near the unstable top.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A zero reaction or tension is a candidate event, not an automatic release. Energy alone is insufficient for a string.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the constraint and whether a zero-force instant may be traversed. Use strict inequalities for a finite rod revolution at the energy threshold.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l07-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A taut string starts at the bottom with \\(u^2=5gr\\). Name the motion, find \\(\\frac{T_{\\rm top}}{mg}\\) and \\(\\frac{v_{\\rm top}^2}{gr}\\). Separately decide whether a rigid rod with \\(u^2=4gr\\) completes a finite revolution.</p>",
+            "fields": [
+              {
+                "key": "state",
+                "label": "String motion",
+                "type": "number",
+                "expected": "Limiting complete circle",
+                "mechanics": {
+                  "kind": "classification",
+                  "accepted": [
+                    "Limiting complete circle",
+                    "complete circle with zero tension at the top",
+                    "marginal complete circle"
+                  ]
+                }
+              },
+              {
+                "key": "force",
+                "label": "Top tension divided by weight",
+                "type": "number",
+                "expected": "0",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "0",
+                  "unit": "",
+                  "precision": "exact"
+                }
+              },
+              {
+                "key": "speed2",
+                "label": "Top speed squared divided by gr",
+                "type": "number",
+                "expected": "1",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1",
+                  "unit": "",
+                  "precision": "exact"
+                }
+              },
+              {
+                "key": "rod",
+                "label": "Rigid rod at the threshold",
+                "type": "choice",
+                "options": {
+                  "A": "It completes a revolution in finite time.",
+                  "B": "It approaches the unstable top asymptotically."
+                },
+                "expected": "B"
+              }
+            ],
+            "hint": "<p>Keep the force threshold separate from the energy threshold. State whether equality is included for the specified constraint.</p>",
+            "solution": "<p>At \\(k=5\\), the top has \\(\\frac{v^2}{gr}=k-4=1\\) and \\(\\frac{T}{mg}=k-5=0\\). It is a limiting complete circle; tension is positive again on descending. The rod at \\(k=4\\) instead approaches the top with zero speed and does not complete a finite-time revolution.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 7A — which root is valid?",
+        "question": "<p>A string of length 2 m is attached to a 1 kg particle projected from the bottom at \\(u=6\\) m/s. Determine which event occurs first.</p>",
+        "solution": [
+          "<p>Then \\(k=1.8\\). Setting \\(v^2=0\\) gives \\(\\cos\\theta=0.1\\) and \\(\\theta=84.3^\\circ\\). At that point \\(T=mg\\cos\\theta=1\\) N. A formal zero of tension would occur at \\(\\cos\\theta=\\frac{1}{15}\\), a larger angle that is never reached. Therefore the first event is turning, not slackening.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7B — change of sign for a rod",
+        "question": "<p>A light rigid rod of length \\(r\\) has a particle projected from its lowest point with \\(u^2=\\frac92gr\\). Find the top speed squared and signed radial force; compare with a string.</p>",
+        "solution": [
+          "<p>At the top \\(v^2=\\frac12gr\\) and \\(Q=-\\frac12mg\\). The rod is in compression of magnitude \\(\\frac{mg}{2}\\). The same initial conditions for a string would cause slackening before the top.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7C — why an isolated zero does not imply flight",
+        "question": "<p>Explain why zero tension at \\(k=2\\) or at the top for \\(k=5\\) does not force a positive-duration free-flight phase.</p>",
+        "solution": [
+          "<p>At \\(k=2\\), the particle is instantaneously at rest on a horizontal radius. If it were released freely, its squared distance from the pivot after a short time would be \\(r^2+\\frac{g^2t^4}{4}>r^2\\). A freely falling path would require the inextensible string to stretch.</p>",
+          "<p>The physical taut solution can therefore reverse, with positive tension immediately afterwards.</p>",
+          "<p>At \\(k=5\\) at the top, \\(v^2=gr\\). Formal free flight gives distance squared \\(r^2+(v^2-gr)t^2+\\frac{g^2t^4}{4}=r^2+\\frac{g^2t^4}{4}>r^2\\). The taut solution passes the top and tension becomes positive again. Neither isolated zero establishes a free-flight interval.</p>"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "First event",
+        "definition": "<p>The earliest reachable turn, slackening, contact loss or endpoint.</p>"
+      },
+      {
+        "term": "Limiting turn",
+        "definition": "<p>At \\(k=2\\) for a string, speed and tension are zero at the horizontal radius.</p>"
+      },
+      {
+        "term": "Limiting complete circle",
+        "definition": "<p>At \\(k=5\\), top tension is zero while top speed squared is \\(gr\\).</p>"
+      },
+      {
+        "term": "Bilateral constraint",
+        "definition": "<p>A rod or threaded wire permits either sign of radial force.</p>"
+      },
+      {
+        "term": "Asymptotic approach",
+        "definition": "<p>The limiting position is approached over unbounded time, not passed in a finite revolution.</p>"
+      },
+      {
+        "term": "Formal continuation",
+        "definition": "<p>An algebraic curve beyond the physically feasible part of the assumed model.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>String: \\(0<k<2\\) turns first; \\(k=2\\) is a limiting turn; \\(2<k<5\\) slackens with positive speed; \\(k=5\\) permits a limiting circle; \\(k>5\\) has positive tension throughout. With a rod or threaded wire, \\(k>4\\) gives finite complete circles, while \\(k=4\\) approaches the unstable top. Check both \\(\\frac{v^2}{gr}=k-2+2\\cos\\theta\\) and \\(\\frac{Q}{mg}=k-2+3\\cos\\theta\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/07-events.svg\" width=\"542\" height=\"188\" alt=\"Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.\"><figcaption>Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.</figcaption></figure>",
+      "checks": "<p>For \\(k=4\\) on a string, check \\(\\cos\\theta=-\\frac{2}{3}\\), \\(\\theta=131.8^\\circ\\), \\(v=\\sqrt{\\frac{2gr}{3}}\\).</p>",
+      "examTip": "<p>State the constraint and whether a zero-force instant may be traversed. Use strict inequalities for a finite rod revolution at the energy threshold.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [],
+    "previousChecks": []
   }
 }

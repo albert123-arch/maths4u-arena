@@ -216,6 +216,41 @@
       ]
     },
     {
+      "key": "events",
+      "id": "fm_circular_events",
+      "title": "Complete circles, turning points and slackness",
+      "summary": "Compare physical events, handle boundary cases, distinguish strings, rods, surfaces and threaded beads.",
+      "objective": "Compare physical events, handle boundary cases, distinguish strings, rods, surfaces and threaded beads.",
+      "before": "<p>Recall energy and signed radial force. Compare the first physically reachable root, not just algebraic zeros.</p>",
+      "ideas": "<p>For a particle projected from the bottom with a taut string, put \\(k=\\frac{u^2}{gr}\\). While constrained,</p><p>\\[\\frac{v^2}{gr}=k-2+2\\cos\\theta,\\qquad \\frac{T}{mg}=k-2+3\\cos\\theta.\\]</p><p>Both expressions must be nonnegative. On the ascending half, \\(\\theta\\) increases from 0 to \\(\\pi\\) and both expressions decrease. Solve candidate conditions and compare their reachability.</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/07-events.svg\" width=\"542\" height=\"188\" alt=\"Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.\"><figcaption>Graphs of speed squared and tension for k = 3.5. Dashed continuation is not physical.</figcaption></figure><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Initial \\(k\\)</th><th scope=\"col\">First event / motion</th></tr></thead><tbody><tr><td>\\(0<k<2\\)</td><td>\\(v=0\\) below horizontal, tension positive; turns back</td></tr><tr><td>\\(k=2\\)</td><td>\\(v=T=0\\) at horizontal radius; limiting turning case</td></tr><tr><td>\\(2<k<5\\)</td><td>\\(T=0\\) above horizontal, with positive speed; slackens</td></tr><tr><td>\\(k=5\\)</td><td>\\(T=0\\) only at top, \\(v^2=gr\\); limiting full circle</td></tr><tr><td>\\(k>5\\)</td><td>Positive tension throughout a complete circle</td></tr></tbody></table></div><p>At \\(k=2\\) the particle can reverse along the taut arc; at \\(k=5\\) the string can remain at full extension through the top. Zero tension at an isolated instant is not sufficient to conclude that a finite free-flight phase follows. If a problem explicitly requires strictly positive tension throughout, use \\(k>5\\) instead of \\(k\\geq5\\).</p><p>A rigid light rod can transmit compression. A bead threaded onto a fixed smooth circular wire cannot leave merely because the radial force becomes zero. These bilateral constraints permit passage over the top when \\(u^2>4gr\\). At \\(u^2=4gr\\) the ideal motion approaches the unstable top with zero speed, not a completed revolution. A one-sided inside surface behaves like the taut string until contact fails.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
+      "mistakes": [
+        "A zero reaction or tension is a candidate event, not an automatic release. Energy alone is insufficient for a string.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 7A — which root is valid?",
+          "question": "<p>A string of length 2 m is attached to a 1 kg particle projected from the bottom at \\(u=6\\) m/s. Determine which event occurs first.</p>",
+          "solution": "<p>Then \\(k=1.8\\). Setting \\(v^2=0\\) gives \\(\\cos\\theta=0.1\\) and \\(\\theta=84.3^\\circ\\). At that point \\(T=mg\\cos\\theta=1\\) N. A formal zero of tension would occur at \\(\\cos\\theta=\\frac{1}{15}\\), a larger angle that is never reached. Therefore the first event is turning, not slackening.</p>",
+          "verification": "fm-circular-v1-l07-example-1"
+        },
+        {
+          "title": "Worked example 7B — change of sign for a rod",
+          "question": "<p>A light rigid rod of length \\(r\\) has a particle projected from its lowest point with \\(u^2=\\frac92gr\\). Find the top speed squared and signed radial force; compare with a string.</p>",
+          "solution": "<p>At the top \\(v^2=\\frac12gr\\) and \\(Q=-\\frac12mg\\). The rod is in compression of magnitude \\(\\frac{mg}{2}\\). The same initial conditions for a string would cause slackening before the top.</p>",
+          "verification": "fm-circular-v1-l07-example-2"
+        },
+        {
+          "title": "Worked example 7C — why an isolated zero does not imply flight",
+          "question": "<p>Explain why zero tension at \\(k=2\\) or at the top for \\(k=5\\) does not force a positive-duration free-flight phase.</p>",
+          "solution": "<p>At \\(k=2\\), the particle is instantaneously at rest on a horizontal radius. If it were released freely, its squared distance from the pivot after a short time would be \\(r^2+\\frac{g^2t^4}{4}>r^2\\). A freely falling path would require the inextensible string to stretch.</p><p>The physical taut solution can therefore reverse, with positive tension immediately afterwards.</p><p>At \\(k=5\\) at the top, \\(v^2=gr\\). Formal free flight gives distance squared \\(r^2+(v^2-gr)t^2+\\frac{g^2t^4}{4}=r^2+\\frac{g^2t^4}{4}>r^2\\). The taut solution passes the top and tension becomes positive again. Neither isolated zero establishes a free-flight interval.</p>",
+          "verification": "fm-circular-v1-l07-example-3"
+        }
+      ]
+    },
+    {
       "key": "contact",
       "id": "fm_circular_contact",
       "title": "Slack strings, turning points and loss of contact",
@@ -6542,6 +6577,1089 @@
         }
       ],
       "verification": "cm9231-written-021"
+    },
+    {
+      "id": "cm9231-mc-049",
+      "family_uid": "fm-circular-l7-mc-turning-before-slackening",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "short",
+      "prompt_html": "<p>A particle projected from the bottom on a taut string has u squared equal to gr. What happens first?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>It reaches a turning point with positive tension</p>",
+      "solution_html": "<p>The speed vanishes at \\(\\cos\\theta=\\frac{1}{2}\\), while tension remains positive.</p><p>It reaches a turning point with positive tension</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "It reaches a turning point with positive tension",
+            "1": "The string slackens at positive speed",
+            "2": "The rod enters compression",
+            "3": "It completes a circle"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: It reaches a turning point with positive tension</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-049"
+    },
+    {
+      "id": "cm9231-mc-050",
+      "family_uid": "fm-circular-l7-mc-turning-before-slackening",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg attached to a taut string of length \\(\\frac{7}{2}\\) m is projected horizontally from its lowest point with speed \\(\\frac{3 \\sqrt{14}}{2}\\) m/s. Find the greatest height above the launch point. Choose the best rounded value.</p>",
+      "hint_html": "<p>At the turning point all initial kinetic energy becomes gravitational potential energy.</p>",
+      "answer_html": "<p>1.57 m</p>",
+      "solution_html": "<p>\\(h=\\frac{u^2}{2g}=\\frac{63}{40}\\) m. The positive tension confirms turning occurs before slackness.</p><p>1.57 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "0.787 m",
+            "1": "3.15 m",
+            "2": "2.48 m",
+            "3": "1.57 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 1.57 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-050"
+    },
+    {
+      "id": "cm9231-short-073",
+      "family_uid": "fm-circular-l7-short-turning-before-slackening",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg attached to a taut string of length \\(2\\) m is projected horizontally from its lowest point with speed \\(2 \\sqrt{3}\\) m/s. Find the tension at the turning point.</p>",
+      "hint_html": "<p>Use \\(T-mg\\cos\\theta=0\\).</p>",
+      "answer_html": "<p>\\(14\\) N</p>",
+      "solution_html": "<p>\\(0=u^2-2gr(1-\\cos\\theta)\\), so \\(\\cos\\theta=\\frac{7}{10}\\).</p><p>\\(T=mg\\cos\\theta=14\\) N, positive.</p><p>\\(14\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "14",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "14",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(14\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-073"
+    },
+    {
+      "id": "cm9231-short-074",
+      "family_uid": "fm-circular-l7-short-turning-before-slackening",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg attached to a taut string of length \\(\\frac{5}{2}\\) m is projected horizontally from its lowest point with speed \\(\\frac{\\sqrt{70}}{2}\\) m/s. Find the greatest height above the launch point.</p>",
+      "hint_html": "<p>At the turning point all initial kinetic energy becomes gravitational potential energy.</p>",
+      "answer_html": "<p>\\(\\frac{7}{8}\\) m</p>",
+      "solution_html": "<p>\\(0=u^2-2gr(1-\\cos\\theta)\\), so \\(\\cos\\theta=\\frac{13}{20}\\).</p><p>\\(T=mg\\cos\\theta=\\frac{39}{2}\\) N, positive.</p><p>\\(h=\\frac{u^2}{2g}=\\frac{7}{8}\\) m. The positive tension confirms turning occurs before slackness.</p><p>\\(\\frac{7}{8}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "7/8",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "7/8",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{7}{8}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-074"
+    },
+    {
+      "id": "cm9231-short-075",
+      "family_uid": "fm-circular-l7-short-turning-before-slackening",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg attached to a taut string of length \\(3\\) m is projected horizontally from its lowest point with speed \\(2 \\sqrt{6}\\) m/s. Find the angle from the downward vertical at the first turning point.</p>",
+      "hint_html": "<p>Set \\(v^2=0\\) in the energy equation.</p>",
+      "answer_html": "<p>53.1 degrees</p>",
+      "solution_html": "<p>\\(0=u^2-2gr(1-\\cos\\theta)\\), so \\(\\cos\\theta=\\frac{3}{5}\\).</p><p>53.1 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "53.13010235415598",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "53.13010235415598",
+            "precision": "1dp",
+            "unit": "degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 53.1 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-075"
+    },
+    {
+      "id": "cm9231-written-022",
+      "family_uid": "cm9231-written-022",
+      "lesson": "events",
+      "title": "Turning before slackening",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg attached to a taut string of length \\(\\frac{3}{2}\\) m is projected horizontally from its lowest point with speed \\(\\frac{\\sqrt{30}}{2}\\) m/s.</p><ol class=\"exam-parts\"><li><p>Find the angle from the downward vertical at the first turning point.</p> <span>[3]</span></li><li><p>Find the tension at the turning point.</p> <span>[2]</span></li><li><p>Find the greatest height above the launch point.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-022.svg\" width=\"440\" height=\"240\" alt=\"turning before slackening schematic; refer to the written data for dimensions.\"><figcaption>turning before slackening schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Set \\(v^2=0\\) in the energy equation. (b) Use \\(T-mg\\cos\\theta=0\\). (c) At the turning point all initial kinetic energy becomes gravitational potential energy.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>41.4 degrees</p><p><strong>(b)</strong></p><p>\\(\\frac{15}{2}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{3}{8}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(0=u^2-2gr(1-\\cos\\theta)\\), so \\(\\cos\\theta=\\frac{3}{4}\\).</p><p>41.4 degrees</p><h3>Part (b)</h3><p>\\(T=mg\\cos\\theta=\\frac{15}{2}\\) N, positive.</p><p>\\(\\frac{15}{2}\\) N</p><h3>Part (c)</h3><p>\\(h=\\frac{u^2}{2g}=\\frac{3}{8}\\) m. The positive tension confirms turning occurs before slackness.</p><p>\\(\\frac{3}{8}\\) m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set \\(v^2=0\\) in the energy equation.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 41.4 degrees with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(T-mg\\cos\\theta=0\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{15}{2}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At the turning point all initial kinetic energy becomes gravitational potential energy.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{3}{8}\\) m.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-022"
+    },
+    {
+      "id": "cm9231-mc-051",
+      "family_uid": "fm-circular-l7-mc-slack-before-turning",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "short",
+      "prompt_html": "<p>For a string launched from the bottom with 2gr &lt; u squared &lt; 5gr, what happens?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>The string becomes slack at positive speed</p>",
+      "solution_html": "<p>The zero tension condition is reached above the horizontal radius with positive speed.</p><p>The string becomes slack at positive speed</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "A complete circle with positive tension",
+            "1": "No initial motion",
+            "2": "The string becomes slack at positive speed",
+            "3": "Turning below the horizontal radius"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: The string becomes slack at positive speed</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-051"
+    },
+    {
+      "id": "cm9231-mc-052",
+      "family_uid": "fm-circular-l7-mc-slack-before-turning",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg on a light string of length \\(\\frac{7}{2}\\) m is projected from the bottom of a vertical circle with speed \\(\\sqrt{105}\\) m/s. Find the height above the bottom at slackening. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(r(1-\\cos\\theta)\\).</p>",
+      "answer_html": "<p>4.67 m</p>",
+      "solution_html": "<p>\\(h=r(1-\\cos\\theta)=\\frac{14}{3}\\) m.</p><p>4.67 m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "4.67 m",
+            "1": "9.33 m",
+            "2": "2.33 m",
+            "3": "21.8 m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 4.67 m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-052"
+    },
+    {
+      "id": "cm9231-short-076",
+      "family_uid": "fm-circular-l7-short-slack-before-turning",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg on a light string of length \\(2\\) m is projected from the bottom of a vertical circle with speed \\(4 \\sqrt{3}\\) m/s. Find the height above the bottom at slackening.</p>",
+      "hint_html": "<p>Use \\(r(1-\\cos\\theta)\\).</p>",
+      "answer_html": "<p>\\(\\frac{34}{15}\\) m</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\) with \\(k=\\frac{12}{5}\\). Thus \\(\\cos\\theta=- \\frac{2}{15}\\).</p><p>\\(v^2=-gr\\cos\\theta=\\frac{8}{3}>0\\), so slackening precedes turning.</p><p>\\(h=r(1-\\cos\\theta)=\\frac{34}{15}\\) m.</p><p>\\(\\frac{34}{15}\\) m</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "34/15",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "34/15",
+            "precision": "3sf",
+            "unit": "m"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{34}{15}\\) m</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-076"
+    },
+    {
+      "id": "cm9231-short-077",
+      "family_uid": "fm-circular-l7-short-slack-before-turning",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg on a light string of length \\(\\frac{5}{2}\\) m is projected from the bottom of a vertical circle with speed \\(\\sqrt{65}\\) m/s. Find the angle from the downward vertical when the string first becomes slack.</p>",
+      "hint_html": "<p>Combine energy and radial equations; set tension to zero.</p>",
+      "answer_html": "<p>101.5 degrees</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\) with \\(k=\\frac{13}{5}\\). Thus \\(\\cos\\theta=- \\frac{1}{5}\\).</p><p>101.5 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "101.53695903281549",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "101.53695903281549",
+            "precision": "1dp",
+            "unit": "degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 101.5 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-077"
+    },
+    {
+      "id": "cm9231-short-078",
+      "family_uid": "fm-circular-l7-short-slack-before-turning",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg on a light string of length \\(3\\) m is projected from the bottom of a vertical circle with speed \\(2 \\sqrt{21}\\) m/s. Find the speed at slackening.</p>",
+      "hint_html": "<p>At \\(T=0\\), \\(v^2=-gr\\cos\\theta\\).</p>",
+      "answer_html": "<p>\\(2 \\sqrt{2}\\) m/s</p>",
+      "solution_html": "<p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\) with \\(k=\\frac{14}{5}\\). Thus \\(\\cos\\theta=- \\frac{4}{15}\\).</p><p>\\(v^2=-gr\\cos\\theta=8>0\\), so slackening precedes turning.</p><p>\\(2 \\sqrt{2}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(2)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(2)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{2}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-078"
+    },
+    {
+      "id": "cm9231-written-023",
+      "family_uid": "cm9231-written-023",
+      "lesson": "events",
+      "title": "Slack before turning",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg on a light string of length \\(\\frac{3}{2}\\) m is projected from the bottom of a vertical circle with speed \\(\\sqrt{33}\\) m/s.</p><ol class=\"exam-parts\"><li><p>Find the angle from the downward vertical when the string first becomes slack.</p> <span>[3]</span></li><li><p>Find the speed at slackening.</p> <span>[2]</span></li><li><p>Find the height above the bottom at slackening.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-023.svg\" width=\"440\" height=\"240\" alt=\"slack before turning schematic; refer to the written data for dimensions.\"><figcaption>slack before turning schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Combine energy and radial equations; set tension to zero. (b) At \\(T=0\\), \\(v^2=-gr\\cos\\theta\\). (c) Use \\(r(1-\\cos\\theta)\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>93.8 degrees</p><p><strong>(b)</strong></p><p>\\(1\\) m/s</p><p><strong>(c)</strong></p><p>\\(\\frac{8}{5}\\) m</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\frac{T}{mg}=k-2+3\\cos\\theta\\) with \\(k=\\frac{11}{5}\\). Thus \\(\\cos\\theta=- \\frac{1}{15}\\).</p><p>93.8 degrees</p><h3>Part (b)</h3><p>\\(v^2=-gr\\cos\\theta=1>0\\), so slackening precedes turning.</p><p>\\(1\\) m/s</p><h3>Part (c)</h3><p>\\(h=r(1-\\cos\\theta)=\\frac{8}{5}\\) m.</p><p>\\(\\frac{8}{5}\\) m</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine energy and radial equations; set tension to zero.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 93.8 degrees with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At \\(T=0\\), \\(v^2=-gr\\cos\\theta\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(1\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(r(1-\\cos\\theta)\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{8}{5}\\) m.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-023"
+    },
+    {
+      "id": "cm9231-mc-053",
+      "family_uid": "fm-circular-l7-mc-limiting-complete-circle",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "short",
+      "prompt_html": "<p>A string has limiting initial speed square root of 5gr. What is true at the top?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Speed is square root of gr and tension is zero</p>",
+      "solution_html": "<p>Energy gives \\(v_t^2=gr\\) and radial balance gives zero tension.</p><p>Speed is square root of gr and tension is zero</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Tension is 5mg",
+            "1": "Speed is zero and tension is mg",
+            "2": "Both speed and tension are zero",
+            "3": "Speed is square root of gr and tension is zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Speed is square root of gr and tension is zero</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-053"
+    },
+    {
+      "id": "cm9231-mc-054",
+      "family_uid": "fm-circular-l7-mc-limiting-complete-circle",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{7}{2}\\) kg on an inextensible light string of length \\(3\\) m is projected from its lowest point. Assume energy is conserved and marginal zero tension at a single point is allowed. At this minimum initial speed, find the greatest tension. Choose the best rounded value.</p>",
+      "hint_html": "<p>The tension is greatest at the bottom.</p>",
+      "answer_html": "<p>210 N</p>",
+      "solution_html": "<p>\\(T_b=\\frac{mu^2}{r}+mg=6mg=210\\) N.</p><p>210 N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "420 N",
+            "1": "105 N",
+            "2": "210 N",
+            "3": "4.41e+04 N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 210 N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-054"
+    },
+    {
+      "id": "cm9231-short-079",
+      "family_uid": "fm-circular-l7-short-limiting-complete-circle",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass \\(2\\) kg on an inextensible light string of length \\(\\frac{3}{2}\\) m is projected from its lowest point. Assume energy is conserved and marginal zero tension at a single point is allowed. Find the minimum speed for a complete circle.</p>",
+      "hint_html": "<p>At the top require \\(T_t\\geq0\\); use energy.</p>",
+      "answer_html": "<p>\\(5 \\sqrt{3}\\) m/s</p>",
+      "solution_html": "<p>\\(v_t^2=u^2-4gr\\) and \\(T_t=\\frac{mv_t^2}{r}-mg\\). Therefore \\(u^2\\geq5gr\\) and \\(u_{min}=5 \\sqrt{3}\\).</p><p>\\(5 \\sqrt{3}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(3)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(3)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5 \\sqrt{3}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-079"
+    },
+    {
+      "id": "cm9231-short-080",
+      "family_uid": "fm-circular-l7-short-limiting-complete-circle",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(\\frac{5}{2}\\) kg on an inextensible light string of length \\(2\\) m is projected from its lowest point. Assume energy is conserved and marginal zero tension at a single point is allowed. At this minimum initial speed, find the speed at the top.</p>",
+      "hint_html": "<p>Use \\(v_t^2=u^2-4gr\\).</p>",
+      "answer_html": "<p>\\(2 \\sqrt{5}\\) m/s</p>",
+      "solution_html": "<p>\\(v_t^2=u^2-4gr\\) and \\(T_t=\\frac{mv_t^2}{r}-mg\\). Therefore \\(u^2\\geq5gr\\) and \\(u_{min}=10\\).</p><p>\\(v_t=\\sqrt{gr}=2 \\sqrt{5}\\).</p><p>\\(2 \\sqrt{5}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(5)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{5}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-080"
+    },
+    {
+      "id": "cm9231-short-081",
+      "family_uid": "fm-circular-l7-short-limiting-complete-circle",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass \\(3\\) kg on an inextensible light string of length \\(\\frac{5}{2}\\) m is projected from its lowest point. Assume energy is conserved and marginal zero tension at a single point is allowed. At this minimum initial speed, find the greatest tension.</p>",
+      "hint_html": "<p>The tension is greatest at the bottom.</p>",
+      "answer_html": "<p>\\(180\\) N</p>",
+      "solution_html": "<p>\\(v_t^2=u^2-4gr\\) and \\(T_t=\\frac{mv_t^2}{r}-mg\\). Therefore \\(u^2\\geq5gr\\) and \\(u_{min}=5 \\sqrt{5}\\).</p><p>\\(v_t=\\sqrt{gr}=5\\).</p><p>\\(T_b=\\frac{mu^2}{r}+mg=6mg=180\\) N.</p><p>\\(180\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "180",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "180",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(180\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-081"
+    },
+    {
+      "id": "cm9231-written-024",
+      "family_uid": "cm9231-written-024",
+      "lesson": "events",
+      "title": "Limiting complete circle",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass \\(\\frac{3}{2}\\) kg on an inextensible light string of length \\(1\\) m is projected from its lowest point. Assume energy is conserved and marginal zero tension at a single point is allowed.</p><ol class=\"exam-parts\"><li><p>Find the minimum speed for a complete circle.</p> <span>[3]</span></li><li><p>At this minimum initial speed, find the speed at the top.</p> <span>[2]</span></li><li><p>At this minimum initial speed, find the greatest tension.</p> <span>[2]</span></li><li><p>Explain why zero tension at the top does not necessarily produce a separate free-flight stage.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-024.svg\" width=\"440\" height=\"240\" alt=\"limiting complete circle schematic; refer to the written data for dimensions.\"><figcaption>limiting complete circle schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) At the top require \\(T_t\\geq0\\); use energy. (b) Use \\(v_t^2=u^2-4gr\\). (c) The tension is greatest at the bottom. (d) Inspect the sign of tension on either side of the top.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(5 \\sqrt{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\sqrt{10}\\) m/s</p><p><strong>(c)</strong></p><p>\\(90\\) N</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_t^2=u^2-4gr\\) and \\(T_t=\\frac{mv_t^2}{r}-mg\\). Therefore \\(u^2\\geq5gr\\) and \\(u_{min}=5 \\sqrt{2}\\).</p><p>\\(5 \\sqrt{2}\\) m/s</p><h3>Part (b)</h3><p>\\(v_t=\\sqrt{gr}=\\sqrt{10}\\).</p><p>\\(\\sqrt{10}\\) m/s</p><h3>Part (c)</h3><p>\\(T_b=\\frac{mu^2}{r}+mg=6mg=90\\) N.</p><p>\\(90\\) N</p><h3>Part (d)</h3><p>At \\(k=5\\), \\(T=3mg(1+\\cos\\theta)\\geq0\\) and vanishes only at the top. The speed there is positive. Immediately before and after the top the required tension is positive, so the constrained motion is admissible.</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>At the top require \\(T_t\\geq0\\); use energy.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5 \\sqrt{2}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v_t^2=u^2-4gr\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\sqrt{10}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The tension is greatest at the bottom.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(90\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Inspect the sign of tension on either side of the top.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-024"
+    },
+    {
+      "id": "cm9231-mc-055",
+      "family_uid": "fm-circular-l7-mc-rigid-rod-compression",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "short",
+      "prompt_html": "<p>For a light rigid rod, the signed inward force becomes negative. What does this represent?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Compression</p>",
+      "solution_html": "<p>A rigid rod can push as well as pull.</p><p>Compression</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "An invalid radius",
+            "1": "Automatic release",
+            "2": "A negative mass",
+            "3": "Compression"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Compression</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-055"
+    },
+    {
+      "id": "cm9231-mc-056",
+      "family_uid": "fm-circular-l7-mc-rigid-rod-compression",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 5 kg is fixed to the end of a light rigid rod of length \\(\\frac{7}{2}\\) m, smoothly pivoted at its other end. It is projected horizontally from the bottom at speed \\(\\frac{3 \\sqrt{70}}{2}\\) m/s. Find the angle from downward vertical where the rod force first vanishes. Choose the best rounded value.</p>",
+      "hint_html": "<p>Set the general signed inward force to zero.</p>",
+      "answer_html": "<p>146.4 degrees</p>",
+      "solution_html": "<p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta=0\\), so \\(\\cos\\theta=- \\frac{5}{6}\\). The rod continues to constrain the motion.</p><p>146.4 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "146.4 degrees",
+            "1": "33.6 degrees",
+            "2": "73.2 degrees",
+            "3": "161.4 degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 146.4 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-056"
+    },
+    {
+      "id": "cm9231-short-082",
+      "family_uid": "fm-circular-l7-short-rigid-rod-compression",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "short",
+      "prompt_html": "<p>A particle of mass 2 kg is fixed to the end of a light rigid rod of length \\(2\\) m, smoothly pivoted at its other end. It is projected horizontally from the bottom at speed \\(2 \\sqrt{21}\\) m/s. Find the magnitude of the compressive force in the rod at the top.</p>",
+      "hint_html": "<p>Use a signed inward rod force.</p>",
+      "answer_html": "<p>\\(16\\) N</p>",
+      "solution_html": "<p>\\(v_t^2=gr(k-4)=4>0\\).</p><p>\\(Q_t=mg(k-5)=-16<0\\), hence compression of magnitude \\(16\\) N.</p><p>\\(16\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "16",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "16",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(16\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-082"
+    },
+    {
+      "id": "cm9231-short-083",
+      "family_uid": "fm-circular-l7-short-rigid-rod-compression",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 3 kg is fixed to the end of a light rigid rod of length \\(\\frac{5}{2}\\) m, smoothly pivoted at its other end. It is projected horizontally from the bottom at speed \\(\\frac{\\sqrt{430}}{2}\\) m/s. Find the angle from downward vertical where the rod force first vanishes.</p>",
+      "hint_html": "<p>Set the general signed inward force to zero.</p>",
+      "answer_html": "<p>140.1 degrees</p>",
+      "solution_html": "<p>\\(v_t^2=gr(k-4)=\\frac{15}{2}>0\\).</p><p>\\(Q_t=mg(k-5)=-21<0\\), hence compression of magnitude \\(21\\) N.</p><p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta=0\\), so \\(\\cos\\theta=- \\frac{23}{30}\\). The rod continues to constrain the motion.</p><p>140.1 degrees</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "140.0554948101851",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "140.0554948101851",
+            "precision": "1dp",
+            "unit": "degrees"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 140.1 degrees</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-083"
+    },
+    {
+      "id": "cm9231-short-084",
+      "family_uid": "fm-circular-l7-short-rigid-rod-compression",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "variant",
+      "prompt_html": "<p>A particle of mass 4 kg is fixed to the end of a light rigid rod of length \\(3\\) m, smoothly pivoted at its other end. It is projected horizontally from the bottom at speed \\(2 \\sqrt{33}\\) m/s. Find the speed at the top.</p>",
+      "hint_html": "<p>Use energy; a rod can push.</p>",
+      "answer_html": "<p>\\(2 \\sqrt{3}\\) m/s</p>",
+      "solution_html": "<p>\\(v_t^2=gr(k-4)=12>0\\).</p><p>\\(2 \\sqrt{3}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2*sqrt(3)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2*sqrt(3)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(2 \\sqrt{3}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-084"
+    },
+    {
+      "id": "cm9231-written-025",
+      "family_uid": "cm9231-written-025",
+      "lesson": "events",
+      "title": "Rigid rod compression",
+      "collection": "exam",
+      "prompt_html": "<p>A particle of mass 1 kg is fixed to the end of a light rigid rod of length \\(\\frac{3}{2}\\) m, smoothly pivoted at its other end. It is projected horizontally from the bottom at speed \\(\\frac{\\sqrt{246}}{2}\\) m/s.</p><ol class=\"exam-parts\"><li><p>Find the speed at the top.</p> <span>[2]</span></li><li><p>Find the magnitude of the compressive force in the rod at the top.</p> <span>[3]</span></li><li><p>Find the angle from downward vertical where the rod force first vanishes.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-025.svg\" width=\"440\" height=\"240\" alt=\"rigid rod compression schematic; refer to the written data for dimensions.\"><figcaption>rigid rod compression schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use energy; a rod can push. (b) Use a signed inward rod force. (c) Set the general signed inward force to zero.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(\\frac{\\sqrt{6}}{2}\\) m/s</p><p><strong>(b)</strong></p><p>\\(9\\) N</p><p><strong>(c)</strong></p><p>134.4 degrees</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_t^2=gr(k-4)=\\frac{3}{2}>0\\).</p><p>\\(\\frac{\\sqrt{6}}{2}\\) m/s</p><h3>Part (b)</h3><p>\\(Q_t=mg(k-5)=-9<0\\), hence compression of magnitude \\(9\\) N.</p><p>\\(9\\) N</p><h3>Part (c)</h3><p>\\(\\frac{Q}{mg}=k-2+3\\cos\\theta=0\\), so \\(\\cos\\theta=- \\frac{7}{10}\\). The rod continues to constrain the motion.</p><p>134.4 degrees</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use energy; a rod can push.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{\\sqrt{6}}{2}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use a signed inward rod force.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(9\\) N with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Set the general signed inward force to zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain 134.4 degrees.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-025"
     }
   ]
 }

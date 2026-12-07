@@ -7,3 +7,5 @@ def interval(key,label,lower,upper,variable='z',unit='',closed=(True,True),exact
 def formula(key,label,expected,variables,positive,unit=''):return dict(key=key,label=label,type='polynomial',expected=expected,mechanics=dict(kind='formula',expected=expected,variables=variables,positive=positive,unit=unit))
 
 def category(key,label,accepted):return dict(key=key,label=label,type='number',expected=accepted[0],mechanics=dict(kind='classification',accepted=accepted))
+
+def angle(key,label,expected):return dict(key=key,label=label,type='number',expected=expected,mechanics=dict(kind='scalar',expected=expected,unit='degrees',precision='1dp'))
