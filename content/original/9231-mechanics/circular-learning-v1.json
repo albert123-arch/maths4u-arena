@@ -111,6 +111,41 @@
       ]
     },
     {
+      "key": "banked",
+      "id": "fm_circular_banked",
+      "title": "Banked roads and limiting speeds",
+      "summary": "Derive the friction-free speed, solve for the signed friction at a specified speed, find both possible bounds without assuming the direction of friction.",
+      "objective": "Derive the friction-free speed, solve for the signed friction at a specified speed, find both possible bounds without assuming the direction of friction.",
+      "before": "<p>Resolve real forces vertically and horizontally. Recall static friction is bounded rather than always limiting.</p>",
+      "ideas": "<p>The outer edge of a banked circular road is higher than the inner edge. The bank angle \\(\\alpha\\) is measured from the horizontal; \\(r\\) is the horizontal radius of the orbit. Model the vehicle as a particle. With a smooth road, \\(R\\cos\\alpha=mg\\) and \\(R\\sin\\alpha=\\frac{mv^2}{r}\\), so \\(v^2=rg\\tan\\alpha\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/04-bank.svg\" width=\"599\" height=\"191\" alt=\"Low, design and high speeds: friction changes direction.\"><figcaption>Low, design and high speeds: friction changes direction.</figcaption></figure><p>With friction \\(F\\) signed positive down the bank (inward and downward),</p><p>\\[R\\cos\\alpha-F\\sin\\alpha=mg,\\] \\[R\\sin\\alpha+F\\cos\\alpha=\\frac{mv^2}{r.}\\]</p><p>Write \\(q=\\frac{v^2}{rg}\\), \\(s=\\sin\\alpha\\), \\(c=\\cos\\alpha\\). Solving gives</p><p>\\[R=mg(c+qs),\\qquad F=mg(qc-s).\\]</p><p>Check \\(R>0\\) and \\(|F|\\leq\\mu R\\). Low speed requires friction up the slope; high speed requires friction down the slope. In the usual case \\(\\mu\\tan\\alpha<1\\) the bounds are</p><p>\\[\\max\\!\\left(0,\\frac{\\tan\\alpha-\\mu}{1+\\mu\\tan\\alpha}\\right)\\leq q\\leq\\frac{\\tan\\alpha+\\mu}{1-\\mu\\tan\\alpha}.\\]</p><p>Derive these by expanding the two inequalities, not by memorising them. If \\(\\mu\\tan\\alpha\\geq1\\), the upper inequality imposes no finite speed bound in this idealised particle model; do not divide by a nonpositive denominator. If \\(\\mu\\geq\\tan\\alpha\\), zero speed satisfies the friction condition. Actual vehicle safety involves constraints beyond this model.</p>",
+      "method": "<p>Choose the geometry and inward direction. Resolve real forces, apply energy where appropriate, solve and check physical constraints.</p>",
+      "mistakes": [
+        "Do not assume a friction direction before solving. Never divide an inequality by a nonpositive upper-bound denominator without analysing it.",
+        "Check the positive direction and units.",
+        "Check that the assumed constraint remains physically possible."
+      ],
+      "examples": [
+        {
+          "title": "Worked example 4A — complete speed interval",
+          "question": "<p>A road has radius 40 m, \\(\\tan\\alpha=\\frac{1}{3}\\) and \\(\\mu=\\frac{1}{5}\\). Find the range of speeds.</p>",
+          "solution": "<p>Substitute into the inequalities:</p><p>\\[q_{\\min}=\\frac{\\frac{1}{3}-\\frac{1}{5}}{1+\\frac{1}{15}}=\\frac18,\\quad q_{\\max}=\\frac{\\frac{1}{3}+\\frac{1}{5}}{1-\\frac{1}{15}}=\\frac47.\\]</p><p>Therefore \\(5\\sqrt{2}\\leq v\\leq\\sqrt{\\frac{1600}{7}}\\) m/s (7.07 to 15.1). Friction vanishes at \\(v=\\sqrt{\\frac{400}{3}}\\) m/s. The limits correspond to opposite directions of limiting friction.</p>",
+          "verification": "fm-circular-v1-l04-example-1"
+        },
+        {
+          "title": "Worked example 4B — unknown friction coefficient",
+          "question": "<p>On the same bank a 900 kg vehicle moves at 10 m/s. Find the minimum coefficient and friction direction.</p>",
+          "solution": "<p>Here \\(q=\\frac{1}{4}\\), \\(s=\\frac{1}{\\sqrt{10}}\\), \\(c=\\frac{3}{\\sqrt{10}}\\). Then \\(F=-\\frac{2250}{\\sqrt{10}}\\) N and \\(R=\\frac{29250}{\\sqrt{10}}\\) N. The minimum coefficient is \\(\\frac{|F|}{R}=\\frac{1}{13}\\). Friction acts up the bank.</p>",
+          "verification": "fm-circular-v1-l04-example-2"
+        },
+        {
+          "title": "Worked example 4C — when there is no finite upper bound",
+          "question": "<p>An ideal particle moves on a banked circular road with \\(\\tan\\alpha=1\\) and coefficient \\(\\mu=1\\). Find the full range of nonnegative speeds.</p>",
+          "solution": "<p>With \\(q=\\frac{v^2}{rg}\\geq0\\), \\(R=\\frac{mg(1+q)}{\\sqrt{2}}\\) and \\(F=\\frac{mg(q-1)}{\\sqrt{2}}\\).</p><p>The condition \\(|F|\\leq R\\) becomes \\(|q-1|\\leq q+1\\), true for every \\(q\\geq0\\). Thus \\(v\\in[0,\\infty)\\).</p><p>Equivalently \\(1-\\mu\\tan\\alpha=0\\): the upper inequality cannot be divided by that denominator. There is no finite upper speed bound in this ideal particle model.</p>",
+          "verification": "fm-circular-v1-l04-example-3"
+        }
+      ]
+    },
+    {
       "key": "vertical",
       "id": "fm_circular_vertical",
       "title": "Vertical circles: energy and signed radial forces",
@@ -3220,6 +3255,1088 @@
         }
       ],
       "verification": "cm9231-written-009"
+    },
+    {
+      "id": "cm9231-mc-025",
+      "family_uid": "fm-circular-l4-mc-smooth-bank",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "short",
+      "prompt_html": "<p>A vehicle is modelled as a particle on a smooth bank. Which is the friction-free value of its speed squared?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(rg\\tan\\alpha\\)</p>",
+      "solution_html": "<p>Divide inward \\(R\\sin\\alpha=\\frac{mv^2}{r}\\) by vertical \\(R\\cos\\alpha=mg\\).</p><p>\\(rg\\tan\\alpha\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(rg\\cot\\alpha\\)",
+            "1": "\\(rg\\sin\\alpha\\)",
+            "2": "\\(rg\\cos\\alpha\\)",
+            "3": "\\(rg\\tan\\alpha\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(rg\\tan\\alpha\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-025"
+    },
+    {
+      "id": "cm9231-mc-026",
+      "family_uid": "fm-circular-l4-mc-smooth-bank",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle is modelled as a particle of mass 900 kg on a smooth banked circular road of horizontal radius 50 m. The bank angle alpha to the horizontal satisfies \\(\\tan\\alpha=\\frac{5}{9}\\). Find the radial acceleration. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p>5.56 m/s^2</p>",
+      "solution_html": "<p>\\(a_r=g\\tan\\alpha=\\frac{50}{9}\\).</p><p>5.56 m/s^2</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "5.56 m/s^2",
+            "1": "11.1 m/s^2",
+            "2": "30.9 m/s^2",
+            "3": "2.78 m/s^2"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 5.56 m/s^2</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-026"
+    },
+    {
+      "id": "cm9231-short-037",
+      "family_uid": "fm-circular-l4-short-smooth-bank",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "short",
+      "prompt_html": "<p>A vehicle is modelled as a particle of mass 600 kg on a smooth banked circular road of horizontal radius 35 m. The bank angle alpha to the horizontal satisfies \\(\\tan\\alpha=\\frac{1}{3}\\). Find the speed for this smooth bank.</p>",
+      "hint_html": "<p>Divide the inward equation by the vertical equation.</p>",
+      "answer_html": "<p>\\(\\frac{5 \\sqrt{42}}{3}\\) m/s</p>",
+      "solution_html": "<p>\\(R=mg\\sqrt{1+\\tan^2\\alpha}=2000 \\sqrt{10}\\).</p><p>\\(v^2=rg\\tan\\alpha=\\frac{350}{3}\\).</p><p>\\(\\frac{5 \\sqrt{42}}{3}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(42)/3",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(42)/3",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{5 \\sqrt{42}}{3}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-037"
+    },
+    {
+      "id": "cm9231-short-038",
+      "family_uid": "fm-circular-l4-short-smooth-bank",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle is modelled as a particle of mass 700 kg on a smooth banked circular road of horizontal radius 40 m. The bank angle alpha to the horizontal satisfies \\(\\tan\\alpha=\\frac{3}{7}\\). Find the radial acceleration.</p>",
+      "hint_html": "<p>Use \\(\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p>\\(\\frac{30}{7}\\) m/s^2</p>",
+      "solution_html": "<p>\\(R=mg\\sqrt{1+\\tan^2\\alpha}=1000 \\sqrt{58}\\).</p><p>\\(v^2=rg\\tan\\alpha=\\frac{1200}{7}\\).</p><p>\\(a_r=g\\tan\\alpha=\\frac{30}{7}\\).</p><p>\\(\\frac{30}{7}\\) m/s^2</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "30/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "30/7",
+            "precision": "3sf",
+            "unit": "m/s^2"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{30}{7}\\) m/s^2</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-038"
+    },
+    {
+      "id": "cm9231-short-039",
+      "family_uid": "fm-circular-l4-short-smooth-bank",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle is modelled as a particle of mass 800 kg on a smooth banked circular road of horizontal radius 45 m. The bank angle alpha to the horizontal satisfies \\(\\tan\\alpha=\\frac{1}{2}\\). Find the reaction.</p>",
+      "hint_html": "<p>Resolve vertically: \\(R\\cos\\alpha=mg\\).</p>",
+      "answer_html": "<p>\\(4000 \\sqrt{5}\\) N</p>",
+      "solution_html": "<p>\\(R=mg\\sqrt{1+\\tan^2\\alpha}=4000 \\sqrt{5}\\).</p><p>\\(4000 \\sqrt{5}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4000*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4000*sqrt(5)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(4000 \\sqrt{5}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-039"
+    },
+    {
+      "id": "cm9231-written-010",
+      "family_uid": "cm9231-written-010",
+      "lesson": "banked",
+      "title": "Smooth bank",
+      "collection": "exam",
+      "prompt_html": "<p>A vehicle is modelled as a particle of mass 500 kg on a smooth banked circular road of horizontal radius 30 m. The bank angle alpha to the horizontal satisfies \\(\\tan\\alpha=\\frac{1}{5}\\).</p><ol class=\"exam-parts\"><li><p>Find the reaction.</p> <span>[2]</span></li><li><p>Find the speed for this smooth bank.</p> <span>[2]</span></li><li><p>Find the radial acceleration.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-010.svg\" width=\"440\" height=\"240\" alt=\"smooth bank schematic; refer to the written data for dimensions.\"><figcaption>smooth bank schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Resolve vertically: \\(R\\cos\\alpha=mg\\). (b) Divide the inward equation by the vertical equation. (c) Use \\(\\frac{v^2}{r}\\).</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(1000 \\sqrt{26}\\) N</p><p><strong>(b)</strong></p><p>\\(2 \\sqrt{15}\\) m/s</p><p><strong>(c)</strong></p><p>\\(2\\) m/s^2</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(R=mg\\sqrt{1+\\tan^2\\alpha}=1000 \\sqrt{26}\\).</p><p>\\(1000 \\sqrt{26}\\) N</p><h3>Part (b)</h3><p>\\(v^2=rg\\tan\\alpha=60\\).</p><p>\\(2 \\sqrt{15}\\) m/s</p><h3>Part (c)</h3><p>\\(a_r=g\\tan\\alpha=2\\).</p><p>\\(2\\) m/s^2</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically: \\(R\\cos\\alpha=mg\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(1000 \\sqrt{26}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide the inward equation by the vertical equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2 \\sqrt{15}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(\\frac{v^2}{r}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(2\\) m/s^2.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-010"
+    },
+    {
+      "id": "cm9231-mc-027",
+      "family_uid": "fm-circular-l4-mc-bank-friction-direction",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "short",
+      "prompt_html": "<p>A particle on a bank travels below the friction-free speed. Which way does required friction act?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Up the bank</p>",
+      "solution_html": "<p>It opposes the relative tendency to slide down the bank.</p><p>Up the bank</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "Down the bank",
+            "1": "No friction is possible",
+            "2": "Vertically downwards",
+            "3": "Up the bank"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Up the bank</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-027"
+    },
+    {
+      "id": "cm9231-mc-028",
+      "family_uid": "fm-circular-l4-mc-bank-friction-direction",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle of mass 1000 kg travels at \\(5 \\sqrt{15}\\) m/s on a rough banked circular road of radius 60 m, with \\(\\tan\\alpha=\\frac{1}{2}\\). Take friction F as positive down the bank. Find the least coefficient of friction needed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(\\frac{|F|}{R}\\), not \\(\\frac{F}{R}\\) when negative.</p>",
+      "answer_html": "<p>0.0952</p>",
+      "solution_html": "<p>\\(\\mu_{min}=\\frac{|F|}{R}=\\frac{2}{21}\\). Friction is down the slope.</p><p>0.0952</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "0.00907",
+            "1": "0.0476",
+            "2": "0.0952",
+            "3": "0.19"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.0952</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-028"
+    },
+    {
+      "id": "cm9231-short-040",
+      "family_uid": "fm-circular-l4-short-bank-friction-direction",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "short",
+      "prompt_html": "<p>A vehicle of mass 850 kg travels at \\(\\frac{15 \\sqrt{2}}{2}\\) m/s on a rough banked circular road of radius 45 m, with \\(\\tan\\alpha=\\frac{1}{2}\\). Take friction F as positive down the bank. Find the least coefficient of friction needed.</p>",
+      "hint_html": "<p>Use \\(\\frac{|F|}{R}\\), not \\(\\frac{F}{R}\\) when negative.</p>",
+      "answer_html": "<p>\\(\\frac{2}{9}\\)</p>",
+      "solution_html": "<p>\\(q=\\frac{v^2}{rg}=\\frac{1}{4}\\). \\(F=mg(q\\cos\\alpha-\\sin\\alpha)=- 850 \\sqrt{5}\\) N.</p><p>\\(R=mg(\\cos\\alpha+q\\sin\\alpha)=3825 \\sqrt{5}\\) N.</p><p>\\(\\mu_{min}=\\frac{|F|}{R}=\\frac{2}{9}\\). Friction is up the slope.</p><p>\\(\\frac{2}{9}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "2/9",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "2/9",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{2}{9}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-040"
+    },
+    {
+      "id": "cm9231-short-041",
+      "family_uid": "fm-circular-l4-short-bank-friction-direction",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle of mass 900 kg travels at \\(\\frac{5 \\sqrt{30}}{2}\\) m/s on a rough banked circular road of radius 50 m, with \\(\\tan\\alpha=\\frac{1}{2}\\). Take friction F as positive down the bank. Find the signed friction F.</p>",
+      "hint_html": "<p>Resolve vertically and inward; eliminate R.</p>",
+      "answer_html": "<p>\\(- 450 \\sqrt{5}\\) N</p>",
+      "solution_html": "<p>\\(q=\\frac{v^2}{rg}=\\frac{3}{8}\\). \\(F=mg(q\\cos\\alpha-\\sin\\alpha)=- 450 \\sqrt{5}\\) N.</p><p>\\(- 450 \\sqrt{5}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "-450*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "-450*sqrt(5)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(- 450 \\sqrt{5}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-041"
+    },
+    {
+      "id": "cm9231-short-042",
+      "family_uid": "fm-circular-l4-short-bank-friction-direction",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "variant",
+      "prompt_html": "<p>A vehicle of mass 950 kg travels at \\(5 \\sqrt{11}\\) m/s on a rough banked circular road of radius 55 m, with \\(\\tan\\alpha=\\frac{1}{2}\\). Take friction F as positive down the bank. Find the normal reaction.</p>",
+      "hint_html": "<p>Combine the vertical and inward equations.</p>",
+      "answer_html": "<p>\\(4750 \\sqrt{5}\\) N</p>",
+      "solution_html": "<p>\\(q=\\frac{v^2}{rg}=\\frac{1}{2}\\). \\(F=mg(q\\cos\\alpha-\\sin\\alpha)=0\\) N.</p><p>\\(R=mg(\\cos\\alpha+q\\sin\\alpha)=4750 \\sqrt{5}\\) N.</p><p>\\(4750 \\sqrt{5}\\) N</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "4750*sqrt(5)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "4750*sqrt(5)",
+            "precision": "3sf",
+            "unit": "N"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(4750 \\sqrt{5}\\) N</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-042"
+    },
+    {
+      "id": "cm9231-written-011",
+      "family_uid": "cm9231-written-011",
+      "lesson": "banked",
+      "title": "Bank friction direction",
+      "collection": "exam",
+      "prompt_html": "<p>A vehicle of mass 800 kg travels at \\(5 \\sqrt{2}\\) m/s on a rough banked circular road of radius 40 m, with \\(\\tan\\alpha=\\frac{1}{2}\\). Take friction F as positive down the bank.</p><ol class=\"exam-parts\"><li><p>Find the signed friction F.</p> <span>[2]</span></li><li><p>Find the normal reaction.</p> <span>[2]</span></li><li><p>Find the least coefficient of friction needed.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-011.svg\" width=\"440\" height=\"240\" alt=\"bank friction direction schematic; refer to the written data for dimensions.\"><figcaption>bank friction direction schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Resolve vertically and inward; eliminate R. (b) Combine the vertical and inward equations. (c) Use \\(\\frac{|F|}{R}\\), not \\(\\frac{F}{R}\\) when negative.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(- 1200 \\sqrt{5}\\) N</p><p><strong>(b)</strong></p><p>\\(3400 \\sqrt{5}\\) N</p><p><strong>(c)</strong></p><p>\\(\\frac{6}{17}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(q=\\frac{v^2}{rg}=\\frac{1}{8}\\). \\(F=mg(q\\cos\\alpha-\\sin\\alpha)=- 1200 \\sqrt{5}\\) N.</p><p>\\(- 1200 \\sqrt{5}\\) N</p><h3>Part (b)</h3><p>\\(R=mg(\\cos\\alpha+q\\sin\\alpha)=3400 \\sqrt{5}\\) N.</p><p>\\(3400 \\sqrt{5}\\) N</p><h3>Part (c)</h3><p>\\(\\mu_{min}=\\frac{|F|}{R}=\\frac{6}{17}\\). Friction is up the slope.</p><p>\\(\\frac{6}{17}\\)</p>",
+      "marks": 6,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically and inward; eliminate R.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(- 1200 \\sqrt{5}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Combine the vertical and inward equations.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(3400 \\sqrt{5}\\) N.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(\\frac{|F|}{R}\\), not \\(\\frac{F}{R}\\) when negative.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{6}{17}\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-011"
+    },
+    {
+      "id": "cm9231-mc-029",
+      "family_uid": "fm-circular-l4-mc-bank-speed-interval",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "short",
+      "prompt_html": "<p>At the upper speed limit on a conventional rough bank, which condition applies?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>Limiting friction down the bank</p>",
+      "solution_html": "<p>High speed increases the required inward resultant, so friction assists it down the bank.</p><p>Limiting friction down the bank</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "1",
+          "options": {
+            "0": "Limiting friction up the bank",
+            "1": "Limiting friction down the bank",
+            "2": "Vertical acceleration equals g",
+            "3": "Normal reaction is necessarily zero"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Limiting friction down the bank</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-029"
+    },
+    {
+      "id": "cm9231-mc-030",
+      "family_uid": "fm-circular-l4-mc-bank-speed-interval",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "variant",
+      "prompt_html": "<p>A particle models a vehicle moving on a rough banked road of horizontal radius 80 m, with \\(\\tan\\alpha=\\frac{2}{3}\\) and coefficient of friction \\(\\frac{5}{14}\\). Find the friction-free speed. Choose the best rounded value.</p>",
+      "hint_html": "<p>Use \\(v_0^2=rg\\tan\\alpha\\).</p>",
+      "answer_html": "<p>23.1 m/s</p>",
+      "solution_html": "<p>\\(v_0=\\frac{40 \\sqrt{3}}{3}\\).</p><p>23.1 m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "2",
+          "options": {
+            "0": "533 m/s",
+            "1": "46.2 m/s",
+            "2": "23.1 m/s",
+            "3": "11.5 m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 23.1 m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-030"
+    },
+    {
+      "id": "cm9231-short-043",
+      "family_uid": "fm-circular-l4-short-bank-speed-interval",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "short",
+      "prompt_html": "<p>A particle models a vehicle moving on a rough banked road of horizontal radius 50 m, with \\(\\tan\\alpha=\\frac{1}{2}\\) and coefficient of friction \\(\\frac{2}{11}\\). Find the friction-free speed.</p>",
+      "hint_html": "<p>Use \\(v_0^2=rg\\tan\\alpha\\).</p>",
+      "answer_html": "<p>\\(5 \\sqrt{10}\\) m/s</p>",
+      "solution_html": "<p>\\(v_0=5 \\sqrt{10}\\).</p><p>\\(5 \\sqrt{10}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "5*sqrt(10)",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "5*sqrt(10)",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(5 \\sqrt{10}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-043"
+    },
+    {
+      "id": "cm9231-short-044",
+      "family_uid": "fm-circular-l4-short-bank-speed-interval",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "variant",
+      "prompt_html": "<p>A particle models a vehicle moving on a rough banked road of horizontal radius 60 m, with \\(\\tan\\alpha=\\frac{4}{7}\\) and coefficient of friction \\(\\frac{1}{4}\\). Find the interval of possible speeds z.</p>",
+      "hint_html": "<p>Use \\(|q-\\tan\\alpha|\\leq\\mu(1+q\\tan\\alpha)\\), where \\(q=\\frac{z^2}{rg}\\).</p>",
+      "answer_html": "<p>\\(\\frac{15 \\sqrt{3}}{2}\\leq v \\leq5 \\sqrt{23}\\) m/s</p>",
+      "solution_html": "<p>\\(v_0=\\frac{20 \\sqrt{42}}{7}\\).</p><p>The low-speed inequality gives \\(q\\geq \\frac{9}{32}\\) and the high-speed inequality gives \\(q\\leq \\frac{23}{24}\\). Both denominators are positive; both limits are included. Take nonnegative square roots after multiplying by \\(rg=600\\).</p><p>\\(\\frac{15 \\sqrt{3}}{2}\\leq v \\leq5 \\sqrt{23}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "set",
+          "expected": "[15*sqrt(3)/2,5*sqrt(23)]",
+          "mechanics": {
+            "kind": "interval",
+            "lower": {
+              "kind": "scalar",
+              "expected": "15*sqrt(3)/2",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "upper": {
+              "kind": "scalar",
+              "expected": "5*sqrt(23)",
+              "precision": "3sf",
+              "unit": "m/s"
+            },
+            "lowerInclusive": true,
+            "upperInclusive": true,
+            "variable": "v"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{15 \\sqrt{3}}{2}\\leq v \\leq5 \\sqrt{23}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-044"
+    },
+    {
+      "id": "cm9231-short-045",
+      "family_uid": "fm-circular-l4-short-bank-speed-interval",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "variant",
+      "prompt_html": "<p>A particle models a vehicle moving on a rough banked road of horizontal radius 70 m, with \\(\\tan\\alpha=\\frac{5}{8}\\) and coefficient of friction \\(\\frac{4}{13}\\). State the friction direction at the lower limit.</p>",
+      "hint_html": "<p>At low speed the particle would tend to slip down the bank.</p>",
+      "answer_html": "<p>Up the bank</p>",
+      "solution_html": "<p>\\(v_0=\\frac{5 \\sqrt{70}}{2}\\).</p><p>The low-speed inequality gives \\(q\\geq \\frac{33}{124}\\) and the high-speed inequality gives \\(q\\leq \\frac{97}{84}\\). Both denominators are positive; both limits are included. Take nonnegative square roots after multiplying by \\(rg=700\\).</p><p>The required signed down-bank friction is negative, so friction acts up the bank.</p><p>Up the bank</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Physical direction or state",
+          "type": "number",
+          "expected": "Up the bank",
+          "mechanics": {
+            "kind": "classification",
+            "accepted": [
+              "Up the bank",
+              "up the slope",
+              "uphill"
+            ]
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: Up the bank</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-045"
+    },
+    {
+      "id": "cm9231-written-012",
+      "family_uid": "cm9231-written-012",
+      "lesson": "banked",
+      "title": "Bank speed interval",
+      "collection": "exam",
+      "prompt_html": "<p>A particle models a vehicle moving on a rough banked road of horizontal radius 40 m, with \\(\\tan\\alpha=\\frac{2}{5}\\) and coefficient of friction \\(\\frac{1}{10}\\).</p><ol class=\"exam-parts\"><li><p>Find the friction-free speed.</p> <span>[2]</span></li><li><p>Find the interval of possible speeds z.</p> <span>[3]</span></li><li><p>State the friction direction at the lower limit.</p> <span>[1]</span></li><li><p>For arbitrary bank angle alpha and \\(q=\\frac{v^2}{rg}\\), show that the friction condition can be written \\(|q-\\tan\\alpha|\\leq\\mu(1+q\\tan\\alpha)\\).</p> <span>[3]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-012.svg\" width=\"440\" height=\"240\" alt=\"bank speed interval schematic; refer to the written data for dimensions.\"><figcaption>bank speed interval schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Use \\(v_0^2=rg\\tan\\alpha\\). (b) Use \\(|q-\\tan\\alpha|\\leq\\mu(1+q\\tan\\alpha)\\), where \\(q=\\frac{z^2}{rg}\\). (c) At low speed the particle would tend to slip down the bank. (d) Resolve vertically and radially, then eliminate the normal reaction.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(4 \\sqrt{10}\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{10 \\sqrt{195}}{13}\\leq v \\leq\\frac{25 \\sqrt{3}}{3}\\) m/s</p><p><strong>(c)</strong></p><p>Up the bank</p><p><strong>(d)</strong></p><p>Manual proof / justification</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(v_0=4 \\sqrt{10}\\).</p><p>\\(4 \\sqrt{10}\\) m/s</p><h3>Part (b)</h3><p>The low-speed inequality gives \\(q\\geq \\frac{15}{52}\\) and the high-speed inequality gives \\(q\\leq \\frac{25}{48}\\). Both denominators are positive; both limits are included. Take nonnegative square roots after multiplying by \\(rg=400\\).</p><p>\\(\\frac{10 \\sqrt{195}}{13}\\leq v \\leq\\frac{25 \\sqrt{3}}{3}\\) m/s</p><h3>Part (c)</h3><p>The required signed down-bank friction is negative, so friction acts up the bank.</p><p>Up the bank</p><h3>Part (d)</h3><p>\\(R\\cos\\alpha-F\\sin\\alpha=mg\\), \\(R\\sin\\alpha+F\\cos\\alpha=mgq\\). Hence \\(R=mg(\\cos\\alpha+q\\sin\\alpha)\\) and \\(F=mg(q\\cos\\alpha-\\sin\\alpha)\\). Substitute in \\(|F|\\leq\\mu R\\) and divide by positive \\(mg\\cos\\alpha\\).</p><p>Manual proof / justification</p>",
+      "marks": 9,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(v_0^2=rg\\tan\\alpha\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(4 \\sqrt{10}\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(|q-\\tan\\alpha|\\leq\\mu(1+q\\tan\\alpha)\\), where \\(q=\\frac{z^2}{rg}\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{10 \\sqrt{195}}{13}\\leq z \\leq\\frac{25 \\sqrt{3}}{3}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State Up the bank.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve vertically and radially, then eliminate the normal reaction.</p>"
+            },
+            {
+              "code": "A2",
+              "marks": 2,
+              "description_html": "<p>Complete the correct derivation and justify the stated conclusion, as detailed in the model solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-012"
+    },
+    {
+      "id": "cm9231-mc-031",
+      "family_uid": "fm-circular-l4-mc-bank-zero-lower-limit",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "short",
+      "prompt_html": "<p>A particle can remain at rest on a bank inclined at alpha if which condition holds?</p>",
+      "hint_html": "<p>Identify the relevant definition, force direction or limiting condition.</p>",
+      "answer_html": "<p>\\(\\mu\\geq\\tan\\alpha\\)</p>",
+      "solution_html": "<p>At rest the required friction is \\(mg\\sin\\alpha\\) and normal reaction \\(mg\\cos\\alpha\\).</p><p>\\(\\mu\\geq\\tan\\alpha\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "3",
+          "options": {
+            "0": "\\(\\mu\\geq\\cot\\alpha\\)",
+            "1": "\\(\\mu=0\\)",
+            "2": "\\(\\mu<\\tan\\alpha\\)",
+            "3": "\\(\\mu\\geq\\tan\\alpha\\)"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\mu\\geq\\tan\\alpha\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-031"
+    },
+    {
+      "id": "cm9231-mc-032",
+      "family_uid": "fm-circular-l4-mc-bank-zero-lower-limit",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is on a banked circular road of radius 45 m. The bank angle satisfies \\(\\tan\\alpha=\\frac{5}{9}\\) and the coefficient of friction is \\(\\frac{59}{90}\\). Model static friction and allow zero speed. Find the coefficient of friction that would just support the particle at rest. Choose the best rounded value.</p>",
+      "hint_html": "<p>Resolve along and normal to the slope.</p>",
+      "answer_html": "<p>0.556</p>",
+      "solution_html": "<p>\\(\\mu=\\frac{mg\\sin\\alpha}{mg\\cos\\alpha}=\\frac{5}{9}\\).</p><p>0.556</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "choice",
+          "label": "Choose the correct result",
+          "type": "choice",
+          "expected": "0",
+          "options": {
+            "0": "0.556",
+            "1": "0.309",
+            "2": "1.11",
+            "3": "0.278"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: 0.556</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-mc-032"
+    },
+    {
+      "id": "cm9231-short-046",
+      "family_uid": "fm-circular-l4-short-bank-zero-lower-limit",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "short",
+      "prompt_html": "<p>A particle is on a banked circular road of radius 30 m. The bank angle satisfies \\(\\tan\\alpha=\\frac{1}{3}\\) and the coefficient of friction is \\(\\frac{13}{30}\\). Model static friction and allow zero speed. Find the greatest allowed speed.</p>",
+      "hint_html": "<p>Use limiting friction down the bank.</p>",
+      "answer_html": "<p>\\(\\frac{30 \\sqrt{1771}}{77}\\) m/s</p>",
+      "solution_html": "<p>\\(\\mu>\\frac{1}{3}\\), so friction can balance the down-slope tendency at rest. The lower speed is zero.</p><p>\\(q_{max}=\\frac{(\\tan\\alpha+\\mu)}{1-\\mu\\tan\\alpha}=\\frac{69}{77}\\). Hence \\(v_{max}=\\frac{30 \\sqrt{1771}}{77}\\).</p><p>\\(\\frac{30 \\sqrt{1771}}{77}\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "30*sqrt(1771)/77",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "30*sqrt(1771)/77",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{30 \\sqrt{1771}}{77}\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-046"
+    },
+    {
+      "id": "cm9231-short-047",
+      "family_uid": "fm-circular-l4-short-bank-zero-lower-limit",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is on a banked circular road of radius 35 m. The bank angle satisfies \\(\\tan\\alpha=\\frac{3}{7}\\) and the coefficient of friction is \\(\\frac{37}{70}\\). Model static friction and allow zero speed. Find the coefficient of friction that would just support the particle at rest.</p>",
+      "hint_html": "<p>Resolve along and normal to the slope.</p>",
+      "answer_html": "<p>\\(\\frac{3}{7}\\)</p>",
+      "solution_html": "<p>\\(\\mu>\\frac{3}{7}\\), so friction can balance the down-slope tendency at rest. The lower speed is zero.</p><p>\\(q_{max}=\\frac{(\\tan\\alpha+\\mu)}{1-\\mu\\tan\\alpha}=\\frac{469}{379}\\). Hence \\(v_{max}=\\frac{35 \\sqrt{50786}}{379}\\).</p><p>\\(\\mu=\\frac{mg\\sin\\alpha}{mg\\cos\\alpha}=\\frac{3}{7}\\).</p><p>\\(\\frac{3}{7}\\)</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "3/7",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "3/7",
+            "precision": "3sf",
+            "unit": ""
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(\\frac{3}{7}\\)</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-047"
+    },
+    {
+      "id": "cm9231-short-048",
+      "family_uid": "fm-circular-l4-short-bank-zero-lower-limit",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "variant",
+      "prompt_html": "<p>A particle is on a banked circular road of radius 40 m. The bank angle satisfies \\(\\tan\\alpha=\\frac{1}{2}\\) and the coefficient of friction is \\(\\frac{3}{5}\\). Model static friction and allow zero speed. Find the least allowed speed.</p>",
+      "hint_html": "<p>Check whether the coefficient exceeds \\(\\tan\\alpha\\).</p>",
+      "answer_html": "<p>\\(0\\) m/s</p>",
+      "solution_html": "<p>\\(\\mu>\\frac{1}{2}\\), so friction can balance the down-slope tendency at rest. The lower speed is zero.</p><p>\\(0\\) m/s</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Requested result",
+          "type": "number",
+          "expected": "0",
+          "mechanics": {
+            "kind": "scalar",
+            "expected": "0",
+            "precision": "3sf",
+            "unit": "m/s"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct complete result: \\(0\\) m/s</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-short-048"
+    },
+    {
+      "id": "cm9231-written-013",
+      "family_uid": "cm9231-written-013",
+      "lesson": "banked",
+      "title": "Bank zero lower limit",
+      "collection": "exam",
+      "prompt_html": "<p>A particle is on a banked circular road of radius 25 m. The bank angle satisfies \\(\\tan\\alpha=\\frac{1}{5}\\) and the coefficient of friction is \\(\\frac{3}{10}\\). Model static friction and allow zero speed.</p><ol class=\"exam-parts\"><li><p>Find the least allowed speed.</p> <span>[2]</span></li><li><p>Find the greatest allowed speed.</p> <span>[3]</span></li><li><p>Find the coefficient of friction that would just support the particle at rest.</p> <span>[2]</span></li></ol><figure><img src=\"/assets/study/9231-mechanics/circular-v1/questions/cm9231-written-013.svg\" width=\"440\" height=\"240\" alt=\"bank zero lower limit schematic; refer to the written data for dimensions.\"><figcaption>bank zero lower limit schematic; refer to the written data for dimensions.</figcaption></figure>",
+      "hint_html": "<p>(a) Check whether the coefficient exceeds \\(\\tan\\alpha\\). (b) Use limiting friction down the bank. (c) Resolve along and normal to the slope.</p>",
+      "answer_html": "<p><strong>(a)</strong></p><p>\\(0\\) m/s</p><p><strong>(b)</strong></p><p>\\(\\frac{25 \\sqrt{470}}{47}\\) m/s</p><p><strong>(c)</strong></p><p>\\(\\frac{1}{5}\\)</p>",
+      "solution_html": "<h3>Part (a)</h3><p>\\(\\mu>\\frac{1}{5}\\), so friction can balance the down-slope tendency at rest. The lower speed is zero.</p><p>\\(0\\) m/s</p><h3>Part (b)</h3><p>\\(q_{max}=\\frac{(\\tan\\alpha+\\mu)}{1-\\mu\\tan\\alpha}=\\frac{25}{47}\\). Hence \\(v_{max}=\\frac{25 \\sqrt{470}}{47}\\).</p><p>\\(\\frac{25 \\sqrt{470}}{47}\\) m/s</p><h3>Part (c)</h3><p>\\(\\mu=\\frac{mg\\sin\\alpha}{mg\\cos\\alpha}=\\frac{1}{5}\\).</p><p>\\(\\frac{1}{5}\\)</p>",
+      "marks": 7,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Check whether the coefficient exceeds \\(\\tan\\alpha\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(0\\) m/s.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use limiting friction down the bank.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Substitute the stated geometry/parameters and combine equations correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{25 \\sqrt{470}}{47}\\) m/s with the required interpretation.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Resolve along and normal to the slope.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{1}{5}\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "cm9231-written-013"
     }
   ]
 }

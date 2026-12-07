@@ -29,7 +29,13 @@ def question(raw,images):
   q['diagram_path']=q['diagram']['path'];q['diagram_alt']=q['diagram']['alt']
  # Reuse the reviewed field/markdown/marking adapter, with this chapter's stable mapping.
  shared.MAP['circular']=[r[:3]for r in MAP]
+ if q.get('answer')and q['answer']['type']=='classification':
+  a=q['answer'];accepted=a['accepted'];aliases={'Up the bank':['up the slope','uphill'],'Down the bank':['down the slope','downhill']};a['native_accepted']=accepted+aliases.get(a['display'],[])
+  # Shared conversion expects a numeric field; replace only this opted-in result below.
+  q['answer']={**a,'type':'numeric','expression':'0','numeric_value':0}
  result=shared.convert_question(q,'circular',images)
+ if raw.get('answer',{}).get('type')=='classification':
+  accepted=q['answer']['native_accepted'];result['fields']=[dict(key='value',label='Physical direction or state',type='number',expected=accepted[0],mechanics=dict(kind='classification',accepted=accepted))]
  if q.get('cross_topic'):result['prompt_html']='<p><strong>Optional cross-topic '+str(q['cross_topic'])+'</strong>. Review the linked prerequisite first.</p>'+result['prompt_html']
  return result
 

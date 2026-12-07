@@ -65,6 +65,7 @@ function items(raw:string){
 }
 export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  if(raw.length>400)return invalid();
+ if(spec.kind==='classification'){const clean=(s:string)=>s.trim().toLowerCase().replace(/[−–-]/g,' ').replace(/[.!?]+$/,'').replace(/\s+/g,' ');return spec.accepted.some(a=>clean(a)===clean(raw));}
  if(spec.kind==='formula'){const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
  if(spec.kind==="scalar"||spec.kind==="symbolic"){
   const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
@@ -82,6 +83,7 @@ export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  const intervalText=physical(raw,spec.lower.unit);if(intervalText===undefined)return false;
  let s=resultOnly(intervalText).replace(/θ|\\theta/g,"theta").replace(/ω|\\omega/g,"omega").replace(/≤/g,"<=").replace(/≥/g,">=").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
  if(/^[[(]/.test(s)&&/[)\]]$/.test(s)){lc=s[0]==="[";hc=s.at(-1)==="]";s=s.slice(1,-1);const v=items(s);if(v.length!==2)return false;[lo,hi]=v;}
- else {const match=new RegExp(`^(.+?)\\s*(<=|<)\\s*${spec.variable}\\s*(<=|<)\\s*(.+)$`).exec(s);if(!match)return invalid();lo=match[1];hi=match[4];lc=match[2]==="<=";hc=match[3]==="<=";}
- return lc===spec.lowerInclusive&&hc===spec.upperInclusive&&checkMechanicsAnswer(spec.lower,lo)&&checkMechanicsAnswer(spec.upper,hi);
+ else {const variable=spec.variable.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),match=new RegExp(`^(.+?)\\s*(<=|<)\\s*${variable}\\s*(<=|<)\\s*(.+)$`).exec(s);if(match){lo=match[1];hi=match[4];lc=match[2]==="<=";hc=match[3]==="<=";}else if(spec.upper.expected==='inf'){const left=new RegExp(`^(.+?)\\s*(<=|<)\\s*${variable}$`).exec(s),right=new RegExp(`^${variable}\\s*(>=|>)\\s*(.+)$`).exec(s);if(!left&&!right)return invalid();lo=left?left[1]:right![2];lc=left?left[2]==='<=':right![1]==='>=';hi='inf';hc=false;}else return invalid();}
+ const endpoint=(bound:Extract<MechanicsAnswer,{kind:'scalar'}>,value:string)=>/^[+-]?inf$/.test(bound.expected)?value.replace(/∞|infinity/gi,'inf').replace(/^\+/,'').trim()===bound.expected:checkMechanicsAnswer(bound,value);
+ return lc===spec.lowerInclusive&&hc===spec.upperInclusive&&endpoint(spec.lower,lo)&&endpoint(spec.upper,hi);
 }

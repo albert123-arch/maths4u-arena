@@ -2572,5 +2572,271 @@
     },
     "related": [],
     "previousChecks": []
+  },
+  "fm_circular_banked": {
+    "updatedOn": "2026-12-08",
+    "description": "Banked roads and limiting speeds for 9231 Further Mechanics: clear methods, worked examples, diagrams and independent practice.",
+    "sections": [
+      {
+        "id": "understand-circular-v1",
+        "label": "Understand and try",
+        "title": "Which model and equations do I need?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "previousIds": [],
+        "intro": "<p>Derive the friction-free speed, solve for the signed friction at a specified speed, find both possible bounds without assuming the direction of friction.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Before you begin",
+            "html": "<p>Resolve real forces vertically and horizontally. Recall static friction is bounded rather than always limiting.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>The outer edge of a banked circular road is higher than the inner edge. The bank angle \\(\\alpha\\) is measured from the horizontal; \\(r\\) is the horizontal radius of the orbit. Model the vehicle as a particle. With a smooth road, \\(R\\cos\\alpha=mg\\) and \\(R\\sin\\alpha=\\frac{mv^2}{r}\\), so \\(v^2=rg\\tan\\alpha\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/04-bank.svg\" width=\"599\" height=\"191\" alt=\"Low, design and high speeds: friction changes direction.\"><figcaption>Low, design and high speeds: friction changes direction.</figcaption></figure><p>With friction \\(F\\) signed positive down the bank (inward and downward),</p><p>\\[R\\cos\\alpha-F\\sin\\alpha=mg,\\] \\[R\\sin\\alpha+F\\cos\\alpha=\\frac{mv^2}{r.}\\]</p><p>Write \\(q=\\frac{v^2}{rg}\\), \\(s=\\sin\\alpha\\), \\(c=\\cos\\alpha\\). Solving gives</p><p>\\[R=mg(c+qs),\\qquad F=mg(qc-s).\\]</p><p>Check \\(R>0\\) and \\(|F|\\leq\\mu R\\). Low speed requires friction up the slope; high speed requires friction down the slope. In the usual case \\(\\mu\\tan\\alpha<1\\) the bounds are</p><p>\\[\\max\\!\\left(0,\\frac{\\tan\\alpha-\\mu}{1+\\mu\\tan\\alpha}\\right)\\leq q\\leq\\frac{\\tan\\alpha+\\mu}{1-\\mu\\tan\\alpha}.\\]</p><p>Derive these by expanding the two inequalities, not by memorising them. If \\(\\mu\\tan\\alpha\\geq1\\), the upper inequality imposes no finite speed bound in this idealised particle model; do not divide by a nonpositive denominator. If \\(\\mu\\geq\\tan\\alpha\\), zero speed satisfies the friction condition. Actual vehicle safety involves constraints beyond this model.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l04-your-turn-1",
+            "title": "Your turn 1",
+            "prompt": "<p>A bank with \\(r=50\\) m, \\(\\tan\\alpha=\\frac{1}{2}\\), \\(\\mu=\\frac{1}{4}\\). Find the exact bounds on \\(v^2\\).</p>",
+            "fields": [
+              {
+                "key": "range",
+                "label": "Exact interval for squared speed",
+                "type": "set",
+                "expected": "[1000/9,3000/7]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "1000/9",
+                    "unit": "m^2/s^2",
+                    "precision": "exact"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "3000/7",
+                    "unit": "m^2/s^2",
+                    "precision": "exact"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "v^2"
+                }
+              }
+            ],
+            "hint": "<p>Apply both friction inequalities to \\(q=\\frac{v^2}{rg}\\). Do not confuse a bound on \\(q\\) with a bound on \\(v\\) or \\(v^2\\).</p>",
+            "solution": "<p>Here \\(q=\\frac{v^2}{50\\cdot10}\\) and \\(t=\\frac{1}{2}\\). The lower bound is \\(\\frac{(\\frac{1}{2}-\\frac{1}{4})}{1+\\frac{1}{8}}=\\frac{2}{9}\\) and the upper is \\(\\frac{(\\frac{1}{2}+\\frac{1}{4})}{1-\\frac{1}{8}}=\\frac{6}{7}\\). Therefore \\(\\frac{\\frac{1000}{9}\\leq v^2\\leq3000}{7}\\) in squared SI speed units.</p>"
+          }
+        ]
+      },
+      {
+        "id": "reason-circular-v1",
+        "label": "Examples and decisions",
+        "title": "How do I justify the physical conditions?",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Choose a direction and predict the first step. Keep exact values until the final calculation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "mechanics",
+            "id": "fm-circular-v1-l04-explorer",
+            "chapter": "circular",
+            "exploration": "bank"
+          },
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l04-stop",
+            "title": "Stop and Think",
+            "prompt": "<p>At the friction-free design speed on a rough bank, must static friction equal its maximum?</p>",
+            "fields": [
+              {
+                "key": "friction",
+                "label": "Required friction at design speed",
+                "type": "choice",
+                "options": {
+                  "A": "Zero, even if a positive coefficient is available.",
+                  "B": "The maximum value, opposing circular motion.",
+                  "C": "Equal to the normal reaction."
+                },
+                "expected": "A"
+              }
+            ],
+            "hint": "<p>Choose the physical definition or first feasible event.</p>",
+            "solution": "<p>At \\(v^2=rg\\tan\\alpha\\), \\(q=\\tan\\alpha\\). Hence \\(F=mg(q\\cos\\alpha-\\sin\\alpha)=0\\). The coefficient gives an upper bound, not the actual force.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not assume a friction direction before solving. Never divide an inequality by a nonpositive upper-bound denominator without analysing it.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Keep vertical and inward equations separate. State both limits and whether zero speed or an absent finite upper bound is included.</p>"
+          }
+        ]
+      },
+      {
+        "id": "independent-circular-v1",
+        "label": "Independent practice",
+        "title": "Can I solve a fresh problem?",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "intro": "<p>Work on paper. These fields check final results; proofs, diagrams and method marks require comparison with the written guidance.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "fm-circular-v1-l04-your-turn-2",
+            "title": "Your turn 2",
+            "prompt": "<p>A bank has radius \\(45\\) m and \\(\\tan\\alpha=\\frac{1}{2}\\). An \\(800\\) kg particle travels at \\(10\\) m/s. Find the minimum friction coefficient, its direction and the design speed. Separately, for an ideal bank with \\(\\tan\\alpha=1\\) and \\(\\mu=1\\), give the full nonnegative speed interval.</p>",
+            "fields": [
+              {
+                "key": "mu",
+                "label": "Minimum coefficient",
+                "type": "number",
+                "expected": "1/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1/4",
+                  "unit": "",
+                  "precision": "exact"
+                }
+              },
+              {
+                "key": "direction",
+                "label": "Friction direction",
+                "type": "number",
+                "expected": "Up the bank",
+                "mechanics": {
+                  "kind": "classification",
+                  "accepted": [
+                    "Up the bank",
+                    "up the slope",
+                    "uphill"
+                  ]
+                }
+              },
+              {
+                "key": "design",
+                "label": "Design speed",
+                "type": "number",
+                "expected": "15",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "15",
+                  "unit": "m/s",
+                  "precision": "3sf"
+                }
+              },
+              {
+                "key": "unbounded",
+                "label": "Full speed interval for the separate ideal bank",
+                "type": "set",
+                "expected": "[0,inf]",
+                "mechanics": {
+                  "kind": "interval",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "0",
+                    "unit": "m/s",
+                    "precision": "3sf"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "inf",
+                    "unit": "m/s",
+                    "precision": "3sf"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true,
+                  "variable": "v"
+                }
+              }
+            ],
+            "hint": "<p>First calculate signed \\(F\\) and positive \\(R\\), then take \\(\\frac{|F|}{R}\\). For the last part inspect the upper-bound denominator before dividing.</p>",
+            "solution": "<p>\\(q=\\frac{100}{450}=\\frac{2}{9}\\), \\(\\sin\\alpha=\\frac{1}{\\sqrt{5}}\\), \\(\\cos\\alpha=\\frac{2}{\\sqrt{5}}\\). Thus \\(F=-\\frac{40000}{9\\sqrt{5}}\\) N and \\(R=\\frac{160000}{9\\sqrt{5}}\\) N; \\(\\mu_{\\min}=\\frac{|F|}{R}=\\frac{1}{4}\\), with friction up the bank. The design speed is \\(\\sqrt{\\frac{450}{2}}=15\\) m/s. In the separate bank \\(|q-1|\\leq q+1\\) for all \\(q\\geq0\\), so \\(v\\in[0,\\infty)\\).</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 4A — complete speed interval",
+        "question": "<p>A road has radius 40 m, \\(\\tan\\alpha=\\frac{1}{3}\\) and \\(\\mu=\\frac{1}{5}\\). Find the range of speeds.</p>",
+        "solution": [
+          "<p>Substitute into the inequalities:</p>",
+          "<p>\\[q_{\\min}=\\frac{\\frac{1}{3}-\\frac{1}{5}}{1+\\frac{1}{15}}=\\frac18,\\quad q_{\\max}=\\frac{\\frac{1}{3}+\\frac{1}{5}}{1-\\frac{1}{15}}=\\frac47.\\]</p>",
+          "<p>Therefore \\(5\\sqrt{2}\\leq v\\leq\\sqrt{\\frac{1600}{7}}\\) m/s (7.07 to 15.1). Friction vanishes at \\(v=\\sqrt{\\frac{400}{3}}\\) m/s. The limits correspond to opposite directions of limiting friction.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4B — unknown friction coefficient",
+        "question": "<p>On the same bank a 900 kg vehicle moves at 10 m/s. Find the minimum coefficient and friction direction.</p>",
+        "solution": [
+          "<p>Here \\(q=\\frac{1}{4}\\), \\(s=\\frac{1}{\\sqrt{10}}\\), \\(c=\\frac{3}{\\sqrt{10}}\\). Then \\(F=-\\frac{2250}{\\sqrt{10}}\\) N and \\(R=\\frac{29250}{\\sqrt{10}}\\) N. The minimum coefficient is \\(\\frac{|F|}{R}=\\frac{1}{13}\\). Friction acts up the bank.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4C — when there is no finite upper bound",
+        "question": "<p>An ideal particle moves on a banked circular road with \\(\\tan\\alpha=1\\) and coefficient \\(\\mu=1\\). Find the full range of nonnegative speeds.</p>",
+        "solution": [
+          "<p>With \\(q=\\frac{v^2}{rg}\\geq0\\), \\(R=\\frac{mg(1+q)}{\\sqrt{2}}\\) and \\(F=\\frac{mg(q-1)}{\\sqrt{2}}\\).</p>",
+          "<p>The condition \\(|F|\\leq R\\) becomes \\(|q-1|\\leq q+1\\), true for every \\(q\\geq0\\). Thus \\(v\\in[0,\\infty)\\).</p>",
+          "<p>Equivalently \\(1-\\mu\\tan\\alpha=0\\): the upper inequality cannot be divided by that denominator. There is no finite upper speed bound in this ideal particle model.</p>"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Design speed",
+        "definition": "<p>Speed for which the bank supplies the required inward resultant without friction.</p>"
+      },
+      {
+        "term": "Down-bank sign",
+        "definition": "<p>Positive friction component directed towards the centre and downwards.</p>"
+      },
+      {
+        "term": "Normal reaction",
+        "definition": "<p>Force perpendicular to the road, not generally equal to weight.</p>"
+      },
+      {
+        "term": "Feasible speed interval",
+        "definition": "<p>All nonnegative speeds satisfying both directions of the friction bound.</p>"
+      },
+      {
+        "term": "Inverse friction problem",
+        "definition": "<p>Find the required coefficient from measured speed and bank geometry.</p>"
+      },
+      {
+        "term": "Unbounded ideal interval",
+        "definition": "<p>No finite upper bound follows from these idealised force equations.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>Let \\(q=\\frac{v^2}{rg}\\), \\(t=\\tan\\alpha\\). With down-bank friction positive, \\(R=mg(\\cos\\alpha+q\\sin\\alpha)\\) and \\(F=mg(q\\cos\\alpha-\\sin\\alpha)\\). Require \\(|F|\\leq\\mu R\\). Lower \\(q=\\max(0,\\frac{(t-\\mu)}{1+\\mu t})\\). Upper \\(q=\\frac{(t+\\mu)}{1-\\mu t}\\) only if \\(1-\\mu t>0\\); otherwise no finite upper bound. Design speed \\(\\sqrt{rgt}\\).</p><figure><img src=\"/assets/study/9231-mechanics/circular-v1/04-bank.svg\" width=\"599\" height=\"191\" alt=\"Low, design and high speeds: friction changes direction.\"><figcaption>Low, design and high speeds: friction changes direction.</figcaption></figure>",
+      "checks": "<p>For \\(r=40\\), \\(t=\\frac{1}{3}\\), \\(\\mu=\\frac{1}{5}\\), check \\(q\\in[\\frac{1}{8},\\frac{4}{7}]\\) and \\(v\\in[5\\sqrt{2},\\sqrt{\\frac{1600}{7}}]\\).</p>",
+      "examTip": "<p>Keep vertical and inward equations separate. State both limits and whether zero speed or an absent finite upper bound is included.</p>"
+    },
+    "examPractice": {
+      "starters": [],
+      "needs": {}
+    },
+    "related": [],
+    "previousChecks": []
   }
 }
