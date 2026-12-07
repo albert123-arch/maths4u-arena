@@ -1,6 +1,6 @@
 import test from "node:test";import assert from "node:assert/strict";import {forceMoment}from"../src/lib/equilibrium-exploration-model";
 const close=(a:number,b:number)=>assert(Math.abs(a-b)<1e-9,`${a} != ${b}`);
-test("moments: sign, zero line of action, perpendicular arm and finite physical parameters",()=>{close(forceMoment(20,3,90).moment,60);close(forceMoment(20,3,-90).moment,-60);close(forceMoment(20,3,180).moment,0);close(forceMoment(12,5,30).arm,2.5);assert.throws(()=>forceMoment(-2,3,0));assert.throws(()=>forceMoment(NaN,3,20));});
+test("moments: sign, zero line of action, perpendicular arm and finite physical parameters",()=>{close(forceMoment(20,3,90).moment,60);close(forceMoment(20,3,-90).moment,-60);close(forceMoment(20,3,180).moment,0);assert.equal(forceMoment(20,3,180).arm,0);assert.equal(forceMoment(20,3,-180).arm,0);close(forceMoment(12,5,30).arm,2.5);assert.throws(()=>forceMoment(-2,3,0));assert.throws(()=>forceMoment(NaN,3,20));});
 
 test("beam and hinge: unilateral contacts, full signed reactions and angle reference",async()=>{const {beamReactions:beam,hingedHorizontalRod:hinge}=await import("../src/lib/equilibrium-exploration-model");close(beam(120,200,4).ra,160);close(beam(120,200,4).rb,160);assert(!beam(120,200,8).valid);assert(!beam(120,200,0).valid);assert(beam(120,200,.8).valid);assert(beam(120,200,7.2).valid);const h=hinge(60,40,30);close(h.tension,140);close(h.hx,70*Math.sqrt(3));close(h.hy,30);close(h.magnitude,20*Math.sqrt(39));assert(Math.abs(h.direction-13.9)<.05);assert.throws(()=>hinge(60,40,0));});
 
