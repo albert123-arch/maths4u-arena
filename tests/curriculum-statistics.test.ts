@@ -20,7 +20,8 @@ test("the Further Statistics pathway covers the five Paper 6 sections with rende
   assert.deepEqual(cambridge9709.routes.map(route => [...route.papers]), [[1, 4], [1, 5], [1, 2], [1, 3, 4, 5], [1, 3, 5, 6]]);
 });
 
-test("the 9231 normal approximations are required and MF19 practice checks both the statistic and decision", () => {
+test("historical 9231 MF19 checks keep their required sections, statistic and decision", () => {
+  const version = "1.0.0";
   const examples = [
     ["signed", "normal", "mf19-one-sample-boundary", "4", "3"],
     ["paired", "normal", "mf19-matched-pairs-boundary", "6", "3"],
@@ -28,16 +29,30 @@ test("the 9231 normal approximations are required and MF19 practice checks both 
   ];
   for (const [lesson, section, check, statistic, cutoff] of examples) {
     const id = "stats_nonparam_" + lesson;
-    const layout = studyLayout(id)!;
+    const layout = studyLayout(id, version)!;
     assert.equal(layout.study.sections.find(item => item.id === section)?.requirementStatus, "required");
     assert(layout.examples.some(example => example.title.includes("MF19") && example.steps.length >= 3));
-    assert.equal(gradeStudyCheck(id, check, { statistic, cutoff, decision: "B" })?.status, "correct");
-    assert.equal(gradeStudyCheck(id, check, { statistic, cutoff, decision: "A" })?.status, "retry");
+    assert.equal(gradeStudyCheck(id, check, { statistic, cutoff, decision: "B" }, version)?.status, "correct");
+    assert.equal(gradeStudyCheck(id, check, { statistic, cutoff, decision: "A" }, version)?.status, "retry");
   }
-  assert.equal(studyLayout("stats_nonparam_sign")!.study.sections.find(section => section.id === "normal")?.requirementStatus, "required");
+  assert.equal(studyLayout("stats_nonparam_sign", version)!.study.sections.find(section => section.id === "normal")?.requirementStatus, "required");
   assert.equal(gradeStudyCheck("stats_nonparam_rank_sum", "choose-design-and-assumptions", {
     asymmetric: "A", pairedMedian: "B", independentMedian: "C", pairedMean: "D", independentMean: "E",
-  })?.status, "correct");
+  }, version)?.status, "correct");
+});
+
+test("owner-reviewed normal approximations remain core in their dedicated lessons", () => {
+  const version = "1.1.0";
+  for (const id of ["stats_nonparam_paired_sign", "stats_nonparam_signed_normal", "stats_nonparam_rank_normal"]) {
+    const layout = studyLayout(id, version)!;
+    assert(layout);
+    assert(layout.study.sections.every(section => section.level === "core"), id);
+    const text = JSON.stringify(layout);
+    assert.match(text, /normal/i, id);
+    assert.match(text, /continuity|half.unit/i, id);
+    assert(layout.examples.some(example => example.steps.length >= 3), id);
+    assert(layout.study.sections.some(section => section.blocks.some(block => block.kind === "check")), id);
+  }
 });
 
 test("the CDF corrections preserve the preceding bank and render less-than-or-equal in every repaired solution", () => {
