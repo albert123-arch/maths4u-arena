@@ -3,6 +3,8 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { AppError } from "@/lib/errors";
 import { requireExamArchiveAccess } from "@/lib/exam-archive";
+import { authHref } from "@/lib/auth-navigation";
+import { Platform } from "@/components/platform";
 import { ExamArchiveScreen } from "@/components/exam-archive-screen";
 import styles from "@/components/exam-archive.module.css";
 
@@ -23,19 +25,11 @@ export default async function ArchivePage({ searchParams }: {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(await searchParams)) if (typeof value === "string") query.set(key, value);
 
-  return <>
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
-        <Link className="brand" href="/" prefetch={false}><span className="brand-symbol" aria-hidden="true">m</span>Maths4U</Link>
-        {context && <Link href={context.admin ? "/admin" : "/student"} prefetch={false}>Dashboard</Link>}
-      </div>
-    </header>
-    <main id="main-content" className="container">
-      {context ? <ExamArchiveScreen initialQuery={query.toString()} /> : <section className={styles.gate}>
+  return <Platform archive={
+    context ? <ExamArchiveScreen initialQuery={query.toString()} /> : <section className={styles.gate}>
         <h1>Exam archive</h1>
         <p>Sign in with an account that has archive access.</p>
-        <Link href="/login?next=%2Fexam-archive" className="ui-button ui-button--primary" prefetch={false}>Sign in</Link>
-      </section>}
-    </main>
-  </>;
+        <Link href={authHref("login", "/exam-archive" + (query.size ? "?" + query : ""))} className="ui-button ui-button--primary" prefetch={false}>Sign in</Link>
+      </section>
+  } />;
 }

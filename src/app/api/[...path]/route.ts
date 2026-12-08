@@ -176,7 +176,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts[3] === "self-assess") return json(await saveSelfMarks(actor, parts[2], input, lang));
     }
     if (method === "GET" && route === "catalog") return json(await catalog(await actorForToken(tokenFrom(request)), lang, Object.fromEntries(url.searchParams), url.searchParams.get("publicLocale") === "ru"));
-    if (method === "GET" && route === "catalog/courses") return json(await courseCatalog(await actorForToken(tokenFrom(request)), lang, url.searchParams.get("slug") || undefined, url.searchParams.get("publicLocale") === "ru"));
+    if (method === "GET" && route === "catalog/courses") return json(await courseCatalog(await actorForToken(tokenFrom(request)), lang, url.searchParams.get("slug") || undefined, url.searchParams.get("publicLocale") === "ru", false, url.searchParams.get("browse") === "public"));
     if (method === "GET" && parts[0] === "catalog" && parts[1] === "topics" && parts.length === 3) return json(await topicContent(await actorForToken(tokenFrom(request)), parts[2], lang, url.searchParams.get("publicLocale") === "ru"));
     if (method === "GET" && route === "library") return json(await library(await actorForToken(tokenFrom(request)), lang, (url.searchParams.get("q") ?? "").slice(0, 100)));
     if (method === "GET" && route === "courses") return json(await courses(await actorForToken(tokenFrom(request)), lang, url.searchParams.get("slug") || undefined));

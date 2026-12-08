@@ -8,7 +8,7 @@ export function ViewButton({ role, targetId, children, next }: { role: "STUDENT"
   const lens = useView(), [busy, setBusy] = useState(false), [error, setError] = useState<unknown>(null);
   return <span className="view-button"><Button className="secondary" disabled={busy || !!lens} onClick={async () => { setBusy(true); try { const r = await api<{ href: string }>("view/enter", "POST", { mode: targetId ? "USER" : "ROLE", role, ...(targetId ? { targetId } : {}) }); window.location.assign(next ?? r.href); } catch(e) { setError(e); setBusy(false); } }}>{children}</Button><ErrorNotice error={error} /></span>;
 }
-export function ViewBanner({ changed }: { changed: (lens: ViewLens | null) => void }) {
+export function ViewBanner({ changed, returnTo }: { changed: (lens: ViewLens | null) => void; returnTo?: string }) {
   const lens = useView(), { t } = useLocale(), [busy, setBusy] = useState(false), [error, setError] = useState<unknown>(null);
   const exiting = useRef(false), lastTouched = useRef(0);
   useEffect(() => {
@@ -25,5 +25,5 @@ export function ViewBanner({ changed }: { changed: (lens: ViewLens | null) => vo
     return () => { clearTimeout(timeout); window.removeEventListener("pointerdown", activity); window.removeEventListener("keydown", activity); window.removeEventListener("scroll", activity); window.removeEventListener("focus", focus); };
   }, [lens, changed]);
   if (!lens) return null;
-  return <div className="view-banner" role="status" data-testid="view-banner"><div><strong>You are viewing as {lens.label}</strong><span>{lens.mode === "USER" ? t("Только чтение. Изменения запрещены.", "Read only. Changes are disabled.") : t("Ответы предпросмотра не сохраняются.", "Preview answers are not saved.")}</span></div><Button data-view-exit disabled={busy} onClick={async () => { exiting.current = true; setBusy(true); try { const r = await api<{ href: string }>("view/exit", "POST"); window.location.assign(r.href); } catch(e) { exiting.current = false; setError(e); setBusy(false); } }}>Exit</Button><ErrorNotice error={error} /></div>;
+  return <div className="view-banner" role="status" data-testid="view-banner"><div><strong>You are viewing as {lens.label}</strong><span>{lens.mode === "USER" ? t("Только чтение. Изменения запрещены.", "Read only. Changes are disabled.") : t("Ответы предпросмотра не сохраняются.", "Preview answers are not saved.")}</span></div><Button data-view-exit disabled={busy} onClick={async () => { exiting.current = true; setBusy(true); try { const r = await api<{ href: string }>("view/exit", "POST"); window.location.assign(returnTo ?? r.href); } catch(e) { exiting.current = false; setError(e); setBusy(false); } }}>Exit</Button><ErrorNotice error={error} /></div>;
 }

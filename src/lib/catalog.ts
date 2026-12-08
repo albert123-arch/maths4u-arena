@@ -122,24 +122,25 @@ export async function catalog(actor: Actor | null, lang: string, input: unknown,
 }
 export type CatalogDto = Awaited<ReturnType<typeof catalog>>;
 
-export async function courseCatalog(actor: Actor | null, lang: string, slug?: string, strictLocale = false, archiveView=false) {
+export async function courseCatalog(actor: Actor | null, lang: string, slug?: string, strictLocale = false, archiveView=false, publicBrowse=false) {
   ensure(!archiveView||archiveAdmin(actor),403,"FORBIDDEN");
-  const overlay=await courseTreeOverlay(actor),publicChapters=await publishedChapters();
+  const catalogActor = publicBrowse ? null : actor;
+  const overlay=await courseTreeOverlay(catalogActor),publicChapters=await publishedChapters();
   const follows = actor ? await db().courseFollow.findMany({ where: { userId: actor.id }, select: { courseId: true } }) : [];
   const progress = actor ? await latestPracticeProgress(actor.id) : [];
   const modeRows = await db().$queryRaw<{ lessonId: string; taskId: string; mode: PracticeMode; original: number; category: string;origin:string }[]>(Prisma.sql`SELECT lt.lessonId, t.origin, t.id AS taskId, ${modeSql} AS mode, ${categorySql} AS category, EXISTS(SELECT 1 FROM Source os WHERE os.id=v.sourceId AND os.name LIKE 'Maths4U Original%') AS original ${fromSql}
     JOIN LessonTask lt ON lt.taskId=t.id JOIN Lesson l ON l.id=lt.lessonId JOIN Topic ch ON ch.id=l.topicId JOIN Course c ON c.id=ch.courseId
-    WHERE ${Prisma.join(await sqlPermission(actor), " AND ")} AND l.archivedAt IS NULL AND c.archivedAt IS NULL
-    ${archiveAdmin(actor)&&!archiveView?Prisma.sql`AND t.origin='ORIGINAL' AND t.examArchivedAt IS NULL`:Prisma.empty}
+    WHERE ${Prisma.join(await sqlPermission(catalogActor), " AND ")} AND l.archivedAt IS NULL AND c.archivedAt IS NULL
+    ${archiveAdmin(catalogActor)&&!archiveView?Prisma.sql`AND t.origin='ORIGINAL' AND t.examArchivedAt IS NULL`:Prisma.empty}
     AND ${strictLocale && lang === "ru" ? russianTaskSql : Prisma.sql`TRUE`}
-    ${slug ? Prisma.sql`AND c.slug=${slug}` : Prisma.empty} ${actor && isAdmin(actor) ? Prisma.empty : Prisma.sql`AND c.published=true`}`);
+    ${slug ? Prisma.sql`AND c.slug=${slug}` : Prisma.empty} ${catalogActor && isAdmin(catalogActor) ? Prisma.empty : Prisma.sql`AND c.published=true`}`);
   const questionCounts = (lessonIds: string[], allowed: boolean) => {
     const sets = { MC: new Set<string>(), SHORT: new Set<string>(), WRITTEN: new Set<string>() };
     if (allowed) for (const row of modeRows) if (lessonIds.includes(row.lessonId)) sets[row.mode].add(row.taskId);
     return { MC: sets.MC.size, SHORT: sets.SHORT.size, WRITTEN: sets.WRITTEN.size };
   };
   const taskCount = (lessonIds: string[], allowed: boolean) => allowed ? new Set(modeRows.filter(r => lessonIds.includes(r.lessonId)).map(r => r.taskId)).size : 0;
-  const rows = await db().course.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }], where: { archivedAt: null, ...(slug ? { slug } : {}), ...(actor && isAdmin(actor) ? {} : { published: true }) }, include: { texts: true, topics: { orderBy: [{ position: "asc" }, { id: "asc" }], include: { texts: true, lessons: { where: { archivedAt: null }, orderBy: [{ position: "asc" }, { id: "asc" }], include: { versions: { take: 1, orderBy: { number: "desc" }, include: { texts: { select: { locale: true, title: true } } } } } } } } } });
+  const rows = await db().course.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }], where: { archivedAt: null, ...(slug ? { slug } : {}), ...(catalogActor && isAdmin(catalogActor) ? {} : { published: true }) }, include: { texts: true, topics: { orderBy: [{ position: "asc" }, { id: "asc" }], include: { texts: true, lessons: { where: { archivedAt: null }, orderBy: [{ position: "asc" }, { id: "asc" }], include: { versions: { take: 1, orderBy: { number: "desc" }, include: { texts: { select: { locale: true, title: true } } } } } } } } } });
   const russian = strictLocale && lang === "ru" ? await publicLanguages() : null;
   const result = await Promise.all(rows.filter(c => (archiveAdmin(actor)&&archiveView || modeRows.some(r => c.topics.some(ch => ch.lessons.some(l => l.id === r.lessonId)))) && (!russian || russian.courses.includes(c.slug))).map(async c => {
     const allowed = !c.featureKey || canUseTeacherLibrary(actor) || !!(actor && await hasFeature(actor, c.featureKey));

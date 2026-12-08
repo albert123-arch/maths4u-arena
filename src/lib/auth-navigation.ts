@@ -28,10 +28,10 @@ export function authHref(mode: 'login' | 'register', next?: string | null) {
   return path ? `/${mode}?next=${encodeURIComponent(path)}` : `/${mode}`;
 }
 
-export function afterSigningIn(home: string, next: string | null, register: boolean) {
+export function afterSigningIn(next: string | null, register: boolean) {
   const path = localDestination(next);
   // A plain course or level link is the entry to choosing dashboard courses.
   // A specific lesson, chapter or activity is a destination to resume.
-  if (register && path && /^\/(?:ru\/)?(?:courses|learn)\/[^/?#]+\/?$/.test(path)) return home;
-  return path ?? home;
+  if (register && path && /^\/(?:ru\/)?(?:courses|learn)\/[^/?#]+\/?$/.test(path)) return "/";
+  return path ?? "/";
 }

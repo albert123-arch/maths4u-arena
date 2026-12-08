@@ -4,6 +4,7 @@
 |---|---|---|
 | 0 · UX and performance audit | Completed locally, 8 December 2026 | [Implementation map, browser and SQL baselines, reproduction and proposed Stages 1–10](arena-ux-audit.md). Moments, Circular Motion and canonical FP1 Polar Coordinates profiled at 1280 and 375 px. |
 | 1 · Confirmed performance bottlenecks | Completed locally, 8 December 2026 | [Changes, comparisons and verification](#stage-1--8-december-2026). |
+| 2 · Unified home and navigation | Completed locally, 8 December 2026 | [Shared home, catalogue and role controls](#stage-2--8-december-2026). |
 
 ## Stage 1 · 8 December 2026
 
@@ -40,3 +41,17 @@ Evidence is in the local `.local/stage1-ready-results.jsonl`, `.local/stage1-thr
 - All six browser profile submissions returned HTTP 200 across the three lesson paths at 1280 and 375 px. The browser replay verified exact-answer grading and restored guest drafts on all three routes, first selection of a deferred Moments question, and 404 responses for unknown question IDs and mismatched versions.
 - A synthetic student recorded a correct Circular Motion attempt and retrieved it from account progress after reload. A synthetic teacher's topic assignment page requested classes once. View as student opened the worked solution on the Circular Motion checkpoint.
 - The remaining throttled startup work was dominated by layout in the separate timeline run. Warm document SQL count was unchanged. First selection of an inactive question now has the cost of its detail request.
+
+## Stage 2 · 8 December 2026
+
+The main Arena homepage is the default after sign-in for students, teachers and administrators. Guests and signed-in users share the public discovery page. Safe return links retain their path, query and fragment. Existing dashboards stay at /student, /teacher and /admin.
+
+The common navigation has Home, Courses, Practice, Exam Archive and Search. Role-specific links live in the account menu. Settings expands the existing account language and theme controls. Teachers also have Teacher Dashboard and My Classes. Administrators have Administration and both role preview controls. Previews launched from the account menu open the shared home.
+
+Courses uses the same published catalogue hierarchy for every role, with personalized follows, progress and entitlement checks on the existing server path. Exam Archive uses the shared navigation around its existing access gate. Its server still checks each request for a grant or administrator access and excludes role previews.
+
+### Verification
+
+- Webpack standalone build, TypeScript, targeted ESLint and all 27 focused tests passed.
+- Local Chromium passed all four role journeys at 1280 and 375 px, including matching published catalogue hierarchies, desktop dashboard access, both administrator previews and archive access enforcement.
+- A protected sign-in resumed the same URL with its query and fragment. An external return target resolved to the public home.

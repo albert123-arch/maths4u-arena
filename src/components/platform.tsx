@@ -55,18 +55,16 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, publicData, languagePair }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair }) {
+export function Platform({ discovery, square, publicData, languagePair, archive }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);
   const [error, setError] = useState<unknown>(null);
   const [accountLanguage, setAccountLanguage] = useState<"ru" | "en">("en");
   const [lens, setLens] = useState<ViewLens | null>(null);
-  const [examArchive, setExamArchive] = useState(false);
   useEffect(() => {
-    api<{ user: Actor | null; lens: ViewLens | null; examArchive?: boolean }>("auth/me").then(({ user, lens, examArchive }) => {
+    api<{ user: Actor | null; lens: ViewLens | null }>("auth/me").then(({ user, lens }) => {
       setError(null);
-      setExamArchive(examArchive === true);
       setViewNonce(lens?.nonce ?? ""); setLens(lens);
       setActor(user);
       const preferred = user?.profile?.locale ?? (!publicLearning ? storedLocale() : undefined) ?? initialLocale;
@@ -75,7 +73,7 @@ export function Platform({ discovery, square, publicData, languagePair }: { disc
     }).catch(setError).finally(() => setReady(true));
   }, [initialLocale, publicLearning]);
   const admin = actor?.roles.some(r => r.role === "ADMIN"), teacher = admin || actor?.roles.some(r => r.role === "TEACHER");
-  const teacherWorkspace = teacher && (parts[0] === 'teacher' || parts[0] === 'works' || parts[0] === 'attempts' || !parts.length && !admin);
+  const teacherWorkspace = teacher && (parts[0] === 'teacher' || parts[0] === 'works' || parts[0] === 'attempts');
   const adminWorkspace = !!admin && parts[0] === 'admin';
   const workspaceLanguage = ["login","register","recover"].includes(parts[0]) || adminWorkspace || teacherWorkspace || actor && !teacher && (!publicLearning || !parts.length) ? "en" : lang;
   const t = (ru: string, en: string) => workspaceLanguage === "ru" ? ru : en;
@@ -86,12 +84,13 @@ export function Platform({ discovery, square, publicData, languagePair }: { disc
   const boardPage = ready && teacher && parts[0] === "teacher" && parts[1] === "board" && !!parts[2];
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
-  if (!ready && !discovery && !square && !publicData) content = <Loading />;
+  if (archive) content = archive;
+  else if (!ready && !discovery && !square && !publicData) content = <Loading />;
   else if (error && !discovery && !square && !publicData) content = <ErrorNotice error={error} />;
   else if (!publicPage && !actor) content = <Auth mode="login" next={rawPath} />;
   else if (parts[0] === "admin" && !admin || parts[0] === "teacher" && !teacher) content = <div className="notice error">{t("Этот раздел недоступен вашему аккаунту.", "This section is not available to your account.")}</div>;
   else if (square) content = <SquareLessonView lesson={square} sessionReady={ready && !error} studySession={!ready ? "loading" : error ? "device" : "ready"} />;
-  else if (discovery) content = discovery.view === "home" && actor ? teacher && !admin ? <TeacherDashboard/> : <MyLearning sessionReady={ready} /> : <DiscoveryHome key={discovery.view === "search" ? JSON.stringify([discovery.query, discovery.searchAll]) : discovery.view} {...discovery} sessionReady={ready && !error} />;
+  else if (discovery) content = <DiscoveryHome key={discovery.view === "search" ? JSON.stringify([discovery.query, discovery.searchAll]) : discovery.view} {...discovery} sessionReady={ready && !error} />;
   else if (!parts.length) content = <CourseCatalogScreen home />;
   else if (["login", "register", "recover"].includes(parts[0])) content = <Auth mode={parts[0]} />;
   else if (path === "/about") content = <AboutArena />;
@@ -127,13 +126,13 @@ export function Platform({ discovery, square, publicData, languagePair }: { disc
   else if (["student", "teacher"].includes(parts[0])) content = <Dashboard manage={parts[0] === "teacher"} />;
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
   return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")}>
-    <SiteHeader key={"header:" + rawPath} actor={actor} examArchive={examArchive && !lens} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
-    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length && !actor} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{content}</main>
+    <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
+    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{content}</main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}
     <GuestCourseVisit enabled={ready && !actor && !lens && !error} level={discovery?.direction}
       slug={square?.topic.path.split("/")[2] ?? publicData?.topic?.course.slug ?? publicData?.courses?.find(c => c.slug === parts[1] && !c.locked)?.slug}
       lessonHref={square || publicData?.topic ? rawPath : undefined} lessonTitle={square?.title ?? publicData?.topic?.title} />
-    <VisitorStatistics path={path} eligible={ready && !actor && !error} language={lang} />
+    <VisitorStatistics path={path} eligible={ready && !actor && !error && !archive} language={lang} />
   </TaskBasketProvider></PublicLocaleContext.Provider></ViewContext.Provider></ActorContext.Provider></LocaleContext.Provider>;
 }
 function subscribeAuthLocation(changed: () => void) {
@@ -158,9 +157,12 @@ function Auth({ mode, next }: { mode: string; next?: string }) {
   function accountFields(courseSlugs: string[]) { return <Form primary label={recovery ? t("Сменить пароль", "Reset password") : register ? t("Создать аккаунт", "Create account") : t("Войти", "Sign in")} submit={async f => {
       if (recovery) { await api("auth/recover", "POST", { token: str(f, "token"), password: str(f, "password") }); window.location.assign("/login"); return; }
       if (register) await api("auth/register", "POST", { username: str(f, "username"), password: str(f, "password"), displayName: str(f, "displayName"), locale: lang, courseSlugs, accountType, ...(str(f, "email") ? { email: str(f, "email") } : {}) });
-      const user = await api<Actor>("auth/login", "POST", { username: str(f, "username"), password: str(f, "password") });
-      const home = user.roles.some(r => r.role === "ADMIN") ? "/admin" : user.roles.some(r => r.role === "TEACHER") ? "/teacher" : "/student";
-      window.location.assign(afterSigningIn(home, intended, register));
+      await api("auth/login", "POST", { username: str(f, "username"), password: str(f, "password") });
+      const destination = afterSigningIn(intended, register);
+      // A fragment on the current protected page can turn assign() into a
+      // same-document navigation. Reload the inline sign-in page with its new session.
+      if (destination === window.location.pathname + window.location.search + window.location.hash) window.location.reload();
+      else window.location.assign(destination);
     }}>
       {register && <Field name="displayName" label={t("Имя и фамилия", "Full name")} />}
       {recovery ? <Field name="token" label={t("Код от администратора", "Administrator recovery code")} /> : <label>

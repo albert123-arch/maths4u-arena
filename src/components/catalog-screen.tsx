@@ -121,7 +121,7 @@ function lessonCountLabel(count: number, language: string) {
 }
 export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: string; home?: boolean; initial?: PublicPageData }) {
   const { t, lang } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), prefix = publicLocale === "ru" ? "/ru" : "";
-  const r = useResource<Awaited<ReturnType<typeof courseCatalog>>>("catalog/courses" + (slug ? "?slug=" + encodeURIComponent(slug) : ""), initial?.courses);
+  const r = useResource<Awaited<ReturnType<typeof courseCatalog>>>("catalog/courses?" + new URLSearchParams({ ...(slug ? { slug } : {}), ...(!home ? { browse: "public" } : {}) }), initial?.courses);
   const pathname = usePathname(), params = useSearchParams();
   const chapterParam = params.get("chapter");
   const signIn = authHref("login", pathname + (params.size ? "?" + params : ""));
@@ -166,7 +166,7 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
           {t("Пример урока", "Sample lesson")} <span aria-hidden="true">→</span>
         </Link>}
         {currentCourse && follow(currentCourse)}
-        {actor && !slug && <ButtonLink href={home ? "/courses" : "/"}>{home ? t("Выбрать курсы", "Choose courses") : t("Мои курсы", "My courses")}</ButtonLink>}
+        {actor && !slug && <ButtonLink href={home ? "/courses" : "/student#my-courses"}>{home ? t("Выбрать курсы", "Choose courses") : t("Мои курсы", "My courses")}</ButtonLink>}
         {home && actor && <ButtonLink href={teacher ? "/teacher" : "/student"}>{t("Мой кабинет", "My dashboard")} →</ButtonLink>}
       </div>}
     </header>

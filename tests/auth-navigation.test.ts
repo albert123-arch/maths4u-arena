@@ -33,10 +33,16 @@ test('return to a specific activity after either sign-in or registration', () =>
   const chapter = '/courses/maths4u-9709-p1?chapter=quadratics';
   for (const register of [false, true]) {
     for (const target of [activity, chapter, '/courses/maths4u-9709-p1/chapters/quadratics', '/join-class/an-invitation']) {
-      assert.equal(afterSigningIn('/student', target, register), target);
+      assert.equal(afterSigningIn(target, register), target);
     }
   }
-  assert.equal(afterSigningIn('/student', '/courses/maths4u-9709-p1', true), '/student');
-  assert.equal(afterSigningIn('/student', '/learn/a-level', true), '/student');
-  assert.equal(afterSigningIn('/teacher', '/learn/a-level', false), '/learn/a-level');
+  assert.equal(afterSigningIn('/courses/maths4u-9709-p1', true), '/');
+  assert.equal(afterSigningIn('/learn/a-level', true), '/');
+  assert.equal(afterSigningIn('/learn/a-level', false), '/learn/a-level');
+});
+
+test("default login lands on the public home and keeps valid protected returns", () => {
+  assert.equal(afterSigningIn(null, false), "/");
+  assert.equal(afterSigningIn("//outside.test", false), "/");
+  assert.equal(afterSigningIn("/teacher/classes?filter=active#list", false), "/teacher/classes?filter=active#list");
 });

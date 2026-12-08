@@ -16,7 +16,7 @@ import { StudyRevision } from "@/components/study-revision";
 import { hasOriginalRevisionStudy, studyLayout, studyMetadata, studyRevision } from "./authored-study";
 import type { DiscoveryProps } from "@/components/discovery-home";
 import { publicDiscovery } from "./discovery";
-import { redirectSignedInFromHome, studentSearchCourses } from "./home-role-routing";
+import { studentSearchCourses } from "./home-role-routing";
 import { courseLabel, courseLevels, discoverySample, levelHref, learningDirections, type DiscoveryData } from "./discovery-model";
 import { quadraticTopics } from "./square-model";
 import { publicLearningTopic } from "./public-learning-topic";
@@ -118,7 +118,6 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   // Versioned source packages contain private keys/provenance and are not an
   // HTTP file tree. Keep this namespace a real 404, never a client login shell.
   if(parts[0]==="content")notFound();
-  if (!parts.length && locale === "en") await redirectSignedInFromHome();
   if (!publicPage) { if (locale === "ru") notFound(); return <Platform />; }
   if (!isPublicLearningRoute(parts)) notFound();
   await connection();
