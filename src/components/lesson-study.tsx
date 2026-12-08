@@ -3,6 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import {DiagramZoom} from "./diagram-zoom";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Button, ButtonLink, Input } from "./controls";
@@ -203,7 +204,7 @@ function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlo
       return <div className={styles.illustrated}>
         {callout}
         <figure className={styles.figure}>
-          <Image src={src} alt={alt} width={width} height={height} unoptimized />
+          {/^\/assets\/study\/(?:9231-mechanics|9231\/mechanics)\//.test(src) ? <DiagramZoom><Image src={src} alt={alt} width={width} height={height} unoptimized /></DiagramZoom> : <Image src={src} alt={alt} width={width} height={height} unoptimized />}
           <figcaption><MathContent html={caption} /></figcaption>
         </figure>
       </div>;

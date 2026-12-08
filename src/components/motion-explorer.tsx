@@ -1,4 +1,5 @@
 "use client";
+import {DiagramZoom} from "./diagram-zoom";
 import {useId,useState} from 'react';
 import katex from 'katex';
 import {models as linearModels,compute as linearCompute} from '@/lib/linear-explorers.mjs';
@@ -35,15 +36,14 @@ function labelText(chapter:string,mode:number,value:string){
 const fmt=(v:number|string)=>typeof v==='number'?Number(v.toPrecision(5)).toString():v;
 export default function MotionExplorer({chapter,mode}:{chapter:'variable'|'momentum';mode:number}){
  const models=chapter==='variable'?linearModels:momentumModels,compute=chapter==='variable'?linearCompute:momentumCompute,formulae=chapter==='variable'?linearFormulae:momentumFormulae,descriptions=chapter==='variable'?linearDescriptions:momentumDescriptions;
- const definition=models[mode],initial=()=>definition.controls.map(c=>c.initial),[values,setValues]=useState(initial),[zoom,setZoom]=useState(false),id=useId();
+ const definition=models[mode],initial=()=>definition.controls.map(c=>c.initial),[values,setValues]=useState(initial),id=useId();
  const result=compute(mode,values),prefix='motion-'+id.replace(/[^a-z0-9]/gi,'');
  const svg=result.figure.replace(/id="ar(\d)"/g,`id="${prefix}-ar$1"`).replace(/url\(#ar(\d)\)/g,`url(#${prefix}-ar$1)`).replace(/Signed velocity \/ u/g,'Relative signed velocity').replace(/m²\/s²/g,'m² s⁻²').replace(/m\/s²/g,'m s⁻²').replace(/m\/s/g,'m s⁻¹');
  return <section data-motion-explorer={chapter+'-'+mode} className={styles.lab} aria-label={definition.name}>
   <h3>{definition.name}</h3><p>{descriptions[mode]}</p>
   <div className={styles.formula}>{formulae[mode].map(tex=><div key={tex} dangerouslySetInnerHTML={{__html:katex.renderToString(tex,{displayMode:true,throwOnError:true,trust:false})}}/>)}</div>
   <div className={styles.controls}>{definition.controls.map((c,i)=><label key={c.label} htmlFor={id+i}>{labelText(chapter,mode,c.label)}<output htmlFor={id+i}>{fmt(values[i])}</output><input id={id+i} type="range" min={c.min} max={c.max} step={c.step} value={values[i]} onChange={e=>setValues(v=>v.map((x,j)=>j===i?Number(e.target.value):x))}/></label>)}</div>
-  <div className={styles.diagramControls}><button type="button" onClick={()=>setZoom(!zoom)}>{zoom?'Fit diagram':'Enlarge diagram'}</button></div>
-  <figure><div className={styles.diagramViewport} tabIndex={0} aria-label="Diagram; scroll horizontally when enlarged"><div style={{width:zoom?'200%':'100%'}} dangerouslySetInnerHTML={{__html:svg}}/></div><figcaption>{(result.legend??[]).map(x=>labelText(chapter,mode,x)).join('; ')}. {chapter==='variable'&&mode===4?'Retain the constant terminal-speed solution when separating variables.':chapter==='variable'&&mode===0?'Distance integrates absolute velocity; the sign of velocity determines direction.':chapter==='momentum'&&mode===1?'A reverses only when the mass ratio multiplied by restitution exceeds one; equality means rest.':chapter==='momentum'&&mode===2?'Zero restitution removes the normal rebound component; tangential motion remains.':result.note}</figcaption></figure>
+  <figure><DiagramZoom><div dangerouslySetInnerHTML={{__html:svg}}/></DiagramZoom><figcaption>{(result.legend??[]).map(x=>labelText(chapter,mode,x)).join('; ')}. {chapter==='variable'&&mode===4?'Retain the constant terminal-speed solution when separating variables.':chapter==='variable'&&mode===0?'Distance integrates absolute velocity; the sign of velocity determines direction.':chapter==='momentum'&&mode===1?'A reverses only when the mass ratio multiplied by restitution exceeds one; equality means rest.':chapter==='momentum'&&mode===2?'Zero restitution removes the normal rebound component; tangential motion remains.':result.note}</figcaption></figure>
   <dl className={styles.metrics} aria-live="polite">{result.results.map(([label,value])=><div key={label}><dt>{labelText(chapter,mode,label)}</dt><dd>{fmt(value)}</dd></div>)}</dl>
   <p>Numerical readouts use up to five significant figures. A rounded limiting value does not establish finite-time attainment.</p>
   <p>Where gravity acts, use <span dangerouslySetInnerHTML={{__html:katex.renderToString(String.raw`g=10\,\mathrm{m\,s^{-2}}`,{throwOnError:true,trust:false})}}/>.</p>

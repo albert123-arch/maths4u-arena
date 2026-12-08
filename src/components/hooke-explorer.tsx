@@ -1,4 +1,5 @@
 "use client";
+import {DiagramZoom} from "./diagram-zoom";
 import {useId,useState} from 'react';
 import katex from 'katex';
 import {definitions,render,unitLabel,type Values} from '@/lib/hooke-explorers.mjs';
@@ -20,7 +21,7 @@ function Formulae({mode}:{mode:string}){return <div className={styles.formula}>{
 export default function HookeExplorer({exploration}:{exploration:string}) {
   const definition=definitions.find(d=>d.id===exploration)!;
   const initial=()=>Object.fromEntries(definition.params.map(p=>[p[0],Array.isArray(p[2])?p[3]:p[5]])) as Values;
-  const [values,setValues]=useState(initial),[zoom,setZoom]=useState(100),id=useId();
+  const [values,setValues]=useState(initial),id=useId();
   const result=render(exploration,values);
   const prefix='hooke-'+id.replace(/[^a-zA-Z0-9]/g,'');
   const svg=result.svg.replace(/id="(ar|gr|wr)"/g,(_m,key:string)=>`id="${prefix}-${key}"`).replace(/url\(#(ar|gr|wr)\)/g,(_m,key:string)=>`url(#${prefix}-${key})`);
@@ -30,11 +31,10 @@ export default function HookeExplorer({exploration}:{exploration:string}) {
       {Array.isArray(p[2])?<select id={id+p[0]} value={values[p[0]]} onChange={e=>setValues({...values,[p[0]]:e.target.value})}>{p[2].map(v=><option key={v}>{v}</option>)}</select>
       :<><output htmlFor={id+p[0]}>{values[p[0]]} {unitLabel(p[6]??'')}</output><input id={id+p[0]} type="range" min={p[2]} max={p[3]} step={p[4]} value={values[p[0]]} onChange={e=>setValues({...values,[p[0]]:Number(e.target.value)})}/></>}
     </label>)}</div>
-    <div className={styles.diagramControls}><button type="button" onClick={()=>setZoom(zoom===100?200:100)}>{zoom===100?"Enlarge diagram":"Fit diagram"}</button><span>{zoom}%</span></div>
-    <figure><div className={styles.diagramViewport} tabIndex={0} aria-label="Diagram; scroll horizontally when enlarged">
+    <figure><DiagramZoom>
       {/* Only bundled numeric geometry supplies SVG; its text labels are escaped. */}
-      <svg style={{width:zoom+"%"}} viewBox="0 0 640 310" role="img" aria-label={result.caption} dangerouslySetInnerHTML={{__html:svg}}/>
-      </div><figcaption>{result.caption}</figcaption>
+      <svg viewBox="0 0 640 310" role="img" aria-label={result.caption} dangerouslySetInnerHTML={{__html:svg}}/>
+      </DiagramZoom><figcaption>{result.caption}</figcaption>
     </figure>
     <dl className={styles.metrics} aria-live="polite">{result.metrics.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     <p>Use <span dangerouslySetInnerHTML={{__html:katex.renderToString(String.raw`g=10\,\mathrm{m\,s^{-2}}`,{throwOnError:true,trust:false})}}/>.</p>
