@@ -230,3 +230,13 @@
 /* Further Mechanics package diagnostics: keep two-digit list markers visible. */
 .noteSection:is([id^="lm9231-"], [id^="mo9231-"]) .method :global(ol) { padding-inline-start: 1.8rem; }
 .noteSection:is([id^="lm9231-"], [id^="mo9231-"]) :global(img) { background: #fff; max-width: 100%; height: auto; }
+
+/* The course reader supplies the sidebar. Keep in-lesson contents in a disclosure. */
+:global([data-course-reader]) .notesLayout { grid-template-columns:minmax(0,1fr);gap:var(--sp-3); }
+:global([data-course-reader]) .desktopContents { display:none; }
+:global([data-course-reader]) .sidebar { position:static;max-height:none;overflow:visible;padding:0; }
+:global([data-course-reader]) .mobileContents {
+  display:block;padding:0 var(--sp-3);
+  border:1px solid var(--c-border);border-radius:var(--radius-card);background:var(--c-surface);
+}
+:global([data-course-reader]) .mobileContents[open] { padding-bottom:var(--sp-3); }

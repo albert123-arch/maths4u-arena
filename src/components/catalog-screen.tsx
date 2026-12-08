@@ -204,7 +204,7 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
     })}</>;
 }
 
-export function TopicScreen({ id, initial }: { id: string; initial?: PublicPageData }) {
+export function TopicScreen({ id, initial, inCourseReader = false }: { id: string; initial?: PublicPageData; inCourseReader?: boolean }) {
   const { t } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), r = useResource<Awaited<ReturnType<typeof topicContent>>>(`catalog/topics/${id}`, initial?.topic);
   const manage = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
   const params = useSearchParams(), router = useRouter();
@@ -224,8 +224,8 @@ export function TopicScreen({ id, initial }: { id: string; initial?: PublicPageD
     if (value === "NOTES" && params.get("view") !== "legacy") router.push(next);
     else history.pushState(null, "", next);
   };
-  return <><nav className="breadcrumbs"><Link href="/courses">{t("Курсы", "Courses")}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}`}>{topic.course.title}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}?chapter=${topic.chapter.id}`}>{topic.chapter.title}</Link></nav>
-    <Heading title={topic.title}>{manage && <ButtonLink href={"/teacher/works/new?topic=" + topic.id}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}</Heading><div className="row spread topic-neighbours">{topic.previous ? <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.previous.id}`}>← {topic.previous.title}</Link> : <span />}{topic.next && <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.next.id}`}>{topic.next.title} →</Link>}</div>
+  return <>{!inCourseReader && <nav className="breadcrumbs"><Link href="/courses">{t("Курсы", "Courses")}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}`}>{topic.course.title}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}?chapter=${topic.chapter.id}`}>{topic.chapter.title}</Link></nav>}
+    <Heading title={topic.title}>{manage && <ButtonLink href={"/teacher/works/new?topic=" + topic.id}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}</Heading>{!inCourseReader && <div className="row spread topic-neighbours">{topic.previous ? <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.previous.id}`}>← {topic.previous.title}</Link> : <span />}{topic.next && <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.next.id}`}>{topic.next.title} →</Link>}</div>}
     <nav className="practice-tabs topic-tabs" aria-label={t("Материалы темы", "Topic activities")}>{tabs.map(tab => <Button key={tab.id} aria-pressed={mode === tab.id} className={mode === tab.id ? "selected" : "secondary"} onClick={() => choose(tab.id)}>{tab.title}{tab.count !== null && <span className="tab-count">{tab.count}</span>}</Button>)}</nav>
     {mode === "NOTES" ? <>{authored ? <div className="square-lesson">
       <LessonStudy lesson={{ topic: { lessonId: id, path }, examples: authored.examples }}

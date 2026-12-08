@@ -5,6 +5,7 @@
 | 0 · UX and performance audit | Completed locally, 8 December 2026 | [Implementation map, browser and SQL baselines, reproduction and proposed Stages 1–10](arena-ux-audit.md). Moments, Circular Motion and canonical FP1 Polar Coordinates profiled at 1280 and 375 px. |
 | 1 · Confirmed performance bottlenecks | Completed locally, 8 December 2026 | [Changes, comparisons and verification](#stage-1--8-december-2026). |
 | 2 · Unified home and navigation | Completed locally, 8 December 2026 | [Shared home, catalogue and role controls](#stage-2--8-december-2026). |
+| 3 · Further Mechanics course reader | Completed locally, 8 December 2026 | [Book-style navigation pilot](#stage-3--8-december-2026). |
 
 ## Stage 1 · 8 December 2026
 
@@ -55,3 +56,15 @@ Courses uses the same published catalogue hierarchy for every role, with persona
 - Webpack standalone build, TypeScript, targeted ESLint and all 27 focused tests passed.
 - Local Chromium passed all four role journeys at 1280 and 375 px, including matching published catalogue hierarchies, desktop dashboard access, both administrator previews and archive access enforcement.
 - A protected sign-in resumed the same URL with its query and fragment. An external return target resolved to the public home.
+
+## Stage 3 · 8 December 2026
+
+Further Mechanics uses the shared CourseReader and CourseContents components on the course index, chapter overviews, structured lessons and legacy practice routes. The desktop contents sidebar uses the document scroll and opens the active chapter. On narrow screens, Contents opens a modal drawer. The reader includes compact breadcrumbs and links to adjacent lessons across the course sequence. Existing lesson tabs appear wherever the lesson supports them.
+
+The reader queries published navigation metadata using the existing task visibility rules. Chapter expansion renders titles and links without fetching another lesson. The lesson route continues to load its own material and defer inactive practice question details. Existing course, chapter, lesson and practice URLs remain valid, including chapter query links and item and section deep links. Chapter URLs keep their overview and lesson URLs show the selected lesson.
+
+### Verification
+
+- Webpack standalone build, TypeScript, targeted ESLint and all 31 focused tests passed.
+- Local Chromium at 1280 and 375 px verified course and chapter URLs, the chapter query link, lesson and practice deep links, active contents, adjacent lessons, Back and Forward, drawer dismissal and focus return, and viewport resize while the drawer was open.
+- Expanding contents from the course overview issued no lesson request. Polar Coordinates continued to use its original layout. View as student still displayed the Circular Motion worked solution and exited successfully.

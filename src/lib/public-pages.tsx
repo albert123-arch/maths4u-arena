@@ -20,6 +20,7 @@ import { studentSearchCourses } from "./home-role-routing";
 import { courseLabel, courseLevels, discoverySample, levelHref, learningDirections, type DiscoveryData } from "./discovery-model";
 import { quadraticTopics } from "./square-model";
 import { publicLearningTopic } from "./public-learning-topic";
+import { mechanicsReaderSlug, publicCourseReader } from "./public-course-reader";
 import { squarePublicLesson, questionsForTopic } from "./square-content";
 import { AppError } from "./errors";
 import { assertLessonVisible } from "./content-access";
@@ -127,8 +128,9 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const raw = await searchParams, search = Object.fromEntries(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === "string"));
   if(search.source||search.taskId||search.legacyLesson||parts[0]==='courses'&&parts[2]==='topics'&&unallocatedChapter(parts[3]??''))return privateArchivePage(parts,search);
   const packaged=parts[0]==="courses"&&parts[2]==="topics"&&parts[3]?await topicAtPath(parts[3],path):undefined;
+  const readerPilot = locale === "en" && parts[0] === "courses" && parts[1] === mechanicsReaderSlug;
   const chapters = locale === "en" && parts[0] === "courses" && parts[1] ? await publicChapters(parts[1],
-    parts[0] === "courses" && parts[2] === "topics" ? parts[3] : undefined) : [];
+    !readerPilot && parts[2] === "topics" ? parts[3] : undefined) : [];
   const chapterPage = matchPublicChapter(chapters, path, raw.chapter);
   if (chapterPage && path !== chapterPage.chapterPath && Object.keys(raw).length === 1) permanentRedirect(chapterPage.chapterPath);
   const lessonChapter = chapters.find(ch => ch.lessons.some(l => l.path === path));
@@ -145,8 +147,13 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
         courseTitle={lessonChapter.courseTitle} chapterTitle={lessonChapter.chapterTitle} />;
     }
   }
+  const reader = readerPilot ? await publicCourseReader(parts[1], chapters, {
+    chapterId: chapterPage?.chapterId ?? search.chapter,
+    lessonId: parts[2] === "topics" ? parts[3] : undefined,
+  }) : undefined;
+  if (reader && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
-  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} languagePair={pair} /></>; }
+  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} reader={reader} languagePair={pair} /></>; }
   const discovery = discoveryRoute(parts);
   if (discovery) {
     let data: DiscoveryData;
@@ -225,7 +232,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     }
   }
   else if (parts[0] === "library") { const [courses, questions] = await Promise.all([publicCourses(locale), publicQuestions(locale, search)]); initial.courses = courses; initial.catalog = questions; }
-  return <>{schema}<Platform publicData={initial} languagePair={pair} /></>;
+  return <>{schema}<Platform publicData={initial} reader={reader} languagePair={pair} /></>;
 }
 
 export async function renderPage(props: PageProps, locale: Locale) {

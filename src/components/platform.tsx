@@ -16,6 +16,8 @@ import { DiscoveryHome, type DiscoveryProps } from "./discovery-home";
 import { SquareLessonView } from "./square-lesson";
 import type { SquareLesson, SquareQuestionSummary } from "@/lib/square-model";
 import { CourseSelection, MyLearning } from "./learning-home";
+import { CourseReader, CourseReaderOverview } from "./course-reader";
+import type { CourseReaderData } from "@/lib/course-reader-model";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { AboutArena } from "./about-arena";
@@ -55,7 +57,7 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, publicData, languagePair, archive }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode }) {
+export function Platform({ discovery, square, publicData, languagePair, archive, reader }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);
@@ -85,18 +87,19 @@ export function Platform({ discovery, square, publicData, languagePair, archive 
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
   if (archive) content = archive;
-  else if (!ready && !discovery && !square && !publicData) content = <Loading />;
-  else if (error && !discovery && !square && !publicData) content = <ErrorNotice error={error} />;
+  else if (!ready && !discovery && !square && !publicData && !reader) content = <Loading />;
+  else if (error && !discovery && !square && !publicData && !reader) content = <ErrorNotice error={error} />;
   else if (!publicPage && !actor) content = <Auth mode="login" next={rawPath} />;
   else if (parts[0] === "admin" && !admin || parts[0] === "teacher" && !teacher) content = <div className="notice error">{t("Этот раздел недоступен вашему аккаунту.", "This section is not available to your account.")}</div>;
-  else if (square) content = <SquareLessonView lesson={square} sessionReady={ready && !error} studySession={!ready ? "loading" : error ? "device" : "ready"} />;
+  else if (square) content = <SquareLessonView inCourseReader={!!reader} lesson={square} sessionReady={ready && !error} studySession={!ready ? "loading" : error ? "device" : "ready"} />;
   else if (discovery) content = <DiscoveryHome key={discovery.view === "search" ? JSON.stringify([discovery.query, discovery.searchAll]) : discovery.view} {...discovery} sessionReady={ready && !error} />;
   else if (!parts.length) content = <CourseCatalogScreen home />;
   else if (["login", "register", "recover"].includes(parts[0])) content = <Auth mode={parts[0]} />;
   else if (path === "/about") content = <AboutArena />;
   else if (parts[0] === "library") content = <CatalogScreen initial={publicData} />;
   else if (parts[0] === "bookmarks") content = <CatalogScreen bookmarksOnly />;
-  else if (parts[0] === "courses") content = parts[2] === "topics" && parts[3] ? <TopicScreen id={parts[3]} initial={publicData} /> : <CourseCatalogScreen key={path} slug={parts[1]} initial={publicData} />;
+  else if (reader && !publicData) content = <CourseReaderOverview reader={reader} />;
+  else if (parts[0] === "courses") content = parts[2] === "topics" && parts[3] ? <TopicScreen id={parts[3]} initial={publicData} inCourseReader={!!reader} /> : <CourseCatalogScreen key={path} slug={parts[1]} initial={publicData} />;
   else if (parts[0] === "attempts" && parts[1]) content = <AttemptScreen id={parts[1]} review={parts[2] === "review"} />;
   else if (parts[0] === "works" && parts[1]) content = parts[2] === "results" ? <ResultsPage id={parts[1]} /> : <WorkPage id={parts[1]} />;
   else if (parts[0] === "preview" && parts[1] === "works" && parts[2]) content = <MaterialPreview kind="works" id={parts[2]} />;
@@ -127,10 +130,10 @@ export function Platform({ discovery, square, publicData, languagePair, archive 
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
   return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")}>
     <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
-    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{content}</main>
+    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{reader ? <CourseReader key={reader.chapterId} reader={reader}>{content}</CourseReader> : content}</main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}
     <GuestCourseVisit enabled={ready && !actor && !lens && !error} level={discovery?.direction}
-      slug={square?.topic.path.split("/")[2] ?? publicData?.topic?.course.slug ?? publicData?.courses?.find(c => c.slug === parts[1] && !c.locked)?.slug}
+      slug={square?.topic.path.split("/")[2] ?? publicData?.topic?.course.slug ?? reader?.slug ?? publicData?.courses?.find(c => c.slug === parts[1] && !c.locked)?.slug}
       lessonHref={square || publicData?.topic ? rawPath : undefined} lessonTitle={square?.title ?? publicData?.topic?.title} />
     <VisitorStatistics path={path} eligible={ready && !actor && !error && !archive} language={lang} />
   </TaskBasketProvider></PublicLocaleContext.Provider></ViewContext.Provider></ActorContext.Provider></LocaleContext.Provider>;

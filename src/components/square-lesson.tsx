@@ -25,7 +25,7 @@ import { quadraticTopics, type QuadraticTopic, nextSquareReview, type SquareLess
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
 
-export function SquareLessonView({ lesson, sessionReady, studySession = "ready" }: { lesson: SquareLesson<SquareQuestionSummary>; sessionReady: boolean; studySession?: StudySessionState }) {
+export function SquareLessonView({ lesson, sessionReady, studySession = "ready", inCourseReader = false }: { inCourseReader?: boolean; lesson: SquareLesson<SquareQuestionSummary>; sessionReady: boolean; studySession?: StudySessionState }) {
   const { t, lang } = useLocale(), root = useRef<HTMLDivElement>(null), sectionNav = useRef<HTMLElement>(null);
   const lens = useView();
   const study = lesson.study;
@@ -169,7 +169,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
   const markRead = actor && !teacher && <Button disabled={!!lens || !state.ready || !!state.snapshot.notesRead} onClick={() => void state.markRead()}>{state.snapshot.notesRead ? t("✓ Конспект прочитан", "✓ Notes marked as read") : t("Отметить прочитанным", "Mark notes as read")}</Button>;
   return <div className="square-lesson" ref={root} data-structured-notes={study ? "" : undefined}>
     {lesson.draft&&<p className="muted">{t("Не опубликовано · предпросмотр администратора","Unpublished · administrator preview")}</p>}
-    <nav className="square-crumbs" aria-label={t("Путь", "Breadcrumb")}>
+    {!inCourseReader && <nav className="square-crumbs" aria-label={t("Путь", "Breadcrumb")}>
       <Link className="square-crumbs-direction" href={navigation.directionPath}>{navigation.directionTitle}</Link>
       <span className="square-crumbs-direction" aria-hidden="true"> / </span>
       <Link className="square-crumbs-course" href={navigation.coursePath} title={navigation.courseTitle}>
@@ -180,11 +180,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
       {navigation.chapterPath
         ? <Link className="square-crumbs-chapter" href={navigation.chapterPath}>{navigation.chapterTitle}</Link>
         : <span className="square-crumbs-chapter">{navigation.chapterTitle}</span>}
-    </nav>
+    </nav>}
     <header className="square-heading"><h1>{topic.title}</h1>
       {lesson.summaryHtml ? <p dangerouslySetInnerHTML={{ __html: lesson.summaryHtml }} /> : <p>{topic.summary}</p>}
       <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>{teacher&&!lesson.draft && <ButtonLink href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}</header>
-    {navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {
+    {!inCourseReader && navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {
       const picker = event.currentTarget;
       if (event.key !== "Escape" || !picker.open) return;
       event.preventDefault();
@@ -247,11 +247,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
       {study && studySession === "device" && <p role="status">Account status is temporarily unavailable. New checkpoints are saved on this device.</p>}
       {checkpoints.issue && <p role="alert">Your checkpoint history is unavailable. You can still check answers.</p>}
       {!Object.keys(state.snapshot.states).length && !Object.keys(checkpoints.checks).length ? <p>{t("План повторения появится после первой проверки.", "Your review plan starts after your first check.")}</p> : <><p>{queue.length ? t("Навыков для повторения сейчас: " + queue.length + ".", queue.length + (queue.length === 1 ? " skill is" : " skills are") + " ready for review.") : t("Нет заданий из практики для повторения сейчас.", "No practice variants are due now.")}</p>{queue.length > 0 && <Button onClick={() => choose(queue[0])}>{t("Повторить на новом варианте →", "Review with a fresh variant →")}</Button>}{Object.keys(state.snapshot.states).length > 0 && <p className="muted">{t("После верного ответа без помощи: через 1, 3, 7 и 14 дней. Повторы в тот же день не увеличивают интервал. Ошибки возвращаются сегодня; ответы с помощью — раньше.", "After a correct answer without help: 1, 3, 7, then 14 days. Same-day retries do not advance the interval. Mistakes return today; answers with help return sooner.")}</p>}</>}</section>
-    <nav className="row square-chapter-next" aria-label={t("Продолжить изучение главы", "Continue this chapter")}>
+    {!inCourseReader && <nav className="row square-chapter-next" aria-label={t("Продолжить изучение главы", "Continue this chapter")}>
       {nextTopic
         ? <ButtonLink href={nextTopic.path}>{t("Следующий урок", "Next lesson")} · {nextTopic.title} →</ButtonLink>
         : <ButtonLink href={navigation.chapterPath ?? navigation.coursePath}>{navigation.chapterPath ? t("Вернуться к главе", "Back to chapter") : t("Вернуться к курсу", "Back to course")}</ButtonLink>}
-    </nav>
+    </nav>}
     {topic.packageKey==="9709-p1-quadratics"&&<p><Link href={topic.path+"?practice=previous"}>Earlier practice and saved answers</Link></p>}
     {["9709-p1-functions","9709-p1-coordinate-geometry","9709-p1-circular-measure","9709-p1-trigonometry","9709-p1-series","9709-p1-binomial-expansion","9709-p1-differentiation","9709-p1-integration","9709-s1-representation","9709-s1-central-tendency","9709-s1-variation","9709-s1-probability","9709-s1-counting","9709-s1-distributions","9709-s1-binomial-geometric","9709-s1-normal"].includes(topic.packageKey??"")&&<p><Link href={topic.path+"?view=legacy"}>Question bank and saved work</Link></p>}
     {teacher && <LessonPresentations lessonId={topic.lessonId} />}
