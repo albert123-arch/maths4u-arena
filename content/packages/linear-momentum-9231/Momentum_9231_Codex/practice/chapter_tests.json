@@ -1,0 +1,1140 @@
+[
+  {
+    "test": 1,
+    "marks": 32,
+    "questions": [
+      {
+        "id": "mo9231-test-1-1",
+        "topic_id": "mo9231-01-direct",
+        "lesson": 1,
+        "mode": "WRITTEN",
+        "skill": "direct_catchup",
+        "model_family": "Direct impact: same direction",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "Small smooth spheres A and B lie on a smooth horizontal line with A to the left. Their masses are 4 kg and 4 kg. Before impact their signed velocities (right positive) are 17 and 2 m/s. Restitution is $\\frac{4}{5}$.",
+        "parts": [
+          {
+            "prompt_md": "Find the signed velocity of A after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{7}{2}$ m/s",
+              "expression": "7/2",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 3.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "3.5 m/s"
+            },
+            "hint_md": "Use momentum and restitution.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=76$. Restitution: $v_B-v_A=12$. Solving gives $v_A=\\frac{7}{2},\\ v_B=\\frac{31}{2}$.\n\n**Answer:** $\\frac{7}{2}$ m/s (approximately 3.5 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use momentum and restitution."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{7}{2}$ m/s (approximately 3.5 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the signed velocity of B after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{31}{2}$ m/s",
+              "expression": "31/2",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 15.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "15.5 m/s"
+            },
+            "hint_md": "Solve the two simultaneous equations.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=76$. Restitution: $v_B-v_A=12$. Solving gives $v_A=\\frac{7}{2},\\ v_B=\\frac{31}{2}$.\n\n**Answer:** $\\frac{31}{2}$ m/s (approximately 15.5 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Solve the two simultaneous equations."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{31}{2}$ m/s (approximately 15.5 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the loss of kinetic energy.",
+            "answer": {
+              "type": "numeric",
+              "display": "$81$ J",
+              "expression": "81",
+              "unit": "J",
+              "exact_required": false,
+              "numeric_value": 81.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "81 J"
+            },
+            "hint_md": "Subtract final total KE from initial total KE.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=76$. Restitution: $v_B-v_A=12$. Solving gives $v_A=\\frac{7}{2},\\ v_B=\\frac{31}{2}$. Then use $\\Delta E=\\tfrac12m_A(u_A^2-v_A^2)+\\tfrac12m_B(u_B^2-v_B^2)$.\n\n**Answer:** $81$ J",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Subtract final total KE from initial total KE."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$81$ J"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed of separation after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$12$ m/s",
+              "expression": "12",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 12.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "12 m/s"
+            },
+            "hint_md": "Apply Newton’s experimental law.",
+            "solution_md": "The speed of approach is $u_A-u_B$; multiply by $e$.\n\n**Answer:** $12$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Apply Newton’s experimental law."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$12$ m/s"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      },
+      {
+        "id": "mo9231-test-1-2",
+        "topic_id": "mo9231-03-fixed-surfaces",
+        "lesson": 3,
+        "mode": "WRITTEN",
+        "skill": "oblique_wall",
+        "model_family": "Oblique rebound: normal and tangent",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A smooth sphere of mass 3 kg strikes a fixed smooth vertical wall. Its velocity components towards and parallel to the wall are 16 m/s and 5 m/s respectively. Restitution is $\\frac{4}{5}$.",
+        "parts": [
+          {
+            "prompt_md": "Find the signed normal velocity afterwards, positive towards the wall.",
+            "answer": {
+              "type": "numeric",
+              "display": "$- \\frac{64}{5}$ m/s",
+              "expression": "-64/5",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": -12.8,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "-12.8 m/s"
+            },
+            "hint_md": "Reverse and multiply only the normal component.",
+            "solution_md": "$v_n=-eu_n$.\n\n**Answer:** $- \\frac{64}{5}$ m/s (approximately -12.8 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Reverse and multiply only the normal component."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$- \\frac{64}{5}$ m/s (approximately -12.8 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find its rebound speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{\\sqrt{4721}}{5}$ m/s",
+              "expression": "sqrt(4721)/5",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 13.741906709041508,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "13.7 m/s"
+            },
+            "hint_md": "Combine the unchanged tangent and new normal component.",
+            "solution_md": "$v=\\sqrt{(eu_n)^2+u_t^2}$.\n\n**Answer:** $\\frac{\\sqrt{4721}}{5}$ m/s (approximately 13.7 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Combine the unchanged tangent and new normal component."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{\\sqrt{4721}}{5}$ m/s (approximately 13.7 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the acute angle its rebound path makes with the wall.",
+            "answer": {
+              "type": "numeric",
+              "display": "68.7°",
+              "expression": "180*atan(64/25)/pi",
+              "unit": "degrees",
+              "exact_required": false,
+              "numeric_value": 68.66314070819435,
+              "rounding": {
+                "kind": "decimal_places",
+                "digits": 1
+              },
+              "approx_display": "68.7 degrees"
+            },
+            "hint_md": "Use normal magnitude over tangential magnitude.",
+            "solution_md": "$\\beta=\\tan^{-1}(eu_n/u_t)$, in degrees.\n\n**Answer:** 68.7°",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use normal magnitude over tangential magnitude."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "68.7°"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the loss of kinetic energy.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{3456}{25}$ J",
+              "expression": "3456/25",
+              "unit": "J",
+              "exact_required": false,
+              "numeric_value": 138.24,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "138 J"
+            },
+            "hint_md": "Tangential KE is unchanged.",
+            "solution_md": "$\\Delta E=m u_n^2(1-e^2)/2$.\n\n**Answer:** $\\frac{3456}{25}$ J (approximately 138 J)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Tangential KE is unchanged."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{3456}{25}$ J (approximately 138 J)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      },
+      {
+        "id": "mo9231-test-1-3",
+        "topic_id": "mo9231-04-oblique-spheres",
+        "lesson": 4,
+        "mode": "WRITTEN",
+        "skill": "oblique_both_moving",
+        "model_family": "Both spheres initially moving",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "Two smooth spheres A and B of masses 4 and 4 kg collide on a smooth plane. Relative to normal A-to-B and perpendicular tangent axes, their initial velocity components are $(16,3)$ and $(-4,-5)$ m/s. Restitution is $\\frac{4}{5}$.",
+        "parts": [
+          {
+            "prompt_md": "Find the signed normal velocity of A after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$-2$ m/s",
+              "expression": "-2",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": -2.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "-2 m/s"
+            },
+            "hint_md": "Use normal momentum and normal restitution.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=48$. Restitution: $v_B-v_A=16$. Solving gives $v_A=-2,\\ v_B=14$.\n\n**Answer:** $-2$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use normal momentum and normal restitution."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$-2$ m/s"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the signed normal velocity of B after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$14$ m/s",
+              "expression": "14",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 14.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "14 m/s"
+            },
+            "hint_md": "Solve the normal equations.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=48$. Restitution: $v_B-v_A=16$. Solving gives $v_A=-2,\\ v_B=14$.\n\n**Answer:** $14$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Solve the normal equations."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$14$ m/s"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed of A after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\sqrt{13}$ m/s",
+              "expression": "sqrt(13)",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 3.605551275463989,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "3.61 m/s"
+            },
+            "hint_md": "Retain its tangential component.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=48$. Restitution: $v_B-v_A=16$. Solving gives $v_A=-2,\\ v_B=14$. Use $v_A=\\sqrt{v_{An}^2+u_{At}^2}$.\n\n**Answer:** $\\sqrt{13}$ m/s (approximately 3.61 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Retain its tangential component."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\sqrt{13}$ m/s (approximately 3.61 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed of B after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\sqrt{221}$ m/s",
+              "expression": "sqrt(221)",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 14.866068747318506,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "14.9 m/s"
+            },
+            "hint_md": "Retain the tangential component of B.",
+            "solution_md": "Take rightwards as positive. Momentum: $4v_A+4v_B=48$. Restitution: $v_B-v_A=16$. Solving gives $v_A=-2,\\ v_B=14$. Use $v_B=\\sqrt{v_{Bn}^2+u_{Bt}^2}$.\n\n**Answer:** $\\sqrt{221}$ m/s (approximately 14.9 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Retain the tangential component of B."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\sqrt{221}$ m/s (approximately 14.9 m/s)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      },
+      {
+        "id": "mo9231-test-1-4",
+        "topic_id": "mo9231-06-successive",
+        "lesson": 6,
+        "mode": "WRITTEN",
+        "skill": "sphere_wall_recollision",
+        "model_family": "Sphere–wall–sphere timing",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "Two small smooth spheres of equal mass collide directly on a smooth line at O. A approaches stationary B with speed 16 m/s to the right. Restitution between them is $\\frac{4}{5}$. A wall is 6 m to the right of O; B rebounds with restitution $\\frac{3}{4}$. Neglect sphere radii for the distance calculation.",
+        "parts": [
+          {
+            "prompt_md": "Find the speed of B immediately after the first collision.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{72}{5}$ m/s",
+              "expression": "72/5",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 14.4,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "14.4 m/s"
+            },
+            "hint_md": "Use equal-mass momentum and restitution.",
+            "solution_md": "Take rightwards as positive. Momentum: $1v_A+1v_B=16$. Restitution: $v_B-v_A=\\frac{64}{5}$. Solving gives $v_A=\\frac{8}{5},\\ v_B=\\frac{72}{5}$.\n\n**Answer:** $\\frac{72}{5}$ m/s (approximately 14.4 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use equal-mass momentum and restitution."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{72}{5}$ m/s (approximately 14.4 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the time from first impact until B strikes the wall.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{5}{12}$ s",
+              "expression": "5/12",
+              "unit": "s",
+              "exact_required": false,
+              "numeric_value": 0.4166666666666667,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.417 s"
+            },
+            "hint_md": "Use the constant speed of B.",
+            "solution_md": "$t_1=D/v_B$.\n\n**Answer:** $\\frac{5}{12}$ s (approximately 0.417 s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the constant speed of B."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{5}{12}$ s (approximately 0.417 s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the time from B’s wall impact until it next strikes A.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{40}{93}$ s",
+              "expression": "40/93",
+              "unit": "s",
+              "exact_required": false,
+              "numeric_value": 0.43010752688172044,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.43 s"
+            },
+            "hint_md": "Use the gap at the wall impact divided by the closing speed.",
+            "solution_md": "The gap is $\\frac{16}{3}$ m. B now has velocity $- \\frac{54}{5}$ and A velocity $\\frac{8}{5}$. Divide by $v_A-v_B$.\n\n**Answer:** $\\frac{40}{93}$ s (approximately 0.43 s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the gap at the wall impact divided by the closing speed."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{40}{93}$ s (approximately 0.43 s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the distance from the wall of the second A–B collision.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{144}{31}$ m",
+              "expression": "144/31",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 4.645161290322581,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "4.65 m"
+            },
+            "hint_md": "Use the distance B travels after rebound.",
+            "solution_md": "$s=|v_B^{\\prime}|\\Delta t$ with the second-stage time.\n\n**Answer:** $\\frac{144}{31}$ m (approximately 4.65 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the distance B travels after rebound."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{144}{31}$ m (approximately 4.65 m)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      }
+    ]
+  },
+  {
+    "test": 2,
+    "marks": 33,
+    "questions": [
+      {
+        "id": "mo9231-test-2-1",
+        "topic_id": "mo9231-02-inverse-energy",
+        "lesson": 2,
+        "mode": "WRITTEN",
+        "skill": "inverse_restitution",
+        "model_family": "Recover restitution from measured velocity",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "Sphere A of mass 1 kg strikes a stationary sphere B of mass 2 kg directly with speed 17 m/s. The measured signed velocity of B immediately afterwards is $\\frac{34}{5}$ m/s, right positive.",
+        "parts": [
+          {
+            "prompt_md": "Find the signed velocity of A immediately after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{17}{5}$ m/s",
+              "expression": "17/5",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 3.4,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "3.4 m/s"
+            },
+            "hint_md": "Use momentum with the measured final velocity.",
+            "solution_md": "$v_A=(m_Au-m_Bv_B)/m_A$.\n\n**Answer:** $\\frac{17}{5}$ m/s (approximately 3.4 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use momentum with the measured final velocity."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{17}{5}$ m/s (approximately 3.4 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the coefficient of restitution. Give an exact answer.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{1}{5}$",
+              "expression": "1/5",
+              "unit": "",
+              "exact_required": true,
+              "numeric_value": 0.2,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.2"
+            },
+            "hint_md": "Use the ratio of separation to approach.",
+            "solution_md": "$e=(v_B-v_A)/u$.\n\n**Answer:** $\\frac{1}{5}$",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the ratio of separation to approach."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{1}{5}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the loss of kinetic energy.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{2312}{25}$ J",
+              "expression": "2312/25",
+              "unit": "J",
+              "exact_required": false,
+              "numeric_value": 92.48,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "92.5 J"
+            },
+            "hint_md": "Use both final velocities.",
+            "solution_md": "Subtract total final KE from $m_Au^2/2$.\n\n**Answer:** $\\frac{2312}{25}$ J (approximately 92.5 J)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use both final velocities."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{2312}{25}$ J (approximately 92.5 J)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the initial kinetic energy of A.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{289}{2}$ J",
+              "expression": "289/2",
+              "unit": "J",
+              "exact_required": false,
+              "numeric_value": 144.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "144 J"
+            },
+            "hint_md": "Use its initial speed and mass.",
+            "solution_md": "$E=m_Au^2/2$.\n\n**Answer:** $\\frac{289}{2}$ J (approximately 144 J)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use its initial speed and mass."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{289}{2}$ J (approximately 144 J)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      },
+      {
+        "id": "mo9231-test-2-2",
+        "topic_id": "mo9231-05-advanced-oblique",
+        "lesson": 5,
+        "mode": "WRITTEN",
+        "skill": "perpendicular_deflection",
+        "model_family": "Perpendicular deflection at a wall",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A smooth sphere of mass 1 kg approaches a fixed smooth wall with positive normal component 17 m/s towards the wall and tangential component 1 m/s. It rebounds at right angles to its incident direction.",
+        "parts": [
+          {
+            "prompt_md": "Derive the restitution in terms of the two incident components.",
+            "answer": {
+              "type": "manual",
+              "display": "$e=(u_t/u_n)^2$.",
+              "exact_required": true,
+              "grading": "self-mark against the worked solution"
+            },
+            "hint_md": "Final components are $(-eu_n,u_t)$.",
+            "solution_md": "Final components are $(-eu_n,u_t)$.\n\nPerpendicular directions imply $-eu_n^2+u_t^2=0$.\n\nRearrange and use $0\\leq e\\leq1$.\n\n$e=(u_t/u_n)^2$.",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "B1",
+                "marks": 1,
+                "criterion": "Final components are $(-eu_n,u_t)$."
+              },
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Perpendicular directions imply $-eu_n^2+u_t^2=0$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Rearrange and use $0\\leq e\\leq1$."
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find $e$. Give an exact answer.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{1}{289}$",
+              "expression": "1/289",
+              "unit": "",
+              "exact_required": true,
+              "numeric_value": 0.0034602076124567475,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.00346"
+            },
+            "hint_md": "Apply the perpendicularity condition.",
+            "solution_md": "Substitute the given components in $e=u_t^2/u_n^2$.\n\n**Answer:** $\\frac{1}{289}$",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Apply the perpendicularity condition."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{1}{289}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{\\sqrt{290}}{17}$ m/s",
+              "expression": "sqrt(290)/17",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 1.0017286097603766,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "1 m/s"
+            },
+            "hint_md": "Reconstruct the rebound velocity.",
+            "solution_md": "$v=\\sqrt{e^2u_n^2+u_t^2}$.\n\n**Answer:** $\\frac{\\sqrt{290}}{17}$ m/s (approximately 1 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Reconstruct the rebound velocity."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{\\sqrt{290}}{17}$ m/s (approximately 1 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the loss of kinetic energy.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{41760}{289}$ J",
+              "expression": "41760/289",
+              "unit": "J",
+              "exact_required": false,
+              "numeric_value": 144.49826989619376,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "144 J"
+            },
+            "hint_md": "Only the normal kinetic energy changes.",
+            "solution_md": "Use $m u_n^2(1-e^2)/2$.\n\n**Answer:** $\\frac{41760}{289}$ J (approximately 144 J)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Only the normal kinetic energy changes."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{41760}{289}$ J (approximately 144 J)"
+              }
+            ]
+          }
+        ],
+        "marks": 9
+      },
+      {
+        "id": "mo9231-test-2-3",
+        "topic_id": "mo9231-07-multiple-surfaces",
+        "lesson": 7,
+        "mode": "WRITTEN",
+        "skill": "nonperpendicular_walls",
+        "model_family": "Two non-perpendicular fixed surfaces",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A smooth sphere of mass 1 kg has initial Cartesian velocity $(20,-2)$ m/s. It first strikes a fixed horizontal smooth wall (restitution $\\frac{1}{5}$), then a second smooth wall with unit normal towards that wall $(3/5,-4/5)$ (restitution $\\frac{1}{4}$). Assume these two contacts occur in that order.",
+        "parts": [
+          {
+            "prompt_md": "Find the y-component after the first impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{2}{5}$ m/s",
+              "expression": "2/5",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 0.4,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.4 m/s"
+            },
+            "hint_md": "Reflect only the vertical component.",
+            "solution_md": "$v_y=e_1 Q$.\n\n**Answer:** $\\frac{2}{5}$ m/s (approximately 0.4 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Reflect only the vertical component."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{2}{5}$ m/s (approximately 0.4 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the incoming normal component at the second wall.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{292}{25}$ m/s",
+              "expression": "292/25",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 11.68,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "11.7 m/s"
+            },
+            "hint_md": "Resolve the new velocity along the given unit normal.",
+            "solution_md": "$u_{n2}=(3u_x-4v_y)/5$.\n\n**Answer:** $\\frac{292}{25}$ m/s (approximately 11.7 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Resolve the new velocity along the given unit normal."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{292}{25}$ m/s (approximately 11.7 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the x-component after the second impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{281}{25}$ m/s",
+              "expression": "281/25",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 11.24,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "11.2 m/s"
+            },
+            "hint_md": "Use $\\mathbf v=\\mathbf u-(1+e)u_n\\mathbf n$.",
+            "solution_md": "The change of x-component is $-(1+e_2)u_{n2}(3/5)$.\n\n**Answer:** $\\frac{281}{25}$ m/s (approximately 11.2 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use $\\mathbf v=\\mathbf u-(1+e)u_n\\mathbf n$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{281}{25}$ m/s (approximately 11.2 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed after the second impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{\\sqrt{170165}}{25}$ m/s",
+              "expression": "sqrt(170165)/25",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 16.500424236970392,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "16.5 m/s"
+            },
+            "hint_md": "Retain the second-wall tangent and scale its normal.",
+            "solution_md": "Final normal is $-e_2u_{n2}$, tangent is $\\frac{406}{25}$. Combine them.\n\n**Answer:** $\\frac{\\sqrt{170165}}{25}$ m/s (approximately 16.5 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Retain the second-wall tangent and scale its normal."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{\\sqrt{170165}}{25}$ m/s (approximately 16.5 m/s)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      },
+      {
+        "id": "mo9231-test-2-4",
+        "topic_id": "mo9231-08-combined",
+        "lesson": 8,
+        "mode": "WRITTEN",
+        "skill": "impact_circle",
+        "model_family": "Direct impact followed by vertical circular motion",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.6",
+        "cross_topic": "3.3",
+        "g_m_s2": 10,
+        "prompt_md": "A smooth sphere of mass 2 kg moves horizontally with speed $\\frac{5 \\sqrt{15}}{2}$ m/s and strikes a stationary particle of mass 1 kg attached to a light inextensible string of length 1 m. The string is vertical and the particle is at its lowest point. The impact is horizontal and direct; restitution is $\\frac{1}{5}$. There are no subsequent impacts; $g=10$ m/s².",
+        "parts": [
+          {
+            "prompt_md": "Find the speed of the attached particle immediately after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2 \\sqrt{15}$ m/s",
+              "expression": "2*sqrt(15)",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 7.745966692414834,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "7.75 m/s"
+            },
+            "hint_md": "Use horizontal momentum and restitution over the short impact.",
+            "solution_md": "String and weight have no horizontal impulsive component. $v_B=m_A(1+e)u/(m_A+m_B)$.\n\n**Answer:** $2 \\sqrt{15}$ m/s (approximately 7.75 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use horizontal momentum and restitution over the short impact."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2 \\sqrt{15}$ m/s (approximately 7.75 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the tension immediately after impact.",
+            "answer": {
+              "type": "numeric",
+              "display": "$70$ N",
+              "expression": "70",
+              "unit": "N",
+              "exact_required": false,
+              "numeric_value": 70.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "70 N"
+            },
+            "hint_md": "Use the inward equation at the bottom.",
+            "solution_md": "$T-mg=mv_B^2/r$.\n\n**Answer:** $70$ N",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the inward equation at the bottom."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$70$ N"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find its speed at the top of the circle.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2 \\sqrt{5}$ m/s",
+              "expression": "2*sqrt(5)",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 4.47213595499958,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "4.47 m/s"
+            },
+            "hint_md": "Use energy after the collision.",
+            "solution_md": "The height gain is $2r$, so $v_{top}^2=v_B^2-4gr$.\n\n**Answer:** $2 \\sqrt{5}$ m/s (approximately 4.47 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use energy after the collision."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2 \\sqrt{5}$ m/s (approximately 4.47 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find its tension at the top.",
+            "answer": {
+              "type": "numeric",
+              "display": "$10$ N",
+              "expression": "10",
+              "unit": "N",
+              "exact_required": false,
+              "numeric_value": 10.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "10 N"
+            },
+            "hint_md": "Use the inward equation at the top and check positivity.",
+            "solution_md": "$T+mg=mv_{top}^2/r$; this gives positive tension and confirms full-circle feasibility.\n\n**Answer:** $10$ N",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the inward equation at the top and check positivity."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$10$ N"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      }
+    ]
+  }
+]

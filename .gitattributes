@@ -89,3 +89,16 @@ public/assets/study/9231/fp1-polar-v1/*.svg text eol=lf
 
 # Retain owner package source whitespace byte-for-byte; native outputs are checked normally.
 content/source/9231-mechanics/** whitespace=-blank-at-eol
+
+# Preserve supplied Further Mechanics source hashes and native SVG bytes on all platforms.
+/content/packages/linear-momentum-9231/** text=auto eol=lf
+/content/original/9231-mechanics/variable-*-v2.json text eol=lf
+/content/original/9231-mechanics/momentum-*-v2.json text eol=lf
+/public/assets/study/9231/mechanics/variable-9231/** text eol=lf
+/public/assets/study/9231/mechanics/momentum-9231/** text eol=lf
+# Matplotlib emits harmless trailing spaces inside multiline SVG path attributes.
+# Keep the supplied geometry byte-preserved rather than reformatting generated paths.
+/content/packages/linear-momentum-9231/Linear_Motion_9231_Codex/assets/lesson-*.svg whitespace=-blank-at-eol
+/content/packages/linear-momentum-9231/Momentum_9231_Codex/assets/lesson-*.svg whitespace=-blank-at-eol
+/public/assets/study/9231/mechanics/variable-9231/lesson-*.svg whitespace=-blank-at-eol
+/public/assets/study/9231/mechanics/momentum-9231/lesson-*.svg whitespace=-blank-at-eol

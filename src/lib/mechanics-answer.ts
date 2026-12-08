@@ -1,3 +1,4 @@
+import {samePgfExpression} from './pgf-expression-answer';
 import {samePhysicalFormula} from './mechanics-symbolic';
 /** Opt-in physical answer descriptors. Historical assignments retain their grammar. */
 import {polynomialKey} from "./exact-answer";
@@ -24,8 +25,11 @@ function numeric(raw:string){
  let s=normal(raw).replace(/\s+/g,"");
  // Bounded inverse trigonometry for numerical degree answers; never evaluate code.
  for(let pass=0;pass<8 && /\b(?:asin|acos|atan)\(/.test(s);pass++){
-  const before=s;s=s.replace(/\b(asin|acos|atan)\(([^()]{1,100})\)/g,(_all,fn:string,arg:string)=>{const v=numeric(arg),n=fn==='asin'?Math.asin(v):fn==='acos'?Math.acos(v):Math.atan(v);if(!Number.isFinite(n))return invalid();return '('+n.toFixed(15)+')';});if(s===before)return invalid();
+  const calls=[...s.matchAll(/\b(asin|acos|atan)\(/g)],call=calls.at(-1)!;let end=call.index!+call[0].length,depth=1;const start=end;
+  while(end<s.length&&depth){if(s[end]==='(')depth++;if(s[end]===')')depth--;end++;}if(depth)return invalid();
+  const v=numeric(s.slice(start,end-1)),n=call[1]==='asin'?Math.asin(v):call[1]==='acos'?Math.acos(v):Math.atan(v);if(!Number.isFinite(n))return invalid();s=s.slice(0,call.index)+'('+n.toFixed(15)+')'+s.slice(end);
  }
+
  if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(s)){const v=Number(s);if(!Number.isFinite(v))return invalid();return v;}
  try{return polynomialKey(s).reduce((sum,[power,terms])=>sum+Math.PI**Math.floor(power/49)*terms.reduce((n,[d,a,b])=>n+Number(a)/Number(b)*Math.sqrt(d),0),0);}
  catch{return approximateConstantValue(s);}
@@ -71,7 +75,7 @@ function items(raw:string){
 export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  if(raw.length>400)return invalid();
  if(spec.kind==='classification'){const clean=(s:string)=>s.trim().toLowerCase().replace(/[−–-]/g,' ').replace(/[.!?]+$/,'').replace(/\s+/g,' ');return spec.accepted.some(a=>clean(a)===clean(raw));}
- if(spec.kind==='formula'){try{if(samePhysicalFormula(resultOnly(raw),spec.expected,spec.variables,spec.positive))return true;}catch{}const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
+ if(spec.kind==='formula'){if(spec.variables.length===1&&/exp\(|\be\^/.test(spec.expected)){try{if(samePgfExpression(resultOnly(raw),spec.expected,spec.variables[0]))return true;}catch{}}try{if(samePhysicalFormula(resultOnly(raw),spec.expected,spec.variables,spec.positive))return true;}catch{}const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
  if(spec.kind==="scalar"||spec.kind==="symbolic"){
   const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
   if(spec.kind==="symbolic")return sameMechanicsExpression(s,spec.expected,spec.variables);

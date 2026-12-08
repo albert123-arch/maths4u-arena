@@ -67,8 +67,10 @@ import previous9231MechanicsCircular from "../../content/original/9231-mechanics
 import study9231MechanicsCircular from "../../content/original/9231-mechanics/circular-study-v1.json";
 import previous9231MechanicsHooke from "../../content/original/9231-mechanics/hooke-study.json";
 import study9231MechanicsHooke from "../../content/original/9231-mechanics/hooke-study-v2.json";
-import study9231MechanicsVariable from "../../content/original/9231-mechanics/variable-study.json";
-import study9231MechanicsMomentum from "../../content/original/9231-mechanics/momentum-study.json";
+import previous9231MechanicsVariable from "../../content/original/9231-mechanics/variable-study.json";
+import study9231MechanicsVariable from "../../content/original/9231-mechanics/variable-study-v2.json";
+import previous9231MechanicsMomentum from "../../content/original/9231-mechanics/momentum-study.json";
+import study9231MechanicsMomentum from "../../content/original/9231-mechanics/momentum-study-v2.json";
 import previous9231StatisticsCrv from "../../content/original/9231-statistics/crv-study.json";
 import study9231StatisticsCrv from "../../content/original/9231-statistics/crv-study-v1.json";
 import previous9231StatisticsInference from "../../content/original/9231-statistics/inference-study.json";
@@ -264,6 +266,8 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
 function rawLessonById(id: string, version?: string) {
+  if(version==='1.0.0'&&Object.hasOwn(previous9231MechanicsMomentum,id))return (previous9231MechanicsMomentum as Record<string,AuthoredLesson>)[id];
+  if(version && /^1\.0\.[01]$/.test(version)&&Object.hasOwn(previous9231MechanicsVariable,id))return (previous9231MechanicsVariable as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(previous9231MechanicsHooke,id))return (previous9231MechanicsHooke as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(study9231MechanicsCircular,id))return (previous9231MechanicsCircular as Record<string,AuthoredLesson>)[id];
   // An application release must not activate a new teaching edition ahead of
@@ -299,7 +303,7 @@ function rawLessonById(id: string, version?: string) {
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
-function lessonById(id:string,version?:string){const raw=rawLessonById(id,version);return raw&&id.startsWith('fm_hooke_')?hookePresentation(raw):raw;}
+function lessonById(id:string,version?:string){const raw=rawLessonById(id,version);return raw&&/^fm_(?:hooke|variable|momentum)_/.test(id)?hookePresentation(raw):raw;}
 
 export function hasOriginalRevisionStudy(lessonId: string) {
   return Object.hasOwn(crossTopic, lessonId);
@@ -319,7 +323,7 @@ export function legacyQuadraticsStudy(lessonId: string) {
       "<h2>" + section.title + "</h2>",
       section.intro,
       ...section.blocks.flatMap(block => {
-        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke") return [];
+        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab" || block.kind === "paperTest") return [];
         return [
           ...("title" in block && block.title ? ["<h3>" + block.title + "</h3>"] : []),
           block.html,
@@ -363,14 +367,15 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
+  if(block.kind==="paperTest")return {...block,questions:block.questions.map(q=>({...q,question:renderContent(q.question),solution:renderContent(q.solution),hint:q.hint?renderContent(q.hint):undefined,marking:q.marking?renderContent(q.marking):undefined}))};
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
-  if (block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke") return block;
+  if (block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab") return block;
   return {
     ...block,
     html: renderContent(block.html),
@@ -382,7 +387,7 @@ export function studyLayout(lessonId: string, version?: string) {
   const lesson = lessonById(lessonId, version);
   if (!lesson) return undefined;
   const inherited = examPaths[lessonId] ?? lesson.examPractice;
-  const path = lessonId.startsWith('fm_hooke_')&&lesson.examPractice?{...inherited,starters:inherited?.starters??[],needs:{...inherited?.needs,...lesson.examPractice.needs}}:inherited;
+  const path = /^fm_(?:hooke|variable|momentum)_/.test(lessonId)&&lesson.examPractice?{...inherited,starters:inherited?.starters??[],needs:{...inherited?.needs,...lesson.examPractice.needs}}:inherited;
   const policy = studyPrecisionPolicy(lessonId);
   let choiceIndex = 0;
   const optionShift = (check: AuthoredCheck) => policy === "additional-maths"
@@ -413,7 +418,7 @@ export function studyLayout(lessonId: string, version?: string) {
     solution: "",
     steps: example.solution.map(step => renderContent(step)),
   }));
-  return lessonId.startsWith('fm_hooke_')?hookeInputLabels({study,examples}):{study,examples};
+  return /^fm_(?:hooke|variable|momentum)_/.test(lessonId)?hookeInputLabels({study,examples}):{study,examples};
 }
 
 export function studyRevision(lessonId: string, version?: string) {
@@ -498,7 +503,7 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-)/.test(id)) return undefined;
+  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);

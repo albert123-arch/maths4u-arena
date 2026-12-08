@@ -26,7 +26,9 @@ import fp2HyperbolicLearningV2 from "../../content/original/9231-fp2/hyperbolic-
 import fp2Hyperbolic from "../../content/original/9231-fp2/hyperbolic-v1.json";
 import fp2Matrices2LearningV2 from "../../content/original/9231-fp2/matrices2-learning-v2.json";
 import fp2Matrices2 from "../../content/original/9231-fp2/matrices2-v1.0.1.json";
+import mechanicsVariableLearningV2 from "../../content/original/9231-mechanics/variable-learning-v2.json";
 import mechanicsVariable from "../../content/original/9231-mechanics/variable-v1.json";
+import mechanicsMomentumLearningV2 from "../../content/original/9231-mechanics/momentum-learning-v2.json";
 import mechanicsMomentum from "../../content/original/9231-mechanics/momentum-v1.json";
 import mechanicsHooke from "../../content/original/9231-mechanics/hooke-v1.json";
 import mechanicsHookeLearningV2 from "../../content/original/9231-mechanics/hooke-learning-v2.json";
@@ -227,6 +229,8 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),
   reviseLearningChapter(mechanicsHooke, mechanicsHookeLearningV2),
+  reviseLearningChapter(mechanicsVariable, mechanicsVariableLearningV2),
+  reviseLearningChapter(mechanicsMomentum, mechanicsMomentumLearningV2),
   reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(fp2Matrices2, fp2Matrices2LearningV2),
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
@@ -356,16 +360,17 @@ export function packageQuestions(key:string, version?: string) {
   const questions=p.questions.filter(q=>q.lesson===l.key);
   // Keep canonical versions/assignments intact; new learners start with the
   // methods taught in the new mechanics sequence, before the retained hybrids.
-  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular","9231-mechanics-hooke"].includes(p.key)?bankRevision(p.key,p.version):undefined;
+  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular","9231-mechanics-hooke","9231-mechanics-variable","9231-mechanics-momentum"].includes(p.key)?bankRevision(p.key,p.version):undefined;
   if(mechanicsRevision){const earlier=new Set((packageAncestors(p).at(-1)??mechanicsRevision.previous).questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
   return questions.map(original=>{
-    const shown=mechanicsOwnerPresentation(original);const q=p.key==='9231-mechanics-hooke'?hookePresentation(shown):shown;
+    const shown=mechanicsOwnerPresentation(original);const q=['9231-mechanics-hooke','9231-mechanics-variable','9231-mechanics-momentum'].includes(p.key)?hookePresentation(shown):shown;
     // The canonical bank and old progress remain immutable. In this teaching
     // edition, impact applications are visible optional variants, never core gates.
     const optionalImpact=p.key==='9231-mechanics-hooke'&&p.version==='2.0.0'&&/impact|collision|coalesc/i.test(q.title)&&!/without an impact/i.test(q.title);
 
     const precisionPolicy = practicePrecisionPolicy(p.key, q.collection);
-    return {id:q.id,family_uid:q.family_uid,title:q.title,collection:optionalImpact&&q.fields.length?"variant":q.collection,prompt_html:optionalImpact?"<p><strong>Optional section 3.6 application; excluded from section 3.4 mastery.</strong></p>"+q.prompt_html:q.prompt_html,
+    const optionalImpulse=p.key==='9231-mechanics-momentum'&&p.version==='2.0.0'&&(/impulse|force sensor|contact force|impact measurement/i.test(q.title)||q.fields.some(f=>/^J[abxy]?$/i.test(f.key)));
+    return {id:q.id,family_uid:q.family_uid,title:q.title,collection:(optionalImpact||optionalImpulse)&&q.fields.length?"variant":q.collection,prompt_html:optionalImpulse?'<p><strong>Optional impulse application; excluded from section 3.6 core mastery.</strong></p>'+q.prompt_html:optionalImpact?"<p><strong>Optional section 3.6 application; excluded from section 3.4 mastery.</strong></p>"+q.prompt_html:q.prompt_html,
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
       answer_html:q.answer_html,solution_html:q.solution_html,hint_html:q.hint_html,marks:q.marks,difficulty:q.difficulty,fields:q.fields,parts:q.parts,
       ...(precisionPolicy && { precisionPolicy }),

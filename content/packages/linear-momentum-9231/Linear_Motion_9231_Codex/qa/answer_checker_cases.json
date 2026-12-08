@@ -1,0 +1,158 @@
+[
+  {
+    "question_id": "lm9231-short-001",
+    "domain": "t >= 0",
+    "canonical": "18*t**2 - 6*t + 1",
+    "accept": [
+      "18*t**2 - 6*t + 1",
+      "18*t**2 - 6*t + 1"
+    ],
+    "reject": [
+      "18*t**2 - 6*t + 2"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-009",
+    "domain": "0 <= t <= 4",
+    "canonical": "-2*t**2 + 8*t + 1",
+    "accept": [
+      "-2*t**2 + 8*t + 1",
+      "-2*t**2 + 8*t + 1"
+    ],
+    "reject": [
+      "-2*t**2 + 8*t + 2"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-011",
+    "domain": "t >= 0",
+    "canonical": "2*t**2 + 8",
+    "accept": [
+      "2*t**2 + 8",
+      "2*(t**2 + 4)"
+    ],
+    "reject": [
+      "2*t**2 + 9"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-012",
+    "domain": "t >= 0",
+    "canonical": "t**3 + 9*t + 4",
+    "accept": [
+      "t**3 + 9*t + 4",
+      "t**3 + 9*t + 4"
+    ],
+    "reject": [
+      "t**3 + 9*t + 5"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-013",
+    "domain": "t >= 0",
+    "canonical": "8 - 6*exp(-t)",
+    "accept": [
+      "8 - 6*exp(-t)",
+      "2*(4*exp(t) - 3)*exp(-t)"
+    ],
+    "reject": [
+      "9 - 6*exp(-t)"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-014",
+    "domain": "t >= 0",
+    "canonical": "13*t/2 - 7/4 + 7*exp(-2*t)/4",
+    "accept": [
+      "13*t/2 - 7/4 + 7*exp(-2*t)/4",
+      "(26*t*exp(2*t) - 7*exp(2*t) + 7)*exp(-2*t)/4"
+    ],
+    "reject": [
+      "13*t/2 - 3/4 + 7*exp(-2*t)/4"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-016",
+    "domain": "t >= 0",
+    "canonical": "15*t - 3*sin(2*t)/2",
+    "accept": [
+      "15*t - 3*sin(2*t)/2",
+      "3*(10*t - sin(2*t))/2"
+    ],
+    "reject": [
+      "15*t - 3*sin(2*t)/2 + 1"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-021",
+    "domain": "x >= 0",
+    "canonical": "3*x**2 + 81",
+    "accept": [
+      "3*x**2 + 81",
+      "3*(x**2 + 27)"
+    ],
+    "reject": [
+      "3*x**2 + 82"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-023",
+    "domain": "outward branch, 0 <= x <= 3*sqrt(3)",
+    "canonical": "81 - 3*x**2",
+    "accept": [
+      "81 - 3*x**2",
+      "-3*(x**2 - 27)"
+    ],
+    "reject": [
+      "82 - 3*x**2"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-025",
+    "domain": "x >= 0, v > 0",
+    "canonical": "219 + 6*exp(-2*x)",
+    "accept": [
+      "219 + 6*exp(-2*x)",
+      "3*(73*exp(2*x) + 2)*exp(-2*x)"
+    ],
+    "reject": [
+      "220 + 6*exp(-2*x)"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-028",
+    "domain": "t >= 0",
+    "canonical": "16 - 16*exp(-t/2)",
+    "accept": [
+      "16 - 16*exp(-t/2)",
+      "16*(exp(t/2) - 1)*exp(-t/2)"
+    ],
+    "reject": [
+      "17 - 16*exp(-t/2)"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  },
+  {
+    "question_id": "lm9231-short-033",
+    "domain": "0 <= t <= first stop",
+    "canonical": "-4/3 + 37*exp(-3*t/2)/3",
+    "accept": [
+      "-4/3 + 37*exp(-3*t/2)/3",
+      "-(4*exp(3*t/2) - 37)*exp(-3*t/2)/3"
+    ],
+    "reject": [
+      "-1/3 + 37*exp(-3*t/2)/3"
+    ],
+    "note": "Production checker must use declared domains; exact form required."
+  }
+]

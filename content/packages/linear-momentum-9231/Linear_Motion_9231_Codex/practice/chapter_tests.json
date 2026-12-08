@@ -1,0 +1,1158 @@
+[
+  {
+    "test": 1,
+    "marks": 37,
+    "questions": [
+      {
+        "id": "lm9231-test-1-1",
+        "topic_id": "lm9231-01-modelling",
+        "lesson": 1,
+        "mode": "WRITTEN",
+        "skill": "kinematic_derivatives",
+        "model_family": "Position, velocity and force",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 4 kg moves on a straight line. Its displacement from O at time $t$ seconds is $x=13 t^{3} - 4 t^{2} + 4 t$ m, for $t\\geq0$.",
+        "parts": [
+          {
+            "prompt_md": "Find $v(t)$.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$39 t^{2} - 8 t + 4$",
+              "expression": "39*t**2 - 8*t + 4",
+              "unit": "",
+              "exact_required": true,
+              "domain": "t >= 0"
+            },
+            "hint_md": "Differentiate displacement.",
+            "solution_md": "Differentiate each term: $v=39 t^{2} - 8 t + 4$.\n\n**Answer:** $39 t^{2} - 8 t + 4$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Differentiate displacement."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Differentiate each term: $v=39 t^{2} - 8 t + 4$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$39 t^{2} - 8 t + 4$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the signed acceleration at $t=3$.",
+            "answer": {
+              "type": "numeric",
+              "display": "$226$ m/s²",
+              "expression": "226",
+              "unit": "m/s²",
+              "exact_required": false,
+              "numeric_value": 226.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "226 m/s²"
+            },
+            "hint_md": "Differentiate velocity.",
+            "solution_md": "Use $a=78 t - 8$ and substitute the given time.\n\n**Answer:** $226$ m/s²",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Differentiate velocity."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$226$ m/s²"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the signed resultant force at $t=4$.",
+            "answer": {
+              "type": "numeric",
+              "display": "$1216$ N",
+              "expression": "1216",
+              "unit": "N",
+              "exact_required": false,
+              "numeric_value": 1216.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "1.22e+03 N"
+            },
+            "hint_md": "Apply Newton’s second law.",
+            "solution_md": "Use $F=312 t - 32$ and evaluate at the requested time.\n\n**Answer:** $1216$ N",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Apply Newton’s second law."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$1216$ N"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the displacement from O at $t=5$.",
+            "answer": {
+              "type": "numeric",
+              "display": "$1545$ m",
+              "expression": "1545",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 1545.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "1.54e+03 m"
+            },
+            "hint_md": "Use the given position function.",
+            "solution_md": "Substitute into $x=13 t^{3} - 4 t^{2} + 4 t$.\n\n**Answer:** $1545$ m",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the given position function."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$1545$ m"
+              }
+            ]
+          }
+        ],
+        "marks": 9
+      },
+      {
+        "id": "lm9231-test-1-2",
+        "topic_id": "lm9231-03-position-forces",
+        "lesson": 3,
+        "mode": "WRITTEN",
+        "skill": "physical_branch",
+        "model_family": "Restoring force and first turning point",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 3 kg moves along the positive $x$-axis from O with speed 15 m/s. The signed force is $F=-15x$ N.",
+        "parts": [
+          {
+            "prompt_md": "Derive $v^2$ as a function of displacement.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$225 - 5 x^{2}$",
+              "expression": "225 - 5*x**2",
+              "unit": "",
+              "exact_required": true,
+              "domain": "outward branch, 0 <= x <= 3*sqrt(5)"
+            },
+            "hint_md": "Integrate $v\\,dv/dx=-5x$.",
+            "solution_md": "Using the launch condition gives $v^2=225 - 5 x^{2}$.\n\n**Answer:** $225 - 5 x^{2}$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate $v\\,dv/dx=-5x$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Using the launch condition gives $v^2=225 - 5 x^{2}$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$225 - 5 x^{2}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the greatest displacement reached before its first return.",
+            "answer": {
+              "type": "numeric",
+              "display": "$3 \\sqrt{5}$ m",
+              "expression": "3*sqrt(5)",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 6.708203932499369,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "6.71 m"
+            },
+            "hint_md": "Set $v^2=0$ and choose the positive root.",
+            "solution_md": "Solve $0=225 - 5 x^{2}$. The positive root is the first turning point.\n\n**Answer:** $3 \\sqrt{5}$ m (approximately 6.71 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Set $v^2=0$ and choose the positive root."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$3 \\sqrt{5}$ m (approximately 6.71 m)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed at half this greatest displacement.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{15 \\sqrt{3}}{2}$ m/s",
+              "expression": "15*sqrt(3)/2",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 12.99038105676658,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "13 m/s"
+            },
+            "hint_md": "Substitute half the turning displacement.",
+            "solution_md": "At $x=x_{max}/2$, $v^2=u^2-u^2/4$.\n\n**Answer:** $\\frac{15 \\sqrt{3}}{2}$ m/s (approximately 13 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Substitute half the turning displacement."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{15 \\sqrt{3}}{2}$ m/s (approximately 13 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the signed acceleration at the turning point.",
+            "answer": {
+              "type": "numeric",
+              "display": "$- 15 \\sqrt{5}$ m/s²",
+              "expression": "-15*sqrt(5)",
+              "unit": "m/s²",
+              "exact_required": false,
+              "numeric_value": -33.54101966249684,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "-33.5 m/s²"
+            },
+            "hint_md": "Acceleration need not vanish at rest.",
+            "solution_md": "Use $a=-5x$ at the first turning position.\n\n**Answer:** $- 15 \\sqrt{5}$ m/s² (approximately -33.5 m/s²)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Acceleration need not vanish at rest."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$- 15 \\sqrt{5}$ m/s² (approximately -33.5 m/s²)"
+              }
+            ]
+          }
+        ],
+        "marks": 9
+      },
+      {
+        "id": "lm9231-test-1-3",
+        "topic_id": "lm9231-05-nonlinear-resistance",
+        "lesson": 5,
+        "mode": "WRITTEN",
+        "skill": "quadratic_fall_position",
+        "model_family": "Gravity and quadratic drag: spatial solution",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle falls from rest at O. Take downward displacement $x$ positive and $g=10$ m/s². Resistance per unit mass is $\\frac{10}{289}v^2$ m/s², opposing the fall.",
+        "parts": [
+          {
+            "prompt_md": "Use a separable equation in $v$ and $x$ to derive $v^2(x)$.",
+            "answer": {
+              "type": "manual",
+              "display": "$v^2=289 - 289 e^{- \\frac{20 x}{289}}$",
+              "exact_required": true,
+              "grading": "self-mark against the worked solution"
+            },
+            "hint_md": "$v\\,dv/dx=10-bv^2$ with $b=\\frac{10}{289}$.",
+            "solution_md": "$v\\,dv/dx=10-bv^2$ with $b=\\frac{10}{289}$.\n\nSeparate $v\\,dv/(10-bv^2)=dx$.\n\nIntegrate to obtain $-\\ln(10-bv^2)/(2b)=x+C$.\n\nApply $v=0,x=0$ and exponentiate.\n\n$v^2=289 - 289 e^{- \\frac{20 x}{289}}$.\n\n$v^2=289 - 289 e^{- \\frac{20 x}{289}}$",
+            "marks": 5,
+            "mark_scheme": [
+              {
+                "code": "B1",
+                "marks": 1,
+                "criterion": "$v\\,dv/dx=10-bv^2$ with $b=\\frac{10}{289}$."
+              },
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Separate $v\\,dv/(10-bv^2)=dx$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Integrate to obtain $-\\ln(10-bv^2)/(2b)=x+C$."
+              },
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Apply $v=0,x=0$ and exponentiate."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$v^2=289 - 289 e^{- \\frac{20 x}{289}}$."
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the terminal speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$17$ m/s",
+              "expression": "17",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 17.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "17 m/s"
+            },
+            "hint_md": "Set $10-bv^2=0$.",
+            "solution_md": "The positive root is $\\sqrt{10/b}$.\n\n**Answer:** $17$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Set $10-bv^2=0$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$17$ m/s"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the distance fallen at speed $\\frac{3}{4}$ times terminal speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$- \\frac{289 \\ln{\\left(\\frac{7}{16} \\right)}}{20}$ m",
+              "expression": "-289*log(7/16)/20",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 11.945505382515561,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "11.9 m"
+            },
+            "hint_md": "Invert the squared-speed function.",
+            "solution_md": "Use $e^{-2bx}=1-q^2$ and take logarithms.\n\n**Answer:** $- \\frac{289 \\ln{\\left(\\frac{7}{16} \\right)}}{20}$ m (approximately 11.9 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Invert the squared-speed function."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$- \\frac{289 \\ln{\\left(\\frac{7}{16} \\right)}}{20}$ m (approximately 11.9 m)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the speed after falling 4 m.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\sqrt{289 - \\frac{289}{e^{\\frac{80}{289}}}}$ m/s",
+              "expression": "sqrt(289 - 289*exp(-80/289))",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 8.359549614808866,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "8.36 m/s"
+            },
+            "hint_md": "Substitute the displacement.",
+            "solution_md": "Take the positive square root of $v^2=289 - 289 e^{- \\frac{20 x}{289}}$.\n\n**Answer:** $\\sqrt{289 - \\frac{289}{e^{\\frac{80}{289}}}}$ m/s (approximately 8.36 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Substitute the displacement."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\sqrt{289 - \\frac{289}{e^{\\frac{80}{289}}}}$ m/s (approximately 8.36 m/s)"
+              }
+            ]
+          }
+        ],
+        "marks": 11
+      },
+      {
+        "id": "lm9231-test-1-4",
+        "topic_id": "lm9231-08-multistage",
+        "lesson": 8,
+        "mode": "WRITTEN",
+        "skill": "drive_cutoff",
+        "model_family": "Variable drive followed by free flight",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": "3.1",
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 3 kg is launched vertically upwards at 4 m/s from O. For the first 1 s its upward resultant acceleration is $a=14-3t$ m/s². At $t=1$ the drive ceases and only gravity acts. Take $g=10$ m/s².",
+        "parts": [
+          {
+            "prompt_md": "Find its speed at the end of the driven stage.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{33}{2}$ m/s",
+              "expression": "33/2",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 16.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "16.5 m/s"
+            },
+            "hint_md": "Integrate acceleration over the first second.",
+            "solution_md": "$v=u+At-Bt^2/2$ at $t=1$.\n\n**Answer:** $\\frac{33}{2}$ m/s (approximately 16.5 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate acceleration over the first second."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{33}{2}$ m/s (approximately 16.5 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find its height at the end of the driven stage.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{21}{2}$ m",
+              "expression": "21/2",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 10.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "10.5 m"
+            },
+            "hint_md": "Integrate the velocity over the first second.",
+            "solution_md": "$h=ut+At^2/2-Bt^3/6$ at $t=1$.\n\n**Answer:** $\\frac{21}{2}$ m (approximately 10.5 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate the velocity over the first second."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{21}{2}$ m (approximately 10.5 m)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the greatest height above O.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{1929}{80}$ m",
+              "expression": "1929/80",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 24.1125,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "24.1 m"
+            },
+            "hint_md": "Add the height gained in the gravity-only stage.",
+            "solution_md": "At drive cessation $v>0$; the additional height is $v^2/(2g)$.\n\n**Answer:** $\\frac{1929}{80}$ m (approximately 24.1 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Add the height gained in the gravity-only stage."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{1929}{80}$ m (approximately 24.1 m)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the total time from launch to the highest point.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{53}{20}$ s",
+              "expression": "53/20",
+              "unit": "s",
+              "exact_required": false,
+              "numeric_value": 2.65,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "2.65 s"
+            },
+            "hint_md": "Add the time in both stages.",
+            "solution_md": "After cutoff, time to rest is $v/g$.\n\n**Answer:** $\\frac{53}{20}$ s (approximately 2.65 s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Add the time in both stages."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{53}{20}$ s (approximately 2.65 s)"
+              }
+            ]
+          }
+        ],
+        "marks": 8
+      }
+    ]
+  },
+  {
+    "test": 2,
+    "marks": 39,
+    "questions": [
+      {
+        "id": "lm9231-test-2-1",
+        "topic_id": "lm9231-02-time-forces",
+        "lesson": 2,
+        "mode": "WRITTEN",
+        "skill": "exponential_force",
+        "model_family": "Exponentially decreasing drive",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 1 kg moves from O with speed 1 m/s at $t=0$. Its forward resultant force is $14e^{-1t}$ N.",
+        "parts": [
+          {
+            "prompt_md": "Find $v(t)$.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$15 - 14 e^{- t}$",
+              "expression": "15 - 14*exp(-t)",
+              "unit": "",
+              "exact_required": true,
+              "domain": "t >= 0"
+            },
+            "hint_md": "Integrate the exponential acceleration.",
+            "solution_md": "Use $a=14e^{-1t}$ and the initial condition: $v=15 - 14 e^{- t}$.\n\n**Answer:** $15 - 14 e^{- t}$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate the exponential acceleration."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Use $a=14e^{-1t}$ and the initial condition: $v=15 - 14 e^{- t}$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$15 - 14 e^{- t}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find $x(t)$.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$15 t - 14 + 14 e^{- t}$",
+              "expression": "15*t - 14 + 14*exp(-t)",
+              "unit": "",
+              "exact_required": true,
+              "domain": "t >= 0"
+            },
+            "hint_md": "Integrate the velocity and fix the constant.",
+            "solution_md": "Use $x(0)=0$: $x=15 t - 14 + 14 e^{- t}$.\n\n**Answer:** $15 t - 14 + 14 e^{- t}$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate the velocity and fix the constant."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Use $x(0)=0$: $x=15 t - 14 + 14 e^{- t}$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$15 t - 14 + 14 e^{- t}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the limiting speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$15$ m/s",
+              "expression": "15",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 15.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "15 m/s"
+            },
+            "hint_md": "Take the limit as $t\\to\\infty$.",
+            "solution_md": "The exponential term tends to zero.\n\n**Answer:** $15$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Take the limit as $t\\to\\infty$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$15$ m/s"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the displacement after 1 s.",
+            "answer": {
+              "type": "numeric",
+              "display": "$1 + \\frac{14}{e}$ m",
+              "expression": "1 + 14*exp(-1)",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 6.150312176400193,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "6.15 m"
+            },
+            "hint_md": "Substitute into the displacement function.",
+            "solution_md": "Evaluate $x=15 t - 14 + 14 e^{- t}$ at the requested time.\n\n**Answer:** $1 + \\frac{14}{e}$ m (approximately 6.15 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Substitute into the displacement function."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$1 + \\frac{14}{e}$ m (approximately 6.15 m)"
+              }
+            ]
+          }
+        ],
+        "marks": 10
+      },
+      {
+        "id": "lm9231-test-2-2",
+        "topic_id": "lm9231-04-linear-resistance",
+        "lesson": 4,
+        "mode": "WRITTEN",
+        "skill": "friction_linear_drag",
+        "model_family": "Constant friction plus linear drag",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 1 kg moves from O with speed 17 m/s along a rough horizontal line. Until it first stops, the constant friction is 2 N and air resistance is $\\frac{1}{2}v$ N. Both oppose motion.",
+        "parts": [
+          {
+            "prompt_md": "Find its velocity before the first stop.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$-4 + 21 e^{- \\frac{t}{2}}$",
+              "expression": "-4 + 21*exp(-t/2)",
+              "unit": "",
+              "exact_required": true,
+              "domain": "0 <= t <= first stop"
+            },
+            "hint_md": "Separate $dv/(c+bv)=-dt$.",
+            "solution_md": "Integrate and apply the initial speed: $v=-4 + 21 e^{- \\frac{t}{2}}$.\n\n**Answer:** $-4 + 21 e^{- \\frac{t}{2}}$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Separate $dv/(c+bv)=-dt$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Integrate and apply the initial speed: $v=-4 + 21 e^{- \\frac{t}{2}}$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$-4 + 21 e^{- \\frac{t}{2}}$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the time at which the particle first stops.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2 \\ln{\\left(\\frac{21}{4} \\right)}$ s",
+              "expression": "2*log(21/4)",
+              "unit": "s",
+              "exact_required": false,
+              "numeric_value": 3.316456153207065,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "3.32 s"
+            },
+            "hint_md": "Set velocity equal to zero.",
+            "solution_md": "Solve $e^{-bt}=c/(c+bu)$ and take logarithms.\n\n**Answer:** $2 \\ln{\\left(\\frac{21}{4} \\right)}$ s (approximately 3.32 s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Set velocity equal to zero."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2 \\ln{\\left(\\frac{21}{4} \\right)}$ s (approximately 3.32 s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the stopping distance.",
+            "answer": {
+              "type": "numeric",
+              "display": "$34 - 8 \\ln{\\left(\\frac{21}{4} \\right)}$ m",
+              "expression": "34 - 8*log(21/4)",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 20.734175387171742,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "20.7 m"
+            },
+            "hint_md": "Integrate velocity up to the first stop.",
+            "solution_md": "Use $x=- 4 t + 42 - 42 e^{- \\frac{t}{2}}$ and substitute the stop time; simplification gives $u/b-ct_s/b$.\n\n**Answer:** $34 - 8 \\ln{\\left(\\frac{21}{4} \\right)}$ m (approximately 20.7 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate velocity up to the first stop."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$34 - 8 \\ln{\\left(\\frac{21}{4} \\right)}$ m (approximately 20.7 m)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the initial acceleration, signed positive along the initial motion.",
+            "answer": {
+              "type": "numeric",
+              "display": "$- \\frac{21}{2}$ m/s²",
+              "expression": "-21/2",
+              "unit": "m/s²",
+              "exact_required": false,
+              "numeric_value": -10.5,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "-10.5 m/s²"
+            },
+            "hint_md": "Sum the two opposing forces.",
+            "solution_md": "At release, $a=-c-bu$.\n\n**Answer:** $- \\frac{21}{2}$ m/s² (approximately -10.5 m/s²)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Sum the two opposing forces."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$- \\frac{21}{2}$ m/s² (approximately -10.5 m/s²)"
+              }
+            ]
+          }
+        ],
+        "marks": 9
+      },
+      {
+        "id": "lm9231-test-2-3",
+        "topic_id": "lm9231-05-nonlinear-resistance",
+        "lesson": 5,
+        "mode": "WRITTEN",
+        "skill": "quadratic_partial_fractions",
+        "model_family": "Driven quadratic drag: partial fractions",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle moves forward with initial speed $6$ m/s. Its acceleration is $a=\\frac{324}{5}-\\frac{1}{5}v^2$ m/s². Assume the forward model is valid throughout.",
+        "parts": [
+          {
+            "prompt_md": "Separate the variables and derive $v(t)$ using partial fractions.",
+            "answer": {
+              "type": "manual",
+              "display": "$v=\\frac{36 e^{\\frac{36 t}{5}} - 18}{2 e^{\\frac{36 t}{5}} + 1}$",
+              "exact_required": true,
+              "grading": "self-mark against the worked solution"
+            },
+            "hint_md": "$dv/dt=b(V^2-v^2)$, where $V=18$.",
+            "solution_md": "$dv/dt=b(V^2-v^2)$, where $V=18$.\n\n$1/(V^2-v^2)=(1/(V-v)+1/(V+v))/(2V)$.\n\nIntegrate to get $\\ln((V+v)/(V-v))/(2bV)=t+C$.\n\nUse $v(0)=V/3$, hence $(V+u)/(V-u)=2$; exponentiate.\n\n$v=\\frac{36 e^{\\frac{36 t}{5}} - 18}{2 e^{\\frac{36 t}{5}} + 1}$.\n\n$v=\\frac{36 e^{\\frac{36 t}{5}} - 18}{2 e^{\\frac{36 t}{5}} + 1}$",
+            "marks": 5,
+            "mark_scheme": [
+              {
+                "code": "B1",
+                "marks": 1,
+                "criterion": "$dv/dt=b(V^2-v^2)$, where $V=18$."
+              },
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "$1/(V^2-v^2)=(1/(V-v)+1/(V+v))/(2V)$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Integrate to get $\\ln((V+v)/(V-v))/(2bV)=t+C$."
+              },
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use $v(0)=V/3$, hence $(V+u)/(V-u)=2$; exponentiate."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$v=\\frac{36 e^{\\frac{36 t}{5}} - 18}{2 e^{\\frac{36 t}{5}} + 1}$."
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the terminal speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$18$ m/s",
+              "expression": "18",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 18.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "18 m/s"
+            },
+            "hint_md": "Balance the acceleration equation.",
+            "solution_md": "The positive equilibrium is $V=\\sqrt{A/b}$.\n\n**Answer:** $18$ m/s",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Balance the acceleration equation."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$18$ m/s"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the time to reach three-quarters of terminal speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{5 \\ln{\\left(\\frac{7}{2} \\right)}}{36}$ s",
+              "expression": "5*log(7/2)/36",
+              "unit": "s",
+              "exact_required": false,
+              "numeric_value": 0.17399485673546777,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "0.174 s"
+            },
+            "hint_md": "Use the logarithmic relation.",
+            "solution_md": "At $v=3V/4$, $(V+v)/(V-v)=7$. Hence $t=\\ln(7/2)/(2bV)$.\n\n**Answer:** $\\frac{5 \\ln{\\left(\\frac{7}{2} \\right)}}{36}$ s (approximately 0.174 s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Use the logarithmic relation."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{5 \\ln{\\left(\\frac{7}{2} \\right)}}{36}$ s (approximately 0.174 s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the initial acceleration.",
+            "answer": {
+              "type": "numeric",
+              "display": "$\\frac{288}{5}$ m/s²",
+              "expression": "288/5",
+              "unit": "m/s²",
+              "exact_required": false,
+              "numeric_value": 57.6,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "57.6 m/s²"
+            },
+            "hint_md": "Substitute initial speed into the model.",
+            "solution_md": "Use $a=A-bu^2$.\n\n**Answer:** $\\frac{288}{5}$ m/s² (approximately 57.6 m/s²)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Substitute initial speed into the model."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$\\frac{288}{5}$ m/s² (approximately 57.6 m/s²)"
+              }
+            ]
+          }
+        ],
+        "marks": 11
+      },
+      {
+        "id": "lm9231-test-2-4",
+        "topic_id": "lm9231-07-inverse-problems",
+        "lesson": 7,
+        "mode": "WRITTEN",
+        "skill": "inverse_position_max",
+        "model_family": "Maximum speed versus maximum displacement",
+        "difficulty": "exam",
+        "source": "Original Maths4U practice; not an official Cambridge question.",
+        "syllabus": "9231 §3.5",
+        "cross_topic": null,
+        "g_m_s2": 10,
+        "prompt_md": "A particle of mass 1 kg is launched from O with speed 16 m/s along the positive $x$-axis. The resultant force is $F=2 - x$ N.",
+        "parts": [
+          {
+            "prompt_md": "Find $v^2(x)$ on the outward branch.",
+            "answer": {
+              "type": "symbolic",
+              "display": "$- x^{2} + 4 x + 256$",
+              "expression": "-x**2 + 4*x + 256",
+              "unit": "",
+              "exact_required": true,
+              "domain": "0 <= x <= first turning position"
+            },
+            "hint_md": "Integrate $v\\,dv/dx=A-Bx$.",
+            "solution_md": "Use $v(0)=u$ to obtain $v^2=- x^{2} + 4 x + 256$.\n\n**Answer:** $- x^{2} + 4 x + 256$",
+            "marks": 3,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Integrate $v\\,dv/dx=A-Bx$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "Use $v(0)=u$ to obtain $v^2=- x^{2} + 4 x + 256$."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$- x^{2} + 4 x + 256$"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the displacement at maximum outward speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2$ m",
+              "expression": "2",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 2.0,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "2 m"
+            },
+            "hint_md": "Set acceleration to zero and verify the sign change.",
+            "solution_md": "$a=A-Bx$ changes from positive to negative.\n\n**Answer:** $2$ m",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Set acceleration to zero and verify the sign change."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2$ m"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find this maximum speed.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2 \\sqrt{65}$ m/s",
+              "expression": "2*sqrt(65)",
+              "unit": "m/s",
+              "exact_required": false,
+              "numeric_value": 16.1245154965971,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "16.1 m/s"
+            },
+            "hint_md": "Evaluate the squared-speed maximum.",
+            "solution_md": "Substitute $x=A/B$ and take the positive square root.\n\n**Answer:** $2 \\sqrt{65}$ m/s (approximately 16.1 m/s)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Evaluate the squared-speed maximum."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2 \\sqrt{65}$ m/s (approximately 16.1 m/s)"
+              }
+            ]
+          },
+          {
+            "prompt_md": "Find the greatest outward displacement.",
+            "answer": {
+              "type": "numeric",
+              "display": "$2 + 2 \\sqrt{65}$ m",
+              "expression": "2 + 2*sqrt(65)",
+              "unit": "m",
+              "exact_required": false,
+              "numeric_value": 18.1245154965971,
+              "rounding": {
+                "kind": "significant_figures",
+                "digits": 3
+              },
+              "approx_display": "18.1 m"
+            },
+            "hint_md": "Solve $v^2=0$ and choose the positive root.",
+            "solution_md": "Solve $0=- x^{2} + 4 x + 256$. The other root is negative and not on the outward branch.\n\n**Answer:** $2 + 2 \\sqrt{65}$ m (approximately 18.1 m)",
+            "marks": 2,
+            "mark_scheme": [
+              {
+                "code": "M1",
+                "marks": 1,
+                "criterion": "Solve $v^2=0$ and choose the positive root."
+              },
+              {
+                "code": "A1",
+                "marks": 1,
+                "criterion": "$2 + 2 \\sqrt{65}$ m (approximately 18.1 m)"
+              }
+            ]
+          }
+        ],
+        "marks": 9
+      }
+    ]
+  }
+]

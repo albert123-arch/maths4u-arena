@@ -17,7 +17,7 @@ export function hookeTex(source:string):string {
       if(command==='\\frac')value='\\frac{'+arg()+'}{'+arg()+'}';
       else if(command==='\\sqrt'){space();let index='';if(s[at]==='['){at++;index='['+sequence(']')+']';}value='\\sqrt'+index+'{'+arg()+'}';}
       else if(['\\text','\\mathrm','\\operatorname'].includes(command)){
-        space();if(s[at]==='{'){at++;let depth=1,raw='';while(at<s.length&&depth){const c=s[at++];if(c==='{')depth++;if(c==='}')depth--;if(depth)raw+=c;}const unit:Record<string,string>={'m/s^2':String.raw`m\,s^{-2}`,'m/s²':String.raw`m\,s^{-2}`,'m/s':String.raw`m\,s^{-1}`,'N/m':String.raw`N\,m^{-1}`,'rad/s':String.raw`rad\,s^{-1}`};value=command+'{'+(command==='\\mathrm'?(unit[raw]??raw):raw)+'}';}else value=command;
+        space();if(s[at]==='{'){at++;let depth=1,raw='';while(at<s.length&&depth){const c=s[at++];if(c==='{')depth++;if(c==='}')depth--;if(depth)raw+=c;}const unit:Record<string,string>={'m/s^2':String.raw`m\,s^{-2}`,'m/s²':String.raw`m\,s^{-2}`,'m/s':String.raw`m\,s^{-1}`,'N/m':String.raw`N\,m^{-1}`,'rad/s':String.raw`rad\,s^{-1}`};value=command+'{'+(command==='\\mathrm'?(unit[raw]??raw):raw)+'}';}else value=command+'{'+arg()+'}';
       }else value=command+' ';
       if(['\\sin','\\cos','\\tan','\\arcsin','\\arccos','\\arctan','\\ln','\\log','\\exp','\\max','\\min'].includes(command)){
         space();if(s[at]==='^'){at++;value+='^{'+arg()+'}';}space();if(at<s.length&&!/^[+\-=/,;<>)}\]]/.test(s.slice(at)))value+=' '+atom();
@@ -29,9 +29,10 @@ export function hookeTex(source:string):string {
     return value;
   }
   const trimGroup=(v:string)=>{
-    if(v.startsWith('\\left(')&&v.endsWith('\\right)'))return v.slice(6,-7);
-    if(v.startsWith('\\left[')&&v.endsWith('\\right]'))return v.slice(6,-7);
-    if(v.startsWith('{')&&v.endsWith('}'))return v.slice(1,-1);
+    for(const [prefix,suffix,open,close]of [['\\left(','\\right)', '(',')'],['\\left[','\\right]', '[',']'],['{','}','{','}']]){
+      if(!v.startsWith(prefix)||!v.endsWith(suffix))continue;const plain=v.replace(/\\(?:left|right)/g,'');let depth=0,outer=true;
+      for(let i=0;i<plain.length;i++){if(plain[i]===open)depth++;if(plain[i]===close)depth--;if(depth===0&&i<plain.length-1){outer=false;break;}}if(outer&&depth===0)return v.slice(prefix.length,-suffix.length);
+    }
     return v;
   };
   function separator():string|undefined {
@@ -40,7 +41,7 @@ export function hookeTex(source:string):string {
   function sequence(end=''):string {
     let out='',term='';
     while(at<s.length){space();if(end&&(s.startsWith(end,at)||[')',']'].includes(end)&&[')',']'].includes(s[at]))){lastClose=s.startsWith(end,at)?end:s[at];at+=lastClose.length;return out+term;}if(at>=s.length)break;
-      if(s.startsWith('\\text{',at)){const text=atom();out+=term+text;term='';continue;}
+      if(s.startsWith('\\text{',at)){const text=atom();if(s[at]==='/')term+=text;else{out+=term+text;term='';}continue;}
       const split=separator();if(split){out+=term+split+(split.startsWith('\\')?' ':'');term='';at+=split.length;continue;}
       if(s[at]==='/'){
         at++;space();if(!term)throw Error('Missing fraction numerator: '+source);let sign='';if(s[at]==='+'||s[at]==='-')sign=s[at++];const denominator=sign+atom();if(!denominator)throw Error('Missing fraction denominator: '+source);term='\\frac{'+trimGroup(term)+'}{'+trimGroup(denominator)+'}';continue;
@@ -58,7 +59,7 @@ const units:Record<string,string>={
   'm/s':String.raw`\mathrm{m\,s^{-1}}`,'N/m':String.raw`\mathrm{N\,m^{-1}}`,
   'rad/s':String.raw`\mathrm{rad\,s^{-1}}`,'m^2/s^2':String.raw`\mathrm{m^2\,s^{-2}}`,
 };
-export function hookeUnitLabel(value:string){return value.replace(/m\^2\/s\^2|m\/s\^2|m\/s²|rad\/s|N\/m|m\/s/g,u=>({'m/s^2':'m s⁻²','m/s²':'m s⁻²','m/s':'m s⁻¹','N/m':'N m⁻¹','rad/s':'rad s⁻¹','m^2/s^2':'m² s⁻²'}[u]??u));}
+export function hookeUnitLabel(value:string){return value.replace(/W\/kg|m²\/s²|m\^2\/s\^2|m\/s\^2|m\/s²|rad\/s|N\/m|m\/s/g,u=>({'W/kg':'W kg⁻¹','m²/s²':'m² s⁻²','m/s^2':'m s⁻²','m/s²':'m s⁻²','m/s':'m s⁻¹','N/m':'N m⁻¹','rad/s':'rad s⁻¹','m^2/s^2':'m² s⁻²'}[u]??u));}
 
 export function hookeHtml(value:string):string {
   value=value.replace(/<p>(\([a-z]\))\s*<p>([\s\S]*?)<\/p><\/p>/g,'<p>$1 $2</p>');

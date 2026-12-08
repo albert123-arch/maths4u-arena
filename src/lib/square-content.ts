@@ -1,4 +1,4 @@
-import {hookeInputLabels} from './hooke-math-display';
+import {hookeInputLabels,hookeHtml} from './hooke-math-display';
 import {mechanicsOwnerQuestion,circularOwnerFeedback} from './mechanics-owner-presentation';
 import {mechanicsInput} from "./mechanics-answer-spec";
 import { splitIndependentMatrixDisplays } from "./matrix-display";
@@ -122,10 +122,10 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic()): Sq
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
   const summaryHtml = topic.summary.match(mathPattern)
-    ? renderContent(topic.summary.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
+    ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
   const dto:SquareLesson = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions: questionsForTopic(topic.key, topic.version).map(q => ({ uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })), marks: q.marks, manual: usesWrittenPractice(q) })) };
-  return topic.lessonId.startsWith('fm_hooke_')?hookeInputLabels(dto):dto;
+  return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeInputLabels(dto):dto;
 }
 export function learningTopic(key:string){return packageTopic(key)??quadraticTopic(key);}
 // Feedback describes an identifiable answer pattern, not an assumed thought process.

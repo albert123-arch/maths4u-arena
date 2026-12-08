@@ -18,6 +18,8 @@ export type StudyCheck = {
 };
 
 export type StudyBlock =
+  | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
+  | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
   | {kind:"hooke";id:string;exploration:string}
   | {kind:"mechanics";id:string;chapter:"circular";exploration:import("@/components/circular-explorer").CircularExploration}
   | {kind:"mechanics";id:string;chapter:"equilibrium";exploration:import("@/components/equilibrium-explorer").EquilibriumExploration}
