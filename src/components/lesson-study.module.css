@@ -240,3 +240,18 @@
   border:1px solid var(--c-border);border-radius:var(--radius-card);background:var(--c-surface);
 }
 :global([data-course-reader]) .mobileContents[open] { padding-bottom:var(--sp-3); }
+
+.glossaryPopup {
+  display:none;position:fixed;inset:0;margin:auto;width:min(32rem,calc(100vw - 2rem));height:max-content;
+  max-height:75dvh;overflow:auto;z-index:60;padding:var(--sp-4);border:1px solid var(--c-border);
+  border-radius:var(--radius-card);background:var(--c-surface);color:var(--c-text);box-shadow:0 8px 24px var(--c-shadow);
+}
+.glossaryPopup:popover-open { display:block; }
+.glossaryPopup[data-fallback] { display:block; }
+.glossaryHeader { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2); }
+.notesLayout :global([data-glossary-term]) {
+  display:inline;font:inherit;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;
+  text-decoration:underline dotted;text-underline-offset:.2em;
+}
+.notesLayout :global([data-glossary-term]:focus-visible) { outline:2px solid var(--c-focus);outline-offset:2px; }
+@media print { .glossaryPopup { display:none !important; } }

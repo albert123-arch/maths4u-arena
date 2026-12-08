@@ -6,6 +6,7 @@
 | 1 · Confirmed performance bottlenecks | Completed locally, 8 December 2026 | [Changes, comparisons and verification](#stage-1--8-december-2026). |
 | 2 · Unified home and navigation | Completed locally, 8 December 2026 | [Shared home, catalogue and role controls](#stage-2--8-december-2026). |
 | 3 · Further Mechanics course reader | Completed locally, 8 December 2026 | [Book-style navigation pilot](#stage-3--8-december-2026). |
+| 4 · Distraction-free reading | Completed locally, 8 December 2026 | [Focus, fullscreen and lesson glossary](#stage-4--8-december-2026). |
 
 ## Stage 1 · 8 December 2026
 
@@ -68,3 +69,17 @@ The reader queries published navigation metadata using the existing task visibil
 - Webpack standalone build, TypeScript, targeted ESLint and all 31 focused tests passed.
 - Local Chromium at 1280 and 375 px verified course and chapter URLs, the chapter query link, lesson and practice deep links, active contents, adjacent lessons, Back and Forward, drawer dismissal and focus return, and viewport resize while the drawer was open.
 - Expanding contents from the course overview issued no lesson request. Polar Coordinates continued to use its original layout. View as student still displayed the Circular Motion worked solution and exited successfully.
+
+## Stage 4 · 8 December 2026
+
+Further Mechanics lessons have a Hide menu control on desktop and Show contents for reopening the sidebar or opening the narrow-screen drawer. Focus mode keeps the lesson tabs and practice controls in view while hiding the course navigation, site navigation and supplementary panels. The reader stores the sidebar and focus preferences in this browser.
+
+Fullscreen uses the browser Fullscreen API. If the browser cannot enter fullscreen, the reader uses the focus layout and shows its status. Exit focus, Exit fullscreen and Escape restore the applicable layout. Display changes keep the current lesson mounted and anchor the reading position through reflow.
+
+The pilot replaces the permanent Key words block with one optional Lesson glossary popover. Eligible first occurrences in plain paragraphs can open an individual definition in the same popover. The definitions are the existing lesson definitions, and mathematical markup and existing links remain intact.
+
+### Verification
+
+- Webpack standalone build, TypeScript, targeted ESLint and all 34 focused tests passed.
+- Chromium at 1280, 820 and 375 px verified keyboard opening and dismissal, focus return, saved preferences, reading position and unsent answers.
+- Browser checks confirmed native fullscreen and Escape, the fullscreen fallback, restoration of the prior focus layout, the teacher presentation card and a worked solution in View as student. The Polar Coordinates lesson retained its existing glossary layout.

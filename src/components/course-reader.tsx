@@ -6,6 +6,7 @@ import type { CourseReaderData, ReaderChapter } from "@/lib/course-reader-model"
 import { ActionButton, ActorContext, api, useResource } from "./ui";
 import { Button } from "./controls";
 import styles from "./course-reader.module.css";
+import { useReaderDisplay } from "./reader-display";
 
 function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
   chapter: ReaderChapter; number: number; active: boolean; lessonId?: string; onNavigate?: () => void;
@@ -35,12 +36,15 @@ export function CourseContents({ reader, onNavigate }: { reader: CourseReaderDat
 export function CourseReader({ reader, children }: { reader: CourseReaderData; children: ReactNode }) {
   const trigger = useRef<HTMLButtonElement>(null), drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false), drawerId = useId();
+  const readingContent = useRef<HTMLDivElement>(null);
+  const display = useReaderDisplay(!!reader.lessonId, readingContent);
   const chapter = reader.chapters.find(item => item.id === reader.chapterId)!;
   const lessons = reader.chapters.flatMap(item => item.lessons);
   const index = lessons.findIndex(lesson => lesson.id === reader.lessonId);
   const previous = index > 0 ? lessons[index - 1] : undefined;
   const next = index >= 0 ? lessons[index + 1] : undefined;
-  return <div className={styles.reader} data-course-reader>
+  return <div className={styles.reader} data-course-reader data-reader-focus={display.focused || undefined}
+    data-contents-hidden={display.hideContents || undefined}>
     <aside className={styles.sidebar}>
       <h2>Contents</h2>
       <CourseContents reader={reader} />
@@ -54,7 +58,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
             : <span aria-current="page">{chapter.title}</span>}
         </nav>
         <Button className={styles.drawerButton} variant="outline" ref={trigger} aria-haspopup="dialog" aria-expanded={open} aria-controls={drawerId}
-          onClick={() => { drawer.current?.showModal(); setOpen(true); }}>Contents</Button>
+          onClick={() => { drawer.current?.showModal(); setOpen(true); }}>{reader.lessonId ? "Show contents" : "Contents"}</Button>
       </div>
       <dialog id={drawerId} ref={drawer} aria-label="Course contents" className={styles.drawer}
         onClose={() => { setOpen(false); trigger.current?.focus(); }}
@@ -64,7 +68,17 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
           {open && <CourseContents reader={reader} onNavigate={() => drawer.current?.close()} />}
         </div>
       </dialog>
-      {children}
+      {reader.lessonId && <div className={styles.displayControls} role="group" aria-label="Reading display">
+        <Button className={styles.desktopContentsButton} variant="outline" onClick={display.toggleContents}>
+          {display.hideContents ? "Show contents" : "Hide menu"}
+        </Button>
+        <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>
+        <Button variant="outline" onClick={display.screen === "normal" ? display.enterFullscreen : display.exitFullscreen}>
+          {display.screen === "normal" ? "Fullscreen" : "Exit fullscreen"}
+        </Button>
+        {display.screen === "fallback" && <span className={styles.displayNotice} role="status">Browser fullscreen is unavailable. Focus mode is active.</span>}
+      </div>}
+      <div ref={readingContent}>{children}</div>
       {(previous || next) && <nav className={styles.neighbours} aria-label="Lesson navigation">
         {previous && <Link href={previous.href} prefetch={false} rel="prev"><small>← Previous lesson</small>{previous.title}</Link>}
         {next && <Link href={next.href} prefetch={false} rel="next"><small>Next lesson →</small>{next.title}</Link>}

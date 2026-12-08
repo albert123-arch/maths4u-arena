@@ -4,7 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
-import { memo, useId, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Button, ButtonLink, Input } from "./controls";
 import { api, MathContent } from "./ui";
@@ -16,6 +16,8 @@ import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-pro
 import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
 import styles from "./lesson-study.module.css";
+import { inlineLessonGlossary } from "@/lib/lesson-glossary";
+import { useLessonGlossary } from "./lesson-glossary";
 
 const CircularExplorer = dynamic(()=>import("./circular-explorer"));
 const EquilibriumExplorer = dynamic(()=>import("./equilibrium-explorer"));
@@ -32,11 +34,14 @@ const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
 type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
 
-export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", children }: {
+export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, children }: {
   lesson: StudyTeaching; study: StudyLesson; activeId: string; checkpoints?: Record<string, StudyCheckpoint>;
-  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; children?: ReactNode;
+  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; readerGlossary?: boolean; children?: ReactNode;
 }) {
-  const { sections, glossary, related } = study;
+  const { glossary, related } = study;
+  const glossaryId = useId();
+  const sections = useMemo(() => readerGlossary ? inlineLessonGlossary(study, glossaryId) : study.sections, [readerGlossary, study, glossaryId]);
+  const glossaryPopup = useLessonGlossary(readerGlossary ? glossary : [], glossaryId);
   const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const selected = Math.max(0, sections.findIndex(section => section.id === activeId));
   const totalMinutes = sections.reduce((sum, section) => sum + section.minutes, 0);
@@ -73,31 +78,33 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
       ))}
     </ol></nav>;
   }
-  const words = <dl className={styles.glossaryList}>{glossary.map(word => (
+  const words = !readerGlossary && <dl className={styles.glossaryList}>{glossary.map(word => (
     <div key={word.term}>
       <dt>{word.term}</dt>
       <dd><MathContent html={word.definition} /></dd>
     </div>
   ))}</dl>;
-  return <section id="notes" className={styles.notesLayout} aria-label="Lesson notes" data-interactive={interactive ? "" : undefined}>
-    <aside className={styles.sidebar}>
+  return <section id="notes" className={styles.notesLayout} aria-label="Lesson notes" data-interactive={interactive ? "" : undefined}
+    onClick={readerGlossary ? glossaryPopup.handleInlineClick : undefined}>
+    <aside className={styles.sidebar} data-reading-extra>
       <div className={styles.desktopContents}>
         <div className={"card " + styles.sidebarCard}>
           <div className={styles.contentsHeading}><strong>In this lesson</strong><span>{duration}</span></div>
           {contents()}
           {revisionLink}
         </div>
-        <div className={"card " + styles.sidebarCard}><strong>Key words</strong>{words}</div>
+        {!readerGlossary && <div className={"card " + styles.sidebarCard}><strong>Key words</strong>{words}</div>}
       </div>
       <details className={styles.mobileContents}>
         <summary>In this lesson</summary>
         {extensionMinutes > 0 && <p>{duration}</p>}
         {contents()}
-        <details className={styles.mobileGlossary}><summary>Key words</summary>{words}</details>
+        {!readerGlossary && <details className={styles.mobileGlossary}><summary>Key words</summary>{words}</details>}
         {revisionLink}
       </details>
     </aside>
     <div className={styles.reading}>
+      {glossaryPopup.glossary}
       {study.sessions?.length ? <StudySessions study={study} checkpoints={checkpoints} /> : null}
       {sections.map((section, index) => {
         const previous = sections[index - 1], next = sections[index + 1];
@@ -114,7 +121,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
           ))}
           {index === sections.length - 1 && children}
           {index === sections.length - 1 && related?.length ? (
-            <nav aria-label="Related topics" className={styles.related}>
+            <nav data-reading-extra aria-label="Related topics" className={styles.related}>
               <strong>You’ll use this again</strong>
               {related.map(link => <Link key={link.href} href={link.href}>{link.title}</Link>)}
             </nav>

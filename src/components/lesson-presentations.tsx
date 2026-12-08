@@ -19,7 +19,7 @@ export function LessonPresentations({ lessonId, administratorOnly=false }: { les
     finally { setBusy(false); }
   }
   const disabled = busy || resource.isLoading;
-  return <section className="card lesson-presentations" aria-labelledby="presentations-heading">
+  return <section data-reading-extra className="card lesson-presentations" aria-labelledby="presentations-heading">
     <div className="row spread"><div><p className="eyebrow">{t("Для урока", "For the classroom")}</p><h2 id="presentations-heading">{t("Презентации темы", "Topic presentations")}</h2></div>
       <Button className="secondary" disabled={disabled} onClick={() => { setEditing("new"); setError(null); }}>{t("+ Добавить ссылку", "+ Add a link")}</Button></div>
     <p className="muted">{administratorOnly?t("Презентации архивных тем доступны только администратору.","Presentations in archived topics are available only to administrators."):t("Материалы видны учителям и администратору. Ученики их здесь не видят. Изменять ссылку может её автор или администратор.", "Visible to teachers and administrators, hidden from students. Only the author or an administrator can edit a link.")}</p>
