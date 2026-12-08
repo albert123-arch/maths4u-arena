@@ -147,7 +147,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     }
   }
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
-  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic); lesson.questions=lesson.questions.filter(q=>visible.has(q.uid)); return <>{schema}<Platform square={lesson} languagePair={pair} /></>; }
+  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} languagePair={pair} /></>; }
   const discovery = discoveryRoute(parts);
   if (discovery) {
     let data: DiscoveryData;

@@ -13,9 +13,10 @@ export const quadraticTopics: QuadraticTopic[] = [
 ].map(t => ({ ...t, path: "/courses/maths4u-9709-p1/topics/" + t.lessonId, version: t.code === "CS" ? squareVersion : "2026-11-05.quadratics.1", sourceProject: t.code === "CS" ? "arena-original-square" : "arena-original-quadratics-20261105", storage: t.code === "CS" ? "maths4u.square" : "maths4u.quadratics." + t.key, api: t.code === "CS" ? "learning/square" : "learning/quadratics/" + t.key }));
 export function quadraticTopic(key = "completing-square") { const t = quadraticTopics.find(t => t.key === key); if (!t) throw Error("UNKNOWN_QUADRATICS_TOPIC"); return t; }
 export type SquareField = { mechanicsInput?:import("./mechanics-answer-spec").MechanicsInput; key: string; label: string; type: string; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?: true; rows?: number; columns?: number; vectorMode?: "direction"|"unit"; geometry?: "line"|"plane"; constantKind?: "pi"|"log"|"exp"; factor_variable?: string; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; classroom?: import("./igcse-number-input").ClassroomAnswerKind; vectorComponents?: true; mixedNumber?: import("./mixed-number").MixedNumberFormat };
-export type SquareQuestion = { uid: string; family: string; title: string; collection: string; variantIndex?: number; prompt: string; fields: SquareField[]; marks: number; manual: boolean };
+export type SquareQuestionSummary = { uid: string; family: string; title: string; collection: string; variantIndex?: number; marks: number; manual: boolean };
+export type SquareQuestion = SquareQuestionSummary & { prompt: string; fields: SquareField[] };
 export type SquareExample = { title: string; question: string; solution: string; steps?: string[] };
-export type SquareLesson = { version: string; topic: QuadraticTopic; title: string; summaryHtml?: string; notes: string; examples: SquareExample[]; study?: StudyLesson; questions: SquareQuestion[]; draft?:boolean; navigation?:{directionPath:string;directionTitle:string;coursePath:string;courseTitle:string;courseCode?:string;chapterTitle:string;chapterPath?:string;topics:{key:string;title:string;path:string}[]} };
+export type SquareLesson<Q extends SquareQuestionSummary = SquareQuestion> = { version: string; topic: QuadraticTopic; title: string; summaryHtml?: string; notes: string; examples: SquareExample[]; study?: StudyLesson; questions: Q[]; draft?:boolean; navigation?:{directionPath:string;directionTitle:string;coursePath:string;courseTitle:string;courseCode?:string;chapterTitle:string;chapterPath?:string;topics:{key:string;title:string;path:string}[]} };
 export type CheckEvent = { eventKey: string; uid: string; answers: Record<string, string>; helpUsed: boolean; at: number };
 export type CheckResult = { valid: boolean; correct: boolean; fields: Record<string, { correct: boolean; message: string; formatError?: true }>; error?: string };
 export type Evidence = { eventKey: string; uid: string; family: string; correct: boolean; helpUsed: boolean; at: number; imported?: boolean };
@@ -30,7 +31,7 @@ export function squareSnapshot(evidence: Evidence[]): SquareSnapshot {
   }
   return { states, seen, evidence };
 }
-export function nextSquareReview(questions: SquareQuestion[], snapshot: SquareSnapshot, now = Date.now()) {
+export function nextSquareReview<Q extends SquareQuestionSummary>(questions: Q[], snapshot: SquareSnapshot, now = Date.now()) {
   const families = [...new Set(questions.filter(q => q.collection === "short").map(q => q.family))];
   return families.filter(f => snapshot.states[f]?.dueAt <= now).sort((a,b) => Number(snapshot.states[a].correct) - Number(snapshot.states[b].correct) || snapshot.states[a].dueAt - snapshot.states[b].dueAt).map(f =>
     questions.filter(q => q.family === f).sort((a,b) => (snapshot.seen[a.uid] ?? 0) - (snapshot.seen[b.uid] ?? 0) || a.uid.localeCompare(b.uid))[0]);

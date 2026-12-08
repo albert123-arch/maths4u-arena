@@ -4,7 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Button, ButtonLink, Input } from "./controls";
 import { api, MathContent } from "./ui";
@@ -171,7 +171,7 @@ export function StudyExampleList({ study, examples }: { study: StudyLesson; exam
 }
 
 const labels = { key: "Key idea", mistake: "Common mistake", tip: "Exam tip" };
-function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
+const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode}/>;
@@ -210,7 +210,7 @@ function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlo
       </div>;
     }
   }
-}
+});
 
 function ExampleSteps({ example, id, tryFirst }: { example: SquareExample; id: string; tryFirst?: boolean }) {
   const steps = example.steps ?? [example.solution];
@@ -362,7 +362,7 @@ function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = fals
       </div>;
     })}
     {!simple && <div className={styles.actions}>{actions}</div>}
-    <div className={styles.hint} id={id + "-hint"} hidden={!hint}><MathContent html={check.hint} /></div>
+    <div className={styles.hint} id={id + "-hint"} hidden={!hint}>{hint && <MathContent html={check.hint} />}</div>
     {check.solutionAvailable && <div className={styles.hint} id={id + "-solution"} hidden={!solutionOpen}>
       <strong>Worked solution</strong>
       <p>Compare every step with your own working. Then try a fresh practice question without help.</p>

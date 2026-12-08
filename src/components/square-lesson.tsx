@@ -20,17 +20,19 @@ import { firstStoredValue } from "@/lib/square-device-progress";
 import { TeacherTaskPreview } from "./teacher-task-preview";
 import type { TeacherTaskPreviewDto } from "@/lib/teacher-task-preview-model";
 import { answerFormat, questionTitle } from "@/lib/square-presentation";
-import { quadraticTopics, type QuadraticTopic, nextSquareReview, type SquareLesson, type SquareQuestion, type CheckResult, type CheckEvent } from "@/lib/square-model";
+import { quadraticTopics, type QuadraticTopic, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, type CheckEvent } from "@/lib/square-model";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
 
-export function SquareLessonView({ lesson, sessionReady, studySession = "ready" }: { lesson: SquareLesson; sessionReady: boolean; studySession?: StudySessionState }) {
+export function SquareLessonView({ lesson, sessionReady, studySession = "ready" }: { lesson: SquareLesson<SquareQuestionSummary>; sessionReady: boolean; studySession?: StudySessionState }) {
   const { t, lang } = useLocale(), root = useRef<HTMLDivElement>(null), sectionNav = useRef<HTMLElement>(null);
   const lens = useView();
   const study = lesson.study;
   const [activeNote, setActiveNote] = useState(study?.sections[0]?.id ?? "");
   const topic = lesson.topic, actor = useContext(ActorContext), state = useSquareProgress(sessionReady, topic);
+  const [questionCache] = useState(() => new Map<string, SquareQuestion>());
+  const [questionListOpened, setQuestionListOpened] = useState(false);
   const checkpoints = useStudyCheckpoints(topic.lessonId, !!study && !lesson.draft, studySession);
   const teacher = actor?.roles.some(r => r.role === "TEACHER" || r.role === "ADMIN");
   const diagnostic = lesson.questions.find(q => q.collection === "diagnostic")??lesson.questions.find(q=>q.collection==="short")??lesson.questions[0], primary = lesson.questions.filter(q => q.collection === "short");
@@ -61,27 +63,30 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".topbar"), nav = sectionNav.current, lessonRoot = root.current;
     if (!header || !nav || !lessonRoot) return;
-    let frame = 0;
+    let frame = 0, lastHeader = -1, lastNav = -1;
+    const sections = sectionIds.map(id => document.getElementById(id));
+    const notes = study?.sections.map(section => document.getElementById(section.id)) ?? [];
     function update() {
       frame = 0;
       const headerHeight = header!.getBoundingClientRect().height, navHeight = nav!.getBoundingClientRect().height;
-      lessonRoot!.style.setProperty("--lesson-header-height", headerHeight + "px");
-      lessonRoot!.style.setProperty("--lesson-nav-height", navHeight + "px");
+
       const boundary = headerHeight + navHeight + 24;
       let selected = "notes";
-      for (const id of sectionIds) if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= boundary) selected = id;
+      sections.forEach((section, index) => { if (section && section.getBoundingClientRect().top <= boundary) selected = sectionIds[index]; });
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) selected = "review";
       setActive(selected);
       if (study && selected === "notes") {
         let note = study.sections[0].id;
-        for (const section of study.sections) {
-          if ((document.getElementById(section.id)?.getBoundingClientRect().top ?? Infinity) <= boundary) note = section.id;
-        }
+        notes.forEach((section, index) => { if (section && section.getBoundingClientRect().top <= boundary) note = study.sections[index].id; });
         setActiveNote(note);
       }
       const link = nav!.querySelector<HTMLAnchorElement>('[href="#' + selected + '"]');
-      if (link && link.offsetLeft < nav!.scrollLeft) nav!.scrollLeft = link.offsetLeft;
-      else if (link && link.offsetLeft + link.offsetWidth > nav!.scrollLeft + nav!.clientWidth) nav!.scrollLeft = link.offsetLeft + link.offsetWidth - nav!.clientWidth;
+      const left = nav!.scrollLeft, right = left + nav!.clientWidth;
+      const linkLeft = link?.offsetLeft ?? left, linkRight = linkLeft + (link?.offsetWidth ?? 0);
+      if (lastHeader !== headerHeight) lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
+      if (lastNav !== navHeight) lessonRoot!.style.setProperty("--lesson-nav-height", (lastNav = navHeight) + "px");
+      if (linkLeft < left) nav!.scrollLeft = linkLeft;
+      else if (linkRight > right) nav!.scrollLeft = left + linkRight - right;
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     const observer = new ResizeObserver(schedule); observer.observe(header); observer.observe(nav);
@@ -93,10 +98,16 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
     if (!lessonRoot) return;
     const selectors = ".katex-display, .math-content, .stem-leaf-scroll, .table-scroll";
     let frame = 0;
-    let active = true;
+    let active = true, width = -1;
+    const pending = new Set<HTMLElement>();
+    function collect(element: HTMLElement) {
+      if (element.matches(selectors)) pending.add(element);
+      element.querySelectorAll<HTMLElement>(selectors).forEach(child => pending.add(child));
+    }
     function update() {
       frame = 0;
-      const containers = Array.from(lessonRoot!.querySelectorAll<HTMLElement>(selectors));
+      const containers = [...pending].filter(element => lessonRoot!.contains(element));
+      pending.clear();
       const overflowing = containers.map(element => element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1);
       containers.forEach((element, index) => {
         const managed = element.hasAttribute("data-math-scroll");
@@ -116,12 +127,25 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
     function schedule() {
       if (active && !frame) frame = requestAnimationFrame(update);
     }
-    const resize = new ResizeObserver(schedule);
+    function measureAll() { if (active) { collect(lessonRoot!); schedule(); } }
+    const resize = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return;
+      width = entry.contentRect.width;
+      measureAll();
+    });
     resize.observe(lessonRoot);
-    const changes = new MutationObserver(schedule);
+    const changes = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes" && record.target instanceof HTMLElement) collect(record.target);
+        const container = record.target instanceof Element ? record.target.closest<HTMLElement>(selectors) : null;
+        if (container) pending.add(container);
+        record.addedNodes.forEach(node => { if (node instanceof HTMLElement) collect(node); });
+      }
+      if (pending.size) schedule();
+    });
     changes.observe(lessonRoot, { subtree: true, childList: true, attributes: true, attributeFilter: ["open", "hidden", "data-pending"] });
-    void document.fonts.ready.then(schedule);
-    schedule();
+    void document.fonts.ready.then(measureAll);
+    measureAll();
     return () => {
       active = false;
       resize.disconnect();
@@ -130,7 +154,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
     };
   }, [lang]);
 
-  function choose(q: SquareQuestion) {
+  function choose(q: SquareQuestionSummary) {
     setUid(q.uid);
     try { if (!lens) localStorage.setItem(storageKey, q.uid); } catch { /* draft writer shows failure */ }
     const url = new URL(location.href); url.searchParams.set("item", q.uid); url.hash = "practice";
@@ -169,7 +193,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
     }}>
       <summary>{topicIndex >= 0 ? t(`Урок ${topicIndex + 1} из ${navigation.topics.length}`, `Lesson ${topicIndex + 1} of ${navigation.topics.length}`) : t("Темы главы", "Chapter lessons")}<span aria-hidden="true">▾</span></summary>
       <nav aria-label={t("Выбрать тему главы", "Choose a chapter topic")}>
-        {navigation.topics.map(q => <Link key={q.key} href={q.path} aria-current={q.key === topic.key ? "page" : undefined}
+        {navigation.topics.map(q => <Link key={q.key} href={q.path} prefetch={false} aria-current={q.key === topic.key ? "page" : undefined}
           onClick={event => {
             const picker = event.currentTarget.closest("details");
             if (!picker) return;
@@ -192,11 +216,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
       <div className="square-question-nav" aria-label={t("Навигация по вопросам", "Question navigation")}>
         <div className="row spread"><div><span className="square-collection">{collectionLabel(current.collection)}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button><Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button></div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
-        <details className="square-question-list"><summary>{t("Все вопросы", "Question list")}</summary>{groups.map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
+        <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
       </div>
     {examVariants.length>1&&<div className="row spread"><p>Same skill, fresh numbers · {current.variantIndex===0?"Main question":"Variant "+current.variantIndex}</p>{lastPreparedS1Variant?<p>This is the last prepared variant. Review your method or choose another question.</p>:<Button onClick={()=>choose(examVariants.find(q=>q.variantIndex===((current.variantIndex??0)+1)%4)!)}>Try a fresh version of this question →</Button>}</div>}
       {examRoute?.needs[current.family] && <ExamPrerequisites lesson={lesson} family={current.family} />}
-      {teacher && !lens ? <TeacherLessonQuestion key={uid} topic={topic} q={current} /> : <SquareQuestionForm reportReady={restored && sessionReady} topic={topic} key={uid + (actor?.id ?? "guest")} q={current} enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"} onResult={async (event, result) => { await state.record(event, current.family, result); }} />}
+      {teacher && !lens ? <TeacherLessonQuestion key={uid} topic={topic} q={current} /> : <SelectedQuestion cache={questionCache} reportReady={restored && sessionReady} topic={topic} key={topic.version + ":" + current.uid + ":" + (actor?.id ?? "guest")} q={current} enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"} onResult={async (event, result) => { await state.record(event, current.family, result); }} />}
       <div className="square-next row">{next ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
       {study?.extraPractice && <ExtraStudyPractice checks={study.extraPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
@@ -235,7 +259,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready" 
   </div>;
 }
 
-function ExamPrerequisites({ lesson, family }: { lesson: SquareLesson; family: string }) {
+function ExamPrerequisites({ lesson, family }: { lesson: SquareLesson<SquareQuestionSummary>; family: string }) {
   const links = (lesson.study?.examPractice?.needs[family] ?? []).flatMap(target => {
     const related=lesson.study?.related?.find(item=>item.href===target);if(related)return [related];
     const [key, section] = target.split("#");
@@ -250,10 +274,34 @@ function ExamPrerequisites({ lesson, family }: { lesson: SquareLesson; family: s
   </Fragment>)} first.</p>;
 }
 
-function TeacherLessonQuestion({ topic, q }: { topic: QuadraticTopic; q: SquareQuestion }) {
+function TeacherLessonQuestion({ topic, q }: { topic: QuadraticTopic; q: SquareQuestionSummary }) {
   const query = new URLSearchParams({ lessonId: topic.lessonId, uid: q.uid, version: topic.version, lang: "en" });
   const r = useResource<TeacherTaskPreviewDto>("teacher/package-task-preview?" + query);
   return <article className="square-question"><div className="row spread"><h3>{questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span></div><ErrorNotice error={r.error}/>{r.data ? <TeacherTaskPreview taskId={r.data.taskId} version={r.data.question} initial={r.data}/> : !r.error && <Loading/>}</article>;
+}
+
+function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof SquareQuestionForm>[0], "q"> & {
+  q: SquareQuestionSummary; cache: Map<string, SquareQuestion>;
+}) {
+  const { t } = useLocale();
+  const preloaded = "prompt" in q ? q as SquareQuestion : undefined;
+  const { topic } = props;
+  const key = topic.version + ":" + q.uid;
+  const [question, setQuestion] = useState(() => preloaded ?? cache.get(key));
+  const [error, setError] = useState<unknown>(null);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (preloaded || cache.has(key)) return;
+    let live = true;
+    const query = new URLSearchParams({ uid: q.uid, version: topic.version });
+    api<SquareQuestion>(topic.api + "/question?" + query).then(result => {
+      if (live) { cache.set(key, result); setQuestion(result); }
+    }).catch(err => { if (live) setError(err); });
+    return () => { live = false; };
+  }, [preloaded, cache, key, q.uid, topic.api, topic.version, retry]);
+  if (question) return <SquareQuestionForm {...props} q={question} />;
+  if (error) return <><ErrorNotice error={error} /><Button onClick={() => { setError(null); setRetry(value => value + 1); }}>{t("Повторить", "Retry")}</Button></>;
+  return <Loading />;
 }
 
 function SquareQuestionForm({ q, enabled, onResult, topic, reportReady }: { reportReady:boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean; onResult: (event: CheckEvent, result: CheckResult) => Promise<void> }) {

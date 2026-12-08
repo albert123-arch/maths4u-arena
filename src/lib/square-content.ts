@@ -17,7 +17,7 @@ import pack from "../../content/original/completing-square-20261105-v1.json";
 import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
-import { type SquareLesson, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic } from "./square-model";
+import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic } from "./square-model";
 import type { MarkingRow, SupportKind } from "./question-support-model";
 import { packageQuestions, packageTeaching, packageTopic } from "./content-package-content";
 import { legacyQuadraticsStudy, studyLayout } from "./authored-study";
@@ -117,16 +117,37 @@ function practiceChoiceText(uid: string, field: ExactField, option: string, text
   return ambiguousHorizontalContact ? "It acts horizontally along the table." : text;
 }
 
-export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic()): SquareLesson {
+export function squarePublicLesson(topic?: QuadraticTopic, visible?: ReadonlyMap<string, string>): SquareLesson;
+export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<string, string>, defer: { item?: string }): SquareLesson<SquareQuestionSummary>;
+export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: { item?: string }): SquareLesson<SquareQuestionSummary> {
   const packaged=packageTeaching(topic);
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
-  const dto:SquareLesson = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions: questionsForTopic(topic.key, topic.version).map(q => ({ uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })), marks: q.marks, manual: usesWrittenPractice(q) })) };
-  return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeInputLabels(dto):dto;
+  const source = questionsForTopic(topic.key, topic.version).filter(q => !visible || visible.has(q.id));
+  const initial = source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
+  const questions = source.map(q => !layout || !defer || q === initial || q.id === defer.item
+    ? renderSquareQuestion(q, topic) : questionSummary(q));
+  const dto:SquareLesson<SquareQuestionSummary> = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions };
+  return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(dto) : dto;
 }
+
+function questionSummary(q: SourceQuestion): SquareQuestionSummary {
+  return { uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), marks: q.marks, manual: usesWrittenPractice(q) };
+}
+
+function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQuestion {
+  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
+  return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(question) : question;
+}
+
+export function squarePublicQuestion(topic: QuadraticTopic, uid: string) {
+  const question = questionsForTopic(topic.key, topic.version).find(q => q.id === uid);
+  return question && renderSquareQuestion(question, topic);
+}
+
 export function learningTopic(key:string){return packageTopic(key)??quadraticTopic(key);}
 // Feedback describes an identifiable answer pattern, not an assumed thought process.
 // This is server-only: none of the expected values are added to the public DTO.

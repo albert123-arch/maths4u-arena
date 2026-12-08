@@ -1,6 +1,6 @@
 "use client";
 import { Button, Input } from "./controls";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { MechanicsFigures } from "./mechanics-figures";
 import type { Actor } from "@/lib/security";
@@ -104,7 +104,7 @@ export function ErrorNotice({ error }: { error: unknown }) {
 }
 export function Loading() { const { t } = useLocale(); return <div className="skeleton" role="status">{t("Загрузка…", "Loading…")}</div>; }
 export function Empty({ children }: { children?: ReactNode }) { const { t } = useLocale(); return <p className="empty">{children ?? t("Пока ничего нет.", "Nothing here yet.")}</p>; }
-export function MathContent({ html }: { html: string }) { return (html.includes("/assets/study/9231-mechanics/") || html.includes("/assets/study/9231/mechanics/")) ? <MechanicsFigures html={html}/> : <div className="math-content" dangerouslySetInnerHTML={{ __html: html }} />; }
+export const MathContent = memo(function MathContent({ html }: { html: string }) { return (html.includes("/assets/study/9231-mechanics/") || html.includes("/assets/study/9231/mechanics/")) ? <MechanicsFigures html={html}/> : <div className="math-content" dangerouslySetInnerHTML={{ __html: html }} />; });
 export function MaterialAsset({ asset }: { asset: { id: string; caption: string; mimeType: string; accessToken?:string; embedded?:boolean } }) {
   const url="/api/files/"+asset.id+(asset.accessToken?"?support="+encodeURIComponent(asset.accessToken):"");
   return <figure className="material-asset">{!asset.embedded && asset.mimeType.startsWith("image/") && <Image src={url} alt={asset.caption} unoptimized width={1000} height={750} className="material-asset-image" />}

@@ -8,21 +8,13 @@ import { useContext, useEffect, useState, useSyncExternalStore } from "react";
 import type { Actor } from "@/lib/security";
 import { api, LocaleContext, ActorContext, PublicLocaleContext, useLocale, useResource, Form, Field, str, Heading, ErrorNotice, Loading } from "./ui";
 import { Dashboard, Classes, ClassDetail, Olympiads, WorkPage, ResultsPage, MyAccess } from "./screens";
-import { WorkEditor, TaskEditor, OlympiadEditor } from "./editors";
-import { AttemptScreen } from "./attempt-screen";
 import { TaskBasketProvider } from "./task-basket";
 import { CatalogScreen, CourseCatalogScreen, TopicScreen } from "./catalog-screen";
-import { StructureEditor } from "./structure-editor";
-import { AdminScreen } from "./admin-screen";
-import {AdminWorkspace} from "./admin-dashboard";
-import { SmartBoard } from "./smart-board";
-import { StudentProgress, MyProgress } from "./student-progress";
-import { ClassProgress } from "./class-progress";
 import { GuestCourseVisit } from "./guest-course-visit";
 import { VisitorStatistics } from "./visitor-statistics";
 import { DiscoveryHome, type DiscoveryProps } from "./discovery-home";
 import { SquareLessonView } from "./square-lesson";
-import type { SquareLesson } from "@/lib/square-model";
+import type { SquareLesson, SquareQuestionSummary } from "@/lib/square-model";
 import { CourseSelection, MyLearning } from "./learning-home";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
@@ -34,10 +26,22 @@ import { isPublicLearningPath, publicPath } from "@/lib/public-presentation";
 import type { LanguagePair, PublicPageData } from "@/lib/public-page-model";
 import { ViewContext, setViewNonce } from "./view-state";
 import type { ViewLens } from "@/lib/request-view";
-import { TeacherDashboard } from "./dashboards";
-import { MaterialPreview } from "./view-preview";
-import { ContentPackages, ContentPackagePreview } from "./content-packages";
-import { StudentPracticeQueue } from "./student-dashboard";
+const AdminScreen = dynamic(() => import("./admin-screen").then(m => m.AdminScreen));
+const AdminWorkspace = dynamic(() => import("./admin-dashboard").then(m => m.AdminWorkspace));
+const StructureEditor = dynamic(() => import("./structure-editor").then(m => m.StructureEditor));
+const ContentPackages = dynamic(() => import("./content-packages").then(m => m.ContentPackages));
+const ContentPackagePreview = dynamic(() => import("./content-packages").then(m => m.ContentPackagePreview));
+const SmartBoard = dynamic(() => import("./smart-board").then(m => m.SmartBoard));
+const WorkEditor = dynamic(() => import("./editors").then(m => m.WorkEditor));
+const TaskEditor = dynamic(() => import("./editors").then(m => m.TaskEditor));
+const OlympiadEditor = dynamic(() => import("./editors").then(m => m.OlympiadEditor));
+const StudentProgress = dynamic(() => import("./student-progress").then(m => m.StudentProgress));
+const MyProgress = dynamic(() => import("./student-progress").then(m => m.MyProgress));
+const ClassProgress = dynamic(() => import("./class-progress").then(m => m.ClassProgress));
+const AttemptScreen = dynamic(() => import("./attempt-screen").then(m => m.AttemptScreen));
+const MaterialPreview = dynamic(() => import("./view-preview").then(m => m.MaterialPreview));
+const TeacherDashboard = dynamic(() => import("./teacher-dashboard").then(m => m.TeacherDashboard));
+const StudentPracticeQueue = dynamic(() => import("./student-dashboard").then(m => m.StudentPracticeQueue));
 const PersonalTasks=dynamic(()=>import('./personal-tasks').then(m=>m.PersonalTasks));
 const PersonalTaskEditor=dynamic(()=>import('./personal-task-editor').then(m=>m.PersonalTaskEditor));
 const TeacherSubmissions=dynamic(()=>import('./admin-teacher-submissions').then(m=>m.TeacherSubmissions));
@@ -51,7 +55,7 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, publicData, languagePair }: { discovery?: DiscoveryProps; square?: SquareLesson; publicData?: PublicPageData; languagePair?: LanguagePair }) {
+export function Platform({ discovery, square, publicData, languagePair }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);

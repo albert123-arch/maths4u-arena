@@ -3,3 +3,40 @@
 | Stage | Status | Evidence |
 |---|---|---|
 | 0 · UX and performance audit | Completed locally, 8 December 2026 | [Implementation map, browser and SQL baselines, reproduction and proposed Stages 1–10](arena-ux-audit.md). Moments, Circular Motion and canonical FP1 Polar Coordinates profiled at 1280 and 375 px. |
+| 1 · Confirmed performance bottlenecks | Completed locally, 8 December 2026 | [Changes, comparisons and verification](#stage-1--8-december-2026). |
+
+## Stage 1 · 8 December 2026
+
+Public structured lessons now ship the question index and initial question. A direct item link also includes its selected question. Other prompts and fields load when selected, using the published version and public visibility checks. The lesson reuses previously loaded question details while it stays open. Closed question lists and hints defer mounting. Static maths and lesson blocks skip unchanged renders. Circular Motion reuses its fixed KaTeX formulas on slider updates. Lesson navigation avoids prefetched requests from the closed topic picker, batches geometry reads before writes, and measures only affected math containers after content changes. Role-only screens load through separate chunks. Topic assignment reuses one classes lookup.
+
+### Measured comparison
+
+Same Stage 0 routes, headless Chrome 158.0.8127.108, Windows, loopback Webpack standalone build, isolated QA database, fresh guest browser contexts and off-origin requests blocked. The comparison uses the Stage 0 build recorded in the audit and the Stage 1 build zGm1xHDkSmm7pwbsbuOBD. Each value comes from one local observation. The first Moments visit in each series includes server cold start.
+
+| Lesson | Initial HTML, decoded bytes | Inline Next.js Flight script characters | Longest startup task, 375 px / 4× CPU | Hint interaction, 375 px / 4× CPU |
+|---|---:|---:|---:|---:|
+| Moments | 617230 → 369703 | 427951 → 192819 | 525 → 182 ms | 128 → 40 ms |
+| Circular Motion | 405287 → 288393 | 259128 → 148738 | 1339 → 267 ms | 112 → 64 ms |
+| Polar Coordinates (FP1) | 502831 → 325852 | 350435 → 187663 | 377 → 232 ms | 104 → 56 ms |
+
+A separate timeline run measured peak tasks of 692 → 361 ms, 673 → 391 ms and 417 → 347 ms respectively. Layout dominated the longest Stage 1 task on each page. The standard-speed Hint and answer interactions went from two full-root math scans each to zero. Circular Motion still processed eight slider changes with zero API calls. V8 coverage recorded no executions of the tested fixed-formula wrappers during those changes, down from eight per wrapper. Warm document reads still issue 12 distinct SELECTs. Their measured wall times were 589 → 474 ms, 594 → 452 ms and 613 → 458 ms. Selecting a deferred question adds one read on its first selection during the lesson visit. Existing answer grading and progress requests retain their current endpoints.
+
+| Lesson, width | TTFB / DOMContentLoaded / load (ms) | DOM elements | Encoded resource bytes outside document | RSC entries | Answer POST (ms) |
+|---|---:|---:|---:|---:|---:|
+| Moments, 1280 | 3565/3841/4014 → 2927/3147/3292 | 3805 → 3493 | 857,983 → 809,174 | 0 → 5 | 141 → 106 |
+| Circular Motion, 1280 | 723/931/1068 → 615/761/850 | 3037 → 2848 | 843,601 → 790,450 | 7 → 8 | 120 → 83 |
+| Polar Coordinates, 1280 | 957/1137/1262 → 560/724/799 | 3332 → 2994 | 862,914 → 731,691 | 8 → 8 | 85 → 97 |
+| Moments, 375 | 686/853/1027 → 540/686/824 | 3803 → 3493 | 861,360 → 807,110 | 3 → 3 | 110 → 71 |
+| Circular Motion, 375 | 739/953/1070 → 497/657/747 | 3036 → 2848 | 839,330 → 785,095 | 3 → 3 | 126 → 77 |
+| Polar Coordinates, 375 | 773/1003/1153 → 529/685/777 | 3336 → 2994 | 857,546 → 726,313 | 3 → 3 | 108 → 76 |
+
+RSC requests varied in the desktop sampling window. Each narrow run recorded three completed entries before and after. The topic picker's links opt out of automatic prefetch. Navigation still uses the existing links and anchors. The scoped overflow observer performs a full pass at initialization, when lesson width changes, and after fonts are ready. At the sampled initial checkpoint it recorded three full passes, compared with two in Stage 0. Scoped updates avoid those full passes during hints and answer submissions.
+
+Evidence is in the local `.local/stage1-ready-results.jsonl`, `.local/stage1-throttled.jsonl`, `.local/stage1-trace-detail.txt`, and `.local/stage1-server-results.jsonl` files. Failed browser attempts before the localhost listener was ready were excluded from the comparison.
+
+### Verification
+
+- Webpack standalone production build and TypeScript checks passed. The focused math, content and grading suite passed 38 tests.
+- All six browser profile submissions returned HTTP 200 across the three lesson paths at 1280 and 375 px. The browser replay verified exact-answer grading and restored guest drafts on all three routes, first selection of a deferred Moments question, and 404 responses for unknown question IDs and mismatched versions.
+- A synthetic student recorded a correct Circular Motion attempt and retrieved it from account progress after reload. A synthetic teacher's topic assignment page requested classes once. View as student opened the worked solution on the Circular Motion checkpoint.
+- The remaining throttled startup work was dominated by layout in the separate timeline run. Warm document SQL count was unchanged. First selection of an inactive question now has the cost of its detail request.

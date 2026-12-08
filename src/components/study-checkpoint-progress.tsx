@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { ActorContext, api } from "./ui";
 import { useView } from "./view-state";
 import type { StudyCheck, StudyCheckpoint, StudyLesson } from "@/lib/study-lesson-model";
@@ -50,7 +50,7 @@ export function useStudyCheckpoints(lessonId: string, enabled: boolean, session:
     return () => { live = false; };
   }, [actor, canRecord, context, key, lessonId]);
 
-  function record(checkpoint: StudyCheckpoint) {
+  const record = useCallback((checkpoint: StudyCheckpoint) => {
     setState(previous => ({ context, data: merge(previous?.context === context ? previous.data : empty, checkpoint) }));
     if (actor) return;
     try {
@@ -58,7 +58,7 @@ export function useStudyCheckpoints(lessonId: string, enabled: boolean, session:
       setIssue(previous => previous === context ? undefined : previous);
     }
     catch { setIssue(context); }
-  }
+  }, [actor, context, key]);
   return { checks: canRecord && state?.context === context ? state.data : empty, record: canRecord ? record : undefined, issue: issue === context };
 }
 

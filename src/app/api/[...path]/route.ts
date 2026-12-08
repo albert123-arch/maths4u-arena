@@ -34,7 +34,7 @@ import { quadraticTopics } from "@/lib/square-model";
 import { contentPackage, packageTopic } from "@/lib/content-package-content";
 import { contentPackageStatus, planContentPackage, applyContentPackage, changeContentPackage } from "@/lib/content-packages";
 import { adminArchiveContext, planCourseTree, applyCourseTree, disableCourseTree, archivePresentationLessons } from '@/lib/course-tree';
-import { squarePublicLesson } from "@/lib/square-content";
+import { squarePublicLesson, squarePublicQuestion } from "@/lib/square-content";
 import { activeBankTopic, publicLearningTopic } from "@/lib/public-learning-topic";
 import { assertLessonVisible } from "@/lib/content-access";
 import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution } from "@/lib/authored-study";
@@ -77,7 +77,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
   try {
     const parts = (await context.params).path, route = parts.join("/"), method = request.method;
     guardViewRequest(request, route);
-    const topic = parts[0] === "learning" && parts[1] === "quadratics" && parts.length === 4 ? quadraticTopics.find(t => t.key === parts[2]) : parts[0]==="learning"&&parts[1]==="packages"&&parts.length===4?await activeBankTopic(packageTopic(parts[2])):undefined;
+    const topic = parts[0] === "learning" && parts[1] === "quadratics" && parts.length === 4 ? quadraticTopics.find(t => t.key === parts[2]) : parts[0]==="learning"&&parts[1]==="packages"&&parts.length===4&&parts[3]!=="question"?await activeBankTopic(packageTopic(parts[2])):undefined;
     const action = topic ? parts[3] : "";
     const url = new URL(request.url), lang = url.searchParams.get("lang") === "ru" ? "ru" : "en";
     let input: unknown = {};
@@ -151,6 +151,16 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
         return json({ ...result, checkpoint });
       }
       return json(result);
+    }
+    if (parts[0] === "learning" && parts[1] === "packages" && parts.length === 4 && parts[3] === "question" && method === "GET") {
+      const published = await publicLearningTopic(parts[2]);
+      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
+      ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
+      await assertLessonVisible(null, published.lessonId);
+      const visible = await visibleSquareMappings(null, published, uid);
+      const question = visible.has(uid) && squarePublicQuestion(published, uid);
+      ensure(question, 404, "NOT_FOUND");
+      return json(question, 200, { "Cache-Control": "private, no-store" });
     }
     if ((route === "learning/square/check" || action === "check") && method === "POST") {
       const user = await actorForToken(tokenFrom(request));
@@ -244,7 +254,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
         admin(actor);ensure(!requestView()?.lens,403,"FORBIDDEN");
         const t=await activeBankTopic(packageTopic(parts[4]));ensure(t?.packageKey===key,404,"NOT_FOUND");
         const p=contentPackage(key,t.version);
-        const visible=await visibleSquareMappings(actor,t),lesson=squarePublicLesson(t);lesson.questions=lesson.questions.filter(q=>visible.has(q.uid));
+        const visible=await visibleSquareMappings(actor,t),lesson=squarePublicLesson(t, visible);
         ensure(lesson.questions.length,404,"NOT_FOUND");
         const status=(await contentPackageStatus(actor)).find(p=>p.key===key)!;
         lesson.draft=status.state!=="PUBLISHED";
