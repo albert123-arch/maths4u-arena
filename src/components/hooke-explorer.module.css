@@ -1,0 +1,20 @@
+.lab { padding: 1rem; border: 1px solid var(--c-border); border-radius: .75rem; }
+.lab svg[role="img"] { display:block; width:100%; height:auto; background:#fff; border-radius:.5rem; }
+.lab figure { margin:1rem 0; }
+.controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; }
+.controls label { display:flex; flex-direction:column; gap:.4rem; }
+.controls input,.controls select { width:100%; min-width:0; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.75rem; }
+.metrics div { padding:.5rem; border:1px solid var(--c-border); border-radius:.3rem; }
+.metrics dd { margin:.3rem 0 0; font-weight:600; }
+.warning { border-left:3px solid #a36416; padding-left:.75rem; }
+@media print { .controls,.lab button { display:none; } .lab { break-inside:avoid; } }
+
+.formula { min-width:0; overflow-x:auto; padding:.25rem; }
+.formula > div { overflow-x:auto; }
+
+.formula :global(.katex-display) { margin:.45rem 0; text-align:left; }
+.diagramControls { display:flex; gap:.75rem; align-items:center; }
+.diagramViewport { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+.diagramViewport:focus-visible { outline:2px solid var(--c-primary); outline-offset:2px; }
+@media print { .diagramControls { display:none; } .diagramViewport svg { width:100% !important; } }

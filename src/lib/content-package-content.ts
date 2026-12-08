@@ -1,3 +1,4 @@
+import {hookePresentation} from './hooke-math-display';
 import {mechanicsOwnerPresentation} from './mechanics-owner-presentation';
 // Server-only registry: never import package JSON from a client component.
 import roots from "../../content/original/9231-fp1/roots-v1.json";
@@ -28,6 +29,7 @@ import fp2Matrices2 from "../../content/original/9231-fp2/matrices2-v1.0.1.json"
 import mechanicsVariable from "../../content/original/9231-mechanics/variable-v1.json";
 import mechanicsMomentum from "../../content/original/9231-mechanics/momentum-v1.json";
 import mechanicsHooke from "../../content/original/9231-mechanics/hooke-v1.json";
+import mechanicsHookeLearningV2 from "../../content/original/9231-mechanics/hooke-learning-v2.json";
 import mechanicsCircularApplications from "../../content/original/9231-mechanics/circular-applications-revision-v1.json";
 import mechanicsCircularLearningV1 from "../../content/original/9231-mechanics/circular-learning-v1.json";
 import mechanicsCircular from "../../content/original/9231-mechanics/circular-v1.json";
@@ -224,6 +226,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),
+  reviseLearningChapter(mechanicsHooke, mechanicsHookeLearningV2),
   reviseLearningChapter(fp2Hyperbolic, fp2HyperbolicLearningV2),
   reviseLearningChapter(fp2Matrices2, fp2Matrices2LearningV2),
   reviseLearningChapter(fp2Integration, fp2IntegrationLearningV1),
@@ -353,12 +356,16 @@ export function packageQuestions(key:string, version?: string) {
   const questions=p.questions.filter(q=>q.lesson===l.key);
   // Keep canonical versions/assignments intact; new learners start with the
   // methods taught in the new mechanics sequence, before the retained hybrids.
-  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular"].includes(p.key)?bankRevision(p.key,p.version):undefined;
+  const mechanicsRevision=["9231-mechanics-projectiles","9231-mechanics-equilibrium","9231-mechanics-circular","9231-mechanics-hooke"].includes(p.key)?bankRevision(p.key,p.version):undefined;
   if(mechanicsRevision){const earlier=new Set((packageAncestors(p).at(-1)??mechanicsRevision.previous).questions.map(q=>q.id));questions.sort((a,b)=>Number(earlier.has(a.id))-Number(earlier.has(b.id)));}
   return questions.map(original=>{
-    const q=mechanicsOwnerPresentation(original);
+    const shown=mechanicsOwnerPresentation(original);const q=p.key==='9231-mechanics-hooke'?hookePresentation(shown):shown;
+    // The canonical bank and old progress remain immutable. In this teaching
+    // edition, impact applications are visible optional variants, never core gates.
+    const optionalImpact=p.key==='9231-mechanics-hooke'&&p.version==='2.0.0'&&/impact|collision|coalesc/i.test(q.title)&&!/without an impact/i.test(q.title);
+
     const precisionPolicy = practicePrecisionPolicy(p.key, q.collection);
-    return {id:q.id,family_uid:q.family_uid,title:q.title,collection:q.collection,prompt_html:q.prompt_html,
+    return {id:q.id,family_uid:q.family_uid,title:q.title,collection:optionalImpact&&q.fields.length?"variant":q.collection,prompt_html:optionalImpact?"<p><strong>Optional section 3.6 application; excluded from section 3.4 mastery.</strong></p>"+q.prompt_html:q.prompt_html,
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
       answer_html:q.answer_html,solution_html:q.solution_html,hint_html:q.hint_html,marks:q.marks,difficulty:q.difficulty,fields:q.fields,parts:q.parts,
       ...(precisionPolicy && { precisionPolicy }),

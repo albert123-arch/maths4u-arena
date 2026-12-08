@@ -11,17 +11,22 @@ function normal(raw:string){
  return s.replace(/√\(([^()]*)\)/g,"sqrt($1)").replace(/√(\d+)/g,"sqrt($1)").replace(/\*\*/g,"^");
 }
 function resultOnly(raw:string){return normal(raw).replace(/^\s*[A-Za-z][A-Za-z0-9_]{0,15}(?:\([a-z]\))?(?:\^[23])?\s*=\s*/,"").trim();}
-const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/radians?|rad/g,"radian").replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/m2s-2/g,"m2/s2").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2").replace(/radians-1/g,"radian/s").replace(/radians-2/g,"radian/s2");
+const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").replace(/radians?|rad/g,"radian").replace(/\s|[{}\\^*·]/g,"").replace(/degrees?|deg|°/g,"degree").replace(/nm-1/g,"n/m").replace(/m2s-2/g,"m2/s2").replace(/ms-1/g,"m/s").replace(/ms-2/g,"m/s2").replace(/radians-1/g,"radian/s").replace(/radians-2/g,"radian/s2");
 function physical(raw:string,unit:string){
  let s=resultOnly(raw);const direction=/\s+(above|below)(?:\s+the\s+horizontal)?$/i.exec(s);
  if(direction){if(unitKey(unit)!=="degree")return undefined;s=s.slice(0,direction.index).trim();if(s.startsWith("-"))return undefined;}
- const suffix=/\s*(degrees?|deg|°|rad(?:ian)?s?(?:\s*(?:\/\s*s(?:\^?2)?|s\^?-[12]))?|N\s*\/\s*kg|Hz|m\^?2\s*\/\s*s\^?2|m\^?2\s*s\^?-2|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
+ const suffix=/\s*(degrees?|deg|°|rad(?:ian)?s?(?:\s*(?:\/\s*s(?:\^?2)?|s\^?-[12]))?|N\s*\/\s*kg|N\s*\/\s*m|N\s*m\^?-1|Hz|m\^?2\s*\/\s*s\^?2|m\^?2\s*s\^?-2|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
  if(suffix){if(unitKey(suffix[1])!==unitKey(unit))return undefined;s=s.slice(0,suffix.index).trim();}
  if(direction?.[1].toLowerCase()==="below")s="-("+s+")";
  return s;
 }
 function numeric(raw:string){
- const s=normal(raw).replace(/\s+/g,"");if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(s)){const v=Number(s);if(!Number.isFinite(v))return invalid();return v;}
+ let s=normal(raw).replace(/\s+/g,"");
+ // Bounded inverse trigonometry for numerical degree answers; never evaluate code.
+ for(let pass=0;pass<8 && /\b(?:asin|acos|atan)\(/.test(s);pass++){
+  const before=s;s=s.replace(/\b(asin|acos|atan)\(([^()]{1,100})\)/g,(_all,fn:string,arg:string)=>{const v=numeric(arg),n=fn==='asin'?Math.asin(v):fn==='acos'?Math.acos(v):Math.atan(v);if(!Number.isFinite(n))return invalid();return '('+n.toFixed(15)+')';});if(s===before)return invalid();
+ }
+ if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(s)){const v=Number(s);if(!Number.isFinite(v))return invalid();return v;}
  try{return polynomialKey(s).reduce((sum,[power,terms])=>sum+Math.PI**Math.floor(power/49)*terms.reduce((n,[d,a,b])=>n+Number(a)/Number(b)*Math.sqrt(d),0),0);}
  catch{return approximateConstantValue(s);}
 }
@@ -66,7 +71,7 @@ function items(raw:string){
 export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  if(raw.length>400)return invalid();
  if(spec.kind==='classification'){const clean=(s:string)=>s.trim().toLowerCase().replace(/[−–-]/g,' ').replace(/[.!?]+$/,'').replace(/\s+/g,' ');return spec.accepted.some(a=>clean(a)===clean(raw));}
- if(spec.kind==='formula'){const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
+ if(spec.kind==='formula'){try{if(samePhysicalFormula(resultOnly(raw),spec.expected,spec.variables,spec.positive))return true;}catch{}const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
  if(spec.kind==="scalar"||spec.kind==="symbolic"){
   const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
   if(spec.kind==="symbolic")return sameMechanicsExpression(s,spec.expected,spec.variables);

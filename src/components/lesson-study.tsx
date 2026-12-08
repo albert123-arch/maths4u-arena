@@ -20,6 +20,7 @@ const CircularExplorer = dynamic(()=>import("./circular-explorer"));
 const EquilibriumExplorer = dynamic(()=>import("./equilibrium-explorer"));
 const ProjectilesExplorer = dynamic(()=>import("./projectiles-explorer"));
 const PgfExplorer = dynamic(()=>import("./pgf-explorer"));
+const HookeExplorer = dynamic(()=>import("./hooke-explorer"));
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
@@ -170,6 +171,8 @@ export function StudyExampleList({ study, examples }: { study: StudyLesson; exam
 const labels = { key: "Key idea", mistake: "Common mistake", tip: "Exam tip" };
 function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
+    case "hooke":
+      return <HookeExplorer exploration={block.exploration}/>;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
     case "mechanics":

@@ -18,6 +18,7 @@ export type StudyCheck = {
 };
 
 export type StudyBlock =
+  | {kind:"hooke";id:string;exploration:string}
   | {kind:"mechanics";id:string;chapter:"circular";exploration:import("@/components/circular-explorer").CircularExploration}
   | {kind:"mechanics";id:string;chapter:"equilibrium";exploration:import("@/components/equilibrium-explorer").EquilibriumExploration}
   | {kind:"mechanics";id:string;chapter:"projectiles";exploration:import("@/components/projectiles-explorer").ProjectileExploration}

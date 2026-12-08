@@ -1,0 +1,56 @@
+# Maths4U Arena | Hooke’s Law
+
+Cambridge International Further Mathematics 9231 · Paper 3 · Section 3.4 · exams 2026–2027
+
+This is an implementation-neutral content package, **not** a production database export. English student notes, authored exercises, solutions, diagrams and marking guidance are original. The attached coursebook Chapter 16 (printed pp. 380–396) guided the sequence and coverage. Do not redistribute the source textbook. No live deployment has been performed.
+
+## Package contents
+
+- `THEORY.md` — complete student theory, with LaTeX and nine original figures. `lessons/` contains individual lesson files and a manifest. `Hookes_Law_9231_Theory.pdf` is the review copy.
+- `practice/questions.json` — 212 new items: 72 MCQ, 96 Short Answer, 44 multipart written exam-style questions; 36 model families, including eight proof/explanation subparts. See `practice/manifest.json` for exact per-lesson counts. The authored items include parameterised variants; the package does not claim 212 distinct mathematical models. `bank_review.md` is the human-readable review version; `build_bank.py` regenerates it and the JSON.
+- `practice/diagnostic.md` — 15 prerequisite questions with answers and recommended remediation.
+- `assets/` — nine original theory figures (SVG and PNG), 44 written-item schematic SVGs, figure generator, and self-contained nine-mode `interactive-preview.html`. Figures not labelled as numerical graphs are schematic and are not for measurement. Some question schematics show a generic configuration to avoid disclosing the solution.
+- `qa/` — local verification scripts, results, integration acceptance checklist and proposed production answer-checker fixtures. These are not evidence that the native site's checker or database has been tested.
+
+## Sources and scope
+
+1. [Official Cambridge 9231 syllabus for 2026–2027, v5, p. 25](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf#page=25), §3.4: model elastic force, modulus, stored energy; equilibrium and motion with one or more springs or strings, on horizontal/vertical/inclined paths, including an elastic conical pendulum. The EPE formula proof is optional.
+2. [MF19, p. 37](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf#page=37) supplies $T=\lambda x/l$ and $E=\lambda x^2/(2l)$. Use $g=10\mathrm{\ m\,s^{-2}}$ unless otherwise stated. Do not confuse modulus (N) and stiffness (N/m). Keep §3.5 differential equations and §3.6 impacts separate. Circular Motion §3.3 is prerequisite knowledge for Lesson 8, **not a reason to exclude the elastic conical pendulum from §3.4 mastery**.
+3. User-supplied `16 Hooke's law.pdf`, pp. 380–396. Chapter §16.1: strings, springs and multiple elements; §16.2: EPE and work; §16.3: moving systems, friction and elastic circular motion. Textbook examples 16.2, 16.11 and 16.13 contain wording or modelling ambiguities: avoid assuming compression when a spring is stretched, specify any initial zero-friction assumption on a rough plane, and identify which connected mass actually rotates. The original notes here correct these by constructing explicit, consistent models.
+4. Earlier public-page audit in the conversation identified the following existing routes: `fm_hooke_models`, `fm_hooke_energy`, `fm_hooke_systems`, `fm_hooke_stages`, and counts 8 MCQ / 24 Short / 31 Exam. [Arena chapter](https://arena.maths4u.sbs/courses/maths4u-9231-mechanics/chapters/hookes-law) was not accessible on repeat verification during package creation. Treat those counts and routes as **previous audit data**, not current repository truth. Inspect the live application before importing.
+5. Modern Paper 3 skill patterns from the previous audit motivate the original task families: multiple-string geometry, inverse modulus, dynamic friction, turning points, elastic circular motion and multistage motion. No past-paper question wording or official mark scheme is copied. Use the school's licensed recent papers and the [official Cambridge past-paper page](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-mathematics-further-9231/past-papers/) to cross-check final coverage in the native repository.
+
+## Work stage by stage (complete one stage before moving on)
+
+0. **Inventory and preserve.** Locate native chapter/topic/question IDs and all existing teaching blocks. Snapshot affected data; identify every route, progress mapping and existing question variant. Review the actual answer checker, existing diagrams and render components. Do not overwrite by title or guessed IDs. Preserve old URLs and progress. Make changes only to this chapter and narrowly scoped supporting code; review any shared renderer/checker changes for regressions. Do not deploy until accepted.
+1. **Elastic models.** Lesson 1: natural length, deformation, modulus and stiffness, force–extension graph, compression and slackness. Add the 15-question readiness check, optional prerequisite links, model explorer. Distinguish force sign from magnitude; when a uniform string is cut, keep modulus and recalculate stiffness.
+2. **Equilibrium and loads.** Lesson 2: vertical, inclined and compressed configurations; unknown natural length and modulus; sudden versus gradual change of load. Provide labelled forces and directions.
+3. **Multiple elements and geometry (P0).** Lesson 3: opposing strings/springs, series/parallel conditions, continuous string over smooth guide vs a material midpoint, symmetric and asymmetric configurations, distinct natural lengths and actual lengths. Add midpoint and opposing-string explorers. Verify both tensions and feasibility of branch; if slack, re-solve force balance. Include old problems that assess multiple elements; move them to a matching skill.
+4. **Elastic energy.** Lesson 4: EPE change and work, signed compression, multiple-element energy accounting, quasistatic stretching. Optional derivation only; the MF19 EPE formula is supplied.
+5. **Speed and turning points (P0).** Lesson 5: derive $v^2$ as a function of coordinate, distinguish first taut, equilibrium and turning, use Newton for instantaneous acceleration, energy for speed. Require $v^2\ge0$, physical root and actual reachable maximum. Do not use constant acceleration over a variable elastic force. Add energy/turning graph.
+6. **Friction (P0).** Lesson 6: static versus sliding friction, horizontal/rough inclines, stopping before natural length, equality at natural length, slack passage, reversal and coefficient thresholds. If the student must find the first event, check initial motion and force directions. The lab covers first uphill motion and explicitly flags downhill starts and anchor encounters instead of inventing a subsequent trajectory.
+7. **Slack and multistage.** Lesson 7: free fall, upward slackening, passing an unobstructed fixed point, active-set changes for two strings. Use length $|y|$ when needed, no negative EPE. Preserve position/velocity continuity at non-impulsive transitions. Distinguish an elastic boundary from an inelastic impulse.
+8. **Elastic circular motion (P0).** Lesson 8: conical pendulum, actual length and orbit radius, smooth disc inverse radius, disc edge, rough disc and both signs of friction, continuous string through a smooth ring. Core §3.4; link to §3.3 as prerequisite, not extension. Require physical radius, extension, nonzero orbit when stated, positive denominator and friction feasibility.
+9. **Advanced exam modelling.** Lesson 9: inverse parameters, Show that, multipart tasks, pulley motion onset with a stationary block, combine geometry and energy. Impact-and-compression items are tagged §3.6 extension; do not include them in the §3.4-only gate. Do not require SHM or differential equation solutions for this chapter.
+10. **Practice and visuals.** Import the new JSON via an adapter; use original diagrams and accessible native controls. Keep solutions collapsed before attempting. Ensure every skill in the existing bank has a corresponding explanation and at least one worked example. Use the previous target counts only as planning guidance: 80 MC, 120 Short, 75 Written = 275 if every earlier item survives and no duplicates remain. Deduplicate by mathematical model and parameter equivalence as well as wording; do not generate extra copies solely to reach a quota. Label low-mark introductory multipart questions as foundation/core where appropriate instead of implying they are official exam papers.
+11. **QA and integration.** Run local tests and native application tests. Review the exact rendering of every changed lesson and exam answer field on desktop and mobile. Confirm syllabus coverage, exercise IDs, student progress, links, counts, and answer equivalence. Use `qa/ACCEPTANCE.md`. Do not deploy before approval.
+
+## Native integration contract
+
+New content IDs begin `hl9231-`; they are proposed stable content identifiers, not assumed native primary keys. Map them to actual schema. `mode` is `MC`, `SHORT` or `WRITTEN`. Items include `lesson`, `topic_id`, `skill`, `prompt_md`, `source`, `syllabus`, `cross_topic` and `g_m_s2`. When the prompt asks for symbolic g, that overrides the default numerical gravity. Written items include `parts`, `marks`, `mark_scheme`, `diagram`, `diagram_model` and `diagram_params`. Individual marking rubrics are authored M/A/B/DM guidance, not official Cambridge rubrics. MC options are zero-indexed. The exact answer expression and numerical value are distinct from display and rounded answer; apply the requested precision. Use no executable eval of student inputs. Preserve signs, units, equivalent fractions/radicals, positive-variable assumptions, degree angles, endpoint inclusion and physical classification. A proof/explanation requires a human or separately validated rubric-based assessment. Final-answer matching alone cannot award method marks.
+
+For the native interface use the existing KaTeX/MathJax renderer for the notes and JSON. `interactive-preview.html` is a standalone prototype with Unicode mathematical notation, no external dependencies. Port verified compute logic and accessible controls into the existing component system; do not inject raw HTML/scripts unsafely. Include meaningful labels and alternatives for figures. Check that diagram markers and labels represent the same parameters used in solutions. The preview models ideal mechanics only; its first-event bounds and limitations are displayed in the UI.
+
+## Reproduction
+
+From package root (Python 3, sympy, CairoSVG; Pandoc, XeLaTeX; Playwright and Chromium):
+
+```sh
+python practice/build_bank.py
+python assets/build_figures.py
+python qa/check_package.py
+python qa/test_preview.py
+pandoc THEORY.md -o Hookes_Law_9231_Theory.pdf --pdf-engine=xelatex --resource-path=. -V papersize:a4 -V mainfont='DejaVu Sans' -V mathfont='DejaVu Math TeX Gyre' -V geometry:margin=18mm -V fontsize=10pt -V colorlinks=true
+```
+
+The browser test targets system Chromium (`/usr/bin/chromium`); adapt its executable path on other systems. Local tests are reproducible; production integration tests are not run here. See `qa/local-check-results.txt` and `qa/browser-results.txt` for actual counts.

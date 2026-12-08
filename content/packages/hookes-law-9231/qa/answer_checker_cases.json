@@ -1,0 +1,20 @@
+{
+  "schema": "suggested-native-regression-fixtures-1",
+  "note": "Proposed fixtures, not production test results. Use safe symbolic equivalence and prompt-specific rounding. Native answer-checker input syntax must be adapted. For exact-required tasks, reject rounded approximations.",
+  "cases": [
+    {"skill":"equivalent_modulus","expected":"5*m*g/12","accept":["5*g*m/12","(5/12)*m*g"],"reject":["12*m*g/5"],"domain":"m,g>0"},
+    {"skill":"exact_speed","expected":"sqrt(35)","accept":["sqrt(35)","5.92","sqrt(5)*sqrt(7)"],"reject":["35","5.9","-sqrt(35)"],"precision":"3sf"},
+    {"skill":"extension","expected":"(1+sqrt(7))/2","accept":["1/2+sqrt(7)/2","1.82"],"reject":["(1-sqrt(7))/2","3.32"],"precision":"3sf"},
+    {"skill":"signed_acceleration","expected":"-10","accept":["-10","-10.0"],"reject":["10"],"positive_direction":"downwards"},
+    {"skill":"slack_epe","expected":"0","accept":["0","0.0"],"reject":["-1","1"]},
+    {"skill":"compressed_spring_energy","expected":"4/5","accept":["0.8","4/5"],"reject":["-0.8","0"]},
+    {"skill":"work_difference","expected":"16.5","accept":["33/2","16.5"],"reject":["7.5"]},
+    {"skill":"angle","expected":"atan(3/4)*180/pi","accept":["36.9","36.9°"],"reject":["53.1","0.644"],"precision":"1dp_degrees"},
+    {"skill":"disc_range","expected":{"lower":"sqrt(7/3)","upper":"sqrt(23/3)","include_lower":true,"include_upper":true},"accept":["sqrt(7/3)<=omega<=sqrt(23/3)","1.53<=omega<=2.77"],"reject":["sqrt(7/3)<omega<sqrt(23/3)","7/3<=omega<=23/3","sqrt(23/3)<=omega<=sqrt(7/3)"]},
+    {"skill":"friction_threshold","expected":{"lower":"1/2","include_lower":true,"upper":null},"accept":["mu>=1/2","mu>=0.5"],"reject":["mu>1/2","mu<=1/2"]},
+    {"skill":"force_state","expected":"slack","accept":["Slack","SLACK","slack"],"reject":["compressed string","taut"]},
+    {"skill":"taut_boundary","expected":"natural length","accept":["natural length","zero extension"],"reject":["maximum speed","maximum extension"]},
+    {"skill":"symbolic_speed","expected":"sqrt(a*g)","accept":["sqrt(a)*sqrt(g)","sqrt(g*a)"],"reject":["a*g","-sqrt(a*g)"],"domain":"a,g>0"},
+    {"skill":"proof","expected":"manual rubric","accept":["valid derivation with energy and physical domain"],"reject":["bare printed result"],"manual_grading":true}
+  ]
+}

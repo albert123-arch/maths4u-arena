@@ -170,6 +170,7 @@ export function renderContent(raw: string, anonymousImages = false) {
       !/^\/assets\/study\/0862\/stage-[789]\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp1-rational-v2\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1|differentiation-v1)\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
+      !/^\/assets\/study\/9231\/mechanics\/hooke-9231\/(?:questions\/hl9231-written-\d{3}|0[1-9]-[a-z]+)\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231-mechanics\/(?:projectiles|equilibrium|circular)-v1\/(?:questions\/)?[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fs-(?:crv|inference|chi2|nonparam|pgf)-v1\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/(?:fp1-matrices1-v1|fp1-polar-v1|fp1-vectors-v1|fp1-induction-v2)\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&

@@ -4,7 +4,7 @@ import {contentPackage,packageTopic} from "../src/lib/content-package-content";
 import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows,questionsForTopic} from "../src/lib/square-content";
 import {packageTask} from "../src/lib/content-packages";
 import {squareSnapshot,nextSquareReview} from "../src/lib/square-model";
-const p=contentPackage("9231-mechanics-hooke");
+const p=contentPackage("9231-mechanics-hooke","1.0.1");
 test("Further Mechanics Hooke law: 31 tasks, 72 parts, 230 marks and all 21 diagrams",()=>{
  const written=p.questions.filter(q=>q.collection==="exam");assert.equal(written.length,31);assert.equal(written.reduce((n,q)=>n+q.parts.length,0),72);assert.equal(written.reduce((n,q)=>n+q.marks,0),230);
  assert.equal(written.filter(q=>q.provenance).length,31);assert.deepEqual(p.source.held,[]);assert.equal(p.lessons.length,4);
@@ -25,11 +25,11 @@ test("Hooke law: complete calibration, signs, load changes, taut intervals and c
 });
 test("Hooke law: every complete key, omitted/wrong fields, protected provenance, KaTeX, marking and review",()=>{
  for(const l of p.lessons){
-  const dto=squarePublicLesson(packageTopic(l.id)!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
+  const dto=squarePublicLesson(packageTopic(l.id,"1.0.1")!);assert.equal(dto.examples.length,7);assert(dto.study);assert.equal(dto.questions.filter(q=>q.collection!=="exam").length,8);assert(dto.questions.filter(q=>q.collection==="exam").length>=6);
   for(const hidden of ['"expected"','"source_uid"','"ownerProvenance"','"verification"','source_archive'])assert(!JSON.stringify(dto).includes(hidden));
   for(const text of [l.objective,l.before,l.ideas,l.method,...l.examples.flatMap(e=>[e.question,e.solution]),dto.notes,...dto.examples.flatMap(e=>[e.question,e.solution])]){assert(!text.includes("katex-error"),l.id);assert(!/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(text),"Control character in "+l.id);}
   for(const e of dto.examples)assert((e.question+e.solution).includes('class="katex"'),e.title);
-  for(const q of questionsForTopic(l.id)){
+  for(const q of questionsForTopic(l.id,"1.0.1")){
    assert.equal(squareMarkingRows(q).reduce((sum,c)=>sum+c.marks,0),q.marks);
    for(const value of [q.prompt_html,squareHelp(q,"hint"),squareHelp(q,"solution"),...squareMarkingRows(q).map(c=>c.html)])assert(!value.includes("katex-error"),q.id);
    if(q.fields.length)assert(!/moment point|first moments|mass-weighted|angular speed to radians/i.test(q.hint_html),q.id);
