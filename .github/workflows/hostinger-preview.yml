@@ -45,6 +45,8 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npm run typecheck
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
       - name: Check restricted archive access, assets and content import
         run: npx tsx --test tests/exam-archive-backend.test.ts tests/exam-archive-internal-import.test.ts tests/exam-archive-support.test.ts tests/exam-archive-mark-schemes.test.mts tests/exam-archive-native-ms.test.mts tests/exam-archive-ms-layout.test.ts
       - name: Check student dashboard model
@@ -130,6 +132,8 @@ jobs:
       - name: Build without database configuration
         # No production secrets or database variables are available to this step.
         run: npm run build
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
       - name: Test standalone startup, migrations and repeat deployment
         run: node --test tests/hostinger-package.test.mjs
         env:
