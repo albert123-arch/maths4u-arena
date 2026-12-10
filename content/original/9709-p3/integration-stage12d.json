@@ -1,0 +1,1743 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "retiredQuestions": [],
+  "practicePool": true,
+  "questions": [
+    {
+      "id": "m4u_p3_int_v1_017",
+      "family_uid": "m4u_p3_int_v1_017",
+      "lesson": "standard",
+      "title": "Recover the factor from reverse differentiation",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(e^{-4x+1}/4+C\\)",
+            "B": "\\(-4e^{-4x+1}+C\\)",
+            "C": "\\(e^{-4x+1}+C\\)",
+            "D": "\\(-e^{-4x+1}/4+C\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which is an antiderivative of \\(e^{-4x+1}\\)?</p>",
+      "answer_html": "<p>\\(-e^{-4x+1}/4+C\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Differentiate the candidate: the factor -4 cancels -1/4.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_017. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_018",
+      "family_uid": "m4u_p3_int_v1_018",
+      "lesson": "standard",
+      "title": "Explain the constant of integration",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "Every integral has value zero at x = 0.",
+            "B": "Every constant has derivative zero.",
+            "C": "The derivative depends on C.",
+            "D": "Only definite integrals need constants."
+          }
+        }
+      ],
+      "prompt_html": "<p>Why is +C needed in an indefinite integral?</p>",
+      "answer_html": "<p>Every constant has derivative zero.</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Vertical translations of a primitive have the same derivative.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_018. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_058",
+      "family_uid": "m4u_p3_int_v1_058",
+      "lesson": "standard",
+      "title": "Evaluate an exponential integral to three significant figures",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Value to 3 significant figures",
+          "type": "approximate",
+          "expected": "5.871415224450229",
+          "absolute_tolerance": 1e-12,
+          "significant_figures": 3
+        }
+      ],
+      "prompt_html": "<p>Evaluate \\(\\int_{0}^{1} 4 e^{2 - 5 x}\\,dx\\). Give your answer correct to 3 significant figures.</p>",
+      "answer_html": "<p>5.87</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>The inner derivative is -5. An antiderivative is \\(- \\frac{4 e^{2 - 5 x}}{5}\\). The interval is contained in the real line. Evaluate \\(F(1)-F(0)=- \\frac{4}{5 e^{3}}-\\left(- \\frac{4 e^{2}}{5}\\right)\\) to obtain \\(- \\frac{4 - 4 e^{5}}{5 e^{3}}\\). The value to 3 significant figures is 5.87.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct value to 3 significant figures.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_058. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_121",
+      "family_uid": "m4u_p3_int_v1_121",
+      "lesson": "standard",
+      "title": "Expand before integrating",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(\\left(2 e^{x} + 1\\right)^{2}\\) as a sum of standard integrable terms.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\ln{\\left(2 \\right)}} \\left(2 e^{x} + 1\\right)^{2}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(4 e^{2 x} + 4 e^{x} + 1\\)</p></li><li><p>\\(\\ln{\\left(2 \\right)} + 10\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand to 4e^(2x)+4e^x+1. The resulting expression is \\(4 e^{2 x} + 4 e^{x} + 1\\).</p></li><li><p>Expand to 4e^(2x)+4e^x+1. An antiderivative is \\(x + 2 e^{2 x} + 4 e^{x}\\). The interval is contained in the real line. Evaluate \\(F(\\ln{\\left(2 \\right)})-F(0)=\\ln{\\left(2 \\right)} + 16-\\left(6\\right)\\) to obtain \\(\\ln{\\left(2 \\right)} + 10\\).</p></li></ol>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Carry out a valid algebraic/trigonometric transformation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete equivalent expression.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\ln{\\left(2 \\right)} + 10\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_121. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_122",
+      "family_uid": "m4u_p3_int_v1_122",
+      "lesson": "standard",
+      "title": "Integrate a reciprocal quadratic",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int \\frac{4}{x^{2} + 25}\\,dx\\). Work on the real line.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{5} \\frac{4}{x^{2} + 25}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{4 \\tan^{-1}{\\left(\\frac{x}{5} \\right)}}{5}+C\\)</p></li><li><p>\\(\\frac{\\pi}{5}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use a=5 in the standard arctan form. Thus \\(\\int \\frac{4}{x^{2} + 25}\\,dx=\\frac{4 \\tan^{-1}{\\left(\\frac{x}{5} \\right)}}{5}+C\\). Differentiate this result to check it.</p></li><li><p>Use a=5 in the standard arctan form. An antiderivative is \\(\\frac{4 \\tan^{-1}{\\left(\\frac{x}{5} \\right)}}{5}\\). The interval is contained in the real line. Evaluate \\(F(5)-F(0)=\\frac{\\pi}{5}-\\left(0\\right)\\) to obtain \\(\\frac{\\pi}{5}\\).</p></li></ol>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply a suitable rule or transformation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct primitive, including arbitrary constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{\\pi}{5}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_122. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_123",
+      "family_uid": "m4u_p3_int_v1_123",
+      "lesson": "standard",
+      "title": "Integrate on a negative denominator branch",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int \\frac{10}{3 - 2 x}\\,dx\\). Work on x&gt;3/2.</p></li><li><p>Hence evaluate exactly \\(\\int_{2}^{4} \\frac{10}{3 - 2 x}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- 5 \\ln{\\left(2 x - 3 \\right)}+C\\)</p></li><li><p>\\(- \\ln{\\left(3125 \\right)}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use the negative branch of 3-2x; the inner coefficient is -2. Thus \\(\\int \\frac{10}{3 - 2 x}\\,dx=- 5 \\ln{\\left(2 x - 3 \\right)}+C\\). Differentiate this result to check it.</p></li><li><p>Use the negative branch of 3-2x; the inner coefficient is -2. An antiderivative is \\(- 5 \\ln{\\left(2 x - 3 \\right)}\\). The interval is contained in x&gt;3/2. Evaluate \\(F(4)-F(2)=- \\ln{\\left(3125 \\right)}-\\left(0\\right)\\) to obtain \\(- \\ln{\\left(3125 \\right)}\\).</p></li></ol>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply a suitable rule or transformation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct primitive, including arbitrary constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- \\ln{\\left(3125 \\right)}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_123. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_125",
+      "family_uid": "m4u_p3_int_v1_125",
+      "lesson": "standard",
+      "title": "Use a curve point to find the integration constant",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find the general equation of a curve for which \\(\\frac{dy}{dx}=6 \\cos{\\left(3 x \\right)} + 4 e^{- 2 x}\\) on the real line.</p></li><li><p>The curve passes through \\((0,5)\\). Find its particular equation.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(2 \\sin{\\left(3 x \\right)} - 2 e^{- 2 x}+C\\)</p></li><li><p>\\(2 \\sin{\\left(3 x \\right)} + 7 - 2 e^{- 2 x}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Use the given coordinate to determine the constant.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Integrate each term, dividing by the inner coefficient. Thus \\(\\int 6 \\cos{\\left(3 x \\right)} + 4 e^{- 2 x}\\,dx=2 \\sin{\\left(3 x \\right)} - 2 e^{- 2 x}+C\\). Differentiate this result to check it.</p></li><li><p>Substitute the point into \\(y=2 \\sin{\\left(3 x \\right)} - 2 e^{- 2 x}+C\\) to give \\(C=7\\). Hence \\(y=2 \\sin{\\left(3 x \\right)} + 7 - 2 e^{- 2 x}\\).</p></li></ol>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply a suitable rule or transformation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct primitive, including arbitrary constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute the given point into a general primitive.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct constant \\(7\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct particular function.</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_125. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_025",
+      "family_uid": "m4u_p3_int_v1_025",
+      "lesson": "trig_log",
+      "title": "Choose the sine-squared identity",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\frac12(1-\\cos6x)\\)",
+            "B": "\\(\\frac12(1+\\cos6x)\\)",
+            "C": "\\(\\sin(6x)\\)",
+            "D": "\\(\\frac12(1-\\cos3x)\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which first step makes \\(\\sin^2(3x)\\) directly integrable?</p>",
+      "answer_html": "<p>\\(\\frac12(1-\\cos6x)\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Use the double-angle identity with argument 3x.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_025. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_026",
+      "family_uid": "m4u_p3_int_v1_026",
+      "lesson": "trig_log",
+      "title": "Rewrite a squared tangent",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\tan^2x=\\sec^2x-1\\)",
+            "B": "\\(\\tan^2x=1+\\sec^2x\\)",
+            "C": "\\(\\tan^2x=1-\\sec^2x\\)",
+            "D": "\\(\\tan^2x=\\sec x-1\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which identity is useful for \\(\\int\\tan^2x\\,dx\\)?</p>",
+      "answer_html": "<p>\\(\\tan^2x=\\sec^2x-1\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Rearrange the Pythagorean identity.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_026. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_070",
+      "family_uid": "m4u_p3_int_v1_070",
+      "lesson": "trig_log",
+      "title": "Evaluate a squared cosine exactly",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "sqrt(3)/4 + pi/6"
+        }
+      ],
+      "prompt_html": "<p>Evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{12}} 4 \\cos^{2}{\\left(2 x \\right)}\\,dx\\).</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{3}}{4} + \\frac{\\pi}{6}\\)</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>Use cos²2x=(1+cos4x)/2. An antiderivative is \\(2 x + \\frac{\\sin{\\left(4 x \\right)}}{2}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{12})-F(0)=\\frac{\\sqrt{3}}{4} + \\frac{\\pi}{6}-\\left(0\\right)\\) to obtain \\(\\frac{\\sqrt{3}}{4} + \\frac{\\pi}{6}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct exact integral.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_070. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_073",
+      "family_uid": "m4u_p3_int_v1_073",
+      "lesson": "trig_log",
+      "title": "Integrate a fourth power exactly",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "sqrt(3)/64 + pi/32 + 1/8"
+        }
+      ],
+      "prompt_html": "<p>Evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{12}} \\cos^{4}{\\left(x \\right)}\\,dx\\).</p>",
+      "answer_html": "<p>\\(\\frac{\\sqrt{3}}{64} + \\frac{\\pi}{32} + \\frac{1}{8}\\)</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>Reduce cos²x twice: 3/8+cos2x/2+cos4x/8. An antiderivative is \\(\\frac{3 x}{8} + \\frac{\\sin{\\left(2 x \\right)}}{4} + \\frac{\\sin{\\left(4 x \\right)}}{32}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{12})-F(0)=\\frac{\\sqrt{3}}{64} + \\frac{\\pi}{32} + \\frac{1}{8}-\\left(0\\right)\\) to obtain \\(\\frac{\\sqrt{3}}{64} + \\frac{\\pi}{32} + \\frac{1}{8}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct exact integral.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_073. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_127",
+      "family_uid": "m4u_p3_int_v1_127",
+      "lesson": "trig_log",
+      "title": "Expand a squared trigonometric sum",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(\\left(\\sin{\\left(x \\right)} + 2 \\cos{\\left(x \\right)}\\right)^{2}\\) as a sum of standard integrable terms.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{4}} \\left(\\sin{\\left(x \\right)} + 2 \\cos{\\left(x \\right)}\\right)^{2}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(2 \\sin{\\left(2 x \\right)} + \\frac{3 \\cos{\\left(2 x \\right)}}{2} + \\frac{5}{2}\\)</p></li><li><p>\\(\\frac{7}{4} + \\frac{5 \\pi}{8}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand and use the double-angle identities. The resulting expression is \\(2 \\sin{\\left(2 x \\right)} + \\frac{3 \\cos{\\left(2 x \\right)}}{2} + \\frac{5}{2}\\).</p></li><li><p>Expand and use the double-angle identities. An antiderivative is \\(\\frac{5 x}{2} + \\frac{3 \\sin{\\left(2 x \\right)}}{4} - \\cos{\\left(2 x \\right)}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{4})-F(0)=\\frac{3}{4} + \\frac{5 \\pi}{8}-\\left(-1\\right)\\) to obtain \\(\\frac{7}{4} + \\frac{5 \\pi}{8}\\).</p></li></ol>",
+      "marks": 6,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State or use the correct trigonometric identity.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand and reduce to standard integrable terms.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct transformed expression.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{7}{4} + \\frac{5 \\pi}{8}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_127. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_128",
+      "family_uid": "m4u_p3_int_v1_128",
+      "lesson": "trig_log",
+      "title": "Integrate a product of squared functions",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(\\sin^{2}{\\left(2 x \\right)} \\cos^{2}{\\left(2 x \\right)}\\) as a sum of standard integrable terms.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{8}} \\sin^{2}{\\left(2 x \\right)} \\cos^{2}{\\left(2 x \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{1}{8} - \\frac{\\cos{\\left(8 x \\right)}}{8}\\)</p></li><li><p>\\(\\frac{\\pi}{64}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use sin4x=2sin2x cos2x, then power reduction. The resulting expression is \\(\\frac{1}{8} - \\frac{\\cos{\\left(8 x \\right)}}{8}\\).</p></li><li><p>Use sin4x=2sin2x cos2x, then power reduction. An antiderivative is \\(\\frac{x}{8} - \\frac{\\sin{\\left(8 x \\right)}}{64}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{8})-F(0)=\\frac{\\pi}{64}-\\left(0\\right)\\) to obtain \\(\\frac{\\pi}{64}\\).</p></li></ol>",
+      "marks": 6,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State or use the correct trigonometric identity.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand and reduce to standard integrable terms.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct transformed expression.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{\\pi}{64}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_128. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_129",
+      "family_uid": "m4u_p3_int_v1_129",
+      "lesson": "trig_log",
+      "title": "Use the product-to-sum identity",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(6 \\sin{\\left(x \\right)} \\sin{\\left(5 x \\right)}\\) as a sum of standard integrable terms.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{6}} 6 \\sin{\\left(x \\right)} \\sin{\\left(5 x \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(3 \\cos{\\left(4 x \\right)} - 3 \\cos{\\left(6 x \\right)}\\)</p></li><li><p>\\(\\frac{3 \\sqrt{3}}{8}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Subtract the cosine compound-angle expansions. The resulting expression is \\(3 \\cos{\\left(4 x \\right)} - 3 \\cos{\\left(6 x \\right)}\\).</p></li><li><p>Subtract the cosine compound-angle expansions. An antiderivative is \\(\\frac{3 \\sin{\\left(4 x \\right)}}{4} - \\frac{\\sin{\\left(6 x \\right)}}{2}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{6})-F(0)=\\frac{3 \\sqrt{3}}{8}-\\left(0\\right)\\) to obtain \\(\\frac{3 \\sqrt{3}}{8}\\).</p></li></ol>",
+      "marks": 6,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State or use the correct trigonometric identity.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand and reduce to standard integrable terms.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the correct transformed expression.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{3 \\sqrt{3}}{8}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_129. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_033",
+      "family_uid": "m4u_p3_int_v1_033",
+      "lesson": "partial_fractions",
+      "title": "Account for a repeated denominator",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(A/(x-2)+C/(x+1)\\)",
+            "B": "\\(A/(x-2)+B/(x-2)^2+C/(x+1)\\)",
+            "C": "\\(A/(x-2)^2+C/(x+1)\\)",
+            "D": "\\(A/(x-2)^3+C/(x+1)\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which decomposition is complete for a proper fraction with denominator \\((x-2)^2(x+1)\\)?</p>",
+      "answer_html": "<p>\\(A/(x-2)+B/(x-2)^2+C/(x+1)\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Each power of the repeated linear factor needs a term.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_033. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_034",
+      "family_uid": "m4u_p3_int_v1_034",
+      "lesson": "partial_fractions",
+      "title": "Select a numerator above an irreducible quadratic",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(Bx^3+C\\)",
+            "B": "\\(Bx^2+C\\)",
+            "C": "\\(Bx+C\\)",
+            "D": "\\(B/x+C\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>What numerator belongs above an irreducible quadratic \\(x^2+5\\)?</p>",
+      "answer_html": "<p>\\(Bx+C\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>The numerator degree must be less than 2.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_034. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_086",
+      "family_uid": "m4u_p3_int_v1_086",
+      "lesson": "partial_fractions",
+      "title": "Integrate three linear denominators",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "log(98304/60025)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "prompt_html": "<p>Evaluate exactly \\(\\int_{1}^{2} \\frac{3 x^{2} + 11 x + 18}{\\left(x + 1\\right) \\left(x + 3\\right) \\left(x + 6\\right)}\\,dx\\).</p>",
+      "answer_html": "<p>\\(\\ln{\\left(\\frac{98304}{60025} \\right)}\\)</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 1} + \\frac{B}{x + 3} + \\frac{C}{x + 6}\\). Multiply by \\(x^{3} + 10 x^{2} + 27 x + 18\\) to obtain \\(3 x^{2} + 11 x + 18=A x^{2} + 9 A x + 18 A + B x^{2} + 7 B x + 6 B + C x^{2} + 4 C x + 3 C\\). Comparing coefficients gives \\(- A - B - C + 3=0\\), \\(- 9 A - 7 B - 4 C + 11=0\\), \\(- 18 A - 6 B - 3 C + 18=0\\). Solve to find \\(A=1\\), \\(B=-2\\), \\(C=4\\). Thus the integrand is \\(\\frac{4}{x + 6} - \\frac{2}{x + 3} + \\frac{1}{x + 1}\\). Integrate each term separately. An antiderivative is \\(\\ln{\\left(x + 1 \\right)} - 2 \\ln{\\left(x + 3 \\right)} + 4 \\ln{\\left(x + 6 \\right)}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=\\ln{\\left(\\frac{12288}{25} \\right)}-\\left(\\ln{\\left(\\frac{2401}{8} \\right)}\\right)\\) to obtain \\(\\ln{\\left(\\frac{98304}{60025} \\right)}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct exact integral.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_086. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_090",
+      "family_uid": "m4u_p3_int_v1_090",
+      "lesson": "partial_fractions",
+      "title": "Integrate a repeated denominator exactly",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "log(25/16) + 59/20",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "prompt_html": "<p>Evaluate exactly \\(\\int_{1}^{2} \\frac{\\left(x + 4\\right) \\left(3 x + 8\\right)}{\\left(x + 3\\right)^{2}}\\,dx\\).</p>",
+      "answer_html": "<p>\\(\\ln{\\left(\\frac{25}{16} \\right)} + \\frac{59}{20}\\)</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>Divide first to obtain polynomial quotient \\(3\\) and proper remainder \\(\\frac{- 3 \\left(x + 3\\right)^{2} + \\left(x + 4\\right) \\left(3 x + 8\\right)}{\\left(x + 3\\right)^{2}}\\). Write the proper fraction as \\(\\frac{A}{x + 3} + \\frac{B}{\\left(x + 3\\right)^{2}}\\). Multiply by \\(x^{2} + 6 x + 9\\) to obtain \\(2 x + 5=A x + 3 A + B\\). Comparing coefficients gives \\(2 - A=0\\), \\(- 3 A - B + 5=0\\). Solve to find \\(A=2\\), \\(B=-1\\). Thus the integrand is \\(3 + \\frac{2}{x + 3} - \\frac{1}{\\left(x + 3\\right)^{2}}\\). Integrate each term separately. An antiderivative is \\(3 x + 2 \\ln{\\left(x + 3 \\right)} + \\frac{1}{x + 3}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=\\ln{\\left(25 \\right)} + \\frac{31}{5}-\\left(\\ln{\\left(16 \\right)} + \\frac{13}{4}\\right)\\) to obtain \\(\\ln{\\left(\\frac{25}{16} \\right)} + \\frac{59}{20}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct exact integral.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_090. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_136",
+      "family_uid": "m4u_p3_int_v1_136",
+      "lesson": "partial_fractions",
+      "title": "Decompose two distinct linear factors",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(\\frac{3 x + 25}{\\left(x + 3\\right) \\left(x + 7\\right)}\\) as a polynomial (if needed) plus a sum of partial fractions.</p></li><li><p>Hence evaluate exactly \\(\\int_{1}^{2} \\frac{3 x + 25}{\\left(x + 3\\right) \\left(x + 7\\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{1}{x + 7} + \\frac{4}{x + 3}\\)</p></li><li><p>\\(\\ln{\\left(\\frac{625}{288} \\right)}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Write the proper fraction as \\(\\frac{A}{x + 3} + \\frac{B}{x + 7}\\). Multiply by \\(x^{2} + 10 x + 21\\) to obtain \\(3 x + 25=A x + 7 A + B x + 3 B\\). Comparing coefficients gives \\(- A - B + 3=0\\), \\(- 7 A - 3 B + 25=0\\). Solve to find \\(A=4\\), \\(B=-1\\). Thus the integrand is \\(- \\frac{1}{x + 7} + \\frac{4}{x + 3}\\). Integrate each term separately. The resulting expression is \\(- \\frac{1}{x + 7} + \\frac{4}{x + 3}\\).</p></li><li><p>Write the proper fraction as \\(\\frac{A}{x + 3} + \\frac{B}{x + 7}\\). Multiply by \\(x^{2} + 10 x + 21\\) to obtain \\(3 x + 25=A x + 7 A + B x + 3 B\\). Comparing coefficients gives \\(- A - B + 3=0\\), \\(- 7 A - 3 B + 25=0\\). Solve to find \\(A=4\\), \\(B=-1\\). Thus the integrand is \\(- \\frac{1}{x + 7} + \\frac{4}{x + 3}\\). Integrate each term separately. An antiderivative is \\(4 \\ln{\\left(x + 3 \\right)} - \\ln{\\left(x + 7 \\right)}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=\\ln{\\left(\\frac{625}{9} \\right)}-\\left(\\ln{\\left(32 \\right)}\\right)\\) to obtain \\(\\ln{\\left(\\frac{625}{288} \\right)}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Choose the complete decomposition form, including all required factor powers and a polynomial quotient if needed.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply by the common denominator and form valid coefficient equations or equivalent root substitutions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least two correct independent coefficients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the full correct decomposition.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\ln{\\left(\\frac{625}{288} \\right)}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_136. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_138",
+      "family_uid": "m4u_p3_int_v1_138",
+      "lesson": "partial_fractions",
+      "title": "Integrate a repeated linear factor",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(- \\frac{x^{2} - x - 11}{\\left(x + 1\\right) \\left(x + 4\\right)^{2}}\\) as a polynomial (if needed) plus a sum of partial fractions.</p></li><li><p>Hence evaluate exactly \\(\\int_{1}^{2} - \\frac{x^{2} - x - 11}{\\left(x + 1\\right) \\left(x + 4\\right)^{2}}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{2}{x + 4} + \\frac{3}{\\left(x + 4\\right)^{2}} + \\frac{1}{x + 1}\\)</p></li><li><p>\\(\\frac{1}{10} - \\ln{\\left(\\frac{24}{25} \\right)}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Write the proper fraction as \\(\\frac{A}{\\left(x + 4\\right)^{2}} + \\frac{B}{x + 4} + \\frac{C}{x + 1}\\). Multiply by \\(x^{3} + 9 x^{2} + 24 x + 16\\) to obtain \\(- x^{2} + x + 11=A x + A + B x^{2} + 5 B x + 4 B + C x^{2} + 8 C x + 16 C\\). Comparing coefficients gives \\(- B - C - 1=0\\), \\(- A - 5 B - 8 C + 1=0\\), \\(- A - 4 B - 16 C + 11=0\\). Solve to find \\(A=3\\), \\(B=-2\\), \\(C=1\\). Thus the integrand is \\(- \\frac{2}{x + 4} + \\frac{3}{\\left(x + 4\\right)^{2}} + \\frac{1}{x + 1}\\). Integrate each term separately. The resulting expression is \\(- \\frac{2}{x + 4} + \\frac{3}{\\left(x + 4\\right)^{2}} + \\frac{1}{x + 1}\\).</p></li><li><p>Write the proper fraction as \\(\\frac{A}{\\left(x + 4\\right)^{2}} + \\frac{B}{x + 4} + \\frac{C}{x + 1}\\). Multiply by \\(x^{3} + 9 x^{2} + 24 x + 16\\) to obtain \\(- x^{2} + x + 11=A x + A + B x^{2} + 5 B x + 4 B + C x^{2} + 8 C x + 16 C\\). Comparing coefficients gives \\(- B - C - 1=0\\), \\(- A - 5 B - 8 C + 1=0\\), \\(- A - 4 B - 16 C + 11=0\\). Solve to find \\(A=3\\), \\(B=-2\\), \\(C=1\\). Thus the integrand is \\(- \\frac{2}{x + 4} + \\frac{3}{\\left(x + 4\\right)^{2}} + \\frac{1}{x + 1}\\). Integrate each term separately. An antiderivative is \\(\\ln{\\left(x + 1 \\right)} - 2 \\ln{\\left(x + 4 \\right)} - \\frac{3}{x + 4}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=- \\ln{\\left(12 \\right)} - \\frac{1}{2}-\\left(\\ln{\\left(\\frac{2}{25} \\right)} - \\frac{3}{5}\\right)\\) to obtain \\(\\frac{1}{10} - \\ln{\\left(\\frac{24}{25} \\right)}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Choose the complete decomposition form, including all required factor powers and a polynomial quotient if needed.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply by the common denominator and form valid coefficient equations or equivalent root substitutions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least two correct independent coefficients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the full correct decomposition.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{1}{10} - \\ln{\\left(\\frac{24}{25} \\right)}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_138. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_141",
+      "family_uid": "m4u_p3_int_v1_141",
+      "lesson": "partial_fractions",
+      "title": "Decompose a linear and quadratic factor",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Rewrite \\(\\frac{3 \\left(x^{2} + 7 x - 9\\right)}{\\left(x + 6\\right) \\left(x^{2} + 9\\right)}\\) as a polynomial (if needed) plus a sum of partial fractions.</p></li><li><p>Hence evaluate exactly \\(\\int_{1}^{3} \\frac{3 \\left(x^{2} + 7 x - 9\\right)}{\\left(x + 6\\right) \\left(x^{2} + 9\\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{4 x - 3}{x^{2} + 9} - \\frac{1}{x + 6}\\)</p></li><li><p>\\(- \\frac{\\pi}{4} + \\tan^{-1}{\\left(\\frac{1}{3} \\right)} + \\ln{\\left(\\frac{63}{25} \\right)}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Expand, divide or use the appropriate identity.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Write the proper fraction as \\(\\frac{A}{x + 6} + \\frac{B x + C}{x^{2} + 9}\\). Multiply by \\(x^{3} + 6 x^{2} + 9 x + 54\\) to obtain \\(3 x^{2} + 21 x - 27=A x^{2} + 9 A + B x^{2} + 6 B x + C x + 6 C\\). Comparing coefficients gives \\(- A - B + 3=0\\), \\(- 6 B - C + 21=0\\), \\(- 9 A - 6 C - 27=0\\). Solve to find \\(A=-1\\), \\(B=4\\), \\(C=-3\\). Thus the integrand is \\(\\frac{4 x - 3}{x^{2} + 9} - \\frac{1}{x + 6}\\). Integrate each term separately. The resulting expression is \\(\\frac{4 x - 3}{x^{2} + 9} - \\frac{1}{x + 6}\\).</p></li><li><p>Write the proper fraction as \\(\\frac{A}{x + 6} + \\frac{B x + C}{x^{2} + 9}\\). Multiply by \\(x^{3} + 6 x^{2} + 9 x + 54\\) to obtain \\(3 x^{2} + 21 x - 27=A x^{2} + 9 A + B x^{2} + 6 B x + C x + 6 C\\). Comparing coefficients gives \\(- A - B + 3=0\\), \\(- 6 B - C + 21=0\\), \\(- 9 A - 6 C - 27=0\\). Solve to find \\(A=-1\\), \\(B=4\\), \\(C=-3\\). Thus the integrand is \\(\\frac{4 x - 3}{x^{2} + 9} - \\frac{1}{x + 6}\\). Integrate each term separately. An antiderivative is \\(- \\ln{\\left(x + 6 \\right)} + 2 \\ln{\\left(x^{2} + 9 \\right)} - \\tan^{-1}{\\left(\\frac{x}{3} \\right)}\\). The interval is contained in x&gt;0. Evaluate \\(F(3)-F(1)=- \\frac{\\pi}{4} + \\ln{\\left(36 \\right)}-\\left(- \\tan^{-1}{\\left(\\frac{1}{3} \\right)} + \\ln{\\left(\\frac{100}{7} \\right)}\\right)\\) to obtain \\(- \\frac{\\pi}{4} + \\tan^{-1}{\\left(\\frac{1}{3} \\right)} + \\ln{\\left(\\frac{63}{25} \\right)}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Choose the complete decomposition form, including all required factor powers and a polynomial quotient if needed.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply by the common denominator and form valid coefficient equations or equivalent root substitutions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least two correct independent coefficients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the full correct decomposition.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- \\frac{\\pi}{4} + \\tan^{-1}{\\left(\\frac{1}{3} \\right)} + \\ln{\\left(\\frac{63}{25} \\right)}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_141. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_041",
+      "family_uid": "m4u_p3_int_v1_041",
+      "lesson": "substitution",
+      "title": "Find the differential of a quadratic substitution",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(2x\\,dx\\)",
+            "B": "\\(-2\\,dx\\)",
+            "C": "\\(-x^2\\,dx\\)",
+            "D": "\\(-2x\\,dx\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For \\(u=5-x^2\\), what is \\(du\\)?</p>",
+      "answer_html": "<p>\\(-2x\\,dx\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Differentiate the entire substitution.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_041. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_042",
+      "family_uid": "m4u_p3_int_v1_042",
+      "lesson": "substitution",
+      "title": "Transform the endpoints of a decreasing substitution",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "3 and 1",
+            "B": "1 and 3",
+            "C": "0 and 2",
+            "D": "-3 and -1"
+          }
+        }
+      ],
+      "prompt_html": "<p>With \\(u=4-x\\), the limits x=1 and x=3 become respectively:</p>",
+      "answer_html": "<p>3 and 1</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Evaluate u at each endpoint in the original order.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_042. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_045",
+      "family_uid": "m4u_p3_int_v1_045",
+      "lesson": "substitution",
+      "title": "Change the differential for an exponential substitution",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(du\\)",
+            "B": "\\(du/u\\)",
+            "C": "\\(e^u\\,du\\)",
+            "D": "\\(u\\,du\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>With \\(u=e^x\\), what does \\(dx\\) become?</p>",
+      "answer_html": "<p>\\(du/u\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>du/dx=e^x=u.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_045. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_146",
+      "family_uid": "m4u_p3_int_v1_146",
+      "lesson": "substitution",
+      "title": "Use a decreasing substitution with a square root",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=12 - x^{2}\\) to rewrite \\(\\int_{1}^{3} 2 x \\sqrt{12 - x^{2}}\\,dx\\) entirely in u, including its limits.</p></li><li><p>Hence evaluate exactly \\(\\int_{1}^{3} 2 x \\sqrt{12 - x^{2}}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=12 - x^{2}\\), so \\(du=- 2 x\\,dx\\). The transformed integrand is \\(\\int - \\sqrt{u}\\,du\\), giving \\(- \\frac{2 u^{\\frac{3}{2}}}{3}\\) before substituting back. Since \\(u(1)=11\\) and \\(u(3)=3\\), the result is Transformed integral \\(\\int_{11}^{3} - \\sqrt{u}\\,du\\).</p></li><li><p>\\(- 2 \\sqrt{3} + \\frac{22 \\sqrt{11}}{3}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Differentiate u and map both endpoints.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=12 - x^{2}\\), so \\(du=- 2 x\\,dx\\). The transformed integrand is \\(\\int - \\sqrt{u}\\,du\\), giving \\(- \\frac{2 u^{\\frac{3}{2}}}{3}\\) before substituting back. Since \\(u(1)=11\\) and \\(u(3)=3\\), the result is Transformed integral \\(\\int_{11}^{3} - \\sqrt{u}\\,du\\).</p></li><li><p>Use \\(u=12 - x^{2}\\), so \\(du=- 2 x\\,dx\\). The transformed integrand is \\(\\int - \\sqrt{u}\\,du\\), giving \\(- \\frac{2 u^{\\frac{3}{2}}}{3}\\) before substituting back. An antiderivative is \\(- \\frac{2 \\left(12 - x^{2}\\right)^{\\frac{3}{2}}}{3}\\). The interval is contained in 0&lt;x&lt;sqrt(12). Evaluate \\(F(3)-F(1)=- 2 \\sqrt{3}-\\left(- \\frac{22 \\sqrt{11}}{3}\\right)\\) to obtain \\(- 2 \\sqrt{3} + \\frac{22 \\sqrt{11}}{3}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct derivative of the given substitution.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the entire integrand and differential.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct new integrand, with scale and sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Both transformed limits in the correct order.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- 2 \\sqrt{3} + \\frac{22 \\sqrt{11}}{3}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_146. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_147",
+      "family_uid": "m4u_p3_int_v1_147",
+      "lesson": "substitution",
+      "title": "Transform increasing bounds",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=x^{2} + 5\\) to rewrite \\(\\int_{1}^{2} 2 x \\left(x^{2} + 5\\right)^{2}\\,dx\\) entirely in u, including its limits.</p></li><li><p>Hence evaluate exactly \\(\\int_{1}^{2} 2 x \\left(x^{2} + 5\\right)^{2}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=x^{2} + 5\\), so \\(du=2 x\\,dx\\). The transformed integrand is \\(\\int u^{2}\\,du\\), giving \\(\\frac{u^{3}}{3}\\) before substituting back. Since \\(u(1)=6\\) and \\(u(2)=9\\), the result is Transformed integral \\(\\int_{6}^{9} u^{2}\\,du\\).</p></li><li><p>\\(171\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Differentiate u and map both endpoints.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=x^{2} + 5\\), so \\(du=2 x\\,dx\\). The transformed integrand is \\(\\int u^{2}\\,du\\), giving \\(\\frac{u^{3}}{3}\\) before substituting back. Since \\(u(1)=6\\) and \\(u(2)=9\\), the result is Transformed integral \\(\\int_{6}^{9} u^{2}\\,du\\).</p></li><li><p>Use \\(u=x^{2} + 5\\), so \\(du=2 x\\,dx\\). The transformed integrand is \\(\\int u^{2}\\,du\\), giving \\(\\frac{u^{3}}{3}\\) before substituting back. An antiderivative is \\(\\frac{\\left(x^{2} + 5\\right)^{3}}{3}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=243-\\left(72\\right)\\) to obtain \\(171\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct derivative of the given substitution.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the entire integrand and differential.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct new integrand, with scale and sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Both transformed limits in the correct order.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(171\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_147. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_149",
+      "family_uid": "m4u_p3_int_v1_149",
+      "lesson": "substitution",
+      "title": "Integrate after an exponential substitution",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=e^{x}\\) to rewrite \\(\\int_{0}^{\\ln{\\left(3 \\right)}} \\frac{e^{x}}{e^{x} + 4}\\,dx\\) entirely in u, including its limits.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\ln{\\left(3 \\right)}} \\frac{e^{x}}{e^{x} + 4}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=e^{x}\\), so \\(du=e^{x}\\,dx\\). The transformed integrand is \\(\\int \\frac{1}{u + 4}\\,du\\), giving \\(\\ln{\\left(u + 4 \\right)}\\) before substituting back. Since \\(u(0)=1\\) and \\(u(\\ln{\\left(3 \\right)})=3\\), the result is Transformed integral \\(\\int_{1}^{3} \\frac{1}{u + 4}\\,du\\).</p></li><li><p>\\(\\ln{\\left(\\frac{7}{5} \\right)}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Differentiate u and map both endpoints.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=e^{x}\\), so \\(du=e^{x}\\,dx\\). The transformed integrand is \\(\\int \\frac{1}{u + 4}\\,du\\), giving \\(\\ln{\\left(u + 4 \\right)}\\) before substituting back. Since \\(u(0)=1\\) and \\(u(\\ln{\\left(3 \\right)})=3\\), the result is Transformed integral \\(\\int_{1}^{3} \\frac{1}{u + 4}\\,du\\).</p></li><li><p>Use \\(u=e^{x}\\), so \\(du=e^{x}\\,dx\\). The transformed integrand is \\(\\int \\frac{1}{u + 4}\\,du\\), giving \\(\\ln{\\left(u + 4 \\right)}\\) before substituting back. An antiderivative is \\(\\ln{\\left(e^{x} + 4 \\right)}\\). The interval is contained in the real line. Evaluate \\(F(\\ln{\\left(3 \\right)})-F(0)=\\ln{\\left(7 \\right)}-\\left(\\ln{\\left(5 \\right)}\\right)\\) to obtain \\(\\ln{\\left(\\frac{7}{5} \\right)}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct derivative of the given substitution.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the entire integrand and differential.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct new integrand, with scale and sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Both transformed limits in the correct order.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\ln{\\left(\\frac{7}{5} \\right)}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_149. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_151",
+      "family_uid": "m4u_p3_int_v1_151",
+      "lesson": "substitution",
+      "title": "Use a sine substitution with definite bounds",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u=\\sin{\\left(x \\right)}\\) to rewrite \\(\\int_{0}^{\\frac{\\pi}{6}} \\sin^{2}{\\left(x \\right)} \\cos^{3}{\\left(x \\right)}\\,dx\\) entirely in u, including its limits.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{6}} \\sin^{2}{\\left(x \\right)} \\cos^{3}{\\left(x \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Use cos²x=1-sin²x. Use \\(u=\\sin{\\left(x \\right)}\\), so \\(du=\\cos{\\left(x \\right)}\\,dx\\). The transformed integrand is \\(\\int - u^{4} + u^{2}\\,du\\), giving \\(- \\frac{u^{5}}{5} + \\frac{u^{3}}{3}\\) before substituting back. Since \\(u(0)=0\\) and \\(u(\\frac{\\pi}{6})=\\frac{1}{2}\\), the result is Transformed integral \\(\\int_{0}^{\\frac{1}{2}} - u^{4} + u^{2}\\,du\\).</p></li><li><p>\\(\\frac{17}{480}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Differentiate u and map both endpoints.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use cos²x=1-sin²x. Use \\(u=\\sin{\\left(x \\right)}\\), so \\(du=\\cos{\\left(x \\right)}\\,dx\\). The transformed integrand is \\(\\int - u^{4} + u^{2}\\,du\\), giving \\(- \\frac{u^{5}}{5} + \\frac{u^{3}}{3}\\) before substituting back. Since \\(u(0)=0\\) and \\(u(\\frac{\\pi}{6})=\\frac{1}{2}\\), the result is Transformed integral \\(\\int_{0}^{\\frac{1}{2}} - u^{4} + u^{2}\\,du\\).</p></li><li><p>Use cos²x=1-sin²x. Use \\(u=\\sin{\\left(x \\right)}\\), so \\(du=\\cos{\\left(x \\right)}\\,dx\\). The transformed integrand is \\(\\int - u^{4} + u^{2}\\,du\\), giving \\(- \\frac{u^{5}}{5} + \\frac{u^{3}}{3}\\) before substituting back. An antiderivative is \\(- \\frac{\\sin^{5}{\\left(x \\right)}}{5} + \\frac{\\sin^{3}{\\left(x \\right)}}{3}\\). The interval is contained in -pi/2&lt;x&lt;pi/2. Evaluate \\(F(\\frac{\\pi}{6})-F(0)=\\frac{17}{480}-\\left(0\\right)\\) to obtain \\(\\frac{17}{480}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct derivative of the given substitution.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Convert the entire integrand and differential.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct new integrand, with scale and sign.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Both transformed limits in the correct order.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{17}{480}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_151. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_049",
+      "family_uid": "m4u_p3_int_v1_049",
+      "lesson": "parts",
+      "title": "Choose the factor to differentiate",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(3x\\)",
+            "B": "x",
+            "C": "\\(e^{3x}\\)",
+            "D": "\\(x e^{3x}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For \\(\\int x e^{3x}\\,dx\\), an efficient choice of u is:</p>",
+      "answer_html": "<p>x</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Differentiating x lowers its degree while the exponential is easy to integrate.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_049. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_050",
+      "family_uid": "m4u_p3_int_v1_050",
+      "lesson": "parts",
+      "title": "Recognise the integration by parts identity",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\int u\\,dv=uv-\\int v\\,du\\)",
+            "B": "\\(\\int u\\,dv=u/v\\)",
+            "C": "\\(\\int u\\,dv=\\int u\\int dv\\)",
+            "D": "\\(\\int u\\,dv=uv+\\int v\\,du\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which is the integration-by-parts identity?</p>",
+      "answer_html": "<p>\\(\\int u\\,dv=uv-\\int v\\,du\\)</p>",
+      "hint_html": "<p>Check the domain and the mathematical rule.</p>",
+      "solution_html": "<p>Rearrange the product rule.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Select the correct option.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 1,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_050. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_116",
+      "family_uid": "m4u_p3_int_v1_116",
+      "lesson": "parts",
+      "title": "Integrate a logarithm exactly",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "value",
+          "label": "Exact integral",
+          "type": "number",
+          "expected": "-1 + log(12)",
+          "constant": {
+            "kind": "log"
+          }
+        }
+      ],
+      "prompt_html": "<p>Evaluate exactly \\(\\int_{1}^{2} \\ln{\\left(3 x \\right)}\\,dx\\).</p>",
+      "answer_html": "<p>\\(-1 + \\ln{\\left(12 \\right)}\\)</p>",
+      "hint_html": "<p>Find a primitive and check continuity before applying the limits.</p>",
+      "solution_html": "<p>Choose u=ln(3x), dv=dx. Then du=dx/x and v=x. An antiderivative is \\(x \\ln{\\left(3 x \\right)} - x\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=-2 + 2 \\ln{\\left(6 \\right)}-\\left(-1 + \\ln{\\left(3 \\right)}\\right)\\) to obtain \\(-1 + \\ln{\\left(12 \\right)}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct exact integral.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_116. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_156",
+      "family_uid": "m4u_p3_int_v1_156",
+      "lesson": "parts",
+      "title": "Integrate a linear exponential product",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int \\left(2 x + 3\\right) e^{4 x}\\,dx\\). Work on the real line.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{1}{2}} \\left(2 x + 3\\right) e^{4 x}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{\\left(2 x + 3\\right) e^{4 x}}{4} - \\frac{e^{4 x}}{8}+C\\)</p></li><li><p>\\(- \\frac{5}{8} + \\frac{7 e^{2}}{8}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose u=\\(2 x + 3\\) and dv=\\(e^{4 x}\\,dx\\). Repeated product-rule reversal gives the alternating terms \\(\\frac{\\left(2 x + 3\\right) e^{4 x}}{4}\\), \\(- \\frac{e^{4 x}}{8}\\). Thus \\(\\int \\left(2 x + 3\\right) e^{4 x}\\,dx=\\frac{\\left(2 x + 3\\right) e^{4 x}}{4} - \\frac{e^{4 x}}{8}+C\\). Differentiate this result to check it.</p></li><li><p>Choose u=\\(2 x + 3\\) and dv=\\(e^{4 x}\\,dx\\). Repeated product-rule reversal gives the alternating terms \\(\\frac{\\left(2 x + 3\\right) e^{4 x}}{4}\\), \\(- \\frac{e^{4 x}}{8}\\). An antiderivative is \\(\\frac{\\left(2 x + 3\\right) e^{4 x}}{4} - \\frac{e^{4 x}}{8}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{1}{2})-F(0)=\\frac{7 e^{2}}{8}-\\left(\\frac{5}{8}\\right)\\) to obtain \\(- \\frac{5}{8} + \\frac{7 e^{2}}{8}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose useful u and dv and apply integration by parts.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct boundary product and remaining integral.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the remaining integral (repeat parts, divide or recognise a standard form as required).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct complete primitive, including constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- \\frac{5}{8} + \\frac{7 e^{2}}{8}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_156. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_159",
+      "family_uid": "m4u_p3_int_v1_159",
+      "lesson": "parts",
+      "title": "Integrate a linear trigonometric product",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int \\left(2 x - 3\\right) \\sin{\\left(5 x \\right)}\\,dx\\). Work on the real line.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{5}} \\left(2 x - 3\\right) \\sin{\\left(5 x \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{\\left(2 x - 3\\right) \\cos{\\left(5 x \\right)}}{5} + \\frac{2 \\sin{\\left(5 x \\right)}}{25}+C\\)</p></li><li><p>\\(- \\frac{6}{5} + \\frac{2 \\pi}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose u=\\(2 x - 3\\) and dv=\\(\\sin{\\left(5 x \\right)}\\,dx\\). Repeated product-rule reversal gives the alternating terms \\(- \\frac{\\left(2 x - 3\\right) \\cos{\\left(5 x \\right)}}{5}\\), \\(\\frac{2 \\sin{\\left(5 x \\right)}}{25}\\). Thus \\(\\int \\left(2 x - 3\\right) \\sin{\\left(5 x \\right)}\\,dx=- \\frac{\\left(2 x - 3\\right) \\cos{\\left(5 x \\right)}}{5} + \\frac{2 \\sin{\\left(5 x \\right)}}{25}+C\\). Differentiate this result to check it.</p></li><li><p>Choose u=\\(2 x - 3\\) and dv=\\(\\sin{\\left(5 x \\right)}\\,dx\\). Repeated product-rule reversal gives the alternating terms \\(- \\frac{\\left(2 x - 3\\right) \\cos{\\left(5 x \\right)}}{5}\\), \\(\\frac{2 \\sin{\\left(5 x \\right)}}{25}\\). An antiderivative is \\(- \\frac{\\left(2 x - 3\\right) \\cos{\\left(5 x \\right)}}{5} + \\frac{2 \\sin{\\left(5 x \\right)}}{25}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{5})-F(0)=- \\frac{3}{5} + \\frac{2 \\pi}{25}-\\left(\\frac{3}{5}\\right)\\) to obtain \\(- \\frac{6}{5} + \\frac{2 \\pi}{25}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose useful u and dv and apply integration by parts.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct boundary product and remaining integral.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the remaining integral (repeat parts, divide or recognise a standard form as required).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct complete primitive, including constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- \\frac{6}{5} + \\frac{2 \\pi}{25}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_159. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_161",
+      "family_uid": "m4u_p3_int_v1_161",
+      "lesson": "parts",
+      "title": "Use integration by parts with a logarithm",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int x \\ln{\\left(x + 1 \\right)}\\,dx\\). Work on x&gt;-1.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{2} x \\ln{\\left(x + 1 \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{x^{2}}{4} + \\frac{x}{2} + \\left(\\frac{x^{2}}{2} - \\frac{1}{2}\\right) \\ln{\\left(x + 1 \\right)}+C\\)</p></li><li><p>\\(\\frac{3 \\ln{\\left(3 \\right)}}{2}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose u=ln(x+1), dv=x dx. Divide x²/(x+1)=x-1+1/(x+1). Thus \\(\\int x \\ln{\\left(x + 1 \\right)}\\,dx=- \\frac{x^{2}}{4} + \\frac{x}{2} + \\left(\\frac{x^{2}}{2} - \\frac{1}{2}\\right) \\ln{\\left(x + 1 \\right)}+C\\). Differentiate this result to check it.</p></li><li><p>Choose u=ln(x+1), dv=x dx. Divide x²/(x+1)=x-1+1/(x+1). An antiderivative is \\(- \\frac{x^{2}}{4} + \\frac{x}{2} + \\left(\\frac{x^{2}}{2} - \\frac{1}{2}\\right) \\ln{\\left(x + 1 \\right)}\\). The interval is contained in x&gt;-1. Evaluate \\(F(2)-F(0)=\\frac{3 \\ln{\\left(3 \\right)}}{2}-\\left(0\\right)\\) to obtain \\(\\frac{3 \\ln{\\left(3 \\right)}}{2}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose useful u and dv and apply integration by parts.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct boundary product and remaining integral.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the remaining integral (repeat parts, divide or recognise a standard form as required).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct complete primitive, including constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(\\frac{3 \\ln{\\left(3 \\right)}}{2}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_161. Exact model and Arena checks."
+    },
+    {
+      "id": "m4u_p3_int_v1_163",
+      "family_uid": "m4u_p3_int_v1_163",
+      "lesson": "parts",
+      "title": "Integrate a product involving inverse tangent",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<ol class=\"parts\" type=\"a\"><li><p>Find \\(\\int x \\tan^{-1}{\\left(2 x \\right)}\\,dx\\). Work on the real line.</p></li><li><p>Hence evaluate exactly \\(\\int_{0}^{\\frac{1}{2}} x \\tan^{-1}{\\left(2 x \\right)}\\,dx\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{x}{4} + \\left(\\frac{x^{2}}{2} + \\frac{1}{8}\\right) \\tan^{-1}{\\left(2 x \\right)}+C\\)</p></li><li><p>\\(- \\frac{1}{8} + \\frac{\\pi}{16}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Identify a familiar derivative or rewrite the integrand.</p></li><li><p>Find a primitive and check continuity before applying the limits.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose u=arctan(2x), dv=x dx. Divide x²/(1+4x²) before integrating. Thus \\(\\int x \\tan^{-1}{\\left(2 x \\right)}\\,dx=- \\frac{x}{4} + \\left(\\frac{x^{2}}{2} + \\frac{1}{8}\\right) \\tan^{-1}{\\left(2 x \\right)}+C\\). Differentiate this result to check it.</p></li><li><p>Choose u=arctan(2x), dv=x dx. Divide x²/(1+4x²) before integrating. An antiderivative is \\(- \\frac{x}{4} + \\left(\\frac{x^{2}}{2} + \\frac{1}{8}\\right) \\tan^{-1}{\\left(2 x \\right)}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{1}{2})-F(0)=- \\frac{1}{8} + \\frac{\\pi}{16}-\\left(0\\right)\\) to obtain \\(- \\frac{1}{8} + \\frac{\\pi}{16}\\).</p></li></ol>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose useful u and dv and apply integration by parts.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct boundary product and remaining integral.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluate the remaining integral (repeat parts, divide or recognise a standard form as required).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct complete primitive, including constant.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtain or use a valid antiderivative.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitute upper and lower limits and subtract in the correct order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct exact value \\(- \\frac{1}{8} + \\frac{\\pi}{16}\\).</p>",
+              "guidance_html": "<p>Follow through on the preceding method when appropriate.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner ZIP Pure 3 Integration item m4u_p3_int_v1_163. Exact model and Arena checks."
+    }
+  ]
+}

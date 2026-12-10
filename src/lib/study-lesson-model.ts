@@ -47,6 +47,7 @@ export type StudyBlock =
   | { kind: "logarithmLab"; id: string; lab: import("./p3-logarithm-model").LogarithmLab }
   | { kind: "trigonometryLab"; id: string; lab: import("./p3-trigonometry-model").TrigonometryLab }
   | { kind: "differentiationLab"; id: string; lab: import("./p3-differentiation-model").DifferentiationLab }
+  | { kind: "integrationLab"; id: string; lab: import("./p3-integration-model").IntegrationLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

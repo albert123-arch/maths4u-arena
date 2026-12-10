@@ -1,0 +1,370 @@
+{
+  "orig_9709_p3_int_standard": {
+    "sections": [
+      {
+        "id": "p3-integration-standard",
+        "title": "Reverse the inner scale and keep the constant",
+        "label": "Reverse the inner scale and keep the constant",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use reverse differentiation to integrate standard functions. An indefinite integral gives a family with a shared derivative.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/integration/01_antiderivative_family.svg",
+              "alt": "The rate determines the derivative of every vertically translated primitive.",
+              "caption": "<p>The rate determines the derivative of every vertically translated primitive.</p>",
+              "width": 520,
+              "height": 183
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-integration-check-standard",
+            "title": "Evaluate an exponential integral to three significant figures",
+            "prompt": "<p>Evaluate \\(\\int_{0}^{1} 4 e^{2 - 5 x}\\,dx\\). Give your answer correct to 3 significant figures.</p>",
+            "fields": [
+              {
+                "key": "value",
+                "label": "Value to 3 significant figures",
+                "type": "approximate",
+                "expected": "5.871415224450229",
+                "absolute_tolerance": 1e-12,
+                "significant_figures": 3
+              }
+            ],
+            "hint": "<p>Find a primitive and check continuity before applying the limits.</p>",
+            "solution": "<p>The inner derivative is -5. An antiderivative is \\(- \\frac{4 e^{2 - 5 x}}{5}\\). The interval is contained in the real line. Evaluate \\(F(1)-F(0)=- \\frac{4}{5 e^{3}}-\\left(- \\frac{4 e^{2}}{5}\\right)\\) to obtain \\(- \\frac{4 - 4 e^{5}}{5 e^{3}}\\). The value to 3 significant figures is 5.87.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A definite integral evaluates the same primitive at both limits, so its arbitrary constant cancels.</p>"
+          },
+          {
+            "kind": "integrationLab",
+            "id": "p3-integration-lab-standard",
+            "lab": "standard"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reverse the inner scale and keep the constant",
+        "question": "<p>Find \\(\\int (e^{2x}+2)^2\\,dx\\).</p>",
+        "solution": [
+          "<p>Expand the square, not the exponent:</p>",
+          "<p>$$\\begin{aligned}(e^{2x}+2)^2&amp;=e^{4x}+4e^{2x}+4,\\\\</p><p>\\int (e^{2x}+2)^2\\,dx&amp;=\\frac14 e^{4x}+2e^{2x}+4x+C.\\end{aligned}$$</p>",
+          "<p>Check: differentiating each term recovers \\(e^{4x}+4e^{2x}+4\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Match the primitive</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Primitive before adding \\(C\\)</th></tr></thead><tbody><tr><th scope=\"row\">\\(e^{ax+b}\\)</th><td>\\(\\frac1a e^{ax+b}\\)</td></tr><tr><th scope=\"row\">\\(\\frac1{ax+b}\\)</th><td>\\(\\frac1a\\ln|ax+b|\\)</td></tr><tr><th scope=\"row\">\\(\\sin(ax+b)\\)</th><td>\\(-\\frac1a\\cos(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\cos(ax+b)\\)</th><td>\\(\\frac1a\\sin(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\sec^2(ax+b)\\)</th><td>\\(\\frac1a\\tan(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\frac1{x^2+c^2}\\), \\(c>0\\)</th><td>\\(\\frac1c\\arctan\\left(\\frac xc\\right)\\)</td></tr></tbody></table></div><h2>Reverse the signed chain factor</h2><p>In the table \\(a\\ne0\\), angles are in radians and the reciprocal quadratic uses \\(c>0\\). For example, \\(\\int6e^{1-2x}\\,\\mathrm dx=-3e^{1-2x}+C\\).</p>",
+      "checks": "<ul><li>Use the whole original argument.</li><li>Add an arbitrary constant to an indefinite integral.</li><li>For definite integration, check that the interval has no excluded input and subtract lower from upper.</li></ul>",
+      "examTip": "<p>Verify signs and multipliers by differentiating your proposed primitive.</p><p>A definite integral evaluates the same primitive at both limits, so its arbitrary constant cancels.</p>"
+    }
+  },
+  "orig_9709_p3_int_trig_log": {
+    "sections": [
+      {
+        "id": "p3-integration-trig_log",
+        "title": "Reduce squared trigonometric functions",
+        "label": "Reduce squared trigonometric functions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a double-angle identity to replace a squared sine or cosine with terms you can integrate directly.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/integration/04_trig_identity.svg",
+              "alt": "Power reduction changes the expression, not the mathematical curve.",
+              "caption": "<p>Power reduction changes the expression, not the mathematical curve.</p>",
+              "width": 483,
+              "height": 180
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-integration-check-trig_log",
+            "title": "Evaluate a squared cosine exactly",
+            "prompt": "<p>Evaluate exactly \\(\\int_{0}^{\\frac{\\pi}{12}} 4 \\cos^{2}{\\left(2 x \\right)}\\,dx\\).</p>",
+            "fields": [
+              {
+                "key": "value",
+                "label": "Exact integral",
+                "type": "number",
+                "expected": "sqrt(3)/4 + pi/6"
+              }
+            ],
+            "hint": "<p>Find a primitive and check continuity before applying the limits.</p>",
+            "solution": "<p>Use cos²2x=(1+cos4x)/2. An antiderivative is \\(2 x + \\frac{\\sin{\\left(4 x \\right)}}{2}\\). The interval is contained in the real line. Evaluate \\(F(\\frac{\\pi}{12})-F(0)=\\frac{\\sqrt{3}}{4} + \\frac{\\pi}{6}-\\left(0\\right)\\) to obtain \\(\\frac{\\sqrt{3}}{4} + \\frac{\\pi}{6}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>An identity holds before and after the transformation. Carry the same argument and integration limits through the steps.</p>"
+          },
+          {
+            "kind": "integrationLab",
+            "id": "p3-integration-lab-trig_log",
+            "lab": "trig_log"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reduce squared trigonometric functions",
+        "question": "<p>Evaluate \\(\\int_0^{\\pi/6}(2\\cos x-3\\sin x)^2\\,dx\\).</p>",
+        "solution": [
+          "<p>First expand and transform every term:</p>",
+          "<p>\\[\\begin{aligned}(2\\cos x-3\\sin x)^2&amp;=4\\cos^2x-12\\sin x\\cos x+9\\sin^2x\\\\&amp;=\\tfrac{13}{2}-\\tfrac52\\cos2x-6\\sin2x.\\end{aligned}\\]</p>",
+          "<p>Integrate using the linear-argument rules:</p>",
+          "<p>$$\\left[\\frac{13x}{2}-\\frac54\\sin2x+3\\cos2x\\right]_0^{\\pi/6}</p><p>=\\frac{13\\pi}{12}-\\frac{5\\sqrt3}{8}-\\frac32.$$</p>",
+          "<p>The result must be non-negative because the integrand is a square. Its approximate value is \\(0.821\\), consistent with the geometry.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose an identity</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">What you see</th><th scope=\"col\">Rewrite before integrating</th></tr></thead><tbody><tr><th scope=\"row\">\\(\\sin^2u\\)</th><td>\\(\\frac{1-\\cos(2u)}2\\)</td></tr><tr><th scope=\"row\">\\(\\cos^2u\\)</th><td>\\(\\frac{1+\\cos(2u)}2\\)</td></tr><tr><th scope=\"row\">\\(\\sin u\\cos u\\)</th><td>\\(\\frac12\\sin(2u)\\)</td></tr><tr><th scope=\"row\">\\(\\tan u\\)</th><td>\\(\\frac{\\sin u}{\\cos u}\\), compare with the derivative of \\(\\cos u\\)</td></tr></tbody></table></div><h2>Match a logarithmic derivative</h2><p>When the numerator is \\(k f'(x)\\), the primitive of \\(\\frac{kf'(x)}{f(x)}\\) is \\(k\\ln|f(x)|+C\\) wherever \\(f\\ne0\\).</p><p>Example: \\(\\int\\tan(2x)\\,\\mathrm dx=-\\frac12\\ln|\\cos(2x)|+C\\), wherever it is defined.</p>",
+      "checks": "<ul><li>Double the whole angle.</li><li>Keep both the outside multiplier and the sign of the inner slope.</li><li>Locate any denominator zeros before evaluating a definite integral.</li></ul>",
+      "examTip": "<p>Derive or write the identity before integrating. If the interval crosses a singularity, the ordinary endpoint subtraction does not apply.</p><p>An identity holds before and after the transformation. Carry the same argument and integration limits through the steps.</p>"
+    }
+  },
+  "orig_9709_p3_int_partial_fractions": {
+    "sections": [
+      {
+        "id": "p3-integration-partial_fractions",
+        "title": "Integrate the terms of a partial fraction decomposition",
+        "label": "Integrate the terms of a partial fraction decomposition",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Separate the integrand into simpler terms and integrate each one on the original domain.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/integration/05_partial_fractions.svg",
+              "alt": "The original rational function is the sum of its simpler terms.",
+              "caption": "<p>The original rational function is the sum of its simpler terms.</p>",
+              "width": 491,
+              "height": 176
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-integration-check-partial_fractions",
+            "title": "Integrate three linear denominators",
+            "prompt": "<p>Evaluate exactly \\(\\int_{1}^{2} \\frac{3 x^{2} + 11 x + 18}{\\left(x + 1\\right) \\left(x + 3\\right) \\left(x + 6\\right)}\\,dx\\).</p>",
+            "fields": [
+              {
+                "key": "value",
+                "label": "Exact integral",
+                "type": "number",
+                "expected": "log(98304/60025)",
+                "constant": {
+                  "kind": "log"
+                }
+              }
+            ],
+            "hint": "<p>Find a primitive and check continuity before applying the limits.</p>",
+            "solution": "<p>Write the proper fraction as \\(\\frac{A}{x + 1} + \\frac{B}{x + 3} + \\frac{C}{x + 6}\\). Multiply by \\(x^{3} + 10 x^{2} + 27 x + 18\\) to obtain \\(3 x^{2} + 11 x + 18=A x^{2} + 9 A x + 18 A + B x^{2} + 7 B x + 6 B + C x^{2} + 4 C x + 3 C\\). Comparing coefficients gives \\(- A - B - C + 3=0\\), \\(- 9 A - 7 B - 4 C + 11=0\\), \\(- 18 A - 6 B - 3 C + 18=0\\). Solve to find \\(A=1\\), \\(B=-2\\), \\(C=4\\). Thus the integrand is \\(\\frac{4}{x + 6} - \\frac{2}{x + 3} + \\frac{1}{x + 1}\\). Integrate each term separately. An antiderivative is \\(\\ln{\\left(x + 1 \\right)} - 2 \\ln{\\left(x + 3 \\right)} + 4 \\ln{\\left(x + 6 \\right)}\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=\\ln{\\left(\\frac{12288}{25} \\right)}-\\left(\\ln{\\left(\\frac{2401}{8} \\right)}\\right)\\) to obtain \\(\\ln{\\left(\\frac{98304}{60025} \\right)}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Repeated factors need every denominator power in the decomposition. A squared denominator integrates to a reciprocal term.</p>"
+          },
+          {
+            "kind": "integrationLab",
+            "id": "p3-integration-lab-partial_fractions",
+            "lab": "partial_fractions"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Integrate the terms of a partial fraction decomposition",
+        "question": "<p>Find \\(\\int\\frac{x+9}{(x+2)(x+5)}\\,dx\\) for \\(x&gt;0\\).</p>",
+        "solution": [
+          "<p>Write \\(\\frac{x+9}{(x+2)(x+5)}=\\frac A{x+2}+\\frac B{x+5}\\). Multiply through:</p>",
+          "<p>\\[x+9=A(x+5)+B(x+2).\\]</p>",
+          "<p>At \\(x=-2\\), \\(7=3A\\), so \\(A=7/3\\). At \\(x=-5\\), \\(4=-3B\\), so \\(B=-4/3\\). Recombine to check the coefficients, then integrate:</p>",
+          "<p>\\[\\frac73\\ln(x+2)-\\frac43\\ln(x+5)+C.\\]</p>",
+          "<p>The substitutions at poles are made in the polynomial identity, not in the original rational expression.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Start with a proper fraction</h2><p>If the degrees are equal, subtract the constant quotient times the denominator. Decompose the remainder.</p><h2>Match each term to its integral</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Partial fraction</th><th scope=\"col\">Antiderivative term</th></tr></thead><tbody><tr><th scope=\"row\">\\(\\frac{A}{ax+b}\\)</th><td>\\(\\frac Aa\\ln|ax+b|\\)</td></tr><tr><th scope=\"row\">\\(\\frac D{(ax+b)^2}\\)</th><td>\\(-\\frac{D}{a(ax+b)}\\)</td></tr><tr><th scope=\"row\">\\(\\frac{Bx+D}{x^2+a^2}\\)</th><td>\\(\\frac B2\\ln(x^2+a^2)+\\frac Da\\tan^{-1}\\!\\left(\\frac xa\\right)\\)</td></tr></tbody></table></div><h2>One example</h2><p>\\(\\frac{5x+7}{(x+1)(x+3)}=\\frac1{x+1}+\\frac4{x+3}\\) gives \\(\\ln|x+1|+4\\ln|x+3|+C\\).</p>",
+      "checks": "<ul><li>Include every power of a repeated factor.</li><li>Check the chain multiplier on a logarithm.</li><li>Check both limits and the interval for poles.</li></ul>",
+      "examTip": "<p>Use absolute values in logarithms of signed linear factors. An antiderivative is valid on each interval where the original function is defined.</p><p>Repeated factors need every denominator power in the decomposition. A squared denominator integrates to a reciprocal term.</p>"
+    }
+  },
+  "orig_9709_p3_int_substitution": {
+    "sections": [
+      {
+        "id": "p3-integration-substitution",
+        "title": "Transform both endpoints and the differential",
+        "label": "Transform both endpoints and the differential",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Write the whole integrand in the new variable and transform both limits. Keep their order as produced by the substitution.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/integration/06_decreasing_substitution.svg",
+              "alt": "Decreasing substitutions reverse endpoint order; the differential supplies the corresponding sign.",
+              "caption": "<p>Decreasing substitutions reverse endpoint order; the differential supplies the corresponding sign.</p>",
+              "width": 491,
+              "height": 189
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-integration-check-substitution",
+            "title": "Transform the endpoints of a decreasing substitution",
+            "prompt": "<p>With \\(u=4-x\\), the limits x=1 and x=3 become respectively:</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "A",
+                "options": {
+                  "A": "3 and 1",
+                  "B": "1 and 3",
+                  "C": "0 and 2",
+                  "D": "-3 and -1"
+                }
+              }
+            ],
+            "hint": "<p>Check the domain and the mathematical rule.</p>",
+            "solution": "<p>Evaluate u at each endpoint in the original order.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A decreasing substitution reverses the transformed limits. Keep the minus sign from its differential until you reverse those limits.</p>"
+          },
+          {
+            "kind": "integrationLab",
+            "id": "p3-integration-lab-substitution",
+            "lab": "substitution"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Transform both endpoints and the differential",
+        "question": "<p>Using \\(u=x^2+6\\), find \\(\\int 5x(x^2+6)^3\\,dx\\).</p>",
+        "solution": [
+          "<p>Since \\(du=2x\\,dx\\), we have \\(5x\\,dx=\\tfrac52du\\). Thus</p>",
+          "<p>\\[\\int 5x(x^2+6)^3\\,dx=\\frac52\\int u^3\\,du=\\frac58u^4+C=\\frac58(x^2+6)^4+C.\\]</p>",
+          "<p>A differentiation check yields \\(\\tfrac58\\cdot4(x^2+6)^3\\cdot2x\\) as required.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Replace every part of the integral</h2><p>For \\(u=g(x)\\), write \\(\\mathrm du=g'(x)\\,\\mathrm dx\\). Rewrite any remaining \\(x\\) factors in terms of \\(u\\).</p><h2>Finish in the right variable</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integral type</th><th scope=\"col\">How to finish</th></tr></thead><tbody><tr><th scope=\"row\">Indefinite</th><td>Restore the original variable and add \\(C\\).</td></tr><tr><th scope=\"row\">Definite</th><td>Use the transformed limits in their given order, or restore the original variable and keep the original limits.</td></tr></tbody></table></div><h2>One example</h2><p>\\(\\int_0^4\\sqrt{9-2x}\\,\\mathrm dx\\) becomes \\(-\\frac12\\int_9^1u^{\\frac12}\\,\\mathrm du\\) with \\(u=9-2x\\). Swap the limits to find \\(\\frac13(27-1)=\\frac{26}3\\).</p>",
+      "checks": "<ul><li>Form the new differential with its sign and scale.</li><li>Rewrite the entire integrand in one variable.</li><li>Use endpoint values for the variable in the antiderivative.</li></ul>",
+      "examTip": "<p>With \\(u=\\sin x\\), keep one \\(\\cos x\\) for the differential and replace each extra \\(\\cos^2x\\) by \\(1-u^2\\).</p><p>A decreasing substitution reverses the transformed limits. Keep the minus sign from its differential until you reverse those limits.</p>"
+    }
+  },
+  "orig_9709_p3_int_parts": {
+    "sections": [
+      {
+        "id": "p3-integration-parts",
+        "title": "Choose factors so the remaining integral is simpler",
+        "label": "Choose factors so the remaining integral is simpler",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose a factor that simplifies when differentiated. Integrate the other factor, then evaluate the boundary product and subtract the remaining integral.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/integration/07_parts_derivation.svg",
+              "alt": "Integration by parts is the product rule rearranged.",
+              "caption": "<p>Integration by parts is the product rule rearranged.</p>",
+              "width": 477,
+              "height": 185
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-integration-check-parts",
+            "title": "Integrate a logarithm exactly",
+            "prompt": "<p>Evaluate exactly \\(\\int_{1}^{2} \\ln{\\left(3 x \\right)}\\,dx\\).</p>",
+            "fields": [
+              {
+                "key": "value",
+                "label": "Exact integral",
+                "type": "number",
+                "expected": "-1 + log(12)",
+                "constant": {
+                  "kind": "log"
+                }
+              }
+            ],
+            "hint": "<p>Find a primitive and check continuity before applying the limits.</p>",
+            "solution": "<p>Choose u=ln(3x), dv=dx. Then du=dx/x and v=x. An antiderivative is \\(x \\ln{\\left(3 x \\right)} - x\\). The interval is contained in x&gt;0. Evaluate \\(F(2)-F(1)=-2 + 2 \\ln{\\left(6 \\right)}-\\left(-1 + \\ln{\\left(3 \\right)}\\right)\\) to obtain \\(-1 + \\ln{\\left(12 \\right)}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Apply both limits to the boundary product. When using integration by parts again, look for a simpler remaining integrand.</p>"
+          },
+          {
+            "kind": "integrationLab",
+            "id": "p3-integration-lab-parts",
+            "lab": "parts"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choose factors so the remaining integral is simpler",
+        "question": "<p>Find \\(\\int (x-2)e^{3x}\\,dx\\).</p>",
+        "solution": [
+          "<p>Choose \\(u=x-2\\), \\(dv=e^{3x}dx\\), so \\(du=dx\\) and \\(v=e^{3x}/3\\).</p>",
+          "<p>\\[\\begin{aligned}\\int (x-2)e^{3x}\\,dx&amp;=\\frac{(x-2)e^{3x}}{3}-\\int\\frac{e^{3x}}3\\,dx\\\\&amp;=\\frac{(x-2)e^{3x}}3-\\frac{e^{3x}}9+C\\\\&amp;=\\frac{(3x-7)e^{3x}}9+C.\\end{aligned}\\]</p>",
+          "<p>Check using the product rule.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Reverse the product rule: \\(\\int uv'\\,dx=uv-\\int u'v\\,dx\\). Pick \\(u\\) to simplify by differentiation and \\(v'\\) to give an easy primitive.</p>",
+      "checks": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Useful choice</th></tr></thead><tbody><tr><th scope=\"row\">Polynomial times \\(e^{kx}\\) or \\(\\sin kx\\)</th><td>Take the polynomial as \\(u\\). Repeat if a polynomial factor remains.</td></tr><tr><th scope=\"row\">\\(\\ln x\\) or \\(\\arctan x\\)</th><td>Take the named function as \\(u\\). With an isolated function use \\(v'=1\\). If the remainder includes \\(\\frac{x^2}{1+x^2}\\), rewrite it as \\(1-\\frac1{1+x^2}\\).</td></tr><tr><th scope=\"row\">Definite product</th><td>Evaluate \\([uv]_a^b\\) and the remaining integral on the same interval.</td></tr></tbody></table></div><ul><li>Track the sign in \\(uv-\\int u'v\\,dx\\).</li><li>Use one final integration constant for an indefinite primitive.</li><li>Differentiate your result for a quick check.</li></ul>",
+      "examTip": "<p>Keep the lower endpoint in the calculation even when part of the product vanishes at zero.</p><p>Apply both limits to the boundary product. When using integration by parts again, look for a simpler remaining integrand.</p>"
+    }
+  }
+}

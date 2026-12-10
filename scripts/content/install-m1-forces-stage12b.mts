@@ -44,6 +44,7 @@ const pure3Editions = {
   logarithms: { baseline: "1.0.0", keep: 55, add: 35 },
   trigonometry: { baseline: "1.0.1", keep: 55, add: 35 },
   differentiation: { baseline: "1.0.0", keep: 55, add: 35 },
+  integration: { baseline: "1.0.0", keep: 55, add: 35 },
 };
 const pure3Flags = Object.entries(pure3Editions).filter(([flag]) => process.argv.includes("--p3-" + flag));
 const pure3Edition = pure3Flags[0];

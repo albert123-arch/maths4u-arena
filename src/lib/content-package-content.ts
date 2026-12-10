@@ -79,6 +79,7 @@ import p3TrigonometryStage12D from "../../content/original/9709-p3/trigonometry-
 import p3Differentiation from "../../content/original/9709-p3/differentiation-v1.json";
 import p3DifferentiationStage12D from "../../content/original/9709-p3/differentiation-stage12d.json";
 import p3Integration from "../../content/original/9709-p3/integration-v1.json";
+import p3IntegrationStage12D from "../../content/original/9709-p3/integration-stage12d.json";
 import p3NumericalMethods from "../../content/original/9709-p3/numerical-methods-v1.json";
 import p3Vectors from "../../content/original/9709-p3/vectors-v1.json";
 import p3DifferentialEquations from "../../content/original/9709-p3/differential-equations-v1.json";
@@ -307,6 +308,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p3Logarithms, { ...p3LogarithmsStage12D, lessons: p3Logarithms.lessons }),
   reviseLearningChapter(p3Trigonometry, { ...p3TrigonometryStage12D, lessons: p3Trigonometry.lessons }),
   reviseLearningChapter(p3Differentiation, { ...p3DifferentiationStage12D, lessons: p3Differentiation.lessons }),
+  reviseLearningChapter(p3Integration, { ...p3IntegrationStage12D, lessons: p3Integration.lessons }),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),

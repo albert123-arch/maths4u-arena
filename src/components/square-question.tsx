@@ -144,7 +144,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
     return () => { pendingFocus.current = focused instanceof HTMLElement ? focused : null; };
   }
   return <article className="square-question"><QuestionStatement question={q} heading={heading} /><AdminArchiveLinks uid={q.uid}/>
-    {q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
+    {!topic.lessonId.startsWith("orig_9709_p3_int_") && q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
     {q.fields.length>0&&<form ref={form} onSubmit={async e => {
       e.preventDefault(); const restoreFocus = preserveFocus(); setBusy(true); setError(null); setAttempted(true); save(answers, helpUsed, undefined, true);
       onActivity?.({ attempted: true });

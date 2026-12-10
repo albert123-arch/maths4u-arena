@@ -309,3 +309,7 @@ The [Chapter 3 edition](arena-stage12d-trigonometry.md) adds 35 tasks, five teac
 ## Stage 12D · Pure 3 Differentiation · 11 December 2026
 
 The [Chapter 4 edition](arena-stage12d-differentiation.md) adds 35 tasks and five teaching sections. The isolated import retained 55 prior tasks. Seven Chromium cases verified both viewport widths, A4 sheets, Classroom Mode and View as student.
+
+## Stage 12D · Pure 3 Integration · 11 December 2026
+
+The [Chapter 5 edition](arena-stage12d-integration.md) adds 35 tasks and five teaching sections from the mapped Integration bank. The dry run and apply preserved 55 prior tasks. Eight Chromium cases covered both widths, A4 printing, the corrected field instruction and worked-solution access.
