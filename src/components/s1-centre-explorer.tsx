@@ -5,18 +5,21 @@ import { centreLabs, statisticReadings, type CentreLab, type StatisticLab } from
 import { variationLabs, type VariationLab } from "@/lib/s1-variation-model";
 import { probabilityLabs, type ProbabilityLab } from "@/lib/s1-probability-model";
 import { countingLabs, type CountingLab } from "@/lib/s1-counting-model";
+import { distributionLabs, type DistributionLab } from "@/lib/s1-discrete-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
 const format = (n: number) => Number.isSafeInteger(n) ? String(n) : Number(n.toPrecision(4)).toString();
 
 type StatisticsMode = { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab } |
-  { chapter: "probability"; lab: ProbabilityLab } | { chapter: "counting"; lab: CountingLab };
+  { chapter: "probability"; lab: ProbabilityLab } | { chapter: "counting"; lab: CountingLab } |
+  { chapter: "distributions"; lab: DistributionLab };
 
 export default function CentreExplorer(props: StatisticsMode) {
   const lab = props.chapter === "centre" ? centreLabs[props.lab] : props.chapter === "variation"
-    ? variationLabs[props.lab] : props.chapter === "probability" ? probabilityLabs[props.lab] : countingLabs[props.lab];
-  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob", counting: "s1count" };
+    ? variationLabs[props.lab] : props.chapter === "probability" ? probabilityLabs[props.lab]
+      : props.chapter === "counting" ? countingLabs[props.lab] : distributionLabs[props.lab];
+  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob", counting: "s1count", distributions: "s1dist" };
   const model = `${prefixes[props.chapter]}-${props.lab}`;
   return <StatisticsExplorer key={model} lab={lab} model={model} />;
 }
@@ -26,6 +29,7 @@ function StatisticsExplorer({ lab, model }: { lab: StatisticLab; model: string }
   const [entry, setEntry] = useState(String(parameter.initial));
   const id = useId();
   const readings = statisticReadings(lab, entry);
+  const distribution = lab.display === "distribution";
   const low = Math.min(0, ...readings.map(([, value]) => value));
   const high = Math.max(1, ...readings.map(([, value]) => value));
   const x = (value: number) => 174 + 128 * (value - low) / (high - low);
@@ -43,7 +47,9 @@ function StatisticsExplorer({ lab, model }: { lab: StatisticLab; model: string }
         <text x="352" y="15" textAnchor="end" fontSize="12" fill="currentColor">{format(value)}</text>
       </g>)}
     </svg></DiagramZoom>}
-    results={<div role="status">{readings.length ? <dl>{readings.map(([label, value]) =>
-      <div key={label}><dt>{label}</dt><dd>{format(value)}</dd></div>)}</dl> :
-      <p>Enter a whole number from {parameter.min} to {parameter.max}.</p>}</div>} />;
+    results={<div role="status">{readings.length === 0 ? <p>Enter a whole number from {parameter.min} to {parameter.max}.</p>
+      : distribution ? <table aria-label="Probability distribution"><thead><tr><th scope="col">Value</th><th scope="col">Probability</th></tr></thead>
+        <tbody>{readings.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{format(value)}</td></tr>)}</tbody>
+      </table> : <dl>{readings.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{format(value)}</dd></div>)}</dl>}
+    </div>} />;
 }

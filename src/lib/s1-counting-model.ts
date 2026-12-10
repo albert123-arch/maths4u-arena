@@ -14,7 +14,7 @@ function arrangements(n: number, r: number) {
 }
 
 const factorial = (n: number) => arrangements(n, n);
-const choose = (n: number, r: number) => r < 0 || r > n ? zero : arrangements(n, r) / factorial(r);
+export const choose = (n: number, r: number) => r < 0 || r > n ? zero : arrangements(n, r) / factorial(r);
 
 export const countingLabs: Record<CountingLab, StatisticLab> = {
   slots: {

@@ -1,0 +1,1903 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "retiredQuestions": [],
+  "practicePool": true,
+  "questions": [
+    {
+      "id": "S1DIST-6-BANK-013",
+      "family_uid": "S1DIST-6-BANK-013",
+      "lesson": "tables_parameters",
+      "title": "Find variance from a distribution table",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(4\\)",
+            "B": "\\(2\\)",
+            "C": "\\(3\\)",
+            "D": "\\(6\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>The distribution of \\(X\\) is given below.</p><table><thead><tr><th>\\(x\\)</th><th>0</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{3}{10}\\)</td><td>\\(u\\)</td><td>\\(1/5\\)</td></tr></tbody></table><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(4\\)  B. \\(2\\)  C. \\(3\\)  D. \\(6\\)</p>",
+      "answer_html": "<p>\\(3\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=7,\\quad \\operatorname{Var}(X)=7-(2)^2=3.\\]</p><p>Answer: \\(3\\).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-013. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-018",
+      "family_uid": "S1DIST-6-BANK-018",
+      "lesson": "tables_parameters",
+      "title": "Use the valid normalising root",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "B",
+          "options": {
+            "A": "\\(\\frac{187}{25}\\)",
+            "B": "\\(\\frac{162}{25}\\)",
+            "C": "\\(\\frac{137}{25}\\)",
+            "D": "\\(\\frac{324}{25}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>\\(X\\) takes values 0, 2 and 8. Their respective probabilities are \\(u^2\\), \\(u\\) and \\(1-\\frac{6}{25}\\).</p><p>Find \\(E(X)\\).</p><p>A. \\(\\frac{187}{25}\\)  B. \\(\\frac{162}{25}\\)  C. \\(\\frac{137}{25}\\)  D. \\(\\frac{324}{25}\\)</p>",
+      "answer_html": "<p>\\(\\frac{162}{25}\\)</p>",
+      "hint_html": "<p>Use the probability-weighted mean.</p>",
+      "solution_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(0)\\times \\frac{1}{25} + (2)\\times \\frac{1}{5} + (8)\\times \\frac{19}{25}=\\frac{162}{25}.\\]</p><p>Answer: \\(\\frac{162}{25}\\) (approximately 6.48).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option B.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-018. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-020",
+      "family_uid": "S1DIST-6-BANK-020",
+      "lesson": "finite_experiments",
+      "title": "Count ordered spinner sums",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(\\frac{29}{9}\\)",
+            "B": "\\(\\frac{11}{9}\\)",
+            "C": "\\(\\frac{20}{9}\\)",
+            "D": "\\(\\frac{40}{9}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 0, 1, 3 and 1, 2, 3. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=A+B\\).</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{29}{9}\\)  B. \\(\\frac{11}{9}\\)  C. \\(\\frac{20}{9}\\)  D. \\(\\frac{40}{9}\\)</p>",
+      "answer_html": "<p>\\(\\frac{20}{9}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{40}{3},\\quad \\operatorname{Var}(X)=\\frac{40}{3}-(\\frac{10}{3})^2=\\frac{20}{9}.\\]</p><p>Answer: \\(\\frac{20}{9}\\) (approximately 2.22).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-020. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-026",
+      "family_uid": "S1DIST-6-BANK-026",
+      "lesson": "finite_experiments",
+      "title": "Apply a score rule to each pair",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "D",
+          "options": {
+            "A": "\\(\\frac{605}{81}\\)",
+            "B": "\\(\\frac{443}{81}\\)",
+            "C": "\\(\\frac{1048}{81}\\)",
+            "D": "\\(\\frac{524}{81}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 0, 1, 3 and 0, 1, 4. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=A+B\\) if \\(A&gt;0\\), and \\(X=2B\\) if \\(A=0\\).</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{605}{81}\\)  B. \\(\\frac{443}{81}\\)  C. \\(\\frac{1048}{81}\\)  D. \\(\\frac{524}{81}\\)</p>",
+      "answer_html": "<p>\\(\\frac{524}{81}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{172}{9},\\quad \\operatorname{Var}(X)=\\frac{172}{9}-(\\frac{32}{9})^2=\\frac{524}{81}.\\]</p><p>Answer: \\(\\frac{524}{81}\\) (approximately 6.47).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option D.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-026. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-027",
+      "family_uid": "S1DIST-6-BANK-027",
+      "lesson": "without_replacement",
+      "title": "Count physical subsets",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "D",
+          "options": {
+            "A": "\\(\\frac{73}{49}\\)",
+            "B": "\\(-\\frac{25}{49}\\)",
+            "C": "\\(\\frac{48}{49}\\)",
+            "D": "\\(\\frac{24}{49}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>A box contains 4 red and 3 blue counters. A random sample of 4 counters is taken without replacement. \\(X\\) is the number of red counters selected.</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{73}{49}\\)  B. \\(-\\frac{25}{49}\\)  C. \\(\\frac{48}{49}\\)  D. \\(\\frac{24}{49}\\)</p>",
+      "answer_html": "<p>\\(\\frac{24}{49}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{40}{7},\\quad \\operatorname{Var}(X)=\\frac{40}{7}-(\\frac{16}{7})^2=\\frac{24}{49}.\\]</p><p>Answer: \\(\\frac{24}{49}\\) (approximately 0.49).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option D.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-027. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-031",
+      "family_uid": "S1DIST-6-BANK-031",
+      "lesson": "without_replacement",
+      "title": "Use the first red position",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(\\frac{143}{80}\\)",
+            "B": "\\(-\\frac{17}{80}\\)",
+            "C": "\\(\\frac{63}{80}\\)",
+            "D": "\\(\\frac{63}{40}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>A bag contains 3 red and 3 blue counters. They are drawn one at a time, without replacement. \\(X\\) is the position of the first red counter in the random order.</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{143}{80}\\)  B. \\(-\\frac{17}{80}\\)  C. \\(\\frac{63}{80}\\)  D. \\(\\frac{63}{40}\\)</p>",
+      "answer_html": "<p>\\(\\frac{63}{80}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{77}{20},\\quad \\operatorname{Var}(X)=\\frac{77}{20}-(\\frac{7}{4})^2=\\frac{63}{80}.\\]</p><p>Answer: \\(\\frac{63}{80}\\) (approximately 0.787).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-031. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-032",
+      "family_uid": "S1DIST-6-BANK-032",
+      "lesson": "conditional_processes",
+      "title": "Redistribute the rerolled mass",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\frac{131}{36}\\)",
+            "B": "\\(\\frac{167}{36}\\)",
+            "C": "\\(\\frac{95}{36}\\)",
+            "D": "\\(\\frac{131}{18}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>A fair spinner is labelled 0, 1, 2, 5. If its score is 0, a second independent fair spinner labelled -1, 0, 3 is spun and replaces the first score. Otherwise the first score is retained. \\(X\\) is the final score.</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{131}{36}\\)  B. \\(\\frac{167}{36}\\)  C. \\(\\frac{95}{36}\\)  D. \\(\\frac{131}{18}\\)</p>",
+      "answer_html": "<p>\\(\\frac{131}{36}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{25}{3},\\quad \\operatorname{Var}(X)=\\frac{25}{3}-(\\frac{13}{6})^2=\\frac{131}{36}.\\]</p><p>Answer: \\(\\frac{131}{36}\\) (approximately 3.64).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option A.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-032. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-034",
+      "family_uid": "S1DIST-6-BANK-034",
+      "lesson": "conditional_processes",
+      "title": "Use the terminal event in a retry model",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\frac{242181639}{100000000}\\)",
+            "B": "\\(\\frac{342181639}{100000000}\\)",
+            "C": "\\(\\frac{142181639}{100000000}\\)",
+            "D": "\\(\\frac{242181639}{50000000}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>An independent trial succeeds with probability \\(\\frac{3}{10}\\). The process ends at the first success or after 4 trials. \\(X\\) counts the failures actually observed.</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{242181639}{100000000}\\)  B. \\(\\frac{342181639}{100000000}\\)  C. \\(\\frac{142181639}{100000000}\\)  D. \\(\\frac{242181639}{50000000}\\)</p>",
+      "answer_html": "<p>\\(\\frac{242181639}{100000000}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{55657}{10000},\\quad \\operatorname{Var}(X)=\\frac{55657}{10000}-(\\frac{17731}{10000})^2=\\frac{242181639}{100000000}.\\]</p><p>Answer: \\(\\frac{242181639}{100000000}\\) (approximately 2.42).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option A.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-034. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-035",
+      "family_uid": "S1DIST-6-BANK-035",
+      "lesson": "inverse_applications",
+      "title": "Use a fair entry fee",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(\\frac{7219}{400}\\)",
+            "B": "\\(\\frac{6419}{400}\\)",
+            "C": "\\(\\frac{6819}{400}\\)",
+            "D": "\\(\\frac{6819}{200}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>A game pays one of the gross prizes [0, 6, 11] dollars with probabilities \\(\\frac{7}{10}\\), \\(\\frac{3}{20}\\), \\(\\frac{3}{20}\\) respectively. A player pays a fixed entry fee \\(c\\) dollars.</p><p>Find the variance of net gain at this fee.</p><p>A. \\(\\frac{7219}{400}\\)  B. \\(\\frac{6419}{400}\\)  C. \\(\\frac{6819}{400}\\)  D. \\(\\frac{6819}{200}\\)</p>",
+      "answer_html": "<p>\\(\\frac{6819}{400}\\)</p>",
+      "hint_html": "<p>Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p>",
+      "solution_html": "<p>Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p><p>Answer: \\(\\frac{6819}{400}\\) (approximately 17).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-035. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-036",
+      "family_uid": "S1DIST-6-BANK-036",
+      "lesson": "inverse_applications",
+      "title": "Find a missing value from the expectation",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "D",
+          "options": {
+            "A": "\\(\\frac{395}{16}\\)",
+            "B": "\\(\\frac{363}{16}\\)",
+            "C": "\\(\\frac{379}{8}\\)",
+            "D": "\\(\\frac{379}{16}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>The distribution has values \\(-2\\), \\(1\\) and \\(t\\) with respective probabilities \\(1/4\\), \\(1/4\\) and \\(1/2\\). Its mean is \\(\\frac{17}{4}\\).</p><p>Find \\(\\operatorname{Var}(X)\\).</p><p>A. \\(\\frac{395}{16}\\)  B. \\(\\frac{363}{16}\\)  C. \\(\\frac{379}{8}\\)  D. \\(\\frac{379}{16}\\)</p>",
+      "answer_html": "<p>\\(\\frac{379}{16}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{167}{4},\\quad \\operatorname{Var}(X)=\\frac{167}{4}-(\\frac{17}{4})^2=\\frac{379}{16}.\\]</p><p>Answer: \\(\\frac{379}{16}\\) (approximately 23.7).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Option D.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-036. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-037",
+      "family_uid": "S1DIST-6-BANK-037",
+      "lesson": "tables_parameters",
+      "title": "Check which parameters give valid probabilities",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "7/20"
+        }
+      ],
+      "prompt_html": "<p>A proposed distribution has values 0, 1 and 8 with probabilities \\(u\\), \\(u+\\frac{3}{10}\\) and \\(1-2u-\\frac{3}{10}\\) respectively.</p><p>Find the greatest possible value of \\(u\\).</p>",
+      "answer_html": "<p>\\(\\frac{7}{20}\\)</p>",
+      "hint_html": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{3}{10}\\ge0\\). Hence \\(u\\le \\frac{7}{20}\\).</p>",
+      "solution_html": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{3}{10}\\ge0\\). Hence \\(u\\le \\frac{7}{20}\\).</p><p>Answer: \\(\\frac{7}{20}\\) (approximately 0.35).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{3}{10}\\ge0\\). Hence \\(u\\le \\frac{7}{20}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{7}{20}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-037. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-053",
+      "family_uid": "S1DIST-6-BANK-053",
+      "lesson": "tables_parameters",
+      "title": "Recover the remaining mass",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "84/25"
+        }
+      ],
+      "prompt_html": "<p>The distribution of \\(X\\) is given below.</p><table><thead><tr><th>\\(x\\)</th><th>0</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{2}{5}\\)</td><td>\\(u\\)</td><td>\\(1/5\\)</td></tr></tbody></table><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{84}{25}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{33}{5},\\quad \\operatorname{Var}(X)=\\frac{33}{5}-(\\frac{9}{5})^2=\\frac{84}{25}.\\]</p><p>Answer: \\(\\frac{84}{25}\\) (approximately 3.36).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{33}{5},\\quad \\operatorname{Var}(X)=\\frac{33}{5}-(\\frac{9}{5})^2=\\frac{84}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{84}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-053. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-038",
+      "family_uid": "S1DIST-6-BANK-038",
+      "lesson": "finite_experiments",
+      "title": "Find spread for a scoring rule",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "1052/81"
+        }
+      ],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 1, 2, 4 and 2, 3, 6. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X\\) is the lowest common multiple of A and B.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{1052}{81}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{143}{3},\\quad \\operatorname{Var}(X)=\\frac{143}{3}-(\\frac{53}{9})^2=\\frac{1052}{81}.\\]</p><p>Answer: \\(\\frac{1052}{81}\\) (approximately 13).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{143}{3},\\quad \\operatorname{Var}(X)=\\frac{143}{3}-(\\frac{53}{9})^2=\\frac{1052}{81}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{1052}{81}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-038. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-060",
+      "family_uid": "S1DIST-6-BANK-060",
+      "lesson": "finite_experiments",
+      "title": "Find a grouped score from spinner results",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "40/9"
+        }
+      ],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 0, 1, 4 and 1, 2, 4. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=A+B\\).</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{40}{9}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{184}{9},\\quad \\operatorname{Var}(X)=\\frac{184}{9}-(4)^2=\\frac{40}{9}.\\]</p><p>Answer: \\(\\frac{40}{9}\\) (approximately 4.44).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{184}{9},\\quad \\operatorname{Var}(X)=\\frac{184}{9}-(4)^2=\\frac{40}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{40}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-060. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-039",
+      "family_uid": "S1DIST-6-BANK-039",
+      "lesson": "without_replacement",
+      "title": "Count how many labels are represented",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "4/25"
+        }
+      ],
+      "prompt_html": "<p>A bag contains 6 physical cards labelled 0, 0, 1, 1, 2, 2. A random sample of 2 cards is taken without replacement. \\(X\\) is the number of distinct labels represented.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{4}{25}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{5},\\quad \\operatorname{Var}(X)=\\frac{17}{5}-(\\frac{9}{5})^2=\\frac{4}{25}.\\]</p><p>Answer: \\(\\frac{4}{25}\\) (approximately 0.16).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{5},\\quad \\operatorname{Var}(X)=\\frac{17}{5}-(\\frac{9}{5})^2=\\frac{4}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{4}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-039. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-040",
+      "family_uid": "S1DIST-6-BANK-040",
+      "lesson": "without_replacement",
+      "title": "Find the last red position",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "28/75"
+        }
+      ],
+      "prompt_html": "<p>A bag contains 4 red and 2 blue counters. They are drawn one at a time, without replacement. \\(X\\) is the position of the last red counter in the random order.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{28}{75}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{476}{15},\\quad \\operatorname{Var}(X)=\\frac{476}{15}-(\\frac{28}{5})^2=\\frac{28}{75}.\\]</p><p>Answer: \\(\\frac{28}{75}\\) (approximately 0.373).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{476}{15},\\quad \\operatorname{Var}(X)=\\frac{476}{15}-(\\frac{28}{5})^2=\\frac{28}{75}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{28}{75}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-040. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-042",
+      "family_uid": "S1DIST-6-BANK-042",
+      "lesson": "conditional_processes",
+      "title": "Condition a sample distribution",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "3150/6889"
+        }
+      ],
+      "prompt_html": "<p>From 6 red and 3 blue distinct tokens, three are chosen uniformly without replacement. It is known that at least one is red. \\(X\\) is the number of red tokens in this conditional experiment.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{3150}{6889}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{378}{83},\\quad \\operatorname{Var}(X)=\\frac{378}{83}-(\\frac{168}{83})^2=\\frac{3150}{6889}.\\]</p><p>Answer: \\(\\frac{3150}{6889}\\) (approximately 0.457).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{378}{83},\\quad \\operatorname{Var}(X)=\\frac{378}{83}-(\\frac{168}{83})^2=\\frac{3150}{6889}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{3150}{6889}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-042. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-046",
+      "family_uid": "S1DIST-6-BANK-046",
+      "lesson": "conditional_processes",
+      "title": "Include the capped outcome",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "766644/390625"
+        }
+      ],
+      "prompt_html": "<p>Independent attempts succeed with probability \\(\\frac{2}{5}\\). Attempts stop at the first success or after 5 attempts, whichever happens first. \\(X\\) is the number of attempts actually made.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+      "answer_html": "<p>\\(\\frac{766644}{390625}\\)</p>",
+      "hint_html": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+      "solution_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{4549}{625},\\quad \\operatorname{Var}(X)=\\frac{4549}{625}-(\\frac{1441}{625})^2=\\frac{766644}{390625}.\\]</p><p>Answer: \\(\\frac{766644}{390625}\\) (approximately 1.96).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{4549}{625},\\quad \\operatorname{Var}(X)=\\frac{4549}{625}-(\\frac{1441}{625})^2=\\frac{766644}{390625}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{766644}{390625}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-046. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-047",
+      "family_uid": "S1DIST-6-BANK-047",
+      "lesson": "inverse_applications",
+      "title": "Use both valid signs",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "3"
+        }
+      ],
+      "prompt_html": "<p>\\(X\\) takes the values 0 and \\(t\\) with equal probability. Its variance is \\(9\\). The real number \\(t\\) is non-zero.</p><p>Find the greatest possible expectation.</p>",
+      "answer_html": "<p>\\(3\\)</p>",
+      "hint_html": "<p>The positive root gives the larger mean, \\(t/2\\).</p>",
+      "solution_html": "<p>The positive root gives the larger mean, \\(t/2\\).</p><p>Answer: \\(3\\).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The positive root gives the larger mean, \\(t/2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(3\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-047. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-050",
+      "family_uid": "S1DIST-6-BANK-050",
+      "lesson": "inverse_applications",
+      "title": "Compare two expected rewards",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "1/2"
+        }
+      ],
+      "prompt_html": "<p>Two games have the following net-score distributions.</p><p>Game A:</p><table><thead><tr><th>\\(x\\)</th><th>\\(-4\\)</th><th>\\(8\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{3}{5}\\)</td><td>\\(\\frac{2}{5}\\)</td></tr></tbody></table><p>Game B:</p><table><thead><tr><th>\\(x\\)</th><th>\\(0\\)</th><th>\\(1\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{2}\\)</td><td>\\(\\frac{1}{2}\\)</td></tr></tbody></table><p>Find the expected net score in game B.</p>",
+      "answer_html": "<p>\\(\\frac{1}{2}\\)</p>",
+      "hint_html": "<p>Multiply each net score by its probability and add.</p>",
+      "solution_html": "<p>Multiply each net score by its probability and add.</p><p>Answer: \\(\\frac{1}{2}\\) (approximately 0.5).</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Multiply each net score by its probability and add.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{1}{2}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-050. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-061",
+      "family_uid": "S1DIST-6-BANK-061",
+      "lesson": "tables_parameters",
+      "title": "Complete a probability distribution",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>The distribution of \\(X\\) is given below.</p><table><thead><tr><th>\\(x\\)</th><th>0</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(u\\)</td><td>\\(1/5\\)</td></tr></tbody></table><ol class=\"parts\" type=\"a\"><li><p>Find \\(u\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{3}{5}\\)</p></li><li><p>\\(\\frac{11}{5}\\)</p></li><li><p>\\(\\frac{64}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Normalise: \\(u=1-\\frac{1}{5}-1/5\\).</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Normalise: \\(u=1-\\frac{1}{5}-1/5\\).</p><p>Answer: \\(\\frac{3}{5}\\) (approximately 0.6).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(0)\\times \\frac{1}{5} + (2)\\times \\frac{3}{5} + (5)\\times \\frac{1}{5}=\\frac{11}{5}.\\]</p><p>Answer: \\(\\frac{11}{5}\\) (approximately 2.2).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{37}{5},\\quad \\operatorname{Var}(X)=\\frac{37}{5}-(\\frac{11}{5})^2=\\frac{64}{25}.\\]</p><p>Answer: \\(\\frac{64}{25}\\) (approximately 2.56).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Normalise: \\(u=1-\\frac{1}{5}-1/5\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{3}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(0)\\times \\frac{1}{5} + (2)\\times \\frac{3}{5} + (5)\\times \\frac{1}{5}=\\frac{11}{5}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{11}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{37}{5},\\quad \\operatorname{Var}(X)=\\frac{37}{5}-(\\frac{11}{5})^2=\\frac{64}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{64}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 6,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-061. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-065",
+      "family_uid": "S1DIST-6-BANK-065",
+      "lesson": "tables_parameters",
+      "title": "Solve for two missing probabilities",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>The distribution is given below.</p><table><thead><tr><th>\\(x\\)</th><th>-1</th><th>2</th><th>7</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(u\\)</td><td>\\(1/5\\)</td><td>\\(w\\)</td></tr></tbody></table><p>\\(E(X)=\\frac{22}{5}\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(u\\).</p></li><li><p>Find \\(w\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{1}{5}\\)</p></li><li><p>\\(\\frac{3}{5}\\)</p></li><li><p>\\(\\frac{276}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u+w=4/5\\) and \\(-u+2/5+7w=\\frac{22}{5}\\). Substitute \\(w=4/5-u\\) and solve.</p></li><li><p>Subtract the calculated value of \\(u\\) from \\(4/5\\).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(u+w=4/5\\) and \\(-u+2/5+7w=\\frac{22}{5}\\). Substitute \\(w=4/5-u\\) and solve.</p><p>Answer: \\(\\frac{1}{5}\\) (approximately 0.2).</p></li><li><p>Subtract the calculated value of \\(u\\) from \\(4/5\\).</p><p>Answer: \\(\\frac{3}{5}\\) (approximately 0.6).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{152}{5},\\quad \\operatorname{Var}(X)=\\frac{152}{5}-(\\frac{22}{5})^2=\\frac{276}{25}.\\]</p><p>Answer: \\(\\frac{276}{25}\\) (approximately 11).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(u+w=4/5\\) and \\(-u+2/5+7w=\\frac{22}{5}\\). Substitute \\(w=4/5-u\\) and solve.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{1}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the calculated value of \\(u\\) from \\(4/5\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{3}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{152}{5},\\quad \\operatorname{Var}(X)=\\frac{152}{5}-(\\frac{22}{5})^2=\\frac{276}{25}.\\]</p>"
+            },
+            {
+              "code": "A1FT",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{276}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 6,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-065. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-068",
+      "family_uid": "S1DIST-6-BANK-068",
+      "lesson": "tables_parameters",
+      "title": "Bound a probability parameter",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A proposed distribution has values 0, 1 and 6 with probabilities \\(u\\), \\(u+\\frac{1}{10}\\) and \\(1-2u-\\frac{1}{10}\\) respectively.</p><ol class=\"parts\" type=\"a\"><li><p>Find the greatest possible value of \\(u\\).</p></li><li><p>Explain why checking only the sum of the probabilities is insufficient.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{9}{20}\\)</p></li><li><p>The entries sum to 1 for every u, including values for which one or more entries are negative. A valid distribution also requires every probability to be non-negative.</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{1}{10}\\ge0\\). Hence \\(u\\le \\frac{9}{20}\\).</p></li><li><p>Identify the defining property or condition and explain how it applies.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{1}{10}\\ge0\\). Hence \\(u\\le \\frac{9}{20}\\).</p><p>Answer: \\(\\frac{9}{20}\\) (approximately 0.45).</p></li><li><p>The entries sum to 1 for every u, including values for which one or more entries are negative. A valid distribution also requires every probability to be non-negative.</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{1}{10}\\ge0\\). Hence \\(u\\le \\frac{9}{20}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{9}{20}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Recognise automatic normalisation.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Require non-negative entries.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 4,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-068. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-069",
+      "family_uid": "S1DIST-6-BANK-069",
+      "lesson": "finite_experiments",
+      "title": "Group equal sums from ordered pairs",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 0, 1, 2 and 1, 2, 2. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=A+B\\).</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 3)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{2}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{5}{9}\\)</p></li><li><p>\\(\\frac{8}{3}\\)</p></li><li><p>\\(\\frac{8}{9}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{2}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{2}{9}=\\frac{5}{9}.\\]</p><p>Answer: \\(\\frac{5}{9}\\) (approximately 0.556).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{9} + (2)\\times \\frac{1}{3} + (3)\\times \\frac{1}{3} + (4)\\times \\frac{2}{9}=\\frac{8}{3}.\\]</p><p>Answer: \\(\\frac{8}{3}\\) (approximately 2.67).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=8,\\quad \\operatorname{Var}(X)=8-(\\frac{8}{3})^2=\\frac{8}{9}.\\]</p><p>Answer: \\(\\frac{8}{9}\\) (approximately 0.889).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{2}{9}=\\frac{5}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{5}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{9} + (2)\\times \\frac{1}{3} + (3)\\times \\frac{1}{3} + (4)\\times \\frac{2}{9}=\\frac{8}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{8}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=8,\\quad \\operatorname{Var}(X)=8-(\\frac{8}{3})^2=\\frac{8}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{8}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-069. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-071",
+      "family_uid": "S1DIST-6-BANK-071",
+      "lesson": "finite_experiments",
+      "title": "Combine repeated products",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled -1, 0, 2 and 1, 2, 3. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=AB\\).</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 0)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(-3\\)</th><th>\\(-2\\)</th><th>\\(-1\\)</th><th>\\(0\\)</th><th>\\(2\\)</th><th>\\(4\\)</th><th>\\(6\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{2}{3}\\)</p></li><li><p>\\(\\frac{2}{3}\\)</p></li><li><p>\\(\\frac{22}{3}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(-3\\)</th><th>\\(-2\\)</th><th>\\(-1\\)</th><th>\\(0\\)</th><th>\\(2\\)</th><th>\\(4\\)</th><th>\\(6\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{1}{9} + \\frac{1}{9} + \\frac{1}{9}=\\frac{2}{3}.\\]</p><p>Answer: \\(\\frac{2}{3}\\) (approximately 0.667).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(-3)\\times \\frac{1}{9} + (-2)\\times \\frac{1}{9} + (-1)\\times \\frac{1}{9} + (0)\\times \\frac{1}{3} + (2)\\times \\frac{1}{9} + (4)\\times \\frac{1}{9} + (6)\\times \\frac{1}{9}=\\frac{2}{3}.\\]</p><p>Answer: \\(\\frac{2}{3}\\) (approximately 0.667).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{70}{9},\\quad \\operatorname{Var}(X)=\\frac{70}{9}-(\\frac{2}{3})^2=\\frac{22}{3}.\\]</p><p>Answer: \\(\\frac{22}{3}\\) (approximately 7.33).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{1}{9} + \\frac{1}{9} + \\frac{1}{9}=\\frac{2}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{2}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(-3)\\times \\frac{1}{9} + (-2)\\times \\frac{1}{9} + (-1)\\times \\frac{1}{9} + (0)\\times \\frac{1}{3} + (2)\\times \\frac{1}{9} + (4)\\times \\frac{1}{9} + (6)\\times \\frac{1}{9}=\\frac{2}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{2}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{70}{9},\\quad \\operatorname{Var}(X)=\\frac{70}{9}-(\\frac{2}{3})^2=\\frac{22}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{22}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-071. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-076",
+      "family_uid": "S1DIST-6-BANK-076",
+      "lesson": "finite_experiments",
+      "title": "Use least common multiples as scores",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Two independent fair spinners have sectors labelled 1, 2, 2 and 2, 3, 4. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X\\) is the lowest common multiple of A and B.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 4)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th><th>\\(6\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{2}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{5}{9}\\)</p></li><li><p>\\(\\frac{11}{3}\\)</p></li><li><p>\\(\\frac{20}{9}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th><th>\\(6\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{2}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{2}{9}=\\frac{5}{9}.\\]</p><p>Answer: \\(\\frac{5}{9}\\) (approximately 0.556).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(2)\\times \\frac{1}{3} + (3)\\times \\frac{1}{9} + (4)\\times \\frac{1}{3} + (6)\\times \\frac{2}{9}=\\frac{11}{3}.\\]</p><p>Answer: \\(\\frac{11}{3}\\) (approximately 3.67).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{47}{3},\\quad \\operatorname{Var}(X)=\\frac{47}{3}-(\\frac{11}{3})^2=\\frac{20}{9}.\\]</p><p>Answer: \\(\\frac{20}{9}\\) (approximately 2.22).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{2}{9}=\\frac{5}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{5}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(2)\\times \\frac{1}{3} + (3)\\times \\frac{1}{9} + (4)\\times \\frac{1}{3} + (6)\\times \\frac{2}{9}=\\frac{11}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{11}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{47}{3},\\quad \\operatorname{Var}(X)=\\frac{47}{3}-(\\frac{11}{3})^2=\\frac{20}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{20}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-076. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-077",
+      "family_uid": "S1DIST-6-BANK-077",
+      "lesson": "without_replacement",
+      "title": "Build a distribution without replacement",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A box contains 3 red and 2 blue counters. A random sample of 3 counters is taken without replacement. \\(X\\) is the number of red counters selected.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 2)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>The support is from \\(\\max(0,3-2)\\) to \\(\\min(3,3)\\). Each physical subset is equally likely. For every attainable \\(x\\), use \\(\\binom{3}x\\binom{2}{3-x}/\\binom{5}{3}\\).</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{3}{10}\\)</td><td>\\(\\frac{3}{5}\\)</td><td>\\(\\frac{1}{10}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{7}{10}\\)</p></li><li><p>\\(\\frac{9}{5}\\)</p></li><li><p>\\(\\frac{9}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>The support is from \\(\\max(0,3-2)\\) to \\(\\min(3,3)\\). Each physical subset is equally likely. For every attainable \\(x\\), use \\(\\binom{3}x\\binom{2}{3-x}/\\binom{5}{3}\\).</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{3}{10}\\)</td><td>\\(\\frac{3}{5}\\)</td><td>\\(\\frac{1}{10}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{3}{5} + \\frac{1}{10}=\\frac{7}{10}.\\]</p><p>Answer: \\(\\frac{7}{10}\\) (approximately 0.7).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{3}{10} + (2)\\times \\frac{3}{5} + (3)\\times \\frac{1}{10}=\\frac{9}{5}.\\]</p><p>Answer: \\(\\frac{9}{5}\\) (approximately 1.8).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{18}{5},\\quad \\operatorname{Var}(X)=\\frac{18}{5}-(\\frac{9}{5})^2=\\frac{9}{25}.\\]</p><p>Answer: \\(\\frac{9}{25}\\) (approximately 0.36).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{3}{5} + \\frac{1}{10}=\\frac{7}{10}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{7}{10}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{3}{10} + (2)\\times \\frac{3}{5} + (3)\\times \\frac{1}{10}=\\frac{9}{5}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{9}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{18}{5},\\quad \\operatorname{Var}(X)=\\frac{18}{5}-(\\frac{9}{5})^2=\\frac{9}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{9}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-077. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-081",
+      "family_uid": "S1DIST-6-BANK-081",
+      "lesson": "without_replacement",
+      "title": "Find the distribution of distinct labels",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A bag contains 6 physical cards labelled 0, 0, 1, 1, 2, 2. A random sample of 2 cards is taken without replacement. \\(X\\) is the number of distinct labels represented.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 2)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>List the \\(\\binom{6}{2}=15\\) equally likely physical subsets. Evaluate the requested statistic for each subset and group identical results.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{4}{5}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{4}{5}\\)</p></li><li><p>\\(\\frac{9}{5}\\)</p></li><li><p>\\(\\frac{4}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>List the \\(\\binom{6}{2}=15\\) equally likely physical subsets. Evaluate the requested statistic for each subset and group identical results.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{4}{5}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{4}{5}=\\frac{4}{5}.\\]</p><p>Answer: \\(\\frac{4}{5}\\) (approximately 0.8).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{5} + (2)\\times \\frac{4}{5}=\\frac{9}{5}.\\]</p><p>Answer: \\(\\frac{9}{5}\\) (approximately 1.8).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{5},\\quad \\operatorname{Var}(X)=\\frac{17}{5}-(\\frac{9}{5})^2=\\frac{4}{25}.\\]</p><p>Answer: \\(\\frac{4}{25}\\) (approximately 0.16).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{4}{5}=\\frac{4}{5}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{4}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{5} + (2)\\times \\frac{4}{5}=\\frac{9}{5}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{9}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{5},\\quad \\operatorname{Var}(X)=\\frac{17}{5}-(\\frac{9}{5})^2=\\frac{4}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{4}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-081. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-083",
+      "family_uid": "S1DIST-6-BANK-083",
+      "lesson": "without_replacement",
+      "title": "Find when the last red appears",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A bag contains 2 red and 2 blue counters. They are drawn one at a time, without replacement. \\(X\\) is the position of the last red counter in the random order.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 3)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>The 2 red positions form a uniformly chosen subset of the 4 positions. For \\(X=r\\), position \\(r\\) is red, 1 red positions are earlier, and 0 are later. Use \\(\\binom{r-1}{1}\\binom{4-r}{0}/\\binom{4}{2}\\).</p><table><thead><tr><th>\\(x\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{6}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{2}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{5}{6}\\)</p></li><li><p>\\(\\frac{10}{3}\\)</p></li><li><p>\\(\\frac{5}{9}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>The 2 red positions form a uniformly chosen subset of the 4 positions. For \\(X=r\\), position \\(r\\) is red, 1 red positions are earlier, and 0 are later. Use \\(\\binom{r-1}{1}\\binom{4-r}{0}/\\binom{4}{2}\\).</p><table><thead><tr><th>\\(x\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{6}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{2}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{1}{2}=\\frac{5}{6}.\\]</p><p>Answer: \\(\\frac{5}{6}\\) (approximately 0.833).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(2)\\times \\frac{1}{6} + (3)\\times \\frac{1}{3} + (4)\\times \\frac{1}{2}=\\frac{10}{3}.\\]</p><p>Answer: \\(\\frac{10}{3}\\) (approximately 3.33).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{35}{3},\\quad \\operatorname{Var}(X)=\\frac{35}{3}-(\\frac{10}{3})^2=\\frac{5}{9}.\\]</p><p>Answer: \\(\\frac{5}{9}\\) (approximately 0.556).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{3} + \\frac{1}{2}=\\frac{5}{6}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{5}{6}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(2)\\times \\frac{1}{6} + (3)\\times \\frac{1}{3} + (4)\\times \\frac{1}{2}=\\frac{10}{3}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{10}{3}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{35}{3},\\quad \\operatorname{Var}(X)=\\frac{35}{3}-(\\frac{10}{3})^2=\\frac{5}{9}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{5}{9}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-083. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-085",
+      "family_uid": "S1DIST-6-BANK-085",
+      "lesson": "conditional_processes",
+      "title": "Find a distribution after a reroll",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A fair spinner is labelled 0, 1, 2, 4. If its score is 0, a second independent fair spinner labelled -1, 0, 2 is spun and replaces the first score. Otherwise the first score is retained. \\(X\\) is the final score.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 1)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Separate the direct-score branches from the branches that require the second spinner. Add all branch probabilities giving the same final score.</p><table><thead><tr><th>\\(x\\)</th><th>\\(-1\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{4}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{4}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{5}{6}\\)</p></li><li><p>\\(\\frac{11}{6}\\)</p></li><li><p>\\(\\frac{83}{36}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Separate the direct-score branches from the branches that require the second spinner. Add all branch probabilities giving the same final score.</p><table><thead><tr><th>\\(x\\)</th><th>\\(-1\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{4}\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(\\frac{1}{4}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{4} + \\frac{1}{3} + \\frac{1}{4}=\\frac{5}{6}.\\]</p><p>Answer: \\(\\frac{5}{6}\\) (approximately 0.833).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(-1)\\times \\frac{1}{12} + (0)\\times \\frac{1}{12} + (1)\\times \\frac{1}{4} + (2)\\times \\frac{1}{3} + (4)\\times \\frac{1}{4}=\\frac{11}{6}.\\]</p><p>Answer: \\(\\frac{11}{6}\\) (approximately 1.83).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{3},\\quad \\operatorname{Var}(X)=\\frac{17}{3}-(\\frac{11}{6})^2=\\frac{83}{36}.\\]</p><p>Answer: \\(\\frac{83}{36}\\) (approximately 2.31).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{4} + \\frac{1}{3} + \\frac{1}{4}=\\frac{5}{6}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{5}{6}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(-1)\\times \\frac{1}{12} + (0)\\times \\frac{1}{12} + (1)\\times \\frac{1}{4} + (2)\\times \\frac{1}{3} + (4)\\times \\frac{1}{4}=\\frac{11}{6}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{11}{6}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{3},\\quad \\operatorname{Var}(X)=\\frac{17}{3}-(\\frac{11}{6})^2=\\frac{83}{36}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{83}{36}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-085. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-087",
+      "family_uid": "S1DIST-6-BANK-087",
+      "lesson": "conditional_processes",
+      "title": "Renormalise a restricted distribution",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>From 4 red and 3 blue distinct tokens, three are chosen uniformly without replacement. It is known that at least one is red. \\(X\\) is the number of red tokens in this conditional experiment.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 2)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>Discard the all-blue subset. The denominator is now the number of subsets having at least one red token. Use combinations to count each remaining composition.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{6}{17}\\)</td><td>\\(\\frac{9}{17}\\)</td><td>\\(\\frac{2}{17}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{11}{17}\\)</p></li><li><p>\\(\\frac{30}{17}\\)</p></li><li><p>\\(\\frac{120}{289}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Discard the all-blue subset. The denominator is now the number of subsets having at least one red token. Use combinations to count each remaining composition.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{6}{17}\\)</td><td>\\(\\frac{9}{17}\\)</td><td>\\(\\frac{2}{17}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{9}{17} + \\frac{2}{17}=\\frac{11}{17}.\\]</p><p>Answer: \\(\\frac{11}{17}\\) (approximately 0.647).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{6}{17} + (2)\\times \\frac{9}{17} + (3)\\times \\frac{2}{17}=\\frac{30}{17}.\\]</p><p>Answer: \\(\\frac{30}{17}\\) (approximately 1.76).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{60}{17},\\quad \\operatorname{Var}(X)=\\frac{60}{17}-(\\frac{30}{17})^2=\\frac{120}{289}.\\]</p><p>Answer: \\(\\frac{120}{289}\\) (approximately 0.415).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{9}{17} + \\frac{2}{17}=\\frac{11}{17}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{11}{17}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{6}{17} + (2)\\times \\frac{9}{17} + (3)\\times \\frac{2}{17}=\\frac{30}{17}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{30}{17}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{60}{17},\\quad \\operatorname{Var}(X)=\\frac{60}{17}-(\\frac{30}{17})^2=\\frac{120}{289}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{120}{289}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-087. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-092",
+      "family_uid": "S1DIST-6-BANK-092",
+      "lesson": "conditional_processes",
+      "title": "Build a finite waiting distribution",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Independent attempts succeed with probability \\(\\frac{1}{5}\\). Attempts stop at the first success or after 3 attempts, whichever happens first. \\(X\\) is the number of attempts actually made.</p><ol class=\"parts\" type=\"a\"><li><p>Draw up the probability distribution table for \\(X\\).</p></li><li><p>Find \\(P(X\\ge 3)\\).</p></li><li><p>Find \\(E(X)\\).</p></li><li><p>Find \\(\\operatorname{Var}(X)\\).</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>For a count below the cap, the final trial must succeed. At the cap, reaching the final trial is sufficient, regardless of its result.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{4}{25}\\)</td><td>\\(\\frac{16}{25}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>\\(\\frac{16}{25}\\)</p></li><li><p>\\(\\frac{61}{25}\\)</p></li><li><p>\\(\\frac{404}{625}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>List the attainable values, then combine all paths giving each value.</p></li><li><p>Include only the attainable values satisfying the event.</p></li><li><p>Use the probability-weighted mean.</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>For a count below the cap, the final trial must succeed. At the cap, reaching the final trial is sufficient, regardless of its result.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{4}{25}\\)</td><td>\\(\\frac{16}{25}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li><li><p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{16}{25}=\\frac{16}{25}.\\]</p><p>Answer: \\(\\frac{16}{25}\\) (approximately 0.64).</p></li><li><p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{5} + (2)\\times \\frac{4}{25} + (3)\\times \\frac{16}{25}=\\frac{61}{25}.\\]</p><p>Answer: \\(\\frac{61}{25}\\) (approximately 2.44).</p></li><li><p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{33}{5},\\quad \\operatorname{Var}(X)=\\frac{33}{5}-(\\frac{61}{25})^2=\\frac{404}{625}.\\]</p><p>Answer: \\(\\frac{404}{625}\\) (approximately 0.646).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{16}{25}=\\frac{16}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{16}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{5} + (2)\\times \\frac{4}{25} + (3)\\times \\frac{16}{25}=\\frac{61}{25}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{61}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "d",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{33}{5},\\quad \\operatorname{Var}(X)=\\frac{33}{5}-(\\frac{61}{25})^2=\\frac{404}{625}.\\]</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{404}{625}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-092. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-093",
+      "family_uid": "S1DIST-6-BANK-093",
+      "lesson": "inverse_applications",
+      "title": "Find a fair fee and a variance",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A game pays one of the gross prizes [0, 5, 9] dollars with probabilities \\(\\frac{4}{5}\\), \\(\\frac{1}{10}\\), \\(\\frac{1}{10}\\) respectively. A player pays a fixed entry fee \\(c\\) dollars.</p><ol class=\"parts\" type=\"a\"><li><p>Find the entry fee for a fair game.</p></li><li><p>Find the variance of net gain at this fee.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{7}{5}\\)</p></li><li><p>\\(\\frac{216}{25}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Fairness means expected net gain zero, so the fee equals the expected gross prize.</p></li><li><p>Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Fairness means expected net gain zero, so the fee equals the expected gross prize.</p><p>Answer: \\(\\frac{7}{5}\\) (approximately 1.4).</p></li><li><p>Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p><p>Answer: \\(\\frac{216}{25}\\) (approximately 8.64).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fairness means expected net gain zero, so the fee equals the expected gross prize.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{7}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{216}{25}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 4,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-093. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-095",
+      "family_uid": "S1DIST-6-BANK-095",
+      "lesson": "inverse_applications",
+      "title": "Find both roots using variance",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(X\\) takes the values 0 and \\(t\\) with equal probability. Its variance is \\(4\\). The real number \\(t\\) is non-zero.</p><ol class=\"parts\" type=\"a\"><li><p>Find all possible values of \\(t\\).</p></li><li><p>Find the greatest possible expectation.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(E(X)=t/2\\) and \\(E(X^2)=t^2/2\\), hence \\(t^2/4=4\\). Both signs satisfy the condition.</p><p>Valid solution(s): \\(-4\\), \\(4\\).</p></li><li><p>\\(2\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Solve the equation and check every candidate against the parameter constraints.</p></li><li><p>The positive root gives the larger mean, \\(t/2\\).</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(E(X)=t/2\\) and \\(E(X^2)=t^2/2\\), hence \\(t^2/4=4\\). Both signs satisfy the condition.</p><p>Valid solution(s): \\(-4\\), \\(4\\).</p></li><li><p>The positive root gives the larger mean, \\(t/2\\).</p><p>Answer: \\(2\\).</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>\\(E(X)=t/2\\) and \\(E(X^2)=t^2/2\\), hence \\(t^2/4=4\\). Both signs satisfy the condition.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>All valid solutions and no invalid solutions.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The positive root gives the larger mean, \\(t/2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(2\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 4,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-095. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1DIST-6-BANK-100",
+      "family_uid": "S1DIST-6-BANK-100",
+      "lesson": "inverse_applications",
+      "title": "Recover a distribution from two moments",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(X\\) takes only the values 0, 1 and 4. Given \\(E(X)=\\frac{13}{5}\\) and \\(\\operatorname{Var}(X)=\\frac{76}{25}\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(E(X^2)\\).</p></li><li><p>Determine the probability distribution table.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{49}{5}\\)</p></li><li><p>Write \\(u+w+z=1\\), \\(w+4z=\\frac{13}{5}\\) and \\(w+16z=\\frac{49}{5}\\). Subtract the last two equations, solve for z, then w and u.</p><table><thead><tr><th>\\(x\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{3}{5}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(E(X^2)=\\operatorname{Var}(X)+[E(X)]^2=\\frac{76}{25}+(\\frac{13}{5})^2\\).</p></li><li><p>List the attainable values, then combine all paths giving each value.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Use \\(E(X^2)=\\operatorname{Var}(X)+[E(X)]^2=\\frac{76}{25}+(\\frac{13}{5})^2\\).</p><p>Answer: \\(\\frac{49}{5}\\) (approximately 9.8).</p></li><li><p>Write \\(u+w+z=1\\), \\(w+4z=\\frac{13}{5}\\) and \\(w+16z=\\frac{49}{5}\\). Subtract the last two equations, solve for z, then w and u.</p><table><thead><tr><th>\\(x\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(4\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{1}{5}\\)</td><td>\\(\\frac{3}{5}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use \\(E(X^2)=\\operatorname{Var}(X)+[E(X)]^2=\\frac{76}{25}+(\\frac{13}{5})^2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer \\(\\frac{49}{5}\\).</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only attainable values of X.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>At least half of the probabilities correct.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All probability entries correct.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner ZIP chapter 6, S1DIST-6-BANK-100. Source arithmetic and Arena package checks."
+    }
+  ],
+  "assets": []
+}

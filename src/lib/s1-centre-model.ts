@@ -4,7 +4,7 @@ type Parameter = { label: string; min: number; max: number; initial: number };
 type Reading = [label: string, value: number];
 
 export type StatisticLab = { title: string; context: string; parameter: Parameter; prompt: string;
-  calculate: (input: number) => Reading[] };
+  calculate: (input: number) => Reading[]; display?: "distribution" };
 
 export const centreLabs: Record<CentreLab, StatisticLab> = {
   outlier: {

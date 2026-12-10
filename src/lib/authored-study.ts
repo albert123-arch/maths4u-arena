@@ -42,6 +42,7 @@ import probabilityStage12CStudy from "../../content/original/9709-s1/probability
 import counting from "../../content/original/9709-s1/counting-study.json";
 import countingStage12CStudy from "../../content/original/9709-s1/counting-stage12c-study.json";
 import distributions from "../../content/original/9709-s1/distributions-study.json";
+import distributionsStage12CStudy from "../../content/original/9709-s1/distributions-stage12c-study.json";
 import binomialGeometric from "../../content/original/9709-s1/binomial-geometric-study.json";
 import normal from "../../content/original/9709-s1/normal-study.json";
 import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
@@ -291,11 +292,12 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const variationEdition = version === "1.1.0" ? variationStage12CStudy[id as keyof typeof variationStage12CStudy] : undefined;
   const probabilityEdition = version === "1.1.0" ? probabilityStage12CStudy[id as keyof typeof probabilityStage12CStudy] : undefined;
   const countingEdition = version === "1.1.0" ? countingStage12CStudy[id as keyof typeof countingStage12CStudy] : undefined;
+  const distributionsEdition = version === "1.1.0" ? distributionsStage12CStudy[id as keyof typeof distributionsStage12CStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
-    centreEdition || variationEdition || probabilityEdition || countingEdition) {
+    centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
-      centreEdition, variationEdition, probabilityEdition, countingEdition]) {
+      centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

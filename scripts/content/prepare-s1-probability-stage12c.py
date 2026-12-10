@@ -79,12 +79,12 @@ def figure(archive, path, uid, role, assets):
     return f'<figure><img src="/api/files/{file_id}" alt="{escape(caption)}"></figure>'
 
 
-def project(archive, row, label, assets, topic_keys, figure_for=figure, source_label='Owner ZIP'):
+def project(archive, row, label, assets, topic_keys, figure_for=figure, source_label='Owner ZIP', render=paragraphs):
     uid, mode, raw_parts = row['id'], row['type'], row['parts']
     first = raw_parts[0]['answer']
     assert row['source'].startswith('Original Maths4U practice') and row['scope'] == 'bank'
     fields = []
-    prompt = paragraphs(row['question'])
+    prompt = render(row['question'])
     if mode == 'mcq':
         options = {item['id']: math(item['text'], markup) for item in first['options']}
         fields = [dict(type='choice', key='answer', label='Answer', expected=first['value'], options=options)]
@@ -96,10 +96,10 @@ def project(archive, row, label, assets, topic_keys, figure_for=figure, source_l
         answer = math(first['value'])
     else:
         prompt += ''.join(figure_for(archive, asset, uid, 'STATEMENT', assets) for asset in row.get('assets', []))
-        prompt += parts_list(paragraphs(part['question']) for part in raw_parts)
+        prompt += parts_list(render(part['question']) for part in raw_parts)
     solutions, marks, answers = [], [], []
     for part in raw_parts:
-        worked = paragraphs(part['solution'].split(' Calculation: ')[0])
+        worked = render(part['solution'].split(' Calculation: ')[0])
         if part.get('calculation_latex'):
             worked += paragraphs('$$' + part['calculation_latex'] + '$$')
         asset = part['answer'].get('solution_asset')
@@ -107,7 +107,7 @@ def project(archive, row, label, assets, topic_keys, figure_for=figure, source_l
             worked += figure_for(archive, asset, uid, 'SOLUTION', assets)
         solutions.append(worked)
         answers.append(math(part['answer']['value']) if part['answer']['kind'] == 'numeric' else worked)
-        criteria = [dict(code=m['code'], marks=m['marks'], description_html=paragraphs(m['criterion']),
+        criteria = [dict(code=m['code'], marks=m['marks'], description_html=render(m['criterion']),
                          **({'guidance_html': paragraphs('Requires the corresponding method mark.')} if m.get('depends_on') else {}))
                     for m in part['mark_scheme']]
         assert sum(m['marks'] for m in criteria) == part['marks']

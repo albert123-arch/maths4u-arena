@@ -281,3 +281,7 @@ The [Chapter 4 Statistics 1 edition](arena-stage12c-probability.md) adds 35 task
 ## Stage 12C · Counting · 10 December 2026
 
 The [Chapter 5 Statistics 1 edition](arena-stage12c-counting.md) adds 35 tasks, five worked examples and five counting explorers. The isolated import preserved 240 previous tasks. The revised lessons passed both viewport checks, A4 printing, classroom use and written-solution access in View as student.
+
+## Stage 12C · Probability distributions · 10 December 2026
+
+The [Chapter 6 Statistics 1 edition](arena-stage12c-distributions.md) adds 35 tasks and five examples and explorers. The isolated import preserved 240 previous tasks and their history. Browser verification covered both viewport widths, the distribution table, the classroom and student previews and all five A4 print layouts.

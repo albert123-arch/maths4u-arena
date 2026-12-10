@@ -1,0 +1,342 @@
+{
+  "orig_9709_s1_dist_tables_parameters": {
+    "sections": [
+      {
+        "id": "s1dist-mass",
+        "title": "Complete a table and calculate its moments",
+        "label": "Complete a table and calculate its moments",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Use the sum of probabilities to find the missing mass. Compute the first and second moments from the completed table.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/distributions/ex-6-1-01.svg",
+              "alt": "Complete a table and calculate its moments.",
+              "caption": "<p>Complete a table and calculate its moments.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1dist-check-mass",
+            "title": "Check which parameters give valid probabilities",
+            "prompt": "<p>A proposed distribution has values 0, 1 and 8 with probabilities \\(u\\), \\(u+\\frac{3}{10}\\) and \\(1-2u-\\frac{3}{10}\\) respectively.</p><p>Find the greatest possible value of \\(u\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "7/20"
+              }
+            ],
+            "hint": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{3}{10}\\ge0\\). Hence \\(u\\le \\frac{7}{20}\\).</p>",
+            "solution": "<p>All entries must be non-negative, so \\(u\\ge0\\) and \\(1-2u-\\frac{3}{10}\\ge0\\). Hence \\(u\\le \\frac{7}{20}\\).</p><p>Answer: \\(\\frac{7}{20}\\) (approximately 0.35).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The total mass must be one, and every probability must be non-negative.</p>"
+          },
+          {
+            "kind": "distributionLab",
+            "id": "s1dist-lab-mass",
+            "lab": "mass"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a table and calculate its moments",
+        "question": "<p>The distribution of \\(X\\) is given below.</p><table><thead><tr><th>\\(x\\)</th><th>0</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{3}\\)</td><td>\\(u\\)</td><td>\\(1/5\\)</td></tr></tbody></table><p><strong>(a)</strong> Find \\(u\\).</p><p><strong>(b)</strong> Find \\(E(X)\\).</p><p><strong>(c)</strong> Find \\(\\operatorname{Var}(X)\\).</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Normalise: \\(u=1-\\frac{1}{3}-1/5\\).</p><p>Answer: \\(\\frac{7}{15}\\) (approximately 0.467).</p><p><strong>(b)</strong> Use the probability-weighted mean.</p><p>\\[E(X)=(0)\\times \\frac{1}{3} + (2)\\times \\frac{7}{15} + (5)\\times \\frac{1}{5}=\\frac{29}{15}.\\]</p><p>Answer: \\(\\frac{29}{15}\\) (approximately 1.93).</p><p><strong>(c)</strong> Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{103}{15},\\quad \\operatorname{Var}(X)=\\frac{103}{15}-(\\frac{29}{15})^2=\\frac{704}{225}.\\]</p><p>Answer: \\(\\frac{704}{225}\\) (approximately 3.13).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Begin with the possible values and valid probabilities; then use probability-weighted sums.</p><h2>Which listed values satisfy the event?</h2><p>A discrete random variable assigns numerical values to outcomes. Values may be negative, fractional or nonconsecutive. For an event, add probabilities only for supported values satisfying its exact inequalities.</p>\\[P(a&lt;X\\le b)=\\sum_{a&lt;x\\le b}P(X=x).\\]<p>A strict endpoint excludes that value; an inclusive endpoint includes it. Missing values have probability zero.</p><h2>A valid table needs two checks</h2>\\[p_x\\ge0\\ \\text{for every listed value},\\qquad\\sum_xp_x=1.\\]<p>These conditions also force every probability to be at most one. A unit sum alone is insufficient. Zero probabilities are allowed. Find an unknown constant from normalization; for two unknowns, use another independent fact such as the mean. Check the resulting probabilities.</p><h2>Mean and second moment use different value columns</h2>\\[\\mu=E(X)=\\sum_xxp_x,\\qquad E(X^2)=\\sum_xx^2p_x.\\]<p>Use a column for values, a column for probabilities and weighted product columns. Square the values for the second moment, keeping the probabilities unchanged. An expectation need not be an attainable outcome, but it lies between the smallest and largest possible values.</p><h2>Spread is the squared distance from the mean</h2>\\[\\operatorname{Var}(X)=E(X^2)-[E(X)]^2,\\qquad\\sigma=\\sqrt{\\operatorname{Var}(X)}.\\]<p>Keep exact values until the final rounding step. Variance is nonnegative; a negative result signals an error or an invalid table. Zero variance means the variable equals its mean with probability one. Variance has squared units; standard deviation has the original units.</p>",
+      "checks": "<ul><li>Possible values; strict endpoints; total one; no negative probability; weighted mean; weighted squares; squared mean; nonnegative square root.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>The total mass must be one, and every probability must be non-negative.</p>"
+    }
+  },
+  "orig_9709_s1_dist_finite_experiments": {
+    "sections": [
+      {
+        "id": "s1dist-grid",
+        "title": "Group equal results of a finite experiment",
+        "label": "Group equal results of a finite experiment",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>List equally likely ordered pairs, evaluate the score for every pair, and combine cells with equal scores.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/distributions/ex-6-2-01.svg",
+              "alt": "Group equal results of a finite experiment.",
+              "caption": "<p>Group equal results of a finite experiment.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1dist-check-grid",
+            "title": "Find spread for a scoring rule",
+            "prompt": "<p>Two independent fair spinners have sectors labelled 1, 2, 4 and 2, 3, 6. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X\\) is the lowest common multiple of A and B.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "1052/81"
+              }
+            ],
+            "hint": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+            "solution": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{143}{3},\\quad \\operatorname{Var}(X)=\\frac{143}{3}-(\\frac{53}{9})^2=\\frac{1052}{81}.\\]</p><p>Answer: \\(\\frac{1052}{81}\\) (approximately 13).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Repeated labels on a spinner represent distinct physical sectors and may contribute to the same score.</p>"
+          },
+          {
+            "kind": "distributionLab",
+            "id": "s1dist-lab-grid",
+            "lab": "grid"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Group equal results of a finite experiment",
+        "question": "<p>Two independent fair spinners have sectors labelled 0, 1, 4 and 1, 2, 4. Each sector is equally likely, including repeated labels. Their results are \\(A\\) and \\(B\\). Define \\(X=A+B\\).</p><p><strong>(a)</strong> Draw up the probability distribution table for \\(X\\).</p><p><strong>(b)</strong> Find \\(P(X\\ge 4)\\).</p><p><strong>(c)</strong> Find \\(E(X)\\).</p><p><strong>(d)</strong> Find \\(\\operatorname{Var}(X)\\).</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Make a grid of the equally likely ordered sector pairs. Apply the scoring rule in each cell; count repeated scores, not merely distinct labels.</p><table><thead><tr><th>\\(x\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th><th>\\(4\\)</th><th>\\(5\\)</th><th>\\(6\\)</th><th>\\(8\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{2}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{2}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td><td>\\(\\frac{1}{9}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p><p><strong>(b)</strong> Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{9} + \\frac{2}{9} + \\frac{1}{9} + \\frac{1}{9}=\\frac{5}{9}.\\]</p><p>Answer: \\(\\frac{5}{9}\\) (approximately 0.556).</p><p><strong>(c)</strong> Use the probability-weighted mean.</p><p>\\[E(X)=(1)\\times \\frac{1}{9} + (2)\\times \\frac{2}{9} + (3)\\times \\frac{1}{9} + (4)\\times \\frac{1}{9} + (5)\\times \\frac{2}{9} + (6)\\times \\frac{1}{9} + (8)\\times \\frac{1}{9}=4.\\]</p><p>Answer: \\(4\\).</p><p><strong>(d)</strong> Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{184}{9},\\quad \\operatorname{Var}(X)=\\frac{184}{9}-(4)^2=\\frac{40}{9}.\\]</p><p>Answer: \\(\\frac{40}{9}\\) (approximately 4.44).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Enumerate the elementary outcomes, map them to the variable, then combine their probabilities.</p><h2>Distinguish the outcome from its numerical value</h2><p>A grid cell records an ordered pair, while a variable may record its sum, difference, maximum or another feature. Different cells can produce the same value. List every possible variable value once and add the probabilities of all cells producing it.</p>\\[P(X=x)=\\sum_{\\text{outcomes giving }x}P(\\text{outcome}).\\]<h2>When can I count cells instead of their weights?</h2><p>Use a count ratio only when elementary outcomes are equally likely. For independent results A and B,</p>\\[P(A=a,\\ B=b)=P(A=a)P(B=b).\\]<p>Biased spinners require weighted cells. Repeated labels may represent several physical tickets: retain their identities while counting, or first combine their label probabilities. State replacement and independence explicitly.</p><h2>Sums, signs and maxima each map the grid differently</h2><p>A signed difference retains the order of subtraction. Absolute difference merges opposite signs; zero is counted once. A maximum at most \\(m\\) means both results are at most \\(m\\). For consecutive integer maximum values,</p>\\[P(M=m)=P(M\\le m)-P(M\\le m-1).\\]<p>For gaps in the support, subtract the preceding supported cumulative event. Count tied maxima only once.</p><h2>Check the distribution before taking moments</h2>\\[\\sum_xp_x=1,\\quad E(X)=\\sum_xxp_x,\\quad E(X^2)=\\sum_xx^2p_x.\\]\\[\\operatorname{Var}(X)=E(X^2)-[E(X)]^2.\\]<p>All probabilities must be nonnegative. Square the variable values while keeping the same probabilities. Do not average distinct output labels equally unless their probabilities really agree.</p>",
+      "checks": "<ul><li>Elementary outcomes; order; independence; replacement; cell weights; merged outputs; total one; weighted moments.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Repeated labels on a spinner represent distinct physical sectors and may contribute to the same score.</p>"
+    }
+  },
+  "orig_9709_s1_dist_without_replacement": {
+    "sections": [
+      {
+        "id": "s1dist-sample",
+        "title": "Count the support under sampling without replacement",
+        "label": "Count the support under sampling without replacement",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Find the smallest and largest attainable red counts, then count physical subsets for each attainable number.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/distributions/ex-6-3-01.svg",
+              "alt": "Count the support under sampling without replacement.",
+              "caption": "<p>Count the support under sampling without replacement.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1dist-check-sample",
+            "title": "Count how many labels are represented",
+            "prompt": "<p>A bag contains 6 physical cards labelled 0, 0, 1, 1, 2, 2. A random sample of 2 cards is taken without replacement. \\(X\\) is the number of distinct labels represented.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "4/25"
+              }
+            ],
+            "hint": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+            "solution": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{17}{5},\\quad \\operatorname{Var}(X)=\\frac{17}{5}-(\\frac{9}{5})^2=\\frac{4}{25}.\\]</p><p>Answer: \\(\\frac{4}{25}\\) (approximately 0.16).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Choose numerator and denominator from the same sampling model and retain zero mass outside the support.</p>"
+          },
+          {
+            "kind": "distributionLab",
+            "id": "s1dist-lab-sample",
+            "lab": "sample"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Count the support under sampling without replacement",
+        "question": "<p>A box contains 6 red and 4 blue counters. A random sample of 3 counters is taken without replacement. \\(X\\) is the number of red counters selected.</p><p><strong>(a)</strong> Draw up the probability distribution table for \\(X\\).</p><p><strong>(b)</strong> Find \\(P(X\\ge 1)\\).</p><p><strong>(c)</strong> Find \\(E(X)\\).</p><p><strong>(d)</strong> Find \\(\\operatorname{Var}(X)\\).</p>",
+        "solution": [
+          "<p><strong>(a)</strong> The support is from \\(\\max(0,3-4)\\) to \\(\\min(3,6)\\). Each physical subset is equally likely. For every attainable \\(x\\), use \\(\\binom{6}x\\binom{4}{3-x}/\\binom{10}{3}\\).</p><table><thead><tr><th>\\(x\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(3\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{30}\\)</td><td>\\(\\frac{3}{10}\\)</td><td>\\(\\frac{1}{2}\\)</td><td>\\(\\frac{1}{6}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p><p><strong>(b)</strong> Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{3}{10} + \\frac{1}{2} + \\frac{1}{6}=\\frac{29}{30}.\\]</p><p>Answer: \\(\\frac{29}{30}\\) (approximately 0.967).</p><p><strong>(c)</strong> Use the probability-weighted mean.</p><p>\\[E(X)=(0)\\times \\frac{1}{30} + (1)\\times \\frac{3}{10} + (2)\\times \\frac{1}{2} + (3)\\times \\frac{1}{6}=\\frac{9}{5}.\\]</p><p>Answer: \\(\\frac{9}{5}\\) (approximately 1.8).</p><p><strong>(d)</strong> Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{19}{5},\\quad \\operatorname{Var}(X)=\\frac{19}{5}-(\\frac{9}{5})^2=\\frac{14}{25}.\\]</p><p>Answer: \\(\\frac{14}{25}\\) (approximately 0.56).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Track the remaining physical objects and define exactly what causes the experiment to stop.</p><h2>A fixed sample can be counted as physical subsets</h2><p>Choose \\(n\\) objects uniformly from \\(N\\) distinct physical objects, of which \\(r\\) are targets. For \\(X\\), the target count, use</p>\\[P(X=x)=\\binom{r}{x}\\binom{N-r}{n-x}\\div\\binom{N}{n}.\\]<p>Include only integer values with \\(0\\le x\\le r\\) and \\(0\\le n-x\\le N-r\\). This follows by selecting target and non-target members; no named distribution is needed.</p><h2>An ordered path needs changing probabilities</h2><p>After each draw, reduce the total and the count of the category actually removed. Multiply probabilities along one path, then add disjoint permitted paths. An unordered composition and one specified colour order are different events. Do not multiply by an order count unless every counted order is valid and correctly weighted.</p><h2>First targets and capped stopping have finite supports</h2><p>With \\(r\\ge1\\) targets, the first-target position \\(T\\) is at most \\(N-r+1\\). For \\(T=t\\), require \\(t-1\\) non-target draws followed by a target. If draws stop at cap \\(c\\), then \\(L=\\min(T,c)\\) satisfies</p>\\[P(L=c)=P(T\\ge c).\\]<p>The cap branch includes a target on draw \\(c\\) and no target by the cap. Keep the draw count separate from whether success occurred.</p><h2>Condition first, then compute the new table and moments</h2>\\[P(X=x\\mid F)=\\frac{P(X=x\\text{ and }F)}{P(F)},\\qquad P(F)&gt;0.\\]<p>Known draws change the remaining pool; a restriction on a completed sample changes the allowed subset space. Renormalize the full conditional table before taking weighted means or variances. Keep original position labels unless a new remaining-wait variable is explicitly defined.</p>",
+      "checks": "<ul><li>Physical sample space; feasible values; order; changing counts; stop condition; cap branch; condition; position labels.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Choose numerator and denominator from the same sampling model and retain zero mass outside the support.</p>"
+    }
+  },
+  "orig_9709_s1_dist_conditional_processes": {
+    "sections": [
+      {
+        "id": "s1dist-reroll",
+        "title": "Combine direct and rerolled paths",
+        "label": "Combine direct and rerolled paths",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Start with the first spinner. For each score, decide whether the process stops or continues. Combine terminal paths with a common result.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/distributions/ex-6-4-01.svg",
+              "alt": "Combine direct and rerolled paths.",
+              "caption": "<p>Combine direct and rerolled paths.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1dist-check-reroll",
+            "title": "Condition a sample distribution",
+            "prompt": "<p>From 6 red and 3 blue distinct tokens, three are chosen uniformly without replacement. It is known that at least one is red. \\(X\\) is the number of red tokens in this conditional experiment.</p><p>Find \\(\\operatorname{Var}(X)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "3150/6889"
+              }
+            ],
+            "hint": "<p>Use the second moment, then subtract the square of the expectation.</p>",
+            "solution": "<p>Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{378}{83},\\quad \\operatorname{Var}(X)=\\frac{378}{83}-(\\frac{168}{83})^2=\\frac{3150}{6889}.\\]</p><p>Answer: \\(\\frac{3150}{6889}\\) (approximately 0.457).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Each continuing path is weighted by the probability of reaching its branch.</p>"
+          },
+          {
+            "kind": "distributionLab",
+            "id": "s1dist-lab-reroll",
+            "lab": "reroll"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Combine direct and rerolled paths",
+        "question": "<p>A fair spinner is labelled 0, 1, 2, 6. If its score is 0, a second independent fair spinner labelled -1, 0, 4 is spun and replaces the first score. Otherwise the first score is retained. \\(X\\) is the final score.</p><p><strong>(a)</strong> Draw up the probability distribution table for \\(X\\).</p><p><strong>(b)</strong> Find \\(P(X\\ge 1)\\).</p><p><strong>(c)</strong> Find \\(E(X)\\).</p><p><strong>(d)</strong> Find \\(\\operatorname{Var}(X)\\).</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Separate the direct-score branches from the branches that require the second spinner. Add all branch probabilities giving the same final score.</p><table><thead><tr><th>\\(x\\)</th><th>\\(-1\\)</th><th>\\(0\\)</th><th>\\(1\\)</th><th>\\(2\\)</th><th>\\(4\\)</th><th>\\(6\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{4}\\)</td><td>\\(\\frac{1}{4}\\)</td><td>\\(\\frac{1}{12}\\)</td><td>\\(\\frac{1}{4}\\)</td></tr></tbody></table><p>The probabilities add to 1.</p><p><strong>(b)</strong> Include only the attainable values satisfying the event.</p><p>\\[P= \\frac{1}{4} + \\frac{1}{4} + \\frac{1}{12} + \\frac{1}{4}=\\frac{5}{6}.\\]</p><p>Answer: \\(\\frac{5}{6}\\) (approximately 0.833).</p><p><strong>(c)</strong> Use the probability-weighted mean.</p><p>\\[E(X)=(-1)\\times \\frac{1}{12} + (0)\\times \\frac{1}{12} + (1)\\times \\frac{1}{4} + (2)\\times \\frac{1}{4} + (4)\\times \\frac{1}{12} + (6)\\times \\frac{1}{4}=\\frac{5}{2}.\\]</p><p>Answer: \\(\\frac{5}{2}\\) (approximately 2.5).</p><p><strong>(d)</strong> Use the second moment, then subtract the square of the expectation.</p><p>\\[E(X^2)=\\frac{35}{3},\\quad \\operatorname{Var}(X)=\\frac{35}{3}-(\\frac{5}{2})^2=\\frac{65}{12}.\\]</p><p>Answer: \\(\\frac{65}{12}\\) (approximately 5.42).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Keep the branch, current state and recorded output separate until all terminal probabilities are known.</p><h2>Conditioning changes the probability weights</h2>\\[P(X=x\\mid F)=\\frac{P(X=x\\text{ and }F)}{P(F)},\\qquad P(F)&gt;0.\\]<p>If the condition removes entire value rows, retain the allowed rows and divide by their total. If it distinguishes outcomes within a row, compute the joint event first. The conditional table must again sum to one.</p><h2>Weight each initial branch before combining it</h2><p>For branches A and B with probabilities \\(w\\) and \\(1-w\\),</p>\\[P(X=x)=wP(X=x\\mid A)+(1-w)P(X=x\\mid B).\\]<p>Multiply along a path and add disjoint paths. A branch selected once remains selected throughout its experiment. For a reverse conditional probability, divide the relevant joint branch weight by the full observed-event probability.</p><h2>Write the new state before the next draw</h2><p>A removal, transfer or extra counter changes the remaining contents. Returning an object preserves the original contents only when nothing else is changed. Record the relevant counts and total separately in every branch. Conditional independence within one fixed branch need not imply independence after that branch is hidden.</p><h2>Merge terminal paths, then compute conditional moments</h2><p>Different terminal paths can share an output, even when their lengths differ. Add their actual path weights; do not treat all leaves as equally likely. After any conditioning, let \\(q_x\\) be the new normalized probabilities:</p>\\[\\mu=\\sum_xxq_x,\\qquad\\operatorname{Var}(X\\mid F)=\\sum_xx^2q_x-\\mu^2.\\]<p>Keep the variable’s meaning fixed: number of draws, successes and final reward are different measurements.</p>",
+      "checks": "<ul><li>Given event; initial branch; updated state; path product; equal outputs; joint numerator; normalized conditional table; weighted moments.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Each continuing path is weighted by the probability of reaching its branch.</p>"
+    }
+  },
+  "orig_9709_s1_dist_inverse_applications": {
+    "sections": [
+      {
+        "id": "s1dist-fee",
+        "title": "Distinguish expected net gain from prize spread",
+        "label": "Distinguish expected net gain from prize spread",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Find the expected gross prize. Use this expectation as the fee for zero expected net gain.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/distributions/ex-6-5-01.svg",
+              "alt": "Distinguish expected net gain from prize spread.",
+              "caption": "<p>Distinguish expected net gain from prize spread.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1dist-check-fee",
+            "title": "Compare two expected rewards",
+            "prompt": "<p>Two games have the following net-score distributions.</p><p>Game A:</p><table><thead><tr><th>\\(x\\)</th><th>\\(-4\\)</th><th>\\(8\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{3}{5}\\)</td><td>\\(\\frac{2}{5}\\)</td></tr></tbody></table><p>Game B:</p><table><thead><tr><th>\\(x\\)</th><th>\\(0\\)</th><th>\\(1\\)</th></tr></thead><tbody><tr><td>\\(P(X=x)\\)</td><td>\\(\\frac{1}{2}\\)</td><td>\\(\\frac{1}{2}\\)</td></tr></tbody></table><p>Find the expected net score in game B.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "1/2"
+              }
+            ],
+            "hint": "<p>Multiply each net score by its probability and add.</p>",
+            "solution": "<p>Multiply each net score by its probability and add.</p><p>Answer: \\(\\frac{1}{2}\\) (approximately 0.5).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Subtracting a fixed fee shifts the expectation and leaves variance unchanged.</p>"
+          },
+          {
+            "kind": "distributionLab",
+            "id": "s1dist-lab-fee",
+            "lab": "fee"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Distinguish expected net gain from prize spread",
+        "question": "<p>A game pays one of the gross prizes [0, 7, 13] dollars with probabilities \\(\\frac{2}{3}\\), \\(\\frac{1}{6}\\), \\(\\frac{1}{6}\\) respectively. A player pays a fixed entry fee \\(c\\) dollars.</p><p><strong>(a)</strong> Find the entry fee for a fair game.</p><p><strong>(b)</strong> Find the variance of net gain at this fee.</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Fairness means expected net gain zero, so the fee equals the expected gross prize.</p><p>Answer: \\(\\frac{10}{3}\\) (approximately 3.33).</p><p><strong>(b)</strong> Subtracting a fixed fee shifts every outcome by the same amount and leaves squared deviations unchanged.</p><p>Answer: \\(\\frac{227}{9}\\) (approximately 25.2).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Write equations from the stated table, check every candidate against the model, and distinguish prizes from net gains.</p><h2>Which row contains the unknown?</h2>\\[\\sum_xp_x=1,\\qquad\\sum_xxp_x=\\mu,\\qquad\\sum_xx^2p_x=\\operatorname{Var}(X)+\\mu^2.\\]<p>Unknown probabilities and unknown outcome values play different roles in these equations. Keep each value attached to its stated probability. Use enough independent conditions, then substitute the recovered table back into all of them.</p><h2>An algebraic root is only a candidate</h2><p>Retain every solution satisfying the full model: probabilities from zero to one, nonnegative variance, the stated value order and any integer count restrictions. A variance equation may allow two valid probabilities. Do not discard one without another condition, or swap value labels that carry different probabilities.</p><h2>A fair game uses net gain on every outcome</h2><p>Let \\(R\\) be the gross prize and combine repeated prize values. With fee \\(c\\), each value \\(r\\) gives net gain \\(r-c\\). Construct and average that net-gain table. Fairness means</p>\\[\\sum_r(r-c)P(R=r)=0.\\]<p>A strictly profitable outcome requires \\(r&gt;c\\); equality means breaking even. Retain the exact fair fee before rounding to a payable number of pennies.</p><h2>Compare the criterion actually requested</h2><p>Compute expected net gain, variance and loss probability separately. Equal means can have different variances and different probabilities of loss. Smaller variance need not mean fewer losses. Recalculate the net-gain expectation using the fee actually charged: rounding an exact fair fee can leave a small positive or negative mean.</p>",
+      "checks": "<ul><li>Unknown row; independent equations; all roots; probability bounds; integer/order restrictions; repeated prizes; actual fee; comparison criterion.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Subtracting a fixed fee shifts the expectation and leaves variance unchanged.</p>"
+    }
+  }
+}

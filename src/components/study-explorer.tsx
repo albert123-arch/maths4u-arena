@@ -39,6 +39,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <CentreExplorer key={block.id} chapter="probability" lab={block.lab} />;
     case "countingLab":
       return <CentreExplorer key={block.id} chapter="counting" lab={block.lab} />;
+    case "distributionLab":
+      return <CentreExplorer key={block.id} chapter="distributions" lab={block.lab} />;
     case "representationLab":
       return <RepresentationExplorer key={block.id} lab={block.lab} />;
     case "parabola":

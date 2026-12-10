@@ -40,6 +40,7 @@ export type StudyBlock =
   | { kind: "variationLab"; id: string; lab: import("./s1-variation-model").VariationLab }
   | { kind: "probabilityLab"; id: string; lab: import("./s1-probability-model").ProbabilityLab }
   | { kind: "countingLab"; id: string; lab: import("./s1-counting-model").CountingLab }
+  | { kind: "distributionLab"; id: string; lab: import("./s1-discrete-model").DistributionLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

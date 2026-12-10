@@ -13,7 +13,7 @@ import {packageTask} from '../src/lib/content-packages';
 import {contentPackageSchema} from '../src/lib/content-package-schema';
 import {renderContent} from '../src/lib/content';
 
-const p=contentPackage('9709-s1-distributions');
+const p=contentPackage('9709-s1-distributions','1.0.1');
 test('Probability distributions has distinct course and lesson identities and the entire owner bank without answer or marking edits',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_9709_s1_dist_tables_parameters','orig_9709_s1_dist_finite_experiments','orig_9709_s1_dist_without_replacement','orig_9709_s1_dist_conditional_processes','orig_9709_s1_dist_inverse_applications']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -54,7 +54,7 @@ test('the selected fifty families retain private provenance and do not replace t
 
 test('every complete quick answer works; missing and incorrect fields fail; review selects a fresh variant',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,7);assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     assert.equal(dto.study?.sections.length,5);
     assert.equal(dto.study?.extraPractice?.length,9);
