@@ -33,7 +33,7 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
   const required = layout.study.sections.filter(section => section.requirementStatus !== "optional" && section.level === "core");
   const sections = required.length ? required : layout.study.sections;
   const blocks = sections.flatMap(section => section.blocks);
-  const explorer = blocks.find(isExplorerBlock);
+  const explorer = blocks.find(block => block.kind === "frictionLab") ?? blocks.find(isExplorerBlock);
   const explanation = blocks.find(block => block.kind === "key") ?? blocks.find(block => block.kind === "text");
   const worked = blocks.find(block => block.kind === "example");
   const exampleIndex = worked?.index ?? 0, example = layout.examples[exampleIndex];

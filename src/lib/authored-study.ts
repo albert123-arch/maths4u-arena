@@ -24,6 +24,7 @@ import mechanicsKinematicsStudy from "../../content/original/9709-m1/kinematics-
 import mechanicsMomentumStudy from "../../content/original/9709-m1/momentum-study.json";
 import mechanicsNewtonStudy from "../../content/original/9709-m1/newtons-laws-study.json";
 import forcesStage12BStudy from "../../content/original/9709-m1/forces-stage12b-study.json";
+import frictionStage12BStudy from "../../content/original/9709-m1/friction-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
@@ -268,18 +269,24 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
-  const forces = version === "1.1.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
-  if (forces) {
-    const lesson = lessons[id];
-    const additions = forces.sections as AuthoredLesson["sections"];
-    const offset = lesson.examples.length;
-    return {
-      ...lesson,
-      updatedOn: "2026-12-10",
-      examples: [...lesson.examples, ...forces.examples],
-      sections: [...lesson.sections, ...additions.map(section => ({ ...section, blocks: section.blocks.map(block =>
-        block.kind === "example" ? { ...block, index: block.index + offset } : block) }))],
-    };
+  const forces = version === "1.1.0" || version === "1.2.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
+  const friction = version === "1.2.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
+  if (forces || friction) {
+    let lesson = lessons[id];
+    for (const edition of [forces, friction]) {
+      if (!edition) continue;
+      const offset = lesson.examples.length;
+      const additions = edition.sections as AuthoredLesson["sections"];
+      lesson = {
+        ...lesson,
+        updatedOn: "2026-12-10",
+        examples: [...lesson.examples, ...edition.examples],
+        sections: [...lesson.sections, ...additions.map(section => ({ ...section, blocks: section.blocks.map(block =>
+          block.kind === "example" ? { ...block, index: block.index + offset } : block) }))],
+        ...("extraPractice" in edition && { extraPractice: [...(lesson.extraPractice ?? []), ...edition.extraPractice as AuthoredCheck[]] }),
+      };
+    }
+    return lesson;
   }
   if (id === "orig_quadratics_completing_square" && version === "1.1.0") {
     const lesson = lessons[id];

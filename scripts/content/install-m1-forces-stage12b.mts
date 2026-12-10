@@ -1,4 +1,4 @@
-/** Dry-run or apply the two pinned Forces editions on the curriculum QA fixture. */
+/** Dry-run or apply the pinned Forces or Friction editions on the curriculum QA fixture. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -21,12 +21,17 @@ const sql = await mysql.createConnection({ host: destination.hostname, port: Num
   database: cfg.MATHS4U_DATABASE_NAME, user: decodeURIComponent(destination.username),
   password: decodeURIComponent(destination.password), connectTimeout: 5_000 });
 
-const editions = [
-  { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", add: 56 },
-  { key: "9709-m1-newtons-laws", baseline: "1.0.1", add: 42 },
-] as const;
-const version = "1.1.0";
-const planFile = ".local/stage12b-forces-plans.json";
+const friction = process.argv.includes("--friction");
+const editions = friction ? [
+  { key: "9709-m1-forces-and-equilibrium", baseline: "1.1.0", keep: 111, add: 61 },
+  { key: "9709-m1-newtons-laws", baseline: "1.1.0", keep: 97, add: 39 },
+] : [
+  { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", keep: 55, add: 56 },
+  { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
+];
+const version = friction ? "1.2.0" : "1.1.0";
+const evidencePath = ".local/stage12b-" + (friction ? "friction" : "forces");
+const planFile = evidencePath + "-plans.json";
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
 async function digest(query: string, args: unknown[] = []) {
@@ -63,10 +68,10 @@ try {
   const [[target]] = await sql.query<RowDataPacket[]>("SELECT DATABASE() AS db, @@bind_address AS bindAddress, @@port AS port");
   assert(target.db === cfg.MATHS4U_DATABASE_NAME && target.bindAddress === "127.0.0.1" && Number(target.port) === 33317);
   const admin = await db().user.findUniqueOrThrow({ where: { username: qa.admin.username }, select: userSelect });
-  const plans = await Promise.all(editions.map(async ({ key, baseline, add }) => {
+  const plans = await Promise.all(editions.map(async ({ key, baseline, keep, add }) => {
     const plan = await planContentPackage(admin, key, version);
     assert.deepEqual([plan.installed?.version, plan.state, plan.create, plan.update, plan.skip, plan.retire,
-      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, 0, 55, 0, 0, 0], key);
+      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, 0, keep, 0, 0, 0], key);
     return plan;
   }));
   if (!process.argv.includes("--apply")) {
@@ -77,10 +82,10 @@ try {
     const [old] = await sql.query<RowDataPacket[]>("SELECT taskId FROM ImportRecord WHERE sourceProject IN (?)",
       [editions.map(e => "arena-package-" + e.key)]);
     const ids = old.map(row => String(row.taskId));
-    assert.equal(ids.length, 110);
+    assert.equal(ids.length, editions.reduce((sum, edition) => sum + edition.keep, 0));
     const before = await snapshot(ids);
     assert.equal(before.PreviousReleases.count, 2);
-    writeFileSync(".local/stage12b-forces-db-before.json", JSON.stringify(before, null, 2));
+    writeFileSync(evidencePath + "-db-before.json", JSON.stringify(before, null, 2));
     for (const { key, token } of plans) {
       const result = await applyContentPackage(admin, key, { token }, version);
       assert.equal(result.state, "APPLIED", key);
@@ -88,13 +93,13 @@ try {
       assert.deepEqual([installed.state, installed.version], ["PUBLISHED", version], key);
     }
     const after = await snapshot(ids);
-    writeFileSync(".local/stage12b-forces-db-after.json", JSON.stringify(after, null, 2));
+    writeFileSync(evidencePath + "-db-after.json", JSON.stringify(after, null, 2));
     assert.deepEqual(after, before);
-    for (const { key, add } of editions) {
+    for (const { key, keep, add } of editions) {
       const repeat = await planContentPackage(admin, key, version);
-      assert.deepEqual([repeat.state, repeat.create, repeat.update, repeat.skip, repeat.retire], ["ALREADY_APPLIED", 0, 0, 55 + add, 0]);
+      assert.deepEqual([repeat.state, repeat.create, repeat.update, repeat.skip, repeat.retire], ["ALREADY_APPLIED", 0, 0, keep + add, 0]);
     }
-    console.log(JSON.stringify({ published: editions.map(e => e.key), added: 98, retained: ids.length,
+    console.log(JSON.stringify({ published: editions.map(e => e.key), added: editions.reduce((sum, edition) => sum + edition.add, 0), retained: ids.length,
       checks: Object.keys(before).length, checkedRows: Object.values(before).reduce((sum, entry) => sum + entry.count, 0) }));
   }
 } finally {

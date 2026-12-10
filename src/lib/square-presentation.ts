@@ -25,6 +25,11 @@ export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
   if(f.mechanicsInput?.shape==='classification')return{en:'Name the physical state or direction in words.',ru:'Назовите физическое состояние или направление словами.',placeholder:'State or direction'};
   if(f.mechanicsInput?.shape==='formula')return{en:'Give an exact expression using the stated parameters, sqrt(...), sin(...) and cos(...).',ru:'Введите точную формулу с указанными параметрами, sqrt(...), sin(...) и cos(...).',placeholder:'Exact formula'};
+  if (f.mechanicsInput?.shape === "intervalUnion") return {
+    en: "Give the complete set using interval notation or inequalities. Join disjoint intervals with ∪ or ‘or’ and include the correct endpoints.",
+    ru: "Укажите полное множество интервалами или неравенствами. Соедините отдельные интервалы знаком ∪ или словом ‘or’ и проверьте граничные точки.",
+    placeholder: "[a, b] ∪ [c, ∞)",
+  };
   if(f.mechanicsInput){const m=f.mechanicsInput,precision=m.precision==="exact"?"Give an exact value.":m.precision==="1dp"?"Give degrees to 1 decimal place, or a more precise correct value.":"Give an exact value or a correctly rounded value to 3 significant figures.";const shape=m.shape==="pair"?"Enter an ordered pair, for example (12, -5). ":m.shape==="set"?"Enter every value, separated by commas. ":m.shape==="interval"?"Enter the interval or a chained inequality"+(m.variable?" for "+m.variable:"")+", including the correct endpoints. ":m.shape==="symbolic"?"Give an exact expression using the stated parameter. ":"";return {en:shape+precision+(m.unit?" Unit: "+m.unit+".":""),ru:shape+precision,placeholder:m.shape==="pair"?"(x, y)":m.shape==="set"?"Value 1, value 2":m.shape==="interval"?"[lower, upper]":""};}
   if (f.constantKind) return {en: "Give an exact expression. Use pi, e^(...) or exp(...), ln(...) and sqrt(...). Put a whole denominator in brackets.",ru:"Введите точное выражение: pi, e^(...) или exp(...), ln(...), sqrt(...). Знаменатель целиком заключайте в скобки.",placeholder:"Exact expression"};
   if (f.mixedNumber) return {

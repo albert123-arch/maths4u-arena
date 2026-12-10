@@ -237,3 +237,7 @@ Applied the [Velocity and Acceleration edition](arena-stage12b-velocity-accelera
 ## Stage 12B · Forces · 10 December 2026
 
 Applied the [combined Forces Chapters 2–3 edition](arena-stage12b-forces.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.1.0 add 98 tasks, 18 modules and 11 explorer types across six existing lessons. Both chapters use CourseReader, QuestionViewer and Classroom Mode. The matching dry runs and 31 before-and-after digests confirmed preservation of all 110 earlier tasks, lesson identities, assignments, archive data and progress. The timed papers remain a separate assessment batch.
+
+## Stage 12B · Friction · 10 December 2026
+
+Applied the [Chapter 4 Friction edition](arena-stage12b-friction.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.2.0 add 100 tasks, ten modules and eight explorers across three existing lessons. The rough-wire practice supports disjoint equilibrium intervals. The matching dry runs and before-and-after digests confirmed preservation of 208 existing tasks, assignments, archive records and progress. The two timed papers remain in the source archive.

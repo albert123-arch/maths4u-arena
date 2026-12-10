@@ -175,7 +175,7 @@ function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").S
   const { src, alt, caption, width, height } = figure;
   const image = <Image src={src} alt={alt} width={width} height={height} unoptimized />;
   return <figure className={styles.figure}>
-    {/^\/assets\/study\/(?:9231-mechanics|9231\/mechanics|9709\/stage12b-forces)\//.test(src) ? <DiagramZoom>{image}</DiagramZoom> : image}
+    {/^\/assets\/study\/(?:9231-mechanics|9231\/mechanics|9709\/stage12b-(?:forces|friction))\//.test(src) ? <DiagramZoom>{image}</DiagramZoom> : image}
     <figcaption><MathContent html={caption} /></figcaption>
   </figure>;
 }
@@ -197,6 +197,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "pascalBinomial":
     case "uniformAcceleration":
     case "forceLab":
+    case "frictionLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;

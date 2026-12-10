@@ -20,6 +20,7 @@ const SecantTangentExplorer = dynamic(() => import("./secant-tangent-explorer"))
 const SignedAreaExplorer = dynamic(() => import("./signed-area-explorer"));
 const UniformAccelerationExplorer = dynamic(() => import("./uniform-acceleration-explorer"));
 const ForceExplorer = dynamic(() => import("./force-explorer"));
+const FrictionExplorer = dynamic(() => import("./friction-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -41,6 +42,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <UniformAccelerationExplorer />;
     case "forceLab":
       return <ForceExplorer lab={block.lab} />;
+    case "frictionLab":
+      return <FrictionExplorer lab={block.lab} />;
     case "signedArea":
       return <SignedAreaExplorer />;
     case "secantTangent":

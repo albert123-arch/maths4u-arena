@@ -67,8 +67,8 @@ export function sameMechanicsExpression(actual:string,expected:string,variables:
  const a=parse(actual),b=parse(expected);
  return JSON.stringify(polynomialKey(`(${a.n})*(${b.d})`,variables))===JSON.stringify(polynomialKey(`(${b.n})*(${a.d})`,variables));
 }
-function items(raw:string){
- let s=resultOnly(raw).trim();if((s.startsWith("(")&&s.endsWith(")"))||(s.startsWith("{")&&s.endsWith("}")))s=s.slice(1,-1);
+function items(raw:string, stripWrapper = true){
+ let s=resultOnly(raw).trim();if(stripWrapper && ((s.startsWith("(")&&s.endsWith(")"))||(s.startsWith("{")&&s.endsWith("}"))))s=s.slice(1,-1);
  const result:string[]=[];let depth=0,start=0;for(let i=0;i<s.length;i++){if("([{".includes(s[i]))depth++;if(")]}".includes(s[i]))depth--;if(depth<0)return invalid();if(!depth&&",;".includes(s[i])){result.push(s.slice(start,i).trim());start=i+1;}}
  if(depth)return invalid();result.push(s.slice(start).trim());return result;
 }
@@ -88,10 +88,26 @@ export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
   if(spec.kind==="pair")return spec.items.every((v,i)=>checkMechanicsAnswer(v,values[i]));
   const used=new Set<number>();return spec.items.every(v=>{const i=values.findIndex((a,k)=>!used.has(k)&&checkMechanicsAnswer(v,a));if(i<0)return false;used.add(i);return true;});
  }
+ if (spec.kind === "intervalUnion") {
+  const text = physical(raw, spec.intervals[0].lower.unit);
+  if (text === undefined) return false;
+  const values = text.split(/∪|\\cup\b|\\text\{\s*or\s*\}|\bor\b/i).map(value => value.trim());
+  if (values.length !== spec.intervals.length) return false;
+  const remaining = [...values];
+  for (const interval of spec.intervals) {
+   const index = remaining.findIndex(value => {
+    try { return checkMechanicsAnswer(interval, value); }
+    catch { return false; }
+   });
+   if (index < 0) return false;
+   remaining.splice(index, 1);
+  }
+  return true;
+ }
  if(spec.kind!=="interval")return invalid();
  const intervalText=physical(raw,spec.lower.unit);if(intervalText===undefined)return false;
- let s=resultOnly(intervalText).replace(/θ|\\theta/g,"theta").replace(/ω|\\omega/g,"omega").replace(/≤/g,"<=").replace(/≥/g,">=").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
- if(/^[[(]/.test(s)&&/[)\]]$/.test(s)){lc=s[0]==="[";hc=s.at(-1)==="]";s=s.slice(1,-1);const v=items(s);if(v.length!==2)return false;[lo,hi]=v;}
+ let s=resultOnly(intervalText).replace(/θ|\\theta/g,"theta").replace(/ω|\\omega/g,"omega").replace(/μ|\\mu/g,"mu").replace(/≤|\\leq?\b/g,"<=").replace(/≥|\\geq?\b/g,">=").replace(/\\infty\b/g,"inf").trim();let lo:string,hi:string,lc:boolean,hc:boolean;
+ if(/^[[(]/.test(s)&&/[)\]]$/.test(s)){lc=s[0]==="[";hc=s.at(-1)==="]";s=s.slice(1,-1);const v=items(s, false);if(v.length!==2)return false;[lo,hi]=v;}
  else {const variable=spec.variable.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),match=new RegExp(`^(.+?)\\s*(<=|<)\\s*${variable}\\s*(<=|<)\\s*(.+)$`).exec(s);if(match){lo=match[1];hi=match[4];lc=match[2]==="<=";hc=match[3]==="<=";}else if(spec.upper.expected==='inf'){const left=new RegExp(`^(.+?)\\s*(<=|<)\\s*${variable}$`).exec(s),right=new RegExp(`^${variable}\\s*(>=|>)\\s*(.+)$`).exec(s);if(!left&&!right)return invalid();lo=left?left[1]:right![2];lc=left?left[2]==='<=':right![1]==='>=';hi='inf';hc=false;}else return invalid();}
  const endpoint=(bound:Extract<MechanicsAnswer,{kind:'scalar'}>,value:string)=>/^[+-]?inf$/.test(bound.expected)?value.replace(/∞|infinity/gi,'inf').replace(/^\+/,'').trim()===bound.expected:checkMechanicsAnswer(bound,value);
  return lc===spec.lowerInclusive&&hc===spec.upperInclusive&&endpoint(spec.lower,lo)&&endpoint(spec.upper,hi);

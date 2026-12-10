@@ -1,0 +1,1225 @@
+{
+  "orig_9709_m1_forces_rough_equilibrium": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch04-module-01",
+        "title": "Understanding friction",
+        "label": "Understanding friction",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Identify the contact, predict the direction of friction and distinguish friction from the resultant force.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Friction is tangential to the contact surface and opposes relative sliding, or the tendency to slide. A rough contact need not exert a non-zero friction force.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/horizontal_static.svg",
+              "alt": "Stationary contact: friction balances the applied horizontal force",
+              "caption": "<p>Understanding friction</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/horizontal_zero.svg",
+              "alt": "No tangential tendency: friction is zero",
+              "caption": "<p>Understanding friction</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Isolate the particle. Choose a positive direction along the surface. Determine the tangential resultant \\(D\\) of all forces except friction. If a particle is initially at rest, the friction required for equilibrium is the signed value \\(f=-D\\). For a particle already sliding, its velocity relative to the surface determines the direction of friction instead.</p><p>A particle on a rough horizontal shelf with no applied horizontal force has \\(D=0\\), so friction is zero. If two opposing pulls balance, friction is also zero. A particle can be moving right while accelerating left: friction still acts left. Do not confuse velocity with acceleration. Model the object as a particle; ignore rolling and toppling.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-01-explorer",
+            "lab": "static"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-001",
+            "prompt": "<p>A 9 kg parcel rests on a rough horizontal shelf. The coefficient of friction is 0.4. A horizontal force of 18 N acts to the right.</p><p>Find the actual friction magnitude.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "18",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "18",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Balance horizontal forces.</p>",
+            "solution": "<p>Horizontal equilibrium gives \\(F=18\\). Therefore \\(18\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Two people pull a stationary crate with equal opposite horizontal forces. Must the rough floor exert friction?",
+            "html": "<p>No. The tangential resultant of the other forces is zero, so no friction is needed.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Always drawing a friction arrow, even when the force is zero; opposing the acceleration instead of sliding.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the positive direction and identify the actual or impending relative motion before resolving.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Determine the direction from the tendency to slip at rest, and from relative velocity when sliding.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-02",
+        "title": "Static and limiting friction",
+        "label": "Static and limiting friction",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Distinguish non-limiting equilibrium, limiting equilibrium and sliding; calculate a minimum coefficient.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>\\(0\\leq F\\leq\\mu R\\) at rest; \\(F=\\mu R\\) at limiting equilibrium or when sliding in this model.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/friction_curve.svg",
+              "alt": "Example: friction limit 40 N; initially stationary particle",
+              "caption": "<p>Static and limiting friction</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/ramp_threshold.svg",
+              "alt": "Downhill acceleration from rest; μ = tan 30°",
+              "caption": "<p>Static and limiting friction</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>The coefficient \\(\\mu\\) is dimensionless and nonnegative; it can exceed 1. The normal reaction \\(R\\) is the magnitude of the perpendicular component of the contact force. For stationary contact use \\(F=\\lvert D\\rvert{}\\) and test \\(\\lvert D\\rvert{}\\leq\\mu R\\). Equality is a limiting state (provided a non-degenerate impending-slip situation exists). If the required friction exceeds the limit, equilibrium is impossible.</p><p>For the Cambridge model use the same limiting coefficient when sliding. Actual friction is not proportional to speed. In reality static and kinetic coefficients may differ, and surfaces may vary; such complications are not included unless stated. If only gravity and contact act on a slope, \\(mg\\sin\\alpha\\leq\\mu mg\\cos\\alpha\\), giving \\(\\tan\\alpha\\leq\\mu\\) for \\(0\\leq\\alpha&lt;90^\\circ\\).</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-02-explorer",
+            "lab": "ramp"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-004",
+            "prompt": "<p>A crate of mass 6 kg is held at rest by friction on a level platform while a horizontal force 19 N acts on it.</p><p>Find the smallest possible coefficient of friction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "19/60",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "19/60",
+                  "precision": "3sf",
+                  "unit": ""
+                }
+              }
+            ],
+            "hint": "<p>Use equality only for the boundary.</p>",
+            "solution": "<p>\\(R=60\\), \\(F=19\\) and at the minimum \\(F=\\mu R\\). Therefore \\(\\frac{19}{60}\\). (Approximately 0.317 to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A 10 kg crate needs 20 N of friction to stay at rest. Its coefficient is 0.5. Is friction 50 N?",
+            "html": "<p>No. \\(R=100\\) N and \\(\\mu R=50\\) N is the maximum. Actual friction is 20 N.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Replacing every friction force by μR; interpreting at rest as necessarily limiting.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Look for “on the point of slipping”, “limiting equilibrium”, or a minimum coefficient before using equality.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Find the required force, compare it with the available capacity, and only then choose equality or inequality.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-03",
+        "title": "Normal and total contact forces",
+        "label": "Normal and total contact forces",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate the normal and tangential components and their resultant, including its direction.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>\\(C=\\sqrt{R^2+F^2}\\); for \\(R&gt;0\\), \\(\\tan\\phi=F/R\\), where φ is the acute angle to the outward normal (or zero).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/contact_components.svg",
+              "alt": "Component triangle: resultant contact force, not an extra force",
+              "caption": "<p>Normal and total contact forces</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/contact_slope.svg",
+              "alt": "R and friction combine to balance weight",
+              "caption": "<p>Normal and total contact forces</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Draw R perpendicular to the surface and friction parallel to it. The total contact force is their vector sum, not an extra physical force. Its direction tilts from the outward normal towards friction. When only the weight and contact act on a stationary particle, the resultant contact force is vertically upwards and equal to mg, even on a slope.</p><p>A pull above the horizontal reduces R; a downward push increases R. Compute the normal component from the perpendicular equation, then resolve tangentially. At \\(R=0\\), the friction capacity is zero; the direction of a zero contact force is undefined.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-03-explorer",
+            "lab": "contact"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-007",
+            "prompt": "<p>A particle of mass 4 kg is at rest on a rough horizontal surface. A horizontal force of 12 N acts east. The surface has sufficient friction.</p><p>Find the magnitude of the total contact force.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "4*sqrt(109)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4*sqrt(109)",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Combine perpendicular components.</p>",
+            "solution": "<p>\\(R=40\\), \\(F=12\\) and \\(C=\\sqrt{40^2+12^2}\\). Therefore \\(4 \\sqrt{109}\\) N. (Approximately 41.8 N to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · On a rough slope, a particle rests under gravity alone. Is the contact resultant perpendicular to the plane?",
+            "html": "<p>Generally no. It must balance the vertical weight; the normal and friction components add vertically upwards.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding R and F as scalar magnitudes, or drawing C alongside both components in one equation.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Distinguish “normal contact force” from “total contact force”; give a direction relative to the reference stated.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Contact force has two perpendicular components. Its resultant must be consistent with equilibrium or acceleration.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-04",
+        "title": "Limiting equilibrium",
+        "label": "Limiting equilibrium",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find unknown tension, coefficient, mass or angle using two force equations.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>At impending slip, \\(F=\\mu R\\) with friction opposing the impending motion.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/limiting_pull.svg",
+              "alt": "Pulling above horizontal reduces the normal reaction",
+              "caption": "<p>Limiting equilibrium</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/limiting_push.svg",
+              "alt": "Pushing below horizontal increases the normal reaction",
+              "caption": "<p>Limiting equilibrium</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use a free-body diagram with weight vertical, normal perpendicular, applied force along its line of action, and friction opposing impending slip. Solve the perpendicular balance first. For a pull P at angle β above a horizontal plane, \\(R=mg-P\\sin\\beta\\) and \\(P\\cos\\beta=\\mu R\\). Eliminate R: \\(P=\\mu mg/(\\cos\\beta+\\mu\\sin\\beta)\\). For a push at β below horizontal, the sign in the reaction equation changes.</p><p>On a slope, use axes along and perpendicular to the plane. If the impending direction is not stated, use a signed friction variable, solve, and interpret its sign. At a minimum coefficient the actual friction equals the maximum (assuming positive R). If equilibrium is not limiting, the ratio F/R is only a lower bound.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-04-explorer",
+            "lab": "pushpull"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-010",
+            "prompt": "<p>A parcel of mass 9 kg is on a rough horizontal floor with coefficient 0.5. A rope pulls at angle β above horizontal, with \\(\\sin\\beta=3/5\\). The parcel is on the point of slipping to the right.</p><p>Find the tension P.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "450/11",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "450/11",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve vertically before substituting the friction limit.</p>",
+            "solution": "<p>\\(R=90-3P/5\\) and \\(4P/5=R/2\\). Solving gives \\(11P/10=45\\). Therefore \\(\\frac{450}{11}\\) N. (Approximately 40.9 N to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A stationary particle is pulled up a rough incline. Can friction act uphill as well?",
+            "html": "<p>Yes, when the downhill weight component is larger than the uphill pull.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Assuming friction is downhill just because a rope pulls uphill, or omitting the normal component of the pull.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use two equations and keep the unknown in R until substitution. A negative assumed friction means its true direction is opposite.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Limiting equilibrium is a specific boundary of the feasible set.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-09",
+        "title": "Rough wires and constrained particles",
+        "label": "Rough wires and constrained particles",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Determine the normal magnitude and direction for a ring on a fixed wire, and solve two-sided equilibrium.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A threaded ring can contact either side of a horizontal wire. With tension P above horizontal, \\(R=\\lvert mg-P\\sin\\beta\\rvert{}\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/wire_up.svg",
+              "alt": "Ring: upward normal reaction when the weight exceeds the upward pull",
+              "caption": "<p>Rough wires and constrained particles</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/wire_down.svg",
+              "alt": "Ring: downward normal reaction when the upward pull exceeds weight",
+              "caption": "<p>Rough wires and constrained particles</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Unlike a particle supported by a floor, a ring surrounding a fixed wire can receive a normal force either upwards or downwards. Use vertical equilibrium to find the signed reaction \\(r=mg-P\\sin\\beta\\). Its magnitude is \\(R=\\lvert r\\rvert{}\\). If \\(r&gt;0\\) the reaction is upwards; if \\(r&lt;0\\) it is downwards. If \\(r=0\\), the friction capacity is zero.</p><p>At rest, the horizontal component of tension must be balanced by friction: \\(P\\cos\\beta\\leq\\mu\\lvert mg-P\\sin\\beta\\rvert{}\\) for a nonnegative acute pull. Split the inequality at \\(P=mg/\\sin\\beta\\) when β&gt;0. Depending on parameters there may be two disconnected feasible intervals, or only one. This is a constrained wire model, not permission to use a negative reaction for an ordinary floor.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-09-explorer",
+            "lab": "wire"
+          },
+          {
+            "kind": "example",
+            "index": 4
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-031",
+            "prompt": "<p>A ring of mass 5 kg is threaded on a fixed horizontal rough wire. A string pulls it at angle β above horizontal, with \\(\\sin\\beta=3/5\\), and tension 100 N. The ring is stationary in limiting equilibrium.</p><p>Find the magnitude of the normal reaction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "10",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "10",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>A ring can contact the underside of a wire.</p>",
+            "solution": "<p>The upward pull component is \\(3(100)/5=60\\), greater than weight 50 N. The wire must exert a downward reaction \\(R=60-50\\). Therefore \\(10\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If a ring has a downward normal reaction of magnitude 12 N, is its maximum friction −12μ?",
+            "html": "<p>No. It is 12μ N. The normal direction is downward, but its magnitude is positive.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using a negative reaction magnitude; assuming the ring necessarily loses contact when the signed reaction changes sign.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Draw the direction indicated by vertical balance; separate sign from magnitude.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The geometry of the constraint determines the allowed direction of contact.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-10",
+        "title": "Angle of friction and optimisation (optional)",
+        "label": "Angle of friction and optimisation (optional)",
+        "minutes": 8,
+        "level": "extension",
+        "intro": "<p>Explain the angle of friction and derive the optimum pulling angle as extension material.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>At limiting contact and positive R, \\(\\lambda=\\arctan\\mu\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/angle_contact.svg",
+              "alt": "Angle of friction (optional)",
+              "caption": "<p>Angle of friction and optimisation (optional)</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/pull_optimisation.svg",
+              "alt": "Extension: weight 100 N, coefficient 0.75",
+              "caption": "<p>Angle of friction and optimisation (optional)</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>This named angle is not required knowledge for Paper 4. Ordinary resolving methods remain sufficient. At the limit \\(F/R=\\mu\\), so the total contact force makes angle λ with the outward normal. In non-limiting equilibrium its angle is smaller.</p><p>For a horizontal plane, the limiting pull at angle β above horizontal is \\(P=\\mu mg/(\\cos\\beta+\\mu\\sin\\beta)\\). For μ&gt;0, the denominator equals \\(\\sqrt{1+\\mu^2}\\cos(\\beta-\\lambda)\\). Its maximum is at β=λ; the minimum limiting pull is \\(\\mu mg/\\sqrt{1+\\mu^2}\\), with positive normal reaction. For an incline, the numerator for impending uphill motion is \\(mg(\\sin\\alpha+\\mu\\cos\\alpha)\\); the same maximisation is valid only if contact and the assumed equilibrium boundary hold. The extension is not a prerequisite for core tests.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-10-explorer",
+            "lab": "contact"
+          },
+          {
+            "kind": "example",
+            "index": 5
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-035",
+            "prompt": "<p>A 9 kg particle is at rest on a rough horizontal plane with coefficient 0.75. A rope pulls above the horizontal at an acute angle β. Choose β to minimise the tension required for limiting equilibrium towards the right. (Extension.)</p><p>Find the minimum tension.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "54",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "54",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Use the maximum of A cos β+B sin β.</p>",
+            "solution": "<p>\\(P=\\mu mg/(\\cos\\beta+\\mu\\sin\\beta)\\). The denominator has maximum \\(\\sqrt{1+\\mu^2}=5/4\\), so \\(P=6m\\). Therefore \\(54\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Does the contact resultant always make angle arctan μ with the normal?",
+            "html": "<p>No. That equality describes limiting friction (with R&gt;0), not every stationary contact.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the named angle formula in a non-limiting equilibrium, or optimising without contact constraints.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show ordinary component equations unless a valid alternative is simpler; do not rely on scale drawings.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The angle-of-friction shortcut is optional and follows from the component model.</p>"
+          }
+        ],
+        "requirementStatus": "optional"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Understanding friction",
+        "question": "<p>A 16 kg parcel rests on a rough horizontal shelf. The coefficient of friction is 0.4. A horizontal force of 32 N acts to the right.</p><ol class=\"parts\" type=\"a\"><li><p>Find the actual friction magnitude.</p></li><li><p>Find the maximum possible friction.</p></li><li><p>State the direction of friction and explain why it is not limiting.</p></li></ol>",
+        "solution": [
+          "<p>(a) Horizontal equilibrium gives \\(F=32\\). Therefore \\(32\\) N.</p>",
+          "<p>(b) \\(R=160\\) and \\(F_{max}=0.4(160)\\). Therefore \\(64\\) N.</p>",
+          "<p>(c) The tendency is rightwards; 32 &lt; 64, so friction is leftwards and non-limiting.</p>"
+        ]
+      },
+      {
+        "title": "Static and limiting friction",
+        "question": "<p>A crate of mass 13 kg is held at rest by friction on a level platform while a horizontal force 40 N acts on it.</p><ol class=\"parts\" type=\"a\"><li><p>Find the smallest possible coefficient of friction.</p></li><li><p>Is the coefficient uniquely determined if the crate is merely at rest?</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=130\\), \\(F=40\\) and at the minimum \\(F=\\mu R\\). Therefore \\(\\frac{4}{13}\\). (Approximately 0.308 to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) The inequality \\(F\\leq\\mu R\\) gives a lower bound rather than a unique value.</p>"
+        ]
+      },
+      {
+        "title": "Normal and total contact forces",
+        "question": "<p>A particle of mass 11 kg is at rest on a rough horizontal surface. A horizontal force of 33 N acts east. The surface has sufficient friction.</p><ol class=\"parts\" type=\"a\"><li><p>Find the magnitude of the total contact force.</p></li><li><p>Find the angle the total contact force makes with the upward vertical, to 1 d.p.</p></li><li><p>Give the horizontal sense of the total contact force.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=110\\), \\(F=33\\) and \\(C=\\sqrt{110^2+33^2}\\). Therefore \\(11 \\sqrt{109}\\) N. (Approximately 115 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(\\tan\\phi=33/110\\). Therefore \\(\\frac{180 \\operatorname{atan}{\\left(\\frac{3}{10} \\right)}}{\\pi}\\)°. To 1 d.p., 16.7°.</p>",
+          "<p>(c) Its tangential component is the friction acting west.</p>"
+        ]
+      },
+      {
+        "title": "Limiting equilibrium",
+        "question": "<p>A parcel of mass 16 kg is on a rough horizontal floor with coefficient 0.5. A rope pulls at angle β above horizontal, with \\(\\sin\\beta=3/5\\). The parcel is on the point of slipping to the right.</p><ol class=\"parts\" type=\"a\"><li><p>Draw a labelled force diagram.</p></li><li><p>Find the tension P.</p></li><li><p>Find R.</p></li></ol>",
+        "solution": [
+          "<p>(a) Isolate the particle and show weight vertically down; normal reaction perpendicular to surface outwards; friction leftwards; tension upwards and rightwards. Do not add components as extra forces.</p><p><img src=\"/assets/study/9709/stage12b-friction/arena9709m1-ch04-worked-016.svg\" alt=\"Solution diagram; rope angle arcsin(3/5)\" width=\"500\" height=\"250\"></p>",
+          "<p>(b) \\(R=160-3P/5\\) and \\(4P/5=R/2\\). Solving gives \\(11P/10=80\\). Therefore \\(\\frac{800}{11}\\) N. (Approximately 72.7 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) \\(R=160-3(\\frac{800}{11})/5\\). Therefore \\(\\frac{1280}{11}\\) N. (Approximately 116 N to 3 s.f. where rounding is needed.)</p>"
+        ]
+      },
+      {
+        "title": "Rough wires and constrained particles",
+        "question": "<p>A ring of mass 12 kg is threaded on a fixed horizontal rough wire. A string pulls it at angle β above horizontal, with \\(\\sin\\beta=3/5\\), and tension 240 N. The ring is stationary in limiting equilibrium.</p><ol class=\"parts\" type=\"a\"><li><p>Find the magnitude of the normal reaction.</p></li><li><p>State the direction of the normal reaction.</p></li><li><p>Find the coefficient of friction.</p></li></ol>",
+        "solution": [
+          "<p>(a) The upward pull component is \\(3(240)/5=144\\), greater than weight 120 N. The wire must exert a downward reaction \\(R=144-120\\). Therefore \\(24\\) N.</p>",
+          "<p>(b) Vertical equilibrium requires a downward force.</p>",
+          "<p>(c) \\(F=4(240)/5\\) and \\(\\mu=F/R\\). Therefore \\(8\\).</p>"
+        ]
+      },
+      {
+        "title": "Angle of friction and optimisation (optional)",
+        "question": "<p>A 16 kg particle is at rest on a rough horizontal plane with coefficient 0.75. A rope pulls above the horizontal at an acute angle β. Choose β to minimise the tension required for limiting equilibrium towards the right. (Extension.)</p><ol class=\"parts\" type=\"a\"><li><p>Find the minimum tension.</p></li><li><p>Find the optimum angle to 1 d.p.</p></li><li><p>Check that the particle is still in contact.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(P=\\mu mg/(\\cos\\beta+\\mu\\sin\\beta)\\). The denominator has maximum \\(\\sqrt{1+\\mu^2}=5/4\\), so \\(P=6m\\). Therefore \\(96\\) N.</p>",
+          "<p>(b) \\(\\tan\\beta=\\mu=3/4\\). Therefore \\(\\frac{180 \\operatorname{atan}{\\left(\\frac{3}{4} \\right)}}{\\pi}\\)°. To 1 d.p., 36.9°.</p>",
+          "<p>(c) At the optimum sin β=3/5; R=10m−6m(3/5)=6.4m N.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 7 kg object is at rest on a smooth horizontal table.</p><p>Find its weight.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "70",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "70",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Multiply by g.</p>",
+        "solution": "<p>\\(W=7(10)\\). Therefore \\(70\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 12 kg particle experiences a resultant 30 N.</p><p>Find its acceleration.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "5/2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5/2",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Newton’s second law.</p>",
+        "solution": "<p>\\(a=30/12\\). Therefore \\(\\frac{5}{2}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 2.5 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle slows from 11 m/s to 3 m/s in 4 s.</p><p>Find its signed acceleration.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "-2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "-2",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Change in velocity over time.</p>",
+        "solution": "<p>\\(a=(3-11)/4\\). Therefore \\(-2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-004",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle moves from 8 m/s to rest with deceleration 2 m/s².</p><p>Find its stopping distance.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "16",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "16",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Use the equation without time.</p>",
+        "solution": "<p>\\(0=64-4s\\). Therefore \\(16\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-005",
+        "title": "Prerequisite check",
+        "prompt": "<p>A right triangle has sides adjacent 12 m and opposite 5 m.</p><p>Find the hypotenuse.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "13",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Pythagoras.</p>",
+        "solution": "<p>\\(\\sqrt{12^2+5^2}=13\\). Therefore \\(13\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-006",
+        "title": "Prerequisite check",
+        "prompt": "<p>An acute angle has tangent 5/12.</p><p>Find its sine.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "5/13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5/13",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Draw the ratio triangle.</p>",
+        "solution": "<p>The hypotenuse is 13; sine is opposite over hypotenuse. Therefore \\(\\frac{5}{13}\\). (Approximately 0.385 to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-007",
+        "title": "Prerequisite check",
+        "prompt": "<p>A force of 65 N makes an acute angle with a horizontal axis with sine 5/13.</p><p>Find the horizontal component magnitude.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "60",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "60",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Adjacent over hypotenuse.</p>",
+        "solution": "<p>\\(65(12/13)=60\\). Therefore \\(60\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-008",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle of mass 5 kg is on a slope with sine of inclination 5/13.</p><p>Find the magnitude of the weight component perpendicular to the plane.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "600/13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "600/13",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use cosine for the normal component.</p>",
+        "solution": "<p>\\(50(12/13)\\). Therefore \\(\\frac{600}{13}\\) N. (Approximately 46.2 N to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-009",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 10 kg particle on a horizontal plane has an upward applied force of 20 N and no vertical acceleration.</p><p>Find R.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "80",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "80",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Balance vertical forces.</p>",
+        "solution": "<p>\\(R+20=100\\). Therefore \\(80\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-010",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve the inequality \\(|12-P|\\leq5\\).</p><p>Find the lower endpoint.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Split the absolute-value inequality.</p>",
+        "solution": "<p>\\(-5\\leq12-P\\leq5\\), so \\(7\\leq P\\leq17\\). Therefore \\(7\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-011",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 6 kg particle moves from rest for 3 s with acceleration 2 m/s².</p><p>Find its displacement.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "9",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "9",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Use initial velocity zero.</p>",
+        "solution": "<p>\\(s=\\frac12(2)3^2\\). Therefore \\(9\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch04-diagnostic-012",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 4 kg particle experiences 25 N right and 37 N left.</p><p>Find the signed acceleration (right positive).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "-3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "-3",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Use signed resultant.</p>",
+        "solution": "<p>\\(4a=25-37=-12\\). Therefore \\(-3\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+      }
+    ]
+  },
+  "orig_9709_m1_forces_equilibrium_ranges": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch04-module-05",
+        "title": "Ranges of equilibrium",
+        "label": "Ranges of equilibrium",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Obtain both boundaries, include equality, handle physical restrictions and changing reaction.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a fixed plane at rest, \\(\\lvert D\\rvert{}\\leq\\mu R\\), \\(R\\geq0\\) and tension \\(P\\geq0\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/range_parallel.svg",
+              "alt": "Lower tension boundary: impending downhill motion",
+              "caption": "<p>Ranges of equilibrium</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/range_oblique.svg",
+              "alt": "Upper tension boundary with an oblique pull",
+              "caption": "<p>Ranges of equilibrium</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Choose uphill as positive. A parallel uphill pull gives \\(R=mg\\cos\\alpha\\) and \\(D=P-mg\\sin\\alpha\\). Therefore \\(mg(\\sin\\alpha-\\mu\\cos\\alpha)\\leq P\\leq mg(\\sin\\alpha+\\mu\\cos\\alpha)\\). Intersect with \\(P\\geq0\\). At the lower physical friction boundary the particle threatens downhill motion; at the upper boundary it threatens uphill motion. A bound from P=0 alone need not be a limiting-friction state.</p><p>An oblique pull at β above the uphill line changes R: \\(R=mg\\cos\\alpha-P\\sin\\beta\\), \\(D=P\\cos\\beta-mg\\sin\\alpha\\). Solve BOTH \\(D\\leq\\mu R\\) and \\(-D\\leq\\mu R\\) along with contact and tension conditions. Never divide by an expression of unknown sign. The two endpoints usually have different R. A horizontal force on an inclined plane can increase R. If R=0, the tangential resultant must also be zero for equilibrium.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-05-explorer",
+            "lab": "range"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-014",
+            "prompt": "<p>A 9 kg particle lies on a rough plane with \\(\\sin\\alpha=3/5\\) and coefficient 0.25. A force P N acts parallel to the plane upwards, \\(P\\geq0\\).</p><p>Find the set of values of P for equilibrium.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Range of P (N)",
+                "expected": "[36, 72]",
+                "mechanics": {
+                  "kind": "interval",
+                  "variable": "P",
+                  "lower": {
+                    "kind": "scalar",
+                    "expected": "36",
+                    "precision": "3sf",
+                    "unit": "N"
+                  },
+                  "upper": {
+                    "kind": "scalar",
+                    "expected": "72",
+                    "precision": "3sf",
+                    "unit": "N"
+                  },
+                  "lowerInclusive": true,
+                  "upperInclusive": true
+                }
+              }
+            ],
+            "hint": "<p>Use the signed friction inequality.</p>",
+            "solution": "<p>\\(R=72\\) and the signed uphill friction required is \\(f=54-P\\). Hence \\(-18\\leq 54-P\\leq 18\\). Thus \\(36\\) ≤ P ≤ \\(72\\) N, including both endpoints.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · The calculated lower bound for a rope tension is −4 N. Is −4 N an acceptable endpoint?",
+            "html": "<p>No. Intersect the algebraic range with \\(P\\geq0\\); zero may be feasible.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using μR evaluated at only one endpoint, forgetting inclusive endpoints or a nonnegative rope tension.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use two diagrams or the signed inequality; test both endpoints and one interior value.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Equilibrium is a feasible interval or set, not just two isolated numbers.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Ranges of equilibrium",
+        "question": "<p>A 16 kg particle lies on a rough plane with \\(\\sin\\alpha=3/5\\) and coefficient 0.25. A force P N acts parallel to the plane upwards, \\(P\\geq0\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find the set of values of P for equilibrium.</p></li><li><p>State the friction direction at each endpoint.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=128\\) and the signed uphill friction required is \\(f=96-P\\). Hence \\(-32\\leq 96-P\\leq 32\\). Thus \\(64\\) ≤ P ≤ \\(128\\) N, including both endpoints.</p>",
+          "<p>(b) The lower force opposes impending downward slip; the larger force threatens upward slip.</p>"
+        ]
+      }
+    ],
+    "extraPractice": []
+  },
+  "orig_9709_m1_dyn_incline": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch04-module-06",
+        "title": "Motion on rough surfaces",
+        "label": "Motion on rough surfaces",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use Newton's second law with friction and SUVAT; recover unknown coefficients.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>When sliding, signed friction is \\(f=-\\mu R\\operatorname{sgn}(v)\\); the along-surface equation is \\(ma=D+f\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/sliding_floor.svg",
+              "alt": "Sliding right under friction: acceleration may oppose velocity",
+              "caption": "<p>Motion on rough surfaces</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/sliding_down.svg",
+              "alt": "Downhill sliding: friction acts uphill",
+              "caption": "<p>Motion on rough surfaces</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resolve perpendicular to find R, then use \\(F=\\mu R\\) in the tangential equation. On a level surface under friction alone, \\(a=-\\mu g\\) for motion rightwards; \\(t=u/(\\mu g)\\) and \\(s=u^2/(2\\mu g)\\) when μ&gt;0. On a slope, take the stated positive direction consistently. Add specified resistance separately.</p><p>If the initial state is rest, first check whether \\(\\lvert D\\rvert{}&gt;\\mu R\\). If it is not, acceleration is zero. If the object is already moving, acceleration can be opposite to velocity without contradicting the stated direction. Stop a constant-acceleration phase at the first relevant boundary or at zero velocity; then re-evaluate the forces. Use exact ratios and unrounded intermediate values.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-06-explorer",
+            "lab": "static"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-018",
+            "prompt": "<p>A 7 kg particle is sliding right on a horizontal surface with coefficient 0.3. A horizontal force of 35 N acts rightwards. Initial speed is 3 m/s.</p><p>Find the friction magnitude.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "21",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "21",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>The particle is sliding.</p>",
+            "solution": "<p>\\(F=0.3(70)\\). Therefore \\(21\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A particle slides downhill but its calculated downhill acceleration is negative. Is that necessarily an error?",
+            "html": "<p>No. It may be slowing while still moving downhill. For release from rest the sign would contradict the assumed start direction.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Interpreting every negative acceleration as wrong; letting friction alone reverse a particle on a horizontal plane.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a phase table: initial velocity, resultant, acceleration, duration and displacement; check the chosen interval.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use \\(F=\\mu R\\) during sliding and Newton's second law before SUVAT.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-07",
+        "title": "Pulling and pushing at an angle",
+        "label": "Pulling and pushing at an angle",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Predict changes in R, friction and acceleration; recognise separation.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>On a level surface, \\(R=mg-P\\sin\\beta\\) for a pull above horizontal, and \\(R=mg+P\\sin\\beta\\) for a push below.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/limiting_pull.svg",
+              "alt": "Pulling above horizontal reduces the normal reaction",
+              "caption": "<p>Pulling and pushing at an angle</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/limiting_push.svg",
+              "alt": "Pushing below horizontal increases the normal reaction",
+              "caption": "<p>Pulling and pushing at an angle</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>For rightward sliding with pull P, \\(ma=P\\cos\\beta-\\mu(mg-P\\sin\\beta)\\). With an equal downward push, \\(ma=P\\cos\\beta-\\mu(mg+P\\sin\\beta)\\). The difference is \\(2\\mu P\\sin\\beta/m\\) if both contacts persist and both particles slide right. This does not imply a pull at every possible angle is best: increasing β also reduces the forward component.</p><p>On a plane of inclination α, if β is measured above the uphill line, \\(R=mg\\cos\\alpha-P\\sin\\beta\\). If this required reaction is negative, ordinary contact with a non-adhesive plane is impossible. At zero reaction, friction is zero. Do not continue a constrained-plane animation once the required normal becomes negative.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-07-explorer",
+            "lab": "pushpull"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-022",
+            "prompt": "<p>A 9 kg particle is initially stationary on a rough horizontal floor with coefficient 0.25. It is pulled rightwards by a force 54 N making angle β above horizontal with \\(\\sin\\beta=3/5\\).</p><p>Find R.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "288/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "288/5",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve vertically.</p>",
+            "solution": "<p>\\(R=90-3(54)/5\\). Therefore \\(\\frac{288}{5}\\) N. (Approximately 57.6 N to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If an upward component equals the weight on horizontal ground, what is the friction capacity?",
+            "html": "<p>Zero, because R=0.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using R=mg despite an angled force; using the absolute value of a negative required reaction on an ordinary plane.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Resolve normal first and check contact. Keep the angle reference explicit: horizontal or slope.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Pull and push affect friction through the normal component.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch04-module-08",
+        "title": "Reversal and multi-stage motion",
+        "label": "Reversal and multi-stage motion",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Solve complete uphill–stop–return problems; check equilibrium at rest; treat changes of force or surface as events.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Uphill deceleration magnitude \\(b=g(\\sin\\alpha+\\mu\\cos\\alpha)\\); return from rest only if \\(\\tan\\alpha&gt;\\mu\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/reversal_forces.svg",
+              "alt": "Uphill sliding: weight component and friction act downhill",
+              "caption": "<p>Reversal and multi-stage motion</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/reversal_velocity.svg",
+              "alt": "Illustrative uphill-positive velocity: different gradients after reversal",
+              "caption": "<p>Reversal and multi-stage motion</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-friction/multistage_velocity.svg",
+              "alt": "Example: drive for 3 s, then coast under friction until rest",
+              "caption": "<p>Reversal and multi-stage motion</p>",
+              "width": 500,
+              "height": 250
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>With uphill positive, while moving uphill, \\(a=-g(\\sin\\alpha+\\mu\\cos\\alpha)\\). Find the stopping time \\(u/b\\) and distance \\(u^2/(2b)\\). At zero velocity, the required uphill static friction is \\(mg\\sin\\alpha\\). Compare it with \\(\\mu mg\\cos\\alpha\\). If sufficient, the particle remains at rest, including the equality boundary. Otherwise the particle starts downhill, friction reverses, and the downhill acceleration magnitude is \\(d=g(\\sin\\alpha-\\mu\\cos\\alpha)&gt;0\\). Return time from the top is \\(\\sqrt{2s/d}\\) and return speed \\(\\sqrt{2ds}\\). For positive friction the return speed is lower than the launch speed.</p><p>When a force is removed or a surface changes, redraw the diagram, calculate R and the resultant again, and transfer the position and velocity into the next phase. Finite forces do not cause instantaneous jumps of velocity. At an explicitly modelled impact, a stated velocity jump may occur, but position remains continuous.</p>"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-08-explorer",
+            "lab": "return"
+          },
+          {
+            "kind": "frictionLab",
+            "id": "arena9709m1-ch04-module-08-surface-explorer",
+            "lab": "multi"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch04-short-026",
+            "prompt": "<p>A 5 kg particle is projected up a rough plane at 8 m/s. The plane has \\(\\sin\\alpha=3/5\\) and coefficient 0.25. No other force acts after projection.</p><p>Find its distance up the plane before stopping.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m)",
+                "expected": "4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Friction points downhill while moving uphill.</p>",
+            "solution": "<p>\\(R=8m\\), \\(F=2m\\). Uphill positive: \\(ma=-6m-2m\\), so \\(a=-8\\). Then \\(0=8^2-16s\\). Therefore \\(4\\) m.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · At the turning point of an uphill-moving particle, can you simply continue with the original uphill acceleration?",
+            "html": "<p>No. Friction must be reassessed at rest; the particle may remain there or accelerate downhill with a different acceleration.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Doubling ascent time; assuming the return speed equals the launch speed; ignoring the stop event.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the inequality proving whether return occurs before using a downhill SUVAT equation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Each event creates a new force model; preserve valid initial conditions across phases.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Motion on rough surfaces",
+        "question": "<p>A 14 kg particle is sliding right on a horizontal surface with coefficient 0.3. A horizontal force of 70 N acts rightwards. Initial speed is 3 m/s.</p><ol class=\"parts\" type=\"a\"><li><p>Find the friction magnitude.</p></li><li><p>Find the acceleration.</p></li><li><p>Find the speed after 4 s.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(F=0.3(140)\\). Therefore \\(42\\) N.</p>",
+          "<p>(b) \\(ma=70-42=2m\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(c) \\(v=3+2(4)\\). Therefore \\(11\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Pulling and pushing at an angle",
+        "question": "<p>A 16 kg particle is initially stationary on a rough horizontal floor with coefficient 0.25. It is pulled rightwards by a force 96 N making angle β above horizontal with \\(\\sin\\beta=3/5\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find R.</p></li><li><p>Find the acceleration, justifying motion.</p></li><li><p>Find the distance covered in 3 s.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=160-3(96)/5\\). Therefore \\(\\frac{512}{5}\\) N. (Approximately 102 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(D=4(96)/5\\) exceeds \\(\\mu R=\\frac{128}{5}\\). Thus \\(a=(4(96)/5-R/4)/16\\). Therefore \\(\\frac{16}{5}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.2 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) \\(s=\\frac12(\\frac{16}{5})3^2\\). Therefore \\(\\frac{72}{5}\\) m. (Approximately 14.4 m to 3 s.f. where rounding is needed.)</p>"
+        ]
+      },
+      {
+        "title": "Reversal and multi-stage motion",
+        "question": "<p>A 12 kg particle is projected up a rough plane at 22 m/s. The plane has \\(\\sin\\alpha=3/5\\) and coefficient 0.25. No other force acts after projection.</p><ol class=\"parts\" type=\"a\"><li><p>Find its distance up the plane before stopping.</p></li><li><p>Show that it subsequently slides down.</p></li><li><p>Find its speed when returning to the starting point.</p></li><li><p>Find the total elapsed time.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=8m\\), \\(F=2m\\). Uphill positive: \\(ma=-6m-2m\\), so \\(a=-8\\). Then \\(0=22^2-16s\\). Therefore \\(\\frac{121}{4}\\) m. (Approximately 30.2 m to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) At rest, the weight component down the slope is 6m; the available static friction is only 2m. Therefore it starts down the slope.</p>",
+          "<p>(c) Downhill positive: \\(a=(6m-2m)/m=4\\). Thus \\(v=\\sqrt{8(\\frac{121}{4})}\\). Therefore \\(11 \\sqrt{2}\\) \\(\\mathrm{m\\,s^{-1}}\\). (Approximately 15.6 \\(\\mathrm{m\\,s^{-1}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(d) \\(t_1=22/8\\), \\(t_2=\\sqrt{2(\\frac{121}{4})/4}\\). Add both times. Therefore \\(\\frac{11}{4} + \\frac{11 \\sqrt{2}}{4}\\) s. (Approximately 6.64 s to 3 s.f. where rounding is needed.)</p>"
+        ]
+      }
+    ],
+    "extraPractice": []
+  }
+}
