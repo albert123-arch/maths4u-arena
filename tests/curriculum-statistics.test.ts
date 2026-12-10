@@ -74,7 +74,7 @@ test("the CDF corrections preserve the preceding bank and render less-than-or-eq
 });
 
 test("a second reviewed correction retains device evidence from the earlier notation revision", () => {
-  const topic = packageTopic("orig_9709_p3_de_separation")!;
+  const topic = packageTopic("orig_9709_p3_de_separation", "1.0.2")!;
   assert.deepEqual(topic.compatibleVersions, ["1.0.1", "1.0.0"]);
   const event = {
     eventKey: "before-audit", uid: "earlier-question", answers: { answer: "1" }, helpUsed: false, at: 1000,

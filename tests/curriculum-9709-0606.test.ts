@@ -33,8 +33,8 @@ test("9709 differential-equation bank revision only repairs malformed TeX", () =
     current,
   );
   assert.deepEqual(contentPackage(previous.key, previous.version), previous);
-  assert.deepEqual(contentPackage(current.key), current);
-  const topic = packageTopic("orig_9709_p3_de_particular");
+  assert.deepEqual(contentPackage(current.key, current.version), current);
+  const topic = packageTopic("orig_9709_p3_de_particular", current.version);
   assert.ok(topic?.compatibleVersions?.includes("1.0.0"));
   assert.ok(topic?.compatibleVersions?.includes("1.0.1"));
   const unchanged = current.questions.find(question => !changed.has(question.id));
