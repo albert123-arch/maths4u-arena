@@ -337,6 +337,16 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         : section),
     };
   }
+  if (id === "orig_9709_m1_kin_constant" && version === "1.1.0") {
+    const lesson = lessons[id];
+    return {
+      ...lesson,
+      updatedOn: "2026-12-10",
+      sections: lesson.sections.map(section => section.id === "start-and-end-velocities"
+        ? { ...section, blocks: [...section.blocks, { kind: "uniformAcceleration", id: "uniform-acceleration-explorer" }] }
+        : section),
+    };
+  }
   if (id === "orig_integration_areas" && version === "1.1.0") {
     const lesson = lessons[id];
     return {

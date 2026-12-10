@@ -15,7 +15,8 @@
 | 12A · Binomial Expansion | COMPLETE | [Binomial Expansion edition](arena-stage12a-binomial-expansion.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 36 added questions and the Pascal’s triangle explorer. |
 | 12A · Differentiation | COMPLETE | [Differentiation edition](arena-stage12a-differentiation.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 64 added questions and the secant-to-tangent explorer. |
 | 12A · Integration | COMPLETE | [Integration edition](arena-stage12a-integration.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 49 added questions and the signed area explorer. |
-| 12A · remaining Pure 1 and 12B–12C | NOT STARTED | Remaining chapters and courses await separate approval. Validate the 9709 reader and viewer as each course is brought onto the shared layout. |
+| 12B · Velocity and Acceleration | COMPLETE | [Velocity and Acceleration edition](arena-stage12b-velocity-acceleration.md) applied locally as Kinematics 1.1.0. Four lessons received 66 questions, all 55 legacy tasks were retained, and the uniform acceleration explorer was added. |
+| 12B · remaining Mechanics and 12C | NOT STARTED | Remaining Mechanics batches and Statistics 1 await separate approval. The [Stage 11 plan](arena-content-inventory.md#12b--mechanics--paper-4) records the order. |
 | 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 
 ## Verified local preview

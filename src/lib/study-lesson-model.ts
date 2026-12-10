@@ -27,6 +27,7 @@ export type StudyBlock =
   | { kind: "pascalBinomial"; id: string }
   | { kind: "secantTangent"; id: string }
   | { kind: "signedArea"; id: string }
+  | { kind: "uniformAcceleration"; id: string }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
   | {kind:"hooke";id:string;exploration:string}

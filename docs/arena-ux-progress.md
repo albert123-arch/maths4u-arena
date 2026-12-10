@@ -229,3 +229,7 @@ Applied the [Differentiation edition](arena-stage12a-differentiation.md) on the 
 ## Stage 12A · Integration · 10 December 2026
 
 Applied the [Integration edition](arena-stage12a-integration.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 49 questions and enables CourseReader and QuestionViewer for the five existing lessons. The signed area explorer compares net integral and total geometric area. All 240 existing tasks, lesson IDs, assignments and progress passed before-and-after checks. The repeat dry run confirmed that all 289 questions were already applied.
+
+## Stage 12B · Velocity and Acceleration · 10 December 2026
+
+Applied the [Velocity and Acceleration edition](arena-stage12b-velocity-acceleration.md) on the isolated QA database after a matching dry run. Kinematics 1.1.0 adds 66 questions across four existing lessons and enables CourseReader and QuestionViewer. The uniform acceleration explorer compares the signed displacement and total distance at a turnaround. All 55 existing tasks, five lesson IDs, assignments and progress passed before-and-after checks. The repeat dry run confirmed that all 121 tasks were already applied.

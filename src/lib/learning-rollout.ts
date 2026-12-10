@@ -5,6 +5,7 @@ const readerCourses = new Set([mechanicsReaderSlug, "maths4u-9231-fp2", "maths4u
 export function usesSharedCourseReader(slug: string, packageKey?: string) {
   return readerCourses.has(slug)
     || (slug === "maths4u-9231-fp1" && packageKey === "9231-fp1-polar")
+    || (slug === "maths4u-9709-m1" && packageKey === "9709-m1-kinematics")
     || (slug === "maths4u-9709-p1" && (
       packageKey === "9709-p1-quadratics" || packageKey === "9709-p1-functions" ||
       packageKey === "9709-p1-coordinate-geometry" || packageKey === "9709-p1-circular-measure" ||

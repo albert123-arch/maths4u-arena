@@ -18,6 +18,7 @@ const SeriesConvergenceExplorer = dynamic(() => import("./series-convergence-exp
 const PascalBinomialExplorer = dynamic(() => import("./pascal-binomial-explorer"));
 const SecantTangentExplorer = dynamic(() => import("./secant-tangent-explorer"));
 const SignedAreaExplorer = dynamic(() => import("./signed-area-explorer"));
+const UniformAccelerationExplorer = dynamic(() => import("./uniform-acceleration-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -35,6 +36,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <SeriesConvergenceExplorer />;
     case "pascalBinomial":
       return <PascalBinomialExplorer />;
+    case "uniformAcceleration":
+      return <UniformAccelerationExplorer />;
     case "signedArea":
       return <SignedAreaExplorer />;
     case "secantTangent":

@@ -81,6 +81,7 @@ import p3DifferentialEquations from "../../content/original/9709-p3/differential
 import p3ComplexNumbers from "../../content/original/9709-p3/complex-numbers-v1.json";
 import m1Forces from "../../content/original/9709-m1/forces-and-equilibrium-v1.json";
 import m1Kinematics from "../../content/original/9709-m1/kinematics-v1.json";
+import m1VelocityStage12B from "../../content/original/9709-m1/kinematics-stage12b-velocity.json";
 import m1Momentum from "../../content/original/9709-m1/momentum-v1.json";
 import m1Newton from "../../content/original/9709-m1/newtons-laws-v1.json";
 import m1Energy from "../../content/original/9709-m1/energy-work-power-v1.json";
@@ -243,6 +244,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p1BinomialExpansion, { ...p1BinomialStage12A, lessons: p1BinomialExpansion.lessons }),
   reviseLearningChapter(p1Differentiation, { ...p1DifferentiationStage12A, lessons: p1Differentiation.lessons }),
   reviseLearningChapter(p1Integration, { ...p1IntegrationStage12A, lessons: p1Integration.lessons }),
+  reviseLearningChapter(m1Kinematics, { ...m1VelocityStage12B, lessons: m1Kinematics.lessons }),
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),
