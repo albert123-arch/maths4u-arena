@@ -15,7 +15,7 @@ import type { PublicPageData } from "@/lib/public-page-model";
 import { catalogFilterHref, catalogFilterKeys, topicMode, topicModeHref } from "@/lib/catalog-navigation";
 import { authHref } from "@/lib/auth-navigation";
 import { BasketPanel, useTaskBasket } from "./task-basket";
-import { LessonPresentations } from "./lesson-presentations";
+import { CourseTools, LessonTools, QuestionTools, useStaffTools } from "./contextual-tools";
 import { ArchiveOriginNavigation } from './admin-archive-links';
 import { TeacherTaskPreview } from "./teacher-task-preview";
 import { FurtherStatisticsPreparation } from "./further-statistics-preparation";
@@ -33,9 +33,10 @@ export function CatalogSkeleton() { return <div className="catalog-skeleton" rol
 export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = false, practice = false, bookmarksOnly = false, initial,adminArchive=false }: { topicId?: string; courseId?:string; chapterId?:string; mode?: PracticeMode; embedded?: boolean; practice?: boolean; bookmarksOnly?: boolean; initial?: PublicPageData;adminArchive?:boolean }) {
   const lens = useView();
   const { t, lang } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), basket = useTaskBasket();
-  const manage = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
+  const { teacher: manage } = useStaffTools();
   const teacherPreview = !!manage && !lens && !adminArchive;
-  const archive=!!actor?.roles.some(r=>r.role==='ADMIN')&&!lens;
+  const sharedPractice = embedded && practice && !adminArchive;
+  const archive=!!actor?.roles.some(r=>r.role==='ADMIN')&&!lens&&!sharedPractice;
   const [reviewTask]=useState(()=>{if(!practice)return "";const id=initial?.filters?.reviewTask??(typeof window==="undefined"?"":new URLSearchParams(window.location.search).get("reviewTask")??"");return /^[a-z0-9_]{1,100}$/.test(id)?id:"";});
   const reviewScrolled=useRef(false);
   const pathname = usePathname(), search = useSearchParams().toString();
@@ -66,7 +67,7 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
     const next = catalogFilterHref(location, filters);
     if (next !== location.pathname + location.search + location.hash) window.history.replaceState(null, "", next);
   }, [filters, actor?.id, mode, lens]);
-  const result = useResource<CatalogDto>("catalog?" + new URLSearchParams({ ...filters,source:archive?(adminArchive?(filters.source||'CAMBRIDGE'):'ORIGINAL'):'',...(!archive?{taskId:'',legacyLesson:''}:{}), ...(publicLocale === "ru" ? { language: "ru" } : {}) }), initial?.catalog), courses = useResource<Awaited<ReturnType<typeof courseCatalog>>>(embedded ? null : adminArchive?"admin/course-tree/catalog":"catalog/courses", initial?.courses);
+  const result = useResource<CatalogDto>("catalog?" + new URLSearchParams({ ...filters, ...(sharedPractice && { browse: "public" }),source:archive?(adminArchive?(filters.source||'CAMBRIDGE'):'ORIGINAL'):'',...(!archive?{taskId:'',legacyLesson:''}:{}), ...(publicLocale === "ru" ? { language: "ru" } : {}) }), initial?.catalog), courses = useResource<Awaited<ReturnType<typeof courseCatalog>>>(embedded ? null : adminArchive?"admin/course-tree/catalog":"catalog/courses", initial?.courses);
   useEffect(()=>{if(reviewTask&&result.data&&!reviewScrolled.current){const el=document.getElementById("question-"+reviewTask);if(el){el.scrollIntoView({block:"start"});reviewScrolled.current=true;}}},[reviewTask,result.data]);
   const update = (key: string, value: string) => setFilters(old => ({ ...old, [key]: value, page: "1", ...(["course", "chapter", "topic"].includes(key) ? { category: "", year: "", session: "", paper: "", difficulty: "", language: "" } : {}), ...(key === "course" ? { chapter: "", topic: "" } : key === "chapter" ? { topic: "" } : {}) }));
   const chapters = courses.data?.filter(c => !filters.course || c.id === filters.course).flatMap(c => [...c.chapters,...(adminArchive?c.archiveChapters??[]:[])]) ?? [];
@@ -94,7 +95,7 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
       <ol className="catalog-tasks" aria-busy={result.isLoading}>{result.data.items.map(task => <li key={task.id} id={`question-${task.id}`} data-review-target={task.id===reviewTask?"true":undefined} className="catalog-task"><div className="task-summary"><span className="task-number">{task.number}</span>
         <details className="task-content" open={practice || teacherPreview}><summary><strong>{displayTitle(task.version.title)}</strong><span className="task-meta">{[/^Maths4U Original/.test(task.version.source ?? "") ? "" : task.version.source, task.version.year, task.version.examSession, task.version.paper ? "P" + task.version.paper : "", task.version.questionNumber ? "Q" + task.version.questionNumber : ""].filter(Boolean).join(" · ")}</span>{!manage && task.progress && (task.progress.solved ? <span className="badge">{t("Решено", "Solved")}{task.progress.helpUsed ? t(" · с помощью", " · with help") : ""}</span> : <StudyStatus state={task.progress.state} helpUsed={task.progress.helpUsed} />)}</summary>
           <div className="task-body">{task.version.locale!==lang&&<p className="muted">{t("Перевод RU отсутствует. Показан оригинал EN.","An English translation is unavailable. Showing the original.")}</p>}{teacherPreview ? <TeacherTaskPreview taskId={task.id} version={task.version} /> : <><MathContent html={task.version.statement} /><OriginalQuestionParts version={task.version} />{task.version.assets.map(a => <MaterialAsset key={a.id} asset={a} />)}</>}
-          {archive&&(task.related?.length??0)>0&&<nav className="archive-related" aria-label={t("Связанные задачи","Related questions")}>{task.related?.map(link=><Link key={link.id} href={link.href}>{link.label==="Cambridge source"?t("Сравнить с источником Cambridge","Compare with Cambridge source"):t("Адаптация: ","Adaptation: ")+link.label} →</Link>)}</nav>}{task.editable && <Link href={`/teacher/tasks/${task.id}`}>{t("Редактировать", "Edit")}</Link>}
+          {archive&&(task.related?.length??0)>0&&<nav className="archive-related" aria-label={t("Связанные задачи","Related questions")}>{task.related?.map(link=><Link key={link.id} href={link.href}>{link.label==="Cambridge source"?t("Сравнить с источником Cambridge","Compare with Cambridge source"):t("Адаптация: ","Adaptation: ")+link.label} →</Link>)}</nav>}{manage && <QuestionTools taskId={task.id} editable={task.editable} />}
           {!teacherPreview && <CatalogQuestionLearning task={task} lessonId={topicId} changed={result.refresh} teacherResources={!adminArchive} signInHref={signInFor(task.id)}/>}<ReportError taskVersionId={task.version.id}/></div>
         </details><span className="task-category">{categories[task.category]}</span><span className="task-points">{task.points} {t("б.", "pts")}</span>
         <div className="task-bookmark">{actor ? <ActionButton secondary label={task.bookmarked ? t("★ Убрать закладку", "★ Remove bookmark") : t("☆ В закладки", "☆ Bookmark")} action={() => api(`learning/bookmarks/${task.id}`, "POST", { selected: !task.bookmarked })} onDone={result.refresh} /> : <ButtonLink className="button quiet" href={signInFor(task.id)}>{t("☆ Войти для закладки", "☆ Sign in to bookmark")}</ButtonLink>}</div>
@@ -103,7 +104,7 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
   </>;
 }
 export function CatalogScreen({ bookmarksOnly = false, initial }: { bookmarksOnly?: boolean; initial?: PublicPageData }) {
-  const { t } = useLocale(), actor = useContext(ActorContext), manage = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
+  const { t } = useLocale(), { teacher: manage } = useStaffTools();
   return <><Heading title={bookmarksOnly ? t("Мои закладки", "My bookmarks") : t("Практика", "Practice")} subtitle={t("Найдите вопросы по курсу и теме.", "Find questions by course and topic.")}>{manage && <ButtonLink className="button secondary" href="/teacher/tasks/new">{t("Новая задача", "New task")}</ButtonLink>}</Heading>
     <div className={manage ? "catalog-with-basket" : ""}><section className="card"><CatalogTasks bookmarksOnly={bookmarksOnly} initial={initial} /></section>{manage && <aside><BasketPanel compact /></aside>}</div></>;
 }
@@ -166,6 +167,7 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
           {t("Пример урока", "Sample lesson")} <span aria-hidden="true">→</span>
         </Link>}
         {currentCourse && follow(currentCourse)}
+        {currentCourse && !currentCourse.locked && <CourseTools courseId={currentCourse.id} chapterId={chapter || undefined} />}
         {actor && !slug && <ButtonLink href={home ? "/courses" : "/student#my-courses"}>{home ? t("Выбрать курсы", "Choose courses") : t("Мои курсы", "My courses")}</ButtonLink>}
         {home && actor && <ButtonLink href={teacher ? "/teacher" : "/student"}>{t("Мой кабинет", "My dashboard")} →</ButtonLink>}
       </div>}
@@ -206,12 +208,13 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
 
 export function TopicScreen({ id, initial, inCourseReader = false }: { id: string; initial?: PublicPageData; inCourseReader?: boolean }) {
   const { t } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), r = useResource<Awaited<ReturnType<typeof topicContent>>>(`catalog/topics/${id}`, initial?.topic);
-  const manage = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
+  const { teacher: manage } = useStaffTools();
+  const lens = useView();
   const params = useSearchParams(), router = useRouter();
   const mode = topicMode(params.get("mode"));
   useEffect(()=>{if(r.data?.redirectTo)window.location.replace(r.data.redirectTo);},[r.data?.redirectTo]);
   if (r.error) return <ErrorNotice error={r.error} />; if (!r.data) return <CatalogSkeleton />;
-  const topic = r.data, prefix = publicLocale === "ru" ? "/ru" : "", path = `${prefix}/courses/${topic.course.slug}/topics/${id}`;
+  const topic = initial?.topic ?? r.data, prefix = publicLocale === "ru" ? "/ru" : "", path = `${prefix}/courses/${topic.course.slug}/topics/${id}`;
   const authored = initial?.authoredStudy;
   const tabs = [{ id: "NOTES" as const, title: t("Материалы и примеры", "Notes & examples"), count: null },
     { id: "MC" as const, title: t("Выбор ответа", "Multiple choice"), count: topic.questionCounts.MC },
@@ -225,14 +228,17 @@ export function TopicScreen({ id, initial, inCourseReader = false }: { id: strin
     else history.pushState(null, "", next);
   };
   return <>{!inCourseReader && <nav className="breadcrumbs"><Link href="/courses">{t("Курсы", "Courses")}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}`}>{topic.course.title}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}?chapter=${topic.chapter.id}`}>{topic.chapter.title}</Link></nav>}
-    <Heading title={topic.title}>{manage && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.id}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}</Heading>{!inCourseReader && <div className="row spread topic-neighbours">{topic.previous ? <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.previous.id}`}>← {topic.previous.title}</Link> : <span />}{topic.next && <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.next.id}`}>{topic.next.title} →</Link>}</div>}
+    <Heading title={topic.title}>{!topic.synthetic && <LessonTools key={topic.id} lessonId={topic.id}
+      hasQuestions={Object.values(topic.questionCounts).some(count => count > 0)}
+      packageKey={initial?.lessonTools?.packageKey} editable={initial?.lessonTools?.editable}
+      revisionHref={initial?.lessonTools?.revision ? path + "?view=revision" : undefined} />}</Heading>{!inCourseReader && <div className="row spread topic-neighbours">{topic.previous ? <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.previous.id}`}>← {topic.previous.title}</Link> : <span />}{topic.next && <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.next.id}`}>{topic.next.title} →</Link>}</div>}
     <nav className="practice-tabs topic-tabs" aria-label={t("Материалы темы", "Topic activities")}>{tabs.map(tab => <Button key={tab.id} aria-pressed={mode === tab.id} className={mode === tab.id ? "selected" : "secondary"} onClick={() => choose(tab.id)}>{tab.title}{tab.count !== null && <span className="tab-count">{tab.count}</span>}</Button>)}</nav>
     {mode === "NOTES" ? <>{authored ? <div className="square-lesson">
       <LessonStudy readerGlossary={inCourseReader} lesson={{ topic: { lessonId: id, path }, examples: authored.examples }}
         study={authored.study} activeId={authored.study.sections[0].id} />
     </div> : <section className="card topic-theory"><h2>{t("Материалы", "Notes")}</h2>{topic.body ? <MathContent html={topic.body} /> : <p className="muted">{t("В источнике нет теории для этой темы.", "The source provides no notes for this topic.")}</p>}
       <h2>{t("Разобранные примеры", "Worked examples")}</h2>{topic.examples ? <MathContent html={topic.examples} /> : <p className="muted">{t("Разобранные примеры не предоставлены.", "No worked examples were provided.")}</p>}
-    </section>}{manage && <LessonPresentations key={id} lessonId={id} />}{actor && !manage && <TopicStudyPanel lessonId={id} />}
+    </section>}{actor && !manage && lens?.role !== "TEACHER" && <TopicStudyPanel lessonId={id} />}
       <section className="card topic-start" id="practice"><h2>{t("Перейти к практике", "Practise this topic")}</h2><div className="topic-shortcuts">{tabs.filter(tab => tab.count !== null && tab.count > 0).map(tab => <Button className="secondary" key={tab.id} onClick={() => choose(tab.id)}>{tab.title} · {tab.count} →</Button>)}</div>
         {authored?.study.extraPractice && <ExtraStudyPractice checks={authored.study.extraPractice} lessonId={id} />}
         {!!authored?.study.previousChecks?.length && <ExtraStudyPractice label="Previous checkpoints" checks={authored.study.previousChecks} lessonId={id} />}

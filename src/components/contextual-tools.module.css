@@ -1,0 +1,47 @@
+.menu {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.menu summary {
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 36px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--c-surface);
+  color: var(--c-text);
+  cursor: pointer;
+  font-size: var(--fs-small);
+  font-weight: 650;
+}
+
+.actions {
+  display: grid;
+  gap: var(--sp-1);
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2rem));
+  padding: var(--sp-1);
+  margin-block-start: var(--sp-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--c-surface);
+  box-shadow: 0 6px 20px #0002;
+}
+
+.actions a,
+.actions button {
+  display: block;
+  min-height: 38px;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: start;
+  white-space: normal;
+}
+
+.actions a {
+  border-radius: var(--radius-sm, 6px);
+}
+
+.actions a:hover,
+.actions a:focus-visible {
+  background: var(--c-surface-alt, var(--c-bg));
+}

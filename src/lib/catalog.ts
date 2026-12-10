@@ -30,16 +30,18 @@ export async function taskPermission(actor: Actor | null): Promise<Prisma.TaskWh
   for (const { featureKey } of features) if (featureKey && actor && await hasFeature(actor, featureKey)) granted.push(featureKey);
   return { AND: [visible, { OR: [{ featureKey: null }, { featureKey: { in: granted } }, ...(actor && isTeacher(actor) ? [{ ownerId: actor.id }] : [])] }] };
 }
-async function sqlPermission(actor: Actor | null) {
+async function sqlPermission(actor: Actor | null, publicOnly = false) {
   const clauses = [Prisma.sql`t.archivedAt IS NULL`];
-  if (!archiveAdmin(actor)) clauses.push(Prisma.sql`t.examArchivedAt IS NULL AND t.origin <> 'UNKNOWN' AND (t.origin = 'ORIGINAL' OR t.originManual = true)`);
-  if (!archiveAdmin(actor)) clauses.push(Prisma.sql`NOT EXISTS(SELECT 1 FROM TaskVersion cv LEFT JOIN Source cs ON cs.id=cv.sourceId WHERE cv.taskId=t.id AND (cv.examBoard IN ('Cambridge','Cambridge International') OR cs.name IN ('Cambridge','Cambridge International')))`);
-  if (!actor || !isAdmin(actor)) clauses.push(actor && isTeacher(actor) ? Prisma.sql`(t.visibility = 'PUBLIC' OR t.ownerId = ${actor.id})` : Prisma.sql`t.visibility = 'PUBLIC'`);
+  if (publicOnly || !archiveAdmin(actor)) {
+    clauses.push(Prisma.sql`t.examArchivedAt IS NULL AND t.origin <> 'UNKNOWN' AND (t.origin = 'ORIGINAL' OR t.originManual = true)`);
+    clauses.push(Prisma.sql`NOT EXISTS(SELECT 1 FROM TaskVersion cv LEFT JOIN Source cs ON cs.id=cv.sourceId WHERE cv.taskId=t.id AND (cv.examBoard IN ('Cambridge','Cambridge International') OR cs.name IN ('Cambridge','Cambridge International')))`);
+  }
+  if (publicOnly || !actor || !isAdmin(actor)) clauses.push(!publicOnly && actor && isTeacher(actor) ? Prisma.sql`(t.visibility = 'PUBLIC' OR t.ownerId = ${actor.id})` : Prisma.sql`t.visibility = 'PUBLIC'`);
   if (!canUseTeacherLibrary(actor)) {
     const features = await db().task.groupBy({ by: ["featureKey"], where: { visibility: "PUBLIC", archivedAt: null, featureKey: { not: null } } });
     const granted: string[] = [];
     for (const { featureKey } of features) if (featureKey && actor && await hasFeature(actor, featureKey)) granted.push(featureKey);
-    const own = actor && isTeacher(actor) ? Prisma.sql` OR t.ownerId = ${actor.id}` : Prisma.empty;
+    const own = !publicOnly && actor && isTeacher(actor) ? Prisma.sql` OR t.ownerId = ${actor.id}` : Prisma.empty;
     clauses.push(granted.length ? Prisma.sql`(t.featureKey IS NULL OR t.featureKey IN (${Prisma.join(granted)})${own})` : Prisma.sql`(t.featureKey IS NULL${own})`);
   }
   return clauses;
@@ -59,12 +61,13 @@ const modeSql = Prisma.sql`CASE
   ELSE 'WRITTEN' END`;
 export type PracticeMode = "MC" | "SHORT" | "WRITTEN";
 
-export async function catalog(actor: Actor | null, lang: string, input: unknown, strictLocale = false) {
-  const f = filterSchema.parse(input), base = await sqlPermission(actor);
+export async function catalog(actor: Actor | null, lang: string, input: unknown, strictLocale = false, publicOnly = false) {
+  const f = filterSchema.parse(input), base = await sqlPermission(actor, publicOnly);
+  const archive = !publicOnly && archiveAdmin(actor), scope = publicOnly ? null : actor;
   ensure(!f.bookmarks || actor, 401, "LOGIN_REQUIRED");
-  ensure(!f.origin && !f.archive || archiveAdmin(actor), 403, "FORBIDDEN");
-  ensure(!f.source&&!f.taskId&&!f.legacyLesson||archiveAdmin(actor),403,'FORBIDDEN');
-  if(archiveAdmin(actor)){
+  ensure(!f.origin && !f.archive || archive, 403, "FORBIDDEN");
+  ensure(!f.source&&!f.taskId&&!f.legacyLesson||archive,403,'FORBIDDEN');
+  if(archive){
     const source=f.source||(f.origin||f.archive?'ALL':'ORIGINAL');
     if(source==='ORIGINAL')base.push(Prisma.sql`t.origin='ORIGINAL' AND t.examArchivedAt IS NULL`);
     if(source==='CAMBRIDGE')base.push(Prisma.sql`(t.origin='CAMBRIDGE_EXAM' OR EXISTS(SELECT 1 FROM TaskVersion av LEFT JOIN Source axs ON axs.id=av.sourceId WHERE av.taskId=t.id AND (av.examBoard IN ('Cambridge','Cambridge International') OR axs.name IN ('Cambridge','Cambridge International'))))`);
@@ -76,16 +79,16 @@ export async function catalog(actor: Actor | null, lang: string, input: unknown,
   if (f.bookmarks && actor) base.push(Prisma.sql`EXISTS(SELECT 1 FROM TaskBookmark b WHERE b.taskId=t.id AND b.userId=${actor.id})`);
   if (f.q) base.push(Prisma.sql`EXISTS(SELECT 1 FROM TaskText tt WHERE tt.versionId=v.id AND tt.title LIKE ${"%" + f.q + "%"})`);
   const unallocated=unallocatedChapter(f.topic);
-  if(unallocated)ensure(archiveAdmin(actor)&&await db().archiveTaskPlacement.count({where:{targetTopicId:unallocated,targetLessonId:null,chapter:{active:true}}}),404,'NOT_FOUND');
-  else if (f.topic) await assertLessonVisible(actor, f.topic);
-  if (f.course) ensure(await db().course.count({where:{id:f.course,...visibleCourseWhere(actor)}}),404,"NOT_FOUND");
-  if (f.chapter) ensure(await db().topic.count({where:{id:f.chapter,lessons:{some:{archivedAt:null,...visibleLessonWhere(actor)}}}}),404,"NOT_FOUND");
+  if(unallocated)ensure(archive&&await db().archiveTaskPlacement.count({where:{targetTopicId:unallocated,targetLessonId:null,chapter:{active:true}}}),404,'NOT_FOUND');
+  else if (f.topic) await assertLessonVisible(scope, f.topic);
+  if (f.course) ensure(await db().course.count({where:{id:f.course,...visibleCourseWhere(scope)}}),404,"NOT_FOUND");
+  if (f.chapter) ensure(await db().topic.count({where:{id:f.chapter,lessons:{some:{archivedAt:null,...visibleLessonWhere(scope)}}}}),404,"NOT_FOUND");
   if (f.course || f.chapter || f.topic) {
     const hierarchy = [Prisma.sql`lt.taskId=t.id`, Prisma.sql`l.archivedAt IS NULL`, Prisma.sql`c.archivedAt IS NULL`];
-    if (!actor || !isAdmin(actor)) hierarchy.push(Prisma.sql`c.published=true`);
+    if (publicOnly || !actor || !isAdmin(actor)) hierarchy.push(Prisma.sql`c.published=true`);
     if (f.course) hierarchy.push(Prisma.sql`c.id=${f.course}`); if (f.chapter) hierarchy.push(Prisma.sql`ch.id=${f.chapter}`); if (f.topic) hierarchy.push(Prisma.sql`l.id=${f.topic}`);
-    const normal=unallocated?Prisma.sql`FALSE`:Prisma.sql`EXISTS(SELECT 1 FROM LessonTask lt JOIN Lesson l ON l.id=lt.lessonId JOIN Topic ch ON ch.id=l.topicId JOIN Course c ON c.id=ch.courseId WHERE ${Prisma.join(hierarchy, " AND ")} ${archiveAdmin(actor)?Prisma.sql`AND NOT EXISTS(SELECT 1 FROM ArchiveTaskPlacement ap JOIN ArchiveChapterLink ac ON ac.sourceTopicId=ap.sourceTopicId AND ac.active=true WHERE ap.taskId=t.id AND ap.courseId=c.id)`:Prisma.empty})`;
-    const placed=archiveAdmin(actor)?Prisma.sql`EXISTS(SELECT 1 FROM ArchiveTaskPlacement ap JOIN ArchiveChapterLink ac ON ac.sourceTopicId=ap.sourceTopicId AND ac.active=true JOIN Course pc ON pc.id=ap.courseId WHERE ap.taskId=t.id AND pc.archivedAt IS NULL ${f.course?Prisma.sql`AND ap.courseId=${f.course}`:Prisma.empty} ${f.chapter?Prisma.sql`AND ap.targetTopicId=${f.chapter}`:Prisma.empty} ${unallocated?Prisma.sql`AND ap.targetTopicId=${unallocated} AND ap.targetLessonId IS NULL`:f.topic?Prisma.sql`AND ap.targetLessonId=${f.topic}`:Prisma.empty})`:Prisma.sql`FALSE`;
+    const normal=unallocated?Prisma.sql`FALSE`:Prisma.sql`EXISTS(SELECT 1 FROM LessonTask lt JOIN Lesson l ON l.id=lt.lessonId JOIN Topic ch ON ch.id=l.topicId JOIN Course c ON c.id=ch.courseId WHERE ${Prisma.join(hierarchy, " AND ")} ${archive?Prisma.sql`AND NOT EXISTS(SELECT 1 FROM ArchiveTaskPlacement ap JOIN ArchiveChapterLink ac ON ac.sourceTopicId=ap.sourceTopicId AND ac.active=true WHERE ap.taskId=t.id AND ap.courseId=c.id)`:Prisma.empty})`;
+    const placed=archive?Prisma.sql`EXISTS(SELECT 1 FROM ArchiveTaskPlacement ap JOIN ArchiveChapterLink ac ON ac.sourceTopicId=ap.sourceTopicId AND ac.active=true JOIN Course pc ON pc.id=ap.courseId WHERE ap.taskId=t.id AND pc.archivedAt IS NULL ${f.course?Prisma.sql`AND ap.courseId=${f.course}`:Prisma.empty} ${f.chapter?Prisma.sql`AND ap.targetTopicId=${f.chapter}`:Prisma.empty} ${unallocated?Prisma.sql`AND ap.targetTopicId=${unallocated} AND ap.targetLessonId IS NULL`:f.topic?Prisma.sql`AND ap.targetLessonId=${f.topic}`:Prisma.empty})`:Prisma.sql`FALSE`;
     base.push(Prisma.sql`(${normal} OR ${placed})`);
     // Access to a restricted course also gates the topic-filtered list.
     const selected = await db().course.findMany({ where: { ...(f.course ? { id: f.course } : {}), topics: { some: { ...(f.chapter ? { id: f.chapter } : {}), ...(f.topic ? { lessons: { some: { id: f.topic } } } : {}) } } }, select: { featureKey: true } });
@@ -113,11 +116,11 @@ export async function catalog(actor: Actor | null, lang: string, input: unknown,
   const ids = await db().$queryRaw<{ id: string; category: string; mode: PracticeMode; difficulty: number | null }[]>(Prisma.sql`SELECT t.id, ${modeSql} AS mode, ${categorySql} AS category, ${difficultySql} AS difficulty ${fromSql} WHERE ${Prisma.join(where, " AND ")} ORDER BY ${order}, t.id LIMIT ${f.pageSize} OFFSET ${(page - 1) * f.pageSize}`);
   const tasks = await db().task.findMany({ where: { id: { in: ids.map(r => r.id) } }, include: { versions: { take: 1, orderBy: { number: "desc" }, include: versionInclude } } });
   const bookmarks = actor ? await db().taskBookmark.findMany({ where: { userId: actor.id, taskId: { in: ids.map(r => r.id) } }, select: { taskId: true } }) : [];
-  const related=await archiveRelated(actor,ids.map(r=>r.id));
+  const related=archive ? await archiveRelated(actor,ids.map(r=>r.id)) : {};
   const facet = <K extends keyof (typeof facetRows)[number]>(key: K) => [...new Set(facetRows.map(r => r[key]).filter(v => v !== null && v !== ""))].sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
   return { total, page, pages, pageSize: f.pageSize, facets: { categories: facet("category"), years: facet("year"), sessions: facet("session"), papers: facet("paper"), difficulties: facet("difficulty"), languages: facet("language") },
     items: ids.map((meta, i) => { const task = tasks.find(t => t.id === meta.id)!, v = task.versions[0]; return { id: task.id, number: (page - 1) * f.pageSize + i + 1, category: meta.category, mode: meta.mode, difficulty: meta.difficulty, progress: progress.find(p => p.taskId === task.id) ?? null,
-      ...(archiveAdmin(actor) ? { origin: task.origin, originManual: task.originManual, originReason: task.originReason, examArchivedAt: task.examArchivedAt,related:related[task.id]??[] } : {}),
+      ...(archive ? { origin: task.origin, originManual: task.originManual, originReason: task.originReason, examArchivedAt: task.examArchivedAt,related:related[task.id]??[] } : {}),
       bookmarked: bookmarks.some(b => b.taskId === task.id), editable: !!actor && (isAdmin(actor) || task.ownerId === actor.id), points: v.parts.reduce((n, p) => n + p.maxPoints, 0), languages: v.texts.map(t => t.locale), version: publicVersion(v, lang) }; }) };
 }
 export type CatalogDto = Awaited<ReturnType<typeof catalog>>;

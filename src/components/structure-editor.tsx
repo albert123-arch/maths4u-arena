@@ -1,13 +1,21 @@
 "use client";
 import { Button, Input, Textarea } from "./controls";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { structure } from "@/lib/structure";
 import { api, ErrorNotice, Form, Heading, Loading, useLocale, useResource } from "./ui";
 type Text = { locale: "ru" | "en"; title: string; description?: string; body?: string; examples?: string | null };
 type Selection = { kind: "course" | "chapter" | "topic"; id?: string; parentId?: string; slug?: string; position: number; published?: boolean; texts: Text[]; taskIds?: string[] };
 export function StructureEditor() {
   const { t, lang } = useLocale(), r = useResource<Awaited<ReturnType<typeof structure>>>("admin/structure");
-  const [selected, setSelected] = useState<Selection | null>(null);
+  const lessonId = useSearchParams().get("lesson");
+  const [override, setSelected] = useState<Selection | null | undefined>();
+  const chapters = r.data?.flatMap(course => course.topics) ?? [];
+  const chapter = lessonId ? chapters.find(item => item.lessons.some(lesson => lesson.id === lessonId)) : undefined;
+  const target = chapter?.lessons.find(lesson => lesson.id === lessonId);
+  const selected = override === undefined && target && chapter
+    ? { kind: "topic" as const, id: target.id, parentId: chapter.id, position: target.position, texts: target.versions[0]?.texts ?? [], taskIds: target.tasks.map(task => task.taskId) }
+    : override;
   return <><Heading title={t("Структура курсов", "Course structure")} subtitle={t("Курс → глава → тема. Изменение текста темы создаёт новую версию.", "Course → chapter → topic. Editing topic content creates a new version.")}><Button onClick={() => setSelected({ kind: "course", position: r.data?.length ?? 0, published: false, texts: [] })}>{t("Новый курс", "New course")}</Button></Heading>
     <ErrorNotice error={r.error} />{!r.data ? <Loading /> : <div className="grid two"><section className="card structure-tree">{r.data.map(c => <details key={c.id}><summary>{c.texts.find(x => x.locale === lang)?.title ?? c.texts[0]?.title}</summary><div className="row"><Button className="secondary" onClick={() => setSelected({ kind: "course", id: c.id, slug: c.slug, position: c.position, published: c.published, texts: c.texts })}>{t("Изменить курс", "Edit course")}</Button><Button className="secondary" onClick={() => setSelected({ kind: "chapter", parentId: c.id, position: c.topics.length, texts: [] })}>{t("Добавить главу", "Add chapter")}</Button></div>
       {c.topics.map(ch => <details key={ch.id}><summary>{ch.texts.find(x => x.locale === lang)?.title ?? ch.texts[0]?.title}</summary><div className="row"><Button className="secondary" onClick={() => setSelected({ kind: "chapter", id: ch.id, parentId: c.id, slug: ch.slug, position: ch.position, texts: ch.texts })}>{t("Изменить главу", "Edit chapter")}</Button><Button className="secondary" onClick={() => setSelected({ kind: "topic", parentId: ch.id, position: ch.lessons.length, texts: [] })}>{t("Добавить тему", "Add topic")}</Button></div>

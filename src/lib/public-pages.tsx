@@ -153,7 +153,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   }) : undefined;
   if (reader && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
-  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item, exam: search.exam }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} reader={reader} languagePair={pair} /></>; }
+  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item, exam: search.exam }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} squareRevision={locale === "en" && !!(topic.packageKey && lessonChapter && lesson.study)} reader={reader} languagePair={pair} /></>; }
   const discovery = discoveryRoute(parts);
   if (discovery) {
     let data: DiscoveryData;
@@ -215,7 +215,9 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       const target = `/courses/${encodeURIComponent(initial.topic.course.slug)}/topics/${encodeURIComponent(parts[3])}`;
       permanentRedirect(params.size ? `${target}?${params}` : target);
     }
-    if (locale === "en" && hasOriginalRevisionStudy(parts[3])) {
+    const hasRevision = hasOriginalRevisionStudy(parts[3]);
+    initial.lessonTools = { editable: !packaged && !previous && !hasRevision, revision: locale === "en" && hasRevision, packageKey: packaged?.packageKey };
+    if (locale === "en" && hasRevision) {
       if (search.view === "revision") {
         const revision = studyRevision(parts[3]);
         if (revision) return <StudyRevision title={initial.topic.title} revision={revision} path={path}

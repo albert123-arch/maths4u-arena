@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import type { CourseReaderData, ReaderChapter } from "@/lib/course-reader-model";
 import { ActionButton, ActorContext, api, useResource } from "./ui";
 import { Button } from "./controls";
 import styles from "./course-reader.module.css";
 import { ReaderDisplayContext, useReaderDisplay } from "./reader-display";
+import { CourseTools } from "./contextual-tools";
 
 function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
   chapter: ReaderChapter; number: number; active: boolean; lessonId?: string; onNavigate?: () => void;
@@ -88,6 +90,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
 }
 
 export function CourseReaderOverview({ reader }: { reader: CourseReaderData }) {
+  const path = usePathname();
   const actor = useContext(ActorContext);
   const resource = useResource<{ id: string; followed: boolean }[]>(
     actor ? "catalog/courses?browse=public&slug=" + encodeURIComponent(reader.slug) : null,
@@ -97,6 +100,7 @@ export function CourseReaderOverview({ reader }: { reader: CourseReaderData }) {
     <h1>{reader.title}</h1>
     {course && <ActionButton secondary label={course.followed ? "Remove from my courses" : "Add to my courses"}
       action={() => api("learning/courses/" + course.id, "POST", { selected: !course.followed })} onDone={resource.refresh} />}
+    {course && <CourseTools courseId={course.id} chapterId={path === chapter.href ? chapter.id : undefined} />}
     <h2>{chapter.title}</h2>
     <ol>{chapter.lessons.map(lesson => <li key={lesson.id}><Link href={lesson.href} prefetch={false}>{lesson.title}</Link></li>)}</ol>
   </section>;

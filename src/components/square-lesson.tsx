@@ -6,6 +6,7 @@ import { Fragment, useContext, useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "./controls";
 import { ActorContext, api, MathContent, useLocale } from "./ui";
 import { LessonPresentations } from "./lesson-presentations";
+import { LessonTools, useStaffTools } from "./contextual-tools";
 import { ExtraStudyPractice, LessonStudy, StudyExampleList, StudyWrittenQuestions } from "./lesson-study";
 import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } from "./study-checkpoint-progress";
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
@@ -20,7 +21,10 @@ import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-mo
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
 
-export function SquareLessonView({ lesson, sessionReady, studySession = "ready", inCourseReader = false }: { inCourseReader?: boolean; lesson: SquareLesson<SquareQuestionSummary>; sessionReady: boolean; studySession?: StudySessionState }) {
+export function SquareLessonView({ lesson, sessionReady, studySession = "ready", inCourseReader = false, contextualTools = false, revisionAvailable = false }: {
+  inCourseReader?: boolean; lesson: SquareLesson<SquareQuestionSummary>; sessionReady: boolean; studySession?: StudySessionState;
+  contextualTools?: boolean; revisionAvailable?: boolean;
+}) {
   const { t, lang } = useLocale(), root = useRef<HTMLDivElement>(null), sectionNav = useRef<HTMLElement>(null);
   const lens = useView();
   const study = lesson.study;
@@ -29,7 +33,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const [questionCache] = useState(() => new Map<string, SquareQuestion>());
   const [questionListOpened, setQuestionListOpened] = useState(false);
   const checkpoints = useStudyCheckpoints(topic.lessonId, !!study && !lesson.draft, studySession);
-  const teacher = actor?.roles.some(r => r.role === "TEACHER" || r.role === "ADMIN");
+  const { teacher } = useStaffTools();
   const diagnostic = lesson.questions.find(q => q.collection === "diagnostic")??lesson.questions.find(q=>q.collection==="short")??lesson.questions[0], primary = lesson.questions.filter(q => q.collection === "short");
   const navigation:NonNullable<SquareLesson["navigation"]>=lesson.navigation??{directionPath:"/learn/a-level",directionTitle:"AS & A Level",coursePath:"/courses/maths4u-9709-p1",courseTitle:"Pure 1 · 9709",courseCode:"9709",chapterTitle:"Quadratics",topics:quadraticTopics};
   const topicIndex = navigation.topics.findIndex(q => q.key === topic.key);
@@ -181,7 +185,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     </nav>}
     <header className="square-heading"><h1>{topic.title}</h1>
       {lesson.summaryHtml ? <p dangerouslySetInnerHTML={{ __html: lesson.summaryHtml }} /> : <p>{topic.summary}</p>}
-      <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>{teacher&&!lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}</header>
+      <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>
+      {contextualTools && <LessonTools key={topic.lessonId} lessonId={topic.lessonId} hasQuestions={!!lesson.questions.length}
+        packageKey={topic.packageKey} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
+      {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
+    </header>
     {!inCourseReader && navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {
       const picker = event.currentTarget;
       if (event.key !== "Escape" || !picker.open) return;
@@ -268,7 +276,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     </nav>}
     {topic.packageKey==="9709-p1-quadratics"&&<p><Link href={topic.path+"?practice=previous"}>Earlier practice and saved answers</Link></p>}
     {["9709-p1-functions","9709-p1-coordinate-geometry","9709-p1-circular-measure","9709-p1-trigonometry","9709-p1-series","9709-p1-binomial-expansion","9709-p1-differentiation","9709-p1-integration","9709-s1-representation","9709-s1-central-tendency","9709-s1-variation","9709-s1-probability","9709-s1-counting","9709-s1-distributions","9709-s1-binomial-geometric","9709-s1-normal"].includes(topic.packageKey??"")&&<p><Link href={topic.path+"?view=legacy"}>Question bank and saved work</Link></p>}
-    {teacher && <LessonPresentations lessonId={topic.lessonId} />}
+    {teacher && !contextualTools && <LessonPresentations lessonId={topic.lessonId} />}
     {!topic.packageKey&&<details className="square-source"><summary>{t("Об этих материалах и сохранённой работе", "About these materials and your existing work")}</summary><p>{t("Задачи взяты из авторской коллекции Maths4U Quadratics. В этом уроке нет экзаменационных вопросов или рисунков Cambridge.", "Questions come from the independently authored Maths4U Quadratics collection. No Cambridge examination questions or graphics are included in this lesson.")}</p><p><Link href={topic.path + "?view=legacy"}>{t("Прежние конспекты, банк и попытки", "Earlier notes, bank and saved attempts")}</Link> · <Link href="/student/progress">{t("Прогресс класса и прежние ответы", "Class progress and previous answers")}</Link></p></details>}
   </div>;
 }

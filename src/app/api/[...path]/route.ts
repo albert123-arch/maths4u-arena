@@ -230,7 +230,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts[3] === "support") return json(await catalogSupport(actor, parts[2], input, lang));
       if (parts[3] === "self-assess") return json(await saveSelfMarks(actor, parts[2], input, lang));
     }
-    if (method === "GET" && route === "catalog") return json(await catalog(await actorForToken(tokenFrom(request)), lang, Object.fromEntries(url.searchParams), url.searchParams.get("publicLocale") === "ru"));
+    if (method === "GET" && route === "catalog") return json(await catalog(await actorForToken(tokenFrom(request)), lang, Object.fromEntries(url.searchParams), url.searchParams.get("publicLocale") === "ru", url.searchParams.get("browse") === "public"));
     if (method === "GET" && route === "catalog/courses") return json(await courseCatalog(await actorForToken(tokenFrom(request)), lang, url.searchParams.get("slug") || undefined, url.searchParams.get("publicLocale") === "ru", false, url.searchParams.get("browse") === "public"));
     if (method === "GET" && parts[0] === "catalog" && parts[1] === "topics" && parts.length === 3) return json(await topicContent(await actorForToken(tokenFrom(request)), parts[2], lang, url.searchParams.get("publicLocale") === "ru"));
     if (method === "GET" && route === "library") return json(await library(await actorForToken(tokenFrom(request)), lang, (url.searchParams.get("q") ?? "").slice(0, 100)));
@@ -348,6 +348,21 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     if (parts[0] === "attempts" && parts[2] === "self-check" && method === "POST") { await selfCheckStudy(actor, parts[1], input); return json(await getAttempt(actor, parts[1], lang)); }
     if (route === "admin/structure" && method === "GET") return json(await structure(actor));
     if (route === "admin/structure" && method === "POST") return json(await saveStructure(actor, input));
+    if (parts[0] === "admin" && parts[1] === "content-history" && parts.length === 4 && method === "GET") {
+      admin(actor);
+      ensure(!requestView()?.lens, 403, "EXIT_VIEW_FIRST");
+      const kind = z.enum(["lesson", "question"]).parse(parts[2]);
+      const id = z.string().min(1).max(191).parse(parts[3]);
+      const select = { number: true, createdAt: true, texts: { select: { locale: true, title: true } } } as const;
+      const orderBy = { number: "desc" } as const;
+      const records = kind === "lesson"
+        ? await db().lessonVersion.findMany({ where: { lessonId: id }, select, orderBy })
+        : await db().taskVersion.findMany({ where: { taskId: id }, select, orderBy });
+      ensure(records.length, 404, "NOT_FOUND");
+      const texts = records[0].texts;
+      return json({ title: texts.find(text => text.locale === lang)?.title ?? texts[0]?.title ?? "",
+        versions: records.map(({ number, createdAt }) => ({ number, createdAt })) });
+    }
     if (route === "basket" && method === "GET") return json(await basket(actor, lang));
     if (parts[0] === "teacher" && parts[1] === "tasks" && parts[3] === "preview" && parts.length === 4 && method === "GET")
       return json(await teacherTaskPreview(actor, parts[2], { versionId: url.searchParams.get("versionId") ?? undefined }, lang));

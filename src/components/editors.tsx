@@ -1,7 +1,7 @@
 "use client";
 import { Button, ButtonLink, Input, Select, Textarea } from "./controls";
 import { useContext, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ActorContext, useLocale, useResource, Heading, Form, Field, str, num, api, ErrorNotice, Loading, localDate, ApiError } from "./ui";
 import type { TaskInput, editorTask } from "@/lib/content";
 import type { courses } from "@/lib/courses";
@@ -14,10 +14,11 @@ import { TeacherTaskPreview } from "./teacher-task-preview";
 function WorkFields({ classes, olymp = false }: { classes: ClassList; olymp?: boolean }) {
   const { t } = useLocale();
   const [createdAt] = useState(() => Date.now());
-  const selectedClass = typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("class") ?? "";
+  const params = useSearchParams(), selectedClass = params.get("class") ?? "";
+  const kind = params.get("kind") === "TEST" ? "TEST" : "HOMEWORK";
   return <><h2>{t("2. Настройте работу", "2. Set up the work")}</h2><div className="field-grid"><Field name="title" label={t("Название работы", "Work title")} />
     {!olymp && <label>{t("Класс", "Class")}<Select name="classId" required defaultValue={selectedClass}><option value="">{t("Выберите класс", "Choose a class")}</option>{classes.filter(c => !c.archivedAt).map(c => <option value={c.id} key={c.id}>{c.title}</option>)}</Select></label>}
-    {!olymp && <label>{t("Тип", "Type")}<Select name="kind"><option value="HOMEWORK">{t("Домашняя работа", "Homework")}</option><option value="TEST">{t("Тест", "Test")}</option></Select></label>}
+    {!olymp && <label>{t("Тип", "Type")}<Select key={kind} name="kind" defaultValue={kind}><option value="HOMEWORK">{t("Домашняя работа", "Homework")}</option><option value="TEST">{t("Тест", "Test")}</option></Select></label>}
     <Field name="opensAt" type="datetime-local" label={t("Открывается (местное время)", "Opens (local time)")} value={localDate(new Date(createdAt))} />
     <Field name="dueAt" type="datetime-local" label={t("Дедлайн (местное время)", "Deadline (local time)")} value={localDate(new Date(createdAt + 86400000))} />
     <Field name="minutes" type="number" label={t("Ограничение времени, минут (необязательно)", "Time limit, minutes (optional)")} required={false} min={1} max={1440} />
@@ -33,8 +34,8 @@ function workData(f: FormData, ids: string[], olymp = false) {
 }
 export function WorkEditor() {
   const router = useRouter(), { t } = useLocale(), basket = useTaskBasket(), classes = useResource<ClassList>("classes?manage=1");
-  const [topicId] = useState(() => typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("topic") ?? "");
-  if (topicId) return <TopicAssignmentEditor topicId={topicId} classes={classes} />;
+  const topicId = useSearchParams().get("topic");
+  if (topicId) return <TopicAssignmentEditor key={topicId} topicId={topicId} classes={classes} />;
   return <><Heading title={t("Назначить работу", "Assign work")} subtitle={t("Проверьте набор, выберите класс и время выполнения.", "Review the task set, choose a class and schedule.")} /><ErrorNotice error={classes.error} />
     {!basket.data || !classes.data ? <Loading /> : <div className="card"><Form primary label={t("Назначить ученикам", "Assign to students")} submit={async f => {
       const saved = await basket.flush(); if (!saved?.items.length || saved.items.some(i => !i.available)) throw new ApiError("TASK_UNAVAILABLE", 400);

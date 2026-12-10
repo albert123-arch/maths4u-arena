@@ -11,6 +11,7 @@ export type PublicPageData = {
   chapterSummary?: string;
   lessonObjectives?: Record<string, string>;
   authoredStudy?: ReturnType<typeof studyLayout>;
+  lessonTools?: { editable: boolean; revision: boolean; packageKey?: string };
   statisticsPreparation?: ReturnType<typeof furtherStatisticsPreparation>;
   mode?: "NOTES" | "MC" | "SHORT" | "WRITTEN";
 };

@@ -16,7 +16,7 @@ export function ContentPackages({selected}:{selected?:string}){
     <div><h2>{p.title}</h2><p>{p.course} · {p.version}</p><span className="badge">{p.state==="PUBLISHED"?t("Опубликовано","Published"):p.state==="ARCHIVED"?t("Архив","Archived"):t("Не опубликовано","Unpublished")}</span></div>
     <p>{p.lessons.length} {t("урока","lessons")} · {p.exam} exam-style · {p.questions-p.exam} {t("коротких проверок","quick checks")}</p>
     <ol>{p.lessons.map(l=><li key={l.id}><Link href={"/admin/content-packages/"+p.key+"/preview/"+l.id}>{l.title} →</Link></li>)}</ol>
-    <div className="row"><Button disabled={busy} onClick={()=>void act(async()=>setPreview(await api("admin/content-packages/"+p.key+"/dry-run","POST")))}>{t("Пробный запуск","Dry run")}</Button>
+    <div className="row" id={selected ? "validate-content" : undefined}><Button disabled={busy} onClick={()=>void act(async()=>setPreview(await api("admin/content-packages/"+p.key+"/dry-run","POST")))}>{t("Пробный запуск","Dry run")}</Button>
       {preview?.key===p.key&&<Button disabled={busy||preview.state==="ALREADY_APPLIED"} onClick={()=>void act(async()=>{await api("admin/content-packages/"+p.key+"/apply","POST",{token:preview.token});setPreview(null);})}>{t("Применить пакет","Apply package")}</Button>}</div>
     {preview?.key===p.key&&<p role="status">{preview.state} · {t("создать","create")}: {preview.create} · {t("новые версии","new versions")}: {preview.update} · {t("пропустить","skip")}: {preview.skip}{preview.retire > 0 && <> · {t("снять учебных задач", "retire teaching tasks")}: {preview.retire} · {t("сбросить их проверок", "reset their practice checks")}: {preview.retiredProgress}</>}</p>}
     {p.state!=="NOT_INSTALLED"&&<div className="row">

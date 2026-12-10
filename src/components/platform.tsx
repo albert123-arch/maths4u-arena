@@ -34,6 +34,8 @@ const StructureEditor = dynamic(() => import("./structure-editor").then(m => m.S
 const ContentPackages = dynamic(() => import("./content-packages").then(m => m.ContentPackages));
 const ContentPackagePreview = dynamic(() => import("./content-packages").then(m => m.ContentPackagePreview));
 const SmartBoard = dynamic(() => import("./smart-board").then(m => m.SmartBoard));
+const LessonPresentationWorkspace = dynamic(() => import("./lesson-presentations").then(m => m.LessonPresentationWorkspace));
+const ContentVersionHistory = dynamic(() => import("./content-version-history").then(m => m.ContentVersionHistory));
 const WorkEditor = dynamic(() => import("./editors").then(m => m.WorkEditor));
 const TaskEditor = dynamic(() => import("./editors").then(m => m.TaskEditor));
 const OlympiadEditor = dynamic(() => import("./editors").then(m => m.OlympiadEditor));
@@ -57,7 +59,7 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, publicData, languagePair, archive, reader }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData }) {
+export function Platform({ discovery, square, squareRevision, publicData, languagePair, archive, reader }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; squareRevision?: boolean; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);
@@ -91,7 +93,7 @@ export function Platform({ discovery, square, publicData, languagePair, archive,
   else if (error && !discovery && !square && !publicData && !reader) content = <ErrorNotice error={error} />;
   else if (!publicPage && !actor) content = <Auth mode="login" next={rawPath} />;
   else if (parts[0] === "admin" && !admin || parts[0] === "teacher" && !teacher) content = <div className="notice error">{t("Этот раздел недоступен вашему аккаунту.", "This section is not available to your account.")}</div>;
-  else if (square) content = <SquareLessonView inCourseReader={!!reader} lesson={square} sessionReady={ready && !error} studySession={!ready ? "loading" : error ? "device" : "ready"} />;
+  else if (square) content = <SquareLessonView contextualTools revisionAvailable={squareRevision} inCourseReader={!!reader} lesson={square} sessionReady={ready && !error} studySession={!ready ? "loading" : error ? "device" : "ready"} />;
   else if (discovery) content = <DiscoveryHome key={discovery.view === "search" ? JSON.stringify([discovery.query, discovery.searchAll]) : discovery.view} {...discovery} sessionReady={ready && !error} />;
   else if (!parts.length) content = <CourseCatalogScreen home />;
   else if (["login", "register", "recover"].includes(parts[0])) content = <Auth mode={parts[0]} />;
@@ -107,6 +109,7 @@ export function Platform({ discovery, square, publicData, languagePair, archive,
   else if (parts[0] === "olympiads") content = <Olympiads />;
   else if (parts[0] === "access") content = <MyAccess />;
   else if (parts[0] === "teacher" && parts[1] === "board" && parts[2]) content = <SmartBoard lessonId={parts[2]} presentationId={parts[3]} />;
+  else if (parts[0] === "teacher" && parts[1] === "presentations" && parts[2]) content = <LessonPresentationWorkspace lessonId={parts[2]} />;
   else if (parts[0] === "student" && parts.length === 1) content = <MyLearning sessionReady={ready} />;
   else if (parts[0] === "student" && parts[1] === "review") content = <StudentPracticeQueue />;
   else if (parts[0] === "student" && parts[1] === "notebook") content = <StudentPracticeQueue mistakes />;
@@ -124,6 +127,7 @@ export function Platform({ discovery, square, publicData, languagePair, archive,
   else if(parts[0]==="admin"&&parts[1]==="content-packages")content=parts[3]==="preview"&&parts[4]?<ContentPackagePreview packageKey={parts[2]} lessonId={parts[4]}/>:<AdminWorkspace section="content-packages"><ContentPackages selected={parts[2]}/></AdminWorkspace>;
   else if(parts[0]==="admin"&&parts[1]==="teacher-submissions")content=<AdminWorkspace section="teacher-submissions"><TeacherSubmissions/></AdminWorkspace>;
   else if (parts[0] === "admin" && parts[1] === "courses") content = <AdminWorkspace section="courses"><StructureEditor /></AdminWorkspace>;
+  else if (parts[0] === "admin" && parts[1] === "content-history" && (parts[2] === "lesson" || parts[2] === "question") && parts[3]) content = <AdminWorkspace section="courses"><ContentVersionHistory kind={parts[2]} id={parts[3]} /></AdminWorkspace>;
   else if (parts[0] === "admin") content = <AdminScreen section={parts[1] ?? "overview"} />;
   else if (parts[0] === "teacher" && parts.length === 1) content = <TeacherDashboard />;
   else if (["student", "teacher"].includes(parts[0])) content = <Dashboard manage={parts[0] === "teacher"} />;

@@ -139,3 +139,18 @@ The desktop diagrams measured 420 → 272 px for Moments and 405 → 272 px for 
 - Webpack standalone build, TypeScript, focused ESLint and all 45 native tests passed.
 - Chromium at 1280, 820 and 375 px verified the responsive layout, labelled number fields and sliders, keyboard Reset and prompts, accessible diagram descriptions and formulas without horizontal overflow.
 - Browser checks covered signed and zero moments, invalid values, vertical turning and slackening, the string and rod equality cases, outward wire force, partial and complete arc geometry, and the requested-angle bounds. The existing Vertical circular motion worked solution opened in View as student.
+
+## Stage 7 · 10 December 2026
+
+Course, lesson and question menus add staff actions to the shared learning pages. Published lesson question lists use the same public question scope for every role. Staff retain their separate library and dashboard workflows. Guests, students and users in a role or user preview have no contextual staff menu.
+
+Course and lesson selectors open the filtered question library. Question selection uses the existing basket. Assign homework and Create assessment open the existing topic assignment editor with Homework or Test preselected. Teach lesson opens SmartBoard when the lesson has a presentation. Create presentation opens the existing attachment form with a link to create a slide deck in Google Slides. Lessons with an existing A4 revision sheet offer its print view. The menus omit custom worksheet creation because Arena has no worksheet composer.
+
+Administrators can open the existing editor for database-managed lessons and eligible catalogue questions, run a package dry run, and read immutable lesson or question version history. Repository-managed lessons use their existing package controls. Presentation and version-history requests check the effective server role and preview state.
+
+### Verification
+
+- Webpack standalone build, TypeScript, focused ESLint and 29 focused native tests passed. The legacy catalogue integration test requires its separate pilot database fixture. Catalogue access was exercised on the current isolated curriculum database in Chromium.
+- At 1280 and 375 px, guest, student, teacher and administrator sessions showed the same published lesson question IDs. The browser checked menu availability, Escape and focus return, and direct API denials for guests and students.
+- A synthetic teacher selected a question, verified both assignment defaults and the A4 sheet, attached a temporary presentation, opened SmartBoard and tested its blanking control. The test removed the temporary link and restored the question set.
+- A synthetic administrator opened both version histories, ran the package dry run and opened the existing question and lesson editors. View as student checked an answer and opened a worked solution with the same saved progress before and after. View as teacher kept the contextual staff menus hidden and the protected staff requests rejected.

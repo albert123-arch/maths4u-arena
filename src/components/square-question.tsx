@@ -13,6 +13,7 @@ import { AdminArchiveLinks } from './admin-archive-links';
 import type { SupportContent } from "@/lib/question-support-model";
 import { firstStoredValue } from "@/lib/square-device-progress";
 import { TeacherTaskPreview } from "./teacher-task-preview";
+import { QuestionTools } from "./contextual-tools";
 import type { TeacherTaskPreviewDto } from "@/lib/teacher-task-preview-model";
 import { answerFormat, questionTitle } from "@/lib/square-presentation";
 import type { QuestionActivity } from "@/lib/question-viewer-model";
@@ -38,7 +39,9 @@ export const QuestionStatement = memo(function QuestionStatement({ question, hea
 export function TeacherLessonQuestion({ topic, q, heading }: { topic: QuadraticTopic; q: SquareQuestionSummary; heading?: string }) {
   const query = new URLSearchParams({ lessonId: topic.lessonId, uid: q.uid, version: topic.version, lang: "en", ...(heading && { questionOnly: "1" }) });
   const r = useResource<(Pick<TeacherTaskPreviewDto, "taskId" | "versionId" | "question"> & { partMarks?: SquareQuestion["partMarks"] }) | TeacherTaskPreviewDto>("teacher/package-task-preview?" + query);
-  return <article className="square-question"><div className="row spread"><h3>{heading ?? questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span></div><ErrorNotice error={r.error}/>{r.data && "partMarks" in r.data && <QuestionPartMarks parts={r.data.partMarks} />}{r.data ? <TeacherTaskPreview taskId={r.data.taskId} version={r.data.question} initial={"solution" in r.data ? r.data : undefined}/> : !r.error && <Loading/>}</article>;
+  return <article className="square-question"><div className="row spread"><h3>{heading ?? questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span>
+    {r.data && !r.isLoading && !r.error && <QuestionTools key={r.data.taskId} taskId={r.data.taskId} selectable />}
+  </div><ErrorNotice error={r.error}/>{r.data && "partMarks" in r.data && <QuestionPartMarks parts={r.data.partMarks} />}{r.data ? <TeacherTaskPreview taskId={r.data.taskId} version={r.data.question} initial={"solution" in r.data ? r.data : undefined}/> : !r.error && <Loading/>}</article>;
 }
 
 const pendingQuestions = new WeakMap<Map<string, SquareQuestion>, Map<string, Promise<SquareQuestion | undefined>>>();
