@@ -6,8 +6,6 @@ import { courseLabel } from "./discovery-model";
 import { displayTitle } from "./public-presentation";
 import type { CourseReaderData } from "./course-reader-model";
 
-export const mechanicsReaderSlug = "maths4u-9231-mechanics";
-
 export async function publicCourseReader(
   slug: string, published: PublicChapter[], selection: { chapterId?: string; lessonId?: string },
 ): Promise<CourseReaderData | undefined> {

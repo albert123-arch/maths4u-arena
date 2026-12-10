@@ -20,7 +20,8 @@ import { studentSearchCourses } from "./home-role-routing";
 import { courseLabel, courseLevels, discoverySample, levelHref, learningDirections, type DiscoveryData } from "./discovery-model";
 import { quadraticTopics } from "./square-model";
 import { publicLearningTopic } from "./public-learning-topic";
-import { mechanicsReaderSlug, publicCourseReader } from "./public-course-reader";
+import { publicCourseReader } from "./public-course-reader";
+import { mechanicsReaderSlug, usesSharedCourseReader } from "./learning-rollout";
 import { squarePublicLesson, questionsForTopic } from "./square-content";
 import { AppError } from "./errors";
 import { assertLessonVisible } from "./content-access";
@@ -128,9 +129,10 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const raw = await searchParams, search = Object.fromEntries(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === "string"));
   if(search.source||search.taskId||search.legacyLesson||parts[0]==='courses'&&parts[2]==='topics'&&unallocatedChapter(parts[3]??''))return privateArchivePage(parts,search);
   const packaged=parts[0]==="courses"&&parts[2]==="topics"&&parts[3]?await topicAtPath(parts[3],path):undefined;
-  const readerPilot = locale === "en" && parts[0] === "courses" && parts[1] === mechanicsReaderSlug;
-  const chapters = locale === "en" && parts[0] === "courses" && parts[1] ? await publicChapters(parts[1],
-    !readerPilot && parts[2] === "topics" ? parts[3] : undefined) : [];
+  const englishCourse = locale === "en" && parts[0] === "courses" && parts[1];
+  const readerLesson = englishCourse && usesSharedCourseReader(englishCourse, packaged?.packageKey);
+  const chapters = englishCourse ? await publicChapters(englishCourse,
+    !readerLesson && parts[2] === "topics" ? parts[3] : undefined) : [];
   const chapterPage = matchPublicChapter(chapters, path, raw.chapter);
   if (chapterPage && path !== chapterPage.chapterPath && Object.keys(raw).length === 1) permanentRedirect(chapterPage.chapterPath);
   const lessonChapter = chapters.find(ch => ch.lessons.some(l => l.path === path));
@@ -147,11 +149,12 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
         courseTitle={lessonChapter.courseTitle} chapterTitle={lessonChapter.chapterTitle} />;
     }
   }
-  const reader = readerPilot ? await publicCourseReader(parts[1], chapters, {
-    chapterId: chapterPage?.chapterId ?? search.chapter,
-    lessonId: parts[2] === "topics" ? parts[3] : undefined,
-  }) : undefined;
-  if (reader && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
+  const reader = englishCourse && usesSharedCourseReader(englishCourse, chapterPage?.key ?? lessonChapter?.key)
+    ? await publicCourseReader(englishCourse, chapters, {
+      chapterId: chapterPage?.chapterId ?? search.chapter,
+      lessonId: parts[2] === "topics" ? parts[3] : undefined,
+    }) : undefined;
+  if (reader?.slug === mechanicsReaderSlug && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
   if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item, exam: search.exam }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} squareRevision={locale === "en" && !!(topic.packageKey && lessonChapter && lesson.study)} reader={reader} languagePair={pair} /></>; }
   const discovery = discoveryRoute(parts);

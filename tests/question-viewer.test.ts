@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { packageTopic } from "../src/lib/content-package-content";
+import { usesSharedCourseReader } from "../src/lib/learning-rollout";
 import { isExamQuestion, questionIndicator, usesExamQuestionViewer } from "../src/lib/question-viewer-model";
 import { questionsForTopic, squarePublicLesson, squarePublicQuestion } from "../src/lib/square-content";
 
@@ -21,7 +22,7 @@ test("the Further Mechanics viewer projects one selected exam question and its e
   assert(!Object.keys(projected).some(key => /solution|answer|criteria/.test(key)));
 });
 
-test("legacy item IDs remain selectable and Further Pure 2 keeps its existing entry point", () => {
+test("legacy item IDs remain selectable and respect public visibility", () => {
   const mechanics = packageTopic("fm_equilibrium_moments")!;
   const source = questionsForTopic(mechanics.key, mechanics.version);
   const visible = new Map(source.map(q => [q.id, q.id]));
@@ -29,17 +30,41 @@ test("legacy item IDs remain selectable and Further Pure 2 keeps its existing en
   const lesson = squarePublicLesson(mechanics, visible, { item: item.id, exam: "unknown" });
   assert.equal(lesson.initialUid, item.id);
   assert(lesson.questions.some(q => q.uid === item.id && "prompt" in q));
+  const legacyWritten = squarePublicLesson(mechanics, visible, { item: item.id });
+  assert.equal(legacyWritten.initialUid, item.id);
+  assert.equal(legacyWritten.initialExamUid, undefined);
   visible.delete(item.id);
   const filtered = squarePublicLesson(mechanics, visible, { exam: item.id });
   assert(filtered.questions.every(q => q.uid !== item.id));
+});
 
-  const further = packageTopic("fp2_hyperbolic_exponential")!;
-  assert.equal(usesExamQuestionViewer(further), false);
-  const paper = questionsForTopic(further.key, further.version).find(isExamQuestion)!;
-  const projected = squarePublicQuestion(further, paper.id)!;
-  assert.equal(projected.uid, paper.id);
-  assert(projected.manual);
-  assert(projected.prompt.includes("katex"));
+test("rollout uses canonical course and package scope", () => {
+  assert(usesSharedCourseReader("maths4u-9231-fp1", "9231-fp1-polar"));
+  assert(!usesSharedCourseReader("maths4u-9231-fp1"));
+  assert(!usesSharedCourseReader("maths4u-9231-fp1", "9231-fp1-roots"));
+  assert(!usesSharedCourseReader("maths4u-0862-stage-8"));
+  assert(!usesSharedCourseReader("maths4u-0862-stage-9"));
+});
+
+test("newly enabled packages project only the selected practice and exam statements", () => {
+  for (const id of ["fp1_polar_coordinates", "fp2_hyperbolic_exponential", "lower-0862-s7-explain-with-models"]) {
+    const topic = packageTopic(id)!;
+    assert(usesExamQuestionViewer(topic));
+    const source = questionsForTopic(topic.key, topic.version);
+    const visible = new Map(source.map(q => [q.id, q.id]));
+    const practice = source.find(q => q.collection === "short")!;
+    const exam = source.find(isExamQuestion)!;
+    const lesson = squarePublicLesson(topic, visible, { item: practice.id, exam: exam.id });
+    assert.equal(lesson.initialUid, practice.id);
+    assert.equal(lesson.initialExamUid, exam.id);
+    assert.deepEqual(lesson.questions.filter(q => "prompt" in q).map(q => q.uid).sort(), [practice.id, exam.id].sort());
+    const projected = squarePublicQuestion(topic, exam.id)!;
+    assert.equal(projected.uid, exam.id);
+    assert(projected.manual);
+    assert(projected.prompt.trim());
+    assert.deepEqual(lesson.questions.find(q => q.uid === exam.id), projected);
+    if (id === "fp2_hyperbolic_exponential") assert(projected.prompt.includes("katex"));
+  }
 });
 
 test("question indicators distinguish unfinished work from actual automatic results", () => {

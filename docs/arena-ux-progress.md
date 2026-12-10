@@ -168,3 +168,18 @@ The ordered question basket and existing teacher-preview permissions are reused.
 - Webpack standalone build, TypeScript, focused ESLint and 51 native tests passed.
 - Chromium verified the complete Moments sequence for a teacher at 1280 px and an administrator at 375 px. Checks covered fullscreen and exit, keyboard navigation, isolated slider controls, KaTeX, the homework diagram, and deferred solution requests. The board emitted only reads and made no basket or progress requests.
 - Browser checks also covered ordered basket and single-question launch, immutable version rejection, return to a filtered library and the original question anchor, and fullscreen and blanking on the existing SmartBoard. Guest, student and role-preview requests were denied. The existing worked-solution flow in View as student passed.
+
+## Stage 9 · 10 December 2026
+
+The shared reader and numbered question viewer now cover the published English learning pages for Further Pure 2, Cambridge Lower Secondary Stage 7 and Further Mechanics. The same rollout includes the Polar Coordinates chapter at its canonical Further Pure 1 URLs. The pre-change browser check confirmed that the equivalent lesson URL under Further Pure 2 returns 404. Hyperbolic Functions provides the Further Pure 2 regression case.
+
+Course and chapter overviews keep their existing lesson objectives and practice shortcuts. The reader uses published navigation metadata. The question viewer keeps the existing IDs and loads textbook exercises in batches of at most five. Historical written-question links using `?item=` retain their Practice workflow and display one written-work form. Course, lesson and question tools continue to use the existing staff permissions and services.
+
+The existing Moments and Vertical circular motion explorers use InteractiveExplorer. The sampled Polar Coordinates and Stage 7 lessons keep their authored static figures. Further Pure 1 outside Polar Coordinates and other course families are outside this rollout.
+
+### Verification
+
+- Webpack standalone build, TypeScript, focused ESLint and 63 focused native tests passed.
+- Local Chromium at 1280 and 375 px verified the four representative lessons, course contents, focus and Escape, exact-answer checks, progressive question loading and worked solutions. Desktop checks covered chapter overviews, previous and next links, browser history, native fullscreen, legacy practice and written links, and both Mechanics explorers.
+- A synthetic student’s Stage 7 result reappeared in a fresh session, and the bookmark round trip restored its original state. Teacher and administrator sessions retained the existing homework and assessment links. The administrator could see package validation, and View as student hid staff tools while keeping worked solutions accessible. Local health returned HTTP 200.
+- One approved Polar solution diagram was missing from isolated QA file storage. Restoring the existing SVG by its recorded SHA-256 let the browser verify the original rendered diagram.

@@ -1,0 +1,7 @@
+export const mechanicsReaderSlug = "maths4u-9231-mechanics";
+
+const readerCourses = new Set([mechanicsReaderSlug, "maths4u-9231-fp2", "maths4u-0862-stage-7"]);
+
+export function usesSharedCourseReader(slug: string, packageKey?: string) {
+  return readerCourses.has(slug) || (slug === "maths4u-9231-fp1" && packageKey === "9231-fp1-polar");
+}

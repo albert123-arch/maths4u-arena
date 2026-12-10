@@ -1,4 +1,5 @@
 import type { Evidence, QuadraticTopic, SquareQuestionSummary } from "./square-model";
+import { usesSharedCourseReader } from "./learning-rollout";
 
 export const questionBatchSize = 5;
 export type QuestionAccountStatus = { saved?: boolean; selfPoints?: number };
@@ -29,5 +30,6 @@ export function isExamQuestion(question: Pick<SquareQuestionSummary, "collection
 }
 
 export function usesExamQuestionViewer(topic: QuadraticTopic) {
-  return !!topic.packageKey && topic.path.startsWith("/courses/maths4u-9231-mechanics/topics/");
+  const [, root, slug, section] = topic.path.split("/");
+  return !!topic.packageKey && root === "courses" && section === "topics" && usesSharedCourseReader(slug, topic.packageKey);
 }

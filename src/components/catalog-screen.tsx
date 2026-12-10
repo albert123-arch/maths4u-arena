@@ -122,13 +122,16 @@ function lessonCountLabel(count: number, language: string) {
   const form = new Intl.PluralRules("ru").select(count);
   return `${count} ${form === "one" ? "урок" : form === "few" ? "урока" : "уроков"}`;
 }
-export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: string; home?: boolean; initial?: PublicPageData }) {
+export function CourseCatalogScreen({ slug, home = false, initial, readerChapterId }: {
+  slug?: string; home?: boolean; initial?: PublicPageData; readerChapterId?: string;
+}) {
   const { t, lang } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), prefix = publicLocale === "ru" ? "/ru" : "";
   const r = useResource<Awaited<ReturnType<typeof courseCatalog>>>("catalog/courses?" + new URLSearchParams({ ...(slug ? { slug } : {}), ...(!home ? { browse: "public" } : {}) }), initial?.courses);
   const pathname = usePathname(), params = useSearchParams();
   const chapterParam = params.get("chapter");
   const signIn = authHref("login", pathname + (params.size ? "?" + params : ""));
-  const chapter = (initial?.chapterTitle ? initial.chapter : chapterParam ?? initial?.chapter) ?? "";
+  const requestedChapter = (initial?.chapterTitle ? initial.chapter : chapterParam ?? initial?.chapter) ?? "";
+  const chapter = readerChapterId ?? requestedChapter;
   const chapterNav = useRef<HTMLElement>(null);
   const teacher = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
   const courses = home && actor ? r.data?.filter(course => course.followed) : r.data;
@@ -158,7 +161,7 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
   const title = initial?.chapterTitle ?? (currentCourse && courseLabel(currentCourse.slug, currentCourse.title)) ?? (home && actor ? t("Мои курсы", "My courses") : t("Курсы математики", "Mathematics courses"));
   const subtitle = initial?.chapterSummary ?? (currentCourse && lessonCountLabel(courseLessonCount(currentCourse), lang));
   return <>
-    {slug && <Link className="course-back" href={initial?.chapterTitle ? prefix + "/courses/" + slug : "/courses"}>
+    {slug && !readerChapterId && <Link className="course-back" href={initial?.chapterTitle ? prefix + "/courses/" + slug : "/courses"}>
       ← {initial?.chapterTitle ? t("Все главы", "All chapters") : t("Все курсы", "All courses")}
     </Link>}
     <header className="page-heading course-page-heading"><div><h1>{title}</h1>{subtitle && <p className="muted">{subtitle}</p>}
@@ -169,7 +172,7 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
           {t("Пример урока", "Sample lesson")} <span aria-hidden="true">→</span>
         </Link>}
         {currentCourse && follow(currentCourse)}
-        {currentCourse && !currentCourse.locked && <CourseTools courseId={currentCourse.id} chapterId={chapter || undefined} />}
+        {currentCourse && !currentCourse.locked && <CourseTools courseId={currentCourse.id} chapterId={requestedChapter || undefined} />}
         {actor && !slug && <ButtonLink href={home ? "/courses" : "/student#my-courses"}>{home ? t("Выбрать курсы", "Choose courses") : t("Мои курсы", "My courses")}</ButtonLink>}
         {home && actor && <ButtonLink href={teacher ? "/teacher" : "/student"}>{t("Мой кабинет", "My dashboard")} →</ButtonLink>}
       </div>}
@@ -190,11 +193,13 @@ export function CourseCatalogScreen({ slug, home = false, initial }: { slug?: st
           <p>{t("Сейчас опубликованы одна глава, один урок и 20 письменных задач. Перед началом повторите признаки делимости, сравнения, алгоритм Евклида и тождество Безу.", "The published module contains one chapter, one lesson and 20 written problems. Revise divisibility, congruences, the Euclidean algorithm and Bézout’s identity before starting.")}</p>
           <p>{t("Дальнейшие темы курса: делимость степеней, линейные диофантовы уравнения и китайская теорема об остатках.", "Planned topics include divisibility of powers, linear Diophantine equations and the Chinese remainder theorem.")}</p>
         </section>}
-        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p> : <div className="course-study-layout">
-        <section className="card course-chapters"><h2>{t("Главы", "Chapters")} ({c.chapters.length})</h2>
-          <nav ref={chapterNav} className="chapter-navigation" aria-label={t("Главы курса", "Course chapters")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav>
-        </section>
-        <details className="chapter-mobile"><summary>{t("Глава", "Chapter")} · {selected?.title} ({selectedIndex + 1} {t("из", "of")} {c.chapters.length})<span aria-hidden="true">▾</span></summary><nav aria-label={t("Выбрать главу", "Choose a chapter")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav></details>
+        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p> : <div className={readerChapterId ? undefined : "course-study-layout"}>
+        {!readerChapterId && <>
+          <section className="card course-chapters"><h2>{t("Главы", "Chapters")} ({c.chapters.length})</h2>
+            <nav ref={chapterNav} className="chapter-navigation" aria-label={t("Главы курса", "Course chapters")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav>
+          </section>
+          <details className="chapter-mobile"><summary>{t("Глава", "Chapter")} · {selected?.title} ({selectedIndex + 1} {t("из", "of")} {c.chapters.length})<span aria-hidden="true">▾</span></summary><nav aria-label={t("Выбрать главу", "Choose a chapter")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav></details>
+        </>}
         <section className="card chapter-topics"><h2>{initial?.chapterSummary ? t("Уроки этой главы", "Lessons in this chapter") : selected?.title}</h2>
           {!selected?.topics.length && <Empty />}{selected?.topics.map(topic => {
             const href = prefix + "/courses/" + c.slug + "/topics/" + topic.id;
