@@ -15,7 +15,7 @@ import {gradeStudyCheck,studyRevision} from '../src/lib/authored-study';
 import {answerFormat} from '../src/lib/square-presentation';
 import teaching from '../content/original/9709-p1/coordinate-geometry-study.json';
 
-const p=contentPackage('9709-p1-coordinate-geometry');
+const p=contentPackage('9709-p1-coordinate-geometry','1.0.0');
 test('Coordinate Geometry keeps five existing lesson identities and every written answer, mark and criterion',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_coordinate_geometry_distance_midpoint','orig_coordinate_geometry_parallel_perpendicular','orig_coordinate_geometry_straight_lines','orig_coordinate_geometry_circles','orig_coordinate_geometry_line_circle']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -32,7 +32,7 @@ test('Coordinate Geometry keeps five existing lesson identities and every writte
 
 test('all full quick answers work, missing or wrong fields fail and review changes the question',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,teaching[l.id as keyof typeof teaching].examples.length);
     assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     for(const forbidden of ['"expected"','source_problem_id','source_exam','ownerProvenance','archiveTaskId'])assert(!JSON.stringify(dto).includes(forbidden),forbidden);
@@ -131,9 +131,9 @@ test('Core methods and staged written practice retain existing geometry and func
     const lesson=squarePublicLesson(packageTopic(lessonId)!);
     assert.equal(lesson.study?.sections.find(s=>s.id===id)?.level,'core');
   }
-  for(const pack of [p,contentPackage('9709-p1-functions')]){
+  for(const pack of [p,contentPackage('9709-p1-functions','1.0.1')]){
     for(const lesson of pack.lessons){
-      const dto=squarePublicLesson(packageTopic(lesson.id)!);
+      const dto=squarePublicLesson(packageTopic(lesson.id,pack.version)!);
       const path=dto.study?.examPractice;
       if(!path)continue;
       const exams=dto.questions.filter(q=>q.collection==='exam'&&q.variantIndex===0);

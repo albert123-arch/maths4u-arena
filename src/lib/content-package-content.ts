@@ -56,6 +56,7 @@ import p1QuadraticsStage12A from "../../content/original/9709-p1/quadratics-stag
 import p1Functions from "../../content/original/9709-p1/functions-v1.json";
 import p1FunctionsStage12A from "../../content/original/9709-p1/functions-stage12a.json";
 import p1CoordinateGeometry from "../../content/original/9709-p1/coordinate-geometry-v1.json";
+import p1CoordinateGeometryStage12A from "../../content/original/9709-p1/coordinate-geometry-stage12a.json";
 import p1CircularMeasure from "../../content/original/9709-p1/circular-measure-v1.json";
 import p1Trigonometry from "../../content/original/9709-p1/trigonometry-v1.json";
 import p1Series from "../../content/original/9709-p1/series-v1.json";
@@ -229,6 +230,7 @@ type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: Readonly
 const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p1Quadratics, { ...p1QuadraticsStage12A, lessons: p1Quadratics.lessons }),
   reviseLearningChapter(p1Functions, { ...p1FunctionsStage12A, lessons: p1Functions.lessons }),
+  reviseLearningChapter(p1CoordinateGeometry, { ...p1CoordinateGeometryStage12A, lessons: p1CoordinateGeometry.lessons }),
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),

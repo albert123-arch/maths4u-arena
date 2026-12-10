@@ -64,7 +64,7 @@ test("only the Functions revision adds the reflection model and uses the selecte
   assert(usesExamQuestionViewer(topic));
   assert(topic.compatibleVersions?.includes(previous.version));
   assert(usesSharedCourseReader("maths4u-9709-p1", "9709-p1-quadratics"));
-  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-coordinate-geometry"));
+  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-circular-measure"));
   assert(!usesSharedCourseReader("maths4u-9709-p1"));
   const hasModel = (version: string) => studyLayout(topic.lessonId, version)?.study.sections
     .some(section => section.blocks.some(block => block.kind === "inverseReflection"));

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import pack from '../../content/original/9709-p1/coordinate-geometry-v1.json';
 import teaching from '../../content/original/9709-p1/coordinate-geometry-study.json';
 
-const base='http://127.0.0.1:3109',out='.local/p1-coordinate-geometry-20261108/screenshots';
+const base=process.env.ARENA_UX_BASE_URL ?? 'http://127.0.0.1:3109',out='.local/p1-coordinate-geometry-20261108/screenshots';
 const coursePath='/courses/'+pack.course.slug,chapterPath=coursePath+'/chapters/'+pack.chapter.slug;
 test.beforeAll(async()=>{await fs.mkdir(out,{recursive:true});});
 test('Coordinate Geometry chapter and all five lessons on desktop and mobile',async({page})=>{
@@ -11,7 +11,7 @@ test('Coordinate Geometry chapter and all five lessons on desktop and mobile',as
   expect((await page.goto(base+coursePath+'?chapter='+pack.chapter.id))?.status()).toBe(200);
   await expect(page).toHaveURL(base+chapterPath);
   await expect(page.locator('a[href="/courses/'+pack.course.slug+'/topics/'+pack.lessons[0].id+'"]').first()).toBeVisible();
-  for(const l of pack.lessons)for(const width of [1280,390]){
+  for(const l of pack.lessons)for(const width of [1280,375]){
     await page.setViewportSize({width,height:900});
     await page.goto(base+'/courses/'+pack.course.slug+'/topics/'+l.id);
     await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();
@@ -21,10 +21,10 @@ test('Coordinate Geometry chapter and all five lessons on desktop and mobile',as
     await expect(page.locator('#examples li a')).toHaveCount(notes.examples.length);
     await expect(page.locator('[data-study-check]')).toHaveCount(checks);
     await expect(page.locator('.katex-error')).toHaveCount(0);
-    await expect(page.locator('#challenge .square-challenges button')).toHaveCount(10);
+    await expect(page.locator('#challenge [data-question-viewer] .square-question')).toHaveCount(1);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     await page.screenshot({path:out+'/'+l.key+'-'+width+'.png',fullPage:true});
-    if(l.key==='circles'&&width===390)await page.screenshot({path:out+'/circles-390-viewport.png'});
+    if(l.key==='circles'&&width===375)await page.screenshot({path:out+'/circles-375-viewport.png'});
   }
   expect(errors).toEqual([]);
 });
@@ -50,7 +50,7 @@ test('canonical chapter, notes and A4 views are readable without JavaScript',asy
       await page.goto(path);
       await expect(page).toHaveTitle(lesson.title+' | 9709 Pure 1 | Maths4U');
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://arena.maths4u.sbs'+path);
-      await expect(page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Coordinate Geometry',exact:true})).toHaveAttribute('href',chapterPath);
+      await expect(page.getByRole('navigation',{name:'Breadcrumb'}).locator('a[href="'+chapterPath+'"]')).toHaveText(/Coordinate Geometry$/);
       await expect(page.locator('#'+first.id+' article ol > li:visible')).toHaveCount(teaching[lesson.id as keyof typeof teaching].examples[0].solution.length);
       await expect(page.locator('#notes header img').first()).toBeVisible();
       expect(sitemap.split('<loc>https://arena.maths4u.sbs'+path+'</loc>')).toHaveLength(2);
@@ -107,12 +107,8 @@ test('straight-line starters precede circle tasks and link to the two-tangent me
   await expect(page.locator('#challenge .exam-starter')).toHaveCount(2);
   await starter.locator('summary').first().click();
   await expect(starter.getByText('Find the intersection of',{exact:false})).toBeVisible();
-  const mixed=page.locator('#challenge .exam-mixed');
-  const question=mixed.getByRole('button',{name:/Both tangents from a fixed point/});
-  await expect(question).toBeHidden();
-  await mixed.locator('summary').click();
-  await question.click();
-  const method=page.locator('#practice .exam-prerequisites').getByRole('link',{name:'Two tangents from a point'});
+  await page.goto(base+lesson+'?exam=M4U-9709-P1-CG-20261108-35#challenge');
+  const method=page.locator('#challenge .exam-prerequisites').getByRole('link',{name:'Two tangents from a point'});
   await expect(method).toHaveAttribute('href',tangents);
   await method.click();
   await expect(page).toHaveURL(base+tangents);
@@ -134,18 +130,19 @@ test('straight-line starters precede circle tasks and link to the two-tangent me
 
 test('guest exact lengths, complete midpoint, fresh review and retained answers',async({page})=>{
   await page.goto(base+'/courses/'+pack.course.slug+'/topics/orig_coordinate_geometry_distance_midpoint');
+  const result=page.locator('#practice .square-result');
   await page.getByRole('textbox',{name:'Length AB',exact:true}).fill('0');
   await page.getByRole('textbox',{name:'Midpoint (x,y)',exact:true}).fill('(1,3)');
   await page.getByRole('button',{name:'Check answer',exact:true}).click();
-  await expect(page.locator('.square-result')).toContainText('Look at the fields');
+  await expect(result).toContainText('Look at the fields');
   await page.getByRole('button',{name:'Review with a fresh variant →',exact:true}).click();
-  expect(new URL(page.url()).searchParams.get('item')).toBe('M4U-9709-P1-CG-CHECK-DISTANCE-1-1');
+  await expect(page).toHaveURL(/item=M4U-9709-P1-CG-CHECK-DISTANCE-1-1/);
   await page.getByRole('textbox',{name:'Length AB',exact:true}).fill('sqrt(61)');
   await page.getByRole('textbox',{name:'Midpoint (x,y)',exact:true}).fill('(2,9/2)');
   await page.getByRole('button',{name:'Check answer',exact:true}).click();
-  await expect(page.locator('.square-result')).toContainText('All final answers are correct');
+  await expect(result).toContainText('All final answers are correct');
   await page.reload();await expect(page.getByRole('textbox',{name:'Midpoint (x,y)',exact:true})).toHaveValue('(2,9/2)');
-  await expect(page.locator('#review')).toContainText('Return after a break');
+  await expect(page.locator('#review')).toContainText('No practice variants are due now.');
 });
 
 test('free equation input accepts an equivalent circle and rejects a wrong centre',async({page})=>{
@@ -162,45 +159,51 @@ test('free equation input accepts an equivalent circle and rejects a wrong centr
 });
 
 test('written parts, all variants, statement diagrams and protected solutions on mobile',async({page})=>{
-  await page.setViewportSize({width:390,height:900});
+  await page.setViewportSize({width:375,height:900});
   const asset=pack.assets.find(a=>a.role==='SOLUTION'&&pack.questions.some(q=>q.id===a.question_uid&&q.variant_index===0))!;
   const q=pack.questions.find(q=>q.id===asset.question_uid)!,l=pack.lessons.find(l=>l.key===q.lesson)!;
   await page.goto(base+'/courses/'+pack.course.slug+'/topics/'+l.id+'?item='+q.id+'#practice');
-  await expect(page.locator('.square-question ol.parts > li')).toHaveCount(q.parts.length);
-  await expect(page.locator('.square-question .square-marks')).toHaveCount(q.parts.length);
-  await expect(page.getByRole('button',{name:'Worked solution',exact:true})).toBeDisabled();
+  const practice=page.locator('#practice');
+  await expect(practice.locator('.square-question ol.parts > li')).toHaveCount(q.parts.length);
+  await expect(practice.locator('.square-question .square-marks')).toHaveCount(q.parts.length);
+  await expect(practice.getByRole('button',{name:'Worked solution',exact:true})).toBeDisabled();
   expect([403,404]).toContain((await page.request.get(base+'/api/files/'+asset.file_id)).status());
-  await page.getByRole('button',{name:'I’ve finished on paper',exact:true}).click();
-  await page.getByRole('button',{name:'Worked solution',exact:true}).click();
-  const image=page.locator('.question-support img').first();await expect(image).toBeVisible();
+  await practice.getByRole('button',{name:'I’ve finished on paper',exact:true}).click();
+  await practice.getByRole('button',{name:'Worked solution',exact:true}).click();
+  const image=practice.locator('.question-support img').first();await expect(image).toBeVisible();
   await expect.poll(()=>image.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBe(true);
   expect(await image.getAttribute('src')).toContain('support=');
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
-  await page.screenshot({path:out+'/written-solution-390.png',fullPage:true});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
+  await page.screenshot({path:out+'/written-solution-375.png',fullPage:true});
   for(let v=1;v<=3;v++){
-    await page.getByRole('button',{name:'Try a fresh version of this question →',exact:true}).click();
+    await practice.getByRole('button',{name:'Try a fresh version of this question →',exact:true}).click();
     expect(new URL(page.url()).searchParams.get('item')).toBe(pack.questions.find(r=>r.family_uid===q.family_uid&&r.variant_index===v)!.id);
   }
   const statement=pack.assets.find(a=>a.role==='STATEMENT')!,question=pack.questions.find(q=>q.id===statement.question_uid)!,lesson=pack.lessons.find(l=>l.key===question.lesson)!;
   await page.goto(base+'/courses/'+pack.course.slug+'/topics/'+lesson.id+'?item='+question.id+'#practice');
-  const figure=page.locator('.square-question img').first();await expect(figure).toBeVisible();
+  const figure=practice.locator('.square-question img').first();await expect(figure).toBeVisible();
   await expect.poll(()=>figure.evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBe(true);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
 });
 
 test('teacher sees solutions, mixed MCQ options and the preserved question bank',async({browser})=>{
-  const fixture=JSON.parse(await fs.readFile('.local/c1-20261106/fixture.json','utf8'));
+  const accountsFile=process.env.ARENA_UX_ACCOUNTS_FILE;
+  expect(new URL(base).hostname).toBe('127.0.0.1');
+  const account=accountsFile
+    ? JSON.parse(await fs.readFile(accountsFile,'utf8')).teacher
+    : {username:'qa_c1_teacher',password:JSON.parse(await fs.readFile('.local/c1-20261106/fixture.json','utf8')).password};
   const api=await request.newContext({baseURL:base,extraHTTPHeaders:{Origin:base}});
-  expect((await api.post('/api/auth/login',{data:{username:'qa_c1_teacher',password:fixture.password}})).status()).toBe(200);
+  expect((await api.post('/api/auth/login',{data:account})).status()).toBe(200);
   const ctx=await browser.newContext({baseURL:base,storageState:await api.storageState()}),page=await ctx.newPage();
   await page.goto('/courses/'+pack.course.slug+'/topics/orig_coordinate_geometry_distance_midpoint');
-  await expect(page.getByRole('region',{name:'Read-only teacher question preview'})).toBeVisible();
-  await page.getByRole('tab',{name:'Worked solution',exact:true}).click();
-  await expect(page.getByRole('tabpanel',{name:'Worked solution',exact:true}).locator('.katex')).not.toHaveCount(0);
-  await page.getByRole('tab',{name:'Marking guidance',exact:true}).click();
-  await expect(page.getByRole('region',{name:'Marking guidance table'})).toBeVisible();
+  const preview=page.locator('#practice').getByRole('region',{name:'Read-only teacher question preview'});
+  await expect(preview).toBeVisible();
+  await preview.getByRole('tab',{name:'Worked solution',exact:true}).click();
+  await expect(preview.getByRole('tabpanel',{name:'Worked solution',exact:true}).locator('.katex')).not.toHaveCount(0);
+  await preview.getByRole('tab',{name:'Marking guidance',exact:true}).click();
+  await expect(preview.getByRole('region',{name:'Marking guidance table'})).toBeVisible();
   await page.goto('/courses/'+pack.course.slug+'/topics/orig_coordinate_geometry_parallel_perpendicular?item=M4U-9709-P1-CG-CHECK-DIRECTIONS-4-0#practice');
-  await expect(page.locator('.teacher-task-preview .full-question-options > li')).toHaveCount(3);
+  await expect(page.locator('#practice .teacher-task-preview .full-question-options > li')).toHaveCount(3);
   await page.getByRole('link',{name:'Question bank and saved work',exact:true}).click();
   await expect(page).toHaveURL(/view=legacy/);await expect(page.locator('.square-lesson')).toHaveCount(0);
   await ctx.close();await api.dispose();
