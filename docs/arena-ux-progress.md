@@ -213,3 +213,7 @@ Applied the [Circular Measure edition](arena-stage12a-circular-measure.md) on th
 ## Stage 12A · Trigonometry · 10 December 2026
 
 Applied the [Trigonometry edition](arena-stage12a-trigonometry.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 53 questions and enables CourseReader and QuestionViewer for the five existing lessons. The unit-circle explorer links signed projections to sine and cosine waves and shows exact values in radians or degrees. All 240 earlier tasks, lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 293 questions were already applied.
+
+## Stage 12A · Series · 10 December 2026
+
+Applied the [Series edition](arena-stage12a-series.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 35 questions and enables CourseReader and QuestionViewer for the five existing lessons. The convergence explorer compares successively filled areas with signed partial sums. All 240 earlier tasks and the existing lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 275 questions were already applied.

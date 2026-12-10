@@ -70,7 +70,7 @@ test("the model and viewer are available in the new chapter edition and keep leg
   assert(usesExamQuestionViewer(topic));
   assert(topic.compatibleVersions?.includes(previous.version));
   assert(usesSharedCourseReader("maths4u-9709-p1", current.key));
-  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-series"));
+  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-binomial-expansion"));
   const blocks = (version: string) => studyLayout(topic.lessonId, version)!.study.sections.flatMap(s => s.blocks);
   assert(!blocks(previous.version).some(block => block.kind === "lineCircle"));
   assert(blocks(current.version).some(block => block.kind === "lineCircle" && isExplorerBlock(block)));
