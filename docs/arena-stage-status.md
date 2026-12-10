@@ -16,6 +16,7 @@
 | 12A · Differentiation | COMPLETE | [Differentiation edition](arena-stage12a-differentiation.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 64 added questions and the secant-to-tangent explorer. |
 | 12A · Integration | COMPLETE | [Integration edition](arena-stage12a-integration.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 49 added questions and the signed area explorer. |
 | 12B · Velocity and Acceleration | COMPLETE | [Velocity and Acceleration edition](arena-stage12b-velocity-acceleration.md) applied locally as Kinematics 1.1.0. Four lessons received 66 questions, all 55 legacy tasks were retained, and the uniform acceleration explorer was added. |
+| 12B · Forces | COMPLETE LOCALLY | [Chapters 2–3](arena-stage12b-forces.md) applied locally as Forces and Equilibrium and Newton’s Laws 1.1.0. Six lessons received 18 modules, 11 explorers and 98 questions. All 110 legacy tasks were retained. |
 | 12B · remaining Mechanics and 12C | NOT STARTED | Remaining Mechanics batches and Statistics 1 await separate approval. The [Stage 11 plan](arena-content-inventory.md#12b--mechanics--paper-4) records the order. |
 | 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 
@@ -25,6 +26,7 @@
 |---|---|
 | Home | [Arena](http://127.0.0.1:3196/) |
 | Further Mechanics | [Moments lesson](http://127.0.0.1:3196/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments) |
+| Mechanics 9709 | [Forces and Equilibrium](http://127.0.0.1:3196/courses/maths4u-9709-m1/chapters/forces-and-equilibrium) · [Newton’s Laws](http://127.0.0.1:3196/courses/maths4u-9709-m1/chapters/newtons-laws) |
 | Exam-style | [Moments written question](http://127.0.0.1:3196/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments?exam=eqb9231-written-001#challenge) |
 | Further Pure 1 | [Polar Coordinates lesson](http://127.0.0.1:3196/courses/maths4u-9231-fp1/topics/fp1_polar_coordinates) |
 | Further Pure 2 | [Hyperbolic Functions lesson](http://127.0.0.1:3196/courses/maths4u-9231-fp2/topics/fp2_hyperbolic_exponential) |

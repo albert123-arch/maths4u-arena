@@ -23,6 +23,7 @@ import mechanicsForcesStudy from "../../content/original/9709-m1/forces-and-equi
 import mechanicsKinematicsStudy from "../../content/original/9709-m1/kinematics-study.json";
 import mechanicsMomentumStudy from "../../content/original/9709-m1/momentum-study.json";
 import mechanicsNewtonStudy from "../../content/original/9709-m1/newtons-laws-study.json";
+import forcesStage12BStudy from "../../content/original/9709-m1/forces-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
@@ -267,6 +268,19 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  const forces = version === "1.1.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
+  if (forces) {
+    const lesson = lessons[id];
+    const additions = forces.sections as AuthoredLesson["sections"];
+    const offset = lesson.examples.length;
+    return {
+      ...lesson,
+      updatedOn: "2026-12-10",
+      examples: [...lesson.examples, ...forces.examples],
+      sections: [...lesson.sections, ...additions.map(section => ({ ...section, blocks: section.blocks.map(block =>
+        block.kind === "example" ? { ...block, index: block.index + offset } : block) }))],
+    };
+  }
   if (id === "orig_quadratics_completing_square" && version === "1.1.0") {
     const lesson = lessons[id];
     return {
@@ -476,6 +490,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
   if(block.kind==="paperTest")return {...block,questions:block.questions.map(q=>({...q,question:renderContent(q.question),solution:renderContent(q.solution),hint:q.hint?renderContent(q.hint):undefined,marking:q.marking?renderContent(q.marking):undefined}))};
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
+  if (block.kind === "figure") return { ...block, figure: { ...block.figure, caption: renderContent(block.figure.caption) } };
   if (!("html" in block)) return block;
   return {
     ...block,
@@ -562,7 +577,7 @@ function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, p
     const monicHint = monicEquationFeedback(field, answer);
     if (monicHint) return { status: "retry", feedback: renderContent("<p>" + monicHint + "</p>") };
     if (field.constant && /^[+-]?(?:\d*\.\d+|\d+)$/u.test(answer.trim()))precisionHint="<p>Give the exact expression, using pi, e^(...) or ln(...) as needed; keep brackets around a whole denominator.</p>";
-    if (!field.inverseAngle && isRoundedNumberAnswer(field, answer, mechanics || !!classroom)) {
+    if (!field.mechanics && !field.inverseAngle && isRoundedNumberAnswer(field, answer, mechanics || !!classroom)) {
       precisionHint = "<p>" + (format.mixedNumber || significantFigures || decimalPlaces !== undefined ? answerFormat(format).en : classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback) + "</p>";
     }
   } catch (error) {

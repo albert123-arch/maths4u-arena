@@ -45,6 +45,7 @@ export function reviseLearningChapter(source: unknown, edition: {
   preserveRetiredProgress?: boolean;
   preserveAllQuestions?: boolean;
   practicePool?: boolean;
+  assets?: unknown[];
 }) {
   const previous = contentPackageSchema.parse(source);
   const retired = new Set(edition.retiredQuestions);
@@ -58,6 +59,7 @@ export function reviseLearningChapter(source: unknown, edition: {
   const current = contentPackageSchema.parse({
     ...previous, ...(edition.practicePool && {practice_pool:true}), version: edition.version, lessons: edition.lessons,
     questions: [...previous.questions.filter(q => !retired.has(q.id)), ...edition.questions],
+    ...(edition.assets?.length && { assets: [...(previous.assets ?? []), ...edition.assets] }),
   });
   for (const lesson of previous.lessons) {
     const next = current.lessons.find(l => l.id === lesson.id);

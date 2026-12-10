@@ -1,0 +1,103 @@
+/** Dry-run or apply the two pinned Forces editions on the curriculum QA fixture. */
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { parse } from "dotenv";
+import mysql, { type RowDataPacket } from "mysql2/promise";
+
+const cfg = parse(readFileSync(".local/arena-curriculum-release-20261204/qa.env"));
+const destination = new URL(cfg.MATHS4U_DATABASE_URL);
+assert(cfg.MATHS4U_ENV === "test" && destination.protocol === "mysql:" && destination.host === "127.0.0.1:33317"
+  && /^\/maths4u_test_arena_curriculum_[a-f0-9]{10}$/.test(destination.pathname)
+  && destination.pathname === "/" + cfg.MATHS4U_DATABASE_NAME && !destination.search && !destination.hash);
+Object.assign(process.env, cfg, { MATHS4U_BUILD: "0" });
+
+const { db } = await import("../../src/lib/prisma");
+const { userSelect } = await import("../../src/lib/security");
+const { applyContentPackage, planContentPackage } = await import("../../src/lib/content-packages");
+const qa = JSON.parse(readFileSync(".local/stage2-accounts.json", "utf8"));
+assert(qa.admin.username.startsWith("stage2.qa.admin."));
+const sql = await mysql.createConnection({ host: destination.hostname, port: Number(destination.port),
+  database: cfg.MATHS4U_DATABASE_NAME, user: decodeURIComponent(destination.username),
+  password: decodeURIComponent(destination.password), connectTimeout: 5_000 });
+
+const editions = [
+  { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", add: 56 },
+  { key: "9709-m1-newtons-laws", baseline: "1.0.1", add: 42 },
+] as const;
+const version = "1.1.0";
+const planFile = ".local/stage12b-forces-plans.json";
+const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+async function digest(query: string, args: unknown[] = []) {
+  const [rows] = await sql.query<RowDataPacket[]>(query, args);
+  return { count: rows.length, sha256: hash(rows.map(hash).sort()) };
+}
+
+async function snapshot(taskIds: string[]) {
+  const fullTables = ["Lesson", "LessonVersion", "LessonText", "LearningProgress", "IndependentCheck", "StudyCheckEvidence",
+    "Attempt", "Answer", "AnswerFile", "Review", "PracticeStudy", "TaskBookmark", "Work", "WorkVersion", "WorkItem",
+    "ArchiveChapterLink", "ArchiveLessonLink", "ArchiveTaskPlacement"];
+  const results: Record<string, Awaited<ReturnType<typeof digest>>> = Object.fromEntries(
+    await Promise.all(fullTables.map(async table => [table, await digest("SELECT * FROM `" + table + "`")])));
+  for (const [name, query] of [
+    ["Task", "SELECT * FROM Task WHERE id IN (?)"],
+    ["TaskVersion", "SELECT * FROM TaskVersion WHERE taskId IN (?)"],
+    ["TaskText", "SELECT t.* FROM TaskText t JOIN TaskVersion v ON v.id=t.versionId WHERE v.taskId IN (?)"],
+    ["TaskPart", "SELECT t.* FROM TaskPart t JOIN TaskVersion v ON v.id=t.versionId WHERE v.taskId IN (?)"],
+    ["PartText", "SELECT t.* FROM PartText t JOIN TaskPart p ON p.id=t.partId JOIN TaskVersion v ON v.id=p.versionId WHERE v.taskId IN (?)"],
+    ["AcceptedAnswer", "SELECT t.* FROM AcceptedAnswer t JOIN TaskPart p ON p.id=t.partId JOIN TaskVersion v ON v.id=p.versionId WHERE v.taskId IN (?)"],
+    ["TaskOption", "SELECT t.* FROM TaskOption t JOIN TaskPart p ON p.id=t.partId JOIN TaskVersion v ON v.id=p.versionId WHERE v.taskId IN (?)"],
+    ["TaskAsset", "SELECT t.* FROM TaskAsset t JOIN TaskVersion v ON v.id=t.versionId WHERE v.taskId IN (?)"],
+    ["LessonTask", "SELECT * FROM LessonTask WHERE taskId IN (?)"],
+    ["ImportRecord", "SELECT * FROM ImportRecord WHERE taskId IN (?)"],
+  ]) results[name] = await digest(query, [taskIds]);
+  results.ArchivedTasks = await digest("SELECT * FROM Task WHERE examArchivedAt IS NOT NULL");
+  results.OtherPackages = await digest("SELECT * FROM ContentPackage WHERE `key` NOT IN (?)", [editions.map(e => e.key)]);
+  results.PreviousReleases = await digest("SELECT * FROM ContentRelease WHERE `key` IN (?)",
+    [editions.map(e => `pkg:${e.key}:${e.baseline}`)]);
+  return results;
+}
+
+try {
+  const [[target]] = await sql.query<RowDataPacket[]>("SELECT DATABASE() AS db, @@bind_address AS bindAddress, @@port AS port");
+  assert(target.db === cfg.MATHS4U_DATABASE_NAME && target.bindAddress === "127.0.0.1" && Number(target.port) === 33317);
+  const admin = await db().user.findUniqueOrThrow({ where: { username: qa.admin.username }, select: userSelect });
+  const plans = await Promise.all(editions.map(async ({ key, baseline, add }) => {
+    const plan = await planContentPackage(admin, key, version);
+    assert.deepEqual([plan.installed?.version, plan.state, plan.create, plan.update, plan.skip, plan.retire,
+      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, 0, 55, 0, 0, 0], key);
+    return plan;
+  }));
+  if (!process.argv.includes("--apply")) {
+    writeFileSync(planFile, JSON.stringify(plans, null, 2));
+    console.log(JSON.stringify(plans, (key, value) => key === "token" ? undefined : value));
+  } else {
+    assert.deepEqual(plans, JSON.parse(readFileSync(planFile, "utf8")));
+    const [old] = await sql.query<RowDataPacket[]>("SELECT taskId FROM ImportRecord WHERE sourceProject IN (?)",
+      [editions.map(e => "arena-package-" + e.key)]);
+    const ids = old.map(row => String(row.taskId));
+    assert.equal(ids.length, 110);
+    const before = await snapshot(ids);
+    assert.equal(before.PreviousReleases.count, 2);
+    writeFileSync(".local/stage12b-forces-db-before.json", JSON.stringify(before, null, 2));
+    for (const { key, token } of plans) {
+      const result = await applyContentPackage(admin, key, { token }, version);
+      assert.equal(result.state, "APPLIED", key);
+      const installed = await db().contentPackage.findUniqueOrThrow({ where: { key } });
+      assert.deepEqual([installed.state, installed.version], ["PUBLISHED", version], key);
+    }
+    const after = await snapshot(ids);
+    writeFileSync(".local/stage12b-forces-db-after.json", JSON.stringify(after, null, 2));
+    assert.deepEqual(after, before);
+    for (const { key, add } of editions) {
+      const repeat = await planContentPackage(admin, key, version);
+      assert.deepEqual([repeat.state, repeat.create, repeat.update, repeat.skip, repeat.retire], ["ALREADY_APPLIED", 0, 0, 55 + add, 0]);
+    }
+    console.log(JSON.stringify({ published: editions.map(e => e.key), added: 98, retained: ids.length,
+      checks: Object.keys(before).length, checkedRows: Object.values(before).reduce((sum, entry) => sum + entry.count, 0) }));
+  }
+} finally {
+  await sql.end();
+  await db().$disconnect();
+}

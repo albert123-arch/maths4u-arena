@@ -1,0 +1,1718 @@
+{
+  "orig_9709_m1_forces_force_models": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch02-module-01",
+        "title": "Types of forces and particle models",
+        "label": "Types of forces and particle models",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Identify external forces; distinguish mass and weight; interpret smooth, light and particle assumptions.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Force is a vector measured in newtons. Weight is \\(W=mg\\), vertically downwards. Mass is measured in kg. A particle model ignores dimensions and rotation, not mass.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/particle.svg",
+              "alt": "Particle on a horizontal surface",
+              "caption": "<p>Types of forces and particle models</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/hanging.svg",
+              "alt": "Suspended particle",
+              "caption": "<p>Types of forces and particle models</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A surface supplies a normal contact force perpendicular to itself; a rough surface can also supply friction. A taut string pulls along its line towards the support; a rod can pull (tension) or push (thrust). A driving force is provided by an engine or an external agent. Resistance opposes motion when that model is specified.</p><p>Smooth means no friction, not no normal reaction. Light means negligible mass; inextensible means constant length. Neglecting resistance removes it from the equations. Use kg, N, m and s; take \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) for Paper 4.</p><p>Newton's third-law pair consists of the force of A on B and the force of B on A. They have equal magnitude and opposite directions but act on different bodies. They are not both drawn on one particle's diagram.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-01-explorer",
+            "lab": "fbd"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-001",
+            "prompt": "<p>A sealed sample of mass \\(\\frac{13}{2}\\) kg is resting on a smooth horizontal laboratory bench. Take g=10.</p><p>Find the weight.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "65",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "65",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Multiply mass by gravitational acceleration.</p>",
+            "solution": "<p>\\(W=mg=\\frac{13}{2}\\times10\\). Therefore \\(65\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A book rests on a smooth table. Does smooth mean that the table exerts no force?",
+            "html": "<p>No. It exerts a normal reaction, but no friction.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating weight in N as mass in kg, or assuming smooth means unsupported.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Name each interaction; state what is neglected.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Identify external interactions, directions and modelling assumptions.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch02-module-02",
+        "title": "Free-body diagrams",
+        "label": "Free-body diagrams",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Isolate one particle; select relevant forces; distinguish forces from components and acceleration.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A free-body diagram contains external forces on one chosen body. The resultant is their vector sum, not an extra force. Show acceleration separately.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/horizontal_fbd.svg",
+              "alt": "Free-body diagram: moving cart",
+              "caption": "<p>Free-body diagrams</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/hanging.svg",
+              "alt": "Suspended particle",
+              "caption": "<p>Free-body diagrams</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Circle the object being analysed. Identify weight, contact, tension, applied forces and specified resistance. Draw each arrow in its physical direction and label magnitudes or unknowns. Select positive axes.</p><p>On a horizontal track the normal reaction is vertical. On an inclined plane it is perpendicular to the surface, but weight is still vertical. Components may be dashed construction lines; never count them again as separate forces.</p><p>Redraw the diagram when an engine is switched off, a cable breaks, a particle reverses or contact is lost. Third-law partner forces act on other bodies; internal forces cancel only when treating the interacting objects as one system.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-02-explorer",
+            "lab": "fbd"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-003",
+            "prompt": "<p>A 10 kg cart moves right on horizontal ground. The motor supplies 42 N forwards and a constant resistance of 22 N acts backwards.</p><p>Find the signed horizontal acceleration (right positive).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Resolve horizontally.</p>",
+            "solution": "<p>\\(ma=42-22\\), so \\(a=(42-22)/10\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Should the resultant be drawn as a fifth external force on a four-force diagram?",
+            "html": "<p>No. A separate resultant diagram replaces the four forces; adding it double-counts them.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Drawing acceleration, resultant or the partner reaction as an extra force.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A labelled force diagram may earn an independent mark; show all force directions clearly.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Isolate, identify, draw, label, choose axes, then write equations.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Types of forces and particle models",
+        "question": "<p>A sealed sample of mass \\(9\\) kg is resting on a smooth horizontal laboratory bench. Take g=10.</p><ol class=\"parts\" type=\"a\"><li><p>Find the weight.</p></li><li><p>Find the normal contact force.</p></li><li><p>State one consequence of modelling the sample as a particle.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(W=mg=9\\times10\\). Therefore \\(90\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) Vertical equilibrium gives \\(R-90=0\\). Therefore \\(90\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) The mass remains in the model; size, shape and rotation are ignored.</p>"
+        ]
+      },
+      {
+        "title": "Free-body diagrams",
+        "question": "<p>A 15 kg cart moves right on horizontal ground. The motor supplies 57 N forwards and a constant resistance of 27 N acts backwards.</p><ol class=\"parts\" type=\"a\"><li><p>Draw a labelled force diagram for the particle.</p></li><li><p>Find the signed horizontal acceleration (right positive).</p></li><li><p>Find the normal contact force.</p></li></ol>",
+        "solution": [
+          "<p>(a) Isolate the specified particle. Draw only external forces: weight vertically down; normal contact force vertically up; driving force 57 N right; resistance 27 N left. Do not add a resultant as another force.</p><p><img src=\"/assets/study/9709/stage12b-forces/arena9709m1-ch02-worked-005.svg\" alt=\"Solution diagram\" width=\"640\" height=\"315\"></p>",
+          "<p>(b) \\(ma=57-27\\), so \\(a=(57-27)/15\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(c) \\(R-150=0\\) since vertical acceleration is zero. Therefore \\(150\\) \\(\\mathrm{N}\\).</p>"
+        ]
+      }
+    ]
+  },
+  "orig_9709_m1_dyn_resultant": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch02-module-03",
+        "title": "Newton’s first and second laws",
+        "label": "Newton’s first and second laws",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Recognise equilibrium and constant velocity; calculate signed acceleration, unknown force or mass.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a constant-mass particle, \\(\\sum F=ma\\) along a chosen axis. If the resultant is zero, acceleration is zero and velocity is constant.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/balanced.svg",
+              "alt": "Balanced forces",
+              "caption": "<p>Newton’s first and second laws</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/horizontal_fbd.svg",
+              "alt": "Free-body diagram: moving cart",
+              "caption": "<p>Newton’s first and second laws</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Define the positive direction before resolving. Along that direction, forces pointing the same way are positive; opposing forces are negative. Thus \\(P-D=ma\\) when a drive P acts forwards and resistance D acts backwards. Acceleration has the sign of the resultant, not necessarily velocity.</p><p>A stationary object can have nonzero forces which balance. A moving object in equilibrium can have nonzero velocity. For the same resultant, acceleration magnitude is inversely proportional to mass.</p><p>In an inverse problem, \\(m=F_{\\rm net}/a\\) when a is nonzero; check that m is positive. If both resultant and acceleration are zero, mass cannot be found from that equation alone.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-03-explorer",
+            "lab": "newton"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-005",
+            "prompt": "<p>A maintenance vehicle of mass 17 kg travels steadily at 4 m/s. Its driving force is 39 N; one resisting force is 22 N, and a second is Q N.</p><p>Find Q.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "17",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "17",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Constant velocity means zero resultant.</p>",
+            "solution": "<p>\\(39-22-Q=0\\). Therefore \\(17\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A car travels at constant speed. Must its engine be off?",
+            "html": "<p>No. Driving force can balance resistance.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using an individual force rather than the resultant, or assuming acceleration follows velocity.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the full signed equation before substituting.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Zero resultant means constant velocity; net force divided by mass gives acceleration.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch02-module-04",
+        "title": "Driving forces, resistance and braking",
+        "label": "Driving forces, resistance and braking",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Model accelerating and braking motion; recover unknown resistance; distinguish driving force from resultant.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Take forwards as positive while the particle moves forwards. With driving force P, resistance D and braking force B, \\(ma=P-D-B\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/braking.svg",
+              "alt": "Braking with the drive removed",
+              "caption": "<p>Driving forces, resistance and braking</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/horizontal_fbd.svg",
+              "alt": "Free-body diagram: moving cart",
+              "caption": "<p>Driving forces, resistance and braking</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Braking and air resistance can both act backwards, so their magnitudes add when the engine is off. A car can slow even while its engine supplies a forward force. Deceleration is a positive magnitude when speed is decreasing; signed acceleration is negative for forward motion slowing down.</p><p>For stopping from speed u with constant total opposing force D, \\(a=-D/m\\). From \\(v=u+at\\) obtain \\(t=mu/D\\); from \\(v^2=u^2+2as\\) obtain \\(s=mu^2/(2D)\\). These hold until rest.</p><p>A negative value for an assumed applied force may indicate the opposite direction, but a resistance magnitude cannot be negative. At rest, do not continue an opposing resistance law to create backwards motion.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-04-explorer",
+            "lab": "newton"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-008",
+            "prompt": "<p>A vehicle of mass 700 kg moves at 14 m/s on level ground. Its engine is switched off. Brakes exert 2100 N and air resistance is 700 N, both opposing motion.</p><p>Find the deceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Combine both resisting forces.</p>",
+            "solution": "<p>\\(-(2100+700)=700a\\). The magnitude of \\(a\\) is 4. Therefore \\(4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A drive of 30 N acts forwards and resistance is 50 N. Is a forward-moving particle speeding up?",
+            "html": "<p>No. Its resultant is −20 N in the forward-positive direction.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Subtracting two backwards forces or continuing a braking equation beyond rest.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Find acceleration from kinematics first if the forces are unknown.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Model the net force and restrict equations to the interval in which directions hold.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch02-module-05",
+        "title": "Combining Newton’s laws with SUVAT",
+        "label": "Combining Newton’s laws with SUVAT",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose force-first or motion-first routes; solve inverse problems and thresholds.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>On a constant-force interval \\(\\sum F=ma\\) supplies acceleration for \\(v=u+at\\), \\(s=(u+v)t/2\\), \\(s=ut+at^2/2\\), \\(v^2=u^2+2as\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/force_time.svg",
+              "alt": "Drive then coast",
+              "caption": "<p>Combining Newton’s laws with SUVAT</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/braking.svg",
+              "alt": "Braking with the drive removed",
+              "caption": "<p>Combining Newton’s laws with SUVAT</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>If the forces and mass are known, find a before choosing a kinematic equation. If the motion is measured and the force is unknown, find a with SUVAT first. Use signed displacement rather than distance if there is reversal.</p><p>For consecutive equal intervals h, \\(s_1=uh+ah^2/2\\) and \\(s_2=(u+ah)h+ah^2/2\\). Subtract: \\(s_2-s_1=ah^2\\). This can recover acceleration and then mass.</p><p>For a minimum constant acceleration to reach a specified speed over a fixed distance in the same direction, use equality at the threshold. Check all roots against the physical stage. The fifth equation \\(s=vt-at^2/2\\) follows from the four supplied MF19 equations and is not listed separately.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-05-explorer",
+            "lab": "stages"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-011",
+            "prompt": "<p>A particle moves on a straight horizontal track with constant resultant force 36 N. It travels \\(12\\) m in the first 2 s and a further \\(20\\) m in the next 2 s, without reversing.</p><p>Find its acceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Subtract the equations for successive equal intervals.</p>",
+            "solution": "<p>\\(s_2-s_1=ah^2\\), so \\(a=(20-12)/4\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Stopping distance is known, stopping time is not. Which equation is efficient?",
+            "html": "<p>\\(v^2=u^2+2as\\) omits time.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using one SUVAT equation across a change in resultant.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write a phase table with u, v, a, s and t; keep full precision.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Connect force and motion via signed acceleration, one constant-force interval at a time.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch02-module-08",
+        "title": "Multi-stage force problems",
+        "label": "Multi-stage force problems",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Update force diagrams at events; connect stages; find unknown switch points.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>With no impulse, position and velocity are continuous when finite forces change. Acceleration may change abruptly.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/force_time.svg",
+              "alt": "Drive then coast",
+              "caption": "<p>Multi-stage force problems</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/release.svg",
+              "alt": "Free fall after the string is cut",
+              "caption": "<p>Multi-stage force problems</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use global time t and local time \\(\\tau=t-T\\) after an event at T. A stage begins with the preceding final position and velocity. For motor-off motion, find driven acceleration and switch-off speed, then coasting deceleration until rest.</p><p>If a force changes at an unknown position, write \\(v_j^2=u^2+2a_1s_1\\) and \\(v^2=v_j^2+2a_2(s-s_1)\\). Eliminate shared speed and check \\(0\\le s_1\\le s\\).</p><p>A broken cable removes tension but does not instantly reset velocity. A released rising object continues upwards until gravity brings it to rest; use a new diagram and correct height origin.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-08-explorer",
+            "lab": "stages"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-021",
+            "prompt": "<p>A 6 kg model train starts from rest on a horizontal track. Its motor exerts 30 N for 3 s, then is switched off. A constant resistance of 6 N acts while it moves.</p><p>Find the speed when the motor is switched off.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "12",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "12",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>First find the net force.</p>",
+            "solution": "<p>\\(a=(30-6)/6=4\\). Then \\(v=4(3)\\). Therefore \\(12\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A lifting cable breaks while a parcel moves upwards. Does it instantly move downwards?",
+            "html": "<p>No; its upward velocity is initially unchanged.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Resetting velocity to zero at every force change.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Label each phase with its acceleration and domain.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Keep position and velocity at finite force changes; update acceleration.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Newton’s first and second laws",
+        "question": "<p>A maintenance vehicle of mass 22 kg travels steadily at 9 m/s. Its driving force is 49 N; one resisting force is 27 N, and a second is Q N.</p><ol class=\"parts\" type=\"a\"><li><p>Find Q.</p></li><li><p>Find the acceleration when the driving force is increased by 3 N.</p></li><li><p>Explain why a moving vehicle can have zero resultant force.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(49-27-Q=0\\). Therefore \\(22\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) The previously balanced forces cancel. \\(ma=3\\), hence \\(a=3/22\\). Therefore \\(\\frac{3}{22}\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(c) Newton’s first law concerns change of velocity, not whether the object is moving.</p>"
+        ]
+      },
+      {
+        "title": "Driving forces, resistance and braking",
+        "question": "<p>A vehicle of mass 1100 kg moves at 22 m/s on level ground. Its engine is switched off. Brakes exert 3300 N and air resistance is 1100 N, both opposing motion.</p><ol class=\"parts\" type=\"a\"><li><p>Find the deceleration.</p></li><li><p>Find the stopping time.</p></li><li><p>Find the braking distance.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(-(3300+1100)=1100a\\). The magnitude of \\(a\\) is 4. Therefore \\(4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) \\(0=22-4t\\). Therefore \\(\\frac{11}{2}\\) \\(\\mathrm{s}\\).</p>",
+          "<p>(c) \\(0=22^2-8s\\). Therefore \\(\\frac{121}{2}\\) \\(\\mathrm{m}\\).</p>"
+        ]
+      },
+      {
+        "title": "Combining Newton’s laws with SUVAT",
+        "question": "<p>A particle moves on a straight horizontal track with constant resultant force 72 N. It travels \\(17\\) m in the first 2 s and a further \\(23\\) m in the next 2 s, without reversing.</p><ol class=\"parts\" type=\"a\"><li><p>Find its acceleration.</p></li><li><p>Find its initial speed.</p></li><li><p>Find its mass.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(s_2-s_1=ah^2\\), so \\(a=(23-17)/4\\). Therefore \\(\\frac{3}{2}\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) \\(17=2u+2(\\frac{3}{2})\\). Therefore \\(7\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(c) \\(72=ma\\), so \\(m=72/(\\frac{3}{2})\\). Therefore \\(48\\) \\(\\mathrm{kg}\\).</p>"
+        ]
+      },
+      {
+        "title": "Multi-stage force problems",
+        "question": "<p>A 9 kg model train starts from rest on a horizontal track. Its motor exerts 45 N for 3 s, then is switched off. A constant resistance of 9 N acts while it moves.</p><ol class=\"parts\" type=\"a\"><li><p>Find the speed when the motor is switched off.</p></li><li><p>Find the time from switch-off to rest.</p></li><li><p>Find the total distance travelled.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(a=(45-9)/9=4\\). Then \\(v=4(3)\\). Therefore \\(12\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) After switch-off \\(a=-9/9=-1\\). \\(0=12-t\\). Therefore \\(12\\) \\(\\mathrm{s}\\).</p>",
+          "<p>(c) \\(s_1=\\frac12(4)(3^2)=18\\); \\(0=12^2-2s_2\\), so \\(s_2=72\\). Add the stages. Therefore \\(90\\) \\(\\mathrm{m}\\).</p>"
+        ]
+      }
+    ]
+  },
+  "orig_9709_m1_dyn_vertical": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch02-module-06",
+        "title": "Weight, gravity and vertical forces",
+        "label": "Weight, gravity and vertical forces",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Model vertical motion with resistance; handle direction changes and delayed launches.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Weight is always \\(mg\\) downwards. For constant resistance D opposing motion, with up positive, \\(a_{\\rm up}=-g-D/m\\) and \\(a_{\\rm down}=-g+D/m\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/drag.svg",
+              "alt": "Vertical resistance",
+              "caption": "<p>Weight, gravity and vertical forces</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/release.svg",
+              "alt": "Free fall after the string is cut",
+              "caption": "<p>Weight, gravity and vertical forces</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>On ascent both weight and resistance act downwards. On descent resistance acts upwards. When \\(D&lt;mg\\), descent acceleration has magnitude \\(g-D/m\\). The zero-velocity instant separates the phases; do not assign resistance a direction at rest without a model.</p><p>Find time to the top and rise with ascent equations. Start descent from rest at that height. If final level differs from launch level, use the actual downward displacement. Distinguish two passages of one height by velocity sign.</p><p>For entry into liquid, keep velocity continuous unless an instantaneous change is specified; calculate new acceleration from the new forces. For delayed launches, use a shared clock and height origin, equate heights and check the valid domains of both trajectories.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-06-explorer",
+            "lab": "drag"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-014",
+            "prompt": "<p>A ball of mass 5 kg is projected vertically upwards from ground level at 14 m/s. Air resistance has constant magnitude 10 N whenever the ball is moving. Take g=10.</p><p>Find the time to the highest point.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (s)",
+                "expected": "7/6",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "7/6",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              }
+            ],
+            "hint": "<p>Weight and resistance both act down on ascent.</p>",
+            "solution": "<p>On ascent, \\(-50-10=5a\\) gives \\(a=-12\\). Then \\(0=14-12t\\). Therefore \\(\\frac{7}{6}\\) \\(\\mathrm{s}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · At the highest point of a freely thrown ball, is acceleration zero?",
+            "html": "<p>No. Velocity is zero, but acceleration is g downwards.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keeping resistance direction unchanged after reversal or treating free-fall acceleration as mass-dependent.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Draw ascent and descent diagrams; retain unrounded intermediate values.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Weight never changes direction; resistance opposes velocity.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch02-module-07",
+        "title": "Normal reaction and lift motion",
+        "label": "Normal reaction and lift motion",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Compute apparent weight; find pull-off thresholds and maximum supported loads.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Up is positive. With only weight and floor reaction, \\(R-mg=ma\\), so \\(R=m(g+a)\\). Non-adhesive contact requires \\(R\\geq0\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/lift.svg",
+              "alt": "Passenger in an accelerating lift",
+              "caption": "<p>Normal reaction and lift motion</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/lift_down.svg",
+              "alt": "Lift with downward acceleration",
+              "caption": "<p>Normal reaction and lift motion</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/zero_reaction.svg",
+              "alt": "Zero normal reaction",
+              "caption": "<p>Normal reaction and lift motion</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>An ideal scale measures normal contact force. If calibrated using g in kg, its reading is \\(R/g\\), not a change of true mass. Upward acceleration increases R regardless of the direction of travel; a downward-moving lift slowing down accelerates upwards.</p><p>If a stationary crate is pulled upwards with force P, \\(R=mg-P\\) while in contact. At \\(P=mg\\), R is zero. A larger pull requires separation and a different model, not a negative normal reaction.</p><p>For n identical packages of mass m on a vertically accelerating platform, the total reaction is \\(nm(g+a)\\). Solve the load inequality and take the greatest admissible integer. When downward acceleration equals g, the floor reaction is zero; stronger downward acceleration cannot be imposed by the floor alone.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch02-module-07-explorer",
+            "lab": "lift"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch02-short-018",
+            "prompt": "<p>A passenger of mass 47 kg is travelling upwards at 8 m/s in a lift. The lift comes to rest in 2 s with constant acceleration.</p><p>Find the signed upward acceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "-4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-4",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Upwards is positive.</p>",
+            "solution": "<p>\\(a=(0-8)/2\\). Therefore \\(-4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A lift moves up but slows. Is the scale reading larger or smaller than usual?",
+            "html": "<p>Smaller because acceleration is downwards.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using velocity direction instead of acceleration direction.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check R is nonnegative and distinguish mass, weight and apparent mass.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Reaction depends on acceleration and other vertical forces, not direction of travel.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Weight, gravity and vertical forces",
+        "question": "<p>A ball of mass 8 kg is projected vertically upwards from ground level at 17 m/s. Air resistance has constant magnitude 16 N whenever the ball is moving. Take g=10.</p><ol class=\"parts\" type=\"a\"><li><p>Find the time to the highest point.</p></li><li><p>Find the maximum height.</p></li><li><p>Find the total time before it returns to ground level.</p></li></ol>",
+        "solution": [
+          "<p>(a) On ascent, \\(-80-16=8a\\) gives \\(a=-12\\). Then \\(0=17-12t\\). Therefore \\(\\frac{17}{12}\\) \\(\\mathrm{s}\\).</p>",
+          "<p>(b) \\(0=17^2-24h\\). Therefore \\(\\frac{289}{24}\\) \\(\\mathrm{m}\\).</p>",
+          "<p>(c) On descent, taking down positive, \\(a=(80-16)/8=8\\). From rest, \\(h=4t_d^2\\), so \\(t_d=\\sqrt{\\frac{289}{24}/4}\\). Add \\(t_u=\\frac{17}{12}\\). Therefore \\(\\frac{17}{12} + \\frac{17 \\sqrt{6}}{24}\\) \\(\\mathrm{s}\\). Approximately 3.15 \\(\\mathrm{s}\\) (3 s.f.).</p>"
+        ]
+      },
+      {
+        "title": "Normal reaction and lift motion",
+        "question": "<p>A passenger of mass 50 kg is travelling upwards at 4 m/s in a lift. The lift comes to rest in 2 s with constant acceleration.</p><ol class=\"parts\" type=\"a\"><li><p>Find the signed upward acceleration.</p></li><li><p>Find the normal contact force on the passenger.</p></li><li><p>Find the mass-equivalent reading of a scale calibrated using g=10.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(a=(0-4)/2\\). Therefore \\(-2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) \\(R-500=50(-2)\\). Therefore \\(400\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) Apparent mass is \\(R/g=400/10\\). Therefore \\(40\\) \\(\\mathrm{kg}\\).</p>"
+        ]
+      }
+    ]
+  },
+  "orig_9709_m1_forces_resolving_forces": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch03-module-01",
+        "title": "Resolving a force",
+        "label": "Resolving a force",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate signed perpendicular components; select sine/cosine from the reference angle; recover magnitude.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>If force F makes angle \\(\\theta\\) with the positive x-axis, \\(F_x=F\\cos\\theta\\), \\(F_y=F\\sin\\theta\\). For any axis use cosine of the angle to that axis.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/projection.svg",
+              "alt": "Resolving a force",
+              "caption": "<p>Resolving a force</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/vertical_reference.svg",
+              "alt": "Angle measured from the vertical",
+              "caption": "<p>Resolving a force</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A force is the hypotenuse of a component triangle. If the reference angle is measured from vertical, vertical component uses cosine and horizontal uses sine. The rule is not “horizontal always cosine”.</p><p>A cable rises h and runs horizontally d: \\(L=\\sqrt{h^2+d^2}\\). Its component magnitudes are \\(F\\lvert d\\rvert/L\\) and \\(F\\lvert h\\rvert/L\\) with signs from direction. Use exact ratios to avoid angle rounding.</p><p>Recover magnitude by \\(F=\\sqrt{F_x^2+F_y^2}\\). Sketch the quadrant before using inverse tangent. Components are not additional forces.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-01-explorer",
+            "lab": "resolve"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-001",
+            "prompt": "<p>A force of 14 N acts at 60° above the positive horizontal direction.</p><p>Find its horizontal component.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "7",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "7",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Adjacent to the angle.</p>",
+            "solution": "<p>\\(F_x=14\\cos 60^\\circ\\). Therefore \\(7\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A 20 N force makes 30° with upward vertical. Is its vertical component 20 sin 30°?",
+            "html": "<p>No. It is 20 cos 30°.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Wrong reference angle or always positive components.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Identify the actual angle between force and positive axis.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The signed projection is F cos of the relative angle.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-02",
+        "title": "Signed components and bearings",
+        "label": "Signed components and bearings",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Resolve in all quadrants; interpret compass bearings; calculate opposite bearing.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Bearing b is clockwise from north. \\(F_E=F\\sin b\\), \\(F_N=F\\cos b\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/bearings.svg",
+              "alt": "Bearing convention",
+              "caption": "<p>Signed components and bearings</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/obtuse_projection.svg",
+              "alt": "Signed projection with an obtuse angle",
+              "caption": "<p>Signed components and bearings</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Take east and north as positive. South-west has both components negative; north-west has negative east and positive north. For a nonzero resultant E,N, identify the quadrant before finding an acute reference angle.</p><p>In NE, bearing is \\(\\tan^{-1}(E/N)\\); SE uses \\(180^\\circ-\\tan^{-1}(\\lvert E/N\\rvert)\\); SW uses \\(180^\\circ+\\tan^{-1}(\\lvert E/N\\rvert)\\); NW uses \\(360^\\circ-\\tan^{-1}(\\lvert E/N\\rvert)\\). Handle axis directions separately. A zero resultant has no bearing.</p><p>The opposite bearing differs by 180°, reduced to the interval 0° inclusive to 360° exclusive. Keep precision until the final requested angle.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-02-explorer",
+            "lab": "compass"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-004",
+            "prompt": "<p>A tug exerts a force of 20 N on a bearing of 210°. Take east and north as positive.</p><p>Find its signed east component.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "-10",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-10",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Bearing is measured clockwise from north.</p>",
+            "solution": "<p>\\(F_E=20\\sin 210^\\circ\\). Therefore \\(-10\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A force has bearing 210°. Is its east component positive?",
+            "html": "<p>No; both components are negative.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using anticlockwise-from-east as the bearing convention.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check the compass quadrant of the final bearing.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resolve east and north, then select the quadrant.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-03",
+        "title": "Resultant and equilibrant",
+        "label": "Resultant and equilibrant",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Add multiple forces; calculate magnitude and direction; determine equilibrant.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>\\(X=\\sum F_x\\), \\(Y=\\sum F_y\\), \\(F_{\\rm res}=\\sqrt{X^2+Y^2}\\). Equilibrant components are \\(-X,-Y\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/resultant.svg",
+              "alt": "Resultant by vector addition",
+              "caption": "<p>Resultant and equilibrant</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/triangle.svg",
+              "alt": "Closed force triangle",
+              "caption": "<p>Resultant and equilibrant</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resolve all forces relative to common axes and use a component table. Add x and y components separately; do not add nonparallel magnitudes.</p><p>For forces P and Q separated by angle \\(\\theta\\), choose an axis along P. Components of their resultant are \\(P+Q\\cos\\theta\\) and \\(Q\\sin\\theta\\). Squaring and adding gives \\(F^2=P^2+Q^2+2PQ\\cos\\theta\\). This also follows from the cosine rule on a force triangle.</p><p>An equilibrant reverses both resultant components. If both vanish, resultant magnitude is zero and direction undefined. Scale drawings aid reasoning but do not replace numerical calculations.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-03-explorer",
+            "lab": "compass"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-006",
+            "prompt": "<p>Three forces in a horizontal plane act on a particle: 6 N north, 12 N east, and 12 N on a bearing of 330°.</p><p>Find the east component of the resultant.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "6",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "6",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve each force.</p>",
+            "solution": "<p>\\(F_E=12-12\\sin30^\\circ\\). Therefore \\(6\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Two forces of 8 N are perpendicular. Is the resultant 16 N?",
+            "html": "<p>No, \\(8\\sqrt2\\) N.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding magnitudes regardless of direction.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a separate resultant diagram and signed component table.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Sum components, use Pythagoras and determine quadrant.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-06",
+        "title": "Choosing efficient axes",
+        "label": "Choosing efficient axes",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Resolve along arbitrary directions; eliminate an unknown by using a perpendicular axis.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For force direction \\(\\theta\\) and p-axis orientation \\(\\phi\\), \\(F_p=F\\cos(\\theta-\\phi)\\), \\(F_q=F\\sin(\\theta-\\phi)\\) if q is 90° anticlockwise from p.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/rotated_axes.svg",
+              "alt": "Resolving perpendicular to a force",
+              "caption": "<p>Choosing efficient axes</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/obtuse_projection.svg",
+              "alt": "Signed projection with an obtuse angle",
+              "caption": "<p>Choosing efficient axes</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>The force does not change when axes rotate; only components change. If a force and axis are perpendicular, its component is zero. To eliminate an unknown magnitude with known direction, resolve perpendicular to it first. Then resolve parallel to it to obtain its magnitude.</p><p>Use the relative angle and signed component. On a slope, parallel and normal axes usually simplify the normal reaction and acceleration equations. Horizontal and vertical axes are equally valid if the equations are correct. The physics is invariant under rotation of the coordinate system.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-06-explorer",
+            "lab": "resolve"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-015",
+            "prompt": "<p>A force of magnitude 14 N acts at 120° anticlockwise from east. Axis p points 30° anticlockwise from east; axis q is 90° anticlockwise from p.</p><p>Find the component along p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "0",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "0",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Use the angle between the force and axis.</p>",
+            "solution": "<p>The angle between force and p is \\(120^\\circ-30^\\circ=90^\\circ\\). \\(F_p=14\\cos90^\\circ\\). Therefore \\(0\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A force points 120° anticlockwise from east. What is its component along an axis at 30°?",
+            "html": "<p>Zero: the relative angle is 90°.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Subtracting orientations incorrectly.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Mark both positive axes clearly.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Choose axes that simplify the equations without changing the physics.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-09",
+        "title": "Unknown direction of resultant",
+        "label": "Unknown direction of resultant",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate acceleration magnitude and direction; solve unknown forces from prescribed direction.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For components X,Y, \\(a=\\sqrt{X^2+Y^2}/m\\). Acceleration points along the resultant. A known acceleration direction has zero perpendicular resultant component.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/acceleration_direction.svg",
+              "alt": "Acceleration and resultant",
+              "caption": "<p>Unknown direction of resultant</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/resultant.svg",
+              "alt": "Resultant by vector addition",
+              "caption": "<p>Unknown direction of resultant</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Find resultant components then magnitude and direction. If the particle starts from rest with constant resultant, subsequent motion follows that straight direction. If initially moving in another direction, acceleration need not match velocity. General two-dimensional trajectories are outside this unit.</p><p>For prescribed straight-line acceleration, resolve perpendicular to that direction to determine an unknown magnitude or angle, then resolve parallel to find ma. If a magnitude is given and direction unknown, solve the component or trigonometric equations and choose the physically allowed quadrant.</p><p>Zero resultant means acceleration is zero and has no direction. Reject roots that contradict the given acceleration direction.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-09-explorer",
+            "lab": "compass"
+          },
+          {
+            "kind": "example",
+            "index": 4
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-024",
+            "prompt": "<p>A 9 kg particle initially at rest is acted on by a force of 21 N east and a force Q north. Its acceleration is in a direction whose north component is four thirds of its east component.</p><p>Find Q.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "28",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "28",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resultant has the stated direction.</p>",
+            "solution": "<p>\\(Q/21=4/3\\). Therefore \\(28\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-054",
+            "prompt": "<p>A particle of mass 7 kg is initially at rest in a horizontal plane. Two forces of magnitudes 15 N west and 20 N north act on it.</p><p>Find the bearing of the acceleration to 1 d.p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (°)",
+                "expected": "-180*atan(3/4)/pi + 360",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-180*atan(3/4)/pi + 360",
+                  "precision": "1dp",
+                  "unit": "°"
+                }
+              }
+            ],
+            "hint": "<p>Choose the correct quadrant.</p>",
+            "solution": "<p>North-west: \\(360^\\circ-\\tan^{-1}(3/4)\\). Therefore \\(- \\frac{180 \\operatorname{atan}{\\left(\\frac{3}{4} \\right)}}{\\pi} + 360\\)°. To 1 d.p., 323.1°.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A particle moves west while resultant is east. Where is acceleration?",
+            "html": "<p>East, even while velocity remains west.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Equating direction of velocity and resultant without the from-rest assumption.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Separate the force diagram and resultant triangle; verify quadrant.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resultant determines acceleration; velocity also depends on initial motion.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Resolving a force",
+        "question": "<p>A force of 24 N acts at 45° above the positive horizontal direction.</p><ol class=\"parts\" type=\"a\"><li><p>Find its horizontal component.</p></li><li><p>Find its upward component.</p></li><li><p>Find the magnitude of the force that balances this force alone.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(F_x=24\\cos 45^\\circ\\). Therefore \\(12 \\sqrt{2}\\) \\(\\mathrm{N}\\). Approximately 17 \\(\\mathrm{N}\\) (3 s.f.).</p>",
+          "<p>(b) \\(F_y=24\\sin 45^\\circ\\). Therefore \\(12 \\sqrt{2}\\) \\(\\mathrm{N}\\). Approximately 17 \\(\\mathrm{N}\\) (3 s.f.).</p>",
+          "<p>(c) The equilibrant is equal in magnitude and opposite in direction. Therefore \\(24\\) \\(\\mathrm{N}\\).</p>"
+        ]
+      },
+      {
+        "title": "Signed components and bearings",
+        "question": "<p>A tug exerts a force of 30 N on a bearing of 150°. Take east and north as positive.</p><ol class=\"parts\" type=\"a\"><li><p>Find its signed east component.</p></li><li><p>Find its signed north component.</p></li><li><p>Find the bearing of its equilibrant, to 1 d.p.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(F_E=30\\sin 150^\\circ\\). Therefore \\(15\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) \\(F_N=30\\cos 150^\\circ\\). Therefore \\(- 15 \\sqrt{3}\\) \\(\\mathrm{N}\\). Approximately -26 \\(\\mathrm{N}\\) (3 s.f.).</p>",
+          "<p>(c) The opposite direction is \\((150+180)\\bmod 360\\). Therefore \\(330\\)°. To 1 d.p., 330.0°.</p>"
+        ]
+      },
+      {
+        "title": "Resultant and equilibrant",
+        "question": "<p>Three forces in a horizontal plane act on a particle: 11 N north, 22 N east, and 22 N on a bearing of 330°.</p><ol class=\"parts\" type=\"a\"><li><p>Find the east component of the resultant.</p></li><li><p>Find its north component.</p></li><li><p>Find the magnitude of the resultant.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(F_E=22-22\\sin30^\\circ\\). Therefore \\(11\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) \\(F_N=11+22\\cos30^\\circ\\). Therefore \\(11 + 11 \\sqrt{3}\\) \\(\\mathrm{N}\\). Approximately 30.1 \\(\\mathrm{N}\\) (3 s.f.).</p>",
+          "<p>(c) \\(F=\\sqrt{(11)^2+(11 + 11 \\sqrt{3})^2}\\). Therefore \\(11 \\sqrt{2 \\sqrt{3} + 5}\\) \\(\\mathrm{N}\\). Approximately 32 \\(\\mathrm{N}\\) (3 s.f.).</p>"
+        ]
+      },
+      {
+        "title": "Choosing efficient axes",
+        "question": "<p>A force of magnitude 22 N acts at 120° anticlockwise from east. Axis p points 30° anticlockwise from east; axis q is 90° anticlockwise from p.</p><ol class=\"parts\" type=\"a\"><li><p>Find the component along p.</p></li><li><p>Find the component along q.</p></li><li><p>Explain why resolving perpendicular to an unknown force can simplify equilibrium equations.</p></li></ol>",
+        "solution": [
+          "<p>(a) The angle between force and p is \\(120^\\circ-30^\\circ=90^\\circ\\). \\(F_p=22\\cos90^\\circ\\). Therefore \\(0\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) The force is parallel to positive q, so \\(F_q=22\\). Therefore \\(22\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) This removes the unknown magnitude from that equation; solve for another unknown first.</p>"
+        ]
+      },
+      {
+        "title": "Unknown direction of resultant",
+        "question": "<p>A 12 kg particle initially at rest is acted on by a force of 30 N east and a force Q north. Its acceleration is in a direction whose north component is four thirds of its east component.</p><ol class=\"parts\" type=\"a\"><li><p>Find Q.</p></li><li><p>Find the resultant magnitude.</p></li><li><p>Find the magnitude of its acceleration.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(Q/30=4/3\\). Therefore \\(40\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) \\(F=\\sqrt{30^2+40^2}\\). Therefore \\(50\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) \\(a=50/12\\). Therefore \\(\\frac{25}{6}\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+        ]
+      }
+    ]
+  },
+  "orig_9709_m1_forces_smooth_equilibrium": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch03-module-04",
+        "title": "Equilibrium in two dimensions",
+        "label": "Equilibrium in two dimensions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Set up two independent equations; solve unknown magnitude and angle; verify contact.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>\\(\\sum F_x=0\\) and \\(\\sum F_y=0\\) for planar equilibrium, including constant velocity.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/equilibrium.svg",
+              "alt": "Three forces in equilibrium",
+              "caption": "<p>Equilibrium in two dimensions</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/oblique_level.svg",
+              "alt": "Pull on a horizontal surface",
+              "caption": "<p>Equilibrium in two dimensions</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/push_level.svg",
+              "alt": "Downward push on a horizontal surface",
+              "caption": "<p>Equilibrium in two dimensions</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Draw a diagram and resolve each force once along each axis. Two unknown magnitudes with known directions lead to simultaneous linear equations. For unknown magnitude and direction, first find the required components, then use Pythagoras and inverse trigonometry.</p><p>For oblique pull P at angle \\(\\theta\\) above a horizontal surface, \\(R+P\\sin\\theta=mg\\) and \\(P\\cos\\theta=D\\) if a horizontal opposing force D balances it. A downward push increases R instead. Contact must remain admissible.</p><p>In a horizontal plane, east and north axes are both horizontal; weight and vertical support balance independently when relevant. Never set the scalar sum of force magnitudes to zero.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-04-explorer",
+            "lab": "equilibrium"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-009",
+            "prompt": "<p>A particle in equilibrium on a smooth horizontal surface is acted on by a force of 18 N east, a force of 24 N south, and a third horizontal force P.</p><p>Find the west component of P.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "18",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "18",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Balance eastward force.</p>",
+            "solution": "<p>\\(P_W=18\\) by east-west equilibrium. Therefore \\(18\\) \\(\\mathrm{N}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Can two nonzero perpendicular forces alone keep a particle in equilibrium?",
+            "html": "<p>No. Their resultant is nonzero.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Forgetting to equate each component sum to zero.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write both equations and verify by substitution.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Equilibrium requires two independent zero component sums.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-05",
+        "title": "Geometry of strings and tension",
+        "label": "Geometry of strings and tension",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Solve tension problems with angles or lengths; derive exact ratios; check feasibility.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For strings at angles \\(\\alpha,\\beta\\) to upward vertical on opposite sides, \\(T_1\\sin\\alpha=T_2\\sin\\beta\\), \\(T_1\\cos\\alpha+T_2\\cos\\beta=W\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/strings.svg",
+              "alt": "Two-string geometry",
+              "caption": "<p>Geometry of strings and tension</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/hanging.svg",
+              "alt": "Suspended particle",
+              "caption": "<p>Geometry of strings and tension</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use a triangle for each string: for length L and vertical drop h, \\(\\cos\\alpha=h/L\\) and \\(\\sin\\alpha=\\sqrt{L^2-h^2}/L\\). If horizontal runs are known, use their ratios to lengths.</p><p>For nondegenerate opposite-side angles, solving the equations gives \\(T_1=W\\sin\\beta/\\sin(\\alpha+\\beta)\\) and \\(T_2=W\\sin\\alpha/\\sin(\\alpha+\\beta)\\). These are derived shortcuts. In the symmetric case, \\(T=W/(2\\cos\\alpha)\\). Near-horizontal strings require large tension; horizontal strings cannot alone support positive weight.</p><p>Taut strings pull, not push. Negative tension invalidates the geometry; zero tension may be a boundary at which a string need not remain taut.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-05-explorer",
+            "lab": "strings"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-012",
+            "prompt": "<p>A particle of weight 224 N hangs 12 cm below two supports at the same level. The left support is 5 cm horizontally left of the particle and the right support is 9 cm right. Both strings are taut.</p><p>Find the sine of the angle the left string makes with the vertical.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "5/13",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "5/13",
+                  "precision": "3sf",
+                  "unit": ""
+                }
+              }
+            ],
+            "hint": "<p>The angle is measured from vertical.</p>",
+            "solution": "<p>The left triangle has sides 5, 12, 13. \\(\\sin\\alpha=5/13\\). Therefore \\(\\frac{5}{13}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Two symmetric strings approach horizontal while supporting fixed weight. Does tension decrease?",
+            "html": "<p>No. The vertical component must remain half the weight; the smaller cosine requires larger tension.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Measuring angles from the wrong axis or rounding early.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use exact length ratios when available.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resolve each tension using geometry and check nonnegative values.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-07",
+        "title": "Forces on an inclined plane",
+        "label": "Forces on an inclined plane",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Resolve weight; calculate equilibrium, normal reaction and separation threshold.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For inclination \\(\\alpha\\), weight components are \\(mg\\sin\\alpha\\) down the plane and \\(mg\\cos\\alpha\\) into it. A pull P at \\(\\beta\\) above the plane gives \\(R=mg\\cos\\alpha-P\\sin\\beta\\) in contact.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/smooth_incline.svg",
+              "alt": "Smooth inclined plane",
+              "caption": "<p>Forces on an inclined plane</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/incline_pull.svg",
+              "alt": "Pull at an angle to a smooth plane",
+              "caption": "<p>Forces on an inclined plane</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Weight remains vertical. The angle between the weight and the inward normal is the slope angle, so the normal component uses cosine. The normal reaction points perpendicular away from the plane.</p><p>On a smooth plane no friction acts. A parallel string holding a particle in equilibrium has \\(T=mg\\sin\\alpha\\) and \\(R=mg\\cos\\alpha\\). An oblique pull supplies parallel component \\(P\\cos\\beta\\) and outward component \\(P\\sin\\beta\\), reducing R.</p><p>Check \\(R\\geq0\\). Negative R would require the plane to pull on the particle; the contact model is invalid. Beyond the zero-reaction boundary use a different model. Specified resistance can be included, but limiting friction and \\(F\\leq\\mu R\\) are studied later.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-07-explorer",
+            "lab": "incline"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-017",
+            "prompt": "<p>A particle of mass 8 kg is held at rest on a smooth plane inclined at 60° to the horizontal by a string parallel to the slope.</p><p>Find the tension.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "40*sqrt(3)",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "40*sqrt(3)",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve parallel to the plane.</p>",
+            "solution": "<p>\\(T=80\\sin 60^\\circ\\). Therefore \\(40 \\sqrt{3}\\) \\(\\mathrm{N}\\). Approximately 69.3 \\(\\mathrm{N}\\) (3 s.f.).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Does R on a smooth incline always equal weight?",
+            "html": "<p>No. Without other normal forces it is mg cos α.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Drawing weight perpendicular to the slope or swapping the components.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Resolve parallel and perpendicular; check the contact condition.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Resolve weight, balance the normal direction and verify contact.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch03-module-10",
+        "title": "Alternative methods: triangle of forces and Lami’s theorem",
+        "label": "Alternative methods: triangle of forces and Lami’s theorem",
+        "minutes": 8,
+        "level": "extension",
+        "intro": "<p>Use optional force triangles; determine feasibility; compare with resolving.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Three forces in equilibrium form a closed head-to-tail triangle. For noncollinear three-force equilibrium, \\(A/\\sin\\alpha=B/\\sin\\beta=C/\\sin\\gamma\\), each angle between the other two forces.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/triangle.svg",
+              "alt": "Closed force triangle",
+              "caption": "<p>Alternative methods: triangle of forces and Lami’s theorem</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Optional enrichment, not required Paper 4 knowledge. Cambridge accepts equivalent methods but normally expects resolving. Translate each force without rotating, connect head to tail and check closure. The internal angle in the force triangle is supplementary to the corresponding angle between forces, so their sines agree.</p><p>Lami's theorem follows from the sine rule. It is not valid for arbitrary acceleration, four forces or degenerate collinear triangles. Three positive magnitudes can be arranged in equilibrium exactly when the largest does not exceed the sum of the other two; equality gives a collinear arrangement.</p><p>An inverse sine can have a supplementary solution; check the geometry. Numerical calculations are required, not measurement of a scale drawing.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-10-explorer",
+            "lab": "triangle"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-027",
+            "prompt": "<p>Three coplanar forces of magnitudes 15 N, 20 N and 25 N can be arranged to keep a particle in equilibrium.</p><p>Find the angle between the 15 N and 20 N forces, to 1 d.p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (°)",
+                "expected": "90",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "90",
+                  "precision": "1dp",
+                  "unit": "°"
+                }
+              }
+            ],
+            "hint": "<p>The third force balances the first two.</p>",
+            "solution": "<p>Their resultant has magnitude 25. \\(25^2=15^2+20^2+2(15)(20)\\cos\\theta\\), giving \\(\\cos\\theta=0\\). Therefore \\(90\\)°. To 1 d.p., 90.0°.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Can 4 N, 6 N and 12 N form a closed force triangle?",
+            "html": "<p>No. 12 exceeds 4+6.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using Lami for non-equilibrium or four-force situations.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Prefer resolving unless the alternative is clearly efficient.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Optional triangle methods supplement, not replace, core resolving skills.</p>"
+          }
+        ],
+        "requirementStatus": "optional"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Equilibrium in two dimensions",
+        "question": "<p>A particle in equilibrium on a smooth horizontal surface is acted on by a force of 30 N east, a force of 40 N south, and a third horizontal force P.</p><ol class=\"parts\" type=\"a\"><li><p>Find the west component of P.</p></li><li><p>Find the north component of P.</p></li><li><p>Find the bearing of P, to 1 d.p.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(P_W=30\\) by east-west equilibrium. Therefore \\(30\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(b) \\(P_N=40\\) by north-south equilibrium. Therefore \\(40\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) North-west direction gives \\(360^\\circ-\\tan^{-1}(3/4)\\). Therefore \\(- \\frac{180 \\operatorname{atan}{\\left(\\frac{3}{4} \\right)}}{\\pi} + 360\\)°. To 1 d.p., 323.1°.</p>"
+        ]
+      },
+      {
+        "title": "Geometry of strings and tension",
+        "question": "<p>A particle of weight 448 N hangs 12 cm below two supports at the same level. The left support is 5 cm horizontally left of the particle and the right support is 9 cm right. Both strings are taut.</p><ol class=\"parts\" type=\"a\"><li><p>Find the sine of the angle the left string makes with the vertical.</p></li><li><p>Find the tension in the left string.</p></li><li><p>Find the tension in the right string.</p></li></ol>",
+        "solution": [
+          "<p>(a) The left triangle has sides 5, 12, 13. \\(\\sin\\alpha=5/13\\). Therefore \\(\\frac{5}{13}\\).</p>",
+          "<p>(b) Balance horizontal: \\(5P/13=9Q/15\\). Balance vertical: \\(12P/13+12Q/15=448\\). Substitute \\(Q=25P/39\\). Therefore \\(312\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) \\(Q=25P/39=25(312)/39\\). Therefore \\(200\\) \\(\\mathrm{N}\\).</p>"
+        ]
+      },
+      {
+        "title": "Forces on an inclined plane",
+        "question": "<p>A particle of mass 11 kg is held at rest on a smooth plane inclined at 60° to the horizontal by a string parallel to the slope.</p><ol class=\"parts\" type=\"a\"><li><p>Draw a labelled force diagram for the particle.</p></li><li><p>Find the tension.</p></li><li><p>Find the normal reaction.</p></li></ol>",
+        "solution": [
+          "<p>(a) Isolate the specified particle. Draw only external forces: weight vertically down; normal reaction perpendicular to the plane, away from it; tension up the plane. Do not add a resultant as another force.</p><p><img src=\"/assets/study/9709/stage12b-forces/arena9709m1-ch03-worked-032.svg\" alt=\"Solution diagram\" width=\"640\" height=\"315\"></p>",
+          "<p>(b) \\(T=110\\sin 60^\\circ\\). Therefore \\(55 \\sqrt{3}\\) \\(\\mathrm{N}\\). Approximately 95.3 \\(\\mathrm{N}\\) (3 s.f.).</p>",
+          "<p>(c) \\(R=110\\cos 60^\\circ\\). Therefore \\(55\\) \\(\\mathrm{N}\\).</p>"
+        ]
+      },
+      {
+        "title": "Alternative methods: triangle of forces and Lami’s theorem",
+        "question": "<p>Three coplanar forces of magnitudes 24 N, 32 N and 40 N can be arranged to keep a particle in equilibrium.</p><ol class=\"parts\" type=\"a\"><li><p>Find the angle between the 24 N and 32 N forces, to 1 d.p.</p></li><li><p>Find the largest possible magnitude of their resultant if only the first two forces act.</p></li><li><p>Can three forces be in equilibrium if the largest exceeds the sum of the other two?</p></li></ol>",
+        "solution": [
+          "<p>(a) Their resultant has magnitude 40. \\(40^2=24^2+32^2+2(24)(32)\\cos\\theta\\), giving \\(\\cos\\theta=0\\). Therefore \\(90\\)°. To 1 d.p., 90.0°.</p>",
+          "<p>(b) The maximum is \\(24+32\\) when parallel and in the same direction. Therefore \\(56\\) \\(\\mathrm{N}\\).</p>",
+          "<p>(c) The other two cannot supply a sufficiently large opposing resultant.</p>"
+        ]
+      }
+    ]
+  },
+  "orig_9709_m1_dyn_incline": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch03-module-08",
+        "title": "Newton’s second law on inclined planes",
+        "label": "Newton’s second law on inclined planes",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find uphill/downhill acceleration; solve forward and inverse kinematics; split at reversals.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>With uphill positive and contact maintained, \\(ma=\\sum F_{\\parallel}\\). For pull P at \\(\\beta\\) and resistance D opposing uphill motion, \\(ma=P\\cos\\beta-mg\\sin\\alpha-D\\).</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/downhill.svg",
+              "alt": "Downhill motion on a smooth plane",
+              "caption": "<p>Newton’s second law on inclined planes</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/uphill_resist.svg",
+              "alt": "Uphill motion with given resistance",
+              "caption": "<p>Newton’s second law on inclined planes</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-forces/downhill_resist.svg",
+              "alt": "Downhill motion with given resistance",
+              "caption": "<p>Newton’s second law on inclined planes</p>",
+              "width": 640,
+              "height": 315
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>On a smooth incline with gravity alone, downhill acceleration is \\(g\\sin\\alpha\\), independent of mass. Use distance along the plane, not vertical height. If projected uphill, find the stopping distance and check whether the particle reaches the stated point.</p><p>For a specified opposing resistance D, with uphill positive and no pull, \\(a=-g\\sin\\alpha-D/m\\) on ascent and \\(a=-g\\sin\\alpha+D/m\\) on descent. Descent from rest requires a downhill resultant; otherwise reassess the motion model.</p><p>In inverse problems first recover acceleration from measured motion, then use Newton's law to find angle, mass or force. After an applied force is removed, retain the previous terminal velocity and start a new interval.</p>"
+          },
+          {
+            "kind": "forceLab",
+            "id": "arena9709m1-ch03-module-08-explorer",
+            "lab": "incline"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch03-short-020",
+            "prompt": "<p>A particle of mass 6 kg is released from rest on a smooth plane inclined at 30° to the horizontal. It slides down for 4 s without reaching the end.</p><p>Find the acceleration down the plane.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "5",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Mass cancels.</p>",
+            "solution": "<p>\\(ma=mg\\sin30^\\circ\\), hence \\(a=10/2\\). Therefore \\(5\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A particle moving uphill on a smooth slope slows. Is acceleration uphill?",
+            "html": "<p>No. The component of weight gives downhill acceleration.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using vertical height instead of slope displacement, or retaining resistance sign after reversal.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check whether the target is reached before rest and contact remains valid.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Newton along the slope, SUVAT within each valid stage.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Newton’s second law on inclined planes",
+        "question": "<p>A particle of mass 9 kg is released from rest on a smooth plane inclined at 30° to the horizontal. It slides down for 3 s without reaching the end.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration down the plane.</p></li><li><p>Find the speed after the stated time.</p></li><li><p>Find the distance travelled.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(ma=mg\\sin30^\\circ\\), hence \\(a=10/2\\). Therefore \\(5\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) \\(v=5(3)\\). Therefore \\(15\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(c) \\(s=\\frac12(5)(3)^2\\). Therefore \\(\\frac{45}{2}\\) \\(\\mathrm{m}\\).</p>"
+        ]
+      }
+    ]
+  }
+}

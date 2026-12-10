@@ -171,6 +171,15 @@ export function StudyExampleList({ study, examples }: { study: StudyLesson; exam
 }
 
 const labels = { key: "Key idea", mistake: "Common mistake", tip: "Exam tip" };
+function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").StudyFigure }) {
+  const { src, alt, caption, width, height } = figure;
+  const image = <Image src={src} alt={alt} width={width} height={height} unoptimized />;
+  return <figure className={styles.figure}>
+    {/^\/assets\/study\/(?:9231-mechanics|9231\/mechanics|9709\/stage12b-forces)\//.test(src) ? <DiagramZoom>{image}</DiagramZoom> : image}
+    <figcaption><MathContent html={caption} /></figcaption>
+  </figure>;
+}
+
 const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
     case "paperTest":
@@ -187,6 +196,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "seriesConvergence":
     case "pascalBinomial":
     case "uniformAcceleration":
+    case "forceLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -194,6 +204,8 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
     case "check":
       return <YourTurn check={block} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
+    case "figure":
+      return <LessonFigure figure={block.figure} />;
     case "further":
       return <details className={"card " + styles.further}><summary>{block.title}</summary><MathContent html={block.html} /></details>;
     case "text":
@@ -207,13 +219,9 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
         <MathContent html={block.html} />
       </aside>;
       if (!block.figure) return callout;
-      const { src, alt, caption, width, height } = block.figure;
       return <div className={styles.illustrated}>
         {callout}
-        <figure className={styles.figure}>
-          {/^\/assets\/study\/(?:9231-mechanics|9231\/mechanics)\//.test(src) ? <DiagramZoom><Image src={src} alt={alt} width={width} height={height} unoptimized /></DiagramZoom> : <Image src={src} alt={alt} width={width} height={height} unoptimized />}
-          <figcaption><MathContent html={caption} /></figcaption>
-        </figure>
+        <LessonFigure figure={block.figure} />
       </div>;
     }
   }

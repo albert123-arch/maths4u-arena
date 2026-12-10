@@ -233,3 +233,7 @@ Applied the [Integration edition](arena-stage12a-integration.md) on the isolated
 ## Stage 12B · Velocity and Acceleration · 10 December 2026
 
 Applied the [Velocity and Acceleration edition](arena-stage12b-velocity-acceleration.md) on the isolated QA database after a matching dry run. Kinematics 1.1.0 adds 66 questions across four existing lessons and enables CourseReader and QuestionViewer. The uniform acceleration explorer compares the signed displacement and total distance at a turnaround. All 55 existing tasks, five lesson IDs, assignments and progress passed before-and-after checks. The repeat dry run confirmed that all 121 tasks were already applied.
+
+## Stage 12B · Forces · 10 December 2026
+
+Applied the [combined Forces Chapters 2–3 edition](arena-stage12b-forces.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.1.0 add 98 tasks, 18 modules and 11 explorer types across six existing lessons. Both chapters use CourseReader, QuestionViewer and Classroom Mode. The matching dry runs and 31 before-and-after digests confirmed preservation of all 110 earlier tasks, lesson identities, assignments, archive data and progress. The timed papers remain a separate assessment batch.

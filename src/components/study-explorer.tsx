@@ -19,6 +19,7 @@ const PascalBinomialExplorer = dynamic(() => import("./pascal-binomial-explorer"
 const SecantTangentExplorer = dynamic(() => import("./secant-tangent-explorer"));
 const SignedAreaExplorer = dynamic(() => import("./signed-area-explorer"));
 const UniformAccelerationExplorer = dynamic(() => import("./uniform-acceleration-explorer"));
+const ForceExplorer = dynamic(() => import("./force-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -38,6 +39,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <PascalBinomialExplorer />;
     case "uniformAcceleration":
       return <UniformAccelerationExplorer />;
+    case "forceLab":
+      return <ForceExplorer lab={block.lab} />;
     case "signedArea":
       return <SignedAreaExplorer />;
     case "secantTangent":
