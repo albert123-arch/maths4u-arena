@@ -1,0 +1,52 @@
+# Authorized Arena chapter integration queue
+
+The owner approved this order on 10 December 2026. Complete and commit each chapter locally, then continue with the next listed chapter. Finish the queue after IGCSE 0580 Chapter 7. Pause at a specific unresolved validation blocker and record the chapter, evidence and remaining work.
+
+For each chapter, confirm the authoritative source and SHA-256, map the supplied lessons to the current Arena IDs, review provenance and deduplicate the bank. Dry-run the isolated import before applying it. Verify previous task and lesson IDs, immutable versions, assignments, archive records and student progress. Run the supplied mathematical checks and Arena tests, including KaTeX, supported inputs, diagrams, print output, lesson and question flows at 375 and 1280 px and worked-solution access in View as student. Update this queue and the progress log in the chapter’s local commit. Push, deployment and production operations require a separate owner instruction.
+
+## 12C · 9709 Probability & Statistics 1
+
+Source directory `D:\new_books\my books\AS&Alevel 9709\statistics1`. Use each shared archive’s canonical question data once. Keep its assessments and mixed-review records in their respective workflows.
+
+| Ch. | Title | Source | Progress |
+| ---: | --- | --- | --- |
+| 1 | Representation of data | `9709_S1_Chapters_01-03_Arena_Upgrade.zip` | `16abc3b2` |
+| 2 | Measures of central tendency | `9709_S1_Chapters_01-03_Arena_Upgrade.zip` | Next |
+| 3 | Measures of variation | `9709_S1_Chapters_01-03_Arena_Upgrade.zip` | Queued |
+| 4 | Probability | `9709_S1_Chapter_04_Probability_Arena_Upgrade.zip` | Queued |
+| 5 | Counting | `9709_S1_Chapter_05_Counting_Arena_Upgrade` | Queued |
+| 6 | Probability distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | Queued |
+| 7 | Binomial and geometric distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | Queued |
+| 8 | Normal distribution | `9709_S1_Chapter_08_Normal_Distribution_Arena_Upgrade.zip` | Queued |
+
+## 12D · 9709 Pure Mathematics 3
+
+Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, reconcile `9709_P3_Chapter05_Integration.zip` with `Maths4U_9709_P3_Integration_Codex_Package.zip` before choosing an authoritative bank. For chapters 6–11, reconcile the master bank with the chapter views and import each selected item once. Map Chapter 8’s calculus extensions to the relevant existing Differentiation and Integration lessons in a single commit for that source chapter.
+
+| Ch. | Title | Source |
+| ---: | --- | --- |
+| 1 | Algebra | `9709_P3_Chapter01_Algebra.zip` |
+| 2 | Logarithmic and exponential functions | `9709_P3_Chapter02_Logarithmic_and_Exponential_Functions.zip` |
+| 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` |
+| 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` |
+| 5 | Integration | `9709_P3_Chapter05_Integration.zip` |
+| 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` |
+| 7 | Further algebra | `9709_P3_06-11_Codex.zip` |
+| 8 | Further calculus | `9709_P3_06-11_Codex.zip` |
+| 9 | Vectors | `9709_P3_06-11_Codex.zip` |
+| 10 | Differential equations | `9709_P3_06-11_Codex.zip` |
+| 11 | Complex numbers | `9709_P3_06-11_Codex.zip` |
+
+## 12G · IGCSE Mathematics 0580
+
+Source directory `D:\new_books\my books\0580`. The supplied archives are listed in their chapter order. Verify the source’s Core and Extended designations against the applicable 0580 syllabus and keep the existing Arena destinations.
+
+| Ch. | Source archive | Existing Arena package |
+| ---: | --- | --- |
+| 1 | `0580_Chapter01_Types_of_Number.zip` | `0580-number-types` |
+| 2 | `0580_Chapter02_Sets_and_Venn_Diagrams.zip` | `0580-number-sets` |
+| 3 | `0580_Chapter03_Powers_and_Roots.zip` | `0580-number-powers` |
+| 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` |
+| 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` |
+| 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` |
+| 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` |

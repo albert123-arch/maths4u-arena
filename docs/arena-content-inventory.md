@@ -2,7 +2,7 @@
 
 10 December 2026 · Pure 1, Mechanics and Statistics 1 · local checkout `8ac54931`
 
-The selected inputs are **19 ZIP files and one unpacked Counting package** under `D:\new_books\my books\AS&Alevel 9709`. Their 3,844 candidate question records and 171 source lesson modules will be reconciled with the published Arena editions. The [import manifest](arena-content-import-manifest.json) records relative paths, SHA-256, available source version metadata, canonical banks, lesson IDs, asset checks, and installed versions. It is an inventory for future dry runs. Pure 3 is deferred until the owner finishes its source packages. Further Mathematics is outside this inventory.
+The selected inputs at the Stage 11 baseline were **19 ZIP files and one unpacked Counting package** under `D:\new_books\my books\AS&Alevel 9709`. The [baseline import manifest](arena-content-import-manifest.json) records relative paths, SHA-256, source versions, canonical banks, lesson IDs, asset checks and installed versions. The [authorized chapter queue](arena-chapter-integration-queue.md) now includes the supplied Pure 3 and IGCSE 0580 packages. Further Mathematics is outside this queue.
 
 ## What is already in Arena
 
@@ -72,7 +72,8 @@ Chapters 1–3 cover official 5.1. Authoring chapter 4 is Probability (5.3). Cha
 
 1. **12A, one authorized batch** · Dry-run Quadratics first using the five confirmed lesson IDs. Reconcile the source questions and educational additions with the current published edition. Use the chapter to validate the 9709 reader and viewer adapter, including mobile, legacy links, grading, bookmarks and permission checks. Complete the rest of Pure 1 in the order above, one approved chapter or bounded batch at a time.
 2. **12B, independently authorized** · Start with Velocity and Acceleration. Keep the existing five syllabus chapters and use the source modules as additions to them. Reuse the proven 9709 layout and test both Mechanics answer handling and supported explorer behaviour.
-3. **12C, independently authorized** · Resolve the 15 lesson bindings in chapters 1–3 before staging them. Preserve separate review and assessment workflows and repeat the same regression checks for Statistics 1.
-4. **12D and full 9C follow-up** · Resume Pure 3 after the owner approves the finished sources and extends the inventory. Record 9C coverage by course as the shared adapter is validated. Full 9709 coverage remains open until Pure 3 and any legacy formats are verified. 9231 rollout and the Further Maths model plan continue as separate approved work.
+3. **12C** · Continue Statistics 1 in source chapter order from Chapter 2. Chapter 1 was committed in `16abc3b2`. Preserve separate review and assessment workflows.
+4. **12D** · Integrate Pure 3 chapters 1–11 after Statistics 1. Reconcile the two Integration sources and the overlapping Further Calculus modules before import.
+5. **12G** · Integrate the specified IGCSE 0580 chapters 1–7 after Pure 3. The [chapter queue](arena-chapter-integration-queue.md) records sources, destinations and the one-commit boundary for every chapter.
 
 For each later batch, confirm the pinned source checksum and provenance, review identity mappings and duplicates, and use an isolated dry run before application. Keep existing assignments, attempts, bookmarks and archived material. Verify the chapter and chosen question routes, staff tools and applicable classroom resources before recording the batch as fully integrated.
