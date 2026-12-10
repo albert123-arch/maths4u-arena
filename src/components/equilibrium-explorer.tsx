@@ -1,7 +1,8 @@
 "use client";
-import {useId,useState,type ReactNode} from "react";
+import {memo,useCallback,useId,useState,type ReactNode} from "react";
 import katex from "katex";
 import {Button,Input} from "./controls";
+import {ExplorerRange, InteractiveExplorer} from "./interactive-explorer";
 import {forceMoment,beamReactions,dWire,rectangularLaminaHole,axialCylinderHemisphere,lLaminaSuspension,smoothWallLadder,blockOnIncline,freeBodySelection} from "@/lib/equilibrium-exploration-model";
 import styles from "./mechanics-explorer.module.css";
 export type EquilibriumExploration="moment"|"beam"|"wire"|"lamina"|"solid"|"suspension"|"ladder"|"topple"|"fbd";
@@ -12,11 +13,41 @@ const line=(x:number,y:number,X:number,Y:number,color="currentColor",dash?:strin
 const label=(x:number,y:number,text:string)=><text x={x} y={y} textAnchor="middle">{text}</text>;
 const dot=(x:number,y:number,color="#b74a24")=><circle cx={x} cy={y} r="4" fill={color}/>;
 type Visual={drawing:ReactNode;metrics:[string,string][];tex:string;message:string};
+
+const MomentGeometry = memo(function MomentGeometry({ id, distance, angle }: { id: string; distance: number; angle: number }) {
+ const x=40+distance*48,y=130,a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const qx=40+distance*48*s*s,qy=y+distance*48*s*c;
+ return <>
+   {line(40,y,x,y)}
+   {line(x-240*c,y+240*s,x+90*c,y-90*s,"#777","5 4")}
+   {line(40,y,qx,qy,"#b36e14","4 3")}
+   <line x1={x} y1={y} x2={x+65*c} y2={y-65*s} stroke="#087f85" strokeWidth="3" markerEnd={`url(#${id}force-marker)`}/>
+   {dot(40,y)}{dot(x,y)}{label(40,155,"O")}{label(x,155,"P")}{label(180,25,"Perpendicular moment arm")}
+   {label(Math.max(35,Math.min(320,x+65*c)),Math.max(45,Math.min(240,y-65*s-12)),"F")}
+ </>;
+});
+
+const MomentFormula = memo(function MomentFormula({ tex }: { tex: string }) {
+ return <div className={styles.formula} dangerouslySetInnerHTML={{__html:katex.renderToString(tex,{displayMode:true,throwOnError:true,trust:false})}}/>;
+});
+
+function EquilibriumDiagram({ id, exploration, result }: { id: string; exploration: EquilibriumExploration; result: Visual }) {
+ return <svg className={styles.diagram} viewBox="0 0 360 280" role="img" aria-labelledby={id+"diagram-title"} aria-describedby={id+"diagram-desc"}>
+   <title id={id+"diagram-title"}>{exploration+" geometry"}</title>
+   <desc id={id+"diagram-desc"}>{result.message}</desc>
+   <defs>
+     <marker id={id+"force-marker"} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#087f85"/></marker>
+     <marker id={id+"weight-marker"} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b74a24"/></marker>
+   </defs>
+   {result.drawing}
+ </svg>;
+}
+
 function model(mode:EquilibriumExploration,v:Record<string,number>,id:string,checked=false):Visual{
  const arrow=(x:number,y:number,X:number,Y:number,color="#087f85")=><line x1={x} y1={y} x2={X} y2={Y} stroke={color} strokeWidth="3" markerEnd={`url(#${id}${color==="#b74a24"?"weight-marker":"force-marker"})`}/>;
  if(mode==="moment"){
-  const {moment,arm}=forceMoment(v.force,v.distance,v.angle),x=40+v.distance*48,y=130,a=v.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a),qx=40+v.distance*48*s*s,qy=y+v.distance*48*s*c;
-  return {drawing:<>{line(40,y,x,y)}{line(x-240*c,y+240*s,x+90*c,y-90*s,"#777","5 4")}{line(40,y,qx,qy,"#b36e14","4 3")}{arrow(x,y,x+65*c,y-65*s)}{dot(40,y)}{dot(x,y)}{label(40,155,"O")}{label(x,155,"P")}{label(180,25,"Perpendicular moment arm")}{label(Math.max(35,Math.min(320,x+65*c)),Math.max(45,Math.min(240,y-65*s-12)),"F")}</>,metrics:[["Moment",number(moment)+" N m"],["Perpendicular arm",number(arm)+" m"],["Sense",moment===0?"Zero":moment>0?"Anticlockwise":"Clockwise"]],tex:String.raw`M_O=rF\sin\theta`,message:"The dashed gold segment is perpendicular to the force line. At zero or 180 degrees, the moment is zero even when OP is nonzero."};
+  const {moment,arm}=forceMoment(v.force,v.distance,v.angle);
+  return {drawing:<MomentGeometry id={id} distance={v.distance} angle={v.angle}/>,metrics:[["Moment",number(moment)+" N m"],["Perpendicular arm",number(arm)+" m"],["Sense",moment===0?"Zero":moment>0?"Anticlockwise":"Clockwise"]],tex:String.raw`M_O=rF\sin\theta`,message:"The dashed gold segment is perpendicular to the force line. At zero or 180 degrees, the moment is zero even when OP is nonzero."};
  }
 
  if(mode==="beam"){const b=beamReactions(v.weight,v.load,v.position),x=(n:number)=>30+n*37.5;return{drawing:<>{line(30,150,330,150)}{arrow(180,150,180,220,"#b74a24")}{label(180,245,"W")}{arrow(x(v.position),150,x(v.position),205,"#b74a24")}{label(x(v.position),225,"P")}{[2,6].map((n,i)=><g key={n}>{dot(x(n),155)}{label(x(n),185,(i?"B":"A")+" ("+n+" m)")}{(i?b.rb:b.ra)>=0?arrow(x(n),150,x(n),80):label(x(n),100,"No contact")}</g>)}{label(180,25,"8 m beam; unilateral supports")}</>,metrics:[["Left algebraic reaction",number(b.ra)+" N"],["Right algebraic reaction",number(b.rb)+" N"],["Combined centre from left",number(b.gx)+" m"],["State",b.valid?"Equilibrium possible":"Contact impossible"]],tex:String.raw`4R_B=2W+P(s-2),\quad R_A=W+P-R_B`,message:b.valid?"Both supports can push upwards. A zero reaction is the boundary of contact.":"A negative computed normal would require a support to pull. That static contact is impossible."};}
@@ -38,7 +69,20 @@ function model(mode:EquilibriumExploration,v:Record<string,number>,id:string,che
 }
 export default function EquilibriumExplorer({exploration}:{exploration:EquilibriumExploration}){
  const id="equilibrium-"+useId(),spec=controls[exploration],initial=()=>Object.fromEntries(spec.map(c=>[c[0],String(c[5])])),[values,setValues]=useState(initial),[checked,setChecked]=useState(false);
- const change=(key:string,value:string)=>{setValues(s=>({...s,[key]:value}));setChecked(false);};let result:Visual|undefined,error="";
+ const change=useCallback((key:string,value:string)=>{setValues(s=>({...s,[key]:value}));setChecked(false);},[]);let result:Visual|undefined,error="";
  try{const v:Record<string,number>={};for(const [key,label,min,max]of spec){const n=Number(values[key]);if(!values[key]?.trim()||!Number.isFinite(n)||n<min||n>max)throw Error(label+": use a value from "+min+" to "+max+".");v[key]=n;}result=model(exploration,v,id,checked);}catch(e){error=e instanceof Error?e.message:"Check the model values.";}
- return <section className={styles.explorer} data-mechanics-explorer={exploration} aria-labelledby={id+"title"}><h3 id={id+"title"}>Explore: {exploration}</h3><p>Predict the change, then adjust one value. The diagram and results use the same static model.</p><div className={styles.controls}>{spec.map(([key,label,min,max,step])=>exploration==="fbd"?<label className={styles.control} key={key} htmlFor={id+key}><input id={id+key} type="checkbox" checked={values[key]==="1"} onChange={e=>change(key,e.target.checked?"1":"0")}/>{label}</label>:key==="pivot"?<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><select id={id+key} value={values[key]} onChange={e=>change(key,e.target.value)}>{["Upper left","Lower left","Lower right","Upper right of horizontal arm"].map((name,i)=><option key={i} value={i}>{name}</option>)}</select></div>:key==="model"?<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><select id={id+key} value={values[key]} onChange={e=>change(key,e.target.value)}><option value="0">Joined hemisphere</option><option value="1">Hemispherical cavity</option></select></div>:<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><Input id={id+key} type="number" min={min} max={max} step={step} value={values[key]??""} onChange={e=>change(key,e.target.value)}/><input type="range" aria-label={label+" slider"} min={min} max={max} step={step} value={values[key]||min} onChange={e=>change(key,e.target.value)}/></div>)}</div><Button type="button" onClick={()=>{setValues(initial());setChecked(false);}}>Reset explorer</Button>{exploration==="fbd"&&<Button type="button" onClick={()=>setChecked(true)}>Check diagram</Button>}{error?<p role="alert">{error}</p>:result?<><svg className={styles.diagram} viewBox="0 0 360 280" role="img" aria-labelledby={id+"diagram-title "+id+"diagram-desc"}><title id={id+"diagram-title"}>{exploration+" geometry"}</title><desc id={id+"diagram-desc"}>{result.message}</desc><defs><marker id={id+"force-marker"} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#087f85"/></marker><marker id={id+"weight-marker"} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b74a24"/></marker></defs>{result.drawing}</svg><div className={styles.readouts} aria-live="polite">{result.metrics.map(([key,value])=><p key={key}>{key}: <strong>{value}</strong></p>)}</div><div className={styles.formula} dangerouslySetInnerHTML={{__html:katex.renderToString(result.tex,{displayMode:true,throwOnError:true,trust:false})}}/><p>{result.message}</p></>:null}</section>;
+ if(exploration==="moment")return <InteractiveExplorer model={exploration} title="Explore: moment of a force"
+   introduction={<p>Predict the change, then adjust one value. The diagram and results use the same static model.</p>}
+   controls={spec.map(([key,label,min,max,step])=><ExplorerRange key={key} id={id+key} parameter={key} label={label} min={min} max={max}
+     step={step} value={values[key]} onChange={change}/>)}
+   onReset={()=>setValues(initial())}
+   diagram={result&&<EquilibriumDiagram id={id} exploration={exploration} result={result}/>}
+   results={error?<p role="alert">{error}</p>:result&&<>
+     <div className={styles.readouts} aria-live="polite">{result.metrics.map(([key,value])=><p key={key}>{key}: <strong>{value}</strong></p>)}</div>
+     <MomentFormula tex={result.tex}/>
+     <p>{result.message}</p>
+   </>}
+   prompt="What happens to the moment when the line of action passes through O?"
+ />;
+ return <section className={styles.explorer} data-mechanics-explorer={exploration} aria-labelledby={id+"title"}><h3 id={id+"title"}>Explore: {exploration}</h3><p>Predict the change, then adjust one value. The diagram and results use the same static model.</p><div className={styles.controls}>{spec.map(([key,label,min,max,step])=>exploration==="fbd"?<label className={styles.control} key={key} htmlFor={id+key}><input id={id+key} type="checkbox" checked={values[key]==="1"} onChange={e=>change(key,e.target.checked?"1":"0")}/>{label}</label>:key==="pivot"?<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><select id={id+key} value={values[key]} onChange={e=>change(key,e.target.value)}>{["Upper left","Lower left","Lower right","Upper right of horizontal arm"].map((name,i)=><option key={i} value={i}>{name}</option>)}</select></div>:key==="model"?<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><select id={id+key} value={values[key]} onChange={e=>change(key,e.target.value)}><option value="0">Joined hemisphere</option><option value="1">Hemispherical cavity</option></select></div>:<div className={styles.control} key={key}><label htmlFor={id+key}>{label}</label><Input id={id+key} type="number" min={min} max={max} step={step} value={values[key]??""} onChange={e=>change(key,e.target.value)}/><input type="range" aria-label={label+" slider"} min={min} max={max} step={step} value={values[key]||min} onChange={e=>change(key,e.target.value)}/></div>)}</div><Button type="button" onClick={()=>{setValues(initial());setChecked(false);}}>Reset explorer</Button>{exploration==="fbd"&&<Button type="button" onClick={()=>setChecked(true)}>Check diagram</Button>}{error?<p role="alert">{error}</p>:result?<><EquilibriumDiagram id={id} exploration={exploration} result={result}/><div className={styles.readouts} aria-live="polite">{result.metrics.map(([key,value])=><p key={key}>{key}: <strong>{value}</strong></p>)}</div><div className={styles.formula} dangerouslySetInnerHTML={{__html:katex.renderToString(result.tex,{displayMode:true,throwOnError:true,trust:false})}}/><p>{result.message}</p></>:null}</section>;
 }

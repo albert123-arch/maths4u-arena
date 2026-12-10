@@ -1,5 +1,6 @@
 "use client";
-import{memo,useId,useState}from'react';import{Button,Input}from'./controls';import katex from'katex';import{angularMotion,horizontalCircle,type HorizontalModel,conicalOrbit,type OrbitModel,bankedRoad,twoStrings,verticalCircle,firstVerticalEvent,exteriorContact,joinedContact,subsequentFlight,pegCircle,type ReleaseModel,type VerticalConstraint}from'@/lib/circular-exploration-model';import styles from'./mechanics-explorer.module.css';
+import{memo,useCallback,useId,useState}from'react';import{Button,Input}from'./controls';import katex from'katex';import{angularMotion,horizontalCircle,type HorizontalModel,conicalOrbit,type OrbitModel,bankedRoad,twoStrings,verticalCircle,firstVerticalEvent,exteriorContact,joinedContact,subsequentFlight,pegCircle,type ReleaseModel,type VerticalConstraint}from'@/lib/circular-exploration-model';import styles from'./mechanics-explorer.module.css';
+import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 export const circularModes=['angular','friction','conical','bank','strings','vertical','events','contact','release','peg'] as const;
 export type CircularExploration=typeof circularModes[number];
 const shown=(n:number)=>Number(n.toPrecision(5)).toString();
@@ -53,10 +54,102 @@ function StringsExplorer(){
  return <section className={styles.explorer} data-mechanics-explorer="strings" aria-labelledby={id+'title'}><h3 id={id+'title'}>Explore: unequal strings and the slack boundary</h3><GravityNote/><p>The particle lies between the two attachment levels. The lower string cannot push. If its required tension is negative, the assumed two-taut-string geometry is invalid; a new motion must be solved.</p><div className={styles.controls}>{control('Orbit radius (m)','radius',radius,setRadius,.2,5)}{control('Upper vertical separation (m)','upper',h1,setH1,.2,6)}{control('Lower vertical separation (m)','lower',h2,setH2,.2,6)}{control('Particle mass (kg)','mass',mass,setMass,.1,5)}{control('Angular speed (rad/s)','omega',omega,setOmega,0,8)}</div><Button type="button" onClick={()=>{setRadius('3');setH1('4');setH2('2.6457513110645907');setMass('2');setOmega('3');}}>Reset explorer</Button>{error?<p role="alert">{error}</p>:v&&<><svg viewBox="0 0 360 285" className={`${styles.diagram} ${styles.circularDiagram}`} role="img" aria-labelledby={id+'plot-title '+id+'plot-desc'}><title id={id+'plot-title'}>Two string forces with different lengths and slopes</title><desc id={id+'plot-desc'}>{`Upper length ${shown(v.upperLength)} metres; lower length ${shown(v.lowerLength)} metres. ${v.feasible?'Both nonnegative tensions are possible.':'The lower string would need to push, so no two-taut-string configuration is shown as feasible.'}`}</desc><defs><marker id={id+'arrow'} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs><path d={`M180 35L${px} ${py}`} fill="none" stroke="currentColor" strokeWidth="2"/><path d={`M180 ${by}L${px} ${py}`} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray={v.feasible?undefined:'5 4'}/><path d={`M180 35V${by}M180 ${py}H${px}`} fill="none" stroke="currentColor" strokeDasharray="3 3"/><circle cx="180" cy="35" r="4" fill="currentColor"/><circle cx="180" cy={by} r="4" fill="currentColor"/><circle cx={px} cy={py} r="6" fill="#087f85"/><path d={`M${px} ${py}l${-42*v.radius/v.upperLength} ${-42*v.h1/v.upperLength}`} fill="none" stroke="#087f85" strokeWidth="2" markerEnd={`url(#${id}arrow)`}/>{v.feasible&&<path d={`M${px} ${py}l${-37*v.radius/v.lowerLength} ${37*v.h2/v.lowerLength}`} fill="none" stroke="#2055d7" strokeWidth="2" markerEnd={`url(#${id}arrow)`}/>}<path d={`M${px} ${py}v38`} fill="none" stroke="#a45b00" strokeWidth="2" markerEnd={`url(#${id}arrow)`}/><text x={px+8} y={py+48}>mg</text><text x={px-35} y={py-35}>T₁</text><text x={px-37} y={py+35}>{v.feasible?'T₂':'slack'}</text><text x="18" y="22">Axial section; orbit radius is horizontal</text><text x="26" y="260">r = {shown(v.radius)} m</text></svg><div className={styles.readouts} aria-live="polite"><p>Upper length <strong>{shown(v.upperLength)} m</strong></p><p>Lower length <strong>{shown(v.lowerLength)} m</strong></p><p>Upper tension <strong>{shown(v.upperTension)} N</strong></p><p>Required lower tension <strong>{shown(v.lowerTension)} N</strong></p><p>Minimum angular speed <strong>{shown(v.minimumOmega)} rad/s</strong></p></div><p role="status">{v.feasible?'Two taut strings are feasible; zero lower tension is a limiting case.':'Infeasible: the lower string would have to push. Do not retain this geometry below the boundary.'}</p><Formula tex={String.raw`\[A=\frac{T_1}{L_1},\quad B=\frac{T_2}{L_2},\]\[h_1A-h_2B=mg,\quad A+B=m\omega^2.\]`}/></>}</section>;
 }
 
-function VerticalExplorer(){
- const id='circle-vertical-'+useId(),[constraint,setConstraint]=useState<VerticalConstraint>('string'),[mass,setMass]=useState('0.5'),[radius,setRadius]=useState('1.2'),[speed,setSpeed]=useState('8.831760866327848'),[start,setStart]=useState('0'),[angle,setAngle]=useState('180');let error='',v:ReturnType<typeof verticalCircle>|undefined;try{if([mass,radius,speed,start,angle].some(x=>!x.trim()))throw Error('Complete all initial data.');if(Number(mass)>5||Number(radius)>5||Number(speed)>25||Number(start)>170||Number(angle)>530)throw Error('Keep inputs within the displayed ranges.');v=verticalCircle(Number(mass),Number(radius),Number(speed),Number(start),Number(angle),constraint);}catch(e){error=e instanceof Error?e.message:'Check the physical arc.';}
- const control=(label:string,key:string,value:string,set:(v:string)=>void,min:number,max:number,step=.1)=><label className={styles.control} htmlFor={id+key}>{label}<Input id={id+key} type="number" min={min} max={max} step={step} value={value} onChange={e=>set(e.target.value)}/><input type="range" aria-label={label+' slider'} min={min} max={max} step={step} value={value||min} onChange={e=>set(e.target.value)}/></label>,theta=v?.theta??0,px=180+75*Math.sin(theta),py=130+75*Math.cos(theta),sign=(v?.force??0)<0?-1:1;
- return <section className={styles.explorer} data-mechanics-explorer="vertical" aria-labelledby={id+'title'}><h3 id={id+'title'}>Explore: energy and signed radial force</h3><GravityNote/><p>Angles are measured from the downward vertical. This explorer follows the upward starting branch and stops at its first physical event. A rod or threaded wire may exert an outward force.</p><div className={styles.controls}><div className={styles.control}><label htmlFor={id+'constraint'}>Constraint</label><select id={id+'constraint'} value={constraint} onChange={e=>setConstraint(e.target.value as VerticalConstraint)}><option value="string">Taut string</option><option value="inside">Inside one-sided track</option><option value="rod">Rigid rod</option><option value="wire">Threaded circular wire</option></select></div>{control('Mass (kg)','mass',mass,setMass,.1,5)}{control('Circle radius (m)','radius',radius,setRadius,.2,5)}{control('Initial speed (m/s)','speed',speed,setSpeed,0,25)}{control('Starting angle (degrees)','start',start,setStart,0,170,1)}{control('Requested angle (degrees)','angle',angle,setAngle,Math.max(0,Number(start)||0),Math.min(530,(Number(start)||0)+360),1)}</div><Button type="button" onClick={()=>{setConstraint('string');setMass('0.5');setRadius('1.2');setSpeed('8.831760866327848');setStart('0');setAngle('180');}}>Reset explorer</Button>{error?<p role="alert">{error}</p>:v&&<><svg viewBox="0 0 360 270" className={`${styles.diagram} ${styles.circularDiagram}`} role="img" aria-labelledby={id+'plot-title '+id+'plot-desc'}><title id={id+'plot-title'}>Vertical circle and actual signed radial constraint</title><desc id={id+'plot-desc'}>{`Angle ${shown(theta*180/Math.PI)} degrees. Constraint force is ${v.force<0?'outwards':'inwards'}; weight is down. ${v.stopped?'The requested point is beyond the first feasible event.':'This point belongs to the physical starting arc.'}`}</desc><defs><marker id={id+'arrow'} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs><circle cx="180" cy="130" r="75" fill="none" stroke="currentColor" strokeDasharray="4 3"/><path d={Array.from({length:101},(_,i)=>{const a=v!.start+(theta-v!.start)*i/100;return(i?'L':'M')+(180+75*Math.sin(a))+','+(130+75*Math.cos(a));}).join(' ')} fill="none" stroke="#087f85" strokeWidth="3"/><path d={`M180 130L${px} ${py}`} fill="none" stroke="currentColor" strokeDasharray="3 3"/><text x="163" y="130">O</text><text x="20" y="25">r = {shown(Number(radius))} m</text><circle cx={px} cy={py} r="6" fill="#087f85"/>{Math.abs(v.force)>1e-9&&<path d={`M${px} ${py}l${-38*sign*Math.sin(theta)} ${-38*sign*Math.cos(theta)}`} fill="none" stroke="#2055d7" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>}<path d={`M${px} ${py}v36`} fill="none" stroke="#a45b00" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>{v.speed>1e-9&&<path d={`M${px} ${py}l${35*Math.cos(theta)} ${-35*Math.sin(theta)}`} fill="none" stroke="#8d4db3" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>}<text x="20" y="245">Q signed inward; gravity always down</text></svg><div className={styles.readouts} aria-live="polite"><p>Effective bottom parameter k <strong>{shown(v.k)}</strong></p><p>Shown angle <strong>{shown(theta*180/Math.PI)}°</strong></p><p>Speed squared <strong>{shown(v.speed2)} m²/s²</strong></p><p>Speed <strong>{shown(v.speed)} m/s</strong></p><p>Signed inward Q <strong>{shown(v.force)} N</strong></p><p>First-event / circle condition <strong>{v.event.kind}</strong></p></div><p role="status">{v.stopped?'Stopped at the first event: a later requested point is not reached on this constrained upward arc.':v.event.finite?'Current point is physically accessible.':'The top is approached asymptotically, not reached in a finite-time revolution.'}</p><Formula tex={String.raw`\[v^2=u^2+2gr(\cos\theta-\cos\theta_0),\]\[Q=m\left(\frac{v^2}{r}+g\cos\theta\right).\]`}/><p>A negative signed Q is admissible for a rod or threaded wire, but invalid for an inward-only string or inside normal reaction.</p></>}</section>;
+const VerticalDiagram = memo(function VerticalDiagram({ id, start, theta, radius, forceDirection, moving, stopped }: {
+ id: string; start: number; theta: number; radius: number; forceDirection: number; moving: boolean; stopped: boolean;
+}) {
+ const sine = Math.sin(theta), cosine = Math.cos(theta);
+ const px = 180 + 75 * sine, py = 130 + 75 * cosine;
+ const point = (angle: number) => `${180 + 75 * Math.sin(angle)} ${130 + 75 * Math.cos(angle)}`;
+ const arcTo = (position: string) => "A75 75 0 0 0 " + position;
+ const span = theta - start;
+ // Split longer arcs so a full turn draws even when the endpoints coincide.
+ const middle = span > Math.PI ? arcTo(point(start + span / 2)) : "";
+ const arc = "M" + point(start) + middle + (span > 0 ? arcTo(`${px} ${py}`) : "");
+ const forceDescription = forceDirection === 0 ? "Radial constraint force is zero." :
+   `Constraint force is ${forceDirection < 0 ? "outwards" : "inwards"}.`;
+ return <svg viewBox="0 0 360 270" className={`${styles.diagram} ${styles.circularDiagram}`} role="img" aria-labelledby={id+"plot-title"} aria-describedby={id+"plot-desc"}>
+   <title id={id+"plot-title"}>Vertical circle and actual signed radial constraint</title>
+   <desc id={id+"plot-desc"}>{`Angle ${shown(theta*180/Math.PI)} degrees. ${forceDescription} Weight is down. ${stopped?"The requested point is beyond the first feasible event.":"This point belongs to the physical starting arc."}`}</desc>
+   <defs><marker id={id+"arrow"} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>
+   <circle cx="180" cy="130" r="75" fill="none" stroke="currentColor" strokeDasharray="4 3"/>
+   <path d={arc} fill="none" stroke="#087f85" strokeWidth="3"/>
+   <path d={`M180 130L${px} ${py}`} fill="none" stroke="currentColor" strokeDasharray="3 3"/>
+   <text x="163" y="130">O</text>
+   <text x="20" y="25">r = {shown(radius)} m</text>
+   <circle cx={px} cy={py} r="6" fill="#087f85"/>
+   {forceDirection!==0&&<path d={`M${px} ${py}l${-38*forceDirection*sine} ${-38*forceDirection*cosine}`} fill="none" stroke="#2055d7" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>}
+   <path d={`M${px} ${py}v36`} fill="none" stroke="#a45b00" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>
+   {moving&&<path d={`M${px} ${py}l${35*cosine} ${-35*sine}`} fill="none" stroke="#8d4db3" strokeWidth="2.5" markerEnd={`url(#${id}arrow)`}/>}
+   <text x="20" y="245">Q signed inward; gravity always down</text>
+ </svg>;
+});
+
+const verticalDefaults = { constraint: "string" as VerticalConstraint, mass: "0.5", radius: "1.2", speed: "8.831760866327848", start: "0", angle: "180" };
+
+function VerticalExplorer() {
+ const id = "circle-vertical-" + useId();
+ const [parameters, setParameters] = useState(verticalDefaults);
+ const { constraint, mass, radius, speed, start, angle } = parameters;
+ const change = useCallback((key: string, value: string) => {
+   setParameters(previous=>({...previous, [key]:value}));
+ }, []);
+ let error = "", result: ReturnType<typeof verticalCircle> | undefined;
+ try {
+   if ([mass, radius, speed, start, angle].some(value => !value.trim())) throw Error("Complete all initial data.");
+   if (Number(mass)>5 || Number(radius)>5 || Number(speed)>25 || Number(start)>170 || Number(angle)>530) throw Error("Keep inputs within the displayed ranges.");
+   result = verticalCircle(Number(mass), Number(radius), Number(speed), Number(start), Number(angle), constraint);
+ } catch (cause) {
+   error = cause instanceof Error ? cause.message : "Check the physical arc.";
+ }
+
+ const startDegrees = Number(start) || 0;
+ const range = (key: "mass" | "radius" | "speed" | "start" | "angle", label: string, min: number, max: number, step = .1) =>
+   <ExplorerRange id={id+key} parameter={key} label={label} min={min} max={max} step={step} value={parameters[key]}
+     onChange={change}/>;
+ const forceDirection = result && Math.abs(result.force)>1e-9 ? Math.sign(result.force) : 0;
+
+ return <InteractiveExplorer model="vertical" title="Explore: energy and signed radial force"
+   introduction={<>
+     <GravityNote/>
+     <p>Angles are measured from the downward vertical. This explorer follows the upward starting branch and stops at its first physical event. A rod or threaded wire may exert an outward force.</p>
+   </>}
+   controls={<>
+     <div className={styles.control}>
+       <label htmlFor={id+"constraint"}>Constraint</label>
+       <select id={id+"constraint"} value={constraint} onChange={event=>{
+         const value = event.currentTarget.value as VerticalConstraint;
+         setParameters(previous=>({...previous, constraint:value}));
+       }}>
+         <option value="string">Taut string</option>
+         <option value="inside">Inside one-sided track</option>
+         <option value="rod">Rigid rod</option>
+         <option value="wire">Threaded circular wire</option>
+       </select>
+     </div>
+     {range("mass","Mass (kg)",.1,5)}
+     {range("radius","Circle radius (m)",.2,5)}
+     {range("speed","Initial speed (m/s)",0,25)}
+     {range("start","Starting angle (degrees)",0,170,1)}
+     {range("angle","Requested angle (degrees)",Math.max(0,startDegrees),Math.min(530,startDegrees+360),1)}
+   </>}
+   onReset={()=>setParameters(verticalDefaults)}
+   diagram={result&&<VerticalDiagram id={id} start={result.start} theta={result.theta} radius={Number(radius)}
+     forceDirection={forceDirection} moving={result.speed>1e-9} stopped={result.stopped}/>}
+   results={error?<p role="alert">{error}</p>:result&&<>
+     <div className={styles.readouts} aria-live="polite">
+       <p>Effective bottom parameter k <strong>{shown(result.k)}</strong></p>
+       <p>Shown angle <strong>{shown(result.theta*180/Math.PI)}°</strong></p>
+       <p>Speed squared <strong>{shown(result.speed2)} m²/s²</strong></p>
+       <p>Speed <strong>{shown(result.speed)} m/s</strong></p>
+       <p>Signed inward Q <strong>{shown(result.force)} N</strong></p>
+       <p>First-event / circle condition <strong>{result.event.kind}</strong></p>
+     </div>
+     <Formula tex={String.raw`\[v^2=u^2+2gr(\cos\theta-\cos\theta_0),\]\[Q=m\left(\frac{v^2}{r}+g\cos\theta\right).\]`}/>
+     <p role="status">{result.stopped?"Stopped at the first event: a later requested point is not reached on this constrained upward arc.":result.event.finite?"Current point is physically accessible.":"The top is approached asymptotically, not reached in a finite-time revolution."}</p>
+     <p>A negative signed Q is admissible for a rod or threaded wire, but invalid for an inward-only string or inside normal reaction.</p>
+   </>}
+   prompt="If you lower the initial speed, what physical event will limit the motion first?"
+ />;
 }
 
 function EventsExplorer(){

@@ -114,3 +114,28 @@ Practice reuses its existing resume position and draft. Exam-style offers Resume
 - Chromium at 1280 and 375 px verified the textbook layout, diagrams, marks, keyboard focus on selection, Back and Forward, written attempt and self-assessment indicators, collapsed solutions and exam-set resume. In Moments, opening textbook mode requested four missing statements in one batch alongside the preloaded question. Load more requested the next five in one batch. Selecting a loaded question reused its statement.
 - A synthetic student verified incorrect and correct numeric checks, answer draft restoration, bookmark changes and a saved written self-assessment read in a fresh browser context. The checks also covered legacy exam-item links, Further Pure 2 numeric grading and written solutions, batch limits and access to private account metadata.
 - Chromium also verified Practice resume without an item link, the teacher's worked solution, View as student and the existing administrator package preview.
+
+## Stage 6 · 10 December 2026
+
+Moments and Vertical circular motion use the shared InteractiveExplorer layout. In wide lesson columns, the parameter controls sit beside the capped diagram, with numerical results and formulas grouped beneath the diagram. Narrow columns stack controls, diagram and results. Each range has separately labelled numeric and slider inputs. Each explorer keeps its Reset control and an optional Stop and think prompt.
+
+The inputs remain local to each explorer. Moments reuses its fixed KaTeX markup and skips drawing updates when only the force magnitude changes. Vertical circular motion draws the same swept arc with SVG arc commands, splitting long arcs so a complete revolution renders when the endpoints coincide. The calculation functions, parameter limits and physical assumptions retain their existing definitions.
+
+### Measured interaction performance
+
+Chromium 158.0.8127.109 on Windows, local Webpack standalone builds, guest sessions, off-origin requests blocked, and 4× CPU slowdown. Each row reports medians from three trials of 24 keyboard slider updates per explorer. Time is cumulative browser work across each trial, in milliseconds.
+
+| Explorer and viewport | JavaScript | Layout | Main-thread task time |
+|---|---:|---:|---:|
+| Moments, 1280 px | 99.40 → 90.53 | 43.19 → 49.55 | 649.03 → 651.24 |
+| Vertical circular motion, 1280 px | 68.65 → 68.58 | 36.79 → 44.24 | 612.26 → 666.85 |
+| Moments, 375 px | 77.63 → 62.07 | 32.77 → 41.75 | 479.02 → 504.32 |
+| Vertical circular motion, 375 px | 87.20 → 63.46 | 41.58 → 55.56 | 669.53 → 622.35 |
+
+The desktop diagrams measured 420 → 272 px for Moments and 405 → 272 px for Vertical circular motion. The tested vertical arc's SVG path fell from 3,812 to 106 characters. All slider runs retained the lesson notes and made zero API requests. Chrome recorded one 60 ms long task in the updated desktop Moments trials. The measurements show lower mobile scripting time and higher layout time at both tested widths. Local logs are `.local/stage6-before.log` and `.local/stage6-after-final.log`.
+
+### Verification
+
+- Webpack standalone build, TypeScript, focused ESLint and all 45 native tests passed.
+- Chromium at 1280, 820 and 375 px verified the responsive layout, labelled number fields and sliders, keyboard Reset and prompts, accessible diagram descriptions and formulas without horizontal overflow.
+- Browser checks covered signed and zero moments, invalid values, vertical turning and slackening, the string and rod equality cases, outward wire force, partial and complete arc geometry, and the requested-angle bounds. The existing Vertical circular motion worked solution opened in View as student.
