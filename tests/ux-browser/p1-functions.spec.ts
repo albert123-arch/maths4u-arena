@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import pack from '../../content/original/9709-p1/functions-v1.json';
 import teaching from '../../content/original/9709-p1/functions-study.json';
 
-const base='http://127.0.0.1:3109',out='.local/p1-functions-20261108/screenshots';
+const base=process.env.ARENA_UX_BASE_URL ?? 'http://127.0.0.1:3109',out='.local/p1-functions-20261108/screenshots';
 const coursePath = '/courses/' + pack.course.slug;
 const chapterPath = coursePath + '/chapters/functions';
 const lessonPath = coursePath + '/topics/orig_functions_inverse';
@@ -18,7 +18,7 @@ test('Functions: all five public lessons at desktop and mobile widths',async({pa
   const chapter=await page.goto(base+'/courses/'+pack.course.slug+'?chapter='+pack.chapter.id);expect(chapter?.status()).toBe(200);
   await expect(page).toHaveURL(base + chapterPath);
   await expect(page.locator('a[href="/courses/'+pack.course.slug+'/topics/orig_functions_inverse"]').first()).toBeVisible();
-  for(const l of pack.lessons)for(const width of [1280,390]){
+  for(const l of pack.lessons)for(const width of [1280,375]){
     await page.setViewportSize({width,height:900});
     await page.goto(base+'/courses/'+pack.course.slug+'/topics/'+l.id);
     await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();
@@ -30,10 +30,15 @@ test('Functions: all five public lessons at desktop and mobile widths',async({pa
       await expect(page.locator('[data-study-check]')).toHaveCount(checks);
     } else await expect(page.locator('#examples .square-example')).toHaveCount(4);
     await expect(page.locator('.katex-error')).toHaveCount(0);
-    await expect(page.locator('#challenge .square-challenges button')).toHaveCount(10);
+    await expect(page.locator('#challenge [data-question-viewer] .square-question')).toHaveCount(1);
+    if (l.id === 'orig_functions_inverse_graphs') {
+      const examDiagram = page.locator('#challenge [data-question-viewer] .math-content img').first();
+      await examDiagram.scrollIntoViewIfNeeded();
+      await expect.poll(() => examDiagram.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
     await page.screenshot({path:out+'/'+l.key+'-'+width+'.png',fullPage:true});
-    if(l.key==='restricted'&&width===390)await page.screenshot({path:out+'/restricted-390-viewport.png'});
+    if(l.key==='restricted'&&width===375)await page.screenshot({path:out+'/restricted-375-viewport.png'});
   }
   expect(errors).toEqual([]);
 });
@@ -47,11 +52,11 @@ test('the new Functions lesson and canonical chapter are readable without JavaSc
     await chapters.locator('summary').click();
     await chapters.locator('a[href="' + chapterPath + '"]').click();
     await expect(page).toHaveURL(base + chapterPath);
-    await page.locator('a[href="' + lessonPath + '"]').first().click();
+    await page.locator('a[href="' + lessonPath + '"]:visible').first().click();
     await expect(page).toHaveTitle('Functions, domain, range and inverses | 9709 Pure 1 | Maths4U');
     await expect(page.locator('head link[rel=canonical]')).toHaveAttribute('href', 'https://arena.maths4u.sbs' + lessonPath);
     await expect(page.locator('head meta[name=description]')).toHaveAttribute('content', /test whether a function is one/);
-    await expect(page.getByRole('navigation',{name:'Breadcrumb'}).getByRole('link',{name:'Functions',exact:true})).toHaveAttribute('href', chapterPath);
+    await expect(page.getByRole('navigation',{name:'Breadcrumb'}).locator(`a[href="${chapterPath}"]`)).toHaveText(/Functions$/);
     await expect(page.locator('#reverse-the-mapping header img')).toBeVisible();
     const inverse = page.locator('#inverse-formula article').first();
     await expect(inverse.locator('ol > li:visible')).toHaveCount(4);
@@ -410,13 +415,10 @@ test('inverse answers accept natural notation and the exam route teaches prerequ
   const starter=challenge.locator('.exam-starter').first();
   await starter.locator('summary').first().click();
   await expect(starter.getByText('Find the range of',{exact:false}).first()).toBeVisible();
-  const mixed=challenge.locator('.exam-mixed');
-  const quadratic=mixed.getByRole('button',{name:/A restricted downward quadratic/});
-  await expect(quadratic).toBeHidden();
-  await mixed.locator('summary').click();
-  await quadratic.click();
-  await expect(page.locator('#practice .exam-prerequisites a')).toHaveAttribute('href',restrictedPath);
-  await expect(page).toHaveURL(/item=M4U-9709-P1-FN-20261108-01/);
+  const uid = 'M4U-9709-P1-FN-20261108-01';
+  await page.goto(lessonUrl + '?exam=' + uid + '#challenge');
+  await expect(challenge.locator('[data-question-viewer]')).toHaveAttribute('data-question-id', uid);
+  await expect(challenge.locator('.exam-prerequisites a')).toHaveAttribute('href', restrictedPath);
 });
 
 test('written variants and diagrams retain marks and help boundaries on mobile',async({page})=>{

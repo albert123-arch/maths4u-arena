@@ -13,7 +13,7 @@ import {automaticPoints} from '../src/lib/works';
 import {gradeStudyCheck, studyRevision} from '../src/lib/authored-study';
 import teaching from '../content/original/9709-p1/functions-study.json';
 
-const p=contentPackage('9709-p1-functions');
+const p=contentPackage('9709-p1-functions', '1.0.1');
 const firstLesson = "orig_functions_inverse";
 const compositeLesson = "orig_functions_composite";
 const restrictedLesson = "orig_functions_restricted_inverse";
@@ -36,7 +36,7 @@ test('Functions reuses the five existing lessons and preserves all 200 authored 
 
 test('all complete function answers work, wrong fields and missing restrictions fail, review uses a fresh question',()=>{
   for(const l of p.lessons){
-    const topic=packageTopic(l.id)!,dto=squarePublicLesson(topic),qs=questionsForTopic(l.id);
+    const topic=packageTopic(l.id,p.version)!,dto=squarePublicLesson(topic),qs=questionsForTopic(l.id,p.version);
     const authored = teaching[l.id as keyof typeof teaching];
     assert.equal(dto.examples.length,authored?.examples.length ?? 4);
     assert.equal(!!dto.study,!!authored);

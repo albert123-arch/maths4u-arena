@@ -197,3 +197,7 @@ Inventoried the prepared Pure 1, Mechanics and Statistics 1 sources and checked 
 ## Stage 12A · Quadratics · 10 December 2026
 
 Applied the versioned [Quadratics pilot](arena-stage12a-quadratics.md) on the isolated QA database after a matching dry run. The chapter now uses the shared reader and question viewer and includes the Parabola explorer. Version 1.1.0 adds 41 reviewed questions while retaining the five lesson IDs, all 240 earlier tasks and existing progress. The other Pure 1 chapters await separate approval.
+
+## Stage 12A · Functions · 10 December 2026
+
+Applied the [Functions edition](arena-stage12a-functions.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 41 questions and enables CourseReader and QuestionViewer for the five existing lessons. Inverse graphs gains the source package’s inverse reflection explorer. All 240 earlier tasks, lesson IDs and progress passed before/after checks, and the repeat dry run confirmed all 281 questions were already applied.

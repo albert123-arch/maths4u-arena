@@ -180,6 +180,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "mechanics":
     case "exploration":
     case "parabola":
+    case "inverseReflection":
       return <StudyExplorer block={block} />;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;

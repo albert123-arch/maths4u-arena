@@ -7,6 +7,7 @@
 | 9B | NOT STARTED | Recommended after owner acceptance. Remaining Cambridge 9231 rollout includes Further Pure 1 outside Polar Coordinates and Further Statistics. |
 | 11 | COMPLETE | Scoped to 9709 Pure 1, Mechanics and Statistics 1. The [inventory](arena-content-inventory.md) and [manifest](arena-content-import-manifest.json) select 20 sources and reconcile them with 22 published packages. |
 | 12A · Quadratics | COMPLETE | [Quadratics pilot](arena-stage12a-quadratics.md) applied locally as 1.1.0. Five lessons and 240 tasks retained; 41 new questions. |
+| 12A · Functions | COMPLETE | [Functions edition](arena-stage12a-functions.md) applied locally as 1.1.0. Five lessons and 240 tasks retained; 41 new questions and the inverse reflection explorer. |
 | 12A · remaining Pure 1 and 12B–12C | NOT STARTED | Remaining chapters and courses await separate approval. Validate the 9709 reader and viewer as each course is brought onto the shared layout. |
 | 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 

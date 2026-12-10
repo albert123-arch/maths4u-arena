@@ -277,6 +277,16 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         : section),
     };
   }
+  if (id === "orig_functions_inverse_graphs" && version === "1.1.0") {
+    const lesson = lessons[id];
+    return {
+      ...lesson,
+      updatedOn: "2026-12-10",
+      sections: lesson.sections.map(section => section.id === "reflect-in-the-diagonal"
+        ? { ...section, blocks: [...section.blocks, { kind: "inverseReflection", id: "inverse-reflection-explorer" }] }
+        : section),
+    };
+  }
   if(version==='1.0.0'&&Object.hasOwn(previous9231MechanicsMomentum,id))return (previous9231MechanicsMomentum as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version)&&Object.hasOwn(previous9231MechanicsVariable,id))return (previous9231MechanicsVariable as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(previous9231MechanicsHooke,id))return (previous9231MechanicsHooke as Record<string,AuthoredLesson>)[id];
@@ -334,7 +344,7 @@ export function legacyQuadraticsStudy(lessonId: string) {
       "<h2>" + section.title + "</h2>",
       section.intro,
       ...section.blocks.flatMap(block => {
-        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab" || block.kind === "parabola" || block.kind === "paperTest") return [];
+        if (block.kind === "check" || block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab" || block.kind === "parabola" || block.kind === "inverseReflection" || block.kind === "paperTest") return [];
         return [
           ...("title" in block && block.title ? ["<h3>" + block.title + "</h3>"] : []),
           block.html,
@@ -386,7 +396,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
   if(block.kind==="paperTest")return {...block,questions:block.questions.map(q=>({...q,question:renderContent(q.question),solution:renderContent(q.solution),hint:q.hint?renderContent(q.hint):undefined,marking:q.marking?renderContent(q.marking):undefined}))};
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
-  if (block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab" || block.kind === "parabola") return block;
+  if (block.kind === "example" || block.kind === "exploration" || block.kind === "mechanics" || block.kind === "hooke" || block.kind === "motionlab" || block.kind === "parabola" || block.kind === "inverseReflection") return block;
   return {
     ...block,
     html: renderContent(block.html),

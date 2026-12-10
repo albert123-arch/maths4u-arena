@@ -10,11 +10,14 @@ const PgfExplorer = dynamic(() => import("./pgf-explorer"));
 const MotionExplorer = dynamic(() => import("./motion-explorer"));
 const HookeExplorer = dynamic(() => import("./hooke-explorer"));
 const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
+const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
     case "parabola":
       return <ParabolaExplorer />;
+    case "inverseReflection":
+      return <InverseReflectionExplorer />;
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
     case "hooke":
