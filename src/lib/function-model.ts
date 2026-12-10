@@ -3,6 +3,7 @@ export type FunctionPlot = {
   bounds: [number, number, number, number];
   curves: Curve[];
   axes?: [string, string];
+  vertical?: number;
 };
 export type FunctionModel = {
   title: string;

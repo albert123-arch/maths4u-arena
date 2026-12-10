@@ -305,3 +305,7 @@ The [Chapter 2 edition](arena-stage12d-logarithms.md) adds 35 tasks, five exampl
 ## Stage 12D · Pure 3 Trigonometry · 11 December 2026
 
 The [Chapter 3 edition](arena-stage12d-trigonometry.md) adds 35 tasks, five teaching sections and a protected solution sketch. The isolated import retained 55 prior tasks. The final build passed seven Chromium cases including both viewport widths, A4 print and worked-solution access.
+
+## Stage 12D · Pure 3 Differentiation · 11 December 2026
+
+The [Chapter 4 edition](arena-stage12d-differentiation.md) adds 35 tasks and five teaching sections. The isolated import retained 55 prior tasks. Seven Chromium cases verified both viewport widths, A4 sheets, Classroom Mode and View as student.

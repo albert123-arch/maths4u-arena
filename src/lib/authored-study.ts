@@ -17,6 +17,7 @@ import pure3Logarithms from "../../content/original/9709-p3/logarithmic-and-expo
 import pure3Trigonometry from "../../content/original/9709-p3/trigonometry-study.json";
 import pure3TrigonometryStage12DStudy from "../../content/original/9709-p3/trigonometry-stage12d-study.json";
 import pure3Differentiation from "../../content/original/9709-p3/differentiation-study.json";
+import pure3DifferentiationStage12DStudy from "../../content/original/9709-p3/differentiation-stage12d-study.json";
 import pure3Integration from "../../content/original/9709-p3/integration-study.json";
 import pure3NumericalMethods from "../../content/original/9709-p3/numerical-methods-study.json";
 import pure3Vectors from "../../content/original/9709-p3/vectors-study.json";
@@ -303,13 +304,14 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const pure3AlgebraEdition = version === "1.1.0" ? pure3AlgebraStage12DStudy[id as keyof typeof pure3AlgebraStage12DStudy] : undefined;
   const pure3LogarithmsEdition = version === "1.1.0" ? pure3LogarithmsStage12DStudy[id as keyof typeof pure3LogarithmsStage12DStudy] : undefined;
   const pure3TrigonometryEdition = version === "1.1.0" ? pure3TrigonometryStage12DStudy[id as keyof typeof pure3TrigonometryStage12DStudy] : undefined;
+  const pure3DifferentiationEdition = version === "1.1.0" ? pure3DifferentiationStage12DStudy[id as keyof typeof pure3DifferentiationStage12DStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
     centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition || binomialGeometricEdition ||
-    normalEdition || pure3AlgebraEdition || pure3LogarithmsEdition || pure3TrigonometryEdition) {
+    normalEdition || pure3AlgebraEdition || pure3LogarithmsEdition || pure3TrigonometryEdition || pure3DifferentiationEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
       centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition, binomialGeometricEdition,
-      normalEdition, pure3AlgebraEdition, pure3LogarithmsEdition, pure3TrigonometryEdition]) {
+      normalEdition, pure3AlgebraEdition, pure3LogarithmsEdition, pure3TrigonometryEdition, pure3DifferentiationEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

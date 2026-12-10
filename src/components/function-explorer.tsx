@@ -5,7 +5,7 @@ import type { FunctionModel, FunctionPlot } from "@/lib/function-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], title }: FunctionPlot & { title: string }) {
+function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, title }: FunctionPlot & { title: string }) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
   const y = (value: number) => 255 - 240 * (value - low) / (high - low);
@@ -13,6 +13,7 @@ function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], ti
     <defs><clipPath id={clip}><rect x="25" y="15" width="240" height="240" /></clipPath></defs>
     <path d={`M25 ${y(0)}H265 M${x(0)} 15V255`} stroke="currentColor" opacity=".5" />
     <g clipPath={`url(#${clip})`}>
+      {vertical !== undefined && <path d={`M${x(vertical)} 15V255`} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />}
       {curves.map((curve, index) => {
         let penDown = false;
         const path = Array.from({ length: 161 }, (_, i) => {

@@ -1,0 +1,359 @@
+{
+  "orig_9709_p3_diff_chain": {
+    "sections": [
+      {
+        "id": "p3-differentiation-chain",
+        "title": "Multiply the derivatives of the nested functions",
+        "label": "Multiply the derivatives of the nested functions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Identify the outer function and its argument. Multiply the derivative of the outer function by the derivative of its argument.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differentiation/03_chain_layers.svg",
+              "alt": "Layers of the composition $e^{\\sin(3x)}$ and their derivative factors.",
+              "caption": "<p>Layers of the composition \\(e^{\\sin(3x)}\\) and their derivative factors.</p>",
+              "width": 375,
+              "height": 167
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differentiation-check-chain",
+            "title": "Differentiate a logarithm of a linear function",
+            "prompt": "<p>Differentiate \\(f(x)=\\ln{\\left(5 x + 4 \\right)}\\) with respect to \\(x\\). Work on \\(x&gt;-4/5\\).</p>",
+            "fields": [
+              {
+                "key": "derivative",
+                "label": "Exact derivative",
+                "type": "expression",
+                "expected": "5/(5*x + 4)",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Identify the outermost operation.</p>",
+            "solution": "<p>Let \\(u=5 x + 4\\). The inner derivative is \\(5\\) and the outer derivative with respect to u is \\(\\frac{1}{u}\\). Multiply and substitute u. This gives \\(f^{\\prime}(x)=\\frac{5}{5 x + 4}\\). An equivalent form is \\(\\frac{5}{5 x + 4}\\). Work on \\(x&gt;-4/5\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The argument stays in the outer derivative. Remember the derivative of the argument as a separate factor.</p>"
+          },
+          {
+            "kind": "differentiationLab",
+            "id": "p3-differentiation-lab-chain",
+            "lab": "chain"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Multiply the derivatives of the nested functions",
+        "question": "<p>Differentiate \\(y=e^{\\sin(4x)}\\).</p>",
+        "solution": [
+          "<p>Let \\(u=\\sin(4x)\\), so \\(u&#x27;=4\\cos(4x)\\). The outer derivative is \\(e^u\\). Hence</p>",
+          "<p>\\[\\frac{dy}{dx}=e^u u&#x27;=\\boxed{4\\cos(4x)e^{\\sin(4x)}}.\\]</p>",
+          "<p>Both the exponent and its derivative appear. The expression is valid for all real \\(x\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Elementary derivatives</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Derivative</th><th scope=\"col\">Where it applies</th></tr></thead><tbody><tr><th scope=\"row\">\\(e^x\\)</th><td>\\(e^x\\)</td><td>All real inputs</td></tr><tr><th scope=\"row\">\\(\\ln x\\)</th><td>\\(\\frac1x\\)</td><td>\\(x>0\\)</td></tr><tr><th scope=\"row\">\\(\\sin x\\)</th><td>\\(\\cos x\\)</td><td>Radians</td></tr><tr><th scope=\"row\">\\(\\cos x\\)</th><td>\\(-\\sin x\\)</td><td>Radians</td></tr><tr><th scope=\"row\">\\(\\tan x\\)</th><td>\\(\\sec^2x\\)</td><td>Radians, \\(\\cos x\\ne0\\)</td></tr><tr><th scope=\"row\">\\(\\arctan x\\)</th><td>\\(\\frac1{1+x^2}\\)</td><td>All real inputs</td></tr></tbody></table></div><h2>Apply the chain rule</h2><p>\\(\\big(f(u)\\big)'=f'(u)u'\\). Keep the inner expression.</p><p>\\(\\big(e^u\\big)'=u'e^u\\), \\(\\big(\\ln u\\big)'=\\frac{u'}u\\) for \\(u>0\\), and \\(\\big(\\arctan u\\big)'=\\frac{u'}{1+u^2}\\).</p><p>Example: \\(\\big(\\sin(4x-1)\\big)'=4\\cos(4x-1)\\).</p>",
+      "checks": "<ul><li>Keep coefficients and signs.</li><li>Convert a degree variable to radians before differentiating.</li><li>Check all signs when solving a squared equation for a gradient.</li></ul>",
+      "examTip": "<p>Write the derivative before substituting a point. Check logarithm arguments and any zero denominator in the original function.</p><p>The argument stays in the outer derivative. Remember the derivative of the argument as a separate factor.</p>"
+    }
+  },
+  "orig_9709_p3_diff_product_quotient": {
+    "sections": [
+      {
+        "id": "p3-differentiation-product_quotient",
+        "title": "Identify each factor and its derivative",
+        "label": "Identify each factor and its derivative",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>For a product, hold one factor fixed in each derivative term. For a quotient, preserve the order of subtraction.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differentiation/04_product_area.svg",
+              "alt": "The two added strips and the small corner explain the two terms of the product rule.",
+              "caption": "<p>The two added strips and the small corner explain the two terms of the product rule.</p>",
+              "width": 315,
+              "height": 200
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differentiation-check-product_quotient",
+            "title": "Differentiate a rational quotient",
+            "prompt": "<p>Differentiate \\(f(x)=\\frac{x^{2} + 2}{3 x - 4}\\) with respect to \\(x\\). Work wherever the original expression is differentiable.</p>",
+            "fields": [
+              {
+                "key": "derivative",
+                "label": "Exact derivative",
+                "type": "expression",
+                "expected": "(3*x^2 - 8*x - 6)/(3*x - 4)^2",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Use the quotient rule or an equivalent product form</p>",
+            "solution": "<p>Let \\(u=x^{2} + 2,\\ v=3 x - 4\\). Then \\(u&#x27;=2 x,\\ v&#x27;=3\\). Apply \\(\\frac{vu&#x27;-uv&#x27;}{v^2}\\). This gives \\(f^{\\prime}(x)=\\frac{2 x}{3 x - 4} - \\frac{3 \\left(x^{2} + 2\\right)}{\\left(3 x - 4\\right)^{2}}\\). An equivalent form is \\(\\frac{3 x^{2} - 8 x - 6}{\\left(3 x - 4\\right)^{2}}\\). Work wherever the original expression is differentiable.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Simplifying a quotient can leave a hole in its original domain.</p>"
+          },
+          {
+            "kind": "differentiationLab",
+            "id": "p3-differentiation-lab-product_quotient",
+            "lab": "product_quotient"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Identify each factor and its derivative",
+        "question": "<p>Find the derivative of \\(y=(x^2+1)e^{-2x}\\).</p>",
+        "solution": [
+          "<p>$$\\begin{aligned}</p><p>u&amp;=x^2+1,&amp;u&#x27;&amp;=2x,\\\\</p><p>v&amp;=e^{-2x},&amp;v&#x27;&amp;=-2e^{-2x}.</p><p>\\end{aligned}$$</p>",
+          "<p>Apply the product rule and factorise the common exponential:</p>",
+          "<p>$$\\begin{aligned}</p><p>y&#x27;&amp;=2xe^{-2x}-2(x^2+1)e^{-2x}\\\\</p><p>&amp;=\\boxed{-2e^{-2x}(x^2-x+1)}.</p><p>\\end{aligned}$$</p>",
+          "<p>The quadratic \\(x^2-x+1=(x-1/2)^2+3/4\\) is positive; hence this derivative is negative for all real \\(x\\). The curve is strictly decreasing. Factorisation can reveal much more than an expanded expression.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Differentiate one part at a time</h2><p>\\((uv)'=u'v+uv'\\).</p><p>\\(\\left(\\frac uv\\right)'=\\frac{vu'-uv'}{v^2}\\), where \\(v\\ne0\\).</p><h2>Choose the shortest valid route</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Shape</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">\\(u+v\\)</th><td>Differentiate separately.</td></tr><tr><th scope=\"row\">\\(uv\\)</th><td>Use the product rule when both factors vary.</td></tr><tr><th scope=\"row\">\\(\\frac uv\\)</th><td>Simplify if helpful, or use the quotient rule.</td></tr><tr><th scope=\"row\">\\(f(u)\\)</th><td>Use the chain rule to differentiate a composite inside either rule.</td></tr></tbody></table></div><h2>Use the factorised derivative</h2><p>For \\(y=(x+2)e^{-x}\\), \\(y'=-(x+1)e^{-x}\\). Its sign changes from positive to negative at \\(x=-1\\), giving a local maximum.</p>",
+      "checks": "<ul><li>Include the chain factor in a composite.</li><li>Square the denominator of a quotient.</li><li>Record the original excluded inputs.</li></ul>",
+      "examTip": "<p>When classifying a stationary point, show the sign of the derivative on both sides.</p><p>Simplifying a quotient can leave a hole in its original domain.</p>"
+    }
+  },
+  "orig_9709_p3_diff_implicit": {
+    "sections": [
+      {
+        "id": "p3-differentiation-implicit",
+        "title": "Find the tangent slope on the chosen branch",
+        "label": "Find the tangent slope on the chosen branch",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Treat y as a function of x. Collect the terms with dy/dx, then substitute the coordinates of the given point.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differentiation/06_implicit_ellipse.svg",
+              "alt": "An implicit ellipse has two y-values for many x-values. Tangent and normal directions vary with the branch.",
+              "caption": "<p>An implicit ellipse has two y-values for many x-values. Tangent and normal directions vary with the branch.</p>",
+              "width": 299,
+              "height": 247
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differentiation-check-implicit",
+            "title": "Evaluate the gradient on an implicit curve",
+            "prompt": "<p>Find the exact gradient of the tangent to \\(2 x^{2} + y^{2} - 9=0\\) at \\(\\left( 2, \\  1\\right)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "-4"
+              }
+            ],
+            "hint": "<p>Differentiate the relation before substituting.</p>",
+            "solution": "<p>Implicit differentiation gives \\((4 x)+(2 y)\\frac{dy}{dx}=0\\). At the point this becomes \\(8+(2)\\frac{dy}{dx}=0\\). The tangent gradient is \\(-4\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A zero denominator can indicate a vertical tangent when the numerator is nonzero.</p>"
+          },
+          {
+            "kind": "differentiationLab",
+            "id": "p3-differentiation-lab-implicit",
+            "lab": "implicit"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Find the tangent slope on the chosen branch",
+        "question": "<p>Find \\(dy/dx\\) for \\(x^2y+2y^3=10\\), then find the gradient at \\((\\sqrt8,1)\\).</p>",
+        "solution": [
+          "<p>\\[2xy+x^2y&#x27;+6y^2y&#x27;=0.\\]</p>",
+          "<p>\\[\\boxed{y&#x27;=-\\frac{2xy}{x^2+6y^2}}.\\]</p>",
+          "<p>At the given point, \\(x^2=8\\), so the gradient is \\(-2\\sqrt8/14=\\boxed{-2\\sqrt2/7}\\). The point lies on the original curve because \\(8+2=10\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Differentiate with respect to x</h2><p>\\(\\frac{\\mathrm d}{\\mathrm dx}(y^n)=ny^{n-1}y'\\) and \\(\\frac{\\mathrm d}{\\mathrm dx}(xy)=y+xy'\\). Collect terms as \\(A+B y'=0\\).</p><h2>Check the coefficients first</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Case</th><th scope=\"col\">Tangent</th></tr></thead><tbody><tr><th scope=\"row\">\\(B\\ne0\\)</th><td>\\(m=-\\frac AB\\)</td></tr><tr><th scope=\"row\">\\(A=0,\\ B\\ne0\\)</th><td>Horizontal</td></tr><tr><th scope=\"row\">\\(B=0,\\ A\\ne0\\)</th><td>Vertical</td></tr><tr><th scope=\"row\">\\(A=B=0\\)</th><td>Need further information</td></tr></tbody></table></div><h2>One example</h2><p>\\(x^2+2y^2=17\\) gives \\(2x+4y\\,y'=0\\). At \\((3,2)\\) the tangent gradient is \\(-\\frac34\\) and the normal gradient is \\(\\frac43\\).</p>",
+      "checks": "<ul><li>Check the original point and the logarithm domain if needed.</li><li>Keep the chain and product terms.</li><li>Use the contact point in the line equation.</li></ul>",
+      "examTip": "<p>For a vertical tangent \\(x=a\\), the normal is \\(y=b\\) through \\((a,b)\\). The negative-reciprocal rule is for finite non-zero slopes.</p><p>A zero denominator can indicate a vertical tangent when the numerator is nonzero.</p>"
+    }
+  },
+  "orig_9709_p3_diff_parametric": {
+    "sections": [
+      {
+        "id": "p3-differentiation-parametric",
+        "title": "Use the two rates to determine a tangent",
+        "label": "Use the two rates to determine a tangent",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Differentiate both coordinates with respect to the parameter and divide where the x-rate is nonzero.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differentiation/07_parametric_ellipse.svg",
+              "alt": "The ellipse $x=3\\cos t, y=2\\sin t$ with a tangent and normal at $t=\\pi/4$.",
+              "caption": "<p>The ellipse \\(x=3\\cos t, y=2\\sin t\\) with a tangent and normal at \\(t=\\pi/4\\).</p>",
+              "width": 360,
+              "height": 253
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differentiation-check-parametric",
+            "title": "Evaluate the gradient at a given parameter",
+            "prompt": "<p>For \\(x=t^{2} + 1,\\quad y=t^{3} - 2 t\\), find the exact gradient at \\(t=2\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "5/2"
+              }
+            ],
+            "hint": "<p>Evaluate the coordinates and both derivatives at the same parameter.</p>",
+            "solution": "<p>At this parameter the point is \\(\\left( 5, \\  4\\right)\\). The coordinate derivatives are \\(4\\) and \\(10\\). Their ratio is \\(\\frac{5}{2}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Check each original parameter restriction. When the x-rate is zero and the y-rate is nonzero, the tangent is vertical.</p>"
+          },
+          {
+            "kind": "differentiationLab",
+            "id": "p3-differentiation-lab-parametric",
+            "lab": "parametric"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Use the two rates to determine a tangent",
+        "question": "<p>For \\(x=e^{3t}\\), \\(y=te^{2t}\\), find the gradient in terms of \\(t\\) and the tangent at \\(t=0\\).</p>",
+        "solution": [
+          "<p>\\[\\frac{dx}{dt}=3e^{3t},\\qquad \\frac{dy}{dt}=e^{2t}(1+2t).\\]</p>",
+          "<p>\\[\\boxed{\\frac{dy}{dx}=\\frac{1+2t}{3e^t}}.\\]</p>",
+          "<p>At \\(t=0\\), \\((x,y)=(1,0)\\) and \\(m=1/3\\). The tangent is \\(\\boxed{y=(x-1)/3}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Differentiate both coordinates</h2><p>Compute \\(\\frac{\\mathrm dx}{\\mathrm dt}\\) and \\(\\frac{\\mathrm dy}{\\mathrm dt}\\) separately. If the x-rate is non-zero, use \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{\\dfrac{\\mathrm dy}{\\mathrm dt}}{\\dfrac{\\mathrm dx}{\\mathrm dt}}\\).</p><h2>Check zero rates before dividing</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">x-rate</th><th scope=\"col\">y-rate</th><th scope=\"col\">Tangent</th></tr></thead><tbody><tr><th scope=\"row\">Non-zero</th><td>Zero</td><td>Horizontal</td></tr><tr><th scope=\"row\">Zero</th><td>Non-zero</td><td>Vertical</td></tr><tr><th scope=\"row\">Zero</th><td>Zero</td><td>Investigate</td></tr></tbody></table></div><h2>One example</h2><p>\\(x=t^2+1\\) and \\(y=t^3-2t\\) give point \\((5,4)\\) at \\(t=2\\). Divide \\(10\\) by \\(4\\). The tangent is \\(y-4=\\frac52(x-5)\\).</p>",
+      "checks": "<ul><li>Find both rates at the same parameter.</li><li>Find the contact point from the original equations.</li><li>Check all parameter values if a point is given.</li></ul>",
+      "examTip": "<p>The normal has gradient \\(-\\frac1m\\) for a finite non-zero tangent gradient \\(m\\). A vertical tangent has a horizontal normal.</p><p>Check each original parameter restriction. When the x-rate is zero and the y-rate is nonzero, the tangent is vertical.</p>"
+    }
+  },
+  "orig_9709_p3_diff_applications": {
+    "sections": [
+      {
+        "id": "p3-differentiation-applications",
+        "title": "Read tangent and normal directions from a gradient",
+        "label": "Read tangent and normal directions from a gradient",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find the coordinates and the derivative at the same point. Use the negative reciprocal of a nonzero slope for the normal.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differentiation/09_stationary_signs.svg",
+              "alt": "First derivative sign patterns distinguish a maximum, minimum and horizontal non-turning point. The latter is enrichment.",
+              "caption": "<p>First derivative sign patterns distinguish a maximum, minimum and horizontal non-turning point. The latter is enrichment.</p>",
+              "width": 520,
+              "height": 181
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differentiation-check-applications",
+            "title": "Combine a trigonometric and exponential derivative",
+            "prompt": "<p>Find the exact gradient of \\(y=\\sin{\\left(x \\right)} + e^{- 2 x}\\) at \\(x=0\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "-1"
+              }
+            ],
+            "hint": "<p>Differentiate before substituting.</p>",
+            "solution": "<p>Differentiate: \\(y^{\\prime}=\\left(e^{2 x} \\cos{\\left(x \\right)} - 2\\right) e^{- 2 x}\\). Substitute \\(0\\) to obtain \\(-1\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>When both first and second derivatives are zero, inspect the first derivative on both sides before classifying a stationary point.</p>"
+          },
+          {
+            "kind": "differentiationLab",
+            "id": "p3-differentiation-lab-applications",
+            "lab": "applications"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read tangent and normal directions from a gradient",
+        "question": "<p>Find the normal to \\(y=\\ln(3x+1)\\) at \\(x=1\\).</p>",
+        "solution": [
+          "<p>The point is \\((1,\\ln4)\\). Since \\(y&#x27;=3/(3x+1)\\), its tangent gradient is \\(3/4\\). The normal is</p>",
+          "<p>\\[\\boxed{y-\\ln4=-\\frac43(x-1)}.\\]</p>",
+          "<p>Its intercepts and coefficients may be left exact. Do not round \\(\\ln4\\) unless requested.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Start with the derivative and point of contact. For finite \\(m\\ne0\\), the tangent is \\(y-y_0=m(x-x_0)\\); use \\(-\\frac1m\\) for the normal.</p>",
+      "checks": "<ul><li>If the tangent is horizontal, the normal is \\(x=x_0\\); if the tangent is vertical, the normal is \\(y=y_0\\).</li><li>For a given tangent match the value and the slope at contact.</li><li>Factor \\(f'(x)\\). Check its sign on both sides of every zero.</li><li>For a given gradient, solve the slope condition with the original curve and verify every candidate.</li></ul><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Signs of \\(f'\\)</th><th scope=\"col\">Classification</th></tr></thead><tbody><tr><th scope=\"row\">Positive to negative</th><td>Local maximum</td></tr><tr><th scope=\"row\">Negative to positive</th><td>Local minimum</td></tr><tr><th scope=\"row\">Same on both sides</th><td>Stationary with no turn</td></tr></tbody></table></div>",
+      "examTip": "<p>State whether your slope is for the tangent or the normal. Use the coordinates of the point of contact when writing the line.</p><p>When both first and second derivatives are zero, inspect the first derivative on both sides before classifying a stationary point.</p>"
+    }
+  }
+}
