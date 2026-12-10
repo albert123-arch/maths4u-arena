@@ -22,7 +22,7 @@
 | 12B · Mechanics | COMPLETE LOCALLY | The last Mechanics chapter was committed in `f28de806`. See the [progress log](arena-ux-progress.md#stage-12b--power--10-december-2026). |
 | 12C · Statistics 1 | IN PROGRESS | Chapter 1 was committed in `16abc3b2`. Chapters 2–8 follow the [authorized queue](arena-chapter-integration-queue.md#12c--9709-probability--statistics-1). |
 | 12D · Pure 3 | QUEUED | Chapters 1–11 follow Statistics 1 in the [authorized queue](arena-chapter-integration-queue.md#12d--9709-pure-mathematics-3). |
-| 12G · IGCSE 0580 | QUEUED | The seven supplied chapters follow Pure 3 in the [authorized queue](arena-chapter-integration-queue.md#12g--igcse-mathematics-0580). |
+| 12G · IGCSE 0580 | QUEUED | The nine supplied chapters follow Pure 3 in the [authorized queue](arena-chapter-integration-queue.md#12g--igcse-mathematics-0580). |
 
 ## Verified local preview
 

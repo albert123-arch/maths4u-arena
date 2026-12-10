@@ -1,6 +1,6 @@
 # Authorized Arena chapter integration queue
 
-The owner approved this order on 10 December 2026. Complete and commit each chapter locally, then continue with the next listed chapter. Finish the queue after IGCSE 0580 Chapter 7. Pause at a specific unresolved validation blocker and record the chapter, evidence and remaining work.
+The owner approved this order on 10 December 2026. Complete and commit each chapter locally, then continue with the next listed chapter. Finish the queue after IGCSE 0580 Chapter 9. Pause at a specific unresolved validation blocker and record the chapter, evidence and remaining work.
 
 For each chapter, confirm the authoritative source and SHA-256, map the supplied lessons to the current Arena IDs, review provenance and deduplicate the bank. Dry-run the isolated import before applying it. Verify previous task and lesson IDs, immutable versions, assignments, archive records and student progress. Run the supplied mathematical checks and Arena tests, including KaTeX, supported inputs, diagrams, print output, lesson and question flows at 375 and 1280 px and worked-solution access in View as student. Update this queue and the progress log in the chapter’s local commit. Push, deployment and production operations require a separate owner instruction.
 
@@ -50,3 +50,5 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` |
 | 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` |
 | 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` |
+| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` |
+| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` |

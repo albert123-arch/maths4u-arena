@@ -74,6 +74,6 @@ Chapters 1–3 cover official 5.1. Authoring chapter 4 is Probability (5.3). Cha
 2. **12B, independently authorized** · Start with Velocity and Acceleration. Keep the existing five syllabus chapters and use the source modules as additions to them. Reuse the proven 9709 layout and test both Mechanics answer handling and supported explorer behaviour.
 3. **12C** · Continue Statistics 1 in source chapter order from Chapter 2. Chapter 1 was committed in `16abc3b2`. Preserve separate review and assessment workflows.
 4. **12D** · Integrate Pure 3 chapters 1–11 after Statistics 1. Reconcile the two Integration sources and the overlapping Further Calculus modules before import.
-5. **12G** · Integrate the specified IGCSE 0580 chapters 1–7 after Pure 3. The [chapter queue](arena-chapter-integration-queue.md) records sources, destinations and the one-commit boundary for every chapter.
+5. **12G** · Integrate the specified IGCSE 0580 chapters 1–9 after Pure 3. The [chapter queue](arena-chapter-integration-queue.md) records sources, destinations and the one-commit boundary for every chapter.
 
 For each later batch, confirm the pinned source checksum and provenance, review identity mappings and duplicates, and use an isolated dry run before application. Keep existing assignments, attempts, bookmarks and archived material. Verify the chapter and chosen question routes, staff tools and applicable classroom resources before recording the batch as fully integrated.
