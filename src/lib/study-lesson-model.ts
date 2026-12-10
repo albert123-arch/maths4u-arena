@@ -22,6 +22,7 @@ export type StudyBlock =
   | { kind: "inverseReflection"; id: string }
   | { kind: "lineCircle"; id: string }
   | { kind: "arcChord"; id: string }
+  | { kind: "unitCircle"; id: string }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
   | {kind:"hooke";id:string;exploration:string}

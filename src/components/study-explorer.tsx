@@ -13,6 +13,7 @@ const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
+const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -24,6 +25,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <LineCircleExplorer />;
     case "arcChord":
       return <ArcChordExplorer />;
+    case "unitCircle":
+      return <UnitCircleExplorer />;
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
     case "hooke":

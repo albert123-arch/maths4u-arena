@@ -69,7 +69,7 @@ test("the model and viewer are available in the new chapter edition and keep leg
   assert(usesExamQuestionViewer(topic));
   assert(topic.compatibleVersions?.includes(previous.version));
   assert(usesSharedCourseReader("maths4u-9709-p1", current.key));
-  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-trigonometry"));
+  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-series"));
   const blocks = (version: string) => studyLayout(topic.lessonId, version)!.study.sections.flatMap(s => s.blocks);
   assert(!blocks(previous.version).some(block => block.kind === "arcChord"));
   assert(blocks(current.version).some(block => block.kind === "arcChord" && isExplorerBlock(block)));

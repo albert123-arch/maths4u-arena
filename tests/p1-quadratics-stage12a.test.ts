@@ -60,7 +60,7 @@ test("the reviewed questions keep exact answers and written subpart marks", () =
 test("Quadratics keeps the shared reader and its explorer is edition specific", () => {
   const topic = packageTopic("orig_quadratics_completing_square", current.version)!;
   assert(usesExamQuestionViewer(topic));
-  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-trigonometry"));
+  assert(!usesSharedCourseReader("maths4u-9709-p1", "9709-p1-series"));
   assert(!usesSharedCourseReader("maths4u-9709-p1"));
   const hasExplorer = (version: string) => studyLayout(topic.lessonId, version)?.study.sections
     .some(section => section.blocks.some(block => block.kind === "parabola"));
