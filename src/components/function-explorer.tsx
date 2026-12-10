@@ -5,7 +5,7 @@ import type { FunctionModel, FunctionPlot } from "@/lib/function-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, title }: FunctionPlot & { title: string }) {
+function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title }: FunctionPlot & { title: string }) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
   const y = (value: number) => 255 - 240 * (value - low) / (high - low);
@@ -29,8 +29,9 @@ function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], ve
           penDown = true;
           return `${command}${x(domain)},${y(value)}`;
         }).join(" ");
-        return <path key={index} d={path} fill="none" stroke={index === 1 ? "currentColor" : "var(--c-primary)"}
-          strokeWidth="2" strokeDasharray={index === 1 ? "4 4" : undefined} />;
+        const reference = index === 1 && !solid;
+        return <path key={index} d={path} fill="none" stroke={reference ? "currentColor" : "var(--c-primary)"}
+          strokeWidth="2" strokeDasharray={reference ? "4 4" : undefined} />;
       })}
       {trail && <polyline points={trail.map(([u, v]) => `${x(u)},${y(v)}`).join(" ")}
         fill="none" stroke="currentColor" strokeWidth="1.5" />}

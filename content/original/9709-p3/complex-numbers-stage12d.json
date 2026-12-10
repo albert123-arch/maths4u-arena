@@ -1,0 +1,1562 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "retiredQuestions": [],
+  "practicePool": true,
+  "questions": [
+    {
+      "id": "P3-C11-MCQ-002",
+      "family_uid": "P3-C11-MCQ-002",
+      "lesson": "cartesian",
+      "title": "Reduce an integer power of i",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(-1\\)",
+            "B": "\\(-i\\)",
+            "C": "\\(i\\)",
+            "D": "\\(1\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>What is \\(i^{203}\\)?</p>",
+      "answer_html": "<p>\\(-i\\)</p>",
+      "hint_html": "<p>Divide the exponent by 4.</p>",
+      "solution_html": "<p>\\(203=4(50)+3\\).</p><p>\\(i^4=1\\), so only \\(i^3=-i\\) remains.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-002. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-003",
+      "family_uid": "P3-C11-SHORT-003",
+      "lesson": "cartesian",
+      "title": "Recover the real and imaginary parts from the conjugate",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Complex number z",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "7-3*i"
+        }
+      ],
+      "prompt_html": "<p>If \\(z+z^*=14\\) and \\(z-z^*=-6i\\), find \\(z\\).</p>",
+      "answer_html": "<p>\\(7-3i\\)</p>",
+      "hint_html": "<p>Add the equations.</p>",
+      "solution_html": "<p>Adding the equations eliminates \\(z^*\\) and gives \\(2z=14-6i\\).</p><p>Divide both components by 2 to obtain \\(z=7-3i\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-003. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-001",
+      "family_uid": "P3-C11-EXAM-001",
+      "lesson": "cartesian",
+      "title": "Solve an equation involving a conjugate",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(2z+z^*=9-4i\\). (a) Find \\(z\\). [2] (b) Give its modulus. [1]</p>",
+      "answer_html": "<p>\\(3-4i\\), 5</p>",
+      "hint_html": "<p>Collect the real and imaginary terms separately.</p>",
+      "solution_html": "<p>(a) Let \\(z=x+iy\\). Then \\(2z+z^*=3x+iy\\).</p><p>(a) Comparison gives \\(x=3,y=-4\\), so \\(z=3-4i\\).</p><p>(b) \\(|z|=\\sqrt{9+16}=5\\).</p>",
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Let \\(z=x+iy\\). Then \\(2z+z^*=3x+iy\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Comparison gives \\(x=3,y=-4\\), so \\(z=3-4i\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Follow through a consistent earlier result. \\(|z|=\\sqrt{9+16}=5\\).</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-001. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-002",
+      "family_uid": "P3-C11-EXAM-002",
+      "lesson": "cartesian",
+      "title": "Find a parameter by vanishing imaginary part",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(z=(a+i)(2-3i)\\) for real \\(a\\). (a) Express \\(z\\) in Cartesian form. [2] (b) Find \\(a\\) for which \\(z\\) is real and state that real value. [2]</p>",
+      "answer_html": "<p>\\(2a+3+(2-3a)i\\), \\(a=2/3\\), \\(13/3\\)</p>",
+      "hint_html": "<p>Set only the imaginary part to zero.</p>",
+      "solution_html": "<p>(a) Expand to \\(2a-3ai+2i-3i^2\\).</p><p>(a) Thus \\(z=2a+3+(2-3a)i\\).</p><p>(b) Solve \\(2-3a=0\\) for \\(a=2/3\\).</p><p>(b) The value is \\(4/3+3=13/3\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Expand to \\(2a-3ai+2i-3i^2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Thus \\(z=2a+3+(2-3a)i\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Solve \\(2-3a=0\\) for \\(a=2/3\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The value is \\(4/3+3=13/3\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-002. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-005",
+      "family_uid": "P3-C11-MCQ-005",
+      "lesson": "cartesian",
+      "title": "Choose the conjugate that rationalises the denominator",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(2+5i\\)",
+            "B": "\\(5+2i\\)",
+            "C": "\\(5-2i\\)",
+            "D": "\\(-5+2i\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which factor rationalises a denominator \\(5-2i\\) by giving 29?</p>",
+      "answer_html": "<p>\\(5+2i\\)</p>",
+      "hint_html": "<p>Use a conjugate product.</p>",
+      "solution_html": "<p>\\((5-2i)(5+2i)=25-4i^2\\).</p><p>This is \\(25+4=29\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-005. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-007",
+      "family_uid": "P3-C11-SHORT-007",
+      "lesson": "cartesian",
+      "title": "Write a quotient in Cartesian form",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Cartesian form",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "2+3*i"
+        }
+      ],
+      "prompt_html": "<p>Write \\((7+4i)/(2-i)\\) in Cartesian form.</p>",
+      "answer_html": "<p>\\(2+3i\\)</p>",
+      "hint_html": "<p>Use \\(2+i\\).</p>",
+      "solution_html": "<p>\\((7+4i)(2+i)=10+15i\\) and \\((2-i)(2+i)=5\\).</p><p>Divide both parts by 5.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-007. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-006",
+      "family_uid": "P3-C11-EXAM-006",
+      "lesson": "cartesian",
+      "title": "Calculate a quotient and its principal argument",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Let \\(u=5-i\\) and \\(v=2-3i\\). (a) Show full working to find \\(u/v\\). [3] (b) Give its principal argument. [1]</p>",
+      "answer_html": "<p>\\(1+i\\), \\(\\pi/4\\)</p>",
+      "hint_html": "<p>Use \\(v^*\\) and check the quadrant.</p>",
+      "solution_html": "<p>(a) Multiply numerator and denominator by \\(2+3i\\).</p><p>(a) The numerator is \\(10+15i-2i+3=13+13i\\) and denominator 13.</p><p>(a) Thus \\(u/v=1+i\\).</p><p>(b) Equal positive coordinates give \\(\\pi/4\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Multiply numerator and denominator by \\(2+3i\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The numerator is \\(10+15i-2i+3=13+13i\\) and denominator 13.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Thus \\(u/v=1+i\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Follow through a consistent earlier result. Equal positive coordinates give \\(\\pi/4\\).</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-006. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-007",
+      "family_uid": "P3-C11-EXAM-007",
+      "lesson": "cartesian",
+      "title": "Solve and verify two complex equations",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(u+v=3+i\\) and \\(u+iv=1+5i\\). (a) Determine \\(v\\). [2] (b) Find \\(u\\) and verify the second equation. [2]</p>",
+      "answer_html": "<p>\\(v=3-i\\), \\(u=2i\\)</p>",
+      "hint_html": "<p>Eliminate \\(u\\).</p>",
+      "solution_html": "<p>(a) Subtraction gives \\((i-1)v=-2+4i\\).</p><p>(a) \\(v=(-2+4i)(-1-i)/2=(6-2i)/2=3-i\\).</p><p>(b) \\(u=3+i-v=2i\\).</p><p>(b) \\(2i+i(3-i)=1+5i\\), as required.</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Subtraction gives \\((i-1)v=-2+4i\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(v=(-2+4i)(-1-i)/2=(6-2i)/2=3-i\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Follow through a consistent earlier result. \\(u=3+i-v=2i\\).</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(2i+i(3-i)=1+5i\\), as required.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-007. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-010",
+      "family_uid": "P3-C11-MCQ-010",
+      "lesson": "modulus_argument",
+      "title": "Recognise that zero has no argument",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(|0|\\)",
+            "B": "\\(\\operatorname{Re}0\\)",
+            "C": "\\(\\arg 0\\)",
+            "D": "\\(0^*\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which quantity is undefined?</p>",
+      "answer_html": "<p>\\(\\arg 0\\)</p>",
+      "hint_html": "<p>A direction needs a non-zero vector.</p>",
+      "solution_html": "<p>The origin has no direction from itself.</p><p>The other three quantities equal 0.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-010. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-013",
+      "family_uid": "P3-C11-SHORT-013",
+      "lesson": "modulus_argument",
+      "title": "Read the modulus and the correct quadrant angle",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "modulus",
+          "label": "Exact modulus",
+          "type": "number",
+          "expected": "2"
+        },
+        {
+          "key": "argument",
+          "label": "Principal argument in radians",
+          "type": "number",
+          "expected": "5*pi/6"
+        }
+      ],
+      "prompt_html": "<p>Find the modulus and principal argument of \\(-\\sqrt3+i\\).</p>",
+      "answer_html": "<p>\\(2,5\\pi/6\\)</p>",
+      "hint_html": "<p>Locate the quadrant.</p>",
+      "solution_html": "<p>\\(r=\\sqrt{3+1}=2\\).</p><p>The reference angle is \\(\\pi/6\\) in quadrant II, giving \\(5\\pi/6\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-013. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-011",
+      "family_uid": "P3-C11-EXAM-011",
+      "lesson": "modulus_argument",
+      "title": "Give arguments in two specified intervals",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Let \\(z=-5-12i\\). (a) Give its modulus and principal argument exactly. [2] (b) Give the argument of \\(-z^*\\) in \\([0,2\\pi)\\). [2]</p>",
+      "answer_html": "<p>\\(13,-\\pi+\\tan^{-1}(12/5)\\), \\(2\\pi-\\tan^{-1}(12/5)\\)</p>",
+      "hint_html": "<p>Locate each point before calculating.</p>",
+      "solution_html": "<p>(a) \\(\\sqrt{25+144}=13\\).</p><p>(a) The third quadrant gives \\(-\\pi+\\tan^{-1}(12/5)\\).</p><p>(b) \\(-z^*=5-12i\\) lies in quadrant IV.</p><p>(b) The positive turn is \\(2\\pi-\\tan^{-1}(12/5)\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(\\sqrt{25+144}=13\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The third quadrant gives \\(-\\pi+\\tan^{-1}(12/5)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. \\(-z^*=5-12i\\) lies in quadrant IV.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The positive turn is \\(2\\pi-\\tan^{-1}(12/5)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-011. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-012",
+      "family_uid": "P3-C11-EXAM-012",
+      "lesson": "modulus_argument",
+      "title": "Find a parameter and a principal argument",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(z=(p+1)+(p-1)i\\) with \\(p\\) real. (a) Find \\(p\\) if \\(|z|=\\sqrt{20}\\). [2] (b) Select the value for which the point is in quadrant III and state the argument there in \\((-\\pi,\\pi]\\). [2]</p>",
+      "answer_html": "<p>\\(p=\\pm3\\), \\(p=-3\\), \\(-\\pi+\\tan^{-1}2\\)</p>",
+      "hint_html": "<p>Check both component signs.</p>",
+      "solution_html": "<p>(a) \\((p+1)^2+(p-1)^2=20\\).</p><p>(a) \\(2p^2+2=20\\) gives \\(p=\\pm3\\).</p><p>(b) \\(p=-3\\) gives \\(-2-4i\\).</p><p>(b) The reference angle is \\(\\tan^{-1}2\\), so subtract \\(\\pi\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. \\((p+1)^2+(p-1)^2=20\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(2p^2+2=20\\) gives \\(p=\\pm3\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(p=-3\\) gives \\(-2-4i\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The reference angle is \\(\\tan^{-1}2\\), so subtract \\(\\pi\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-012. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-014",
+      "family_uid": "P3-C11-MCQ-014",
+      "lesson": "polar",
+      "title": "Reduce the argument after division",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(0\\)",
+            "B": "\\(2\\pi-4\\)",
+            "C": "\\(4-2\\pi\\)",
+            "D": "\\(-4\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>If \\(\\arg u=-2\\) and \\(\\arg v=2\\) in radians, what is the principal argument of \\(u/v\\)?</p>",
+      "answer_html": "<p>\\(2\\pi-4\\)</p>",
+      "hint_html": "<p>First subtract the angles.</p>",
+      "solution_html": "<p>\\(-2-2=-4&lt;-\\pi\\).</p><p>Add \\(2\\pi\\) to enter the principal interval.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-014. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-019",
+      "family_uid": "P3-C11-SHORT-019",
+      "lesson": "polar",
+      "title": "Convert exponential form to Cartesian form",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Cartesian form",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "-2+2*i"
+        }
+      ],
+      "prompt_html": "<p>Express \\(2\\sqrt2e^{3\\pi i/4}\\) in Cartesian form.</p>",
+      "answer_html": "<p>\\(-2+2i\\)</p>",
+      "hint_html": "<p>Resolve into horizontal and vertical components.</p>",
+      "solution_html": "<p>Cosine and sine are \\(-1/\\sqrt2\\) and \\(1/\\sqrt2\\).</p><p>Multiply by \\(2\\sqrt2\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-019. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-015",
+      "family_uid": "P3-C11-EXAM-015",
+      "lesson": "polar",
+      "title": "Multiply and convert to Cartesian form",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Let \\(u=1-i\\) and \\(v=2e^{7\\pi i/12}\\). (a) Write \\(u\\) in exponential form. [1] (b) Express \\(uv\\) in Cartesian form. [3]</p>",
+      "answer_html": "<p>\\(\\sqrt2 e^{-\\pi i/4}\\), \\(\\sqrt2+i\\sqrt6\\)</p>",
+      "hint_html": "<p>Add angles exactly.</p>",
+      "solution_html": "<p>(a) \\(|u|=\\sqrt2\\) and the fourth-quadrant angle is \\(-\\pi/4\\).</p><p>(b) \\(uv=2\\sqrt2 e^{i(7\\pi/12-\\pi/4)}\\).</p><p>(b) Thus \\(uv=2\\sqrt2(\\cos(\\pi/3)+i\\sin(\\pi/3))\\).</p><p>(b) The components are \\(\\sqrt2\\) and \\(\\sqrt6\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(|u|=\\sqrt2\\) and the fourth-quadrant angle is \\(-\\pi/4\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. \\(uv=2\\sqrt2 e^{i(7\\pi/12-\\pi/4)}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Thus \\(uv=2\\sqrt2(\\cos(\\pi/3)+i\\sin(\\pi/3))\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The components are \\(\\sqrt2\\) and \\(\\sqrt6\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-015. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-016",
+      "family_uid": "P3-C11-EXAM-016",
+      "lesson": "polar",
+      "title": "Divide and return to the principal interval",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(u=6e^{-3\\pi i/4}\\) and \\(v=2e^{\\pi i/2}\\). (a) Find the modulus and principal argument of \\(u/v\\). [3] (b) Give \\(\\operatorname{Im}(u/v)\\) exactly. [1]</p>",
+      "answer_html": "<p>\\(3,3\\pi/4\\), \\(3\\sqrt2/2\\)</p>",
+      "hint_html": "<p>Adding a full turn preserves direction.</p>",
+      "solution_html": "<p>(a) \\(|u/v|=6/2=3\\).</p><p>(a) Subtract the angles to obtain \\(-5\\pi/4\\).</p><p>(a) Add \\(2\\pi\\) to obtain \\(3\\pi/4\\).</p><p>(b) The imaginary part is \\(3\\sin(3\\pi/4)=3\\sqrt2/2\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(|u/v|=6/2=3\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Subtract the angles to obtain \\(-5\\pi/4\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Add \\(2\\pi\\) to obtain \\(3\\pi/4\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Follow through a consistent earlier result. The imaginary part is \\(3\\sin(3\\pi/4)=3\\sqrt2/2\\).</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-016. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-017",
+      "family_uid": "P3-C11-MCQ-017",
+      "lesson": "polar",
+      "title": "Identify a dilation and directed rotation",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "Reflect across the real axis",
+            "B": "Double lengths and rotate clockwise by \\(\\pi/2\\)",
+            "C": "Double lengths and rotate anticlockwise by \\(\\pi/2\\)",
+            "D": "Halve lengths and rotate clockwise by \\(\\pi/2\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Multiplication by \\(-2i\\) gives which effect about the origin?</p>",
+      "answer_html": "<p>Double lengths and rotate clockwise by \\(\\pi/2\\)</p>",
+      "hint_html": "<p>Track the image of 1.</p>",
+      "solution_html": "<p>\\(-2i\\) has modulus 2 and argument \\(-\\pi/2\\).</p><p>Every non-zero vector doubles and turns clockwise.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-017. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-025",
+      "family_uid": "P3-C11-SHORT-025",
+      "lesson": "polar",
+      "title": "Apply a positive quarter-turn",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Image after rotation",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "3+2*i"
+        }
+      ],
+      "prompt_html": "<p>Find the image of \\(2-3i\\) under a positive quarter-turn about the origin.</p>",
+      "answer_html": "<p>\\(3+2i\\)</p>",
+      "hint_html": "<p>A positive turn is anticlockwise.</p>",
+      "solution_html": "<p>Multiply by \\(i\\).</p><p>\\(i(2-3i)=2i+3\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-025. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-020",
+      "family_uid": "P3-C11-EXAM-020",
+      "lesson": "polar",
+      "title": "Relate a quotient to displacement and angle",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Points \\(A,B,C\\) represent \\(u=3+i\\), \\(v=1+2i\\), \\(u-v\\). (a) Find \\(u/v\\) with full working. [3] (b) Compare \\(\\overrightarrow{OC}\\) and \\(\\overrightarrow{BA}\\). [2] (c) Deduce the smaller angle \\(AOB\\). [2]</p>",
+      "answer_html": "<p>\\(1-i\\), equal vectors, \\(\\pi/4\\)</p>",
+      "hint_html": "<p>An argument difference measures a directed turn.</p>",
+      "solution_html": "<p>(a) Multiply by \\((1-2i)/(1-2i)\\).</p><p>(a) The numerator is \\(3-6i+i+2=5-5i\\), denominator 5.</p><p>(a) \\(u/v=1-i\\).</p><p>(b) Both vectors represent \\(u-v\\) and have equal length.</p><p>(b) They have the same direction.</p><p>(c) The turn from \\(OB\\) to \\(OA\\) is \\(\\arg(u/v)=-\\pi/4\\).</p><p>(c) The smaller angle is \\(\\pi/4\\).</p>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Multiply by \\((1-2i)/(1-2i)\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The numerator is \\(3-6i+i+2=5-5i\\), denominator 5.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(u/v=1-i\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. Both vectors represent \\(u-v\\) and have equal length.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. They have the same direction.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. The turn from \\(OB\\) to \\(OA\\) is \\(\\arg(u/v)=-\\pi/4\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The smaller angle is \\(\\pi/4\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-020. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-021",
+      "family_uid": "P3-C11-EXAM-021",
+      "lesson": "polar",
+      "title": "Interpret a complex multiplier geometrically",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(w=(1-\\sqrt3\\,i)z\\). (a) Give the scale and directed rotation about 0. [2] (b) Find the image of the point \\(2i\\). [2]</p>",
+      "answer_html": "<p>Scale 2, clockwise \\(\\pi/3\\), \\(2\\sqrt3+2i\\)</p>",
+      "hint_html": "<p>Analyse the multiplier first.</p>",
+      "solution_html": "<p>(a) Its modulus is \\(\\sqrt{1+3}=2\\).</p><p>(a) Its argument is \\(-\\pi/3\\), giving a clockwise turn through \\(\\pi/3\\).</p><p>(b) Multiply \\(2i\\) by \\(1-\\sqrt3\\,i\\).</p><p>(b) \\(2i-2\\sqrt3\\,i^2=2\\sqrt3+2i\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. Its modulus is \\(\\sqrt{1+3}=2\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. Its argument is \\(-\\pi/3\\), giving a clockwise turn through \\(\\pi/3\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Multiply \\(2i\\) by \\(1-\\sqrt3\\,i\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(2i-2\\sqrt3\\,i^2=2\\sqrt3+2i\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-021. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-021",
+      "family_uid": "P3-C11-MCQ-021",
+      "lesson": "roots",
+      "title": "Use the conjugate-root property",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(-3-4i\\)",
+            "B": "\\(4-3i\\)",
+            "C": "\\(-3+4i\\)",
+            "D": "\\(3+4i\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For a real-coefficient quartic with a root \\(3-4i\\), which additional root is certain?</p>",
+      "answer_html": "<p>\\(3+4i\\)</p>",
+      "hint_html": "<p>Which operation preserves all the coefficients?</p>",
+      "solution_html": "<p>Conjugation leaves the real coefficients fixed.</p><p>The non-real root&#x27;s conjugate also satisfies the equation.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-021. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-033",
+      "family_uid": "P3-C11-SHORT-033",
+      "lesson": "roots",
+      "title": "Find every root of a cubic",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "All roots",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "-1;2*i;-2*i"
+        }
+      ],
+      "prompt_html": "<p>Find all roots of \\(z^3+z^2+4z+4=0\\).</p>",
+      "answer_html": "<p>\\(-1,\\pm2i\\)</p>",
+      "hint_html": "<p>Group the first and last pairs.</p>",
+      "solution_html": "<p>\\((z+1)(z^2+4)=0\\).</p><p>The two factors give \\(-1\\) and \\(\\pm2i\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-033. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-025",
+      "family_uid": "P3-C11-EXAM-025",
+      "lesson": "roots",
+      "title": "Recover a conjugate root and the real root",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(-2+2i\\) is a root of \\(z^3+z^2-4z-24=0\\). (a) State another non-real root with a reason. [1] (b) Find the remaining root by factorisation. [3]</p>",
+      "answer_html": "<p>\\(-2-2i\\), \\(3\\)</p>",
+      "hint_html": "<p>Combine the non-real pair first.</p>",
+      "solution_html": "<p>(a) The coefficients are real, so \\(-2-2i\\) is a root.</p><p>(b) Their factor is \\((z+2)^2+4=z^2+4z+8\\).</p><p>(b) Division gives \\(z-3\\) since \\((z^2+4z+8)(z-3)=z^3+z^2-4z-24\\).</p><p>(b) Hence the real root is 3.</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The coefficients are real, so \\(-2-2i\\) is a root.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Their factor is \\((z+2)^2+4=z^2+4z+8\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Division gives \\(z-3\\) since \\((z^2+4z+8)(z-3)=z^3+z^2-4z-24\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Hence the real root is 3.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-025. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-026",
+      "family_uid": "P3-C11-EXAM-026",
+      "lesson": "roots",
+      "title": "Factor a quartic using a conjugate pair",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(z^4+3z^2+6z+10=0\\) has root \\(1+2i\\). (a) Obtain a real quadratic factor. [2] (b) Solve completely. [3]</p>",
+      "answer_html": "<p>\\(z^2-2z+5\\), \\(1\\pm2i,-1\\pm i\\)</p>",
+      "hint_html": "<p>Real coefficients force a second root.</p>",
+      "solution_html": "<p>(a) The conjugate \\(1-2i\\) is also a root.</p><p>(a) The pair gives \\((z-1)^2+4=z^2-2z+5\\).</p><p>(b) Compare coefficients with \\((z^2-2z+5)(z^2+az+b)\\).</p><p>(b) The cubic term gives \\(a=2\\) and the constant gives \\(b=2\\).</p><p>(b) \\((z+1)^2=-1\\), so the other pair is \\(-1\\pm i\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The conjugate \\(1-2i\\) is also a root.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The pair gives \\((z-1)^2+4=z^2-2z+5\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Compare coefficients with \\((z^2-2z+5)(z^2+az+b)\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The cubic term gives \\(a=2\\) and the constant gives \\(b=2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\((z+1)^2=-1\\), so the other pair is \\(-1\\pm i\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-026. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-025",
+      "family_uid": "P3-C11-MCQ-025",
+      "lesson": "roots",
+      "title": "Compare the imaginary coefficient of the square",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "\\(-6\\)",
+            "B": "\\(12\\)",
+            "C": "\\(-12\\)",
+            "D": "\\(6\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>If \\((x+iy)^2=5-12i\\) for real \\(x,y\\), what is \\(xy\\)?</p>",
+      "answer_html": "<p>\\(-6\\)</p>",
+      "hint_html": "<p>Expand the cross term.</p>",
+      "solution_html": "<p>The imaginary part is \\(2xy\\).</p><p>Then \\(2xy=-12\\), hence \\(xy=-6\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-025. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-037",
+      "family_uid": "P3-C11-SHORT-037",
+      "lesson": "roots",
+      "title": "Find both square roots in Cartesian form",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Both square roots",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "3+i;-3-i"
+        }
+      ],
+      "prompt_html": "<p>Find the square roots of \\(8+6i\\).</p>",
+      "answer_html": "<p>\\(\\pm(3+i)\\)</p>",
+      "hint_html": "<p>Combine the real part with the modulus.</p>",
+      "solution_html": "<p>\\(x^2-y^2=8\\), \\(x^2+y^2=10\\), so \\(x^2=9\\) and \\(y^2=1\\).</p><p>\\(2xy=6\\) requires like signs.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-037. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-030",
+      "family_uid": "P3-C11-EXAM-030",
+      "lesson": "roots",
+      "title": "Solve a real quartic condition for two square roots",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A square root of \\(-9-40i\\) is \\(x+iy\\) with real \\(x,y\\). (a) Derive an equation of degree four in \\(x\\). [4] (b) Find both roots exactly. [2]</p>",
+      "answer_html": "<p>\\(x^4+9x^2-400=0\\), \\(\\pm(4-5i)\\)</p>",
+      "hint_html": "<p>Keep the sign when recovering \\(y\\).</p>",
+      "solution_html": "<p>(a) Expand \\((x+iy)^2=x^2-y^2+2xyi\\).</p><p>(a) \\(x^2-y^2=-9\\) and \\(xy=-20\\).</p><p>(a) Eliminate \\(y=-20/x\\) to obtain \\(x^2-400/x^2=-9\\).</p><p>(a) Hence \\(x^4+9x^2-400=0\\).</p><p>(b) Factor as \\((x^2-16)(x^2+25)=0\\), retaining \\(x=\\pm4\\).</p><p>(b) \\(y=-20/x\\) gives \\(4-5i\\) and \\(-4+5i\\).</p>",
+      "marks": 6,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Expand \\((x+iy)^2=x^2-y^2+2xyi\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(x^2-y^2=-9\\) and \\(xy=-20\\).</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>DM1 Continue from the preceding method. Eliminate \\(y=-20/x\\) to obtain \\(x^2-400/x^2=-9\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Hence \\(x^4+9x^2-400=0\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. Factor as \\((x^2-16)(x^2+25)=0\\), retaining \\(x=\\pm4\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. \\(y=-20/x\\) gives \\(4-5i\\) and \\(-4+5i\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-030. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-031",
+      "family_uid": "P3-C11-EXAM-031",
+      "lesson": "roots",
+      "title": "Use the modulus to find both square roots",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>\\(w^2=1+4\\sqrt3\\,i\\). (a) Find \\(|w|^2\\). [1] (b) Obtain both values of \\(w\\) in Cartesian form. [3]</p>",
+      "answer_html": "<p>\\(7\\), \\(\\pm(2+\\sqrt3\\,i)\\)</p>",
+      "hint_html": "<p>Use the modulus and real part together.</p>",
+      "solution_html": "<p>(a) \\(|w|^2=|w^2|=\\sqrt{1+48}=7\\).</p><p>(b) For \\(w=x+iy\\), use \\(x^2+y^2=7\\), \\(x^2-y^2=1\\).</p><p>(b) Hence \\(x^2=4,y^2=3\\).</p><p>(b) Since \\(2xy=4\\sqrt3\\), the signs agree, giving \\(\\pm(2+\\sqrt3\\,i)\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. \\(|w|^2=|w^2|=\\sqrt{1+48}=7\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. For \\(w=x+iy\\), use \\(x^2+y^2=7\\), \\(x^2-y^2=1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Hence \\(x^2=4,y^2=3\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. Since \\(2xy=4\\sqrt3\\), the signs agree, giving \\(\\pm(2+\\sqrt3\\,i)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-031. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-030",
+      "family_uid": "P3-C11-MCQ-030",
+      "lesson": "loci",
+      "title": "Describe the ray for a zero argument",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "Real \\(z\\ge3\\)",
+            "B": "Real \\(z&gt;3\\)",
+            "C": "All real \\(z\\)",
+            "D": "Real \\(z&lt;3\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which describes \\(\\arg(z-3)=0\\)?</p>",
+      "answer_html": "<p>Real \\(z&gt;3\\)</p>",
+      "hint_html": "<p>Exclude the vertex.</p>",
+      "solution_html": "<p>\\(z-3\\) must be a strictly positive real number.</p><p>Thus \\(z\\) lies to the right of 3 on the real axis.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-030. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-044",
+      "family_uid": "P3-C11-SHORT-044",
+      "lesson": "loci",
+      "title": "Find the Cartesian equation of a bisector",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "line",
+          "label": "Cartesian equation",
+          "type": "equation",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "expected": "x-2*y=-3"
+        }
+      ],
+      "prompt_html": "<p>Find the Cartesian equation of \\(|z-2|=|z-4i|\\).</p>",
+      "answer_html": "<p>\\(x-2y=-3\\)</p>",
+      "hint_html": "<p>Square both distances.</p>",
+      "solution_html": "<p>\\((x-2)^2+y^2=x^2+(y-4)^2\\).</p><p>Cancel squares to get \\(-4x+8y=12\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-044. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-035",
+      "family_uid": "P3-C11-EXAM-035",
+      "lesson": "loci",
+      "title": "Read a closed Argand region and its maximum modulus",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<figure><img src=\"/api/files/pkg_p3cx_2c1bf443a89c94417e6081ef3b38b660e7cf33febe0668c2edd0f67ca0a401d4\" alt=\"Upper half-disc with diameter from 1 to 5 on the real axis. All edges are solid.\"></figure><p>In Diagram 1, the shaded region includes both solid boundaries. (a) Describe it by a modulus inequality and an inequality in \\(\\operatorname{Im}z\\). [3] (b) Find the largest \\(|z|\\) in it. [2]</p>",
+      "answer_html": "<p>\\(|z-3|\\le2\\), \\(\\operatorname{Im}z\\ge0\\), maximum 5</p>",
+      "hint_html": "<p>Read the diameter and its midpoint.</p>",
+      "solution_html": "<p>(a) The centre is 3 and the radius is 2.</p><p>(a) Shading inside gives \\(|z-3|\\le2\\).</p><p>(a) The upper half has \\(\\operatorname{Im}z\\ge0\\).</p><p>(b) The distance cannot exceed \\(3+2\\) by the triangle inequality.</p><p>(b) The point 5 lies on the boundary, attaining 5.</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The centre is 3 and the radius is 2.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. Shading inside gives \\(|z-3|\\le2\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The upper half has \\(\\operatorname{Im}z\\ge0\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. The distance cannot exceed \\(3+2\\) by the triangle inequality.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The point 5 lies on the boundary, attaining 5.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-035. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-036",
+      "family_uid": "P3-C11-EXAM-036",
+      "lesson": "loci",
+      "title": "Read a region with an excluded edge",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<figure><img src=\"/api/files/pkg_p3cx_dc662620194dc8fb66121c7f862e6b6b3758629170e5e01aca34a34400cfd271\" alt=\"Upper half-disc with dashed diameter from (-2,2) to (2,2), solid upper arc through (0,4) and open endpoints.\"></figure><p>In Diagram 2 the dashed boundary is excluded and the circular boundary is included wherever it lies strictly above that line. (a) Write two inequalities for the shaded region. [2] (b) Determine whether it has a least modulus. [2]</p>",
+      "answer_html": "<p>\\(|z-2i|\\le2\\), \\(\\operatorname{Im}z&gt;2\\), no minimum</p>",
+      "hint_html": "<p>Consider points just above the centre.</p>",
+      "solution_html": "<p>(a) Centre \\(2i\\) and radius 2 give \\(|z-2i|\\le2\\).</p><p>(a) The dashed horizontal edge requires \\(\\operatorname{Im}z&gt;2\\).</p><p>(b) \\(|z|\\ge\\operatorname{Im}z&gt;2\\), yet \\(z=(2+\\varepsilon)i\\) is allowed for \\(0&lt;\\varepsilon\\le2\\).</p><p>(b) The lower bound 2 can be approached but never attained.</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. Centre \\(2i\\) and radius 2 give \\(|z-2i|\\le2\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Award independently for this result or justification. The dashed horizontal edge requires \\(\\operatorname{Im}z&gt;2\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Use the method shown or a valid alternative. \\(|z|\\ge\\operatorname{Im}z&gt;2\\), yet \\(z=(2+\\varepsilon)i\\) is allowed for \\(0&lt;\\varepsilon\\le2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the stated result. The lower bound 2 can be approached but never attained.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-036. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-MCQ-033",
+      "family_uid": "P3-C11-MCQ-033",
+      "lesson": "loci",
+      "title": "Distinguish a supremum from a maximum",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "It has no maximum",
+            "B": "It has no upper bound",
+            "C": "Its maximum is 5",
+            "D": "Its maximum is 4"
+          }
+        }
+      ],
+      "prompt_html": "<p>For \\(|z-4|&lt;1\\), which statement about \\(|z|\\) is true?</p>",
+      "answer_html": "<p>It has no maximum</p>",
+      "hint_html": "<p>Can the furthest boundary point be included?</p>",
+      "solution_html": "<p>\\(|z|&lt;5\\) by the triangle inequality.</p><p>Real points just below 5 approach the bound without attaining it.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-MCQ-033. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-SHORT-053",
+      "family_uid": "P3-C11-SHORT-053",
+      "lesson": "loci",
+      "title": "Intersect a circle and an argument ray",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Complex number z",
+          "type": "pairs",
+          "dimension": 2,
+          "complex": true,
+          "expected": "6+8*i"
+        }
+      ],
+      "prompt_html": "<p>Find \\(z\\) if \\(|z|=10\\) and \\(\\arg(z-6)=\\pi/2\\).</p>",
+      "answer_html": "<p>\\(6+8i\\)</p>",
+      "hint_html": "<p>First impose the ray direction.</p>",
+      "solution_html": "<p>\\(x=6,y&gt;0\\) gives \\(36+y^2=100\\).</p><p>Only \\(y=8\\) is positive.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-SHORT-053. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C11-EXAM-040",
+      "family_uid": "P3-C11-EXAM-040",
+      "lesson": "loci",
+      "title": "Find a radius at the intersection of a circle and a ray",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Let \\(|z-2|=3\\) and \\(\\arg z=2\\pi/3\\). (a) Derive a quadratic in \\(r=|z|\\). [2] (b) How many solutions lie on the ray? Give their moduli. [2]</p>",
+      "answer_html": "<p>\\(r^2+2r-5=0\\), one point with \\(r=\\sqrt6-1\\).</p>",
+      "hint_html": "<p>Use the signs of both components to check the direction.</p>",
+      "solution_html": "<p>(a) Put \\(z=r(-1+i\\sqrt3)/2\\) with \\(r&gt;0\\).</p><p>(a) Expanding \\((-r/2-2)^2+3r^2/4=9\\) gives \\(r^2+2r-5=0\\).</p><p>(b) Complete the square to get \\((r+1)^2=6\\), so \\(r=-1\\pm\\sqrt6\\).</p><p>(b) Reject the negative parameter. Exactly one point lies on the ray, with modulus \\(\\sqrt6-1\\).</p>",
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Put \\(z=r(-1+i\\sqrt3)/2\\) with \\(r&gt;0\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Expanding \\((-r/2-2)^2+3r^2/4=9\\) gives \\(r^2+2r-5=0\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Complete the square to get \\((r+1)^2=6\\), so \\(r=-1\\pm\\sqrt6\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Reject the negative parameter. Exactly one point lies on the ray, with modulus \\(\\sqrt6-1\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C11-EXAM-040. Source algebra and Arena checks."
+    }
+  ],
+  "assets": [
+    {
+      "question_uid": "P3-C11-EXAM-035",
+      "file_id": "pkg_p3cx_2c1bf443a89c94417e6081ef3b38b660e7cf33febe0668c2edd0f67ca0a401d4",
+      "path": "content/original/9709-p3/complex-numbers/2c1bf443a89c94417e6081ef3b38b660e7cf33febe0668c2edd0f67ca0a401d4.svg",
+      "sha256": "2c1bf443a89c94417e6081ef3b38b660e7cf33febe0668c2edd0f67ca0a401d4",
+      "size": 1959,
+      "width": 540,
+      "height": 326,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "Upper half-disc with diameter from 1 to 5 on the real axis. All edges are solid."
+    },
+    {
+      "question_uid": "P3-C11-EXAM-036",
+      "file_id": "pkg_p3cx_dc662620194dc8fb66121c7f862e6b6b3758629170e5e01aca34a34400cfd271",
+      "path": "content/original/9709-p3/complex-numbers/dc662620194dc8fb66121c7f862e6b6b3758629170e5e01aca34a34400cfd271.svg",
+      "sha256": "dc662620194dc8fb66121c7f862e6b6b3758629170e5e01aca34a34400cfd271",
+      "size": 3302,
+      "width": 540,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "Upper half-disc with dashed diameter from (-2,2) to (2,2), solid upper arc through (0,4) and open endpoints."
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "orig_9709_p3_cx_cartesian": {
+    "sections": [
+      {
+        "id": "p3-complex-numbers-cartesian",
+        "title": "Reading and equating complex numbers",
+        "label": "Reading and equating complex numbers",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use powers of \\(i\\), identify the two real components and solve equations involving a conjugate.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A complex number \\(z=x+iy\\) records two real numbers. The real part is \\(x\\) and the imaginary part is \\(y\\). The factor \\(i\\) marks the second component. Since \\(i^2=-1\\), the powers of \\(i\\) repeat every four steps. The conjugate \\(z^*=x-iy\\) reverses the second component. Adding and subtracting a number and its conjugate therefore isolates each part.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/lesson-11-1.svg",
+              "alt": "Each multiplication by $i$ makes a quarter-turn anticlockwise. Four turns return to the starting point.",
+              "caption": "<p>Each multiplication by \\(i\\) makes a quarter-turn anticlockwise. Four turns return to the starting point.</p>",
+              "width": 203,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-cartesian",
+            "title": "Recover the real and imaginary parts from the conjugate",
+            "prompt": "<p>If \\(z+z^*=14\\) and \\(z-z^*=-6i\\), find \\(z\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complex number z",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "7-3*i"
+              }
+            ],
+            "hint": "<p>Add the equations.</p>",
+            "solution": "<p>Adding the equations eliminates \\(z^*\\) and gives \\(2z=14-6i\\).</p><p>Divide both components by 2 to obtain \\(z=7-3i\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reporting \\(-3i\\) as an imaginary part includes the marker twice.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-complex-numbers-quotient",
+        "title": "Computing and checking a quotient",
+        "label": "Computing and checking a quotient",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Multiply, divide and solve a pair of linear equations with complex coefficients.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Addition and subtraction act component by component. Multiplication also produces the term \\(i^2=-1\\). To divide by a non-zero number, multiply the numerator and denominator by the conjugate of the denominator. The new denominator is real because the imaginary cross terms cancel. Alternatively, multiply an unknown \\(x+iy\\) by the denominator and compare parts with the original numerator.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/lesson-11-2.svg",
+              "alt": "Distribute first, then collect the real and imaginary contributions.",
+              "caption": "<p>Distribute first, then collect the real and imaginary contributions.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-quotient",
+            "title": "Write a quotient in Cartesian form",
+            "prompt": "<p>Write \\((7+4i)/(2-i)\\) in Cartesian form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Cartesian form",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "2+3*i"
+              }
+            ],
+            "hint": "<p>Use \\(2+i\\).</p>",
+            "solution": "<p>\\((7+4i)(2+i)=10+15i\\) and \\((2-i)(2+i)=5\\).</p><p>Divide both parts by 5.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the conjugate of the numerator usually leaves a complex denominator.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reading and equating complex numbers",
+        "question": "<p>For \\(z=3i^{27}-2i^{18}+4\\), find \\(z^*\\) and \\(\\operatorname{Im}z\\).</p>",
+        "solution": [
+          "<p>Divide each exponent by 4 and keep its remainder. Then \\(i^{27}=i^3=-i\\) and \\(i^{18}=i^2=-1\\).</p>",
+          "<p>Substitute to obtain \\(z=-3i+2+4=6-3i\\).</p>",
+          "<p>Hence \\(z^*=6+3i\\) and \\(\\operatorname{Im}z=-3\\).</p>"
+        ]
+      },
+      {
+        "title": "Computing and checking a quotient",
+        "question": "<p>Write \\((7+i)/(2-3i)\\) in Cartesian form.</p>",
+        "solution": [
+          "<p>Multiply top and bottom by \\(2+3i\\). The denominator becomes \\(4+9=13\\).</p>",
+          "<p>The numerator is \\(14+21i+2i+3i^2=11+23i\\).</p>",
+          "<p>The answer is \\(11/13+(23/13)i\\). Multiplication by \\(2-3i\\) gives \\((91+13i)/13\\) as a check.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Calculate with two components</h2><p>Work in Cartesian form when adding, subtracting or comparing real and imaginary parts.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Operation</th><th scope=\"col\">What to write</th></tr></thead><tbody><tr><th scope=\"row\">Product</th><td>\\((ac-bd)+(ad+bc)\\mathrm i\\)</td></tr><tr><th scope=\"row\">Conjugate</th><td>\\((a+b\\mathrm i)^*=a-b\\mathrm i\\)</td></tr><tr><th scope=\"row\">Quotient</th><td>Multiply above and below by the denominator’s conjugate. Denominator \\(c^2+d^2\\).</td></tr></tbody></table></div><h2>One example</h2><p>For \\(\\frac{2+3\\mathrm i}{1-\\mathrm i}\\), multiplying above and below by \\(1+\\mathrm i\\) gives \\(-\\frac12+\\frac52\\mathrm i\\).</p>",
+      "checks": "<ul><li>Include the sign of each component.</li><li>Replace i squared by minus one.</li><li>Multiply the quotient by the original denominator to check.</li></ul>",
+      "examTip": "<p>For multiplication and division, show the algebra before giving the Cartesian result.</p><p>Show the expanded numerator and real denominator if detailed working is required.</p>"
+    }
+  },
+  "orig_9709_p3_cx_modulus_argument": {
+    "sections": [
+      {
+        "id": "p3-complex-numbers-argand",
+        "title": "Reading an Argand diagram",
+        "label": "Reading an Argand diagram",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Read modulus and argument in every quadrant, including the axes.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Plot \\(x+iy\\) at \\((x,y)\\) on equally scaled real and imaginary axes. Its position vector has length \\(|z|\\). Measure its argument from the positive real axis, taking anticlockwise rotation as positive. Unless another interval is specified, this chapter uses \\((-\\pi,\\pi]\\). A calculator&#x27;s inverse tangent returns an angle in a restricted interval. Locate the point before choosing an equivalent direction.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/11A.svg",
+              "alt": "The point $-3-2i$ lies below the negative real axis. Its conjugate lies directly above it at the same distance from zero.",
+              "caption": "<p>The point \\(-3-2i\\) lies below the negative real axis. Its conjugate lies directly above it at the same distance from zero.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-argand",
+            "title": "Read the modulus and the correct quadrant angle",
+            "prompt": "<p>Find the modulus and principal argument of \\(-\\sqrt3+i\\).</p>",
+            "fields": [
+              {
+                "key": "modulus",
+                "label": "Exact modulus",
+                "type": "number",
+                "expected": "2"
+              },
+              {
+                "key": "argument",
+                "label": "Principal argument in radians",
+                "type": "number",
+                "expected": "5*pi/6"
+              }
+            ],
+            "hint": "<p>Locate the quadrant.</p>",
+            "solution": "<p>\\(r=\\sqrt{3+1}=2\\).</p><p>The reference angle is \\(\\pi/6\\) in quadrant II, giving \\(5\\pi/6\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the tangent alone permits the opposite ray as well.</p>"
+          },
+          {
+            "kind": "complexNumbersLab",
+            "id": "p3-complex-numbers-lab-argand",
+            "lab": "argand"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reading an Argand diagram",
+        "question": "<p>Find the modulus and principal argument of \\(-3-2i\\).</p>",
+        "solution": [
+          "<p>Both coordinates are negative. The point is in the third quadrant and the modulus is \\(\\sqrt{13}\\).</p>",
+          "<p>The acute reference angle is \\(\\alpha=\\arctan(2/3)\\). Turn clockwise through \\(\\pi-\\alpha\\).</p>",
+          "<p>Thus \\(\\arg z=-\\pi+\\arctan(2/3)\\approx-2.55\\) radians. In \\([0,2\\pi)\\) use \\(\\pi+\\alpha\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Read an Argand diagram</h2><p>The horizontal axis is real. The vertical axis records imaginary coefficients.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Quantity</th><th scope=\"col\">Rule</th></tr></thead><tbody><tr><th scope=\"row\">Distance from O</th><td>\\(\\sqrt{a^2+b^2}\\)</td></tr><tr><th scope=\"row\">Direction</th><td>Choose the quadrant using the two signs before converting the reference angle.</td></tr><tr><th scope=\"row\">Coordinates</th><td>\\((r\\cos\\theta,r\\sin\\theta)\\)</td></tr><tr><th scope=\"row\">Between points</th><td>Subtract start from finish. Use \\(|b-a|\\) for length.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>The origin has no direction angle.</li><li>Check the inclusive end of the requested angle interval.</li><li>Use the signed projections when returning to coordinates.</li></ul>",
+      "examTip": "<p>If you use an inverse tangent, show which ray you selected with the signs of both coordinates.</p><p>Show a small labelled sketch or a sign check when a parameter is unknown.</p>"
+    }
+  },
+  "orig_9709_p3_cx_polar": {
+    "sections": [
+      {
+        "id": "p3-complex-numbers-polar",
+        "title": "Modulus, argument and exponential form",
+        "label": "Modulus, argument and exponential form",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Change representations and simplify products and quotients exactly.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a non-zero complex number use \\(r=|z|&gt;0\\) and any argument \\(\\theta\\). The shorthand \\(re^{i\\theta}\\) represents \\(r(\\cos\\theta+i\\sin\\theta)\\). Expanding the product of two such brackets gives the cosine and sine addition formulae. This explains why lengths multiply and directions add. Division reverses the operation. Restore the requested angle interval at the end by adding or subtracting multiples of \\(2\\pi\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/lesson-11-4.svg",
+              "alt": "Compare the directions in the two examples. The first point has modulus 2 and the quotient has modulus 3.",
+              "caption": "<p>Compare the directions in the two examples. The first point has modulus 2 and the quotient has modulus 3.</p>",
+              "width": 228,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-polar",
+            "title": "Convert exponential form to Cartesian form",
+            "prompt": "<p>Express \\(2\\sqrt2e^{3\\pi i/4}\\) in Cartesian form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Cartesian form",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "-2+2*i"
+              }
+            ],
+            "hint": "<p>Resolve into horizontal and vertical components.</p>",
+            "solution": "<p>Cosine and sine are \\(-1/\\sqrt2\\) and \\(1/\\sqrt2\\).</p><p>Multiply by \\(2\\sqrt2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding two arguments for a sum confuses addition with multiplication.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-complex-numbers-transformations",
+        "title": "Transformations and directed angles",
+        "label": "Transformations and directed angles",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Describe a transformation, reconstruct a multiplier and use a quotient to prove an angle.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Adding \\(b\\) translates by the vector representing \\(b\\). Multiplication by non-zero \\(a\\) rotates about the origin through \\(\\arg a\\) and scales distances by \\(|a|\\). Conjugation reflects in the real axis. Apply operations in order. To work at a vertex \\(p\\), subtract \\(p\\) from both endpoints. The ratio of the resulting vectors compares their lengths and directions in one calculation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/11B.svg",
+              "alt": "Under $w=iz^*+1$ the green upper semicircle becomes the orange right semicircle. The centre moves to $1+2i$.",
+              "caption": "<p>Under \\(w=iz^*+1\\) the green upper semicircle becomes the orange right semicircle. The centre moves to \\(1+2i\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-transformations",
+            "title": "Apply a positive quarter-turn",
+            "prompt": "<p>Find the image of \\(2-3i\\) under a positive quarter-turn about the origin.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Image after rotation",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "3+2*i"
+              }
+            ],
+            "hint": "<p>A positive turn is anticlockwise.</p>",
+            "solution": "<p>Multiply by \\(i\\).</p><p>\\(i(2-3i)=2i+3\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reversing a quotient changes both its directed angle and its length ratio.</p>"
+          },
+          {
+            "kind": "complexNumbersLab",
+            "id": "p3-complex-numbers-lab-transformations",
+            "lab": "transformations"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Modulus, argument and exponential form",
+        "question": "<p>Write \\(-1+i\\sqrt3\\) in exponential form, then multiply it by \\(3e^{5\\pi i/6}\\).</p>",
+        "solution": [
+          "<p>The modulus is \\(\\sqrt{1+3}=2\\). The point is in quadrant II and its reference angle is \\(\\pi/3\\).</p>",
+          "<p>Thus \\(z=2e^{2\\pi i/3}\\). The product has modulus 6 and angle \\(2\\pi/3+5\\pi/6=3\\pi/2\\).</p>",
+          "<p>Subtract \\(2\\pi\\) to get \\(6e^{-\\pi i/2}=-6i\\).</p>"
+        ]
+      },
+      {
+        "title": "Transformations and directed angles",
+        "question": "<p>Map the upper half of \\(|z-2|=1\\), including its endpoints, by \\(w=iz^*+1\\).</p>",
+        "solution": [
+          "<p>The centre maps to \\(1+2i\\). Reflection and a quarter-turn preserve the radius.</p>",
+          "<p>The endpoints \\(1,3\\) map to \\(1+i,1+3i\\). These two points alone leave two possible semicircles.</p>",
+          "<p>The top point \\(2+i\\) maps to \\(2+2i\\). Hence the image satisfies \\(|w-(1+2i)|=1\\) and \\(\\operatorname{Re}w\\ge1\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Calculate with radius and angle</h2><p>The polar and exponential forms describe the same point. Write the angle in radians.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Operation</th><th scope=\"col\">How to combine the two parameters</th></tr></thead><tbody><tr><th scope=\"row\">Multiplication</th><td>\\(rs\\) for modulus and \\(\\alpha+\\beta\\) for angle.</td></tr><tr><th scope=\"row\">Division</th><td>\\(\\frac rs\\) for modulus and \\(\\alpha-\\beta\\) for angle.</td></tr><tr><th scope=\"row\">Square roots</th><td>\\(\\sqrt r\\) for both moduli. Angles \\(\\frac\\theta2\\) and \\(\\frac\\theta2+\\pi\\).</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Reduce the result into the stated interval.</li><li>Rotation is about the origin.</li><li>Keep both square roots.</li></ul>",
+      "examTip": "<p>When reporting Cartesian form, project onto both axes using cosine and sine.</p><p>For an arc, record the images of both endpoints and one interior point.</p>"
+    }
+  },
+  "orig_9709_p3_cx_roots": {
+    "sections": [
+      {
+        "id": "p3-complex-numbers-conjugate_roots",
+        "title": "Polynomial roots and real coefficients",
+        "label": "Polynomial roots and real coefficients",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a complex root to build a real quadratic factor and find every remaining root.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A quadratic with negative discriminant has two complex conjugate roots when its coefficients are real. More generally, for a polynomial with real coefficients, conjugating each term leaves the coefficients unchanged. Thus \\(P(z^*)=P(z)^*\\). If \\(P(z)=0\\), then \\(P(z^*)=0\\) as well. Multiply the factors associated with a non-real pair to remove \\(i\\) before dividing.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/lesson-11-6.svg",
+              "alt": "The four roots of the quartic form a conjugate pair and two real points.",
+              "caption": "<p>The four roots of the quartic form a conjugate pair and two real points.</p>",
+              "width": 237,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-conjugate_roots",
+            "title": "Find every root of a cubic",
+            "prompt": "<p>Find all roots of \\(z^3+z^2+4z+4=0\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "All roots",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "-1;2*i;-2*i"
+              }
+            ],
+            "hint": "<p>Group the first and last pairs.</p>",
+            "solution": "<p>\\((z+1)(z^2+4)=0\\).</p><p>The two factors give \\(-1\\) and \\(\\pm2i\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The constant term of the quadratic factor is \\(a^2+b^2\\). The sign changes because \\(i^2=-1\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-complex-numbers-square_roots",
+        "title": "Square roots with linked signs",
+        "label": "Square roots with linked signs",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find both square roots algebraically, justify the signs and check by squaring.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Put \\(w=x+iy\\) with \\(x,y\\) real. If \\(w^2=a+ib\\), equate the real and imaginary parts. For \\(b\\ne0\\) you may substitute \\(y=b/(2x)\\) to get a quadratic in \\(x^2\\). Reject any negative value of \\(x^2\\). Each remaining \\(x\\) fixes its own \\(y\\). When \\(b=0\\), first split \\(xy=0\\) into its two cases.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/11C.svg",
+              "alt": "The points $1-2i$ and $-1+2i$ are opposite roots of the orange point $-3-4i$.",
+              "caption": "<p>The points \\(1-2i\\) and \\(-1+2i\\) are opposite roots of the orange point \\(-3-4i\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-square_roots",
+            "title": "Find both square roots in Cartesian form",
+            "prompt": "<p>Find the square roots of \\(8+6i\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Both square roots",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "3+i;-3-i"
+              }
+            ],
+            "hint": "<p>Combine the real part with the modulus.</p>",
+            "solution": "<p>\\(x^2-y^2=8\\), \\(x^2+y^2=10\\), so \\(x^2=9\\) and \\(y^2=1\\).</p><p>\\(2xy=6\\) requires like signs.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dividing by \\(x\\) immediately can discard the purely imaginary roots of a negative real number.</p>"
+          },
+          {
+            "kind": "complexNumbersLab",
+            "id": "p3-complex-numbers-lab-square_roots",
+            "lab": "square_roots"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Polynomial roots and real coefficients",
+        "question": "<p>Solve \\(2z^2-4z+7=0\\).</p>",
+        "solution": [
+          "<p>The discriminant is \\((-4)^2-4(2)(7)=-40\\).</p>",
+          "<p>The quadratic formula gives \\(z=(4\\pm i\\sqrt{40})/4\\).</p>",
+          "<p>Simplify to \\(1\\pm i\\sqrt{10}/2\\). Their sum is 2 and product is \\(7/2\\), as required.</p>"
+        ]
+      },
+      {
+        "title": "Square roots with linked signs",
+        "question": "<p>Find the square roots of \\(5-12i\\) using an equation of degree four.</p>",
+        "solution": [
+          "<p>The imaginary equation is \\(2xy=-12\\), so \\(y=-6/x\\). Substituting into the real equation gives \\(x^2-36/x^2=5\\).</p>",
+          "<p>Multiply by \\(x^2\\) and factor. Then \\(x^4-5x^2-36=(x^2-9)(x^2+4)=0\\).</p>",
+          "<p>Hence \\(x=\\pm3\\). Pair \\(x=3\\) with \\(y=-2\\) and \\(x=-3\\) with \\(y=2\\). The roots are \\(\\pm(3-2i)\\).</p>",
+          "<p>Squaring \\(3-2i\\) gives \\(9-12i-4=5-12i\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Recover the whole root set</h2><p>Use the real-coefficient condition before applying conjugate pairing.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Negative discriminant</th><td>\\(\\sqrt d\\,\\mathrm i \\text{ replaces the positive-imaginary root of }-d\\text{ for }d&gt;0.\\)</td></tr><tr><th scope=\"row\">Known non-real root</th><td>Use its conjugate and divide by \\((z-a)^2+b^2\\).</td></tr><tr><th scope=\"row\">Square roots in Cartesian form</th><td>Use \\(u^2-v^2=A\\), \\(2uv=B\\) and \\(u^2+v^2=\\sqrt{A^2+B^2}\\).</td></tr></tbody></table></div>",
+      "checks": "<ul><li>A real root is its own conjugate.</li><li>Use the sign of the product to pair the two components.</li><li>Check every remaining factor.</li></ul>",
+      "examTip": "<p>For exact square roots, show how you found the components. Record both opposite roots.</p><p>If the question specifies the quartic method, show the quartic even if you can see the roots.</p>"
+    }
+  },
+  "orig_9709_p3_cx_loci": {
+    "sections": [
+      {
+        "id": "p3-complex-numbers-loci",
+        "title": "Drawing and reconstructing loci",
+        "label": "Drawing and reconstructing loci",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Translate distance and direction conditions into circles, half-planes and rays, and reverse the process.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The vector from \\(a\\) to \\(z\\) is \\(z-a\\). Its modulus is a distance and its argument is a direction. A fixed distance from one point gives a circle. Equal distances from two distinct points give the perpendicular bisector. A fixed direction gives a ray from an excluded starting point. For an inequality, draw the equality boundary and test one easy point to select the correct side.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/lesson-11-8.svg",
+              "alt": "The shaded half-disc includes its curved edge apart from the open endpoints. Every point on the dashed line is excluded.",
+              "caption": "<p>The shaded half-disc includes its curved edge apart from the open endpoints. Every point on the dashed line is excluded.</p>",
+              "width": 244,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-loci",
+            "title": "Find the Cartesian equation of a bisector",
+            "prompt": "<p>Find the Cartesian equation of \\(|z-2|=|z-4i|\\).</p>",
+            "fields": [
+              {
+                "key": "line",
+                "label": "Cartesian equation",
+                "type": "equation",
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "expected": "x-2*y=-3"
+              }
+            ],
+            "hint": "<p>Square both distances.</p>",
+            "solution": "<p>\\((x-2)^2+y^2=x^2+(y-4)^2\\).</p><p>Cancel squares to get \\(-4x+8y=12\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The locus \\(|z-a|=r\\) contains only the circumference. Shading the disc adds extra points.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-complex-numbers-extrema",
+        "title": "Intersections and extreme values",
+        "label": "Intersections and extreme values",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Restrict intersections to the correct ray and decide whether a distance or argument bound is attained.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>On a ray from the origin put \\(z=te^{i\\theta}\\) with \\(t&gt;0\\). Solving the distance equation may also produce points behind the origin. For a full circle, the nearest and furthest points from a fixed point lie on the line of centres unless every distance is equal. A limiting direction from an exterior point is tangent. For a restricted arc or region, check endpoints, intersection points and exclusions before claiming an extremum.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/complex-numbers/11D.svg",
+              "alt": "The ray at $\\pi/6$ cuts the circle with centre 3 and radius 2 twice. Both intersection distances are positive.",
+              "caption": "<p>The ray at \\(\\pi/6\\) cuts the circle with centre 3 and radius 2 twice. Both intersection distances are positive.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-complex-numbers-check-extrema",
+            "title": "Intersect a circle and an argument ray",
+            "prompt": "<p>Find \\(z\\) if \\(|z|=10\\) and \\(\\arg(z-6)=\\pi/2\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complex number z",
+                "type": "pairs",
+                "dimension": 2,
+                "complex": true,
+                "expected": "6+8*i"
+              }
+            ],
+            "hint": "<p>First impose the ray direction.</p>",
+            "solution": "<p>\\(x=6,y&gt;0\\) gives \\(36+y^2=100\\).</p><p>Only \\(y=8\\) is positive.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A tangent calculation on a full circle may select a point outside a permitted arc.</p>"
+          },
+          {
+            "kind": "complexNumbersLab",
+            "id": "p3-complex-numbers-lab-extrema",
+            "lab": "extrema"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Drawing and reconstructing loci",
+        "question": "<p>Sketch the part of \\(|z-(1+i)|\\le3\\) satisfying \\(|z+1|&lt;|z-3|\\).</p>",
+        "solution": [
+          "<p>The first condition is the closed disc with centre \\((1,1)\\) and radius 3.</p>",
+          "<p>The second compares distances from \\(-1\\) and 3. Their perpendicular bisector is \\(x=1\\). The test point \\(-1\\) satisfies the strict inequality.</p>",
+          "<p>Shade the left half of the disc. Draw the diameter dashed. Keep the circular arc except for the two endpoints on that diameter.</p>"
+        ]
+      },
+      {
+        "title": "Intersections and extreme values",
+        "question": "<p>Find both possible moduli if \\(|z-3|=2\\) and \\(\\arg z=\\pi/6\\).</p>",
+        "solution": [
+          "<p>Set \\(z=t(\\sqrt3/2+i/2)\\). Then \\((t\\sqrt3/2-3)^2+(t/2)^2=4\\).</p>",
+          "<p>Simplification gives \\(t^2-3\\sqrt3t+5=0\\). Its discriminant is \\(27-20=7\\).</p>",
+          "<p>Both \\(t=(3\\sqrt3\\pm\\sqrt7)/2\\) are positive. Both belong to the ray.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Turn algebra into a picture</h2><p>Read the fixed point before choosing a sketch.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Locus or region</th></tr></thead><tbody><tr><th scope=\"row\">\\(|z-a|=r\\)</th><td>Circle with centre a and radius r.</td></tr><tr><th scope=\"row\">\\(|z-a|&lt;r\\)</th><td>Interior only, with the circle excluded.</td></tr><tr><th scope=\"row\">\\(|z-a|=|z-b|\\)</th><td>Perpendicular bisector of the segment joining a and b.</td></tr><tr><th scope=\"row\">\\(\\arg(z-a)=\\alpha\\)</th><td>Ray from a, with a excluded.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Label axes and the fixed points.</li><li>For each inequality check which boundary points belong.</li><li>For simultaneous conditions shade only the overlap.</li></ul>",
+      "examTip": "<p>When asked to sketch, show the region and whether the boundaries are included.</p><p>State which point gives the bound and test it in every original condition.</p>"
+    }
+  }
+}

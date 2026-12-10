@@ -5,6 +5,7 @@ export type FunctionPlot = {
   axes?: [string, string];
   vertical?: number;
   trail?: [number, number][];
+  solid?: boolean;
 };
 export type FunctionModel = {
   title: string;

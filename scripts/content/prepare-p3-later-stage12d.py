@@ -21,7 +21,13 @@ def source_chapter(path, number):
                    if name.startswith(f'9709_P3_Chapter{number:02d}_') and name.endswith('/question_bank.json')]
         payload = json.loads(archive.read(prefix + 'question_bank.json'))
         master = json.loads(archive.read('9709_P3_06-11_Bank.json'))
-        assert payload == [q for q in master if q['id'].startswith(f'P3-C{number:02d}-')]
+        selected = [q for q in master if q['id'].startswith(f'P3-C{number:02d}-')]
+        for row in selected:
+            diagram = row.get('diagram', '')
+            if diagram.startswith(prefix):
+                archive.getinfo(diagram)
+                row['diagram'] = diagram.removeprefix(prefix)
+        assert payload == selected
         assert len(payload) == len({row['id'] for row in payload})
         return archive, prefix, payload
     except BaseException:

@@ -2,7 +2,7 @@ import type { StudyBlock, StudyFigure } from "./study-lesson-model";
 
 export type ExplorerBlock = Extract<StudyBlock, {
   kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "inverseReflection" |
-    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea" | "uniformAcceleration" | "forceLab" | "frictionLab" | "connectedLab" | "generalMotionLab" | "momentumLab" | "workEnergyLab" | "powerLab" | "representationLab" | "centreLab" | "variationLab" | "probabilityLab" | "countingLab" | "distributionLab" | "binomialGeometricLab" | "normalLab" | "algebraLab" | "logarithmLab" | "trigonometryLab" | "differentiationLab" | "integrationLab" | "numericalMethodsLab" | "furtherAlgebraLab" | "furtherCalculusLab" | "vectorsLab" | "differentialEquationsLab";
+    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea" | "uniformAcceleration" | "forceLab" | "frictionLab" | "connectedLab" | "generalMotionLab" | "momentumLab" | "workEnergyLab" | "powerLab" | "representationLab" | "centreLab" | "variationLab" | "probabilityLab" | "countingLab" | "distributionLab" | "binomialGeometricLab" | "normalLab" | "algebraLab" | "logarithmLab" | "trigonometryLab" | "differentiationLab" | "integrationLab" | "numericalMethodsLab" | "furtherAlgebraLab" | "furtherCalculusLab" | "vectorsLab" | "differentialEquationsLab" | "complexNumbersLab";
 }>;
 
 export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
@@ -13,7 +13,7 @@ export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
     block.kind === "uniformAcceleration" || block.kind === "forceLab" || block.kind === "frictionLab" || block.kind === "connectedLab" ||
     block.kind === "generalMotionLab" || block.kind === "momentumLab" || block.kind === "workEnergyLab" || block.kind === "powerLab" ||
     block.kind === "representationLab" || block.kind === "centreLab" || block.kind === "variationLab" || block.kind === "probabilityLab" ||
-    block.kind === "countingLab" || block.kind === "distributionLab" || block.kind === "binomialGeometricLab" || block.kind === "normalLab" || block.kind === "algebraLab" || block.kind === "logarithmLab" || block.kind === "trigonometryLab" || block.kind === "differentiationLab" || block.kind === "integrationLab" || block.kind === "numericalMethodsLab" || block.kind === "furtherAlgebraLab" || block.kind === "furtherCalculusLab" || block.kind === "vectorsLab" || block.kind === "differentialEquationsLab";
+    block.kind === "countingLab" || block.kind === "distributionLab" || block.kind === "binomialGeometricLab" || block.kind === "normalLab" || block.kind === "algebraLab" || block.kind === "logarithmLab" || block.kind === "trigonometryLab" || block.kind === "differentiationLab" || block.kind === "integrationLab" || block.kind === "numericalMethodsLab" || block.kind === "furtherAlgebraLab" || block.kind === "furtherCalculusLab" || block.kind === "vectorsLab" || block.kind === "differentialEquationsLab" || block.kind === "complexNumbersLab";
 }
 
 export type ClassroomQuestion = { taskId: string; versionId: string; title: string };

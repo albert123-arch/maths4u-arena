@@ -90,6 +90,7 @@ import p3VectorsStage12D from "../../content/original/9709-p3/vectors-stage12d.j
 import p3DifferentialEquations from "../../content/original/9709-p3/differential-equations-v1.json";
 import p3DifferentialEquationsStage12D from "../../content/original/9709-p3/differential-equations-stage12d.json";
 import p3ComplexNumbers from "../../content/original/9709-p3/complex-numbers-v1.json";
+import p3ComplexNumbersStage12D from "../../content/original/9709-p3/complex-numbers-stage12d.json";
 import m1Forces from "../../content/original/9709-m1/forces-and-equilibrium-v1.json";
 import m1ForcesStage12B from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-forces.json";
 import m1FrictionEquilibrium from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-friction.json";
@@ -318,6 +319,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p3NumericalMethods, { ...p3NumericalMethodsStage12D, lessons: p3NumericalMethods.lessons }),
   reviseLearningChapter(p3FurtherAlgebra, { ...p3FurtherAlgebraStage12D, lessons: p3FurtherAlgebra.lessons }),
   reviseLearningChapter(p3Vectors, { ...p3VectorsStage12D, lessons: p3Vectors.lessons }),
+  reviseLearningChapter(p3ComplexNumbers, { ...p3ComplexNumbersStage12D, lessons: p3ComplexNumbers.lessons }),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),

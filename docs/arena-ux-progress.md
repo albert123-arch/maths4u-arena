@@ -333,3 +333,7 @@ The [Chapter 9 edition](arena-stage12d-vectors.md) adds 35 tasks and seven study
 ## Stage 12D · Pure 3 Differential equations · 11 December 2026
 
 The [Chapter 10 edition](arena-stage12d-differential-equations.md) adds 35 tasks and seven sections. The isolated import kept 55 prior tasks and the 1.0.2 corrections. The standalone build passed seven Chromium cases including A4 sheets and the student solution reveal.
+
+## Stage 12D · Pure 3 Complex numbers · 11 December 2026
+
+The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine sections and two statement diagrams. All eleven source chapters are now integrated across ten Arena packages. The isolated read-back confirmed 902 mapped tasks. The focused Pure 3 suite passed 85 tests and all seven Chapter 11 Chromium cases passed across the main and targeted reruns.

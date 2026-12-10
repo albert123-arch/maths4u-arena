@@ -37,7 +37,9 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, r
 | 8 | Further calculus | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.2.0](arena-stage12d-further-calculus.md) |
 | 9 | Vectors | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-vectors.md) |
 | 10 | Differential equations | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-differential-equations.md) |
-| 11 | Complex numbers | `9709_P3_06-11_Codex.zip` | Next |
+| 11 | Complex numbers | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-complex-numbers.md) |
+
+All eleven source chapters are verified. Ten published packages hold 902 mapped tasks in the isolated database, including 517 retained and 385 added. The focused Pure 3 suite passed 85 tests.
 
 ## 12G · IGCSE Mathematics 0580
 
