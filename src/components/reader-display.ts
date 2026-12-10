@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { createContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 
 const preferenceKey = "arena.reader-display.v1";
 const preferenceEvent = "arena:reader-display";
@@ -129,3 +129,5 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
 
   return { focused, hideContents, screen, toggleContents, toggleFocus, enterFullscreen, exitFullscreen };
 }
+
+export const ReaderDisplayContext = createContext<ReturnType<typeof useReaderDisplay> | null>(null);

@@ -1,26 +1,21 @@
 "use client";
-import {ReportError} from "./report-error";
 import { useView } from "./view-state";
 /* eslint-disable react-hooks/set-state-in-effect -- Restore versioned drafts after authentication/hydration. */
 import Link from "next/link";
-import { Fragment, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button, ButtonLink, Input } from "./controls";
-import { ActorContext, api, ErrorNotice, Loading, MathContent, useLocale, useResource } from "./ui";
-import { Feedback } from "./feedback";
-import { QuestionSupport } from "./question-support";
-import { MatrixInput } from "./matrix-input";
-import { MixedNumberInput } from "./mixed-number-input";
-import { AdminArchiveLinks } from './admin-archive-links';
-import type { SupportContent } from "@/lib/question-support-model";
+import { Fragment, useContext, useEffect, useRef, useState } from "react";
+import { Button, ButtonLink } from "./controls";
+import { ActorContext, api, MathContent, useLocale } from "./ui";
 import { LessonPresentations } from "./lesson-presentations";
 import { ExtraStudyPractice, LessonStudy, StudyExampleList, StudyWrittenQuestions } from "./lesson-study";
 import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } from "./study-checkpoint-progress";
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
 import { firstStoredValue } from "@/lib/square-device-progress";
-import { TeacherTaskPreview } from "./teacher-task-preview";
-import type { TeacherTaskPreviewDto } from "@/lib/teacher-task-preview-model";
-import { answerFormat, questionTitle } from "@/lib/square-presentation";
-import { quadraticTopics, type QuadraticTopic, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, type CheckEvent } from "@/lib/square-model";
+import { questionTitle } from "@/lib/square-presentation";
+import { quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
+
+import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
+import { SquareExamViewer } from "./square-exam-viewer";
+import { isExamQuestion } from "@/lib/question-viewer-model";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
@@ -39,9 +34,10 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const navigation:NonNullable<SquareLesson["navigation"]>=lesson.navigation??{directionPath:"/learn/a-level",directionTitle:"AS & A Level",coursePath:"/courses/maths4u-9709-p1",courseTitle:"Pure 1 · 9709",courseCode:"9709",chapterTitle:"Quadratics",topics:quadraticTopics};
   const topicIndex = navigation.topics.findIndex(q => q.key === topic.key);
   const nextTopic = topicIndex >= 0 ? navigation.topics[topicIndex + 1] : undefined;
-  const [uid, setUid] = useState(diagnostic.uid), [restored, setRestored] = useState(false), [active, setActive] = useState("notes");
+  const [uid, setUid] = useState(lesson.initialUid ?? diagnostic.uid), [restored, setRestored] = useState(false), [active, setActive] = useState("notes");
   const queue = nextSquareReview(lesson.questions, state.snapshot), current = lesson.questions.find(q => q.uid === uid) ?? diagnostic;
   const examRoute = study?.examPractice;
+  const examViewer = !lesson.draft && !!lesson.initialExamUid;
   const exams = lesson.questions.filter(q => (q.collection === "exam" || q.collection === "mixed") && !q.variantIndex);
   const readyExams = exams.filter(q => !examRoute?.needs[q.family]);
   const mixedExams = exams.filter(q => examRoute?.needs[q.family]);
@@ -216,12 +212,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <div className="square-question-nav" aria-label={t("Навигация по вопросам", "Question navigation")}>
         <div className="row spread"><div><span className="square-collection">{collectionLabel(current.collection)}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button><Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button></div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
-        <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
+        <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.filter(g => !examViewer || !isExamQuestion({ collection: g.key })).map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
       </div>
     {examVariants.length>1&&<div className="row spread"><p>Same skill, fresh numbers · {current.variantIndex===0?"Main question":"Variant "+current.variantIndex}</p>{lastPreparedS1Variant?<p>This is the last prepared variant. Review your method or choose another question.</p>:<Button onClick={()=>choose(examVariants.find(q=>q.variantIndex===((current.variantIndex??0)+1)%4)!)}>Try a fresh version of this question →</Button>}</div>}
       {examRoute?.needs[current.family] && <ExamPrerequisites lesson={lesson} family={current.family} />}
       {teacher && !lens ? <TeacherLessonQuestion key={uid} topic={topic} q={current} /> : <SelectedQuestion cache={questionCache} reportReady={restored && sessionReady} topic={topic} key={topic.version + ":" + current.uid + ":" + (actor?.id ?? "guest")} q={current} enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"} onResult={async (event, result) => { await state.record(event, current.family, result); }} />}
-      <div className="square-next row">{next ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
+      <div className="square-next row">{next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
       {study?.extraPractice && <ExtraStudyPractice checks={study.extraPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
       {!!study?.previousChecks?.length && <ExtraStudyPractice label="Previous checkpoints" checks={study.previousChecks} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
@@ -229,8 +225,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     <section id="challenge" className="card">
       <h2>{t("Примените метод · авторские экзаменационные задачи", "Apply it · original exam-style problems")}</h2>
       <p>{t("Запишите решение на бумаге и сравните его с разбором и критериями.", "Show your working on paper and compare it with the worked solution and marking guidance.")}</p>
-      {examRoute && <h3>Start after this lesson</h3>}
-      {examRoute?.starters.length ? <StudyWrittenQuestions questions={examRoute.starters} /> : null}
+      {!examViewer && examRoute && <h3>Start after this lesson</h3>}
+      {!examViewer && !!examRoute?.starters.length && <StudyWrittenQuestions questions={examRoute.starters} />}
+      {examViewer ? <SquareExamViewer lesson={lesson} sessionReady={sessionReady}
+        enabled={sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
+        prerequisites={family => <ExamPrerequisites lesson={lesson} family={family} />}
+        onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>
       {readyExams.length > 0 && <div className="square-challenges">{readyExams.map(q =>
         <Button key={q.uid} onClick={() => choose(q)}><strong>{questionTitle(q)}</strong><span>{q.marks} {t("баллов за письменное решение →", "written marks →")}</span></Button>
       )}</div>}
@@ -242,6 +242,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
           <ExamPrerequisites lesson={lesson} family={q.family} />
         </div>)}</div>
       </details>}
+      </>}
+      {examViewer && !!examRoute?.starters.length && <section aria-label="Additional lesson exercises">
+        <h3>Additional lesson exercises</h3>
+        <StudyWrittenQuestions questions={examRoute.starters} />
+      </section>}
     </section>
     <section id="review" className="card"><h2>{t("Вернитесь к тому, что требует практики", "Come back to what needs practice")}</h2>{study && <><ButtonLink href={topic.path + "?view=revision"}>Quick revision sheet (A4)</ButtonLink><StudyCheckpointReview study={study} checks={checkpoints.checks} /></>}
       {study && studySession === "device" && <p role="status">Account status is temporarily unavailable. New checkpoints are saved on this device.</p>}
@@ -272,97 +277,4 @@ function ExamPrerequisites({ lesson, family }: { lesson: SquareLesson<SquareQues
   return <p className="exam-prerequisites muted">Review {links.map((link, i) => <Fragment key={link.href}>
     {i > 0 && (i === links.length - 1 ? " and " : ", ")}<Link href={link.href}>{link.title}</Link>
   </Fragment>)} first.</p>;
-}
-
-function TeacherLessonQuestion({ topic, q }: { topic: QuadraticTopic; q: SquareQuestionSummary }) {
-  const query = new URLSearchParams({ lessonId: topic.lessonId, uid: q.uid, version: topic.version, lang: "en" });
-  const r = useResource<TeacherTaskPreviewDto>("teacher/package-task-preview?" + query);
-  return <article className="square-question"><div className="row spread"><h3>{questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span></div><ErrorNotice error={r.error}/>{r.data ? <TeacherTaskPreview taskId={r.data.taskId} version={r.data.question} initial={r.data}/> : !r.error && <Loading/>}</article>;
-}
-
-function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof SquareQuestionForm>[0], "q"> & {
-  q: SquareQuestionSummary; cache: Map<string, SquareQuestion>;
-}) {
-  const { t } = useLocale();
-  const preloaded = "prompt" in q ? q as SquareQuestion : undefined;
-  const { topic } = props;
-  const key = topic.version + ":" + q.uid;
-  const [question, setQuestion] = useState(() => preloaded ?? cache.get(key));
-  const [error, setError] = useState<unknown>(null);
-  const [retry, setRetry] = useState(0);
-  useEffect(() => {
-    if (preloaded || cache.has(key)) return;
-    let live = true;
-    const query = new URLSearchParams({ uid: q.uid, version: topic.version });
-    api<SquareQuestion>(topic.api + "/question?" + query).then(result => {
-      if (live) { cache.set(key, result); setQuestion(result); }
-    }).catch(err => { if (live) setError(err); });
-    return () => { live = false; };
-  }, [preloaded, cache, key, q.uid, topic.api, topic.version, retry]);
-  if (question) return <SquareQuestionForm {...props} q={question} />;
-  if (error) return <><ErrorNotice error={error} /><Button onClick={() => { setError(null); setRetry(value => value + 1); }}>{t("Повторить", "Retry")}</Button></>;
-  return <Loading />;
-}
-
-function SquareQuestionForm({ q, enabled, onResult, topic, reportReady }: { reportReady:boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean; onResult: (event: CheckEvent, result: CheckResult) => Promise<void> }) {
-  const lens = useView();
-  const { t } = useLocale(), actor = useContext(ActorContext), form = useRef<HTMLFormElement>(null);
-  const pendingFocus = useRef<HTMLElement | null>(null);
-  const [attempted, setAttempted] = useState(false), [paper, setPaper] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, string>>({}), [helpUsed, setHelpUsed] = useState(false), [result, setResult] = useState<CheckResult | null>(null), [error, setError] = useState<unknown>(null), [busy, setBusy] = useState(false), [storageIssue, setStorageIssue] = useState(false);
-  const draftKey = topic.storage + ".draft." + (actor?.id ?? "guest") + "." + topic.version + "." + q.uid;
-  // An older answer and self-assessment belong to their original wording.
-  const compatibleDraftVersions = topic.revisedQuestions?.includes(q.uid) ? undefined : topic.compatibleVersions;
-  // Restore after React has re-enabled the controls, rather than racing that commit.
-  useLayoutEffect(() => {
-    if (busy || !pendingFocus.current) return;
-    const focused = pendingFocus.current; pendingFocus.current = null;
-    if (focused.isConnected && form.current?.contains(focused) && (document.activeElement === document.body || document.activeElement === focused)) focused.focus({ preventScroll: true });
-  });
-  useEffect(() => {
-    if (!enabled || lens) return;
-    try {
-      const d = JSON.parse(firstStoredValue(localStorage,[draftKey,...(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid)]) ?? "null");
-      if (d && typeof d.answers === "object" && !(Number.isFinite(d.checkedAt) && Date.now() - d.checkedAt >= 86400000)) {
-        setAnswers(Object.fromEntries(q.fields.map(f => [f.key, typeof d.answers[f.key] === "string" ? d.answers[f.key].slice(0, 400) : ""]))); setHelpUsed(d.helpUsed === true); setAttempted(d.attempted === true || Number.isFinite(d.checkedAt));
-      }
-    } catch { setStorageIssue(true); }
-  }, [enabled, draftKey, q.fields, lens, actor?.id, q.uid, compatibleDraftVersions, topic.storage]);
-  function save(values: Record<string, string>, used: boolean, checkedAt?: number, didAttempt = attempted) { if (lens) return; try { localStorage.setItem(draftKey, JSON.stringify({ answers: values, helpUsed: used, checkedAt, attempted: didAttempt })); } catch { setStorageIssue(true); } }
-  function change(k: string, value: string) { const next = { ...answers, [k]: value }; setAnswers(next); setResult(null); save(next, helpUsed); }
-  function preserveFocus() {
-    const focused = document.activeElement;
-    return () => { pendingFocus.current = focused instanceof HTMLElement ? focused : null; };
-  }
-  return <article className="square-question"><div className="row spread"><h3>{questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? t("балл", "mark") : t("баллов", "marks")}</span></div><AdminArchiveLinks uid={q.uid}/><MathContent html={q.prompt} />
-    {q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
-    {q.fields.length>0&&<form ref={form} onSubmit={async e => {
-      e.preventDefault(); const restoreFocus = preserveFocus(); setBusy(true); setError(null); setAttempted(true); save(answers, helpUsed, undefined, true);
-      const event = { eventKey: crypto.randomUUID(), uid: q.uid, answers, helpUsed, at: Date.now() };
-      try { const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version }); setResult(r); if (r.valid) { save(answers, helpUsed, event.at, true); await onResult(event, r); } } catch (err) { setError(err); } finally { setBusy(false); restoreFocus(); }
-    }}>
-      <div className="square-answer-grid">{q.fields.map(f => {
-        const field = result?.fields[f.key], format = answerFormat(f), invalid = field && !field.correct, feedbackId = "feedback-" + f.key, helpId = "format-" + f.key;
-        return <div className="square-answer" key={f.key}>
-          {f.type === "choice" ? <fieldset aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId}><legend>{f.label}</legend>{Object.entries(f.options ?? {}).map(([key, html]) => <label className="square-choice" data-state={answers[f.key] === key && field ? field.correct ? "correct" : "again" : undefined} key={key}><Input type="radio" name={f.key} value={key} aria-invalid={answers[f.key] === key && invalid || undefined} aria-describedby={helpId + " " + feedbackId} checked={answers[f.key] === key} onChange={() => change(f.key, key)} required disabled={!enabled || busy} /><MathContent html={html} />{answers[f.key] === key && field && <span className="square-choice-status" aria-label={field.correct ? t("Верно", "Correct") : t("Попробуйте ещё", "Look again")}>{field.correct ? "✓" : "↻"}</span>}</label>)}</fieldset> : f.type === "matrix" && f.rows && f.columns ?
-            <MatrixInput label={f.label} rows={f.rows} columns={f.columns} columnLabels={f.geometry ? (f.geometry === "line" ? ["Position", "Direction"] : ["Position", "First direction", "Second direction"]) : undefined} value={answers[f.key] ?? ""}
-              describedBy={helpId + " " + feedbackId} invalid={invalid || undefined}
-              disabled={!enabled || busy} onChange={value=>change(f.key,value)} /> : f.mixedNumber ?
-            <MixedNumberInput label={f.label} labels={[t("Целая часть", "Whole number"), t("Числитель", "Numerator"), t("Знаменатель", "Denominator")]}
-              value={answers[f.key] ?? ""} describedBy={helpId + " " + feedbackId} invalid={invalid || undefined}
-              disabled={!enabled || busy} onChange={value => change(f.key, value)} /> :
-            <label>{f.label}<Input name={f.key} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={format.placeholder} /></label>}
-          <div className="square-field-status"><p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p><div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{!field.correct && (field.formatError ? t("Используйте формат, указанный под этим полем.", "Use the answer format shown under this field.") : field.message)}</Feedback>}</div></div>
-        </div>;
-      })}</div>
-      {q.fields.some(f => f.type !== "choice") && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
-      <div className="row square-form-actions"><Button variant="primary" type="submit" disabled={!enabled || busy || paper}>{busy ? t("Проверка…", "Checking…") : t("Проверить ответ", "Check answer")}</Button></div>
-    </form>}
-    <ErrorNotice error={error} />
-    <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
-    {q.manual && <p className="muted">{q.fields.length?t("Проверяются только итоговые ответы. Сравните объяснение, рисунок и метод с разобранным решением; баллы за метод требуют проверки.", "The checker checks final answers only. Compare your explanation, sketch and method with the worked solution; method marks need review."):t("Решите задачу на бумаге, затем сравните работу с решением и критериями.", "Solve the complete problem on paper, then compare your working with the solution and marking guidance.")}</p>}
-    <QuestionSupport storageKey={draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={(kind,access)=>api<SupportContent>(topic.api+'/help','POST',{uid:q.uid,kind,version:topic.version,...(access?{access}:{}),...(access==='attempt'?{answers}:{})})} assess={actor&&!lens?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
-    <ReportError disabled={!reportReady} source={{topic:topic.key,uid:q.uid,version:topic.version}}/>
-    {storageIssue && <p role="alert">{t("Не удалось сохранить черновик в браузере. Не закрывайте страницу до окончания работы.", "This draft could not be saved in your browser. Keep the page open until you finish.")}</p>}
-  </article>;
 }

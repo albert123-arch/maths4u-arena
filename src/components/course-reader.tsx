@@ -6,7 +6,7 @@ import type { CourseReaderData, ReaderChapter } from "@/lib/course-reader-model"
 import { ActionButton, ActorContext, api, useResource } from "./ui";
 import { Button } from "./controls";
 import styles from "./course-reader.module.css";
-import { useReaderDisplay } from "./reader-display";
+import { ReaderDisplayContext, useReaderDisplay } from "./reader-display";
 
 function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
   chapter: ReaderChapter; number: number; active: boolean; lessonId?: string; onNavigate?: () => void;
@@ -78,7 +78,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
         </Button>
         {display.screen === "fallback" && <span className={styles.displayNotice} role="status">Browser fullscreen is unavailable. Focus mode is active.</span>}
       </div>}
-      <div ref={readingContent}>{children}</div>
+      <div ref={readingContent}><ReaderDisplayContext.Provider value={reader.lessonId ? display : null}>{children}</ReaderDisplayContext.Provider></div>
       {(previous || next) && <nav className={styles.neighbours} aria-label="Lesson navigation">
         {previous && <Link href={previous.href} prefetch={false} rel="prev"><small>← Previous lesson</small>{previous.title}</Link>}
         {next && <Link href={next.href} prefetch={false} rel="next"><small>Next lesson →</small>{next.title}</Link>}

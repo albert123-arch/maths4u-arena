@@ -25,6 +25,7 @@ import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { isCoordinateField, isIntervalField, rangeOutputs } from "./answer-notation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { lessonAnswerInput, lessonAnswerPrecision, type LessonPrecision } from "./lesson-answer-precision";
+import { isExamQuestion, usesExamQuestionViewer } from "./question-viewer-model";
 import { mixedNumberFeedback } from "./mixed-number";
 import { projectSolutionImages } from "./solution-image-display";
 
@@ -118,8 +119,8 @@ function practiceChoiceText(uid: string, field: ExactField, option: string, text
 }
 
 export function squarePublicLesson(topic?: QuadraticTopic, visible?: ReadonlyMap<string, string>): SquareLesson;
-export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<string, string>, defer: { item?: string }): SquareLesson<SquareQuestionSummary>;
-export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: { item?: string }): SquareLesson<SquareQuestionSummary> {
+export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<string, string>, defer: { item?: string; exam?: string }): SquareLesson<SquareQuestionSummary>;
+export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: { item?: string; exam?: string }): SquareLesson<SquareQuestionSummary> {
   const packaged=packageTeaching(topic);
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
@@ -127,10 +128,16 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
     ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
   const source = questionsForTopic(topic.key, topic.version).filter(q => !visible || visible.has(q.id));
-  const initial = source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
-  const questions = source.map(q => !layout || !defer || q === initial || q.id === defer.item
+  const pilot = !!defer && usesExamQuestionViewer(topic);
+  const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
+  const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
+  const exam = pilot ? source.filter(isExamQuestion) : [];
+  const selectedExam = exam.find(q => q.id === defer?.exam) ?? exam.find(q => !q.variant_index);
+  const questions = source.map(q => !defer || (!layout && !pilot) || q === initial || q === selectedExam || q.id === defer.item
     ? renderSquareQuestion(q, topic) : questionSummary(q));
   const dto:SquareLesson<SquareQuestionSummary> = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions };
+  if (requested) dto.initialUid = requested.id;
+  if (selectedExam) dto.initialExamUid = selectedExam.id;
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(dto) : dto;
 }
 
@@ -140,6 +147,10 @@ function questionSummary(q: SourceQuestion): SquareQuestionSummary {
 
 function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQuestion {
   const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
+  const partMarks = q.parts?.filter(part => part.label.trim()).map(part => ({
+    label: part.label.replace(/^\((.+)\)$/, "$1"), marks: part.marking_criteria.reduce((sum, criterion) => sum + criterion.marks, 0),
+  }));
+  if (partMarks?.length) question.partMarks = partMarks;
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(question) : question;
 }
 

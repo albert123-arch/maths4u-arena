@@ -77,7 +77,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
   try {
     const parts = (await context.params).path, route = parts.join("/"), method = request.method;
     guardViewRequest(request, route);
-    const topic = parts[0] === "learning" && parts[1] === "quadratics" && parts.length === 4 ? quadraticTopics.find(t => t.key === parts[2]) : parts[0]==="learning"&&parts[1]==="packages"&&parts.length===4&&parts[3]!=="question"?await activeBankTopic(packageTopic(parts[2])):undefined;
+    const topic = parts[0] === "learning" && parts[1] === "quadratics" && parts.length === 4 ? quadraticTopics.find(t => t.key === parts[2]) : parts[0]==="learning"&&parts[1]==="packages"&&parts.length===4&&!["question", "question-bookmark"].includes(parts[3])?await activeBankTopic(packageTopic(parts[2])):undefined;
     const action = topic ? parts[3] : "";
     const url = new URL(request.url), lang = url.searchParams.get("lang") === "ru" ? "ru" : "en";
     let input: unknown = {};
@@ -161,6 +161,23 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const question = visible.has(uid) && squarePublicQuestion(published, uid);
       ensure(question, 404, "NOT_FOUND");
       return json(question, 200, { "Cache-Control": "private, no-store" });
+    }
+    if (parts[0] === "learning" && parts[1] === "packages" && parts.length === 4 && parts[3] === "question-bookmark" && ["GET", "POST"].includes(method)) {
+      const actor = await requireActor(request);
+      ensure(!requestView()?.lens, 403, "FORBIDDEN");
+      const published = await publicLearningTopic(parts[2]);
+      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
+      ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
+      await assertLessonVisible(null, published.lessonId);
+      const versionId = (await visibleSquareMappings(null, published, uid)).get(uid);
+      ensure(versionId, 404, "NOT_FOUND");
+      const task = await db().taskVersion.findUnique({ where: { id: versionId }, select: { taskId: true } });
+      ensure(task, 404, "NOT_FOUND");
+      if (method === "POST") return json(await bookmarkTask(actor, task.taskId, input));
+      const saved = await db().taskBookmark.findUnique({
+        where: { userId_taskId: { userId: actor.id, taskId: task.taskId } }, select: { taskId: true },
+      });
+      return json({ bookmarked: !!saved }, 200, { "Cache-Control": "private, no-store" });
     }
     if ((route === "learning/square/check" || action === "check") && method === "POST") {
       const user = await actorForToken(tokenFrom(request));
@@ -296,8 +313,17 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     if (route === "basket" && method === "GET") return json(await basket(actor, lang));
     if (parts[0] === "teacher" && parts[1] === "tasks" && parts[3] === "preview" && parts.length === 4 && method === "GET")
       return json(await teacherTaskPreview(actor, parts[2], { versionId: url.searchParams.get("versionId") ?? undefined }, lang));
-    if (route === "teacher/package-task-preview" && method === "GET")
-      return json(await teacherPackageTaskPreview(actor, { lessonId: url.searchParams.get("lessonId") ?? undefined, uid: url.searchParams.get("uid") ?? undefined, version: url.searchParams.get("version") ?? undefined }, lang));
+    if (route === "teacher/package-task-preview" && method === "GET") {
+      const preview = await teacherPackageTaskPreview(actor, { lessonId: url.searchParams.get("lessonId") ?? undefined, uid: url.searchParams.get("uid") ?? undefined, version: url.searchParams.get("version") ?? undefined }, lang);
+      if (url.searchParams.get("questionOnly") !== "1") return json(preview);
+      const { taskId, versionId, question } = preview;
+      const totals = new Map<string, number>();
+      for (const row of preview.guidance.rows ?? []) {
+        const label = row.part.trim().replace(/^\((.+)\)$/, "$1");
+        if (label) totals.set(label, (totals.get(label) ?? 0) + row.marks);
+      }
+      return json({ taskId, versionId, question, partMarks: [...totals].map(([label, marks]) => ({ label, marks })) });
+    }
     if (route === "basket" && method === "POST") return json(await saveBasket(actor, input, lang));
     if (route === "admin/import/pilot/correction/check" && method === "POST") return json(await checkPilotCorrection(actor, input));
     if (route === "admin/import/pilot/correction/apply" && method === "POST") return json(await applyPilotCorrection(actor, input));

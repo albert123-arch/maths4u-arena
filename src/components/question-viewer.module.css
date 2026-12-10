@@ -1,0 +1,8 @@
+.viewer { display:grid;gap:var(--sp-3);min-width:0;scroll-margin-top:calc(var(--lesson-header-height, 0px) + var(--lesson-nav-height, 0px) + var(--sp-3)); }
+.numbers,.controls { display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center; }
+.numbers button { min-width:44px;min-height:44px; }
+.numbers [aria-current] { border-color:var(--c-primary);background:var(--c-primary);color:var(--c-on-primary); }
+.viewer :global(.viewer-part-marks) {
+  display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);list-style:none;padding:0;
+  color:var(--c-text-muted);font-size:var(--fs-small);
+}

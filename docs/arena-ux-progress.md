@@ -7,6 +7,7 @@
 | 2 · Unified home and navigation | Completed locally, 8 December 2026 | [Shared home, catalogue and role controls](#stage-2--8-december-2026). |
 | 3 · Further Mechanics course reader | Completed locally, 8 December 2026 | [Book-style navigation pilot](#stage-3--8-december-2026). |
 | 4 · Distraction-free reading | Completed locally, 8 December 2026 | [Focus, fullscreen and lesson glossary](#stage-4--8-december-2026). |
+| 5A · QuestionViewer pilot | Completed locally, 10 December 2026 | [Numbered exam-style practice](#stage-5a--10-december-2026). |
 
 ## Stage 1 · 8 December 2026
 
@@ -83,3 +84,18 @@ The pilot replaces the permanent Key words block with one optional Lesson glossa
 - Webpack standalone build, TypeScript, targeted ESLint and all 34 focused tests passed.
 - Chromium at 1280, 820 and 375 px verified keyboard opening and dismissal, focus return, saved preferences, reading position and unsent answers.
 - Browser checks confirmed native fullscreen and Escape, the fullscreen fallback, restoration of the prior focus layout, the teacher presentation card and a worked solution in View as student. The Polar Coordinates lesson retained its existing glossary layout.
+
+## Stage 5A · 10 December 2026
+
+Further Mechanics exam-style bank questions use QuestionViewer. The numbered selector and adjacent controls display one selected statement with its original mathematical notation, figures, total and available subpart marks. The selected exam statement is present on the initial response. Other statements load individually, and returning to a previously opened question reuses its details. Viewer selection stays local and uses an exam query parameter and the existing section anchor. Back and Forward restore that selection.
+
+The viewer reuses the existing answer inputs, paper completion, worked solution and marking guidance. Bookmarks resolve an editorial question ID through the existing published version mapping and save against its canonical task. The teacher preview initially sends the question and subpart marks. Opening a support tab requests the selected question’s support material. Focus and fullscreen use the course reader controls and preferences.
+
+Legacy item links continue to open Practice directly. Existing searchable titles, exam prerequisites and the separate authored Projectiles lesson exercises retain their meanings. Further Pure 2 continues to use its existing navigation and shares the extracted answer form.
+
+### Verification
+
+- Webpack standalone build, TypeScript, targeted ESLint and 43 focused tests passed.
+- Chromium at 1280 and 375 px verified numbered selection, single-question requests, Back and Forward, diagrams, marks, hidden solutions, focus and native fullscreen. Switching questions kept the notes element in place and issued no lesson navigation request.
+- Signed-in checks covered bookmarks across reload, written self-assessment, exact-answer grading and recorded progress. Legacy item links, teacher resource reveal and View as student continued to work.
+- Further Pure 2 Hyperbolic Functions passed both exact-answer grading and written solution reveal in its existing lesson interface. A final smoke check also verified the administrator package preview kept its existing navigation.

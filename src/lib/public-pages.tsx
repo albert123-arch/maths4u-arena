@@ -153,7 +153,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   }) : undefined;
   if (reader && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
-  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} reader={reader} languagePair={pair} /></>; }
+  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item, exam: search.exam }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} reader={reader} languagePair={pair} /></>; }
   const discovery = discoveryRoute(parts);
   if (discovery) {
     let data: DiscoveryData;
