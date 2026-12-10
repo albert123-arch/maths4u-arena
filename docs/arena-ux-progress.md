@@ -297,3 +297,7 @@ The [Chapter 8 Statistics 1 edition](arena-stage12c-normal.md) adds 35 tasks, fi
 ## Stage 12D · Pure 3 Algebra · 11 December 2026
 
 The [Chapter 1 Algebra edition](arena-stage12d-algebra.md) adds 35 tasks, five examples and five interactive explorations. The isolated import preserved 55 previous tasks. The standalone build passed the seven browser cases, including both viewport widths and access to worked solutions in View as student.
+
+## Stage 12D · Pure 3 Logarithmic and exponential functions · 11 December 2026
+
+The [Chapter 2 edition](arena-stage12d-logarithms.md) adds 35 tasks, five examples and five interactive graphs. The isolated import preserved 55 previous tasks. All seven Chromium cases passed across the main run and the targeted rerun for Classroom Mode and View as student.

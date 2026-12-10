@@ -87,18 +87,18 @@ def display(answer):
     return render(answer.get('text', ''))
 
 
-def project(row, title, keys):
+def project(row, title, keys, chapter='Algebra'):
     uid, kind = row['id'], row['kind']
     parts = row['parts']
     question_fields = []
     if kind == 'exam_style':
-        prompt = parts_list(render(p['question']) for p in parts)
+        prompt = render(row.get('context', '')) + parts_list(render(p['question']) for p in parts)
         hint = parts_list(render(p['hint']) for p in parts)
         solution = parts_list(render(p['solution']) for p in parts)
         answer = parts_list(display(p['correct_answer']) or render(p['solution']) for p in parts)
         marking = []
         for i, part in enumerate(parts):
-            criteria = [dict(code=m['code'], marks=int(re.search(r'\d+$',m['code']).group()), description_html=render(m['criterion']),
+            criteria = [dict(code=m['code'], marks=int(re.search(r'\d+$',m['code']).group()), description_html=render(m.get('criterion', m.get('description'))),
                              **({'guidance_html': render('Follow through on the preceding method when appropriate.')}
                                 if m.get('follow_through') else {})) for m in part['mark_scheme']]
             assert sum(m['marks'] for m in criteria) == part['marks']
@@ -112,6 +112,7 @@ def project(row, title, keys):
         answer = display(first['correct_answer'])
         if kind == 'mcq':
             opts = {item['id']: markup(item['text']) for item in row['options']}
+            answer = answer or '<p>' + opts[row['correct_option_id']] + '</p>'
             question_fields = [dict(key='answer', label='Answer', type='choice', expected=row['correct_option_id'], options=opts)]
             descriptions = ['Select the correct option.']
         else:
@@ -125,7 +126,7 @@ def project(row, title, keys):
     return dict(id=uid, family_uid=uid, lesson=keys[row['topic_id']], title=title, collection='exam' if kind=='exam_style' else 'short',
                 fields=question_fields, prompt_html=prompt, answer_html=answer, hint_html=hint, solution_html=solution,
                 marks=marks, parts=marking, difficulty=3 if kind=='exam_style' else 2 if kind=='short_answer' else 1,
-                verification=f'Owner ZIP Pure 3 Algebra item {uid}. Exact model and Arena checks.')
+                verification=f'Owner ZIP Pure 3 {chapter} item {uid}. Exact model and Arena checks.')
 
 
 def main():

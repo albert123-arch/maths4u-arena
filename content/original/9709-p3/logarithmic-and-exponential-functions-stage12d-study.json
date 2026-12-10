@@ -1,0 +1,363 @@
+{
+  "orig_9709_p3_log_definitions_laws": {
+    "sections": [
+      {
+        "id": "p3-logarithms-laws",
+        "title": "Write a logarithm as a power",
+        "label": "Write a logarithm as a power",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Express the argument as a power of the base. The exponent is the logarithm.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/logarithms/01_inverse.svg",
+              "alt": "The base, exponent and positive argument in two equivalent forms.",
+              "caption": "<p>The base, exponent and positive argument in two equivalent forms.</p>",
+              "width": 472,
+              "height": 115
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-logarithms-check-laws",
+            "title": "Evaluate a logarithm exactly",
+            "prompt": "<p>Evaluate \\(\\log_9(1/27)\\) exactly.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "number",
+                "expected": "-3/2"
+              }
+            ],
+            "hint": "<p>Write both as powers of 3.</p>",
+            "solution": "<p>1. Write 9 as 3² and 1/27 as 3⁻³; 2r=−3.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The base must be positive and different from 1. The argument must be strictly positive.</p>"
+          },
+          {
+            "kind": "logarithmLab",
+            "id": "p3-logarithms-lab-laws",
+            "lab": "laws"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Write a logarithm as a power",
+        "question": "<p>Find \\(\\log_{1/9}27\\) without a calculator.</p>",
+        "solution": [
+          "<p>1. Write the equation \\((1/9)^t=27\\).</p><p>2. Write both sides as powers of 3: \\(3^{-2t}=3^3\\).</p><p>3. Equate exponents: \\(-2t=3\\), so \\(t=-\\frac32\\).</p>",
+          "<p>Check: the logarithm is negative because the base is less than 1 while the argument exceeds 1.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Read the exponent</h2><p>\\(\\log_a u=t\\) if and only if \\(a^t=u\\), where \\(a&gt;0\\), \\(a\\ne1\\) and \\(u&gt;0\\). In particular \\(\\log_a1=0\\) and \\(\\log_a a=1\\).</p><h2>Keep the original domain</h2><p>Apply the positivity test to every argument. For \\(\\log_2(x-1)+\\log_3(7-x)\\), the answer is \\(1&lt;x&lt;7\\).</p><h2>Use one base</h2><p>\\(\\log_a u+\\log_a v=\\log_a(uv)\\). Use \\(\\log_a\\!\\left(\\frac uv\\right)\\) for subtraction and \\(\\log_a(u^k)\\) for \\(k\\log_a u\\).</p><h2>Read exact powers</h2><p>\\(\\log_{10}(0.0001)=-4\\) and \\(\\log_9 3=\\frac12\\). A fractional exponent can be read as a root.</p>",
+      "checks": "<ul><li>Check that the base is positive and different from one.</li><li>Check the original arguments before combining.</li><li>Move a coefficient inside as a power.</li></ul>",
+      "examTip": "<p>Check where the power sits. In \\((\\log_a x)^2\\) it squares the logarithm’s value. In \\(\\log_a(x^2)\\) it squares the argument.</p><p>The base must be positive and different from 1. The argument must be strictly positive.</p>"
+    }
+  },
+  "orig_9709_p3_log_logarithmic_equations": {
+    "sections": [
+      {
+        "id": "p3-logarithms-log_equations",
+        "title": "Find the admissible roots",
+        "label": "Find the admissible roots",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find the domain of the original logs, solve the transformed equation, and keep only the roots in that domain.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/logarithms/02_domain.svg",
+              "alt": "Positive arguments and admissible roots on the same number line.",
+              "caption": "<p>Positive arguments and admissible roots on the same number line.</p>",
+              "width": 574,
+              "height": 175
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-logarithms-check-log_equations",
+            "title": "Keep two admissible roots",
+            "prompt": "<p>Solve \\(2\\ln(x+1)=\\ln(7x+1)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complete solution set",
+                "type": "set",
+                "expected": "{0, 5}",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Check both roots.</p>",
+            "solution": "<p>1. Domain x&gt;−1/7. (x+1)²=7x+1 gives x(x−5)=0. Both 0 and 5 satisfy the domain.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A positive product of two arguments cannot establish that both arguments are positive.</p>"
+          },
+          {
+            "kind": "logarithmLab",
+            "id": "p3-logarithms-lab-log_equations",
+            "lab": "log_equations"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Find the admissible roots",
+        "question": "<p>Solve \\(\\ln(x-1)+\\ln(x-5)=\\ln12\\).</p>",
+        "solution": [
+          "<p><strong>Domain:</strong> \\(x&gt;5\\). Combine logs and equate arguments:</p>",
+          "<p>\\[\\begin{aligned}(x-1)(x-5)&amp;=12,\\\\x^2-6x-7&amp;=0,\\\\(x-7)(x+1)&amp;=0.\\end{aligned}\\]</p>",
+          "<p>The candidates are \\(x=7\\) and \\(x=-1\\). Reject \\(-1\\) since both original arguments would be negative. The solution is \\(\\boxed{x=7}\\). Notice that the product alone is positive at \\(x=-1\\); that does not make the original logs valid.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Write the domain first</h2><p>Each original argument must be positive. A later combined logarithm can hide an invalid branch.</p><h2>Use one logarithm</h2><p>\\(\\log_a u=k\\) gives \\(u=a^k\\). Combine sums as products and differences as quotients before undoing the logarithm.</p><h2>Check polynomial candidates</h2><p>\\(\\log_2(x-2)+\\log_2(x+1)=2\\) gives \\(x^2-x-6=0\\). Candidates are \\(3\\) and \\(-2\\). The domain \\(x&gt;2\\) leaves \\(x=3\\).</p><h2>Undo a substitution</h2><p>If \\(t=\\log_a x\\), a quadratic in \\(t\\) can give two values. Convert every value using \\(x=a^t\\).</p>",
+      "checks": "<ul><li>Write the domain before combining logarithms.</li><li>Solve the resulting algebra on that domain.</li><li>Test every candidate against the original arguments.</li></ul>",
+      "examTip": "<p>When a candidate is rejected, state the exact argument or original domain condition that it violates.</p><p>A positive product of two arguments cannot establish that both arguments are positive.</p>"
+    }
+  },
+  "orig_9709_p3_log_exponential_equations": {
+    "sections": [
+      {
+        "id": "p3-logarithms-exp_equations_inequalities",
+        "title": "Check the direction of the bound",
+        "label": "Check the direction of the bound",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>When the bases differ, taking logarithms brings down the exponents. Compare the signs before dividing.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/logarithms/03_inequality.svg",
+              "alt": "Increasing and decreasing exponentials compared with a positive threshold.",
+              "caption": "<p>Increasing and decreasing exponentials compared with a positive threshold.</p>",
+              "width": 577,
+              "height": 218
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-logarithms-check-exp_equations_inequalities",
+            "title": "Identify when no real exponential root exists",
+            "prompt": "<p>Solve \\(2^x+3/2^x=2\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complete solution set",
+                "type": "set",
+                "expected": "empty",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Multiply by the positive denominator.</p>",
+            "solution": "<p>1. Let u=2^x&gt;0; u²−2u+3=0 has discriminant −8&lt;0.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dividing an inequality by a negative coefficient reverses its sign.</p>"
+          },
+          {
+            "kind": "logarithmLab",
+            "id": "p3-logarithms-lab-exp_equations_inequalities",
+            "lab": "exp_equations_inequalities"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Check the direction of the bound",
+        "question": "<p>Solve \\(3^{2x+1}=5^{x-3}\\) in exact logarithmic form.</p>",
+        "solution": [
+          "<p>\\[\\begin{aligned}(2x+1)\\ln3&amp;=(x-3)\\ln5,\\\\x(2\\ln3-\\ln5)&amp;=-3\\ln5-\\ln3,\\\\x&amp;=\\frac{-3\\ln5-\\ln3}{2\\ln3-\\ln5}.\\end{aligned}\\]</p>",
+          "<p>The coefficient \\(2\\ln3-\\ln5=\\ln(9/5)\\) is non-zero. If required, simplify the answer to \\(\\ln(1/375)/\\ln(9/5)\\) or an equivalent requested form. Use the unrounded logarithms until the last step. A numerical answer without working is not enough in an examination.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Match the bases</h2><p>\\(a^{g(x)}=a^{h(x)}\\) gives \\(g(x)=h(x)\\) when \\(a&gt;0\\) and \\(a\\ne1\\). Rewrite each base and multiply the whole exponent.</p><h2>Take logarithms</h2><p>With \\(a^{g(x)}=c&gt;0\\), use \\(g(x)\\ln a=\\ln c\\). Solve exactly first and round only the final value.</p><h2>Use a positive substitution</h2><p>Let \\(t=a^x&gt;0\\) when both \\(a^{2x}\\) and \\(a^x\\) occur. Solve in \\(t\\), then recover \\(x\\) for each positive root.</p><h2>Choose the inequality direction</h2><p>\\(a^x\\) increases for \\(a&gt;1\\) and decreases for \\(0&lt;a&lt;1\\). For example \\(\\left(\\frac13\\right)^{2x-1}&lt;\\left(\\frac13\\right)^3\\) gives \\(2x-1&gt;3\\), so \\(x&gt;2\\).</p>",
+      "checks": "<ul><li>Choose a common base, logs or a substitution from the shape of the equation.</li><li>Check the sign of any logarithm you divide by.</li><li>Keep included endpoints and reject non-positive values of a substituted exponential.</li></ul>",
+      "examTip": "<p>If no common base is available, an exact logarithmic expression is a good intermediate line even when a decimal is requested.</p><p>Dividing an inequality by a negative coefficient reverses its sign.</p>"
+    }
+  },
+  "orig_9709_p3_log_natural_logs": {
+    "sections": [
+      {
+        "id": "p3-logarithms-natural",
+        "title": "Read an inverse and its asymptote",
+        "label": "Read an inverse and its asymptote",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>The range of the exponential is the domain of its inverse. Reflect the graph in the line y = x.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/logarithms/05_natural.svg",
+              "alt": "The graphs of e to the x and ln x reflected in y=x.",
+              "caption": "<p>The graphs of e to the x and ln x reflected in y=x.</p>",
+              "width": 297,
+              "height": 291
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-logarithms-check-natural",
+            "title": "Simplify an exponential of logarithms",
+            "prompt": "<p>Simplify \\(e^{3\\ln 2-\\ln 4}\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "number",
+                "expected": "2"
+              }
+            ],
+            "hint": "<p>Combine the exponent into one logarithm.</p>",
+            "solution": "<p>1. Use the log laws: exponent=ln(8/4)=ln2, so result=2.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A constant exponential at rate zero cannot have an inverse on all real inputs.</p>"
+          },
+          {
+            "kind": "logarithmLab",
+            "id": "p3-logarithms-lab-natural",
+            "lab": "natural"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read an inverse and its asymptote",
+        "question": "<p>Find the inverse of \\(f(x)=2e^{-3x}+4\\), where \\(x\\in\\mathbb R\\).</p>",
+        "solution": [
+          "<p>\\[\\begin{aligned}y&amp;=2e^{-3x}+4,\\\\\\frac{y-4}{2}&amp;=e^{-3x}&gt;0,\\\\x&amp;=-\\frac13\\ln\\left(\\frac{y-4}{2}\\right).\\end{aligned}\\]</p>",
+          "<p>Hence \\(f^{-1}(x)=-\\frac13\\ln((x-4)/2)\\) for \\(x&gt;4\\). The original function has range \\((4,\\infty)\\) and horizontal asymptote \\(y=4\\). The inverse has domain \\((4,\\infty)\\), vertical asymptote \\(x=4\\), and range \\(\\mathbb R\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Match inverse inputs and outputs</h2><p>\\(\\ln(e^x)=x\\) for all real \\(x\\). \\(e^{\\ln x}=x\\) requires \\(x&gt;0\\). The inverse graphs reflect in \\(y=x\\).</p><h2>Locate asymptotes and intercepts</h2><p>\\(e^x\\) has intercept \\((0,1)\\) and horizontal asymptote \\(y=0\\). \\(\\ln x\\) has intercept \\((1,0)\\) and vertical asymptote \\(x=0\\).</p><img src=\"/assets/study/9709/orig_9709_p3_log_natural_logs/natural-inverse-graphs.svg\" alt=\"A blue exponential curve crosses the y-axis at (0, 1). A green logarithmic curve crosses the x-axis at (1, 0). They are mirror images across the dashed diagonal y = x.\"><h2>Use the sign of k</h2><p>\\(e^{kx}\\) grows for \\(k&gt;0\\) and decays for \\(k&lt;0\\). All these curves pass through \\((0,1)\\) and have positive outputs.</p><h2>Keep the domain in comparisons</h2><p>Because \\(\\ln x\\) increases, \\(\\ln(2x+3)\\le\\ln5\\) gives \\(2x+3\\le5\\). Combine with \\(2x+3&gt;0\\) to get \\(-\\frac32&lt;x\\le1\\).</p>",
+      "checks": "<ul><li>Apply the inverse operation to the entire expression.</li><li>Retain every original positivity condition.</li><li>Reverse an inequality when dividing by a negative number.</li></ul>",
+      "examTip": "<p>At a boundary where an argument is zero, the logarithm is undefined. That boundary is excluded even when the comparison includes equality.</p><p>A constant exponential at rate zero cannot have an inverse on all real inputs.</p>"
+    }
+  },
+  "orig_9709_p3_log_linearisation": {
+    "sections": [
+      {
+        "id": "p3-logarithms-linearisation",
+        "title": "Read the slope and intercept of a transformed graph",
+        "label": "Read the slope and intercept of a transformed graph",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>With a power model, plotting ln y against ln x gives gradient n and intercept ln A.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/logarithms/07_linearisation.svg",
+              "alt": "The same power-model data in original and log–log coordinates.",
+              "caption": "<p>The same power-model data in original and log–log coordinates.</p>",
+              "width": 621,
+              "height": 227
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-logarithms-check-linearisation",
+            "title": "Find a power model from two observations",
+            "prompt": "<p>For \\(y=A x^n\\), measurements (x,y) are (2,12) and (6,108). Find A,n.</p>",
+            "fields": [
+              {
+                "key": "A",
+                "label": "A",
+                "type": "number",
+                "expected": "3"
+              },
+              {
+                "key": "n",
+                "label": "n",
+                "type": "number",
+                "expected": "2"
+              }
+            ],
+            "hint": "<p>Use a ratio to eliminate A, or transform both points.</p>",
+            "solution": "<p>1. Divide y-values: 9=3^n so n=2; A=12/4=3.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Recover A by exponentiating the intercept using the base of the plotted logarithms.</p>"
+          },
+          {
+            "kind": "logarithmLab",
+            "id": "p3-logarithms-lab-linearisation",
+            "lab": "linearisation"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read the slope and intercept of a transformed graph",
+        "question": "<p>If \\(y=Ax^n\\), take natural logarithms:</p>",
+        "solution": [
+          "<p>\\[\\ln y=\\ln(Ax^n)=\\ln A+n\\ln x.\\]</p>",
+          "<p>Set \\(Y=\\ln y\\), \\(X=\\ln x\\). The line has gradient \\(n\\) and intercept \\(\\ln A\\). This also works for negative or fractional \\(n\\) when \\(x&gt;0\\).</p>",
+          "<p>The graph of \\(\\ln y\\) against \\(\\ln x\\) passes through \\((1,4)\\) and \\((3,0)\\). These are <strong>transformed coordinates</strong>.</p>",
+          "<p>\\[m=\\frac{0-4}{3-1}=-2,\\qquad c=4-(-2)(1)=6.\\]</p>",
+          "<p>Hence \\(n=-2\\) and \\(A=e^6\\). The original model is \\(y=e^6 x^{-2}\\). We have not taken logarithms of the coordinates again.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Power model</h2><p>\\(y=Ax^n\\) gives \\(\\ln y=n\\ln x+\\ln A\\) for \\(x&gt;0\\) and \\(A&gt;0\\). Plot \\(\\ln y\\) against \\(\\ln x\\). Gradient \\(n\\), intercept \\(\\ln A\\).</p><h2>Exponential model</h2><p>\\(y=Ab^x\\) gives \\(\\ln y=(\\ln b)x+\\ln A\\). Plot \\(\\ln y\\) against \\(x\\). Gradient \\(\\ln b\\), intercept \\(\\ln A\\). For \\(y=Ae^{kx}\\) the gradient is \\(k\\).</p><h2>Recover the original constants</h2><p>Find \\(m\\) and \\(c\\) using the coordinates on the chosen axes. Use \\(A=e^c\\). In \\(y=Ab^x\\) use \\(b=e^m\\). In \\(y=Ax^n\\) use \\(n=m\\).</p><h2>Use both transformed points</h2><p>In a semi-log plot, \\((2,5)\\) and \\((6,1)\\) give gradient \\(-1\\) and intercept \\(7\\). This gives \\(y=e^7e^{-x}\\). Compare at least three data points when choosing a model.</p>",
+      "checks": "<ul><li>Read the labels on both transformed axes.</li><li>Use a substituted point to calculate the intercept.</li><li>Check the reconstructed model in the original coordinates.</li></ul>",
+      "examTip": "<p>Read the horizontal axis before interpreting the intercept. \\(A\\) is the original value at \\(x=1\\) on log–log axes and at \\(x=0\\) on semi-log axes.</p><p>Recover A by exponentiating the intercept using the base of the plotted logarithms.</p>"
+    }
+  }
+}

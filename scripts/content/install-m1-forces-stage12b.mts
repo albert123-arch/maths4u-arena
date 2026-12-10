@@ -39,9 +39,14 @@ const statisticsEditions = {
 };
 const statisticsFlags = Object.entries(statisticsEditions).filter(([flag]) => process.argv.includes("--" + flag));
 const statsEdition = statisticsFlags[0];
-const pure3Algebra = process.argv.includes("--p3-algebra");
-assert([friction, connected, generalMotion, momentum, workEnergy, power, pure3Algebra].filter(Boolean).length + statisticsFlags.length <= 1);
-const editions = pure3Algebra ? [{ key: "9709-p3-algebra", baseline: "1.0.0", keep: 55, add: 35 }]
+const pure3Editions = {
+  algebra: { baseline: "1.0.0", keep: 55, add: 35 },
+  logarithms: { baseline: "1.0.0", keep: 55, add: 35 },
+};
+const pure3Flags = Object.entries(pure3Editions).filter(([flag]) => process.argv.includes("--p3-" + flag));
+const pure3Edition = pure3Flags[0];
+assert([friction, connected, generalMotion, momentum, workEnergy, power].filter(Boolean).length + statisticsFlags.length + pure3Flags.length <= 1);
+const editions = pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Edition[1] }]
   : statsEdition ? [{ key: "9709-s1-" + statsEdition[0], keep: 240, ...statsEdition[1] }] : power ? [
   { key: "9709-m1-energy-work-power", baseline: "1.1.0", keep: 139, add: 26 },
 ] : workEnergy ? [
@@ -61,7 +66,7 @@ const editions = pure3Algebra ? [{ key: "9709-p3-algebra", baseline: "1.0.0", ke
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
 const version = connected ? "1.3.0" : friction || generalMotion || power ? "1.2.0" : "1.1.0";
-const evidencePath = pure3Algebra ? ".local/stage12d-algebra" : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
+const evidencePath = pure3Edition ? ".local/stage12d-" + pure3Edition[0] : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";
