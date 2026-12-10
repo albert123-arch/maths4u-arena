@@ -182,6 +182,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "parabola":
     case "inverseReflection":
     case "lineCircle":
+    case "arcChord":
       return <StudyExplorer block={block} />;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;

@@ -1,10 +1,13 @@
 import type { StudyBlock, StudyFigure } from "./study-lesson-model";
 
-export type ExplorerBlock = Extract<StudyBlock, { kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "inverseReflection" | "lineCircle" }>;
+export type ExplorerBlock = Extract<StudyBlock, {
+  kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "inverseReflection" | "lineCircle" | "arcChord";
+}>;
 
 export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
   return block.kind === "mechanics" || block.kind === "motionlab" || block.kind === "hooke" ||
-    block.kind === "exploration" || block.kind === "parabola" || block.kind === "inverseReflection" || block.kind === "lineCircle";
+    block.kind === "exploration" || block.kind === "parabola" || block.kind === "inverseReflection" ||
+    block.kind === "lineCircle" || block.kind === "arcChord";
 }
 
 export type ClassroomQuestion = { taskId: string; versionId: string; title: string };

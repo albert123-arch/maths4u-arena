@@ -205,3 +205,7 @@ Applied the [Functions edition](arena-stage12a-functions.md) on the isolated QA 
 ## Stage 12A · Coordinate Geometry · 10 December 2026
 
 Applied the [Coordinate Geometry edition](arena-stage12a-coordinate-geometry.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 46 questions and enables CourseReader and QuestionViewer for the five existing lessons. The line–circle explorer covers secants, tangency and no intersection. All 240 earlier tasks, lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 286 questions were already applied.
+
+## Stage 12A · Circular Measure · 10 December 2026
+
+Applied the [Circular Measure edition](arena-stage12a-circular-measure.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 41 questions and enables CourseReader and QuestionViewer for the five existing lessons. The arc–chord explorer compares the major and minor arcs and segments around a shared chord. All 240 earlier tasks, lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 281 questions were already applied.

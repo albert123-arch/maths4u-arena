@@ -9,6 +9,7 @@
 | 12A · Quadratics | COMPLETE | [Quadratics pilot](arena-stage12a-quadratics.md) applied locally as 1.1.0. Five lessons and 240 tasks retained; 41 new questions. |
 | 12A · Functions | COMPLETE | [Functions edition](arena-stage12a-functions.md) applied locally as 1.1.0. Five lessons and 240 tasks retained; 41 new questions and the inverse reflection explorer. |
 | 12A · Coordinate Geometry | COMPLETE | [Coordinate Geometry edition](arena-stage12a-coordinate-geometry.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 46 added questions and the line–circle explorer. |
+| 12A · Circular Measure | COMPLETE | [Circular Measure edition](arena-stage12a-circular-measure.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 41 added questions and the arc–chord explorer. |
 | 12A · remaining Pure 1 and 12B–12C | NOT STARTED | Remaining chapters and courses await separate approval. Validate the 9709 reader and viewer as each course is brought onto the shared layout. |
 | 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 

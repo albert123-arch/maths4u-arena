@@ -26,7 +26,7 @@ const studyFixtures: Record<string, {
   examples: unknown[];
 }> = study;
 
-const p=contentPackage('9709-p1-circular-measure');
+const p=contentPackage('9709-p1-circular-measure','1.0.0');
 test('Circular Measure preserves lesson identities and the entire owner bank without answer or marking edits',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_circular_measure_radians','orig_circular_measure_arc_length','orig_circular_measure_sector_area','orig_circular_measure_segments','orig_circular_measure_composite_sectors']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -43,7 +43,7 @@ test('Circular Measure preserves lesson identities and the entire owner bank wit
 
 test('every complete quick answer works; missing and incorrect fields fail; review selects a fresh variant',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,studyFixtures[l.id].examples.length);assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     assert.equal(qs.filter(q=>q.collection==='exam'&&q.variant_index===0).length,10);
     for(const forbidden of ['"expected"','source_problem_id','source_exam','ownerProvenance','archiveTaskId'])assert(!JSON.stringify(dto).includes(forbidden),forbidden);
