@@ -265,3 +265,7 @@ The [Chapter 9 Power supplement](arena-stage12b-power.md) extends the existing P
 ## Stage 12C · Representation of data · 10 December 2026
 
 The [Chapter 1 Statistics 1 edition](arena-stage12c-representation.md) extends five existing lessons and adds 32 original tasks. Each lesson adds a worked example, an independent check, a construction lab and revised A4 guidance. The isolated QA import keeps the 240 existing task identities and their history.
+
+## Stage 12C · Measures of central tendency · 10 December 2026
+
+The [Chapter 2 Statistics 1 edition](arena-stage12c-central-tendency.md) adds 30 tasks, five examples, five explorers and five checks across existing lessons. The isolated import kept 240 existing task identities and their history. All five lessons passed both viewport checks and A4 printing, and View as student passed the written solution check.

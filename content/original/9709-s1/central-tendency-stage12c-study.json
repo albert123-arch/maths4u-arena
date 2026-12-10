@@ -1,0 +1,343 @@
+{
+  "orig_9709_s1_ct_centre_raw": {
+    "sections": [
+      {
+        "id": "s1ct-outlier",
+        "title": "When an extreme value changes the mean",
+        "label": "When an extreme value changes the mean",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>A large record adds directly to the total. Keep the data ordered when checking whether the middle observation moves.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/central-tendency/06_centre.svg",
+              "alt": "Equal median, different means.",
+              "caption": "<p>Equal median, different means.</p>",
+              "width": 466,
+              "height": 171
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1ct-check-outlier",
+            "title": "Find the original mean",
+            "prompt": "<p>Original order sizes (items): 5, 9, 12, 12, 13, 20, 28. The largest observation 28 is replaced by 62.</p><p>Calculate the original mean.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "99/7"
+              }
+            ],
+            "hint": "<p>Divide the sum of all observations by their count.</p>",
+            "solution": "<p>The total is 99 and there are 7 observations. Mean = 99/7 = 99/7.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>An extreme value often leaves the median unchanged. Inspect the positions before assuming that it will.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s1ct-lab-outlier",
+            "lab": "outlier"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "When an extreme value changes the mean",
+        "question": "<p>For 6, 8, 12, 14 and 20, find the mean and median. Replace 20 with 80 and find both again.</p>",
+        "solution": [
+          "<p>For 6, 8, 12, 14, 20, the mean is \\(60/5=12\\), median 12 and no unique mode. Replacing 20 with 80 changes the mean to \\(120/5=24\\) while median stays 12. A typical reading is better described by the median if the large value is an exceptional observation.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Calculate the requested centre, state all tied modes, and justify the choice using the purpose of the question.</p><h2>Mean and median use different information</h2>\\[\\bar{x}=\\frac{\\sum x}{n},\\qquad\\sum x=n\\bar{x}.\\]<p>The mean uses every numerical observation. For the median, order all values and keep repeats. For odd \\(n\\), take position \\(\\frac{n+1}{2}\\). For even \\(n\\), average the two middle values. Positions are not the answer values.</p><h2>State every mode and the grouped convention</h2><p>The mode is a most frequent observed value. If the greatest frequency exceeds one, include every tied value. If every value occurs once, this chapter uses “no mode”.</p><p>For grouped continuous data, this course defines modal classes by greatest density \\(d=\\frac{f}{w}\\). Unequal widths can make the greatest-frequency class different. Retain all density ties; equal densities give no unique modal class. Grouping does not reveal an exact modal raw value.</p><h2>Choose the centre for the question</h2><p>The median is less sensitive to the size of an extreme value; the mean recovers the total when multiplied by the count. The mode describes the most common category. Numerical category codes do not create a meaningful measurement mean.</p><p>Explain the purpose and quote units. A higher centre is not universally better, and an outlier does not automatically invalidate the mean.</p><h2>Mixed application: centre does not determine spread</h2>\\[\\sigma^2=\\frac{\\sum(x-\\bar{x})^2}{n}=\\frac{\\sum x^2}{n}-\\bar{x}^{\\,2},\\qquad\\sigma=\\sqrt{\\sigma^2}.\\]<p>Here descriptive variance uses divisor \\(n\\). Standard deviation uses the original units; variance uses squared units. Equal means need not imply equal consistency. This bridge supports mixed questions; the variation chapter develops it further.</p>",
+      "checks": "<ul><li>Every observation included in the total and count?</li><li>Median positions found after ordering?</li><li>Every tied mode and the stated class convention used?</li><li>Choice explained in context, with spread considered separately?</li></ul>",
+      "examTip": "<p>Choice explained in context, with spread considered separately?</p><p>An extreme value often leaves the median unchanged. Inspect the positions before assuming that it will.</p>"
+    }
+  },
+  "orig_9709_s1_ct_coding": {
+    "sections": [
+      {
+        "id": "s1ct-coding",
+        "title": "Undo a linear code in the correct order",
+        "label": "Undo a linear code in the correct order",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Divide the coded sum by the number of readings first. Then invert the equation for the coded mean.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/central-tendency/07_coding.svg",
+              "alt": "A translation changes the location, not the distances.",
+              "caption": "<p>A translation changes the location, not the distances.</p>",
+              "width": 501,
+              "height": 171
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1ct-check-coding",
+            "title": "Decode the mean",
+            "prompt": "<p>For 22 observations, Σ(x − 27) = -49.</p><p>Find the mean of x.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "545/22"
+              }
+            ],
+            "hint": "<p>Compute the coded mean and add back the coding origin.</p>",
+            "solution": "<p>Coded mean = -49/22; add 27 to obtain 545/22.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>When undoing a code, distinguish the offset per observation from the offset in the total.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s1ct-lab-coding",
+            "lab": "coding"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Undo a linear code in the correct order",
+        "question": "<p>For 16 readings, \\(\\sum(2x-5)=144\\). Find \\(\\bar x\\). If \\(\\sum(x-c)=16\\) for those readings, find \\(c\\).</p>",
+        "solution": [
+          "<p>For 16 observations, \\(\\sum(2x-5)=144\\). The coded mean is 9. Thus \\(2\\bar x-5=9\\) and \\(\\bar x=7\\). If instead \\(\\sum(x-c)=16\\) for those same observations, \\(16(7-c)=16\\), so \\(c=6\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Reverse the coding, keep the two moments separate, and restore every count, sign and ordering condition.</p><h2>Write the inverse before calculating</h2>\\[u=\\frac{x-a}{b}\\quad\\Longrightarrow\\quad x=a+bu\\qquad(b\\ne0).\\]\\[\\bar{x}=a+b\\bar{u},\\qquad\\sum x=na+b\\sum u.\\]<p>Apply one rule to every observation. The chosen origin \\(a\\) need not equal the mean. An offset changes the total once for each observation.</p><h2>Location and spread transform differently</h2>\\[\\sigma_u^2=\\frac{\\sum u^2}{n}-\\bar{u}^{\\,2},\\qquad\\sigma_x^2=b^2\\sigma_u^2,\\qquad\\sigma_x=|b|\\sigma_u.\\]<p>Translation does not change spread. Negative scaling reverses order, but standard deviation stays non-negative. Use descriptive divisor \\(n\\), retain exact values, and keep coded and original summaries separate.</p><h2>Two origins can reveal the count</h2>\\[\\sum(x-a)-\\sum(x-c)=n(c-a).\\]<p>The summaries must describe the same observations. Use different origins, then check that the recovered count is a positive integer and satisfies both original equations. Identical origins provide no new count equation.</p><h2>Use two moments to recover missing values</h2>\\[\\sum x^2=na^2+2ab\\sum u+b^2\\sum u^2.\\]<p>Subtract known observations from both moments. If missing values have sum \\(S\\) and square-sum \\(Q\\), then</p>\\[pq=\\frac{S^2-Q}{2},\\qquad t^2-St+pq=0.\\]<p>Keep every permitted branch and apply any ordering. A sum alone is usually insufficient. Negative variance is impossible; non-negative variance alone does not verify every stated restriction.</p>",
+      "checks": "<ul><li>Inverse coding written in the correct direction?</li><li>Absolute scale for SD; squared scale for variance?</li><li>Square-sum kept distinct from the square of a sum?</li><li>All solutions checked in the original conditions?</li></ul>",
+      "examTip": "<p>All solutions checked in the original conditions?</p><p>When undoing a code, distinguish the offset per observation from the offset in the total.</p>"
+    }
+  },
+  "orig_9709_s1_ct_frequency": {
+    "sections": [
+      {
+        "id": "s1ct-grouping",
+        "title": "Estimate the mean from class midpoints",
+        "label": "Estimate the mean from class midpoints",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use one representative value per class. Find the midpoint of each class, multiply by its frequency, add the products and divide by the total frequency.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/central-tendency/08_grouping.svg",
+              "alt": "Grouped values collapse to class midpoints; original locations are not recovered.",
+              "caption": "<p>Grouped values collapse to class midpoints; original locations are not recovered.</p>",
+              "width": 499,
+              "height": 171
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1ct-check-grouping",
+            "title": "Recover a missing frequency",
+            "prompt": "<p>The values 2, 5, 10 have frequencies 7, k, 9. Their exact mean is 43/7.</p><p>Find k.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "5"
+              }
+            ],
+            "hint": "<p>Set up the weighted-mean equation and solve; frequency must be a non-negative integer.</p>",
+            "solution": "<p>(2×7+5k+10×9)/(16+k)=43/7. Multiply through and solve to obtain k=5.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>An exact calculation from midpoint data is still an estimate of the original mean.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s1ct-lab-grouping",
+            "lab": "grouping"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Estimate the mean from class midpoints",
+        "question": "<p>The mass classes 10–14 g, 14–20 g and 20–30 g have frequencies 12, 15 and 10. Estimate the mean mass.</p>",
+        "solution": [
+          "<table><thead><tr><th>Mass (g)</th><th>\\(10\\le x&lt;14\\)</th><th>\\(14\\le x&lt;20\\)</th><th>\\(20\\le x&lt;30\\)</th></tr></thead><tbody><tr><td>\\(f\\)</td><td>12</td><td>15</td><td>10</td></tr><tr><td>\\(m\\)</td><td>12</td><td>17</td><td>25</td></tr><tr><td>\\(fm\\)</td><td>144</td><td>255</td><td>250</td></tr></tbody></table>",
+          "<p>\\(n=37\\), estimated mean \\(=649/37\\approx17.5\\) g. Densities are 3, 2.5, 1; modal class is 10–14 g, not the class with 15 observations. Median rank = 18.5, lying in the 14–20 class. Estimate \\(14+\\frac{18.5-12}{15}(6)=16.6\\) g.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Use frequencies as counts, identify what grouping hides, and state the model behind each estimate.</p><h2>Discrete frequencies give exact summaries</h2>\\[N=\\sum f,\\qquad\\bar{x}=\\frac{\\sum fx}{N}.\\]<p>Order the values and use cumulative frequencies to locate observations. For an even count, average the two middle values; they may lie in different rows. The mode is the observed value with greatest frequency. Retain all ties; use “no mode” when every value occurs once.</p><h2>Midpoints estimate the original moments</h2>\\[m=\\frac{L+U}{2},\\qquad\\bar{x}\\approx\\frac{\\sum fm}{N},\\qquad\\sigma^2\\approx\\frac{\\sum fm^2}{N}-\\bar{x}^{\\,2}.\\]<p>Use each class midpoint with its frequency. Square the midpoint before multiplying by frequency. These are exact moments of the midpoint model and estimates of raw-data moments. The table does not show every original value. Variance uses squared units.</p><h2>Unknown frequencies belong in both totals</h2>\\[\\sum fx=N\\bar{x}.\\]<p>Keep unknown frequencies in both the weighted sum and total count. Two unknowns generally need two independent conditions, such as a total, mean or cumulative count. Check non-negative integer frequencies, a positive total and every original condition. An inconsistent equation has no solution; an identity may leave a frequency undetermined.</p><h2>Interpolate at the grouped median level</h2>\\[\\widehat{M}=L+\\frac{\\frac{N}{2}-C}{f}\\,w.\\]<p>Use the lower continuous boundary \\(L\\), prior cumulative count \\(C\\), class frequency \\(f&gt;0\\) and width \\(w\\). This assumes uniform spread in the class. Use the stated recording precision for boundaries. A flat segment at the target level gives an interval of crossings unless a convention selects one. The raw median remains unknown.</p>",
+      "checks": "<ul><li>Total frequency used as the denominator?</li><li>Both central values checked for an even discrete count?</li><li>Midpoint and interpolation results identified as estimates?</li><li>Class boundaries, integer counts and model assumptions checked?</li></ul>",
+      "examTip": "<p>Class boundaries, integer counts and model assumptions checked?</p><p>An exact calculation from midpoint data is still an estimate of the original mean.</p>"
+    }
+  },
+  "orig_9709_s1_ct_combining": {
+    "sections": [
+      {
+        "id": "s1ct-weighted",
+        "title": "Combine group totals before dividing",
+        "label": "Combine group totals before dividing",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Multiply each mean by its group size. Add those totals, then divide by the total group size.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/central-tendency/09_weighted.svg",
+              "alt": "Group sizes and the weighted centre.",
+              "caption": "<p>Group sizes and the weighted centre.</p>",
+              "width": 412,
+              "height": 119
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1ct-check-weighted",
+            "title": "Combine two means",
+            "prompt": "<p>A factory records output per hour for 14 workers with mean 56 units and 29 workers with mean 66 units.</p><p>Calculate the combined mean.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "2698/43"
+              }
+            ],
+            "hint": "<p>Use weighted totals, not an unweighted average.</p>",
+            "solution": "<p>Total = 14×56+29×66=2698; divide by 43: 2698/43.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The simple average of the two means applies when the two groups have equal sizes.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s1ct-lab-weighted",
+            "lab": "weighted"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Combine group totals before dividing",
+        "question": "<p>Ten students score a mean of 60. Thirty students score a mean of 80. Find the overall mean.</p>",
+        "solution": [
+          "<p>Ten students score a mean of 60; thirty score a mean of 80. Total score \\(=10(60)+30(80)=3000\\), total number 40, combined mean 75. It is closer to 80 because the second group is larger.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Combine two disjoint datasets through their counts and compatible moment totals, then calculate the required summaries.</p><h2>Recover totals before averaging groups</h2>\\[N=n_A+n_B,\\qquad\\bar{x}=\\frac{n_A\\bar{x}_A+n_B\\bar{x}_B}{N}.\\]<p>Each observation receives equal weight, so each group mean is weighted by its count. For two positive counts and different means, the combined mean lies strictly between them. An unweighted average agrees when counts are equal or the group means coincide.</p><h2>Add both moment totals</h2>\\[T_i=n_i\\bar{x}_i,\\qquad Q_i=n_i(\\sigma_i^2+\\bar{x}_i^{\\,2}).\\]\\[\\bar{x}=\\frac{T_A+T_B}{N},\\qquad\\sigma^2=\\frac{Q_A+Q_B}{N}-\\bar{x}^{\\,2}.\\]<p>Use descriptive variance with divisor equal to the group count. Reconstruct a square-sum using variance, not SD. Take the square root only after finding the combined variance. Subtract counts and both totals to recover a hidden group.</p><h2>Two sources contribute to pooled spread</h2>\\[\\sigma^2=\\frac{n_A\\sigma_A^2+n_B\\sigma_B^2}{N}+\\frac{n_An_B}{N^2}(\\bar{x}_A-\\bar{x}_B)^2.\\]<p>The first term describes spread within groups. The second describes separation of their centres. Even two constant groups can have positive pooled variance. Averaging SDs is not a general pooling rule. Pooling records is different from adding random variables.</p><h2>Restore units and check reverse problems</h2><p>Decode each group separately and convert both to the same measurement units before adding totals. Under a scale factor \\(c\\), SD changes by \\(|c|\\) and variance by \\(c^2\\).</p><p>For an unknown group count, keep it in both the weighted total and the total count. Check the target mean, integer and positivity conditions, and the original equation. Equal group means may leave the count undetermined. Summary moments alone generally do not reveal a pooled median or mode.</p>",
+      "checks": "<ul><li>Same quantity and units; each record counted once?</li><li>Both counts and both moment totals combined?</li><li>Between-group separation included in the variance?</li><li>Unknown counts and recovered summaries checked?</li></ul>",
+      "examTip": "<p>Unknown counts and recovered summaries checked?</p><p>The simple average of the two means applies when the two groups have equal sizes.</p>"
+    }
+  },
+  "orig_9709_s1_ct_changes": {
+    "sections": [
+      {
+        "id": "s1ct-records",
+        "title": "Correct one entry by correcting the total",
+        "label": "Correct one entry by correcting the total",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find the old total, subtract the wrong entry and add the correct entry. Use the original count because the same record is replaced.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/central-tendency/10_records.svg",
+              "alt": "Updating a dataset through its total.",
+              "caption": "<p>Updating a dataset through its total.</p>",
+              "width": 412,
+              "height": 116
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1ct-check-records",
+            "title": "Correct the total",
+            "prompt": "<p>9 measurements have recorded mean 17. The correct value 5 was entered as 16.</p><p>Find the corrected total.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "142"
+              }
+            ],
+            "hint": "<p>Remove the incorrect value and add the correct value.</p>",
+            "solution": "<p>153−16+5=142.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>For a replacement, leave the count fixed. For an addition or removal, also update the count.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s1ct-lab-records",
+            "lab": "records"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Correct one entry by correcting the total",
+        "question": "<p>Eighteen readings have a recorded mean of 12. A value of 9 was entered as 19. Find the corrected mean.</p>",
+        "solution": [
+          "<p>Eighteen readings have mean 12. A value of 9 was recorded as 19. The recorded total is 216; the corrected total is \\(216-19+9=206\\). The corrected mean is \\(206/18=103/9\\approx11.4\\). The count is unchanged.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Track the count and both moment totals. Make the change before recalculating the summaries.</p><h2>Recover the information behind the summaries</h2><p>Let \\(n\\) be the count, \\(T=\\sum x\\) the total and \\(Q=\\sum x^2\\) the sum of squares.</p>\\[T=n\\bar{x},\\qquad Q=n(V+\\bar{x}^{\\,2}),\\qquad V=\\frac{Q}{n}-\\bar{x}^{\\,2}.\\]<p>Use descriptive variance \\(V\\) with divisor \\(n&gt;0\\). SD is \\(\\sqrt{V}\\); a supplied SD must be squared when restoring \\(Q\\).</p><h2>Update exactly the records that changed</h2><p>Replace \\(a\\) by \\(b\\): keep \\(n\\), use \\(T-a+b\\) and \\(Q-a^2+b^2\\). The sum of squares change is \\(b^2-a^2\\), not \\((b-a)^2\\).</p><p>Add \\(t\\): use \\(n+1,\\ T+t,\\ Q+t^2\\). Remove \\(a\\): use \\(n-1,\\ T-a,\\ Q-a^2\\), leaving at least one record. A duplicate means one extra copy: remove only that copy. Reorder the actual list to check a median.</p><h2>Recover two missing observations</h2><p>Subtract known records from the required totals to find \\(s=p+q\\) and \\(r=p^2+q^2\\). Then \\(pq=\\frac{s^2-r}{2}\\), and the two missing values solve</p>\\[z^2-sz+\\frac{s^2-r}{2}=0.\\]<p>Real values require \\((p-q)^2=2r-s^2\\ge0\\). Keep every valid assignment, apply any order or context restriction, and restore both original moments. A mean alone usually leaves the pair undetermined.</p><h2>Choose an additional real observation</h2><p>Adding \\(t\\) to \\(n\\) records with mean \\(\\bar{x}\\) and variance \\(V\\) gives</p>\\[V_{\\mathrm{new}}=\\frac{nV}{n+1}+\\frac{n}{(n+1)^2}(t-\\bar{x})^2.\\]<p>The real minimum is \\(\\frac{nV}{n+1}\\), at \\(t=\\bar{x}\\). Adding the old mean keeps the mean, reduces positive variance and leaves zero variance unchanged. Solve a target condition completely, then apply integer or range restrictions; they can change the minimum.</p>",
+      "checks": "<ul><li>Replacement, addition or removal identified correctly?</li><li>Count and both totals updated in the right order?</li><li>All real branches and original restrictions checked?</li><li>Variance, SD, units and requested accuracy distinguished?</li></ul>",
+      "examTip": "<p>Variance, SD, units and requested accuracy distinguished?</p><p>For a replacement, leave the count fixed. For an addition or removal, also update the count.</p>"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+"use client";
+
+import { useId, useState } from "react";
+import { centreLabs, centreReadings, type CentreLab } from "@/lib/s1-centre-model";
+import { DiagramZoom } from "./diagram-zoom";
+import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
+
+const format = (n: number) => Number(n.toPrecision(4)).toString();
+
+export default function CentreExplorer({ lab }: { lab: CentreLab }) {
+  const { title, context, parameter, prompt } = centreLabs[lab];
+  const [entry, setEntry] = useState(String(parameter.initial));
+  const id = useId();
+  const readings = centreReadings(lab, entry);
+  const low = Math.min(0, ...readings.map(([, value]) => value));
+  const high = Math.max(1, ...readings.map(([, value]) => value));
+  const x = (value: number) => 142 + 160 * (value - low) / (high - low);
+  const height = 30 + readings.length * 33;
+  return <InteractiveExplorer model={`s1ct-${lab}`} title={title} introduction={<p>{context}</p>} prompt={prompt}
+    onReset={() => setEntry(String(parameter.initial))}
+    controls={<ExplorerRange id={id} parameter="input" label={parameter.label} value={entry} min={parameter.min}
+      max={parameter.max} step={1} onChange={(_, value) => setEntry(value)} />}
+    diagram={readings.length > 0 && <DiagramZoom><svg viewBox={`0 0 360 ${height}`} role="img" aria-label={title + " chart"}>
+      <line x1={x(0)} x2={x(0)} y1="9" y2={height - 15} stroke="currentColor" />
+      {readings.map(([label, value], i) => <g key={label} transform={`translate(0 ${12 + 33 * i})`}>
+        <text x="5" y="15" fontSize="12" fill="currentColor">{label}</text>
+        <rect x={Math.min(x(0), x(value))} width={Math.abs(x(value) - x(0))} y="2" height="18"
+          fill={i === 0 ? "currentColor" : "var(--c-primary)"} opacity={i === 0 ? ".55" : ".8"} />
+        <text x="352" y="15" textAnchor="end" fontSize="12" fill="currentColor">{format(value)}</text>
+      </g>)}
+    </svg></DiagramZoom>}
+    results={<div role="status">{readings.length ? <dl>{readings.map(([label, value]) =>
+      <div key={label}><dt>{label}</dt><dd>{format(value)}</dd></div>)}</dl> :
+      <p>Enter a whole number from {parameter.min} to {parameter.max}.</p>}</div>} />;
+}

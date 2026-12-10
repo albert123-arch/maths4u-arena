@@ -94,7 +94,7 @@ def vector(archive, path):
 
 def bank_image(archive, source_path, uid, role, caption, placements):
     name = PurePosixPath(source_path).name
-    assert re.fullmatch(r'S1RD-C01-[A-Z]+-[0-9]{3}_(?:prompt|[a-z]_solution)\.svg', name)
+    assert re.fullmatch(r'S1RD-C0[1-3]-[A-Z]+-[0-9]{3}_(?:prompt|[a-z]_solution)\.svg', name)
     data, width, height = vector(archive, 'svg/questions/' + name)
     digest = sha256(data).hexdigest()
     path = CONTENT / 'representation' / (digest + '.svg')
@@ -120,13 +120,13 @@ def written_answer(answer):
     return ''
 
 
-def question(archive, q, category, number, placements):
+def question(archive, q, category, number, placements, *, base=BASE, labels=LABELS, captions=CAPTIONS):
     uid = q['id']
     parts = q['parts']
     first = parts[0]
     item = first['answer']
     fields = []
-    label = LABELS[category][number]
+    label = labels[category][number]
     prompt_text = re.split(r'\n\([a-z]\) ', q['question'], maxsplit=1)[0]
     prompt = paragraphs(prompt_text)
     if category == 'MCQ':
@@ -143,7 +143,7 @@ def question(archive, q, category, number, placements):
         answer = written_answer(item)
     else:
         if 'stimulus_asset' in q:
-            prompt += bank_image(archive, q['stimulus_asset'], uid, 'STATEMENT', CAPTIONS[uid.removeprefix(SOURCE)], placements)
+            prompt += bank_image(archive, q['stimulus_asset'], uid, 'STATEMENT', captions[uid.split('-', 2)[-1]], placements)
         prompt += parts_list(paragraphs(p['question']) for p in parts)
     solutions = []
     criteria = []
@@ -161,12 +161,12 @@ def question(archive, q, category, number, placements):
     if category == 'EXAM':
         answer = parts_list(written_answer(p['answer']) or solution for p, solution in zip(parts, solutions, strict=True))
     hint = parts_list(paragraphs(p['hint']) for p in parts) if category == 'EXAM' else paragraphs(first['hint'])
-    return dict(id=uid, family_uid=uid, lesson=BASE['lessons'][int(q['topic'][-1]) - 1]['key'], title=label,
+    return dict(id=uid, family_uid=uid, lesson=base['lessons'][int(q['topic'][-1]) - 1]['key'], title=label,
                 collection='exam' if category == 'EXAM' else 'short', prompt_html=prompt, answer_html=answer,
                 hint_html=hint, solution_html=parts_list(solutions) if category == 'EXAM' else solutions[0],
                 fields=fields, marks=q['marks'], parts=criteria, difficulty={'Foundation': 1, 'Core': 2, 'Standard': 2, 'Advanced': 3,
                                                                            'Demanding': 3, 'Exam Standard': 3}[q['difficulty']],
-                verification='Owner ZIP chapter 1, ' + uid + '. Source math_qa and Arena package checks.')
+                verification=f"Owner ZIP chapter {q['chapter']}, {uid}. Source math_qa and Arena package checks.")
 
 
 def study(archive, lesson, spec, projected, previous):

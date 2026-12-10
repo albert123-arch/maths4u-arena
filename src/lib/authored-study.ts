@@ -34,6 +34,7 @@ import powerStage12BStudy from "../../content/original/9709-m1/power-stage12b-st
 import representation from "../../content/original/9709-s1/representation-study.json";
 import representationStage12CStudy from "../../content/original/9709-s1/representation-stage12c-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
+import centralTendencyStage12CStudy from "../../content/original/9709-s1/central-tendency-stage12c-study.json";
 import variation from "../../content/original/9709-s1/variation-study.json";
 import probability from "../../content/original/9709-s1/probability-study.json";
 import counting from "../../content/original/9709-s1/counting-study.json";
@@ -283,9 +284,10 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const workEnergy = version === "1.1.0" || version === "1.2.0" ? workEnergyStage12BStudy[id as keyof typeof workEnergyStage12BStudy] : undefined;
   const power = version === "1.2.0" ? powerStage12BStudy[id as keyof typeof powerStage12BStudy] : undefined;
   const representationEdition = version === "1.1.0" ? representationStage12CStudy[id as keyof typeof representationStage12CStudy] : undefined;
-  if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition) {
+  const centreEdition = version === "1.1.0" ? centralTendencyStage12CStudy[id as keyof typeof centralTendencyStage12CStudy] : undefined;
+  if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition || centreEdition) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition]) {
+    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition, centreEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];
