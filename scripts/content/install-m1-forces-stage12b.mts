@@ -23,8 +23,11 @@ const sql = await mysql.createConnection({ host: destination.hostname, port: Num
 
 const friction = process.argv.includes("--friction");
 const connected = process.argv.includes("--connected");
-assert(!(friction && connected));
-const editions = connected ? [
+const generalMotion = process.argv.includes("--general-motion");
+assert([friction, connected, generalMotion].filter(Boolean).length <= 1);
+const editions = generalMotion ? [
+  { key: "9709-m1-kinematics", baseline: "1.1.0", keep: 121, add: 101 },
+] : connected ? [
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.2.0", keep: 172, add: 3 },
   { key: "9709-m1-newtons-laws", baseline: "1.2.0", keep: 136, add: 95 },
 ] : friction ? [
@@ -34,8 +37,8 @@ const editions = connected ? [
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", keep: 55, add: 56 },
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
-const version = connected ? "1.3.0" : friction ? "1.2.0" : "1.1.0";
-const evidencePath = ".local/stage12b-" + (connected ? "connected" : friction ? "friction" : "forces");
+const version = connected ? "1.3.0" : friction || generalMotion ? "1.2.0" : "1.1.0";
+const evidencePath = ".local/stage12b-" + (generalMotion ? "general-motion" : connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
@@ -89,7 +92,7 @@ try {
     const ids = old.map(row => String(row.taskId));
     assert.equal(ids.length, editions.reduce((sum, edition) => sum + edition.keep, 0));
     const before = await snapshot(ids);
-    assert.equal(before.PreviousReleases.count, 2);
+    assert.equal(before.PreviousReleases.count, editions.length);
     writeFileSync(evidencePath + "-db-before.json", JSON.stringify(before, null, 2));
     for (const { key, token } of plans) {
       const result = await applyContentPackage(admin, key, { token }, version);

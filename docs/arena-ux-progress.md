@@ -245,3 +245,7 @@ Applied the [Chapter 4 Friction edition](arena-stage12b-friction.md) in the isol
 ## Stage 12B · Connected Particles · 10 December 2026
 
 Applied the [Chapter 5 Connected Particles edition](arena-stage12b-connected-particles.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.3.0 add 98 tasks, twelve modules, nine explorers and eighteen prerequisite checks across four existing lessons. The audit preserved all 308 earlier tasks, assignments, archive records and progress. The two timed papers and the mixed Chapters 1–5 playlist remain in the source archive.
+
+## Stage 12B · General Motion · 10 December 2026
+
+Applied the [Chapter 6 General Motion edition](arena-stage12b-general-motion.md) in the isolated QA database. Kinematics 1.2.0 adds 101 tasks, twelve modules, nine explorers and eighteen prerequisite activities across two existing lessons. All 121 previous tasks, assignments, archive records and progress passed the preservation audit. The two timed papers and the cumulative playlist remain in the source archive.

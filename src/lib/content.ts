@@ -166,7 +166,7 @@ export function renderContent(raw: string, anonymousImages = false) {
       !/^\/assets\/original\/coordinate-geometry\/study-(segment|equidistance|diameter|perpendicular|axis-lines|intercepts|semicircle|tangent|secant|line-cases|external-tangents|chord|common-chord)\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/original\/circular-measure\/study-[a-z]+(?:-[a-z]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9709\/orig_[a-z0-9_]+\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
-      !/^\/assets\/study\/9709\/stage12b-(?:forces|friction|connected)\/[a-z0-9_-]+\.svg$/.test(frame.attribs.src || "") &&
+      !/^\/assets\/study\/9709\/stage12b-(?:forces|friction|connected|general-motion)\/[a-z0-9_-]+\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/(?:0580|0606)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/0862\/stage-[789]\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp1-rational-v2\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&

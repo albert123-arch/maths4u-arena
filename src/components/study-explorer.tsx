@@ -22,6 +22,7 @@ const UniformAccelerationExplorer = dynamic(() => import("./uniform-acceleration
 const ForceExplorer = dynamic(() => import("./force-explorer"));
 const FrictionExplorer = dynamic(() => import("./friction-explorer"));
 const ConnectedExplorer = dynamic(() => import("./connected-explorer"));
+const GeneralMotionExplorer = dynamic(() => import("./general-motion-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -47,6 +48,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <FrictionExplorer lab={block.lab} />;
     case "connectedLab":
       return <ConnectedExplorer lab={block.lab} />;
+    case "generalMotionLab":
+      return <GeneralMotionExplorer lab={block.lab} />;
     case "signedArea":
       return <SignedAreaExplorer />;
     case "secantTangent":

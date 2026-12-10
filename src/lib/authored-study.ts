@@ -26,6 +26,7 @@ import mechanicsNewtonStudy from "../../content/original/9709-m1/newtons-laws-st
 import forcesStage12BStudy from "../../content/original/9709-m1/forces-stage12b-study.json";
 import frictionStage12BStudy from "../../content/original/9709-m1/friction-stage12b-study.json";
 import connectedStage12BStudy from "../../content/original/9709-m1/connected-stage12b-study.json";
+import generalMotionStage12BStudy from "../../content/original/9709-m1/general-motion-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
@@ -273,9 +274,10 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const forces = version === "1.1.0" || version === "1.2.0" || version === "1.3.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
   const friction = version === "1.2.0" || version === "1.3.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
   const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;
-  if (forces || friction || connected) {
+  const generalMotion = version === "1.2.0" ? generalMotionStage12BStudy[id as keyof typeof generalMotionStage12BStudy] : undefined;
+  if (forces || friction || connected || generalMotion) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected]) {
+    for (const edition of [forces, friction, connected, generalMotion]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];
@@ -286,6 +288,7 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         sections: [...lesson.sections, ...additions.map(section => ({ ...section, blocks: section.blocks.map(block =>
           block.kind === "example" ? { ...block, index: block.index + offset } : block) }))],
         ...("extraPractice" in edition && { extraPractice: [...(lesson.extraPractice ?? []), ...edition.extraPractice as AuthoredCheck[]] }),
+        ...("revision" in edition && { revision: edition.revision }),
       };
     }
     return lesson;
@@ -360,7 +363,7 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         : section),
     };
   }
-  if (id === "orig_9709_m1_kin_constant" && version === "1.1.0") {
+  if (id === "orig_9709_m1_kin_constant" && (version === "1.1.0" || version === "1.2.0")) {
     const lesson = lessons[id];
     return {
       ...lesson,

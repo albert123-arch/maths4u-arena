@@ -71,14 +71,16 @@ def field(part):
 
 
 def rule(mark):
-    result = {"code": mark["code"], "marks": 1, "description_html": paragraphs(mark["criterion"])}
+    code = mark["code"]
+    result = {"code": code, "marks": int(re.fullmatch(r"[MAB](\d+)(?:FT)?", code)[1]),
+              "description_html": paragraphs(mark["criterion"])}
     guidance = [mark.get("depends_on"), mark.get("follow_through")]
     if any(guidance):
         result["guidance_html"] = "".join(paragraphs(item) for item in guidance if item)
     return result
 
 
-def convert(question, lesson, source="Forces"):
+def convert(question, lesson, source="Forces", *, answer_field=field):
     parts = question["parts"]
     written = question["type"] in {"exam", "proof", "advanced"}
     if written:
@@ -89,7 +91,7 @@ def convert(question, lesson, source="Forces"):
         fields = []
     else:
         [part] = parts
-        fields = [field(part)]
+        fields = [answer_field(part)]
         marks = 1
         marking = [{"label": "a", "marking_criteria": [{"code": "B1", "marks": 1,
                                                      "description_html": "<p>Give the correct answer.</p>"}]}]
@@ -124,8 +126,8 @@ def svg(archive, name):
     return data, root, width, height
 
 
-def study_figure(archive, name, title, asset_folder):
-    data, root, width, height = svg(archive, name)
+def study_figure(archive, name, title, asset_folder, read_svg=svg):
+    data, root, width, height = read_svg(archive, name)
     path = ROOT / "public/assets/study/9709" / asset_folder / PurePosixPath(name).name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
@@ -134,8 +136,8 @@ def study_figure(archive, name, title, asset_folder):
             "caption": paragraphs(title), "width": width, "height": height}
 
 
-def question_asset(archive, name, uid, asset_folder, role, caption):
-    data, _, width, height = svg(archive, name)
+def question_asset(archive, name, uid, asset_folder, role, caption, read_svg=svg):
+    data, _, width, height = read_svg(archive, name)
     digest = sha(data)
     path = CONTENT / asset_folder / (digest + ".svg")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +155,8 @@ def image_markup(src, alt, width, height):
     return f'<p><img src="{src}" alt="{html.escape(alt, quote=True)}" width="{width}" height="{height}"></p>'
 
 
-def study_module(archive, module, worked, checks, study, *, asset_folder="stage12b-forces", optional=False, labs=None):
+def study_module(archive, module, worked, checks, study, *, asset_folder="stage12b-forces", optional=False, labs=None,
+                 answer_field=field, read_svg=svg, solution_caption="Worked free-body diagram"):
     section_id = module["module_id"]
     example_index = len(study["examples"])
     steps = []
@@ -161,23 +164,23 @@ def study_module(archive, module, worked, checks, study, *, asset_folder="stage1
         tag = f"({chr(97 + i)}) " if len(worked["parts"]) > 1 else ""
         step = paragraphs(tag + part["solution"])
         if part.get("solution_svg"):
-            figure = study_figure(archive, part["solution_svg"], "Worked free-body diagram", asset_folder)
+            figure = study_figure(archive, part["solution_svg"], solution_caption, asset_folder, read_svg)
             step += image_markup(figure["src"], figure["alt"], figure["width"], figure["height"])
         steps.append(step)
     question = statement(worked)
     if worked.get("diagram_svg"):
-        figure = study_figure(archive, worked["diagram_svg"], "Diagram for the worked example", asset_folder)
+        figure = study_figure(archive, worked["diagram_svg"], "Diagram for the worked example", asset_folder, read_svg)
         question += image_markup(figure["src"], figure["alt"], figure["width"], figure["height"])
     study["examples"].append({"title": module["title"], "question": question, "solution": steps})
     figure_blocks = [{"kind": "key", "html": paragraphs(module["key_ideas"]),
-                      "figure": study_figure(archive, name, module["title"], asset_folder)} if index == 0 else
-                     {"kind": "figure", "figure": study_figure(archive, name, module["title"], asset_folder)}
+                      "figure": study_figure(archive, name, module["title"], asset_folder, read_svg)} if index == 0 else
+                     {"kind": "figure", "figure": study_figure(archive, name, module["title"], asset_folder, read_svg)}
                      for index, name in enumerate(module["illustrations"])]
     prompt = module["stop_and_think"]
     formative = []
     for check in checks:
         [part] = check["parts"]
-        formative.append({"kind": "check", "id": check["id"], "prompt": statement(check), "fields": [field(part)],
+        formative.append({"kind": "check", "id": check["id"], "prompt": statement(check), "fields": [answer_field(part)],
                           "hint": paragraphs(part["hint"]), "solution": paragraphs(part["solution"])})
     if labs is None:
         labs = [{"kind": "forceLab", "id": section_id + "-explorer", "lab": module["interactive_id"]}]

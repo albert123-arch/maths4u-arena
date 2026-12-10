@@ -25,6 +25,7 @@ export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
   if(f.mechanicsInput?.shape==='classification')return{en:'Name the physical state or direction in words.',ru:'Назовите физическое состояние или направление словами.',placeholder:'State or direction'};
   if(f.mechanicsInput?.shape==='formula')return{en:'Give an exact expression using the stated parameters, sqrt(...), sin(...) and cos(...).',ru:'Введите точную формулу с указанными параметрами, sqrt(...), sin(...) и cos(...).',placeholder:'Exact formula'};
+  if(f.mechanicsInput?.shape==='motionFormula')return{en:'Enter an exact expression in t. Use brackets for denominators and sqrt(...) or cbrt(...) for roots.',ru:'Введите точное выражение от t. Используйте скобки для знаменателей и sqrt(...) или cbrt(...) для корней.',placeholder:'Exact expression in t'};
   if (f.mechanicsInput?.shape === "intervalUnion") return {
     en: "Give the complete set using interval notation or inequalities. Join disjoint intervals with ∪ or ‘or’ and include the correct endpoints.",
     ru: "Укажите полное множество интервалами или неравенствами. Соедините отдельные интервалы знаком ∪ или словом ‘or’ и проверьте граничные точки.",

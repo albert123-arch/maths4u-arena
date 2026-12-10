@@ -1,0 +1,1411 @@
+{
+  "orig_9709_m1_kin_piecewise": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch06-module-09",
+        "title": "Piecewise Motion and Graphs",
+        "label": "Piecewise Motion and Graphs",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Model several phases, match joins, sketch curves and sum distances across all phases.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A change in forces may cause acceleration to change suddenly. With finite forces and no instantaneous impulse, both position and velocity are continuous. At a join \\(T\\), equate the left and right velocity values if continuity is required. If acceleration is also stated to be continuous, equate the one-sided derivatives too.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_09.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 9.1: linked graphs of the stated motion",
+              "caption": "<p>Piecewise Motion and Graphs</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A change in forces may cause acceleration to change suddenly. With finite forces and no instantaneous impulse, both position and velocity are continuous. At a join \\(T\\), equate the left and right velocity values if continuity is required. If acceleration is also stated to be continuous, equate the one-sided derivatives too.</p><p>When integrating the second velocity piece, begin from the position at the join:</p><p>\\[s(t)=s(T)+\\int_T^t v_2(\\tau)\\,d\\tau.\\]</p><p>If local time \\(u\\) is used for the second stage, \\(u=t-T\\). Do not use global time as the duration of a stage. The two approaches agree if the initial conditions are handled consistently.</p><p>At an idealised collision the velocity may change instantaneously while position remains continuous. Use separate left and right velocity values and do not draw the jump as an ordinary finite-acceleration segment. At an ordinary corner of the velocity graph, the two-sided acceleration is undefined. Sketch each curve with its endpoints, axis intersections and turning points.</p><p>Compute the total distance by splitting at **both** joins and interior velocity sign changes. A positive acceleration interval may cross neither a reversal nor an entire phase; find it from \\(dv/dt&gt;0\\) on each phase.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-09-explorer",
+            "lab": "piecewise"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-048",
+            "prompt": "<p>A particle moves along a straight line with velocity (m/s) \\(v(t)=\\begin{cases}5 \\left(t - 5\\right) \\left(t - 2\\right)&amp;0\\leq t\\leq 6\\\\ k&amp;6&lt;t\\leq 12\\\\ 124 - \\frac{26 t}{3}&amp;12&lt;t\\leq 15\\end{cases}\\). Velocity is continuous.</p><p>Find \\(k\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "20",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "20",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Match velocity at the join.</p>",
+            "solution": "<p>Match the left and right velocity values at \\(t=6\\).</p><p>Therefore \\(20\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · At a join the left velocity is 7 and the right function is $v=k+2t$ with join time 3. Find $k$ if there is no impact.",
+            "html": "<p>Continuity gives \\(k+6=7\\), so \\(k=1\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Resetting position to zero at every phase; using one velocity equation outside its interval; ignoring a reversal in a later phase.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a phase table listing global limits, boundary position, boundary velocity and the applicable function.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Match physically required joins; integrate each part with its own valid limits.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-11",
+        "title": "Two Particles with Variable Acceleration",
+        "label": "Two Particles with Variable Acceleration",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a shared coordinate and clock; distinguish meetings from equal velocities and extremal separation.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Let two particles have signed positions \\(s_A(t)\\) and \\(s_B(t)\\) relative to the same origin, and define \\(G(t)=s_B(t)-s_A(t)\\). Their separation is \\(|G(t)|\\). A meeting occurs when \\(G=0\\). Equal velocities occur when \\(G\\prime=v_B-v_A=0\\); this is only a candidate for an interior extremum of the signed gap.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_11.svg",
+              "alt": "Position (m) · A: solid   B: dashed · Time (s) · Gap B − A (m) · Example 11.1: linked graphs of the stated motion",
+              "caption": "<p>Two Particles with Variable Acceleration</p>",
+              "width": 527,
+              "height": 293
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let two particles have signed positions \\(s_A(t)\\) and \\(s_B(t)\\) relative to the same origin, and define \\(G(t)=s_B(t)-s_A(t)\\). Their separation is \\(|G(t)|\\). A meeting occurs when \\(G=0\\). Equal velocities occur when \\(G\\prime=v_B-v_A=0\\); this is only a candidate for an interior extremum of the signed gap.</p><p>Check all valid roots of the gap, stationary times, endpoints and phase boundaries when finding a minimum or maximum separation. If a meeting occurs, the minimum separation is zero. If the gap stays positive, minimise the gap itself. A stationary gap may be a maximum or a minimum, so use a sign test or compare values.</p><p>When one particle starts later, write its local time as \\(t-T_0\\) and give its initial position. Do not equate distances travelled from different origins. Both position equations must use the same global time before they can be equated.</p><p>A particle may be modelled as stopping permanently at a given event; do not extend its moving equation beyond that event. If particles physically interact on meeting, stop the independent-motion model at first contact unless the subsequent motion is explicitly stated.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-11-explorer",
+            "lab": "two-particle"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-060",
+            "prompt": "<p>Particles A and B move on the same oriented line for \\(0\\leq t\\leq 6\\). Their positions in metres are \\(s_A=t^{3} + 9 t + 2\\) and \\(s_B=t^{3} + 4 t^{2} - 7 t + 14\\).</p><p>Find all times at which the particles meet.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (s)",
+                "expected": "1, 3",
+                "mechanics": {
+                  "kind": "set",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "expected": "1",
+                      "precision": "3sf",
+                      "unit": "s"
+                    },
+                    {
+                      "kind": "scalar",
+                      "expected": "3",
+                      "precision": "3sf",
+                      "unit": "s"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Equate positions.</p>",
+            "solution": "<p>Subtract positions: \\(s_B-s_A=4 \\left(t - 3\\right) \\left(t - 1\\right)\\). Equate to zero.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Two particles have equal signed velocity at 4 s but are 6 m apart. Do they meet then?",
+            "html": "<p>No. The relative velocity is zero then, but the positions differ.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Equating velocities for meetings; ignoring initial separation and delayed starts.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a gap function and mark its domain; check meetings and endpoints as well as equal-velocity times.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Meetings are zeros of the gap; equal velocities identify candidate gap extrema.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Piecewise Motion and Graphs",
+        "question": "<p>A particle moves along a straight line with velocity (m/s) \\(v(t)=\\begin{cases}5 \\left(t - 5\\right) \\left(t - 3\\right)&amp;0\\leq t\\leq 6\\\\ k&amp;6&lt;t\\leq 13\\\\ 288 - 21 t&amp;13&lt;t\\leq 14\\end{cases}\\). Velocity is continuous.</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(k\\).</p></li><li><p>Sketch the velocity–time graph, showing both joins and all axis intersections.</p></li><li><p>Find the open intervals of positive acceleration, excluding the joins.</p></li><li><p>Find the total distance travelled.</p></li></ol>",
+        "solution": [
+          "<p>(a) Match the left and right velocity values at \\(t=6\\).</p><p>Therefore \\(15\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) First plot the quadratic (roots \\(3\\), \\(5\\)); then the horizontal segment; then the descending line, whose zero is \\(\\frac{96}{7}\\).</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-041-solution.svg\" alt=\"Time (s) · Velocity (m/s) · Velocity–time solution graph\" width=\"527\" height=\"164\"></p>",
+          "<p>(c) In the first stage \\(a=10 t - 40\\); the second has zero acceleration and the third has negative acceleration. Hence \\((4,6)\\).</p>",
+          "<p>(d) Split each segment at its velocity zeros. The first segment uses antiderivative \\(\\frac{5 t \\left(t^{2} - 12 t + 45\\right)}{3}\\).</p><p>The middle segment gives a rectangle; the last segment is split into two triangles.</p><p>The segment distances are \\(\\frac{310}{3}\\), \\(105\\), \\(\\frac{87}{14}\\) m. Add them.</p><p>Therefore \\(\\frac{9011}{42}\\) \\(\\mathrm{m}\\). (To 3 s.f.: 215 m.)</p>"
+        ]
+      },
+      {
+        "title": "Two Particles with Variable Acceleration",
+        "question": "<p>Two particles have positions \\(s_A=t \\left(t^{2} + 10\\right)\\) and \\(s_B=t^{3} + 4 t^{2} - 14 t + 41\\) metres, for \\(0\\leq t\\leq 6\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find the minimum separation.</p></li><li><p>Find the time of closest approach.</p></li></ol>",
+        "solution": [
+          "<p>(a) The signed gap is \\(4 \\left(t - 3\\right)^{2} + 5\\), a positive quadratic with its minimum at \\(t=3\\).</p><p>Therefore \\(5\\) \\(\\mathrm{m}\\).</p>",
+          "<p>(b) The square vanishes when \\(t=3\\).</p><p>Therefore \\(3\\) \\(\\mathrm{s}\\).</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-053-solution.svg\" alt=\"Position (m) · A: solid   B: dashed · Time (s) · Gap B − A (m) · Graphs for the worked example\" width=\"527\" height=\"293\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>\\[v=\\frac{ds}{dt},\\quad a=\\frac{dv}{dt},\\quad \\Delta v=\\int a\\,dt,\\quad \\Delta s=\\int v\\,dt\\]</p><table><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Condition or method</th></tr></thead><tbody><tr><th scope=\"row\">At rest</th><td>\\(v=0\\)</td></tr><tr><th scope=\"row\">Reversal (continuous velocity)</th><td>\\(v=0\\) and a sign change</td></tr><tr><th scope=\"row\">Return to initial point</th><td>\\(s(t)=s(0)\\), later time</td></tr><tr><th scope=\"row\">Pass through O</th><td>\\(s=0\\)</td></tr><tr><th scope=\"row\">Positive acceleration</th><td>\\(dv/dt&gt;0\\)</td></tr><tr><th scope=\"row\">Increasing speed, away from rest</th><td>\\(va&gt;0\\)</td></tr><tr><th scope=\"row\">Greatest speed</th><td>Compare magnitudes of velocity at endpoints, stationary times and joins</td></tr><tr><th scope=\"row\">Displacement</th><td>\\(\\int v\\,dt\\) with signed limits</td></tr><tr><th scope=\"row\">Total distance</th><td>Split at reversals and joins, add magnitudes</td></tr><tr><th scope=\"row\">Meeting</th><td>Equal positions in common coordinates and time</td></tr><tr><th scope=\"row\">Closest approach</th><td>Check zeros, derivative of gap and boundaries</td></tr></tbody></table>",
+      "checks": "<p>domain; SI units; sign; two integration constants; all roots; endpoint inclusion; joins; correct absolute values; exact or 3 s.f. answer.</p>",
+      "examTip": "<p>Use the time interval in the question and compare the one-sided values at a join.</p>"
+    }
+  },
+  "orig_9709_m1_kin_variable": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch06-module-01",
+        "title": "Calculus of Motion",
+        "label": "Calculus of Motion",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Connect position, velocity and acceleration; choose constant-acceleration formulae only when their assumptions hold.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Let \\(s(t)\\) denote the signed coordinate measured from a chosen origin, \\(v(t)\\) its signed velocity and \\(a(t)\\) its signed acceleration.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_01.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 1.1: linked graphs of the stated motion",
+              "caption": "<p>Calculus of Motion</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let \\(s(t)\\) denote the signed coordinate measured from a chosen origin, \\(v(t)\\) its signed velocity and \\(a(t)\\) its signed acceleration.</p><p>\\[v=\\frac{ds}{dt},\\qquad a=\\frac{dv}{dt}=\\frac{d^2s}{dt^2}.\\]</p><p>Differentiation moves from position to velocity and then acceleration. Integration moves in the opposite direction and needs a value of the function at a known time. An acceleration integral is a **change** in velocity, and a velocity integral is a **change** in position.</p><p>Choose a positive direction before interpreting signs. A negative velocity means motion in the negative direction; it does not mean negative speed. A negative acceleration means signed velocity decreases. Whether speed increases depends on both signs.</p><p>For constant \\(a\\), integration gives \\(v=u+at\\) and \\(s-s_0=ut+\\tfrac12at^2\\). If \\(a\\) depends on time, use calculus instead. A model may have a constant-acceleration phase followed by a variable-acceleration phase; treat these separately.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-01-explorer",
+            "lab": "linked"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-001",
+            "prompt": "<p>A particle moves along a line. Its signed position from O (in metres) is \\(s=2 t^{3} + 6 t^{2} - 2 t + 3\\) for \\(0\\leq t\\leq 3\\), where \\(t\\) is measured in seconds.</p><p>Find an expression for the velocity.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "6*t**2 + 12*t - 2",
+                "mechanics": {
+                  "kind": "motionFormula",
+                  "expected": "6*t**2 + 12*t - 2",
+                  "unit": "m/s",
+                  "lower": 0,
+                  "upper": 3,
+                  "lowerOpen": false
+                }
+              }
+            ],
+            "hint": "<p>Differentiate with respect to time, then substitute if needed.</p>",
+            "solution": "<p>Differentiate with respect to \\(t\\): \\(v=6 t^{2} + 12 t - 2\\).</p><p>Therefore \\(6 t^{2} + 12 t - 2\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If the velocity–time graph is a curve, can the same constant-acceleration equation be applied to the whole interval?",
+            "html": "<p>Not in general: a curved differentiable velocity graph has varying gradient, so its acceleration varies.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Substituting a single value of variable acceleration into SUVAT; confusing coordinate and displacement.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the relevant calculus relation first, with the correct variable and limits.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Differentiate to find rates; integrate to accumulate changes; use constant-acceleration equations only on uniform stages.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-02",
+        "title": "Instantaneous Velocity and Acceleration",
+        "label": "Instantaneous Velocity and Acceleration",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Distinguish a chord gradient from a tangent gradient; interpret signs of instantaneous velocity and acceleration.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For two times \\(p&lt;q\\), the average velocity is \\([s(q)-s(p)]/(q-p)\\). Geometrically this is the gradient of a chord on the position–time graph. Bringing the two times together gives the tangent gradient, the instantaneous velocity \\(ds/dt\\). No formal limit proof is required.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_02.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 2.1: linked graphs of the stated motion",
+              "caption": "<p>Instantaneous Velocity and Acceleration</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>For two times \\(p&lt;q\\), the average velocity is \\([s(q)-s(p)]/(q-p)\\). Geometrically this is the gradient of a chord on the position–time graph. Bringing the two times together gives the tangent gradient, the instantaneous velocity \\(ds/dt\\). No formal limit proof is required.</p><p>Similarly \\([v(q)-v(p)]/(q-p)\\) is average acceleration and \\(dv/dt\\) is instantaneous acceleration. The velocity graph may be below the time axis and still have positive gradient. Positive acceleration then makes the negative velocity less negative, so speed decreases.</p><p>At a differentiable instant, away from \\(v=0\\), \\(|v|\\) increases when \\(va&gt;0\\) and decreases when \\(va&lt;0\\). When \\(v=0\\), investigate nearby signs rather than assigning a direction from the acceleration alone. A zero acceleration means the velocity is stationary as a function of time, not necessarily that the particle is stationary.</p><p>When sketching, use the derivative to determine whether a graph rises, falls or has a horizontal tangent. A graph is not a literal picture of the path.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-02-explorer",
+            "lab": "linked"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-006",
+            "prompt": "<p>A particle moves along a line. Its signed position from O (in metres) is \\(s=2 t \\left(t^{2} - 2 t + 3\\right)\\) for \\(0\\leq t\\leq 5\\), where \\(t\\) is measured in seconds.</p><p>Find the average velocity between \\(t=1\\) and \\(t=5\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "44",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "44",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Divide signed change in position by elapsed time.</p>",
+            "solution": "<p>Use \\([s(5)-s(1)]/(5-1)\\).</p><p>Therefore \\(44\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A particle has velocity −6 m/s and acceleration +2 m/s². Is it speeding up?",
+            "html": "<p>No. Its velocity is increasing towards zero; its speed is decreasing at that instant.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the slope of a chord as an exact instantaneous velocity on a curved graph; treating a negative acceleration as necessarily slowing down.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the signed velocity first, then its magnitude if the question asks for speed.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A chord measures an average rate; a tangent measures an instantaneous rate.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-03",
+        "title": "Differentiation of Motion Functions",
+        "label": "Differentiation of Motion Functions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Differentiate polynomials, rational powers and composite functions; enforce the domain of the model.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The Paper 1 power rule applies to rational exponents on their valid real domains:</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_03.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 3.1: linked graphs of the stated motion",
+              "caption": "<p>Differentiation of Motion Functions</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>The Paper 1 power rule applies to rational exponents on their valid real domains:</p><p>\\[\\frac{d}{dt}(At^n)=Ant^{n-1}.\\]</p><p>Rewrite roots and reciprocals as powers before differentiating. For a composite function, differentiate the outside power and multiply by the derivative of the inside. For instance, if \\(v=5(2t+3)^{1/2}\\), then</p><p>\\[a=5(2t+3)^{-1/2}.\\]</p><p>The factor of 2 from the inner derivative cancels the factor \\(1/2\\). In a position formula, differentiate twice for acceleration; do not substitute the requested time before differentiating. Always check the time domain: negative powers exclude zero denominators and even roots require a nonnegative radicand. At a square-root endpoint the derivative may be undefined, even though the function itself exists.</p><p>To solve a radical velocity equation, isolate the root and check both the sign and the domain before squaring. Reject extraneous solutions. Core questions use Paper 1 methods, not differential equations or numerical solvers.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-03-explorer",
+            "lab": "linked"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-012",
+            "prompt": "<p>A particle moves along a line. Its signed position from O (in metres) is \\(s=2 t + 5 \\left(t + 1\\right)^{\\frac{3}{2}} - 4\\) for \\(0\\leq t\\leq 7\\), where \\(t\\) is measured in seconds.</p><p>Find the velocity function.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "15*sqrt(t + 1)/2 + 2",
+                "mechanics": {
+                  "kind": "motionFormula",
+                  "expected": "15*sqrt(t + 1)/2 + 2",
+                  "unit": "m/s",
+                  "lower": 0,
+                  "upper": 7,
+                  "lowerOpen": false
+                }
+              }
+            ],
+            "hint": "<p>Differentiate with respect to time, then substitute if needed.</p>",
+            "solution": "<p>Differentiate with respect to \\(t\\): \\(v=\\frac{15 \\sqrt{t + 1}}{2} + 2\\).</p><p>Therefore \\(\\frac{15 \\sqrt{t + 1}}{2} + 2\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If $v=3/(t+2)^2$, is the acceleration positive because the velocity is positive?",
+            "html": "<p>No. Differentiating gives \\(a=-6(t+2)^{-3}\\), which is negative for nonnegative time.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Forgetting the inner derivative, changing the exponent incorrectly, accepting roots outside the interval.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show a complete derivative before substituting time. Keep fractions and radicals exact until the last line.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Rewrite powers, apply the chain rule, check domain and interpret the signed result.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-04",
+        "title": "Integrating Acceleration",
+        "label": "Integrating Acceleration",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Recover velocity from acceleration, including conditions at nonzero times.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Acceleration is the derivative of velocity, so reverse the operation:</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_04.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 4.1: linked graphs of the stated motion",
+              "caption": "<p>Integrating Acceleration</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Acceleration is the derivative of velocity, so reverse the operation:</p><p>\\[v(t)=v(t_0)+\\int_{t_0}^{t}a(\\tau)\\,d\\tau.\\]</p><p>The dummy variable \\(\\tau\\) avoids confusing the integration variable with the upper limit. Alternatively integrate indefinitely and use a velocity condition to find the constant. Do not set it to zero unless the particle starts from rest at the time origin.</p><p>For example, given \\(a=4t-3\\) and \\(v(2)=1\\), integrate to obtain \\(v=2t^2-3t+C\\). Substitute \\(t=2\\) and solve \\(1=8-6+C\\), so \\(C=-1\\).</p><p>When integrating a linear inner function \\(at+b\\) raised to a rational power \\(n\\ne-1\\), divide by both \\(a\\) and \\(n+1\\). For a velocity extremum the condition is usually \\(a=0\\), not \\(v=0\\). A stated minimum or maximum velocity may supply the missing velocity condition after locating the stationary time.</p><p>Use the correct limits when a question gives a change in velocity between two nonzero times.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-04-explorer",
+            "lab": "initial-conditions"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-018",
+            "prompt": "<p>A particle moves along a straight line with acceleration (in m/s²) \\(a=t - 6\\) for \\(0\\leq t\\leq 4\\), where \\(t\\) is measured in seconds. The initial velocity is 2 m/s.</p><p>Find an expression for the velocity.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "t**2/2 - 6*t + 2",
+                "mechanics": {
+                  "kind": "motionFormula",
+                  "expected": "t**2/2 - 6*t + 2",
+                  "unit": "m/s",
+                  "lower": 0,
+                  "upper": 4,
+                  "lowerOpen": false
+                }
+              }
+            ],
+            "hint": "<p>Integrate, then apply the stated value.</p>",
+            "solution": "<p>Integrate: \\(\\frac{t \\left(t - 12\\right)}{2}\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(2\\), so \\(C=2\\). The function is \\(\\frac{t^{2}}{2} - 6 t + 2\\).</p><p>Therefore \\(\\frac{t^{2}}{2} - 6 t + 2\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If $v(4)=0$, must the constant of integration be zero?",
+            "html": "<p>No. Substitute 4 into the antiderivative plus the constant; only a special condition makes the constant zero.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Omitting the constant; using a condition on position to determine a velocity constant without enough information.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check the recovered velocity by differentiation and by substitution of the stated condition.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The acceleration integral is a velocity change, not velocity itself unless the initial velocity is zero.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Prerequisite self-check",
+            "html": "<p>For \\(t\\geq0\\) consider \\(f=t \\left(3 t - 4\\right)\\).</p><p>Find the general antiderivative.</p><ol class=\"parts\" type=\"a\"><li><p>An antiderivative is \\(t^{2} \\left(t - 2\\right)\\), so add an arbitrary constant \\(C\\). Differentiate to check.</p></li></ol><ol class=\"parts\" type=\"a\"><li><p>\\(t^{2} \\left(t - 2\\right)+C\\).</p></li></ol>"
+          },
+          {
+            "kind": "further",
+            "title": "Prerequisite self-check",
+            "html": "<p>For \\(t\\geq0\\) consider \\(f=2 \\sqrt{t + 1}\\).</p><p>Find the general antiderivative.</p><ol class=\"parts\" type=\"a\"><li><p>An antiderivative is \\(\\frac{4 \\left(t + 1\\right)^{\\frac{3}{2}}}{3}\\), so add an arbitrary constant \\(C\\). Differentiate to check.</p></li></ol><ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{4 \\left(t + 1\\right)^{\\frac{3}{2}}}{3}+C\\).</p></li></ol>"
+          },
+          {
+            "kind": "further",
+            "title": "Prerequisite self-check",
+            "html": "<p>For \\(t\\geq0\\) consider \\(f=\\frac{5}{\\left(2 t + 1\\right)^{2}}\\).</p><p>Find the general antiderivative.</p><ol class=\"parts\" type=\"a\"><li><p>An antiderivative is \\(- \\frac{5}{4 t + 2}\\), so add an arbitrary constant \\(C\\). Differentiate to check.</p></li></ol><ol class=\"parts\" type=\"a\"><li><p>\\(- \\frac{5}{4 t + 2}+C\\).</p></li></ol>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-05",
+        "title": "Position and Initial Conditions",
+        "label": "Position and Initial Conditions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Recover position by integration; distinguish two integration constants, initial coordinate and net displacement.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The integral of velocity is the change in signed position:</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_05.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 5.1: linked graphs of the stated motion",
+              "caption": "<p>Position and Initial Conditions</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>The integral of velocity is the change in signed position:</p><p>\\[s(t)=s(t_0)+\\int_{t_0}^{t}v(\\tau)\\,d\\tau.\\]</p><p>If the origin is the initial point then \\(s(0)=0\\). If the origin is elsewhere, the initial coordinate is not necessarily zero. A particle may start at a negative coordinate and move in the positive direction. A displacement is \\(s(t_2)-s(t_1)\\); distance from the origin is \\(|s(t)|\\).</p><p>Starting from \\(a(t)\\) requires two integrations. Write independent constants \\(C_1\\) for velocity and \\(C_2\\) for position. For example \\(a=6t\\) gives \\(v=3t^2+C_1\\) and \\(s=t^3+C_1t+C_2\\). With \\(v(0)=2\\) and \\(s(0)=-5\\), the constants are 2 and −5. The position graph is shifted by \\(C_2\\), whereas \\(C_1\\) changes the velocity and the slope of the position graph.</p><p>The position condition can also be given at a later time. Evaluate the general expression there; never assume that a position measurement is a total distance measurement.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-05-explorer",
+            "lab": "initial-conditions"
+          },
+          {
+            "kind": "example",
+            "index": 4
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-024",
+            "prompt": "<p>A particle moves along a straight line with acceleration (in m/s²) \\(a=8 t + 8\\) for \\(0\\leq t\\leq 7\\), where \\(t\\) is measured in seconds. At \\(t=0\\), \\(v=6\\) m/s and \\(s=6\\) m.</p><p>Find the velocity function.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "4*t**2 + 8*t + 6",
+                "mechanics": {
+                  "kind": "motionFormula",
+                  "expected": "4*t**2 + 8*t + 6",
+                  "unit": "m/s",
+                  "lower": 0,
+                  "upper": 7,
+                  "lowerOpen": false
+                }
+              }
+            ],
+            "hint": "<p>Integrate, then apply the stated value.</p>",
+            "solution": "<p>Integrate: \\(4 t \\left(t + 2\\right)\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(6\\), so \\(C=6\\). The function is \\(4 t^{2} + 8 t + 6\\).</p><p>Therefore \\(4 t^{2} + 8 t + 6\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · The initial position is 8 m and displacement over the next 2 s is −3 m. What is the final position?",
+            "html": "<p>5 m. The signed displacement is added to the starting coordinate.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Setting both constants to zero; treating \\(s(t)\\) as the distance travelled when there is reversal.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the initial or boundary condition next to each integration. Test your final expressions against both conditions.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Recover the velocity first, then position. Keep the two constants separate.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-06",
+        "title": "Direction, Rest and Reversal",
+        "label": "Direction, Rest and Reversal",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find rest times and actual changes of direction; solve sign inequalities and return events.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A particle is instantaneously at rest when \\(v=0\\). To decide whether it reverses, check whether velocity changes sign. For a continuous function with isolated roots, use a sign chart between consecutive roots. A repeated root of even multiplicity may give rest without reversal. For example \\(v=(t-2)^2(t-4)\\) is negative on both sides of 2 and changes sign only at 4.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_06.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 6.1: linked graphs of the stated motion",
+              "caption": "<p>Direction, Rest and Reversal</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A particle is instantaneously at rest when \\(v=0\\). To decide whether it reverses, check whether velocity changes sign. For a continuous function with isolated roots, use a sign chart between consecutive roots. A repeated root of even multiplicity may give rest without reversal. For example \\(v=(t-2)^2(t-4)\\) is negative on both sides of 2 and changes sign only at 4.</p><p>A particle returns to its initial position when \\(s(t)=s(0)\\), and passes the fixed origin when \\(s(t)=0\\). These are different equations unless the initial position is the origin. Exclude the departure instant if the question asks for a return **after** the start.</p><p>The direction of motion is determined by the sign of \\(v\\), not by the sign of \\(s\\) or \\(a\\). On an open time interval with \\(v\\ne0\\), use \\(va&gt;0\\) for increasing speed and \\(va&lt;0\\) for decreasing speed. Find all roots of both functions and test each interval. State strict inequalities at zeros if the question asks where a quantity is positive or strictly increasing at an instant.</p><p>If a velocity is zero for an entire interval, the particle remains at rest throughout that interval. An instantaneous impact can instead reverse the sign of velocity without passing continuously through zero.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-06-explorer",
+            "lab": "reversal"
+          },
+          {
+            "kind": "example",
+            "index": 5
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-030",
+            "prompt": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=3 \\left(t - 3\\right) \\left(t - 1\\right)\\) for \\(0\\leq t\\leq 6\\), where \\(t\\) is measured in seconds.</p><p>Find all times of instantaneous rest.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (s)",
+                "expected": "1, 3",
+                "mechanics": {
+                  "kind": "set",
+                  "items": [
+                    {
+                      "kind": "scalar",
+                      "expected": "1",
+                      "precision": "3sf",
+                      "unit": "s"
+                    },
+                    {
+                      "kind": "scalar",
+                      "expected": "3",
+                      "precision": "3sf",
+                      "unit": "s"
+                    }
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Factorise velocity.</p>",
+            "solution": "<p>The factored form gives \\(t=1\\) or \\(t=3\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A particle touches the time axis on its velocity graph at $t=2$ but the curve remains above the axis. Has it reversed?",
+            "html": "<p>No. It has instantaneous rest without a direction change.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Assuming all roots are reversals, using \\(s=0\\) for rest, or including negative/out-of-domain roots.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show a sign chart or a short sign argument at a repeated root. Label time intervals precisely.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Rest is a zero of velocity; reversal needs a sign change; return needs an equal position.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-07",
+        "title": "Distance and Displacement",
+        "label": "Distance and Displacement",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate signed displacement and total distance, including several changes of direction.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Signed area under a velocity–time graph represents displacement. Area below the time axis contributes negatively. Distance is nonnegative and counts the lengths of all legs, regardless of direction.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_07.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 7.1: linked graphs of the stated motion",
+              "caption": "<p>Distance and Displacement</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Signed area under a velocity–time graph represents displacement. Area below the time axis contributes negatively. Distance is nonnegative and counts the lengths of all legs, regardless of direction.</p><p>\\[\\Delta s=\\int_p^q v(t)\\,dt,\\qquad D=\\int_p^q |v(t)|\\,dt.\\]</p><p>To evaluate distance in Paper 4, find the velocity zeros inside the time interval and split at the sign changes. If \\(S\\) is an antiderivative of velocity, add the magnitudes \\(|S(t_{i+1})-S(t_i)|\\). A repeated zero that does not change sign may be left unsplit. Endpoints belong to the calculation even when they are not velocity zeros.</p><p>For example let \\(v=(t-1)(t-3)\\) on \\(0\\leq t\\leq4\\). The signs are positive, negative, positive. An antiderivative is \\(t^3/3-2t^2+3t\\). Its values at 0, 1, 3, 4 are \\(0,4/3,0,4/3\\). The net displacement is \\(4/3\\) m, while the distance is \\(4\\) m. This can also be obtained by finding the three signed areas separately.</p><p>Average speed is total distance divided by total time. Average velocity uses net displacement. In a piecewise model also split at the join times.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-07-explorer",
+            "lab": "signed-area"
+          },
+          {
+            "kind": "example",
+            "index": 6
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-036",
+            "prompt": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=3 \\left(t - 5\\right) \\left(t - 3\\right)\\) for \\(0\\leq t\\leq 7\\), where \\(t\\) is measured in seconds.</p><p>Find the displacement over the whole interval.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m)",
+                "expected": "70",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "70",
+                  "precision": "3sf",
+                  "unit": "m"
+                }
+              }
+            ],
+            "hint": "<p>Use the signed integral.</p>",
+            "solution": "<p>Integrate using \\(t \\left(t^{2} - 12 t + 45\\right)\\) and substitute the two endpoints.</p><p>Therefore \\(70\\) \\(\\mathrm{m}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If the net displacement is zero, must the total distance be zero?",
+            "html": "<p>No. A journey returning to its initial position may have a positive distance.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding signed areas to obtain distance; splitting at acceleration zeros instead of velocity zeros.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the relevant zero times and integration limits explicitly. Avoid rounding intermediate position values.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Integrate velocity for signed displacement; add magnitudes of signed changes for distance.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-08",
+        "title": "Maximum Velocity and Maximum Speed",
+        "label": "Maximum Velocity and Maximum Speed",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find global velocity and speed extrema on a specified interval; include endpoints and joins.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Velocity is signed; speed is \\(|v|\\). The greatest velocity can be negative if motion stays in the negative direction. A large negative velocity may give the greatest speed.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_08.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 8.1: linked graphs of the stated motion",
+              "caption": "<p>Maximum Velocity and Maximum Speed</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Velocity is signed; speed is \\(|v|\\). The greatest velocity can be negative if motion stays in the negative direction. A large negative velocity may give the greatest speed.</p><p>On a closed interval, compare the values of \\(v\\) at both endpoints, at differentiable interior stationary points (\\(a=0\\)), and at any non-differentiable joins. If velocity jumps, examine the relevant one-sided limits as well; a limit need not be an attained maximum on an open interval. For speed compare absolute values of these candidate velocities.</p><p>For example \\(v=(t-3)^2-10\\) for \\(1\\leq t\\leq7\\). The derivative is \\(2(t-3)\\), giving an interior stationary time 3. The velocities at 1, 3, 7 are −6, −10, 6. The maximum velocity is 6 m/s, but the greatest speed is 10 m/s at \\(t=3\\).</p><p>A zero of velocity is a minimum of speed if it occurs in the domain. It is not a candidate for a nonzero global maximum of speed in a smooth interior interval. On a constant-velocity interval all times attain that velocity; avoid falsely reporting a unique maximum.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-08-explorer",
+            "lab": "maximum"
+          },
+          {
+            "kind": "example",
+            "index": 7
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-042",
+            "prompt": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=5 \\left(t - 1\\right)^{2} - 4\\) for \\(0\\leq t\\leq 3\\), where \\(t\\) is measured in seconds.</p><p>Find the greatest velocity on the stated interval.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "16",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "16",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Check endpoints and stationary points.</p>",
+            "solution": "<p>Solve \\(a=10 t - 10\\) \\(=0\\) for interior candidates. Include both endpoints.</p><p>Candidate pairs \\((t,v)\\): (\\(0\\), \\(1\\)), (\\(1\\), \\(-4\\)), (\\(3\\), \\(16\\)). Compare the signed velocities.</p><p>Therefore \\(16\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A differentiable velocity has an interior minimum of −20 m/s and an endpoint maximum of 12 m/s. What is the greatest speed?",
+            "html": "<p>20 m/s, attained at the minimum velocity.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Only checking \\(a=0\\); reporting a negative speed; overlooking the ends of the interval.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make a candidate table with columns time, velocity and speed. Compare the correct column.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Find signed extrema, then compare magnitudes for speed.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-10",
+        "title": "Unknown Parameters and Inverse Problems",
+        "label": "Unknown Parameters and Inverse Problems",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use rest, extrema, measured positions and distances to determine unknown parameters.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An inverse problem supplies an observed feature of motion rather than all coefficients. Translate the feature into an equation. Rest means \\(v(T)=0\\); a differentiable interior velocity extremum means \\(a(T)=0\\); return means \\(s(T)=s(0)\\); a measured displacement equals the signed integral of velocity.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_10.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 10.1: linked graphs of the stated motion",
+              "caption": "<p>Unknown Parameters and Inverse Problems</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>An inverse problem supplies an observed feature of motion rather than all coefficients. Translate the feature into an equation. Rest means \\(v(T)=0\\); a differentiable interior velocity extremum means \\(a(T)=0\\); return means \\(s(T)=s(0)\\); a measured displacement equals the signed integral of velocity.</p><p>For example suppose \\(v=kt+2t^2\\) on \\(0\\leq t\\leq3\\) and \\(k&gt;0\\). A measured total distance of 27 m yields \\(\\frac92k+18=27\\), so \\(k=2\\). Here the velocity is nonnegative because \\(t\\geq0\\) and \\(k&gt;0\\); only in that case is the distance the same as the signed integral.</p><p>If two independent parameters are unknown, seek two independent observations. Use one equation for velocity and another for position, or two boundary conditions. When a parameter is determined from a squared or radical equation, check the original equation and the permitted time range.</p><p>After recovering the parameters, substitute them back into the original model and solve the requested motion problem. The recovered formula must satisfy all given conditions, not merely one of them.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-10-explorer",
+            "lab": "event-finder"
+          },
+          {
+            "kind": "example",
+            "index": 8
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-054",
+            "prompt": "<p>The velocity of a particle is \\(v=4t^2+kt+5\\) m/s for \\(0\\leq t\\leq 8\\). The particle is at rest at \\(t=2\\).</p><p>Find \\(k\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "-21/2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-21/2",
+                  "precision": "3sf",
+                  "unit": ""
+                }
+              }
+            ],
+            "hint": "<p>Substitute the given time and velocity.</p>",
+            "solution": "<p>Solve \\(2 k + 21\\) \\(=0\\).</p><p>Therefore \\(- \\frac{21}{2}\\). (To 3 s.f.: -10.5.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A question says a particle is at its greatest differentiable interior velocity at $t=3$. What equation can determine a coefficient?",
+            "html": "<p>Use \\(a(3)=0\\); if the greatest value is specified, use \\(v(3)\\) too.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Equating velocity to zero for a maximum; using unsigned distance as a signed integral without checking direction.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Translate each measurement into an equation before expanding or integrating. Check signs after recovering constants.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Identify the physical event, write its mathematical condition, solve and verify.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch06-module-12",
+        "title": "Variable Forces and Modelling",
+        "label": "Variable Forces and Modelling",
+        "minutes": 8,
+        "level": "extension",
+        "intro": "<p>Use a stated time-dependent resultant in Newton’s second law, integrate motion and evaluate model limitations.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a constant-mass particle on a line, a known signed resultant force \\(F(t)\\) gives</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-general-motion/module_12.svg",
+              "alt": "Position (m) · Velocity (m/s) · Time (s) · Acceleration (m/s²) · Example 12.1: linked graphs of the stated motion",
+              "caption": "<p>Variable Forces and Modelling</p>",
+              "width": 527,
+              "height": 423
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>For a constant-mass particle on a line, a known signed resultant force \\(F(t)\\) gives</p><p>\\[a(t)=\\frac{F(t)}{m}.\\]</p><p>Integrate with a stated velocity condition, then integrate again if position or displacement is needed. For a driving force \\(P(t)\\) and constant opposing resistance \\(R\\) while moving in the positive direction, the resultant is \\(P(t)-R\\). If the velocity reverses, the direction of resistance may need to be reconsidered. A resistance **magnitude** must never become negative.</p><p>For example if a 4 kg particle has resultant \\(F=8t-4\\) N, then \\(a=2t-1\\). With \\(v(0)=3\\), its velocity is \\(v=t^2-t+3\\). This remains positive, so signed displacement also equals distance on nonnegative times. If a model only applies until an impact or until a force changes, stop there and construct the next phase.</p><p>Paper 4 calculus is restricted to Pure 1 techniques. Do not introduce differential equations involving velocity-dependent or position-dependent force as mandatory material. More advanced force laws belong to Further Mechanics; here the force or acceleration is explicitly supplied as a function of time.</p>"
+          },
+          {
+            "kind": "generalMotionLab",
+            "id": "arena9709m1-ch06-module-12-explorer",
+            "lab": "variable-force"
+          },
+          {
+            "kind": "example",
+            "index": 9
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch06-short-066",
+            "prompt": "<p>A particle of mass 7 kg moves along a line. Its signed resultant force in newtons is \\(F=42 t + 28\\) for \\(0\\leq t\\leq 3\\). Initially \\(v=3\\).</p><p>Find the acceleration function.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "6*t + 4",
+                "mechanics": {
+                  "kind": "motionFormula",
+                  "expected": "6*t + 4",
+                  "unit": "m/s²",
+                  "lower": 0,
+                  "upper": 3,
+                  "lowerOpen": false
+                }
+              }
+            ],
+            "hint": "<p>Apply Newton’s second law.</p>",
+            "solution": "<p>Divide the resultant force by mass.</p><p>Therefore \\(6 t + 4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A formula for the magnitude of resistance becomes negative after 6 s. What does this tell us?",
+            "html": "<p>The stated resistance model is not valid beyond 6 s; a different model is needed.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating a signed resultant as a magnitude; continuing a resistance law after reversal without checking it.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make the validity interval and the direction of each force explicit before applying \\(F=ma\\).</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Find the signed acceleration from the resultant; integrate only on physically valid stages.</p>"
+          }
+        ],
+        "requirementStatus": "optional"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Calculus of Motion",
+        "question": "<p>A particle moves along a line. Its signed position from O (in metres) is \\(s=5 t^{3} + 3 t^{2} - t + 5\\) for \\(0\\leq t\\leq 5\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find an expression for the velocity.</p></li><li><p>Find the acceleration when \\(t=2\\).</p></li></ol>",
+        "solution": [
+          "<p>(a) Differentiate with respect to \\(t\\): \\(v=15 t^{2} + 6 t - 1\\).</p><p>Therefore \\(15 t^{2} + 6 t - 1\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) Differentiate with respect to \\(t\\): \\(a=30 t + 6\\).</p><p>Substitute \\(t=2\\).</p><p>Therefore \\(66\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Instantaneous Velocity and Acceleration",
+        "question": "<p>A particle moves along a line. Its signed position from O (in metres) is \\(s=t \\left(6 t^{2} - 7 t + 4\\right)\\) for \\(0\\leq t\\leq 7\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find the average velocity between \\(t=6\\) and \\(t=7\\).</p></li><li><p>Find the instantaneous velocity at \\(t=6\\).</p></li></ol>",
+        "solution": [
+          "<p>(a) Use \\([s(7)-s(6)]/(7-6)\\).</p><p>Therefore \\(675\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) Differentiate with respect to \\(t\\): \\(v=18 t^{2} - 14 t + 4\\).</p><p>Substitute \\(t=6\\).</p><p>Therefore \\(568\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Differentiation of Motion Functions",
+        "question": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=2 + \\frac{1}{\\left(t + 6\\right)^{2}}\\) for \\(0\\leq t\\leq 5\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration function.</p></li><li><p>Find the change in position from \\(t=0\\) to \\(t=5\\).</p></li></ol>",
+        "solution": [
+          "<p>(a) Differentiate with respect to \\(t\\): \\(a=- \\frac{2}{\\left(t + 6\\right)^{3}}\\).</p><p>Therefore \\(- \\frac{2}{\\left(t + 6\\right)^{3}}\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) Rewrite the reciprocal as a negative power.</p><p>Integrate to obtain \\(\\frac{2 t \\left(t + 6\\right) - 1}{t + 6}\\) and evaluate at both limits.</p><p>Therefore \\(\\frac{665}{66}\\) \\(\\mathrm{m}\\). (To 3 s.f.: 10.1 m.)</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-010-solution.svg\" alt=\"Position (m) · Time (s) · Velocity (m/s) · Graphs for the worked example\" width=\"527\" height=\"293\"></p>"
+        ]
+      },
+      {
+        "title": "Integrating Acceleration",
+        "question": "<p>A particle moves along a straight line with acceleration (in m/s²) \\(a=3 t - 2\\) for \\(0\\leq t\\leq 6\\), where \\(t\\) is measured in seconds. The initial velocity is 9 m/s.</p><ol class=\"parts\" type=\"a\"><li><p>Find an expression for the velocity.</p></li><li><p>Find the signed displacement from \\(t=0\\) to \\(t=6\\).</p></li></ol>",
+        "solution": [
+          "<p>(a) Integrate: \\(\\frac{t \\left(3 t - 4\\right)}{2}\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(9\\), so \\(C=9\\). The function is \\(\\frac{3 t^{2}}{2} - 2 t + 9\\).</p><p>Therefore \\(\\frac{3 t^{2}}{2} - 2 t + 9\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) With \\(v=\\frac{3 t^{2}}{2} - 2 t + 9\\), integrate over the interval. An antiderivative is \\(\\frac{t \\left(t^{2} - 2 t + 18\\right)}{2}\\).</p><p>Therefore \\(126\\) \\(\\mathrm{m}\\).</p>"
+        ]
+      },
+      {
+        "title": "Position and Initial Conditions",
+        "question": "<p>A particle moves along a straight line with acceleration (in m/s²) \\(a=10 t + 2\\) for \\(0\\leq t\\leq 6\\), where \\(t\\) is measured in seconds. At \\(t=0\\), \\(v=2\\) m/s and \\(s=4\\) m.</p><ol class=\"parts\" type=\"a\"><li><p>Find the velocity function.</p></li><li><p>Find the position function.</p></li><li><p>Find the displacement from \\(t=3\\) to \\(t=6\\).</p></li></ol>",
+        "solution": [
+          "<p>(a) Integrate: \\(t \\left(5 t + 2\\right)\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(2\\), so \\(C=2\\). The function is \\(5 t^{2} + 2 t + 2\\).</p><p>Therefore \\(5 t^{2} + 2 t + 2\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) Integrate: \\(\\frac{t \\left(5 t^{2} + 3 t + 6\\right)}{3}\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(4\\), so \\(C=4\\). The function is \\(\\frac{5 t^{3}}{3} + t^{2} + 2 t + 4\\).</p><p>Therefore \\(\\frac{5 t^{3}}{3} + t^{2} + 2 t + 4\\) \\(\\mathrm{m}\\).</p>",
+          "<p>(c) Use \\(s=\\frac{5 t^{3}}{3} + t^{2} + 2 t + 4\\) and subtract the values at the endpoints.</p><p>Therefore \\(348\\) \\(\\mathrm{m}\\).</p>"
+        ]
+      },
+      {
+        "title": "Direction, Rest and Reversal",
+        "question": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=5 \\left(t - 5\\right) \\left(t - 2\\right)^{2}\\) for \\(0\\leq t\\leq 6\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find all times when the particle is at rest.</p></li><li><p>Find the time at which the particle changes direction.</p></li></ol>",
+        "solution": [
+          "<p>(a) The zeros are \\(2\\) (double) and \\(5\\) (simple).</p>",
+          "<p>(b) The square factor never becomes negative. Only \\(t-5\\) changes sign.</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-025-solution.svg\" alt=\"Position (m) · Time (s) · Velocity (m/s) · Graphs for the worked example\" width=\"527\" height=\"293\"></p>"
+        ]
+      },
+      {
+        "title": "Distance and Displacement",
+        "question": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=\\left(t - 2\\right) \\left(t - 1\\right)^{2}\\) for \\(0\\leq t\\leq 5\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find the total distance travelled.</p></li><li><p>Find the average speed over the interval.</p></li></ol>",
+        "solution": [
+          "<p>(a) Solve \\(v=0\\): \\(1\\), \\(2\\). Use the endpoints as well.</p><p>An antiderivative is \\(S(t)=\\frac{t \\left(3 t^{3} - 16 t^{2} + 30 t - 24\\right)}{12}\\). The signed changes on successive subintervals are \\(- \\frac{7}{12}\\), \\(- \\frac{1}{12}\\), \\(\\frac{171}{4}\\) m. Add their magnitudes.</p><p>Therefore \\(\\frac{521}{12}\\) \\(\\mathrm{m}\\). (To 3 s.f.: 43.4 m.)</p>",
+          "<p>(b) The total distance is \\(\\frac{521}{12}\\) m. Divide by \\(5\\).</p><p>Therefore \\(\\frac{521}{60}\\) \\(\\mathrm{m\\,s^{-1}}\\). (To 3 s.f.: 8.68 m/s.)</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-031-solution.svg\" alt=\"Position (m) · Time (s) · Velocity (m/s) · Graphs for the worked example\" width=\"527\" height=\"293\"></p>"
+        ]
+      },
+      {
+        "title": "Maximum Velocity and Maximum Speed",
+        "question": "<p>A particle travels along a straight line. Its velocity (in m/s) is \\(v=2 - 6 \\left(t - 3\\right)^{2}\\) for \\(0\\leq t\\leq 10\\), where \\(t\\) is measured in seconds.</p><ol class=\"parts\" type=\"a\"><li><p>Find the greatest speed on the stated interval.</p></li><li><p>Find the acceleration at the right endpoint.</p></li></ol>",
+        "solution": [
+          "<p>(a) Solve \\(a=36 - 12 t\\) \\(=0\\) for interior candidates. Include both endpoints.</p><p>Candidate pairs \\((t,v)\\): (\\(0\\), \\(-52\\)), (\\(3\\), \\(2\\)), (\\(10\\), \\(-292\\)). Compare their absolute values.</p><p>Therefore \\(292\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>",
+          "<p>(b) Differentiate to obtain \\(a=36 - 12 t\\) and substitute the endpoint.</p><p>Therefore \\(-84\\) \\(\\mathrm{m\\,s^{-2}}\\).</p><p><img src=\"/assets/study/9709/stage12b-general-motion/arena9709m1-ch06-worked-037-solution.svg\" alt=\"Position (m) · Time (s) · Velocity (m/s) · Graphs for the worked example\" width=\"527\" height=\"293\"></p>"
+        ]
+      },
+      {
+        "title": "Unknown Parameters and Inverse Problems",
+        "question": "<p>The velocity of a particle is \\(v=4t^2+kt+6\\) m/s for \\(0\\leq t\\leq 8\\). The particle is at rest at \\(t=3\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(k\\).</p></li><li><p>Find the total distance on the stated interval.</p></li></ol>",
+        "solution": [
+          "<p>(a) Solve \\(3 k + 42\\) \\(=0\\).</p><p>Therefore \\(-14\\).</p>",
+          "<p>(b) Solve \\(v=0\\): \\(\\frac{1}{2}\\), \\(3\\). Use the endpoints as well.</p><p>An antiderivative is \\(S(t)=\\frac{t \\left(4 t^{2} - 21 t + 18\\right)}{3}\\). The signed changes on successive subintervals are \\(\\frac{17}{12}\\), \\(- \\frac{125}{12}\\), \\(\\frac{875}{3}\\) m. Add their magnitudes.</p><p>Therefore \\(\\frac{607}{2}\\) \\(\\mathrm{m}\\). (To 3 s.f.: 304 m.)</p>"
+        ]
+      },
+      {
+        "title": "Variable Forces and Modelling",
+        "question": "<p>A particle of mass 4 kg moves along a line. Its signed resultant force in newtons is \\(F=12 t + 24\\) for \\(0\\leq t\\leq 3\\). Initially \\(v=6\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration function.</p></li><li><p>Find the final velocity.</p></li></ol>",
+        "solution": [
+          "<p>(a) Divide the resultant force by mass.</p><p>Therefore \\(3 t + 6\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) Integrate: \\(\\frac{3 t \\left(t + 4\\right)}{2}\\) \\(+C\\).</p><p>At \\(t=0\\), the required function is \\(6\\), so \\(C=6\\). The function is \\(\\frac{3 t^{2}}{2} + 6 t + 6\\). Evaluate it at \\(3\\).</p><p>Therefore \\(\\frac{75}{2}\\) \\(\\mathrm{m\\,s^{-1}}\\). (To 3 s.f.: 37.5 m/s.)</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider the function \\(f=2 t^{2} - t + 5\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "4*t - 1",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "4*t - 1",
+              "unit": "",
+              "lower": null,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Use the power rule.</p>",
+        "solution": "<p>Differentiate each term.</p><p>Therefore \\(4 t - 1\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider the function \\(f=3 t^{3} - 2 t + 5\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "9*t**2 - 2",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "9*t**2 - 2",
+              "unit": "",
+              "lower": null,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Use the power rule.</p>",
+        "solution": "<p>Differentiate each term.</p><p>Therefore \\(9 t^{2} - 2\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider the function \\(f=4 t^{4} - 3 t + 5\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "16*t**3 - 3",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "16*t**3 - 3",
+              "unit": "",
+              "lower": null,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Use the power rule.</p>",
+        "solution": "<p>Differentiate each term.</p><p>Therefore \\(16 t^{3} - 3\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-004",
+        "title": "Prerequisite check",
+        "prompt": "<p>For \\(t&gt;0\\), \\(f=2 t^{\\frac{3}{2}}\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "3*sqrt(t)",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "3*sqrt(t)",
+              "unit": "",
+              "lower": 0,
+              "upper": null,
+              "lowerOpen": true
+            }
+          }
+        ],
+        "hint": "<p>Multiply by the exponent and reduce it by one.</p>",
+        "solution": "<p>Use the rational-power rule.</p><p>Therefore \\(3 \\sqrt{t}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-005",
+        "title": "Prerequisite check",
+        "prompt": "<p>For \\(t&gt;0\\), \\(f=\\frac{3}{t^{2}}\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "-6/t**3",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "-6/t**3",
+              "unit": "",
+              "lower": 0,
+              "upper": null,
+              "lowerOpen": true
+            }
+          }
+        ],
+        "hint": "<p>Multiply by the exponent and reduce it by one.</p>",
+        "solution": "<p>Use the rational-power rule.</p><p>Therefore \\(- \\frac{6}{t^{3}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-006",
+        "title": "Prerequisite check",
+        "prompt": "<p>For \\(t&gt;0\\), \\(f=4 \\sqrt[3]{t}\\).</p><p>Find \\(df/dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "4/(3*t**(2/3))",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "4/(3*t**(2/3))",
+              "unit": "",
+              "lower": 0,
+              "upper": null,
+              "lowerOpen": true
+            }
+          }
+        ],
+        "hint": "<p>Multiply by the exponent and reduce it by one.</p>",
+        "solution": "<p>Use the rational-power rule.</p><p>Therefore \\(\\frac{4}{3 t^{\\frac{2}{3}}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-007",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider \\(f=\\sqrt{3 t + 1}\\) for \\(t\\geq0\\).</p><p>Differentiate \\(f\\) with respect to \\(t\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "3/(2*sqrt(3*t + 1))",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "3/(2*sqrt(3*t + 1))",
+              "unit": "",
+              "lower": 0,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Multiply by the inner derivative.</p>",
+        "solution": "<p>The inner derivative is 3.</p><p>Therefore \\(\\frac{3}{2 \\sqrt{3 t + 1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-008",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider \\(f=\\left(3 t + 2\\right)^{\\frac{3}{2}}\\) for \\(t\\geq0\\).</p><p>Differentiate \\(f\\) with respect to \\(t\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "9*sqrt(3*t + 2)/2",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "9*sqrt(3*t + 2)/2",
+              "unit": "",
+              "lower": 0,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Multiply by the inner derivative.</p>",
+        "solution": "<p>The inner derivative is 3.</p><p>Therefore \\(\\frac{9 \\sqrt{3 t + 2}}{2}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-012",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider \\(f=2 t^{2} + 3\\).</p><p>Evaluate \\(\\int_1^3 f(t)\\,dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "70/3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "70/3",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Evaluate an antiderivative at the limits.</p>",
+        "solution": "<p>Use antiderivative \\(\\frac{t \\left(2 t^{2} + 9\\right)}{3}\\).</p><p>Therefore \\(\\frac{70}{3}\\). (To 3 s.f.: 23.3.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-013",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider \\(f=3 t^{2} + 3\\).</p><p>Evaluate \\(\\int_1^4 f(t)\\,dt\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "72",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "72",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Evaluate an antiderivative at the limits.</p>",
+        "solution": "<p>Use antiderivative \\(t \\left(t^{2} + 3\\right)\\).</p><p>Therefore \\(72\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-014",
+        "title": "Prerequisite check",
+        "prompt": "<p>\\(dy/dt=2 t\\), and \\(y(1)=3\\).</p><p>Find \\(y\\) in terms of \\(t\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "t**2 + 2",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "t**2 + 2",
+              "unit": "",
+              "lower": null,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Integrate and substitute the condition.</p>",
+        "solution": "<p>Integrate to obtain \\(t^{2}\\) \\(+C\\), then use the condition.</p><p>Therefore \\(t^{2} + 2\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-015",
+        "title": "Prerequisite check",
+        "prompt": "<p>\\(dy/dt=2 t + 1\\), and \\(y(2)=4\\).</p><p>Find \\(y\\) in terms of \\(t\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "t**2 + t - 2",
+            "mechanics": {
+              "kind": "motionFormula",
+              "expected": "t**2 + t - 2",
+              "unit": "",
+              "lower": null,
+              "upper": null,
+              "lowerOpen": false
+            }
+          }
+        ],
+        "hint": "<p>Integrate and substitute the condition.</p>",
+        "solution": "<p>Integrate to obtain \\(t \\left(t + 1\\right)\\) \\(+C\\), then use the condition.</p><p>Therefore \\(t^{2} + t - 2\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-016",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve \\((t-2)(t-5)=0\\).</p><p>Give both roots.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (s)",
+            "expected": "2, 5",
+            "mechanics": {
+              "kind": "set",
+              "items": [
+                {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "s"
+                },
+                {
+                  "kind": "scalar",
+                  "expected": "5",
+                  "precision": "3sf",
+                  "unit": "s"
+                }
+              ]
+            }
+          }
+        ],
+        "hint": "<p>Use the zero product rule.</p>",
+        "solution": "<p>Each linear factor may be zero.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-017",
+        "title": "Prerequisite check",
+        "prompt": "<p>Consider \\(0\\leq t\\leq6\\).</p><p>Solve \\((t-1)(t-4)&lt;0\\).</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Time interval(s)",
+            "expected": "(1, 4)",
+            "mechanics": {
+              "kind": "interval",
+              "variable": "t",
+              "lowerInclusive": false,
+              "upperInclusive": false,
+              "lower": {
+                "kind": "scalar",
+                "expected": "1",
+                "precision": "exact",
+                "unit": ""
+              },
+              "upper": {
+                "kind": "scalar",
+                "expected": "4",
+                "precision": "exact",
+                "unit": ""
+              }
+            }
+          }
+        ],
+        "hint": "<p>Check the sign between the roots.</p>",
+        "solution": "<p>The parabola is negative between its roots. Hence \\((1,4)\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch06-diagnostic-018",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle has initial velocity 6 m/s and constant acceleration −2 m/s².</p><p>Find the signed displacement in the first 4 s.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "8",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "8",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Use SUVAT or integration.</p>",
+        "solution": "<p>\\(s=6(4)+\\frac12(-2)(4)^2\\).</p><p>Therefore \\(8\\) \\(\\mathrm{m}\\).</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[v=\\frac{ds}{dt},\\quad a=\\frac{dv}{dt},\\quad \\Delta v=\\int a\\,dt,\\quad \\Delta s=\\int v\\,dt\\]</p><table><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Condition or method</th></tr></thead><tbody><tr><th scope=\"row\">At rest</th><td>\\(v=0\\)</td></tr><tr><th scope=\"row\">Reversal (continuous velocity)</th><td>\\(v=0\\) and a sign change</td></tr><tr><th scope=\"row\">Return to initial point</th><td>\\(s(t)=s(0)\\), later time</td></tr><tr><th scope=\"row\">Pass through O</th><td>\\(s=0\\)</td></tr><tr><th scope=\"row\">Positive acceleration</th><td>\\(dv/dt&gt;0\\)</td></tr><tr><th scope=\"row\">Increasing speed, away from rest</th><td>\\(va&gt;0\\)</td></tr><tr><th scope=\"row\">Greatest speed</th><td>Compare magnitudes of velocity at endpoints, stationary times and joins</td></tr><tr><th scope=\"row\">Displacement</th><td>\\(\\int v\\,dt\\) with signed limits</td></tr><tr><th scope=\"row\">Total distance</th><td>Split at reversals and joins, add magnitudes</td></tr><tr><th scope=\"row\">Meeting</th><td>Equal positions in common coordinates and time</td></tr><tr><th scope=\"row\">Closest approach</th><td>Check zeros, derivative of gap and boundaries</td></tr></tbody></table>",
+      "checks": "<p>domain; SI units; sign; two integration constants; all roots; endpoint inclusion; joins; correct absolute values; exact or 3 s.f. answer.</p>",
+      "examTip": "<p>Use the time interval in the question and compare the one-sided values at a join.</p>"
+    }
+  }
+}

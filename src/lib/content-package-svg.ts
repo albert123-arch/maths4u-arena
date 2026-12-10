@@ -34,7 +34,10 @@ export function validatePackageSvg(data: Buffer, width: number, height: number) 
         node.name === "pattern" && name === "patternUnits" && /^(userSpaceOnUse|objectBoundingBox)$/.test(value) ||
         node.name === "marker" && /^(markerWidth|markerHeight|refX|refY)$/.test(name) && /^-?\d+(\.\d+)?$/.test(value) && Math.abs(Number(value))<=10000 ||
         node.name === "marker" && name === "orient" && value === "auto" ||
-        /^(path|line|polyline)$/.test(node.name) && name === "marker-end" && /^url\(#[a-zA-Z][\w-]*\)$/.test(value);
+        /^(path|line|polyline)$/.test(node.name) && (
+          name === "marker-end" && /^url\(#[a-zA-Z][\w-]*\)$/.test(value) ||
+          name === "stroke-dashoffset" && /^-?\d+(?:\.\d+)?$/.test(value) && Math.abs(Number(value)) <= 10000
+        );
       ensure((attributes.has(name) || restrictedAttribute || probabilityMetadata) && !/[<>\\]|(?:javascript|data|https?):|\/\//i.test(name === "xmlns" ? "" : value), 409, "INVALID_PACKAGE_SVG");
       ensure(!/url\s*\(/i.test(value) || /^(clip-path|fill|marker-end)$/.test(name) && /^url\(#[a-zA-Z][\w-]*\)$/.test(value), 409, "INVALID_PACKAGE_SVG");
     }

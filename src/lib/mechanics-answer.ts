@@ -1,5 +1,6 @@
 import {samePgfExpression} from './pgf-expression-answer';
 import {samePhysicalFormula} from './mechanics-symbolic';
+import {sameMotionFormula} from './general-motion-answer';
 /** Opt-in physical answer descriptors. Historical assignments retain their grammar. */
 import {polynomialKey} from "./exact-answer";
 import {approximateConstantValue} from "./exact-expression-ast";
@@ -76,6 +77,7 @@ export function checkMechanicsAnswer(spec:MechanicsAnswer,raw:string):boolean{
  if(raw.length>400)return invalid();
  if(spec.kind==='classification'){const clean=(s:string)=>s.trim().toLowerCase().replace(/[−–-]/g,' ').replace(/[.!?]+$/,'').replace(/\s+/g,' ');return spec.accepted.some(a=>clean(a)===clean(raw));}
  if(spec.kind==='formula'){if(spec.variables.length===1&&/exp\(|\be\^/.test(spec.expected)){try{if(samePgfExpression(resultOnly(raw),spec.expected,spec.variables[0]))return true;}catch{}}try{if(samePhysicalFormula(resultOnly(raw),spec.expected,spec.variables,spec.positive))return true;}catch{}const value=physical(raw,spec.unit);return value!==undefined&&samePhysicalFormula(value,spec.expected,spec.variables,spec.positive);}
+ if(spec.kind==="motionFormula"){const value=physical(raw,spec.unit);return value!==undefined&&sameMotionFormula(value,spec.expected,spec);}
  if(spec.kind==="scalar"||spec.kind==="symbolic"){
   const s=physical(raw,spec.unit);if(s===undefined||!s)return false;
   if(spec.kind==="symbolic")return sameMechanicsExpression(s,spec.expected,spec.variables);
