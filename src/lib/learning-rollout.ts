@@ -6,7 +6,8 @@ export function usesSharedCourseReader(slug: string, packageKey?: string) {
   return readerCourses.has(slug)
     || (slug === "maths4u-9231-fp1" && packageKey === "9231-fp1-polar")
     || (slug === "maths4u-9709-m1" && (packageKey === "9709-m1-kinematics" ||
-      packageKey === "9709-m1-forces-and-equilibrium" || packageKey === "9709-m1-newtons-laws"))
+      packageKey === "9709-m1-forces-and-equilibrium" || packageKey === "9709-m1-newtons-laws" ||
+      packageKey === "9709-m1-momentum"))
     || (slug === "maths4u-9709-p1" && (
       packageKey === "9709-p1-quadratics" || packageKey === "9709-p1-functions" ||
       packageKey === "9709-p1-coordinate-geometry" || packageKey === "9709-p1-circular-measure" ||

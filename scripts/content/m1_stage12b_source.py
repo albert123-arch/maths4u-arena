@@ -39,6 +39,11 @@ def statement(question):
     return paragraphs(question["question"]) + ordered(parts, "question")
 
 
+def fields_for_part(answer_field, part):
+    fields = answer_field(part)
+    return fields if isinstance(fields, list) else [fields]
+
+
 def field(part):
     contract = part["accepted_answer_formats"]
     if contract["type"] == "mcq":
@@ -91,10 +96,11 @@ def convert(question, lesson, source="Forces", *, answer_field=field):
         fields = []
     else:
         [part] = parts
-        fields = [answer_field(part)]
-        marks = 1
-        marking = [{"label": "a", "marking_criteria": [{"code": "B1", "marks": 1,
-                                                     "description_html": "<p>Give the correct answer.</p>"}]}]
+        fields = fields_for_part(answer_field, part)
+        marks = len(fields)
+        marking = [{"label": chr(97 + i), "marking_criteria": [{"code": "B1", "marks": 1,
+                    "description_html": paragraphs(f"Give the correct value for {f['label']}.") if marks > 1
+                    else "<p>Give the correct answer.</p>"}]} for i, f in enumerate(fields)]
         answer, solution, hint = (paragraphs(part[key]) for key in ("correct_answer", "solution", "hint"))
         if fields[0]["type"] == "choice" and fields[0]["expected"] == part["correct_answer"]:
             answer = "<p>" + fields[0]["options"][fields[0]["expected"]] + "</p>"
@@ -176,11 +182,13 @@ def study_module(archive, module, worked, checks, study, *, asset_folder="stage1
                       "figure": study_figure(archive, name, module["title"], asset_folder, read_svg)} if index == 0 else
                      {"kind": "figure", "figure": study_figure(archive, name, module["title"], asset_folder, read_svg)}
                      for index, name in enumerate(module["illustrations"])]
+    if not figure_blocks:
+        figure_blocks = [{"kind": "key", "html": paragraphs(module["key_ideas"])}]
     prompt = module["stop_and_think"]
     formative = []
     for check in checks:
         [part] = check["parts"]
-        formative.append({"kind": "check", "id": check["id"], "prompt": statement(check), "fields": [answer_field(part)],
+        formative.append({"kind": "check", "id": check["id"], "prompt": statement(check), "fields": fields_for_part(answer_field, part),
                           "hint": paragraphs(part["hint"]), "solution": paragraphs(part["solution"])})
     if labs is None:
         labs = [{"kind": "forceLab", "id": section_id + "-explorer", "lab": module["interactive_id"]}]

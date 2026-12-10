@@ -22,6 +22,7 @@ import pure3ComplexNumbers from "../../content/original/9709-p3/complex-numbers-
 import mechanicsForcesStudy from "../../content/original/9709-m1/forces-and-equilibrium-study.json";
 import mechanicsKinematicsStudy from "../../content/original/9709-m1/kinematics-study.json";
 import mechanicsMomentumStudy from "../../content/original/9709-m1/momentum-study.json";
+import momentumStage12BStudy from "../../content/original/9709-m1/momentum-stage12b-study.json";
 import mechanicsNewtonStudy from "../../content/original/9709-m1/newtons-laws-study.json";
 import forcesStage12BStudy from "../../content/original/9709-m1/forces-stage12b-study.json";
 import frictionStage12BStudy from "../../content/original/9709-m1/friction-stage12b-study.json";
@@ -275,9 +276,10 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const friction = version === "1.2.0" || version === "1.3.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
   const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;
   const generalMotion = version === "1.2.0" ? generalMotionStage12BStudy[id as keyof typeof generalMotionStage12BStudy] : undefined;
-  if (forces || friction || connected || generalMotion) {
+  const momentum = version === "1.1.0" ? momentumStage12BStudy[id as keyof typeof momentumStage12BStudy] : undefined;
+  if (forces || friction || connected || generalMotion || momentum) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected, generalMotion]) {
+    for (const edition of [forces, friction, connected, generalMotion, momentum]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

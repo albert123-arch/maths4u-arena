@@ -249,3 +249,7 @@ Applied the [Chapter 5 Connected Particles edition](arena-stage12b-connected-par
 ## Stage 12B · General Motion · 10 December 2026
 
 Applied the [Chapter 6 General Motion edition](arena-stage12b-general-motion.md) in the isolated QA database. Kinematics 1.2.0 adds 101 tasks, twelve modules, nine explorers and eighteen prerequisite activities across two existing lessons. All 121 previous tasks, assignments, archive records and progress passed the preservation audit. The two timed papers and the cumulative playlist remain in the source archive.
+
+## Stage 12B · Momentum · 10 December 2026
+
+Applied the [Chapter 7 Momentum edition](arena-stage12b-momentum.md) in the isolated QA database. Momentum 1.1.0 adds 94 tasks, nine modules, six explorers and twelve prerequisite checks across the five existing lessons. All 55 previous tasks, assignments, archive records and progress passed the preservation audit. The two timed papers remain in the source archive.

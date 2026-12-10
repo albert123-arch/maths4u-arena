@@ -33,7 +33,7 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
   const required = layout.study.sections.filter(section => section.requirementStatus !== "optional" && section.level === "core");
   const sections = required.length ? required : layout.study.sections;
   const blocks = sections.flatMap(section => section.blocks);
-  const explorer = blocks.find(block => block.kind === "frictionLab" || block.kind === "generalMotionLab") ?? blocks.find(isExplorerBlock);
+  const explorer = blocks.find(block => block.kind === "frictionLab" || block.kind === "generalMotionLab" || block.kind === "momentumLab") ?? blocks.find(isExplorerBlock);
   const connected = blocks.find(block => block.kind === "connectedLab");
   const explanation = blocks.find(block => block.kind === "key") ?? blocks.find(block => block.kind === "text");
   const worked = blocks.find(block => block.kind === "example");

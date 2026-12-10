@@ -17,6 +17,9 @@ const unitKey=(s:string)=>s.toLowerCase().replace(/²/g,"2").replace(/³/g,"3").
 function physical(raw:string,unit:string){
  let s=resultOnly(raw);const direction=/\s+(above|below)(?:\s+the\s+horizontal)?$/i.exec(s);
  if(direction){if(unitKey(unit)!=="degree")return undefined;s=s.slice(0,direction.index).trim();if(s.startsWith("-"))return undefined;}
+ const momentumUnit=/\s*(N\s*\*?\s*s|kg\s*\*?\s*(?:m\s*\/\s*s|m\s*\*?\s*s\^?-1))\s*$/i.exec(s);
+ if(momentumUnit && unitKey(unit)==="ns")return s.slice(0,momentumUnit.index).trim();
+ if(unit==="%" && s.endsWith("%"))return s.slice(0,-1).trim();
  const suffix=/\s*(degrees?|deg|°|rad(?:ian)?s?(?:\s*(?:\/\s*s(?:\^?2)?|s\^?-[12]))?|N\s*\/\s*kg|N\s*\/\s*m|N\s*m\^?-1|Hz|m\^?2\s*\/\s*s\^?2|m\^?2\s*s\^?-2|m\s*\/\s*s(?:\^?2)?|m\s*s\^?-?[12]|N\s*m|cm(?:\^?[23])?|mm(?:\^?[23])?|kg|N|J|m(?:\^?[23])?|s)\s*$/i.exec(s);
  if(suffix){if(unitKey(suffix[1])!==unitKey(unit))return undefined;s=s.slice(0,suffix.index).trim();}
  if(direction?.[1].toLowerCase()==="below")s="-("+s+")";

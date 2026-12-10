@@ -87,6 +87,7 @@ import m1Kinematics from "../../content/original/9709-m1/kinematics-v1.json";
 import m1VelocityStage12B from "../../content/original/9709-m1/kinematics-stage12b-velocity.json";
 import m1GeneralMotionStage12B from "../../content/original/9709-m1/kinematics-stage12b-general-motion.json";
 import m1Momentum from "../../content/original/9709-m1/momentum-v1.json";
+import m1MomentumStage12B from "../../content/original/9709-m1/momentum-stage12b.json";
 import m1Newton from "../../content/original/9709-m1/newtons-laws-v1.json";
 import m1NewtonStage12B from "../../content/original/9709-m1/newtons-laws-stage12b-forces.json";
 import m1FrictionDynamics from "../../content/original/9709-m1/newtons-laws-stage12b-friction.json";
@@ -252,6 +253,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p1Differentiation, { ...p1DifferentiationStage12A, lessons: p1Differentiation.lessons }),
   reviseLearningChapter(p1Integration, { ...p1IntegrationStage12A, lessons: p1Integration.lessons }),
   reviseLearningChapter(m1Kinematics, { ...m1VelocityStage12B, lessons: m1Kinematics.lessons }),
+  reviseLearningChapter(m1Momentum, { ...m1MomentumStage12B, lessons: m1Momentum.lessons }),
   reviseLearningChapter(m1Forces, { ...m1ForcesStage12B, lessons: m1Forces.lessons }),
   reviseLearningChapter(m1Newton, { ...m1NewtonStage12B, lessons: m1Newton.lessons }),
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),

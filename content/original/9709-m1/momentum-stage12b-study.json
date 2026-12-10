@@ -1,0 +1,1023 @@
+{
+  "orig_9709_m1_mom_coalescence": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch07-module-04",
+        "title": "Coalescence and Separation",
+        "label": "Coalescence and Separation",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find common velocity and missing mass; model separation only with a stated mechanism.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>If two bodies coalesce they remain together and share a single velocity \\(V\\). Their masses add, so\n\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}.\\]\nThis is a weighted mean of the signed initial velocities. It lies between those velocities when both masses are positive. If the numerator is zero the joined body is at rest. A negative \\(V\\) represents motion in the negative direction, not negative speed.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>If two bodies coalesce they remain together and share a single velocity \\(V\\). Their masses add, so\n\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}.\\]\nThis is a weighted mean of the signed initial velocities. It lies between those velocities when both masses are positive. If the numerator is zero the joined body is at rest. A negative \\(V\\) represents motion in the negative direction, not negative speed.</p><p>Use the unsimplified conservation equation if mass is unknown. For example, an unknown mass can be isolated by collecting terms involving its initial velocity and the common final velocity. Reject zero or negative mass results.</p><p>Separation is the reverse modelling situation: a joined body may split into two bodies. If an internal release mechanism supplies energy and external impulse is negligible, total momentum is still conserved but KE may increase. Do not assume a simple detached coupling automatically changes the speeds; a stated interaction is necessary. Separation is a useful extension of the same principle.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-04-explorer",
+            "lab": "coalesce"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-010",
+            "prompt": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(6\\) kg and \\(8\\) kg, and their signed velocities before impact are \\(11\\) m/s and \\(-2\\) m/s respectively. Take rightwards as positive. They coalesce on impact.</p><p>Find the common signed velocity.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "25/7",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "25/7",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>\\((14)V=50\\).</p>",
+            "solution": "<p>\\((14)V=50\\).</p><p>Therefore \\(\\frac{25}{7}\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A heavy and light cart stick. Is the common velocity the arithmetic mean of their velocities?",
+            "html": "<p>Only for equal masses (or identical initial velocities); generally it is a mass-weighted mean.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Averaging speed magnitudes; treating a joined pair as having only one original mass.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write \\((m_A+m_B)V\\) on the final side.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Coalescence supplies the missing equation: the velocities are equal.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Coalescence and Separation",
+        "question": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(9\\) kg and \\(9\\) kg, and their signed velocities before impact are \\(8\\) m/s and \\(-1\\) m/s respectively. Take rightwards as positive. They coalesce on impact.</p><ol class=\"parts\" type=\"a\"><li><p>Find the common signed velocity.</p></li><li><p>Find the loss of kinetic energy.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\((18)V=63\\).</p><p>Therefore \\(\\frac{7}{2}\\) m/s.</p>",
+          "<p>(b) \\(K_i=\\frac{585}{2}\\).</p><p>\\(K_f=\\frac12(18)(\\frac{7}{2})^2\\).</p><p>Therefore \\(\\frac{729}{4}\\) J.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_014_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-007",
+        "title": "Prerequisite check",
+        "prompt": "<p>Find the weighted mean \\((3(8)+5(-2))/(3+5)\\).</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "7/4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7/4",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Calculate the signed numerator then divide.</p>",
+        "solution": "<p>Calculate the signed numerator then divide.</p><p>Therefore \\(\\frac{7}{4}\\).</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[p=mv,\\qquad \\Delta p=m(v-u)\\]</p><p>\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B\\]</p><p>\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}\\quad\\text{(coalescence)}\\]</p><p>\\[K=\\tfrac12mv^2,\\qquad L=K_i-K_f\\]</p><ol><li><p>Choose a positive direction and draw a before/after diagram.</p></li><li><p>Use signed velocities in momentum, speed squared in KE.</p></li><li><p>Find incoming velocities using the previous phase if needed.</p></li><li><p>Conserve momentum across an impact only for an appropriate system with negligible net external impulse.</p></li><li><p>Use a second condition if two final velocities are unknown. If energy loss is given, write a separate KE equation and solve simultaneously.</p></li><li><p>For A left of B, approach means \\(u_A&gt;u_B\\) and completed impact requires \\(v_A\\leq v_B\\). If they coalesce, \\(v_A=v_B=V\\).</p></li><li><p>For ordinary passive impacts check \\(K_f\\leq K_i\\). At each subsequent collision update the velocities and masses.</p></li></ol>",
+      "checks": "<ul><li><p>Speed is not signed velocity. A reversal changes momentum even if speed is unchanged.</p></li><li><p>Momentum conservation does not imply KE conservation.</p></li><li><p>A fixed wall is external to a ball alone.</p></li><li><p>Do not apply one SUVAT equation across an instantaneous collision.</p></li></ul>",
+      "examTip": "<p>Impulse and coefficient of restitution are not required for Paper 4.</p>"
+    }
+  },
+  "orig_9709_m1_mom_compatibility": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch07-module-05",
+        "title": "Unknown Directions and Speed Ratios",
+        "label": "Unknown Directions and Speed Ratios",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Translate speed relationships into signed velocity equations; use geometry to select directions.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A speed is a magnitude. A statement such as “B has twice the speed of A” means \\(|v_B|=2|v_A|\\), not automatically \\(v_B=2v_A\\). First identify the order of the bodies and what the question says about their directions.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A speed is a magnitude. A statement such as “B has twice the speed of A” means \\(|v_B|=2|v_A|\\), not automatically \\(v_B=2v_A\\). First identify the order of the bodies and what the question says about their directions.</p><p>If A is on the left and they travel apart in opposite directions, A must move left and B right. If both move right, B must be at least as fast as A. If both move left, compare the signed values rather than the magnitudes. Express the unknown speeds in terms of a positive variable and attach the signs before using momentum.</p><p>Where directions are genuinely unspecified, form the possible signed branches and solve each. A nonnegative speed, positive mass and a separating post-impact state are required. If the problem also gives KE loss, use it to remove branches that contradict the energy data. Do not select a branch simply because its arithmetic is easier.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-05-explorer",
+            "lab": "compatibility"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-013",
+            "prompt": "<p>A of mass \\(3\\) kg moves right at \\(7\\) m/s and strikes stationary B of mass \\(6\\) kg. Both then move right, with B’s speed \\(3\\) times A’s speed.</p><p>Find the two speeds (A then B).</p>",
+            "fields": [
+              {
+                "key": "particle-a",
+                "type": "number",
+                "label": "Particle A (m/s)",
+                "expected": "1",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              },
+              {
+                "key": "particle-b",
+                "type": "number",
+                "label": "Particle B (m/s)",
+                "expected": "3",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "3",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>\\(v_B=3v_A\\).</p>",
+            "solution": "<p>\\(v_B=3v_A\\).</p><p>\\((3+18)v_A=21\\).</p><p>Therefore \\(1\\) m/s, \\(3\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A is left of B after an impact; both travel left. Which must have the greater speed for them to separate?",
+            "html": "<p>A, the left-hand particle, must move left faster than B. Its signed velocity is smaller.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using a speed ratio as a signed velocity ratio without checking directions.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the order and signed velocities before calculating.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Speed ratios need signs; compare signed velocities to check separation.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch07-module-06",
+        "title": "Collision Feasibility",
+        "label": "Collision Feasibility",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Check approach, separation, mass positivity, and passive energy feasibility.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For A initially left of B and constant velocities up to contact, a positive gap decreases only when \\(u_A&gt;u_B\\). If the initial gap is \\(d\\), the time to contact is \\(d/(u_A-u_B)\\). If the denominator is zero or negative, no later contact occurs under those constant velocities.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>For A initially left of B and constant velocities up to contact, a positive gap decreases only when \\(u_A&gt;u_B\\). If the initial gap is \\(d\\), the time to contact is \\(d/(u_A-u_B)\\). If the denominator is zero or negative, no later contact occurs under those constant velocities.</p><p>Immediately after a completed direct collision the particles must not move through each other. Thus \\(v_B-v_A\\geq0\\). A positive value gives separation; equality gives equal velocities, and needs a stated sticking model if the particles are to be treated as permanently joined.</p><p>For ordinary passive impacts with negligible external work and no release of stored energy, total final KE cannot exceed total initial KE. This is an independent check, not a universal law for all possible internal mechanisms. A calculation satisfying momentum but failing separation or KE admissibility must be rejected.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-06-explorer",
+            "lab": "compatibility"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-016",
+            "prompt": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(3\\) kg and \\(8\\) kg, and their signed velocities before impact are \\(10\\) m/s and \\(-1\\) m/s respectively. Take rightwards as positive. A proposed answer for the post-impact velocities is \\(8\\) m/s for A and \\(- \\frac{1}{4}\\) m/s for B.</p><p>Find total momentum for the proposed state.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N s)",
+                "expected": "22",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "22",
+                  "precision": "3sf",
+                  "unit": "N s"
+                }
+              }
+            ],
+            "hint": "<p>\\(p=3(8)+8(- \\frac{1}{4})\\).</p>",
+            "solution": "<p>\\(p=3(8)+8(- \\frac{1}{4})\\).</p><p>Therefore \\(22\\) N s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A proposed answer conserves momentum but leaves A faster than B, with A behind B. Is it valid?",
+            "html": "<p>No. They would still approach after the claimed completed collision.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rejecting every negative velocity, or accepting every solution that conserves momentum.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Justify the rejected root with a physical inequality.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Check approach, post-impact order, and energy where relevant.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Optional application",
+            "html": "<p>For fixed momentum the common velocity minimises total KE. Substituting momentum into KE gives a quadratic; this can be used to derive a feasible velocity interval. Students need not memorise its endpoints.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Unknown Directions and Speed Ratios",
+        "question": "<p>A of mass \\(3\\) kg moves right at \\(10\\) m/s and strikes stationary B of mass \\(6\\) kg. Both then move right, with B’s speed \\(2\\) times A’s speed.</p><p>Find the two speeds (A then B).</p>",
+        "solution": [
+          "<p>\\(v_B=2v_A\\).</p><p>\\((3+12)v_A=30\\).</p><p>Therefore \\(2\\) m/s, \\(4\\) m/s.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_019_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      },
+      {
+        "title": "Collision Feasibility",
+        "question": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(6\\) kg and \\(9\\) kg, and their signed velocities before impact are \\(14\\) m/s and \\(-1\\) m/s respectively. Take rightwards as positive. A proposed answer for the post-impact velocities is \\(\\frac{29}{4}\\) m/s for A and \\(\\frac{7}{2}\\) m/s for B.</p><ol class=\"parts\" type=\"a\"><li><p>Find total momentum for the proposed state.</p></li><li><p>Explain why the proposed state is impossible immediately after a completed direct collision.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(p=6(\\frac{29}{4})+9(\\frac{7}{2})\\).</p><p>Therefore \\(75\\) N s.</p>",
+          "<p>(b) Although momentum is conserved, \\(v_A=\\frac{29}{4}&gt;v_B=\\frac{7}{2}\\). A would still be approaching B.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_024_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-008",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve \\(2x^2=50\\) for positive x.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Take the positive square root.</p>",
+        "solution": "<p>Take the positive square root.</p><p>Therefore \\(5\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-009",
+        "title": "Prerequisite check",
+        "prompt": "<p>Two particles have signed velocities -2 and -6 m/s. The first is left of the second. Find the closing speed.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Subtract the right particle velocity from the left.</p>",
+        "solution": "<p>Subtract the right particle velocity from the left.</p><p>Therefore \\(4\\) m/s.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[p=mv,\\qquad \\Delta p=m(v-u)\\]</p><p>\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B\\]</p><p>\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}\\quad\\text{(coalescence)}\\]</p><p>\\[K=\\tfrac12mv^2,\\qquad L=K_i-K_f\\]</p><ol><li><p>Choose a positive direction and draw a before/after diagram.</p></li><li><p>Use signed velocities in momentum, speed squared in KE.</p></li><li><p>Find incoming velocities using the previous phase if needed.</p></li><li><p>Conserve momentum across an impact only for an appropriate system with negligible net external impulse.</p></li><li><p>Use a second condition if two final velocities are unknown. If energy loss is given, write a separate KE equation and solve simultaneously.</p></li><li><p>For A left of B, approach means \\(u_A&gt;u_B\\) and completed impact requires \\(v_A\\leq v_B\\). If they coalesce, \\(v_A=v_B=V\\).</p></li><li><p>For ordinary passive impacts check \\(K_f\\leq K_i\\). At each subsequent collision update the velocities and masses.</p></li></ol>",
+      "checks": "<ul><li><p>Speed is not signed velocity. A reversal changes momentum even if speed is unchanged.</p></li><li><p>Momentum conservation does not imply KE conservation.</p></li><li><p>A fixed wall is external to a ball alone.</p></li><li><p>Do not apply one SUVAT equation across an instantaneous collision.</p></li></ul>",
+      "examTip": "<p>Impulse and coefficient of restitution are not required for Paper 4.</p>"
+    }
+  },
+  "orig_9709_m1_mom_direct": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch07-module-03",
+        "title": "Conservation of Linear Momentum",
+        "label": "Conservation of Linear Momentum",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use one momentum equation for a direct impact; recover unknown velocities or masses.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Choose the system containing both colliding bodies. Across an ideal short collision, if the external impulse along the line is negligible, their combined momentum is conserved. The internal contact forces transfer equal and opposite amounts of momentum.\n\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B.\\]\nThe symbols \\(u\\) and \\(v\\) refer to velocities immediately before and immediately after the particular impact. A body that has travelled under gravity or friction beforehand requires a separate calculation of its incoming velocity.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Choose the system containing both colliding bodies. Across an ideal short collision, if the external impulse along the line is negligible, their combined momentum is conserved. The internal contact forces transfer equal and opposite amounts of momentum.\n\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B.\\]\nThe symbols \\(u\\) and \\(v\\) refer to velocities immediately before and immediately after the particular impact. A body that has travelled under gravity or friction beforehand requires a separate calculation of its incoming velocity.</p><p>Use a before/after table with masses and signed velocities. Write the momentum equation with all terms before substituting known quantities. One equation determines one unknown signed velocity if the other quantities are known; it does not by itself determine two unknown final velocities.</p><p>Check that recovered masses are positive. Check the spatial order of the bodies and their relative velocities after impact. A correct algebraic equation can have a solution that does not describe a completed physical collision.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-03-explorer",
+            "lab": "collision"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-007",
+            "prompt": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(8\\) kg and \\(4\\) kg, and their signed velocities before impact are \\(9\\) m/s and \\(-2\\) m/s respectively. Take rightwards as positive. Immediately after impact A has velocity \\(\\frac{31}{12}\\) m/s.</p><p>Find the signed velocity of B after impact.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "65/6",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "65/6",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Conserve momentum: \\(8(9)+4(-2)=8v_A+4v_B\\).</p>",
+            "solution": "<p>Conserve momentum: \\(8(9)+4(-2)=8v_A+4v_B\\).</p><p>Put \\(v_A=\\frac{31}{12}\\) and isolate \\(v_B\\).</p><p>Therefore \\(\\frac{65}{6}\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If two final velocities are unknown, is momentum conservation enough?",
+            "html": "<p>Usually not. An additional condition, such as coalescence, a velocity ratio or energy loss, is needed.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the projection speed instead of the speed immediately before impact; dropping one term.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a single axis throughout. Do not assume kinetic energy is conserved.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Conserve total signed momentum only for an appropriately isolated system.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch07-module-08",
+        "title": "Momentum and Kinetic Energy",
+        "label": "Momentum and Kinetic Energy",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use momentum and a specified KE change to solve simultaneous equations; reject inadmissible roots.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Kinetic energy is \\(K=\\frac12mv^2\\), a scalar. Unlike momentum, it uses the square of the velocity. A body travelling left can have positive KE. Across an isolated collision total momentum is conserved, while KE may decrease.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Kinetic energy is \\(K=\\frac12mv^2\\), a scalar. Unlike momentum, it uses the square of the velocity. A body travelling left can have positive KE. Across an isolated collision total momentum is conserved, while KE may decrease.</p><p>If the loss \\(L\\) is given, write\n\\[\\frac12m_Av_A^2+\\frac12m_Bv_B^2=\\frac12m_Au_A^2+\\frac12m_Bu_B^2-L.\\]\nExpress one unknown velocity using the momentum equation, substitute into the energy equation and solve the resulting quadratic. Check both solutions using spatial order and any specified directions. A branch can satisfy both equations but describe approaching rather than separating motion.</p><p>A collision with sticking has the maximum KE loss for a passive pair at fixed momentum. Use exact fractions and retain unrounded intermediate values. If asked for percentage loss, divide the total loss by the total initial KE, not by the final KE or one particle’s energy.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-08-explorer",
+            "lab": "collision"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-021",
+            "prompt": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(3\\) kg and \\(2\\) kg, and their signed velocities before impact are \\(5\\) m/s and \\(-3\\) m/s respectively. Take rightwards as positive. The total kinetic energy lost in the impact is \\(\\frac{144}{5}\\) J.</p><p>Find the physically possible signed velocities immediately after impact (A then B).</p>",
+            "fields": [
+              {
+                "key": "particle-a",
+                "type": "number",
+                "label": "Particle A (m/s)",
+                "expected": "1/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1/5",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              },
+              {
+                "key": "particle-b",
+                "type": "number",
+                "label": "Particle B (m/s)",
+                "expected": "21/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "21/5",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>Conserve momentum: \\(3(5)+2(-3)=3v_A+2v_B\\).</p>",
+            "solution": "<p>\\(p=15+(-6)\\).</p><p>Therefore \\(9\\) N s.</p><p>Conserve momentum: \\(3(5)+2(-3)=3v_A+2v_B\\).</p><p>\\(v_A=(9-2v_B)/3\\).</p><p>\\(\\frac12(3)v_A^2+\\frac12(2)v_B^2=\\frac{177}{10}\\).</p><p>Eliminating \\(v_A\\) gives \\(\\frac{5 x^{2}}{3} - 6 x - \\frac{21}{5}=0\\), where \\(x=v_B\\).</p><p>The pairs are \\((\\frac{1}{5},\\frac{21}{5})\\) and \\((\\frac{17}{5},- \\frac{3}{5})\\). Reject the latter since \\(v_A&gt;v_B\\).</p><p>Therefore \\(\\frac{1}{5}\\) m/s, \\(\\frac{21}{5}\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Can two algebraic roots give the same total momentum and KE?",
+            "html": "<p>Yes. A quadratic may give opposite relative-velocity branches. Use separation to choose.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Squaring the change of velocity; treating KE loss as final KE; selecting a root by sign alone.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write both equations, show elimination, and explicitly reject the impossible branch.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Momentum and KE supply different information; physical reasoning selects the solution.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Optional application",
+            "html": "<p>A perfectly elastic direct impact is the optional case \\(L=0\\). Coefficient of restitution is not needed for this method.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Conservation of Linear Momentum",
+        "question": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(8\\) kg and \\(2\\) kg, and their signed velocities before impact are \\(14\\) m/s and \\(-2\\) m/s respectively. Take rightwards as positive. Immediately after impact A has velocity \\(10\\) m/s.</p><ol class=\"parts\" type=\"a\"><li><p>Find the signed velocity of B after impact.</p></li><li><p>Explain whether the particles are separating.</p></li></ol>",
+        "solution": [
+          "<p>(a) Conserve momentum: \\(8(14)+2(-2)=8v_A+2v_B\\).</p><p>Put \\(v_A=10\\) and isolate \\(v_B\\).</p><p>Therefore \\(14\\) m/s.</p>",
+          "<p>(b) Yes. A is to the left and \\(v_A=10&lt;v_B=14\\), so the gap increases.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_009_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      },
+      {
+        "title": "Momentum and Kinetic Energy",
+        "question": "<p>A is to the left of B on a smooth straight horizontal track. Their masses are \\(5\\) kg and \\(5\\) kg, and their signed velocities before impact are \\(12\\) m/s and \\(-1\\) m/s respectively. Take rightwards as positive. The total kinetic energy lost in the impact is \\(\\frac{2535}{16}\\) J.</p><ol class=\"parts\" type=\"a\"><li><p>Find total momentum before impact.</p></li><li><p>Find the physically possible signed velocities immediately after impact (A then B).</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(p=60+(-5)\\).</p><p>Therefore \\(55\\) N s.</p>",
+          "<p>(b) Conserve momentum: \\(5(12)+5(-1)=5v_A+5v_B\\).</p><p>\\(v_A=(55-5v_B)/5\\).</p><p>\\(\\frac12(5)v_A^2+\\frac12(5)v_B^2=\\frac{3265}{16}\\).</p><p>Eliminating \\(v_A\\) gives \\(5 x^{2} - 55 x + \\frac{1575}{16}=0\\), where \\(x=v_B\\).</p><p>The pairs are \\((\\frac{9}{4},\\frac{35}{4})\\) and \\((\\frac{35}{4},\\frac{9}{4})\\). Reject the latter since \\(v_A&gt;v_B\\).</p><p>Therefore \\(\\frac{9}{4}\\) m/s, \\(\\frac{35}{4}\\) m/s.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_035_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-005",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve \\(5x+3(-2)=19\\).</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Add 6 and divide by 5.</p>",
+        "solution": "<p>Add 6 and divide by 5.</p><p>Therefore \\(5\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-006",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve \\(2x+3y=19\\), \\(x=y+2\\). Find y.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Substitute x into the first equation.</p>",
+        "solution": "<p>Substitute x into the first equation.</p><p>Therefore \\(3\\).</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[p=mv,\\qquad \\Delta p=m(v-u)\\]</p><p>\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B\\]</p><p>\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}\\quad\\text{(coalescence)}\\]</p><p>\\[K=\\tfrac12mv^2,\\qquad L=K_i-K_f\\]</p><ol><li><p>Choose a positive direction and draw a before/after diagram.</p></li><li><p>Use signed velocities in momentum, speed squared in KE.</p></li><li><p>Find incoming velocities using the previous phase if needed.</p></li><li><p>Conserve momentum across an impact only for an appropriate system with negligible net external impulse.</p></li><li><p>Use a second condition if two final velocities are unknown. If energy loss is given, write a separate KE equation and solve simultaneously.</p></li><li><p>For A left of B, approach means \\(u_A&gt;u_B\\) and completed impact requires \\(v_A\\leq v_B\\). If they coalesce, \\(v_A=v_B=V\\).</p></li><li><p>For ordinary passive impacts check \\(K_f\\leq K_i\\). At each subsequent collision update the velocities and masses.</p></li></ol>",
+      "checks": "<ul><li><p>Speed is not signed velocity. A reversal changes momentum even if speed is unchanged.</p></li><li><p>Momentum conservation does not imply KE conservation.</p></li><li><p>A fixed wall is external to a ball alone.</p></li><li><p>Do not apply one SUVAT equation across an instantaneous collision.</p></li></ul>",
+      "examTip": "<p>Impulse and coefficient of restitution are not required for Paper 4.</p>"
+    }
+  },
+  "orig_9709_m1_mom_signed": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch07-module-01",
+        "title": "Linear Momentum and Units",
+        "label": "Linear Momentum and Units",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate signed momentum; convert mass and speed; distinguish vectors and scalars.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Choose a positive direction along the line before doing arithmetic. A body of positive mass \\(m\\) and signed velocity \\(v\\) has momentum component\n\\[p=mv.\\]\nThe SI units are kg m/s, equivalently N s. Convert grams to kilograms and km/h to m/s before using the formula. A negative component means that the momentum points in the negative direction; it is not a negative magnitude.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Choose a positive direction along the line before doing arithmetic. A body of positive mass \\(m\\) and signed velocity \\(v\\) has momentum component\n\\[p=mv.\\]\nThe SI units are kg m/s, equivalently N s. Convert grams to kilograms and km/h to m/s before using the formula. A negative component means that the momentum points in the negative direction; it is not a negative magnitude.</p><p>For several bodies, add signed momenta. A stationary body contributes zero momentum but still contributes mass if the bodies later join. Zero total momentum does not imply that each body is stationary. For example, two bodies with equal and opposite momenta can have substantial total kinetic energy.</p><p>Reversing the positive direction changes the sign of every signed velocity and momentum. It does not change any physical result. In a question asking for a speed or a momentum magnitude, give a nonnegative magnitude and, when requested, state its direction separately.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-01-explorer",
+            "lab": "signed"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-001",
+            "prompt": "<p>A moving model has mass \\(373\\) g and travels left at \\(48\\) km/h. Rightwards is positive.</p><p>Find its signed momentum.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N s)",
+                "expected": "-373/75",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-373/75",
+                  "precision": "3sf",
+                  "unit": "N s"
+                }
+              }
+            ],
+            "hint": "<p>Convert the mass to \\(\\frac{373}{1000}\\) kg and the velocity to \\(- \\frac{40}{3}\\) m/s.</p>",
+            "solution": "<p>Divide the speed in km/h by 3.6.</p><p>Therefore \\(\\frac{40}{3}\\) m/s.</p><p>Convert the mass to \\(\\frac{373}{1000}\\) kg and the velocity to \\(- \\frac{40}{3}\\) m/s.</p><p>Use \\(p=mv=\\frac{373}{1000}(- \\frac{40}{3})\\).</p><p>Therefore \\(- \\frac{373}{75}\\) N s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Can total momentum be zero while both particles are moving?",
+            "html": "<p>Yes. Their individual momentum components may be equal and opposite.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding speed magnitudes; forgetting g-to-kg conversion.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write a positive direction and units before setting up the equation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Momentum is a vector; add signed components.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch07-module-02",
+        "title": "Change in Momentum",
+        "label": "Change in Momentum",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate momentum change before and after an event, including reversals.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Compare two instants in a single coordinate convention. For a body of constant mass,\n\\[\\Delta p=p_f-p_i=m(v-u).\\]\nWhen a particle reverses, the two velocities have opposite signs. If a ball approaches a wall with speed \\(u\\) and leaves at speed \\(w\\), taking towards the wall as positive gives \\(\\Delta p=m(-w-u)\\). The magnitude of the change is \\(m(u+w)\\), directed away from the wall.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Compare two instants in a single coordinate convention. For a body of constant mass,\n\\[\\Delta p=p_f-p_i=m(v-u).\\]\nWhen a particle reverses, the two velocities have opposite signs. If a ball approaches a wall with speed \\(u\\) and leaves at speed \\(w\\), taking towards the wall as positive gives \\(\\Delta p=m(-w-u)\\). The magnitude of the change is \\(m(u+w)\\), directed away from the wall.</p><p>For vertical rebounds choose one axis for the entire calculation. A dropped ball has incoming speed \\(\\sqrt{2gh}\\) in the ideal free-fall model. The speed immediately after rebound can be determined from its next maximum height. Do not confuse the change in momentum with the momentum after impact.</p><p>The ball alone does not conserve momentum during a collision with a fixed floor or wall. The support exerts an external force during contact. Paper 4 does not require a separate impulse formula or coefficient of restitution. Use the information supplied in the question.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-02-explorer",
+            "lab": "rebound"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-004",
+            "prompt": "<p>A ball of mass \\(\\frac{1}{2}\\) kg travels towards a fixed wall at \\(10\\) m/s and rebounds at \\(5\\) m/s. Take towards the wall as positive.</p><p>Find its signed change in momentum.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N s)",
+                "expected": "-15/2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-15/2",
+                  "precision": "3sf",
+                  "unit": "N s"
+                }
+              }
+            ],
+            "hint": "<p>\\(\\Delta p=m(v-u)=\\frac{1}{2}(-5-10)\\).</p>",
+            "solution": "<p>\\(\\Delta p=m(v-u)=\\frac{1}{2}(-5-10)\\).</p><p>Therefore \\(- \\frac{15}{2}\\) N s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A ball reverses at the same speed. Has its momentum changed?",
+            "html": "<p>Yes, the vector has reversed; its KE is unchanged.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Subtracting speed magnitudes when the velocity changes sign.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Draw arrows before and after, and use final minus initial for the change.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A rebound changes direction; momentum change and KE change are different.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Linear Momentum and Units",
+        "question": "<p>A moving model has mass \\(236\\) g and travels left at \\(37\\) km/h. Rightwards is positive.</p><ol class=\"parts\" type=\"a\"><li><p>Find its speed in m/s.</p></li><li><p>Find its signed momentum.</p></li></ol>",
+        "solution": [
+          "<p>(a) Divide the speed in km/h by 3.6.</p><p>Therefore \\(\\frac{185}{18}\\) m/s.</p>",
+          "<p>(b) Convert the mass to \\(\\frac{59}{250}\\) kg and the velocity to \\(- \\frac{185}{18}\\) m/s.</p><p>Use \\(p=mv=\\frac{59}{250}(- \\frac{185}{18})\\).</p><p>Therefore \\(- \\frac{2183}{900}\\) N s.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_001_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"170\"></p>"
+        ]
+      },
+      {
+        "title": "Change in Momentum",
+        "question": "<p>A ball of mass \\(\\frac{9}{10}\\) kg travels towards a fixed wall at \\(11\\) m/s and rebounds at \\(5\\) m/s. Take towards the wall as positive.</p><ol class=\"parts\" type=\"a\"><li><p>Find its signed change in momentum.</p></li><li><p>Find the loss of kinetic energy.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(\\Delta p=m(v-u)=\\frac{9}{10}(-5-11)\\).</p><p>Therefore \\(- \\frac{72}{5}\\) N s.</p>",
+          "<p>(b) Subtract final KE from initial KE: \\(\\frac12(\\frac{9}{10})(11^2-5^2)\\).</p><p>Therefore \\(\\frac{216}{5}\\) J.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_005_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"215\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert 360 g to kg.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (kg)",
+            "expected": "9/25",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "9/25",
+              "precision": "3sf",
+              "unit": "kg"
+            }
+          }
+        ],
+        "hint": "<p>Divide by 1000.</p>",
+        "solution": "<p>Divide by 1000.</p><p>Therefore \\(\\frac{9}{25}\\) kg.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert 54 km/h to m/s.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "15",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "15",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Divide by 3.6.</p>",
+        "solution": "<p>Divide by 3.6.</p><p>Therefore \\(15\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>Rightwards is positive. A particle moves left at speed 7 m/s. State its velocity.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "-7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "-7",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Use a negative sign for leftwards.</p>",
+        "solution": "<p>Use a negative sign for leftwards.</p><p>Therefore \\(-7\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-004",
+        "title": "Prerequisite check",
+        "prompt": "<p>Find the change in velocity from -8 m/s to +3 m/s.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "11",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "11",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Final minus initial.</p>",
+        "solution": "<p>Final minus initial.</p><p>Therefore \\(11\\) m/s.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[p=mv,\\qquad \\Delta p=m(v-u)\\]</p><p>\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B\\]</p><p>\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}\\quad\\text{(coalescence)}\\]</p><p>\\[K=\\tfrac12mv^2,\\qquad L=K_i-K_f\\]</p><ol><li><p>Choose a positive direction and draw a before/after diagram.</p></li><li><p>Use signed velocities in momentum, speed squared in KE.</p></li><li><p>Find incoming velocities using the previous phase if needed.</p></li><li><p>Conserve momentum across an impact only for an appropriate system with negligible net external impulse.</p></li><li><p>Use a second condition if two final velocities are unknown. If energy loss is given, write a separate KE equation and solve simultaneously.</p></li><li><p>For A left of B, approach means \\(u_A&gt;u_B\\) and completed impact requires \\(v_A\\leq v_B\\). If they coalesce, \\(v_A=v_B=V\\).</p></li><li><p>For ordinary passive impacts check \\(K_f\\leq K_i\\). At each subsequent collision update the velocities and masses.</p></li></ol>",
+      "checks": "<ul><li><p>Speed is not signed velocity. A reversal changes momentum even if speed is unchanged.</p></li><li><p>Momentum conservation does not imply KE conservation.</p></li><li><p>A fixed wall is external to a ball alone.</p></li><li><p>Do not apply one SUVAT equation across an instantaneous collision.</p></li></ul>",
+      "examTip": "<p>Impulse and coefficient of restitution are not required for Paper 4.</p>"
+    }
+  },
+  "orig_9709_m1_mom_successive": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch07-module-07",
+        "title": "Successive Collisions",
+        "label": "Successive Collisions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Track each event separately and determine whether later collisions occur.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For three bodies on a line, first establish which adjacent pair meets earliest. When one pair collides, update those two velocities only. The other body continues unchanged if no force acts on it. Use the updated values in the next momentum equation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>For three bodies on a line, first establish which adjacent pair meets earliest. When one pair collides, update those two velocities only. The other body continues unchanged if no force acts on it. Use the updated values in the next momentum equation.</p><p>After each event write a state table containing position or order, mass, signed velocity and any attachment. If B joins C, replace them with a body of mass \\(m_B+m_C\\). For a later encounter of A with B+C, compare their signed velocities in their actual spatial order. A behind the group can catch it only if A has greater signed velocity, assuming smooth straight-line motion.</p><p>Position–time graphs show this clearly: intersections are contact events and gradients are signed velocities. At each collision the relevant graph slopes change. Position remains continuous. A wall rebound is an external interaction for the particles alone, so do not conserve their total momentum across the wall event.</p><p>A collision is not uniquely predicted by momentum alone. If the result of the next impact has not been specified, stop the model at contact and ask for another independent condition.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-07-explorer",
+            "lab": "sequence"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-018",
+            "prompt": "<p>Three particles A, B, C have masses \\(9\\), \\(7\\), \\(3\\) kg in that order on a smooth line. A travels right at \\(14\\) m/s; B and C are at rest. Every collision results in coalescence.</p><p>Find the speed after A and B coalesce.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "63/8",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "63/8",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>\\((16)v_1=126\\).</p>",
+            "solution": "<p>\\((16)v_1=126\\).</p><p>Therefore \\(\\frac{63}{8}\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If B hits C and sticks, must A never hit the new group?",
+            "html": "<p>No. Compare A’s velocity with the joined group’s velocity and its position.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the original velocities at every impact, or failing to check the next contact.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Keep an event table. For “no further collision”, compare every adjacent pair.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Update the system after each event, then test the next gap.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch07-module-09",
+        "title": "Collisions and Kinematics",
+        "label": "Collisions and Kinematics",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Separate motion before impact, during impact and after impact; use correct phase data.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A complete mechanics problem may consist of several phases. Before contact, use Newton’s laws, SUVAT, calculus or energy to find the incoming speed. Across contact, use momentum conservation for the interacting bodies if external impulse is negligible. After contact, use the correct new mass, velocity, forces and acceleration.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A complete mechanics problem may consist of several phases. Before contact, use Newton’s laws, SUVAT, calculus or energy to find the incoming speed. Across contact, use momentum conservation for the interacting bodies if external impulse is negligible. After contact, use the correct new mass, velocity, forces and acceleration.</p><p>If a body moves across a rough horizontal surface before striking another, first compute its stopping distance. Only if it reaches the contact point is an impact possible. For vertical motion, equate the two positions using one common time reference. Verify that the resulting time occurs before either reaches the ground or leaves the stated interval.</p><p>The outgoing velocity becomes the initial condition for the next stage, not the original projection velocity. If the bodies stick, the combined mass is used. If a body bounces from a wall or floor, use the given outgoing speed or height and a new direction.</p><p>On a timeline, label every event, write the relevant law, and carry the exact value into the next calculation. Use the first physically valid event time when multiple solutions exist.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch07-module-09-explorer",
+            "lab": "sequence"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch07-short-024",
+            "prompt": "<p>A cart of mass \\(7\\) kg starts from rest and accelerates uniformly at \\(2\\) m/s² for \\(3\\) s until it hits stationary B of mass \\(5\\) kg. The carts lock together and then decelerate uniformly at \\(2\\) m/s².</p><p>Find A’s speed before impact.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s)",
+                "expected": "6",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "6",
+                  "precision": "3sf",
+                  "unit": "m/s"
+                }
+              }
+            ],
+            "hint": "<p>\\(v=0+2(3)\\).</p>",
+            "solution": "<p>\\(v=0+2(3)\\).</p><p>Therefore \\(6\\) m/s.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · After a coalescing impact, can the previous acceleration simply be reused?",
+            "html": "<p>Not in general. The mass and acting forces may have changed.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Combining a whole collision and later motion in one SUVAT equation.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make a phase table with initial velocity, final velocity, mass and governing law.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Model each stage independently and transfer its boundary conditions.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Successive Collisions",
+        "question": "<p>Three particles A, B, C have masses \\(6\\), \\(2\\), \\(3\\) kg in that order on a smooth line. A travels right at \\(14\\) m/s; B and C are at rest. Every collision results in coalescence.</p><ol class=\"parts\" type=\"a\"><li><p>Find the speed after A and B coalesce.</p></li><li><p>Find the final speed after the next collision.</p></li><li><p>Find the total KE lost.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\((8)v_1=84\\).</p><p>Therefore \\(\\frac{21}{2}\\) m/s.</p>",
+          "<p>(b) \\((11)v_2=8(\\frac{21}{2})\\).</p><p>Therefore \\(\\frac{84}{11}\\) m/s.</p>",
+          "<p>(c) \\(K_i-K_f=588-\\frac{3528}{11}\\).</p><p>Therefore \\(\\frac{2940}{11}\\) J.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_029_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"351\"></p>"
+        ]
+      },
+      {
+        "title": "Collisions and Kinematics",
+        "question": "<p>A cart of mass \\(4\\) kg starts from rest and accelerates uniformly at \\(3\\) m/s² for \\(3\\) s until it hits stationary B of mass \\(2\\) kg. The carts lock together and then decelerate uniformly at \\(3\\) m/s².</p><ol class=\"parts\" type=\"a\"><li><p>Find A’s speed before impact.</p></li><li><p>Find the common speed immediately after impact.</p></li><li><p>Find the total distance travelled by A.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(v=0+3(3)\\).</p><p>Therefore \\(9\\) m/s.</p>",
+          "<p>(b) \\((6)V=36\\).</p><p>Therefore \\(6\\) m/s.</p>",
+          "<p>(c) First distance \\(s_1=\\tfrac12at^2=\\frac{27}{2}\\).</p><p>After impact \\(0=(6)^2-2(3)s_2\\).</p><p>Add the two distances.</p><p>Therefore \\(\\frac{39}{2}\\) m.</p><p><img src=\"/assets/study/9709/stage12b-momentum/ch7_041_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"249\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-010",
+        "title": "Prerequisite check",
+        "prompt": "<p>Two particles are 12 m apart and close at 3 m/s. Find time to contact.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (s)",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "precision": "3sf",
+              "unit": "s"
+            }
+          }
+        ],
+        "hint": "<p>Divide separation by closing speed.</p>",
+        "solution": "<p>Divide separation by closing speed.</p><p>Therefore \\(4\\) s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-011",
+        "title": "Prerequisite check",
+        "prompt": "<p>A body accelerates from rest at 3 m/s² for 4 s. Find its final speed.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "12",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Use \\(v=u+at\\).</p>",
+        "solution": "<p>Use \\(v=u+at\\).</p><p>Therefore \\(12\\) m/s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch07-diagnostic-012",
+        "title": "Prerequisite check",
+        "prompt": "<p>A body slows uniformly from 10 m/s to rest with retardation 2 m/s². Find stopping distance.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "25",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "25",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Use \\(v^2=u^2+2as\\).</p>",
+        "solution": "<p>Use \\(v^2=u^2+2as\\).</p><p>Therefore \\(25\\) m.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[p=mv,\\qquad \\Delta p=m(v-u)\\]</p><p>\\[m_Au_A+m_Bu_B=m_Av_A+m_Bv_B\\]</p><p>\\[V=\\frac{m_Au_A+m_Bu_B}{m_A+m_B}\\quad\\text{(coalescence)}\\]</p><p>\\[K=\\tfrac12mv^2,\\qquad L=K_i-K_f\\]</p><ol><li><p>Choose a positive direction and draw a before/after diagram.</p></li><li><p>Use signed velocities in momentum, speed squared in KE.</p></li><li><p>Find incoming velocities using the previous phase if needed.</p></li><li><p>Conserve momentum across an impact only for an appropriate system with negligible net external impulse.</p></li><li><p>Use a second condition if two final velocities are unknown. If energy loss is given, write a separate KE equation and solve simultaneously.</p></li><li><p>For A left of B, approach means \\(u_A&gt;u_B\\) and completed impact requires \\(v_A\\leq v_B\\). If they coalesce, \\(v_A=v_B=V\\).</p></li><li><p>For ordinary passive impacts check \\(K_f\\leq K_i\\). At each subsequent collision update the velocities and masses.</p></li></ol>",
+      "checks": "<ul><li><p>Speed is not signed velocity. A reversal changes momentum even if speed is unchanged.</p></li><li><p>Momentum conservation does not imply KE conservation.</p></li><li><p>A fixed wall is external to a ball alone.</p></li><li><p>Do not apply one SUVAT equation across an instantaneous collision.</p></li></ul>",
+      "examTip": "<p>Impulse and coefficient of restitution are not required for Paper 4.</p>"
+    }
+  }
+}
