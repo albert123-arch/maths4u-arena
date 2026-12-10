@@ -325,3 +325,7 @@ The [Chapter 7 edition](arena-stage12d-further-algebra.md) maps seven source sec
 ## Stage 12D · Pure 3 Further calculus · 11 December 2026
 
 The [Chapter 8 edition](arena-stage12d-further-calculus.md) adds 35 tasks and six study sections across two synchronized 1.2.0 editions. It kept 180 tasks and their historical versions. Eight Chromium cases passed across the main and focused reruns. Classroom Mode presents the supplement on a separate explorer slide.
+
+## Stage 12D · Pure 3 Vectors · 11 December 2026
+
+The [Chapter 9 edition](arena-stage12d-vectors.md) adds 35 tasks and seven study sections using the five existing lesson IDs. It kept 55 prior tasks. The standalone build passed seven Chromium cases at both viewport widths, including A4 output and student solution access.

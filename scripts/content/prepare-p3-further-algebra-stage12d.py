@@ -10,6 +10,7 @@ import sys
 helpers = runpy.run_path(str(Path(__file__).with_name('prepare-p3-later-stage12d.py')))
 source_chapter, project, build_study, verify_unique, emit = (
     helpers[name] for name in ('source_chapter', 'project', 'build_study', 'verify_unique', 'emit'))
+combine_study_sections = helpers['combine_study_sections']
 base_dir = helpers['base_dir']
 slug = 'algebra-extensions'
 
@@ -96,14 +97,9 @@ def main(path):
                 batch[uid] = project(row, title, keys[lesson_id], short.get(uid))
             block = build_study(archive, prefix, slug, source_lesson, old[lesson_id]['revision'], batch[check],
                                 'furtherAlgebraLab' if source_lesson['studio'] else None, mode)
-            block['sections'][0]['blocks'][1]['index'] = len(blocks[lesson_id])
             blocks[lesson_id].append(block)
             questions.extend(batch.values())
-    additions = {
-        lesson_id: dict(sections=[block['sections'][0] for block in values], examples=[block['examples'][0] for block in values],
-                        extraPractice=[], revision=values[-1]['revision'])
-        for lesson_id, values in blocks.items()
-    }
+    additions = {lesson_id: combine_study_sections(values) for lesson_id, values in blocks.items()}
     verify_unique(base['questions'], questions)
     emit(base_dir / f'{slug}-stage12d.json', dict(version='1.1.0', preserveAllQuestions=True, retiredQuestions=[],
                                                  practicePool=True, questions=questions))

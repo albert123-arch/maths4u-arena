@@ -51,6 +51,7 @@ export type StudyBlock =
   | { kind: "numericalMethodsLab"; id: string; lab: import("./p3-numerical-methods-model").NumericalMethodsLab }
   | { kind: "furtherAlgebraLab"; id: string; lab: import("./p3-further-algebra-model").FurtherAlgebraLab }
   | { kind: "furtherCalculusLab"; id: string; lab: import("./p3-further-calculus-model").FurtherCalculusLab }
+  | { kind: "vectorsLab"; id: string; lab: import("./p3-vectors-model").VectorsLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

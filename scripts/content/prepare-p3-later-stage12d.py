@@ -94,3 +94,15 @@ def verify_unique(existing, new):
         key = normal(question)
         assert key not in seen, (question['id'], seen.get(key))
         seen[key] = question['id']
+
+
+def combine_study_sections(values):
+    sections = []
+    for index, block in enumerate(values):
+        section, = block['sections']
+        for item in section['blocks']:
+            if item['kind'] == 'example':
+                item['index'] = index
+        sections.append(section)
+    return dict(sections=sections, examples=[block['examples'][0] for block in values],
+                extraPractice=[], revision=values[-1]['revision'])

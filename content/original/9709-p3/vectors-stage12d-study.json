@@ -1,0 +1,485 @@
+{
+  "orig_9709_p3_vec_components": {
+    "sections": [
+      {
+        "id": "p3-vectors-displacement",
+        "title": "From a point to a displacement",
+        "label": "From a point to a displacement",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Move between component, column and unit-vector notation and construct a displacement of a specified length.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A position vector starts at the chosen origin. A displacement describes a change of position, so the same displacement arrow can start anywhere. If \\(\\mathbf a\\) and \\(\\mathbf b\\) locate \\(A\\) and \\(B\\), adding the displacement from \\(A\\) to \\(B\\) to \\(\\mathbf a\\) must give \\(\\mathbf b\\). This explains the subtraction order. A positive scale multiplies the length by that factor, while a negative scale also reverses direction.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/lesson-9-1.svg",
+              "alt": "Projection onto the $xy$ plane. The third component of the displacement, $+6$, is perpendicular to this view.",
+              "caption": "<p>Projection onto the \\(xy\\) plane. The third component of the displacement, \\(+6\\), is perpendicular to this view.</p>",
+              "width": 262,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-displacement",
+            "title": "Recover the starting point of a displacement",
+            "prompt": "<p>Given \\(\\overrightarrow{AB}=(1,-3,4)\\) and \\(B=(2,1,0)\\), find \\(A\\).</p>",
+            "fields": [
+              {
+                "key": "point",
+                "label": "Coordinates of A",
+                "type": "pairs",
+                "dimension": 3,
+                "expected": "(1,4,-4)"
+              }
+            ],
+            "hint": "<p>Work backwards.</p>",
+            "solution": "<p>\\(\\mathbf{a}=\\mathbf{b}-\\overrightarrow{AB}\\).</p><p>Subtract to get \\((2-1,1+3,0-4)\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dividing by a squared length usually gives the wrong magnitude. Zero has no unit direction.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-vectors-midpoints",
+        "title": "Midpoints and geometric arguments",
+        "label": "Midpoints and geometric arguments",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use alternative routes to find missing vertices, express midpoints and prove collinearity.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A route through an intermediate point gives the same total displacement as a direct move. This idea also works with letters in place of numerical coordinates. To prove collinearity, form two displacement vectors with the same starting point and show one is a scalar multiple of the other. The multiplier tells you where the endpoint lies. A value between zero and one puts it inside the original segment.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/lesson-9-2.svg",
+              "alt": "Viewed down the $z$ axis, the diagonals share a midpoint at $(1.5,3)$. Check the third coordinate separately.",
+              "caption": "<p>Viewed down the \\(z\\) axis, the diagonals share a midpoint at \\((1.5,3)\\). Check the third coordinate separately.</p>",
+              "width": 236,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-midpoints",
+            "title": "Divide a segment in a given ratio",
+            "prompt": "<p>On \\(AB\\) from \\((3,0,6)\\) to \\((0,9,3)\\), find \\(P\\) if \\(AP:PB=1:2\\) internally.</p>",
+            "fields": [
+              {
+                "key": "point",
+                "label": "Coordinates of P",
+                "type": "pairs",
+                "dimension": 3,
+                "expected": "(2,3,5)"
+              }
+            ],
+            "hint": "<p>Travel a third of the way.</p>",
+            "solution": "<p>\\(\\overrightarrow{AB}=(-3,9,-3)\\).</p><p>Add \\((-1,3,-1)\\) to \\(A\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The midpoint of two positions is their average. Half their difference is a displacement from one endpoint.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "From a point to a displacement",
+        "question": "<p>Move from \\(A(-2,3,1)\\) to \\(B(1,1,7)\\). Express the displacement in two forms and find its magnitude.</p>",
+        "solution": [
+          "<p>Subtract the starting point from the endpoint to obtain \\((1+2,1-3,7-1)=(3,-2,6)\\).</p>",
+          "<p>The column \\(\\begin{pmatrix}3\\\\-2\\\\6\\end{pmatrix}\\) and the expression \\(3\\mathbf i-2\\mathbf j+6\\mathbf k\\) record the same move.</p>",
+          "<p>The three component directions are perpendicular, so the magnitude is \\(\\sqrt{9+4+36}=7\\).</p>"
+        ]
+      },
+      {
+        "title": "Midpoints and geometric arguments",
+        "question": "<p>In parallelogram \\(ABCD\\) the vertices in order start with \\(A(1,1,0),B(4,2,2),C(2,5,3)\\). Find \\(D\\).</p>",
+        "solution": [
+          "<p>The side from \\(B\\) to \\(C\\) has displacement \\((-2,3,1)\\). The corresponding move from \\(A\\) gives \\(D\\).</p>",
+          "<p>Adding gives \\(D=(-1,4,1)\\).</p>",
+          "<p>Check the diagonals. Both \\(A+C\\) and \\(B+D\\), interpreted as sums of positions, equal \\((3,6,3)\\). Their midpoints coincide.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the method</h2><div class=\"table-scroll\"><table><thead><tr><th>Use</th><th>What to write</th></tr></thead><tbody><tr><th>Displacement</th><td>\\(\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}\\)</td></tr><tr><th>Magnitude</th><td>\\(|\\mathbf d|=\\sqrt{d_x^2+d_y^2+d_z^2}\\) in 3D.</td></tr><tr><th>Unit direction</th><td>\\(\\frac{\\mathbf d}{|\\mathbf d|}\\) for \\(\\mathbf d\\ne\\mathbf 0\\).</td></tr><tr><th>Midpoint</th><td>\\(\\overrightarrow{OM}=\\frac12(\\overrightarrow{OA}+\\overrightarrow{OB})\\).</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Check which endpoint the arrow starts from.</li><li>Preserve a zero component when switching forms.</li><li>A unit vector has a squared length of one.</li></ul>",
+      "examTip": "<p>Show the exact magnitude before normalising. A negative component records direction.</p><p>End a proof with the geometric meaning of the multiplier you found.</p>"
+    }
+  },
+  "orig_9709_p3_vec_line_equations": {
+    "sections": [
+      {
+        "id": "p3-vectors-line_equations",
+        "title": "One line, many equations",
+        "label": "One line, many equations",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Construct a vector equation and test whether a point lies on a line, a ray or a segment.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A line needs an anchor point and a non-zero direction. Starting at the anchor, take any real multiple of the direction to reach a point of the line. With two known points \\(A\\) and \\(B\\), the choice \\(\\mathbf d=\\mathbf b-\\mathbf a\\) places them at parameter values zero and one. Restricting the parameter to that interval then gives the segment. Different choices of anchor or scale can describe exactly the same line.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/lesson-9-3.svg",
+              "alt": "The segment runs from $t=0$ to $t=1$. The infinite line also includes $P$ at $t=3/2$.",
+              "caption": "<p>The segment runs from \\(t=0\\) to \\(t=1\\). The infinite line also includes \\(P\\) at \\(t=3/2\\).</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-line_equations",
+            "title": "Find the intercept of a vector line with z = 0",
+            "prompt": "<p>Where does \\(\\mathbf{r}=(4,2,1)+t(-1,3,-2)\\) meet the \\(xy\\)-plane?</p>",
+            "fields": [
+              {
+                "key": "point",
+                "label": "Intersection coordinates",
+                "type": "pairs",
+                "dimension": 3,
+                "expected": "(7/2,7/2,0)"
+              }
+            ],
+            "hint": "<p>Set the height to zero.</p>",
+            "solution": "<p>\\(1-2t=0\\) gives \\(t=1/2\\).</p><p>Then \\(x=4-1/2\\) and \\(y=2+3/2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Choosing a different parameter for each coordinate creates points outside the line.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "One line, many equations",
+        "question": "<p>Find a line through \\(A(1,3,-2)\\) and \\(B(5,1,4)\\). Does it contain \\(P(7,0,7)\\)?</p>",
+        "solution": [
+          "<p>The direction from \\(A\\) to \\(B\\) is \\((4,-2,6)\\). Write \\(\\mathbf r=(1,3,-2)+t(4,-2,6)\\).</p>",
+          "<p>The first component gives \\(1+4t=7\\), so \\(t=3/2\\).</p>",
+          "<p>Check the others. \\(3-2t=0\\) and \\(-2+6t=7\\). Thus \\(P\\) lies on the line beyond \\(B\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the method</h2><div class=\"table-scroll\"><table><thead><tr><th>Use</th><th>What to write</th></tr></thead><tbody><tr><th>Equation</th><td>\\(\\mathbf r=\\mathbf a+t\\mathbf d\\) with \\(t\\in\\mathbb R\\) and \\(\\mathbf d\\ne\\mathbf0\\).</td></tr><tr><th>Two points</th><td>Set \\(\\mathbf a=\\overrightarrow{OA}\\) and \\(\\mathbf d=\\overrightarrow{AB}\\).</td></tr><tr><th>Membership</th><td>Use the same parameter in every coordinate, including fixed coordinates.</td></tr><tr><th>Segment AB</th><td>For \\(\\mathbf r=\\overrightarrow{OA}+t\\overrightarrow{AB}\\), use \\(0\\le t\\le1\\).</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Use a point on the line as the anchor.</li><li>Subtract endpoint positions to get a direction.</li><li>Changing the direction scale changes endpoint parameters.</li></ul>",
+      "examTip": "<p>When using two points, check that substituting the second endpoint gives its full position vector.</p><p>A zero direction component means the corresponding coordinate is constant. Check it without division.</p>"
+    }
+  },
+  "orig_9709_p3_vec_scalar_product": {
+    "sections": [
+      {
+        "id": "p3-vectors-angles",
+        "title": "Which angle does the question mean?",
+        "label": "Which angle does the question mean?",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use scalar products to distinguish an angle at a point from the smaller angle between lines.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For two non-zero vectors, the sign of the scalar product predicts whether their angle is acute, right or obtuse, with parallel directions as limiting cases. For angle \\(ABC\\) use arrows \\(BA\\) and \\(BC\\) starting at the vertex. A line can be represented by either direction. If a question requests the smaller line angle, take the magnitude of the scalar product before dividing. For a specified obtuse angle choose the negative cosine.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/9B.svg",
+              "alt": "The two arrows enclose $120^\\circ$. The smaller angle between their supporting lines is $60^\\circ$.",
+              "caption": "<p>The two arrows enclose \\(120^\\circ\\). The smaller angle between their supporting lines is \\(60^\\circ\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-angles",
+            "title": "Find a component for perpendicularity",
+            "prompt": "<p>Find \\(k\\) if \\((3,-2,k)\\) is perpendicular to \\((1,4,5)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Value of k",
+                "type": "number",
+                "expected": "1"
+              }
+            ],
+            "hint": "<p>Equate a scalar product to zero.</p>",
+            "solution": "<p>Perpendicular non-zero vectors have zero scalar product. Thus \\(3-8+5k=0\\).</p><p>Solve \\(5k=5\\) to obtain \\(k=1\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>An automatic modulus can erase the angle explicitly requested.</p>"
+          },
+          {
+            "kind": "vectorsLab",
+            "id": "p3-vectors-lab-angles",
+            "lab": "angles"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Which angle does the question mean?",
+        "question": "<p>Find angle \\(ABC\\) for \\(A(1,3,2)\\), \\(B(1,1,2)\\) and \\(C(2,0,3)\\).</p>",
+        "solution": [
+          "<p>From \\(B\\), the two displacements are \\((0,2,0)\\) and \\((1,-1,1)\\).</p>",
+          "<p>Their scalar product is \\(-2\\) and their lengths are \\(2\\) and \\(\\sqrt3\\). Hence \\(\\cos B=-1/\\sqrt3\\).</p>",
+          "<p>The angle is \\(125.3^\\circ\\) to one decimal place. The negative scalar product confirms the obtuse result.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the method</h2><div class=\"table-scroll\"><table><thead><tr><th>Use</th><th>What to write</th></tr></thead><tbody><tr><th>Dot product</th><td>\\(\\mathbf a\\cdot\\mathbf b=a_xb_x+a_yb_y+a_zb_z\\).</td></tr><tr><th>Vector angle</th><td>\\(\\cos\\theta=\\frac{\\mathbf a\\cdot\\mathbf b}{|\\mathbf a||\\mathbf b|}\\).</td></tr><tr><th>Line angle</th><td>Use \\(|\\mathbf a\\cdot\\mathbf b|\\) in the numerator, with \\(\\mathbf a,\\mathbf b\\) directions.</td></tr><tr><th>Right angle</th><td>For non-zero vectors use \\(\\mathbf a\\cdot\\mathbf b=0\\).</td></tr></tbody></table></div>",
+      "checks": "<ul><li>For a vector angle, preserve the sign of the scalar product.</li><li>For a line angle, use directions and choose the smaller angle.</li><li>Round degrees to one decimal place unless another precision is given.</li></ul>",
+      "examTip": "<p>Write which two vectors you are using. A negative dot product is allowed for a vector angle.</p><p>Check every value obtained after squaring in the original cosine equation.</p>"
+    }
+  },
+  "orig_9709_p3_vec_line_relationships": {
+    "sections": [
+      {
+        "id": "p3-vectors-relationships",
+        "title": "Classify two lines in space",
+        "label": "Classify two lines in space",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Test parallelism, find an intersection or prove that two lines are skew.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Start by comparing directions. If they are proportional, test one anchor for membership of the other line. A shared point means coincidence. Otherwise they are distinct parallel lines. For directions that are not proportional, an intersection requires one pair of parameters to satisfy three component equations. If this is impossible, the lines are skew. Choose independent parameters because the starting points and step sizes are unrelated. Their values may turn out to be equal.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/9A.svg",
+              "alt": "The first line stays at $z=0$ and the second at $z=1$. A crossing in the drawing cannot be a shared spatial point.",
+              "caption": "<p>The first line stays at \\(z=0\\) and the second at \\(z=1\\). A crossing in the drawing cannot be a shared spatial point.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-relationships",
+            "title": "Find a common point in space",
+            "prompt": "<p>Find the intersection of \\((s,2s,1)\\) and \\((2-t,2,t)\\) as \\(s,t\\) vary independently.</p>",
+            "fields": [
+              {
+                "key": "point",
+                "label": "Intersection coordinates",
+                "type": "pairs",
+                "dimension": 3,
+                "expected": "(1,2,1)"
+              }
+            ],
+            "hint": "<p>Use fixed coordinates first.</p>",
+            "solution": "<p>\\(2s=2\\) and \\(1=t\\) give \\(s=t=1\\).</p><p>The first components then agree at \\(1\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Different direction vectors can still be multiples. A mismatch at one arbitrary parameter pair proves nothing.</p>"
+          },
+          {
+            "kind": "vectorsLab",
+            "id": "p3-vectors-lab-relationships",
+            "lab": "relationships"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Classify two lines in space",
+        "question": "<p>Find the intersection of \\((1+s,2+2s,5-s)\\) and \\((t,2t,2+t)\\).</p>",
+        "solution": [
+          "<p>Equating the first two components gives \\(1+s=t\\) and \\(2+2s=2t\\). These carry the same information.</p>",
+          "<p>The third component gives \\(5-s=2+t\\). Substituting \\(t=1+s\\) yields \\(2s=2\\).</p>",
+          "<p>Thus \\(s=1\\) and \\(t=2\\). Both lines give \\((2,4,4)\\), which verifies all coordinates.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the method</h2><div class=\"table-scroll\"><table><thead><tr><th>Use</th><th>What to write</th></tr></thead><tbody><tr><th>Parallel directions</th><td>Check the difference of the anchors. A multiple of the direction establishes coincidence.</td></tr><tr><th>Non-parallel</th><td>Equate the coordinates using separate parameters.</td></tr><tr><th>Candidate found</th><td>Check the remaining coordinate, then evaluate the full vector at the intersection.</td></tr><tr><th>Inconsistency</th><td>With non-parallel directions and no common point, the lines are skew.</td></tr></tbody></table></div><p>For lines with non-parallel directions, solve \\(\\mathbf a+t\\mathbf u=\\mathbf b+s\\mathbf v\\) in all three components using independent parameters. Use the common point only after the third equation agrees.</p>",
+      "checks": "<ul><li>Treat a zero component by direct comparison.</li><li>Use an independent equation pair.</li><li>Give the intersection coordinates, if requested.</li></ul>",
+      "examTip": "<p>Show the unused coordinate check. Two matching coordinates can hide a skew pair.</p><p>For a skew proof, show both non-parallelism and incompatibility of the equations.</p>"
+    }
+  },
+  "orig_9709_p3_vec_perpendicular_foot": {
+    "sections": [
+      {
+        "id": "p3-vectors-projection",
+        "title": "The nearest point on a line",
+        "label": "The nearest point on a line",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Locate a perpendicular foot, justify minimal distance and handle a restricted segment.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Call the nearest point on an infinite line \\(H\\). The displacement from \\(P\\) to \\(H\\) must be perpendicular to the line direction. This construction really gives a minimum because every other point \\(X\\) on the line satisfies \\(PX^2=PH^2+HX^2\\). For a segment, check whether the foot is allowed. If it lies outside the segment, choose the endpoint nearest to the foot.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/9C.svg",
+              "alt": "For $P=(2,2)$ the trial point $H=(3,0)$ gives $PH^2=5$. The minimum occurs at $t=2$.",
+              "caption": "<p>For \\(P=(2,2)\\) the trial point \\(H=(3,0)\\) gives \\(PH^2=5\\). The minimum occurs at \\(t=2\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-projection",
+            "title": "Find the exact point-to-line distance",
+            "prompt": "<p>Find the distance from \\((1,3,2)\\) to the line \\((t,t,2)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact distance",
+                "type": "number",
+                "expected": "sqrt(2)"
+              }
+            ],
+            "hint": "<p>Use a point on the line.</p>",
+            "solution": "<p>\\((t-1)+(t-3)=0\\) gives \\(t=2\\).</p><p>The displacement \\((1,-1,0)\\) has length \\(\\sqrt 2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The position vector of the foot need not be perpendicular to the line. Use the displacement from the given point.</p>"
+          },
+          {
+            "kind": "vectorsLab",
+            "id": "p3-vectors-lab-projection",
+            "lab": "projection"
+          }
+        ]
+      },
+      {
+        "id": "p3-vectors-solids",
+        "title": "Reconstruct a solid from its edges",
+        "label": "Reconstruct a solid from its edges",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Build coordinates for a cuboid or pyramid, then calculate a direction, an angle or a perpendicular distance.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Choose an origin where perpendicular edges meet unless the question already supplies axes. Build coordinates by travelling parallel to the axes, including along hidden edges. On an edge parallel to a coordinate axis only one component changes. This makes the midpoint easy to check. A perspective drawing records connections between vertices. It can distort lengths and angles, so use coordinates for the calculations.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/vectors/9D.svg",
+              "alt": "The box has dimensions $4,3,3$. The marked midpoints are $M=(2,0,0)$ and $N=(4,3/2,3)$.",
+              "caption": "<p>The box has dimensions \\(4,3,3\\). The marked midpoints are \\(M=(2,0,0)\\) and \\(N=(4,3/2,3)\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-vectors-check-solids",
+            "title": "Recover a cuboid height from its space diagonal",
+            "prompt": "<p>An axis-aligned cuboid has dimensions \\(3,4,h\\) and space diagonal \\(13\\). Find \\(h\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Height h",
+                "type": "number",
+                "expected": "12"
+              }
+            ],
+            "hint": "<p>Apply Pythagoras twice.</p>",
+            "solution": "<p>\\(h^2=169-9-16=144\\).</p><p>A length is positive.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Halving every coordinate only works for an edge starting at the origin.</p>"
+          },
+          {
+            "kind": "vectorsLab",
+            "id": "p3-vectors-lab-solids",
+            "lab": "solids"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "The nearest point on a line",
+        "question": "<p>Find the nearest point on \\((1+t,2+t,2t)\\) to \\(P(4,3,1)\\) and the distance.</p>",
+        "solution": [
+          "<p>The displacement to a typical point is \\((t-3,t-1,2t-1)\\). Its scalar product with \\((1,1,2)\\) must vanish.</p>",
+          "<p>Solve \\(t-3+t-1+2(2t-1)=0\\). This gives \\(t=1\\), so \\(H=(2,3,2)\\).</p>",
+          "<p>Now \\(\\overrightarrow{PH}=(-2,0,1)\\), perpendicular to the direction. Its length is \\(\\sqrt5\\).</p>"
+        ]
+      },
+      {
+        "title": "Reconstruct a solid from its edges",
+        "question": "<p>For the illustrated box, find the unit direction from \\(M\\) to \\(N\\) and the angle it makes with the upward vertical.</p>",
+        "solution": [
+          "<p>The front bottom edge varies in \\(x\\). Its midpoint is \\((2,0,0)\\). The right top edge varies in \\(y\\), giving \\((4,3/2,3)\\).</p>",
+          "<p>Subtract to obtain \\((2,3/2,3)\\) of length \\(\\sqrt{61}/2\\). The unit direction is \\((4,3,6)/\\sqrt{61}\\).</p>",
+          "<p>Its scalar product with \\(\\mathbf k\\) is \\(6/\\sqrt{61}\\), so the angle is \\(39.8^\\circ\\) to one decimal place.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the method</h2><div class=\"table-scroll\"><table><thead><tr><th>Use</th><th>What to write</th></tr></thead><tbody><tr><th>Put the foot on the line</th><td>\\(\\mathbf f=\\mathbf a+t\\mathbf d\\).</td></tr><tr><th>Make the right angle</th><td>Solve \\((\\mathbf p-\\mathbf f)\\cdot\\mathbf d=0\\).</td></tr><tr><th>Substitute and measure</th><td>Calculate \\(F\\) and then \\(PF=|\\mathbf p-\\mathbf f|\\).</td></tr><tr><th>If limited to a segment</th><td>Check whether the foot parameter falls between the endpoints.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Use the difference from F to P.</li><li>Substitute the parameter to give the foot coordinates.</li><li>For a segment, check the endpoint parameters before reporting the nearest point.</li></ul>",
+      "examTip": "<p>If the question asks for a proof of shortest distance, compare squared distances using the right triangle.</p><p>Label the changing component and the two fixed components before using a midpoint in a later part.</p>"
+    }
+  }
+}

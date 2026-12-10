@@ -35,8 +35,8 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, r
 | 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-numerical-methods.md) |
 | 7 | Further algebra | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-further-algebra.md) |
 | 8 | Further calculus | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.2.0](arena-stage12d-further-calculus.md) |
-| 9 | Vectors | `9709_P3_06-11_Codex.zip` | Next |
-| 10 | Differential equations | `9709_P3_06-11_Codex.zip` | Queued |
+| 9 | Vectors | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-vectors.md) |
+| 10 | Differential equations | `9709_P3_06-11_Codex.zip` | Next |
 | 11 | Complex numbers | `9709_P3_06-11_Codex.zip` | Queued |
 
 ## 12G · IGCSE Mathematics 0580
