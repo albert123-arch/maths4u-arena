@@ -1,0 +1,32 @@
+# Arena stage status
+
+| Stage | Status | Scope and evidence |
+|---|---|---|
+| 9 | COMPLETE | Pilot at `4d17f716` in `content/linear-momentum-9231-20261208`. Shared reader for Further Mechanics, Further Pure 2 and Cambridge Lower Secondary Stage 7, with the canonical Polar Coordinates chapter in Further Pure 1. |
+| 9R | AWAITING OWNER REVIEW | Existing standalone build started locally. Loopback test database, health and representative browser routes verified. |
+| 9B | NOT STARTED | Recommended after owner acceptance. Remaining Cambridge 9231 rollout includes Further Pure 1 outside Polar Coordinates and Further Statistics. |
+
+## Verified local preview
+
+| Page | Link |
+|---|---|
+| Home | [Arena](http://127.0.0.1:3196/) |
+| Further Mechanics | [Moments lesson](http://127.0.0.1:3196/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments) |
+| Exam-style | [Moments written question](http://127.0.0.1:3196/courses/maths4u-9231-mechanics/topics/fm_equilibrium_moments?exam=eqb9231-written-001#challenge) |
+| Further Pure 1 | [Polar Coordinates lesson](http://127.0.0.1:3196/courses/maths4u-9231-fp1/topics/fp1_polar_coordinates) |
+| Further Pure 2 | [Hyperbolic Functions lesson](http://127.0.0.1:3196/courses/maths4u-9231-fp2/topics/fp2_hyperbolic_exponential) |
+| Lower Secondary Stage 7 | [Explain with models](http://127.0.0.1:3196/courses/maths4u-0862-stage-7/topics/lower-0862-s7-explain-with-models) |
+| Staff | [Teacher Dashboard](http://127.0.0.1:3196/teacher) · [Administration](http://127.0.0.1:3196/admin) |
+
+Chromium loaded all four course overviews and lessons, the selected exam statement, and the mobile contents drawer. Guest dashboard links displayed sign-in. Existing synthetic teacher and administrator accounts opened the respective dashboards. Their local credentials are in `.local/stage2-accounts.json`.
+
+## Restart on this checkout
+
+From `D:\www\arena`, run the following if the preview has stopped.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\local-db.ps1
+.\.local\node22\node.exe .\.local\stage9r-preview.cjs
+```
+
+The launcher reuses the prepared `.next/standalone` build and existing curriculum QA fixtures under `.local/arena-curriculum-release-20261204`. It verifies the test schema and loopback MariaDB at `127.0.0.1:33317` before starting Arena at `127.0.0.1:3196`. No new fixture import was needed. The local launcher and its log are under `.local`.

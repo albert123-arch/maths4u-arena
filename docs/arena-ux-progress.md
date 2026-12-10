@@ -183,3 +183,9 @@ The existing Moments and Vertical circular motion explorers use InteractiveExplo
 - Local Chromium at 1280 and 375 px verified the four representative lessons, course contents, focus and Escape, exact-answer checks, progressive question loading and worked solutions. Desktop checks covered chapter overviews, previous and next links, browser history, native fullscreen, legacy practice and written links, and both Mechanics explorers.
 - A synthetic student’s Stage 7 result reappeared in a fresh session, and the bookmark round trip restored its original state. Teacher and administrator sessions retained the existing homework and assessment links. The administrator could see package validation, and View as student hid staff tools while keeping worked solutions accessible. Local health returned HTTP 200.
 - One approved Polar solution diagram was missing from isolated QA file storage. Restoring the existing SVG by its recorded SHA-256 let the browser verify the original rendered diagram.
+
+## Stage 9R · 10 December 2026
+
+Verified the Stage 9 pilot at `4d17f716` and left its existing standalone build running on loopback. A read-only SQL query confirmed the local QA schema and MariaDB bind address. Chrome opened all four pilot courses and representative lessons, the Moments exam question, the mobile contents drawer and both staff dashboards with synthetic accounts. Local health returned HTTP 200.
+
+The preview is awaiting owner review. The [stage status](arena-stage-status.md) records the verified links, restart commands and remaining rollout scope.
