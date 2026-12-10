@@ -25,6 +25,7 @@ const ConnectedExplorer = dynamic(() => import("./connected-explorer"));
 const GeneralMotionExplorer = dynamic(() => import("./general-motion-explorer"));
 const MomentumExplorer = dynamic(() => import("./m1-momentum-explorer"));
 const WorkEnergyExplorer = dynamic(() => import("./m1-work-energy-explorer"));
+const PowerExplorer = dynamic(() => import("./m1-power-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -56,6 +57,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <MomentumExplorer lab={block.lab} />;
     case "workEnergyLab":
       return <WorkEnergyExplorer lab={block.lab} />;
+    case "powerLab":
+      return <PowerExplorer lab={block.lab} />;
     case "signedArea":
       return <SignedAreaExplorer />;
     case "secantTangent":

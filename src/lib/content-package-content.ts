@@ -94,6 +94,7 @@ import m1FrictionDynamics from "../../content/original/9709-m1/newtons-laws-stag
 import m1ConnectedDynamics from "../../content/original/9709-m1/newtons-laws-stage12b-connected.json";
 import m1Energy from "../../content/original/9709-m1/energy-work-power-v1.json";
 import m1WorkEnergyStage12B from "../../content/original/9709-m1/energy-work-power-stage12b-work-energy.json";
+import m1PowerStage12B from "../../content/original/9709-m1/energy-work-power-stage12b-power.json";
 import s1Representation from "../../content/original/9709-s1/representation-v1.json";
 import s1CentralTendency from "../../content/original/9709-s1/central-tendency-v1.json";
 import s1Variation from "../../content/original/9709-s1/variation-v1.json";
@@ -307,7 +308,9 @@ bankRevisions.set(m1Forces.key, reviseLearningChapter(frictionForcesRevision.cur
 bankRevisions.set(m1Newton.key, reviseLearningChapter(frictionDynamicsRevision.current, { ...m1ConnectedDynamics, lessons: m1Newton.lessons }));
 const velocityRevision = bankRevisions.get(m1Kinematics.key)!;
 bankRevisions.set(m1Kinematics.key, reviseLearningChapter(velocityRevision.current, { ...m1GeneralMotionStage12B, lessons: m1Kinematics.lessons }));
-const revisionHistory: BankRevision[]=[...bankRevisions.values(),velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
+const workEnergyRevision = bankRevisions.get(m1Energy.key)!;
+bankRevisions.set(m1Energy.key, reviseLearningChapter(workEnergyRevision.current, { ...m1PowerStage12B, lessons: m1Energy.lessons }));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(),workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

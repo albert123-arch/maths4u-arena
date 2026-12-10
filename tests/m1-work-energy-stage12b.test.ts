@@ -15,7 +15,7 @@ const preserved = ["orig_9709_m1_energy_energy_in_stages", "orig_9709_m1_energy_
 
 test("Work and Energy retains previous lesson identities, all 55 task snapshots, and protected solution files", async () => {
   const before = contentPackage(key, previous), after = contentPackage(key, current);
-  assert.deepEqual(contentPackageVersions(key).map(release => release.version), [current, previous]);
+  assert.deepEqual(contentPackageVersions(key).map(release => release.version), ["1.2.0", current, previous]);
   assert.deepEqual(before.lessons, after.lessons);
   assert.equal(before.questions.length, 55);
   assert.equal(after.questions.length, 139);
@@ -83,9 +83,9 @@ test("seven modules extend three topics and preserve both deferred lessons as au
   for (const lesson of preserved) {
     assert.deepEqual(studyLayout(lesson, current), studyLayout(lesson, previous));
     assert.deepEqual(studyRevision(lesson, current), studyRevision(lesson, previous));
-    assert(!usesSharedCourseReader("maths4u-9709-m1", key, lesson));
-    assert(!usesExamQuestionViewer(packageTopic(lesson, current)!));
   }
+  assert(!usesSharedCourseReader("maths4u-9709-m1", key, preserved[0]));
+  assert(!usesExamQuestionViewer(packageTopic(preserved[0], current)!));
 });
 
 test("Work and Energy grades signed work, exact radicals and the source's nearest-tenth angles", () => {

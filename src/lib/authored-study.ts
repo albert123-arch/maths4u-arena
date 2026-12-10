@@ -30,6 +30,7 @@ import connectedStage12BStudy from "../../content/original/9709-m1/connected-sta
 import generalMotionStage12BStudy from "../../content/original/9709-m1/general-motion-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
 import workEnergyStage12BStudy from "../../content/original/9709-m1/work-energy-stage12b-study.json";
+import powerStage12BStudy from "../../content/original/9709-m1/power-stage12b-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
 import variation from "../../content/original/9709-s1/variation-study.json";
@@ -278,10 +279,11 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;
   const generalMotion = version === "1.2.0" ? generalMotionStage12BStudy[id as keyof typeof generalMotionStage12BStudy] : undefined;
   const momentum = version === "1.1.0" ? momentumStage12BStudy[id as keyof typeof momentumStage12BStudy] : undefined;
-  const workEnergy = version === "1.1.0" ? workEnergyStage12BStudy[id as keyof typeof workEnergyStage12BStudy] : undefined;
-  if (forces || friction || connected || generalMotion || momentum || workEnergy) {
+  const workEnergy = version === "1.1.0" || version === "1.2.0" ? workEnergyStage12BStudy[id as keyof typeof workEnergyStage12BStudy] : undefined;
+  const power = version === "1.2.0" ? powerStage12BStudy[id as keyof typeof powerStage12BStudy] : undefined;
+  if (forces || friction || connected || generalMotion || momentum || workEnergy || power) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy]) {
+    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

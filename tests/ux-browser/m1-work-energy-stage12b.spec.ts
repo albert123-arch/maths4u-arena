@@ -59,7 +59,7 @@ test("all seven modules render at 375 and 1280 px with scoped reader rollout and
     expect(modules).toBe(7);
     expect(labs.size).toBe(5);
   }
-  for (const retained of ["energy_in_stages", "power"]) {
+  for (const retained of ["energy_in_stages"]) {
     expect((await page.goto(route(retained)))?.status()).toBe(200);
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("[data-course-reader]")).toHaveCount(0);

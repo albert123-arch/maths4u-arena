@@ -257,3 +257,7 @@ Applied the [Chapter 7 Momentum edition](arena-stage12b-momentum.md) in the isol
 ## Stage 12B · Work and Energy · 10 December 2026
 
 Applied the [Chapter 8 Work and Energy edition](arena-stage12b-work-energy.md) in the isolated QA database. Energy, work and power 1.1.0 adds 84 tasks, seven modules and twelve prerequisite checks across three existing lessons. The audit preserved all 55 earlier tasks, assigned versions, archive records and progress. Energy in Stages and Power retain their existing content and presentation. Both timed papers remain in the source archive.
+
+## Stage 12B · Power · 10 December 2026
+
+The [Chapter 9 Power supplement](arena-stage12b-power.md) extends the existing Power lesson in edition 1.2.0. It adds 26 original tasks, three modules, three explorers and three prerequisite checks. The isolated QA import preserves 139 prior tasks and their progress, including the Chapter 8 Work and Energy edition and Energy in Stages.

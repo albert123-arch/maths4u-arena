@@ -1,0 +1,250 @@
+{
+  "orig_9709_m1_energy_power": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch09-module-01",
+        "title": "Average power over several phases",
+        "label": "Average power over several phases",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate the mean rate when power changes during the interval.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For constant power over a phase, \\(W=P\\Delta t\\). Add the work in each phase and divide by the whole duration. The area beneath a power–time graph is work.</p>"
+          },
+          {
+            "kind": "powerLab",
+            "id": "arena9709m1-ch09-module-01-explorer",
+            "lab": "average"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch09-check-001",
+            "prompt": "<p>A motor supplies \\(10\\) kW for \\(15\\) s and \\(4\\) kW for \\(25\\) s. Find the average power in kW.</p>",
+            "fields": [
+              {
+                "key": "average",
+                "type": "number",
+                "label": "Average power (kW)",
+                "expected": "25/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "unit": "kW",
+                  "precision": "3sf",
+                  "expected": "25/4"
+                }
+              }
+            ],
+            "hint": "<p>Find the work delivered in each phase.</p>",
+            "solution": "<p>The total work is \\(10(15)+4(25)=250\\) kJ and the total time is \\(40\\) s. The average is \\(6.25\\) kW.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Include a pause in the elapsed time when the question asks for the average over the entire cycle.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch09-module-02",
+        "title": "Instantaneous power on a slope",
+        "label": "Instantaneous power on a slope",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use the current speed to find driving force, then test for steady travel.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Choose the direction of travel as positive. When \\(v&gt;0\\) the driving force is \\(P/v\\). If \\(\\alpha\\) is positive uphill and negative downhill, \\(ma=P/v-R-mg\\sin\\alpha\\). A steady speed with positive engine power is possible only if \\(R+mg\\sin\\alpha&gt;0\\).</p>"
+          },
+          {
+            "kind": "powerLab",
+            "id": "arena9709m1-ch09-module-02-explorer",
+            "lab": "vehicle"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch09-check-002",
+            "prompt": "<p>A \\(750\\) kg cart with engine power \\(9\\) kW travels downhill on a track whose sine of inclination is \\(\\frac1{30}\\). The resistance is \\(700\\) N and \\(g=10\\) \\(\\mathrm{m\\,s^{-2}}\\). Find the steady speed.</p>",
+            "fields": [
+              {
+                "key": "speed",
+                "type": "number",
+                "label": "Steady speed (m/s)",
+                "expected": "20",
+                "mechanics": {
+                  "kind": "scalar",
+                  "unit": "m/s",
+                  "precision": "3sf",
+                  "expected": "20"
+                }
+              }
+            ],
+            "hint": "<p>Subtract the downhill component of weight from resistance.</p>",
+            "solution": "<p>The weight component is \\(250\\) N downhill. The steady engine force is \\(700-250=450\\) N, so the speed is \\(9000/450=20\\) m/s.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The resultant can be negative when the vehicle still moves forwards. The expression for driving force is undefined at rest.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch09-module-03",
+        "title": "Power balance while speed changes",
+        "label": "Power balance while speed changes",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Relate engine power to the instantaneous rates of change of energy.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Along a fixed track, \\(P=\\dot K+\\dot U+Rv\\), where \\(Rv\\) is positive dissipation and \\(\\dot U\\) is signed. The rate of gain of kinetic energy is \\(\\dot K=mav\\). At steady speed \\(\\dot K=0\\).</p>"
+          },
+          {
+            "kind": "powerLab",
+            "id": "arena9709m1-ch09-module-03-explorer",
+            "lab": "balance"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch09-check-003",
+            "prompt": "<p>At one instant a \\(600\\) kg vehicle climbs at \\(9\\) m/s on a track whose sine of inclination is \\(\\frac1{15}\\). The engine supplies \\(12\\) kW and resistance is \\(400\\) N. Use \\(g=10\\) \\(\\mathrm{m\\,s^{-2}}\\). Find the rate of gain of KE in kW.</p>",
+            "fields": [
+              {
+                "key": "energy-rate",
+                "type": "number",
+                "label": "Rate of KE gain (kW)",
+                "expected": "24/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "unit": "kW",
+                  "precision": "3sf",
+                  "expected": "24/5"
+                }
+              }
+            ],
+            "hint": "<p>Find the two rates to subtract from engine power.</p>",
+            "solution": "<p>GPE gains \\(600(10)(9/15)=3600\\) W and dissipation is \\(400(9)=3600\\) W. KE increases at \\(12000-7200=4800\\) W, or \\(4.8\\) kW.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>On a descent the GPE rate is negative. This energy release can sustain dissipation even when the motor is off.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Average over a reduced-power phase",
+        "question": "<p>A carrier’s motor delivers \\(9\\) kW for \\(10\\) s and \\(3\\) kW for the next \\(30\\) s. Find its mean power.</p>",
+        "solution": [
+          "<p>Find the work for each interval: \\(W_1=9(10)=90\\) kJ, \\(W_2=3(30)=90\\) kJ.</p>",
+          "<p>The two intervals together take \\(40\\) s. The mean is \\(180/40=4.5\\) kW.</p>"
+        ]
+      },
+      {
+        "title": "A downhill run below steady speed",
+        "question": "<p>A \\(500\\) kg service cart descends a slope with \\(\\sin\\alpha=\\frac1{20}\\) at \\(12\\) m/s. Its motor supplies \\(6\\) kW forwards and resistance is \\(550\\) N. Take \\(g=10\\) \\(\\mathrm{m\\,s^{-2}}\\). Find the signed acceleration and the steady speed.</p>",
+        "solution": [
+          "<p>Take downhill as positive. The engine force is \\(6000/12=500\\) N. The component of weight is \\(500(10)/20=250\\) N downhill.</p>",
+          "<p>At \\(12\\) m/s the resultant is \\(500+250-550=200\\) N. Thus \\(a=200/500=0.4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>At steady speed the engine supplies \\(550-250=300\\) N, so \\(v=6000/300=20\\) m/s.</p>"
+        ]
+      },
+      {
+        "title": "Power into motion, height and dissipation",
+        "question": "<p>An \\(800\\) kg trolley ascends a track whose sine of inclination is \\(\\frac1{16}\\). At \\(8\\) m/s the motor supplies \\(14\\) kW and resistance is \\(250\\) N. Use \\(g=10\\) \\(\\mathrm{m\\,s^{-2}}\\). Find the rate of gain of kinetic energy.</p>",
+        "solution": [
+          "<p>Its GPE rate is \\(800(10)(8/16)=4000\\) W. Resistance dissipates \\(250(8)=2000\\) W.</p>",
+          "<p>The rate of gain of KE is \\(14000-4000-2000=8000\\) W. At this instant, \\(ma=8000/8=1000\\) N.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch09-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert \\(2.75\\) kW to watts.</p>",
+        "fields": [
+          {
+            "key": "w",
+            "type": "number",
+            "label": "Power (W)",
+            "expected": "2750",
+            "mechanics": {
+              "kind": "scalar",
+              "unit": "W",
+              "precision": "3sf",
+              "expected": "2750"
+            }
+          }
+        ],
+        "hint": "<p>One kilowatt is one thousand watts.</p>",
+        "solution": "<p>\\(2.75(1000)=2750\\) W.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch09-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert \\(1.4\\) minutes to seconds.</p>",
+        "fields": [
+          {
+            "key": "time",
+            "type": "number",
+            "label": "Time (s)",
+            "expected": "84",
+            "mechanics": {
+              "kind": "scalar",
+              "unit": "s",
+              "precision": "3sf",
+              "expected": "84"
+            }
+          }
+        ],
+        "hint": "<p>Multiply minutes by \\(60\\).</p>",
+        "solution": "<p>\\(1.4(60)=84\\) s.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch09-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>Take \\(g=10\\) \\(\\mathrm{m\\,s^{-2}}\\). Find the component of the weight of a \\(540\\) kg vehicle along a slope whose sine of inclination is \\(\\frac1{18}\\).</p>",
+        "fields": [
+          {
+            "key": "component",
+            "type": "number",
+            "label": "Component of weight along the slope (N)",
+            "expected": "300",
+            "mechanics": {
+              "kind": "scalar",
+              "unit": "N",
+              "precision": "3sf",
+              "expected": "300"
+            }
+          }
+        ],
+        "hint": "<p>Multiply the weight by the sine of inclination.</p>",
+        "solution": "<p>\\(540(10)/18=300\\) N downhill.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[P_{\\mathrm{avg}}=\\frac{\\text{total work}}{\\text{elapsed time}},\\qquad P=Fv\\]</p><table><thead><tr><th scope=\"col\">Situation</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><th scope=\"row\">Changing power</th><td>Add \\(P_i\\Delta t_i\\) for the phases, including phases at zero power.</td></tr><tr><th scope=\"row\">Driving force</th><td>At \\(v&gt;0\\), use the engine power to get \\(F=P/v\\).</td></tr><tr><th scope=\"row\">Signed acceleration</th><td>\\(ma=P/v-R-mg\\sin\\alpha\\), with \\(\\alpha\\) positive uphill.</td></tr><tr><th scope=\"row\">Steady speed</th><td>Use \\(P=(R+mg\\sin\\alpha)v\\) when the required forward force is positive.</td></tr><tr><th scope=\"row\">Energy rates</th><td>\\(P=\\dot K+\\dot U+Rv\\). Here \\(\\dot K=mav\\) and \\(\\dot U=mgv\\sin\\alpha\\).</td></tr></tbody></table>",
+      "checks": "<ul><li>Convert kW to W if the force is in newtons and speed is in metres per second.</li><li>Keep the time spent at zero power in a whole-cycle mean.</li><li>Take the downhill GPE rate as negative.</li></ul>",
+      "examTip": "<p>At a known speed, obtain the driving force first. Check that the stated forces can balance before quoting a steady speed.</p>"
+    }
+  }
+}
