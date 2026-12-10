@@ -337,6 +337,16 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         : section),
     };
   }
+  if (id === "orig_integration_areas" && version === "1.1.0") {
+    const lesson = lessons[id];
+    return {
+      ...lesson,
+      updatedOn: "2026-12-10",
+      sections: lesson.sections.map(section => section.id === "signed-versus-area"
+        ? { ...section, blocks: [...section.blocks, { kind: "signedArea", id: "signed-area-explorer" }] }
+        : section),
+    };
+  }
   if (id === "orig_differentiation_derivatives" && version === "1.1.0") {
     const lesson = lessons[id];
     return {

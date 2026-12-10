@@ -225,3 +225,7 @@ Applied the [Binomial Expansion edition](arena-stage12a-binomial-expansion.md) o
 ## Stage 12A · Differentiation · 10 December 2026
 
 Applied the [Differentiation edition](arena-stage12a-differentiation.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 64 questions and enables CourseReader and QuestionViewer for the five existing lessons. The secant-to-tangent explorer compares the gradients of chords approaching from either side. All 240 earlier tasks and the existing lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 304 questions were already applied.
+
+## Stage 12A · Integration · 10 December 2026
+
+Applied the [Integration edition](arena-stage12a-integration.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 49 questions and enables CourseReader and QuestionViewer for the five existing lessons. The signed area explorer compares net integral and total geometric area. All 240 existing tasks, lesson IDs, assignments and progress passed before-and-after checks. The repeat dry run confirmed that all 289 questions were already applied.

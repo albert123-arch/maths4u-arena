@@ -2,14 +2,14 @@ import type { StudyBlock, StudyFigure } from "./study-lesson-model";
 
 export type ExplorerBlock = Extract<StudyBlock, {
   kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "inverseReflection" |
-    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent";
+    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea";
 }>;
 
 export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
   return block.kind === "mechanics" || block.kind === "motionlab" || block.kind === "hooke" ||
     block.kind === "exploration" || block.kind === "parabola" || block.kind === "inverseReflection" ||
     block.kind === "lineCircle" || block.kind === "arcChord" || block.kind === "unitCircle" ||
-    block.kind === "seriesConvergence" || block.kind === "pascalBinomial" || block.kind === "secantTangent";
+    block.kind === "seriesConvergence" || block.kind === "pascalBinomial" || block.kind === "secantTangent" || block.kind === "signedArea";
 }
 
 export type ClassroomQuestion = { taskId: string; versionId: string; title: string };

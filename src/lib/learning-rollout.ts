@@ -9,6 +9,7 @@ export function usesSharedCourseReader(slug: string, packageKey?: string) {
       packageKey === "9709-p1-quadratics" || packageKey === "9709-p1-functions" ||
       packageKey === "9709-p1-coordinate-geometry" || packageKey === "9709-p1-circular-measure" ||
       packageKey === "9709-p1-trigonometry" || packageKey === "9709-p1-series" ||
-      packageKey === "9709-p1-binomial-expansion" || packageKey === "9709-p1-differentiation"
+      packageKey === "9709-p1-binomial-expansion" || packageKey === "9709-p1-differentiation" ||
+      packageKey === "9709-p1-integration"
     ));
 }

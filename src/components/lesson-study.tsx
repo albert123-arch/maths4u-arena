@@ -186,6 +186,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "unitCircle":
     case "seriesConvergence":
     case "pascalBinomial":
+    case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
     case "example":
