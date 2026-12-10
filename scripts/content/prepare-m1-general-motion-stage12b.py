@@ -64,9 +64,13 @@ def motion_field(question, part):
 
 
 def motion_svg(archive, name):
-    """Flatten Matplotlib's local tick references and CSS into Arena's SVG subset."""
     assert re.fullmatch(r"svg/[a-zA-Z0-9_-]+\.svg", name)
-    source = ET.fromstring(archive.read(name))
+    return flatten_matplotlib_svg(archive.read(name), name)
+
+
+def flatten_matplotlib_svg(data, name):
+    """Flatten Matplotlib's local tick references and CSS into Arena's SVG subset."""
+    source = ET.fromstring(data)
     ids = {node.get("id"): node for node in source.iter() if node.get("id")}
     _, _, w, h = map(float, source.attrib["viewBox"].split())
     width, height = math.ceil(w), math.ceil(h)
@@ -104,6 +108,8 @@ def motion_svg(archive, name):
             elif key not in {"stroke-opacity", "font-stretch"}:
                 assert key in attributes, (name, key)
                 attrs[key] = value
+        if attrs.get("font-style") == "oblique":
+            attrs["font-style"] = "italic"
         for key, value in attrs.items():
             assert not re.search(r"[<>\\]|(?:javascript|data|https?):|//", value, re.I)
             assert "url(" not in value or (key == "clip-path" and re.fullmatch(r"url\(#[a-zA-Z][\w-]*\)", value))

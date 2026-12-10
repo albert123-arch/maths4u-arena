@@ -87,7 +87,7 @@ def display(answer):
     return render(answer.get('text', ''))
 
 
-def project(row, title, keys, chapter='Algebra'):
+def project(row, title, keys, chapter='Algebra', make_fields=fields, show_answer=display):
     uid, kind = row['id'], row['kind']
     parts = row['parts']
     question_fields = []
@@ -95,7 +95,7 @@ def project(row, title, keys, chapter='Algebra'):
         prompt = render(row.get('context', '')) + parts_list(render(p['question']) for p in parts)
         hint = parts_list(render(p['hint']) for p in parts)
         solution = parts_list(render(p['solution']) for p in parts)
-        answer = parts_list(display(p['correct_answer']) or render(p['solution']) for p in parts)
+        answer = parts_list(show_answer(p['correct_answer']) or render(p['solution']) for p in parts)
         marking = []
         for i, part in enumerate(parts):
             criteria = [dict(code=m['code'], marks=int(re.search(r'\d+$',m['code']).group()), description_html=render(m.get('criterion', m.get('description'))),
@@ -109,14 +109,14 @@ def project(row, title, keys, chapter='Algebra'):
         assert len(parts) == 1
         first = parts[0]
         prompt, hint, solution = [render(first[name]) for name in ('question','hint','solution')]
-        answer = display(first['correct_answer'])
+        answer = show_answer(first['correct_answer'])
         if kind == 'mcq':
             opts = {item['id']: markup(item['text']) for item in row['options']}
             answer = answer or '<p>' + opts[row['correct_option_id']] + '</p>'
             question_fields = [dict(key='answer', label='Answer', type='choice', expected=row['correct_option_id'], options=opts)]
             descriptions = ['Select the correct option.']
         else:
-            question_fields = fields(first['correct_answer'])
+            question_fields = make_fields(first['correct_answer'])
             if first['question'].startswith('Find the range'):
                 question_fields[0]['label'] = 'Range'
             descriptions = [f'Give the correct {field["label"].lower()}.' for field in question_fields]

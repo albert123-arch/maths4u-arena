@@ -1,22 +1,8 @@
+import type { Curve, FunctionModel } from "./function-model";
+
 export type LogarithmLab = "laws" | "log_equations" | "exp_equations_inequalities" | "natural" | "linearisation";
 
-type Curve = (x: number) => number;
-export type LogarithmPlot = {
-  bounds: [number, number, number, number];
-  curves: Curve[];
-  axes?: [string, string];
-};
-type LogarithmModel = {
-  title: string;
-  context: string;
-  parameter: string;
-  min: number;
-  max: number;
-  initial: number;
-  calculate: (value: number) => { readings: [string, number | string][]; plot: LogarithmPlot };
-};
-
-export const logarithmLabs: Record<LogarithmLab, LogarithmModel> = {
+export const logarithmLabs: Record<LogarithmLab, FunctionModel> = {
   laws: {
     title: "Read the logarithm as an exponent",
     context: "Change the integer exponent r. The point on y = 2ˣ has coordinates (r, 2ʳ).",

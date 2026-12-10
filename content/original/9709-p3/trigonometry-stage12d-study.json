@@ -1,0 +1,348 @@
+{
+  "orig_9709_p3_trig_reciprocal_functions": {
+    "sections": [
+      {
+        "id": "p3-trigonometry-reciprocal",
+        "title": "Map poles and turning points from the denominator",
+        "label": "Map poles and turning points from the denominator",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>First find the zeros of the denominator. Its extreme values give the turning points of the reciprocal graph.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/trigonometry/02_transformed_sec.svg",
+              "alt": "Transformed secant, exact asymptotes and turning points.",
+              "caption": "<p>Transformed secant, exact asymptotes and turning points.</p>",
+              "width": 573,
+              "height": 249
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-trigonometry-check-reciprocal",
+            "title": "Find an exact cotangent",
+            "prompt": "<p>Find the exact value of \\(\\cot(5\\pi/6)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "-sqrt(3)"
+              }
+            ],
+            "hint": "<p>Use the relevant identity.</p>",
+            "solution": "<p>cos=−√3/2 and sin=1/2, so cot=−√3.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>An asymptote is excluded from the domain. Split the curve into branches at each asymptote.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "p3-trigonometry-lab-reciprocal",
+            "lab": "reciprocal"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Map poles and turning points from the denominator",
+        "question": "<p>Sketch \\(y=2\\sec(2x+\\pi/6)-1\\) for \\(0\\le x\\le\\pi\\). Label asymptotes and turning points.</p>",
+        "solution": [
+          "<p>1. Poles satisfy \\(2x+\\pi/6=\\pi/2+n\\pi\\). Hence \\(x=\\pi/6+n\\pi/2\\): within the interval the asymptotes are \\(x=\\pi/6,\\,2\\pi/3\\).</p><p>2. The period is \\(\\pi\\). When \\(2x+\\pi/6=n\\pi\\), the denominator is \\(\\pm1\\). Interior turning points are \\((5\\pi/12,-3)\\) and \\((11\\pi/12,1)\\).</p><p>3. At \\(x=0\\) and \\(x=\\pi\\), the value is \\(4/\\sqrt3-1\\). The positive branches lie at \\(y\\ge1\\) and the negative branch at \\(y\\le-3\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Write the definitions</h2><p>\\(\\sec x=\\frac1{\\cos x}\\), \\(\\cosec x=\\frac1{\\sin x}\\), \\(\\cot x=\\frac{\\cos x}{\\sin x}\\). Check the denominator first.</p><h2>Read the graphs</h2><p>Use integer \\(k\\) to locate each excluded input. Secant and cosecant have no zeros.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Ratio</th><th scope=\"col\">Asymptotes</th><th scope=\"col\">Period</th><th scope=\"col\">Range</th></tr></thead><tbody><tr><th scope=\"row\">Secant</th><td>\\(x=\\frac\\pi2+k\\pi\\)</td><td>\\(2\\pi\\)</td><td>\\(|y|\\ge1\\)</td></tr><tr><th scope=\"row\">Cosecant</th><td>\\(x=k\\pi\\)</td><td>\\(2\\pi\\)</td><td>\\(|y|\\ge1\\)</td></tr><tr><th scope=\"row\">Cotangent</th><td>\\(x=k\\pi\\)</td><td>\\(\\pi\\)</td><td>All real values</td></tr></tbody></table></div><p>Cotangent crosses the axis at \\(x=\\frac\\pi2+k\\pi\\).</p><h2>Choose a squared identity</h2><p>\\(\\sec^2x=1+\\tan^2x\\) and \\(\\cosec^2x=1+\\cot^2x\\). Use the quadrant to choose a sign.</p>",
+      "checks": "<ul><li>Locate the forbidden inputs.</li><li>Choose the sign after finding a square.</li><li>List every solution in the interval.</li></ul>",
+      "examTip": "<p>\\(\\cot x=0\\) is solved using \\(\\cos x=0\\) and \\(\\sin x\\ne0\\). Taking \\(\\frac1{\\cot x}\\) at a zero would be undefined.</p><p>An asymptote is excluded from the domain. Split the curve into branches at each asymptote.</p>"
+    }
+  },
+  "orig_9709_p3_trig_compound_angles": {
+    "sections": [
+      {
+        "id": "p3-trigonometry-compound",
+        "title": "Split an angle into two familiar angles",
+        "label": "Split an angle into two familiar angles",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a sum or difference of familiar angles. Apply the corresponding formula with the appropriate signs.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/trigonometry/03_compound.svg",
+              "alt": "Two successive rotations with the coordinates of the rotated point.",
+              "caption": "<p>Two successive rotations with the coordinates of the rotated point.</p>",
+              "width": 330,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-trigonometry-check-compound",
+            "title": "Evaluate the sine of 165 degrees",
+            "prompt": "<p>Use a compound-angle formula to evaluate \\(\\sin165^\\circ\\) exactly.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "-sqrt(2)/4 + sqrt(6)/4"
+              }
+            ],
+            "hint": "<p>Use the relevant identity.</p>",
+            "solution": "<p>Write 165°=120°+45°. Apply the sin sum formula with the standard values. Simplify to \\(- \\frac{\\sqrt{2}}{4} + \\frac{\\sqrt{6}}{4}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The product of two trigonometric values needs its companion term in a compound-angle identity.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "p3-trigonometry-lab-compound",
+            "lab": "compound"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Split an angle into two familiar angles",
+        "question": "<p>Find \\(\\cos(5\\pi/12)\\) exactly. Write \\(5\\pi/12=\\pi/4+\\pi/6\\).</p>",
+        "solution": [
+          "<p>\\[\\begin{aligned}\\cos(\\pi/4+\\pi/6)&amp;=\\frac{\\sqrt2}{2}\\cdot\\frac{\\sqrt3}{2}-\\frac{\\sqrt2}{2}\\cdot\\frac12\\\\&amp;=\\frac{\\sqrt6-\\sqrt2}{4}.\\end{aligned}\\]</p>",
+          "<p>The angle is in quadrant I, so the positive result is sensible. For reverse recognition, notice that \\(\\cos32^\\circ\\cos28^\\circ-\\sin32^\\circ\\sin28^\\circ=\\cos60^\\circ=1/2\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Read the signs</h2><p>\\(\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B\\)</p><p>\\(\\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B\\)</p><p>\\(\\tan(A\\pm B)=\\frac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}\\) when both sides exist.</p><h2>Build exact values</h2><p>Choose familiar angles. For example \\(15^\\circ=45^\\circ-30^\\circ\\), giving \\(\\sin15^\\circ=\\frac{\\sqrt6-\\sqrt2}{4}\\).</p><h2>Convert and collect</h2><p>Use the quadrant to recover a missing sine or cosine. Expand the brackets and collect the coefficients of the same trigonometric function.</p>",
+      "checks": "<ul><li>Check the sign in the cosine formula.</li><li>Check the tangent denominator.</li><li>Multiply through every term in a bracket.</li></ul>",
+      "examTip": "<p>If asked for an exact value, use exact ratios for the two angles and simplify before using a calculator to check.</p><p>The product of two trigonometric values needs its companion term in a compound-angle identity.</p>"
+    }
+  },
+  "orig_9709_p3_trig_double_angles": {
+    "sections": [
+      {
+        "id": "p3-trigonometry-double",
+        "title": "Choose a double-angle identity that uses one ratio",
+        "label": "Choose a double-angle identity that uses one ratio",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose the form that expresses the whole equation in one ratio. Reject substitutions outside its range.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/trigonometry/04_double.svg",
+              "alt": "Choosing the single-ratio forms of cosine double angle.",
+              "caption": "<p>Choosing the single-ratio forms of cosine double angle.</p>",
+              "width": 519,
+              "height": 167
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-trigonometry-check-double",
+            "title": "Calculate the sine of a double angle",
+            "prompt": "<p>Given sin x=5/13 and x lies in quadrant II, find sin 2x.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "-120/169"
+              }
+            ],
+            "hint": "<p>Use the relevant identity.</p>",
+            "solution": "<p>cos x=−12/13. Then 2sin x cos x=−120/169.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keep all original domain restrictions when using the tangent double-angle identity.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "p3-trigonometry-lab-double",
+            "lab": "double"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choose a double-angle identity that uses one ratio",
+        "question": "<p>Solve \\(\\cos2x-5\\sin x=4\\) for \\(0\\le x&lt;2\\pi\\).</p>",
+        "solution": [
+          "<p>Using the sine-only form, \\(1-2\\sin^2x-5\\sin x=4\\), so</p>",
+          "<p>\\[2\\sin^2x+5\\sin x+3=0=(2\\sin x+3)(\\sin x+1).\\]</p>",
+          "<p>The candidate \\(\\sin x=-3/2\\) is outside the range and must be discarded. The remaining candidate is \\(\\sin x=-1\\), so the only angle is \\(x=3\\pi/2\\). At an extreme value of sine there is just one solution per full period.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Double the argument</h2><p>\\(\\sin2x=2\\sin x\\cos x\\), \\(\\tan2x=\\frac{2\\tan x}{1-\\tan^2x}\\) where the right-hand side is defined.</p><h2>Choose a cosine identity</h2><p>\\(\\cos2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x\\). Choose the form containing the ratio already given.</p><h2>Reduce squared terms</h2><p>\\(\\cos^2x=\\frac{1+\\cos2x}{2}\\), \\(\\sin^2x=\\frac{1-\\cos2x}{2}\\).</p><h2>Solve over the right interval</h2><p>With \\(u=2x\\), double both endpoints, find every \\(u\\) in the new interval, then halve the solutions.</p>",
+      "checks": "<ul><li>Keep the sign of both factors in double sine.</li><li>Check the double tangent denominator.</li><li>Count the cycles after transforming the bounds.</li></ul>",
+      "examTip": "<p>\\(\\sin^2x\\) squares the output. \\(\\sin2x\\) doubles the input. Decide which one appears before choosing a formula.</p><p>Keep all original domain restrictions when using the tangent double-angle identity.</p>"
+    }
+  },
+  "orig_9709_p3_trig_r_form": {
+    "sections": [
+      {
+        "id": "p3-trigonometry-r_form",
+        "title": "Recover amplitude and phase from two coefficients",
+        "label": "Recover amplitude and phase from two coefficients",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Expand the proposed shifted wave and match both coefficients. Find the phase using both signs.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/trigonometry/05_r_form.svg",
+              "alt": "Vector coefficient comparison and the combined wave.",
+              "caption": "<p>Vector coefficient comparison and the combined wave.</p>",
+              "width": 627,
+              "height": 263
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-trigonometry-check-r_form",
+            "title": "Find the amplitude with a doubled argument",
+            "prompt": "<p>Find the amplitude of \\(4\\sin(2x)+7\\cos(2x)\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value",
+                "type": "number",
+                "expected": "sqrt(65)"
+              }
+            ],
+            "hint": "<p>Use the relevant identity.</p>",
+            "solution": "<p>R=√(16+49)=√65. Frequency does not change amplitude.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The range of a shifted wave on a restricted interval also depends on the permitted endpoints.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "p3-trigonometry-lab-r_form",
+            "lab": "r_form"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Recover amplitude and phase from two coefficients",
+        "question": "<p>Express \\(5\\cos x-12\\sin x\\) as \\(R\\cos(x+\\alpha)\\), \\(R&gt;0,0&lt;\\alpha&lt;90^\\circ\\).</p>",
+        "solution": [
+          "<p>Expand: \\(R\\cos x\\cos\\alpha-R\\sin x\\sin\\alpha\\). Coefficients give \\(R\\cos\\alpha=5\\), \\(R\\sin\\alpha=12\\), hence \\(R=13\\), \\(\\alpha=\\tan^{-1}(12/5)=67.380\\ldots^\\circ\\). The requested form is \\(13\\cos(x+67.38^\\circ)\\), with the phase rounded only for display.</p>",
+          "<p>Hence solve \\(5\\cos x-12\\sin x=4\\) for \\(0^\\circ\\le x&lt;360^\\circ\\). Let \\(u=x+\\alpha\\); the interval is \\([\\alpha,360^\\circ+\\alpha)\\). From \\(\\cos u=4/13\\), \\(u=72.08\\ldots^\\circ\\) or \\(287.92\\ldots^\\circ\\) in this interval. Subtract the unrounded phase: \\(x=4.7^\\circ,220.5^\\circ\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Find the amplitude</h2><p>\\(R=\\sqrt{a^2+b^2}\\) for a non-zero combination of \\(a\\sin x+b\\cos x\\).</p><h2>Expand and match</h2><p>\\(R\\sin(x\\pm\\alpha)=R\\cos\\alpha\\sin x\\pm R\\sin\\alpha\\cos x\\).</p><p>\\(R\\cos(x\\pm\\alpha)=R\\cos\\alpha\\cos x\\mp R\\sin\\alpha\\sin x\\).</p><p><img src=\"/assets/study/9709/orig_9709_p3_trig_r_form/shifted-cosine.svg\" alt=\"Two cosine waves of amplitude five. The dashed reference curve peaks at zero. The solid wave peaks later, at alpha, and reaches its trough at alpha plus pi.\" width=\"600\" height=\"310\"></p><h2>Read the bounds and solve</h2><p>Over a complete cycle a vertical shift \\(c\\) gives range \\([c-R,c+R]\\). To solve an equation, transfer both interval bounds to the shifted angle and convert each solution back.</p>",
+      "checks": "<ul><li>Find the positive amplitude.</li><li>Expand the chosen form to check both coefficient signs.</li><li>Keep the same endpoint inclusion.</li></ul>",
+      "examTip": "<p>Use an exact phase where possible. If a decimal angle is needed, keep the unrounded phase until after solving.</p><p>The range of a shifted wave on a restricted interval also depends on the permitted endpoints.</p>"
+    }
+  },
+  "orig_9709_p3_trig_equations": {
+    "sections": [
+      {
+        "id": "p3-trigonometry-identities",
+        "title": "Carry the domain through a proof and a solution",
+        "label": "Carry the domain through a proof and a solution",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Simplify using a valid identity, transform both interval endpoints, and check the solutions in the original equation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/trigonometry/08_strategy.svg",
+              "alt": "Worked workflow: from the structure of an equation to all admissible solutions.",
+              "caption": "<p>Worked workflow: from the structure of an equation to all admissible solutions.</p>",
+              "width": 519,
+              "height": 189
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-trigonometry-check-identities",
+            "title": "Find every exact root on the transformed interval",
+            "prompt": "<p>Solve \\(\\cos(3x+\\pi/3)=-1/2\\) for \\(- \\frac{\\pi}{2}\\leq x&lt;\\pi\\). Give all answers in exact form.</p>",
+            "fields": [
+              {
+                "key": "solutions",
+                "label": "All x-values in radians",
+                "type": "set",
+                "expected": "{-pi/3,pi/9,pi/3,7*pi/9}"
+              }
+            ],
+            "hint": "<p>Reduce to one trig function; then transform the interval.</p>",
+            "solution": "<p>Let u=3x+π/3. Transform both endpoints before solving.</p><p>Let \\(u=3 x+\\frac{\\pi}{3}\\). The transformed interval is \\(- \\frac{7 \\pi}{6}\\leq u&lt;\\frac{10 \\pi}{3}\\). Reduce to \\(\\cos u\\in\\{- \\frac{1}{2}\\}\\). For \\(\\cos u=- \\frac{1}{2}\\), the admissible arguments are \\(- \\frac{2 \\pi}{3}, \\frac{2 \\pi}{3}, \\frac{4 \\pi}{3}, \\frac{8 \\pi}{3}\\). Undo the scale and shift, and retain only solutions in the original interval and domain. The complete solution set is \\(- \\frac{\\pi}{3}, \\frac{\\pi}{9}, \\frac{\\pi}{3}, \\frac{7 \\pi}{9}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Factor a common trigonometric expression before dividing, so that you keep the branch where that expression is zero.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "p3-trigonometry-lab-identities",
+            "lab": "identities"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Carry the domain through a proof and a solution",
+        "question": "<p>(a) Prove \\(\\dfrac{1-\\cos2x}{\\cos x}\\equiv2\\sin x\\tan x\\) where both sides are defined.</p><p>(b) Hence solve \\(\\dfrac{1-\\cos2x}{\\cos x}=\\sin x\\) for \\(0\\le x&lt;2\\pi\\).</p>",
+        "solution": [
+          "<p>\\[\\frac{1-\\cos2x}{\\cos x}=\\frac{2\\sin^2x}{\\cos x}=2\\sin x\\tan x,\\]</p>",
+          "<p>valid when \\(\\cos x\\ne0\\).</p>",
+          "<p>By (a), \\(2\\sin x\\tan x=\\sin x\\), so \\(\\sin x(2\\tan x-1)=0\\). The first branch yields \\(0,\\pi\\). The second gives \\(\\gamma=\\tan^{-1}(1/2)\\) and \\(\\pi+\\gamma\\). All four satisfy the original restriction. The exact solution set is \\(\\{0,\\gamma,\\pi,\\pi+\\gamma\\}\\). Do not divide out sine.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose an identity that connects the ratios</h2><p>Change reciprocals to sine and cosine. Expand \\(\\sin2x\\) to expose a product, and choose the \\(\\cos2x\\) form that leaves one squared ratio.</p><h2>Keep every factor and its domain</h2><p>For \\(\\sin2x=\\cos x\\), use \\(\\cos x(2\\sin x-1)=0\\). Solve both factors. A denominator restriction remains in force after cancellation.</p><h2>Solve for one ratio</h2><p>Express every term using one function and solve the resulting quadratic. Discard a sine or cosine value outside \\([-1,1]\\) before finding angles.</p><h2>Check a shifted interval</h2><p>For \\(u=2x+30^\\circ\\), transform both bounds. Use the original inclusion at each endpoint and convert every solution back to \\(x\\).</p><p><img src=\"/assets/study/9709/orig_9709_p3_trig_equations/transformed-interval.svg\" alt=\"Sine from minus 90 degrees to 390 degrees. It meets the horizontal line of height one half at 30, 150 and the included right endpoint 390 degrees.\" width=\"600\" height=\"280\"></p>",
+      "checks": "<ul><li>Identify which angles make the original expression undefined.</li><li>Solve each factor or branch and count the cycles.</li><li>Check the endpoints after undoing the substitution.</li></ul>",
+      "examTip": "<p>In a proof, show how one side becomes the other throughout their common domain. In an equation, check whether each candidate satisfies the original statement.</p><p>Factor a common trigonometric expression before dividing, so that you keep the branch where that expression is zero.</p>"
+    }
+  }
+}

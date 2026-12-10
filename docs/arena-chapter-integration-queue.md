@@ -29,8 +29,8 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, r
 | ---: | --- | --- | --- |
 | 1 | Algebra | `9709_P3_Chapter01_Algebra.zip` | [Integrated locally · 1.1.0](arena-stage12d-algebra.md) |
 | 2 | Logarithmic and exponential functions | `9709_P3_Chapter02_Logarithmic_and_Exponential_Functions.zip` | [Integrated locally · 1.1.0](arena-stage12d-logarithms.md) |
-| 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` | Next |
-| 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` | Queued |
+| 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` | [Integrated locally · 1.1.0](arena-stage12d-trigonometry.md) |
+| 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` | Next |
 | 5 | Integration | `9709_P3_Chapter05_Integration.zip` | Queued |
 | 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | Queued |
 | 7 | Further algebra | `9709_P3_06-11_Codex.zip` | Queued |
