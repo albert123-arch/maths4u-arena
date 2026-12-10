@@ -1,0 +1,100 @@
+.board:global(.smart-board) {
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  color: var(--c-board-text);
+}
+
+.boardHeading h1 {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.boardHeading p {
+  margin: var(--sp-1) 0 0;
+  color: var(--c-board-muted);
+}
+
+.controls {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.stage {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.slide,
+.status {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.slide {
+  font-size: clamp(1.1rem, 2.1vw, 1.85rem);
+  line-height: 1.55;
+}
+
+.slideHeading {
+  margin-block-end: var(--sp-5);
+}
+
+.slideHeading h2 {
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  line-height: 1.16;
+  margin: 0;
+}
+
+.slideCount {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  color: var(--c-text-muted);
+}
+
+.slide :global(.katex-display) {
+  overflow-x: auto;
+  padding-block: var(--sp-1);
+}
+
+.slide :global(.katex) {
+  overflow-wrap: normal;
+}
+
+.slide figure {
+  margin: var(--sp-4) 0;
+}
+
+.slide img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: min(60dvh, 32rem);
+  object-fit: contain;
+}
+
+.slide [data-mechanics-explorer] svg {
+  max-width: 100%;
+  max-height: min(48dvh, 28rem);
+}
+
+@media (max-width: 480px) {
+  .controls {
+    gap: var(--sp-1);
+  }
+
+  .toolbar {
+    padding: var(--sp-2);
+  }
+}

@@ -34,6 +34,7 @@ const StructureEditor = dynamic(() => import("./structure-editor").then(m => m.S
 const ContentPackages = dynamic(() => import("./content-packages").then(m => m.ContentPackages));
 const ContentPackagePreview = dynamic(() => import("./content-packages").then(m => m.ContentPackagePreview));
 const SmartBoard = dynamic(() => import("./smart-board").then(m => m.SmartBoard));
+const ClassroomBoard = dynamic(() => import("./classroom-board").then(m => m.ClassroomBoard));
 const LessonPresentationWorkspace = dynamic(() => import("./lesson-presentations").then(m => m.LessonPresentationWorkspace));
 const ContentVersionHistory = dynamic(() => import("./content-version-history").then(m => m.ContentVersionHistory));
 const WorkEditor = dynamic(() => import("./editors").then(m => m.WorkEditor));
@@ -85,7 +86,9 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   // language after the actor arrives even when that language remains English.
   useEffect(() => { document.documentElement.lang = workspaceLanguage; }, [workspaceLanguage, actor]);
   const publicPage = publicLearning || ["login", "register", "recover"].includes(parts[0]);
-  const boardPage = ready && teacher && parts[0] === "teacher" && parts[1] === "board" && !!parts[2];
+  const boardRoute = parts[0] === "teacher" && parts[1] === "board" && !!parts[2];
+  const classroom = boardRoute && parts[3] === "classroom";
+  const boardPage = classroom || ready && teacher && boardRoute;
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
   if (archive) content = archive;
@@ -108,7 +111,9 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else if (parts[0] === "join-class") content = <Classes invite={parts[1]} />;
   else if (parts[0] === "olympiads") content = <Olympiads />;
   else if (parts[0] === "access") content = <MyAccess />;
-  else if (parts[0] === "teacher" && parts[1] === "board" && parts[2]) content = <SmartBoard lessonId={parts[2]} presentationId={parts[3]} />;
+  else if (boardRoute) content = classroom
+    ? <ClassroomBoard lessonId={parts[2] === "selection" ? undefined : parts[2]} />
+    : <SmartBoard lessonId={parts[2]} presentationId={parts[3]} />;
   else if (parts[0] === "teacher" && parts[1] === "presentations" && parts[2]) content = <LessonPresentationWorkspace lessonId={parts[2]} />;
   else if (parts[0] === "student" && parts.length === 1) content = <MyLearning sessionReady={ready} />;
   else if (parts[0] === "student" && parts[1] === "review") content = <StudentPracticeQueue />;
@@ -132,7 +137,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else if (parts[0] === "teacher" && parts.length === 1) content = <TeacherDashboard />;
   else if (["student", "teacher"].includes(parts[0])) content = <Dashboard manage={parts[0] === "teacher"} />;
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
-  return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")}>
+  return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")} enabled={!boardPage}>
     <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
     <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{reader ? <CourseReader key={reader.chapterId} reader={reader}>{content}</CourseReader> : content}</main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}

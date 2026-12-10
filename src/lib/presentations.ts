@@ -10,9 +10,13 @@ import { canUseTeacherLibrary } from "./teacher-account";
 import { hasFeature } from "./subscriptions";
 import { requestView } from "./request-view";
 
-async function availableLesson(client: Prisma.TransactionClient, actor: Actor, lessonId: string) {
+export function requirePresentationStaff(actor: Actor) {
   teacher(actor);
   ensure(!requestView()?.lens, 403, "EXIT_VIEW_FIRST");
+}
+
+export async function availableLesson(client: Prisma.TransactionClient, actor: Actor, lessonId: string) {
+  requirePresentationStaff(actor);
   await assertLessonVisible(actor, lessonId);
   const lesson = await client.lesson.findUnique({ where: { id: lessonId }, include: {
     topic: { include: { course: true } },

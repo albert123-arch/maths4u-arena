@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { PresentationsDto } from "@/lib/presentations";
 import { ErrorNotice, Loading, useLocale, useResource } from "./ui";
+import { useBoardDisplay } from "./board-display";
 
 export function SmartBoard({ lessonId, presentationId }: { lessonId: string; presentationId?: string }) {
   const { t } = useLocale(), resource = useResource<PresentationsDto>(`teaching/topics/${lessonId}/presentations`);
@@ -15,27 +16,17 @@ export function SmartBoard({ lessonId, presentationId }: { lessonId: string; pre
 }
 
 function BoardPlayer({ data, initialId, back }: { data: PresentationsDto; initialId: string; back: string }) {
-  const { t } = useLocale(), root = useRef<HTMLDivElement>(null), toolbar = useRef<HTMLButtonElement>(null);
+  const { t } = useLocale(), toolbar = useRef<HTMLButtonElement>(null);
   const [selected, setSelected] = useState(initialId), [blank, setBlank] = useState(false), [controls, setControls] = useState(true);
-  const [fullscreen, setFullscreen] = useState(false), [fullscreenError, setFullscreenError] = useState(false);
+  const { root, fullscreen, fullscreenError, toggleFullscreen } = useBoardDisplay();
   const [frameError, setFrameError] = useState(false);
   const index = data.items.findIndex(p => p.id === selected), item = data.items[index] ?? data.items[0];
   useEffect(() => {
-    const change = () => setFullscreen(!!document.fullscreenElement);
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setControls(true); setBlank(false); } };
-    document.addEventListener("fullscreenchange", change); document.addEventListener("keydown", escape);
-    const old = document.body.style.overflow; document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = old; document.removeEventListener("fullscreenchange", change); document.removeEventListener("keydown", escape); };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
   }, []);
   function select(id: string) { setSelected(id); setFrameError(false); }
-  async function toggleFullscreen() {
-    setFullscreenError(false);
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (root.current?.requestFullscreen) await root.current.requestFullscreen();
-      else setFullscreenError(true);
-    } catch { setFullscreenError(true); }
-  }
   return <div className="smart-board" ref={root} aria-label={t("Режим смарт-борда", "Smart board mode")}>
     <header className="board-toolbar" hidden={!controls}>
       <div className="row spread"><ButtonLink className="button secondary" href={back}>← {t("К теме", "Back to topic")}</ButtonLink><div className="board-title"><span>{data.title}</span><h1>{item.title}</h1></div>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
 import { memo, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -18,13 +17,7 @@ import { MixedNumberInput } from "./mixed-number-input";
 import styles from "./lesson-study.module.css";
 import { inlineLessonGlossary } from "@/lib/lesson-glossary";
 import { useLessonGlossary } from "./lesson-glossary";
-
-const CircularExplorer = dynamic(()=>import("./circular-explorer"));
-const EquilibriumExplorer = dynamic(()=>import("./equilibrium-explorer"));
-const ProjectilesExplorer = dynamic(()=>import("./projectiles-explorer"));
-const PgfExplorer = dynamic(()=>import("./pgf-explorer"));
-const MotionExplorer = dynamic(()=>import("./motion-explorer"));
-const HookeExplorer = dynamic(()=>import("./hooke-explorer"));
+import { StudyExplorer } from "./study-explorer";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
@@ -180,18 +173,15 @@ export function StudyExampleList({ study, examples }: { study: StudyLesson; exam
 const labels = { key: "Key idea", mistake: "Common mistake", tip: "Exam tip" };
 const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
-    case "motionlab":
-      return <MotionExplorer chapter={block.chapter} mode={block.mode}/>;
     case "paperTest":
       return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions}/></div>;
+    case "motionlab":
     case "hooke":
-      return <HookeExplorer exploration={block.exploration}/>;
+    case "mechanics":
+    case "exploration":
+      return <StudyExplorer block={block} />;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
-    case "mechanics":
-      return block.chapter==="circular"?<CircularExplorer key={block.id} exploration={block.exploration}/>:block.chapter==="equilibrium"?<EquilibriumExplorer key={block.id} exploration={block.exploration}/>:<ProjectilesExplorer key={block.id} exploration={block.exploration}/>;
-    case "exploration":
-      return <PgfExplorer exploration={block.exploration} moments={block.moments} />;
     case "check":
       return <YourTurn check={block} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
     case "further":

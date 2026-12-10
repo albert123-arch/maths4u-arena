@@ -150,6 +150,7 @@ import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision
 import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision, studyPrecisionPolicy, type LessonPrecision } from "./lesson-answer-precision";
 import { mixedNumberFeedback } from "./mixed-number";
 import type { StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
+import type { SquareExample } from "./square-model";
 
 import {mechanicsInput} from "./mechanics-answer-spec";
 type Retry = { answer: string; feedback: string }[];
@@ -383,7 +384,16 @@ function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, 
   };
 }
 
-export function studyLayout(lessonId: string, version?: string) {
+const exampleSteps = (example: AuthoredLesson["examples"][number]) => example.solution.map(step => renderContent(step));
+
+export function studyExampleSolution(lessonId: string, index: number, version?: string) {
+  const example = lessonById(lessonId, version)?.examples[index];
+  return example && exampleSteps(example);
+}
+
+export function studyLayout(lessonId: string, version: string | undefined, includeExampleSolutions: false): { study: StudyLesson; examples: SquareExample[] } | undefined;
+export function studyLayout(lessonId: string, version?: string): { study: StudyLesson; examples: (SquareExample & { steps: string[] })[] } | undefined;
+export function studyLayout(lessonId: string, version?: string, includeExampleSolutions = true) {
   const lesson = lessonById(lessonId, version);
   if (!lesson) return undefined;
   const inherited = examPaths[lessonId] ?? lesson.examPractice;
@@ -416,7 +426,7 @@ export function studyLayout(lessonId: string, version?: string) {
     title: example.title,
     question: renderContent(example.question),
     solution: "",
-    steps: example.solution.map(step => renderContent(step)),
+    ...(includeExampleSolutions && { steps: exampleSteps(example) }),
   }));
   return /^fm_(?:hooke|variable|momentum)_/.test(lessonId)?hookeInputLabels({study,examples}):{study,examples};
 }

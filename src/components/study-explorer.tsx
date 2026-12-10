@@ -1,0 +1,26 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ExplorerBlock } from "@/lib/classroom-presentation-model";
+
+const CircularExplorer = dynamic(() => import("./circular-explorer"));
+const EquilibriumExplorer = dynamic(() => import("./equilibrium-explorer"));
+const ProjectilesExplorer = dynamic(() => import("./projectiles-explorer"));
+const PgfExplorer = dynamic(() => import("./pgf-explorer"));
+const MotionExplorer = dynamic(() => import("./motion-explorer"));
+const HookeExplorer = dynamic(() => import("./hooke-explorer"));
+
+export function StudyExplorer({ block }: { block: ExplorerBlock }) {
+  switch (block.kind) {
+    case "motionlab":
+      return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
+    case "hooke":
+      return <HookeExplorer exploration={block.exploration} />;
+    case "exploration":
+      return <PgfExplorer exploration={block.exploration} moments={block.moments} />;
+    case "mechanics":
+      if (block.chapter === "circular") return <CircularExplorer key={block.id} exploration={block.exploration} />;
+      if (block.chapter === "equilibrium") return <EquilibriumExplorer key={block.id} exploration={block.exploration} />;
+      return <ProjectilesExplorer key={block.id} exploration={block.exploration} />;
+  }
+}

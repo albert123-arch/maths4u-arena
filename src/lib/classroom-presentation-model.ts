@@ -1,0 +1,38 @@
+import type { StudyBlock, StudyFigure } from "./study-lesson-model";
+
+export type ExplorerBlock = Extract<StudyBlock, { kind: "mechanics" | "motionlab" | "hooke" | "exploration" }>;
+
+export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
+  return block.kind === "mechanics" || block.kind === "motionlab" || block.kind === "hooke" || block.kind === "exploration";
+}
+
+export type ClassroomQuestion = { taskId: string; versionId: string; title: string };
+export type ClassroomSolution = { kind: "question"; question: ClassroomQuestion } | { kind: "example" | "check"; ref: string };
+
+export type ClassroomSlide = { id: string; title: string; minutes?: number; note?: string } & (
+  | { kind: "text"; html: string; figure?: StudyFigure; href?: string; options?: { label: string; choices: string[] }[] }
+  | { kind: "explorer"; block: ExplorerBlock }
+  | { kind: "question"; question: ClassroomQuestion; href?: string }
+  | { kind: "solution"; source: ClassroomSolution }
+);
+
+export type ClassroomDeck = {
+  title: string;
+  back: string;
+  lesson?: { id: string; version: string };
+  minutes?: number;
+  slides: ClassroomSlide[];
+};
+
+export function classroomQuestionSlides(question: ClassroomQuestion, title: string, homework?: { href: string; minutes: number }): ClassroomSlide[] {
+  return [
+    { id: question.taskId, title, note: question.title, kind: "question", question, ...homework },
+    { id: question.taskId + "-solution", title: "Worked solution", note: question.title, kind: "solution", source: { kind: "question", question } },
+  ];
+}
+
+export const classroomSelectionPath = "/teacher/board/selection/classroom";
+
+export function classroomQuestionHref(taskId: string, versionId: string, back?: string) {
+  return classroomSelectionPath + "?" + new URLSearchParams({ taskId, versionId, ...(back && { back }) });
+}

@@ -198,12 +198,16 @@ export async function topicContent(actor: Actor | null, id: string, lang: string
     course: { id: c.id, slug: c.slug, title: displayTitle(localized(c.texts, lang).title) }, chapter: { id: l.topicId, title: displayTitle(localized(l.topic.texts, lang).title) }, previous: topics[i - 1] ?? null, next: topics[i + 1] ?? null,synthetic:false,cambridgeCount:topics[i].cambridgeCount,redirectTo:navigation??undefined };
 }
 
-export async function basket(actor: Actor, lang: string) {
+export async function basketSelection(actor: Actor) {
   teacher(actor);
   const saved = await db().taskBasket.findUnique({ where: { userId: actor.id } });
-  const ids = z.array(z.string()).max(50).parse(saved?.taskIds ?? []);
+  return { revision: saved?.revision ?? 0, taskIds: z.array(z.string()).max(50).parse(saved?.taskIds ?? []) };
+}
+
+export async function basket(actor: Actor, lang: string) {
+  const { revision, taskIds: ids } = await basketSelection(actor);
   const tasks = await db().task.findMany({ where: { AND: [await taskPermission(actor), { id: { in: ids } }] }, include: { versions: { take: 1, orderBy: { number: "desc" }, include: versionInclude } } });
-  return { revision: saved?.revision ?? 0, taskIds: ids, items: ids.map(id => {
+  return { revision, taskIds: ids, items: ids.map(id => {
     const task = tasks.find(t => t.id === id), v = task?.versions[0];
     return v ? { id, available: !task!.examArchivedAt, public: task!.visibility === "PUBLIC", title: localized(v.texts, lang).title, points: v.parts.reduce((n, p) => n + p.maxPoints, 0), version: publicVersion(v, lang) }
       : { id, available: false, public: false, title: "", points: 0, version: null };

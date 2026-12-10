@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useContext, useRef, useState, type ReactNode } from "react";
 import type { PresentationsDto } from "@/lib/presentations";
+import { classroomQuestionHref } from "@/lib/classroom-presentation-model";
 import { ActionButton, ActorContext, useLocale, useResource } from "./ui";
 import { useTaskBasket } from "./task-basket";
 import { useView } from "./view-state";
@@ -58,8 +59,8 @@ export function CourseTools({ courseId, chapterId }: { courseId: string; chapter
   </ToolsMenu>;
 }
 
-export function LessonTools({ lessonId, hasQuestions, revisionHref, packageKey, editable }: {
-  lessonId: string; hasQuestions: boolean; revisionHref?: string; packageKey?: string; editable?: boolean;
+export function LessonTools({ lessonId, hasQuestions, revisionHref, packageKey, editable, classroom }: {
+  lessonId: string; hasQuestions: boolean; revisionHref?: string; packageKey?: string; editable?: boolean; classroom?: boolean;
 }) {
   const { t } = useLocale(), { teacher, admin } = useStaffTools();
   const [opened, setOpened] = useState(false);
@@ -68,6 +69,7 @@ export function LessonTools({ lessonId, hasQuestions, revisionHref, packageKey, 
   if (!teacher) return null;
   const presentations = `/teacher/presentations/${id}`;
   return <ToolsMenu label={t("Инструменты урока", "Lesson tools")} onOpen={() => setOpened(true)}>
+    {classroom && <Link prefetch={false} href={`/teacher/board/${id}/classroom`}>{t("Режим класса", "Classroom Mode")}</Link>}
     {!isLoading && !error && !!data?.items.length && <Link prefetch={false} href={`/teacher/board/${id}`}>{t("Провести урок", "Teach lesson")}</Link>}
     {!isLoading && !error && data && <Link prefetch={false} href={presentations + "?new=1"}>{t("Создать презентацию", "Create presentation")}</Link>}
     {!isLoading && !error && !!data?.items.length && <Link prefetch={false} href={presentations}>{t("Управлять презентациями", "Manage presentations")}</Link>}
@@ -86,13 +88,14 @@ export function LessonTools({ lessonId, hasQuestions, revisionHref, packageKey, 
   </ToolsMenu>;
 }
 
-export function QuestionTools({ taskId, selectable = false, editable = false }: {
-  taskId: string; selectable?: boolean; editable?: boolean;
+export function QuestionTools({ taskId, selectable = false, editable = false, versionId, back }: {
+  taskId: string; selectable?: boolean; editable?: boolean; versionId?: string; back?: string;
 }) {
   const { t } = useLocale(), { teacher, admin } = useStaffTools(), basket = useTaskBasket();
-  if (!teacher || (!admin && !(selectable && basket.data) && !editable)) return null;
+  if (!teacher || (!admin && !(selectable && basket.data) && !editable && !versionId)) return null;
   const selected = basket.selection.includes(taskId);
   return <ToolsMenu label={t("Инструменты задачи", "Question tools")}>
+    {versionId && <Link prefetch={false} href={classroomQuestionHref(taskId, versionId, back)}>{t("Показать задачу на доске", "Present question")}</Link>}
     {selectable && basket.data && <ActionButton secondary
       label={selected ? t("Убрать из набора", "Remove from question set") : t("Добавить в набор", "Select question")}
       action={() => basket.change(ids => ids.includes(taskId) ? ids.filter(id => id !== taskId) : [...ids, taskId])} />}

@@ -187,7 +187,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       {lesson.summaryHtml ? <p dangerouslySetInnerHTML={{ __html: lesson.summaryHtml }} /> : <p>{topic.summary}</p>}
       <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>
       {contextualTools && <LessonTools key={topic.lessonId} lessonId={topic.lessonId} hasQuestions={!!lesson.questions.length}
-        packageKey={topic.packageKey} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
+        packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
       {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
     </header>
     {!inCourseReader && navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {

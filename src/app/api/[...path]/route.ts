@@ -22,6 +22,7 @@ import { auditStorage, retryDeletedCleanup } from "@/lib/storage-maintenance";
 import { checkBankStructure, beginBank, bankStatus, stageBankBatch, bankAssetStatus, stageBankFile, checkBankTasks, applyBankTasks, applyBankStructure } from "@/lib/bank-import";
 import { requestDiagnostic } from "@/lib/request-diagnostic";
 import { lessonPresentations, changePresentation } from "@/lib/presentations";
+import { classroomLesson, classroomLessonSolution, classroomSelection } from "@/lib/classroom-presentation";
 import { studentProgress, myProgress } from "@/lib/student-progress";
 import { classProgress } from "@/lib/class-progress";
 import { bookmarkTask, followCourse } from "@/lib/personal-learning";
@@ -341,6 +342,13 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (method === "GET") return json(await lessonPresentations(actor, parts[2], lang));
       if (method === "POST") return json(await changePresentation(actor, parts[2], input));
     }
+    if (parts[0] === "teaching" && parts[1] === "topics" && parts[3] === "classroom" && parts.length === 4 && method === "GET") {
+      const kind = url.searchParams.get("kind");
+      if (!kind) return json(await classroomLesson(actor, parts[2]));
+      return json(await classroomLessonSolution(actor, parts[2], { kind, ref: url.searchParams.get("ref"), version: url.searchParams.get("version") }));
+    }
+    if (route === "teaching/classroom/selection" && method === "GET")
+      return json(await classroomSelection(actor, { taskId: url.searchParams.get("taskId") ?? undefined, versionId: url.searchParams.get("versionId") ?? undefined }, lang));
     if (route === "learning/pure1-review" && method === "GET") return json(await pure1Review(actor));
     if (route === "study/start" && method === "POST") { await rateLimit("practice:" + actor.id, 60, 3600); return json(await beginStudy(actor, input, lang), 201); }
     if (parts[0] === "study" && parts[1] === "topics" && parts.length === 3 && method === "GET") return json(await topicStudy(actor, parts[2], lang, Number(url.searchParams.get("page") ?? 1)));
@@ -364,8 +372,13 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
         versions: records.map(({ number, createdAt }) => ({ number, createdAt })) });
     }
     if (route === "basket" && method === "GET") return json(await basket(actor, lang));
-    if (parts[0] === "teacher" && parts[1] === "tasks" && parts[3] === "preview" && parts.length === 4 && method === "GET")
-      return json(await teacherTaskPreview(actor, parts[2], { versionId: url.searchParams.get("versionId") ?? undefined }, lang));
+    if (parts[0] === "teacher" && parts[1] === "tasks" && parts[3] === "preview" && parts.length === 4 && method === "GET") {
+      const preview = await teacherTaskPreview(actor, parts[2], { versionId: url.searchParams.get("versionId") ?? undefined }, lang);
+      const resource = url.searchParams.get("resource");
+      if (resource === "question") return json(preview.question);
+      if (resource === "solution") return json(preview.solution.html.trim() || preview.solution.assets.length ? preview.solution : preview.answers);
+      return json(preview);
+    }
     if (route === "teacher/package-task-preview" && method === "GET") {
       const preview = await teacherPackageTaskPreview(actor, { lessonId: url.searchParams.get("lessonId") ?? undefined, uid: url.searchParams.get("uid") ?? undefined, version: url.searchParams.get("version") ?? undefined }, lang);
       if (url.searchParams.get("questionOnly") !== "1") return json(preview);

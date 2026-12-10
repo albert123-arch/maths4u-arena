@@ -154,3 +154,17 @@ Administrators can open the existing editor for database-managed lessons and eli
 - At 1280 and 375 px, guest, student, teacher and administrator sessions showed the same published lesson question IDs. The browser checked menu availability, Escape and focus return, and direct API denials for guests and students.
 - A synthetic teacher selected a question, verified both assignment defaults and the A4 sheet, attached a temporary presentation, opened SmartBoard and tested its blanking control. The test removed the temporary link and restored the question set.
 - A synthetic administrator opened both version histories, ran the package dry run and opened the existing question and lesson editors. View as student checked an answer and opened a worked solution with the same saved progress before and after. View as teacher kept the contextual staff menus hidden and the protected staff requests rejected.
+
+## Stage 8 · 10 December 2026
+
+Classroom Mode launches from a structured lesson with a published content package, a question's contextual menu or the existing question basket. It uses the SmartBoard viewport and fullscreen controls. Its slide layout enlarges KaTeX and fits the existing diagrams to the board. Previous, Next and Exit classroom stay visible, and the arrow keys change slides without taking over the explorer's controls.
+
+The Moments plan allocates 40 minutes across learning objectives, short explanation and the interactive model, a worked example, Stop and think, independent practice, and homework. It uses the published lesson edition and links the homework to its exact question. Prompts and solutions sit on separate slides. Classroom Mode requests worked solutions only on reveal and matches question resources to their immutable versions.
+
+The ordered question basket and existing teacher-preview permissions are reused. Classroom routes require a teacher or administrator outside preview mode. The board reads materials without recording study activity or assigning work. Existing attached presentations still open in SmartBoard.
+
+### Verification
+
+- Webpack standalone build, TypeScript, focused ESLint and 51 native tests passed.
+- Chromium verified the complete Moments sequence for a teacher at 1280 px and an administrator at 375 px. Checks covered fullscreen and exit, keyboard navigation, isolated slider controls, KaTeX, the homework diagram, and deferred solution requests. The board emitted only reads and made no basket or progress requests.
+- Browser checks also covered ordered basket and single-question launch, immutable version rejection, return to a filtered library and the original question anchor, and fullscreen and blanking on the existing SmartBoard. Guest, student and role-preview requests were denied. The existing worked-solution flow in View as student passed.
