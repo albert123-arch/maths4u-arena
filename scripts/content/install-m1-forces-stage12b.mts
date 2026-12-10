@@ -50,8 +50,12 @@ const pure3Editions = {
 };
 const pure3Flags = Object.entries(pure3Editions).filter(([flag]) => process.argv.includes("--p3-" + flag));
 const pure3Edition = pure3Flags[0];
-assert([friction, connected, generalMotion, momentum, workEnergy, power].filter(Boolean).length + statisticsFlags.length + pure3Flags.length <= 1);
-const editions = pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Edition[1] }]
+const furtherCalculus = process.argv.includes("--p3-further-calculus");
+assert([friction, connected, generalMotion, momentum, workEnergy, power, furtherCalculus].filter(Boolean).length + statisticsFlags.length + pure3Flags.length <= 1);
+const editions = furtherCalculus ? [
+  { key: "9709-p3-differentiation", baseline: "1.1.0", keep: 90, add: 8 },
+  { key: "9709-p3-integration", baseline: "1.1.0", keep: 90, add: 27 },
+] : pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Edition[1] }]
   : statsEdition ? [{ key: "9709-s1-" + statsEdition[0], keep: 240, ...statsEdition[1] }] : power ? [
   { key: "9709-m1-energy-work-power", baseline: "1.1.0", keep: 139, add: 26 },
 ] : workEnergy ? [
@@ -70,8 +74,9 @@ const editions = pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Ed
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", keep: 55, add: 56 },
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
-const version = connected ? "1.3.0" : friction || generalMotion || power ? "1.2.0" : "1.1.0";
-const evidencePath = pure3Edition ? ".local/stage12d-" + pure3Edition[0] : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
+const version = connected ? "1.3.0" : friction || generalMotion || power || furtherCalculus ? "1.2.0" : "1.1.0";
+const evidencePath = furtherCalculus ? ".local/stage12d-further-calculus" : pure3Edition ? ".local/stage12d-" + pure3Edition[0]
+  : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";

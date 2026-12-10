@@ -36,6 +36,7 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
   const explorer = blocks.find(block => block.kind === "frictionLab" || block.kind === "generalMotionLab" ||
     block.kind === "momentumLab" || block.kind === "workEnergyLab" || block.kind === "powerLab") ?? blocks.find(isExplorerBlock);
   const connected = blocks.find(block => block.kind === "connectedLab");
+  const furtherCalculus = blocks.find(block => block.kind === "furtherCalculusLab");
   const explanation = blocks.find(block => block.kind === "key") ?? blocks.find(block => block.kind === "text");
   const worked = blocks.find(block => block.kind === "example");
   const exampleIndex = worked?.index ?? 0, example = layout.examples[exampleIndex];
@@ -51,6 +52,8 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
     ...(explorer ? [{ id: "explore", title: "Explore the model", minutes: 4, kind: "explorer" as const, block: explorer }] : []),
     ...(connected && connected !== explorer ? [{ id: "explore-connected", title: "Explore the connected particles", minutes: 4,
       kind: "explorer" as const, block: connected }] : []),
+    ...(furtherCalculus && furtherCalculus !== explorer ? [{ id: "explore-further-calculus", title: "Explore the further calculus model", minutes: 4,
+      kind: "explorer" as const, block: furtherCalculus }] : []),
     ...(example ? [{
       id: "example", title: "Worked example", note: example.title, minutes: 8, kind: "text" as const, html: example.question,
     }, {

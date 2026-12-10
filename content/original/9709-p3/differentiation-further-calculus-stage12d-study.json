@@ -1,0 +1,71 @@
+{
+  "orig_9709_p3_diff_chain": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-inverse",
+        "title": "From a tangent to an inverse derivative",
+        "label": "From a tangent to an inverse derivative",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Derive an inverse tangent derivative and use it in a tangent or normal problem.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Read \\(\\tan^{-1}x\\) as the angle whose tangent is \\(x\\), chosen between \\(-\\pi/2\\) and \\(\\pi/2\\). The reciprocal of tangent is \\(\\cot x\\). To explain the derivative, make the angle the dependent variable and apply tangent to both sides. The factor \\(dy/dx\\) appears because the angle varies with \\(x\\). If a question supplies a starting equation, keep it visible in your derivation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/lesson-8-1.svg",
+              "alt": "The curve is falling at $(1,0)$. The normal has positive gradient. The two axes use different scales.",
+              "caption": "<p>The curve is falling at \\((1,0)\\). The normal has positive gradient. The two axes use different scales.</p>",
+              "width": 448,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-inverse",
+            "title": "Evaluate a nested inverse tangent derivative",
+            "prompt": "<p>Find the gradient of \\(y=\\arctan(e^x)\\) at \\(x=\\ln 3\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact gradient",
+                "expected": "3/10",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Identify the inner function.</p>",
+            "solution": "<p>\\(y&#x27;=e^x/(1+e^{2x})\\).</p><p>At the point this is \\(3/(1+9)\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Squaring only the last term of \\(g(x)\\) changes the denominator. Enclose the entire expression in brackets.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "From a tangent to an inverse derivative",
+        "question": "<p>Starting with \\(\\tan y=1-x^3\\), derive \\(dy/dx\\) in terms of \\(x\\).</p>",
+        "solution": [
+          "<p>Differentiate implicitly to get \\(\\sec^2 y\\,dy/dx=-3x^2\\).</p>",
+          "<p>The identity gives \\(\\sec^2 y=1+\\tan^2 y=1+(1-x^3)^2\\).</p>",
+          "<p>Division gives \\(dy/dx=-3x^2/[1+(1-x^3)^2]\\). The denominator stays positive.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Elementary derivatives</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Derivative</th><th scope=\"col\">Where it applies</th></tr></thead><tbody><tr><th scope=\"row\">\\(e^x\\)</th><td>\\(e^x\\)</td><td>All real inputs</td></tr><tr><th scope=\"row\">\\(\\ln x\\)</th><td>\\(\\frac1x\\)</td><td>\\(x>0\\)</td></tr><tr><th scope=\"row\">\\(\\sin x\\)</th><td>\\(\\cos x\\)</td><td>Radians</td></tr><tr><th scope=\"row\">\\(\\cos x\\)</th><td>\\(-\\sin x\\)</td><td>Radians</td></tr><tr><th scope=\"row\">\\(\\tan x\\)</th><td>\\(\\sec^2x\\)</td><td>Radians, \\(\\cos x\\ne0\\)</td></tr><tr><th scope=\"row\">\\(\\arctan x\\)</th><td>\\(\\frac1{1+x^2}\\)</td><td>All real inputs</td></tr></tbody></table></div><h2>Apply the chain rule</h2><p>\\(\\big(f(u)\\big)'=f'(u)u'\\). Keep the inner expression.</p><p>\\(\\big(e^u\\big)'=u'e^u\\), \\(\\big(\\ln u\\big)'=\\frac{u'}u\\) for \\(u>0\\), and \\(\\big(\\arctan u\\big)'=\\frac{u'}{1+u^2}\\).</p><p>Example: \\(\\big(\\sin(4x-1)\\big)'=4\\cos(4x-1)\\).</p>",
+      "checks": "<ul><li>Keep coefficients and signs.</li><li>Convert a degree variable to radians before differentiating.</li><li>Check all signs when solving a squared equation for a gradient.</li></ul>",
+      "examTip": "<p>Write the derivative before substituting a point. Check logarithm arguments and any zero denominator in the original function.</p><p>The argument stays in the outer derivative. Remember the derivative of the argument as a separate factor.</p><p>MF19 gives the basic derivative. For a proof, show how the original equation produces that derivative.</p>"
+    }
+  }
+}

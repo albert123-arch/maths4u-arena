@@ -34,8 +34,8 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, r
 | 5 | Integration | `9709_P3_Chapter05_Integration.zip` | [Integrated locally · 1.1.0](arena-stage12d-integration.md) |
 | 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-numerical-methods.md) |
 | 7 | Further algebra | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-further-algebra.md) |
-| 8 | Further calculus | `9709_P3_06-11_Codex.zip` | Next |
-| 9 | Vectors | `9709_P3_06-11_Codex.zip` | Queued |
+| 8 | Further calculus | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.2.0](arena-stage12d-further-calculus.md) |
+| 9 | Vectors | `9709_P3_06-11_Codex.zip` | Next |
 | 10 | Differential equations | `9709_P3_06-11_Codex.zip` | Queued |
 | 11 | Complex numbers | `9709_P3_06-11_Codex.zip` | Queued |
 

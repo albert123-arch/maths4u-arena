@@ -1,0 +1,370 @@
+{
+  "orig_9709_p3_int_trig_log": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-numerator",
+        "title": "Read the numerator first",
+        "label": "Read the numerator first",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Distinguish logarithmic and inverse tangent contributions in a rational integral.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Before splitting a denominator into factors, differentiate it mentally. If part of the numerator matches that derivative, extract a logarithm. A constant left over a positive quadratic usually leads to an inverse tangent after completing a square. Both contributions can occur in one answer. On a symmetric interval, an odd term integrates to zero even if it would have produced a logarithm in a primitive.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/8A.svg",
+              "alt": "For $(2x+3)/(x^2+4)$ the odd part changes sign at zero. The even part stays positive.",
+              "caption": "<p>For \\((2x+3)/(x^2+4)\\) the odd part changes sign at zero. The even part stays positive.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-numerator",
+            "title": "Use odd symmetry before integrating",
+            "prompt": "<p>Evaluate \\(\\int _{-1}^1(7x^3+2)/(1+x^2)\\,dx\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact integral",
+                "expected": "pi",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Separate by parity.</p>",
+            "solution": "<p>The cubic term gives zero by symmetry.</p><p>The rest gives \\(2[\\arctan x]_{-1}^1=\\pi\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The shift in a completed square also changes the argument of the inverse tangent.</p>"
+          },
+          {
+            "kind": "furtherCalculusLab",
+            "id": "p3-further-calculus-lab-numerator",
+            "lab": "numerator"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read the numerator first",
+        "question": "<p>Evaluate \\(\\int_0^2(2x+3)/(x^2+4)\\,dx\\).</p>",
+        "solution": [
+          "<p>The term \\(2x\\) matches the derivative of \\(x^2+4\\). Its contribution is \\([\\ln(x^2+4)]_0^2=\\ln 2\\).</p>",
+          "<p>For the remaining term use \\((3/2)[\\arctan(x/2)]_0^2=3\\pi/8\\).</p>",
+          "<p>Adding gives \\(\\ln2+3\\pi/8\\). Both contributions are positive on this interval.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose an identity</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">What you see</th><th scope=\"col\">Rewrite before integrating</th></tr></thead><tbody><tr><th scope=\"row\">\\(\\sin^2u\\)</th><td>\\(\\frac{1-\\cos(2u)}2\\)</td></tr><tr><th scope=\"row\">\\(\\cos^2u\\)</th><td>\\(\\frac{1+\\cos(2u)}2\\)</td></tr><tr><th scope=\"row\">\\(\\sin u\\cos u\\)</th><td>\\(\\frac12\\sin(2u)\\)</td></tr><tr><th scope=\"row\">\\(\\tan u\\)</th><td>\\(\\frac{\\sin u}{\\cos u}\\), compare with the derivative of \\(\\cos u\\)</td></tr></tbody></table></div><h2>Match a logarithmic derivative</h2><p>When the numerator is \\(k f'(x)\\), the primitive of \\(\\frac{kf'(x)}{f(x)}\\) is \\(k\\ln|f(x)|+C\\) wherever \\(f\\ne0\\).</p><p>Example: \\(\\int\\tan(2x)\\,\\mathrm dx=-\\frac12\\ln|\\cos(2x)|+C\\), wherever it is defined.</p>",
+      "checks": "<ul><li>Double the whole angle.</li><li>Keep both the outside multiplier and the sign of the inner slope.</li><li>Locate any denominator zeros before evaluating a definite integral.</li></ul>",
+      "examTip": "<p>Derive or write the identity before integrating. If the interval crosses a singularity, the ordinary endpoint subtraction does not apply.</p><p>An identity holds before and after the transformation. Carry the same argument and integration limits through the steps.</p><p>For a general logarithmic derivative use \\(\\ln|D|\\) on an interval with \\(D\\ne0\\). Check positivity before dropping the modulus.</p>"
+    }
+  },
+  "orig_9709_p3_int_substitution": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-substitution",
+        "title": "Change the variable and its limits",
+        "label": "Change the variable and its limits",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Carry out a given substitution in either direction, including a decreasing substitution.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A substitution changes the scale on the horizontal axis. The differential records that change. Write a small table of corresponding endpoints, then transform the integrand and differential together. A decreasing substitution reverses the order of the endpoints. Keep the resulting minus sign until you decide whether to reverse the new limits. In an indefinite integral, return to the original variable at the end.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/8B.svg",
+              "alt": "For $u=4-x^2$, the endpoints $0.4$ and $1.7$ map to $3.84$ and $1.11$ respectively.",
+              "caption": "<p>For \\(u=4-x^2\\), the endpoints \\(0.4\\) and \\(1.7\\) map to \\(3.84\\) and \\(1.11\\) respectively.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-substitution",
+            "title": "Simplify a reciprocal radical by substitution",
+            "prompt": "<p>Find \\(\\int _0^3 dx/[\\sqrt {1+x}(1+\\sqrt {1+x})]\\) exactly.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact integral",
+                "expected": "2*log(3/2)",
+                "type": "number",
+                "constant": {
+                  "kind": "log"
+                }
+              }
+            ],
+            "hint": "<p>Try \\(u=\\sqrt {1+x}\\).</p>",
+            "solution": "<p>\\(dx=2u\\,du\\) with \\(u=1,2\\).</p><p>Evaluate \\(2[\\ln(1+u)]_1^2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reversing the limits twice silently changes the answer. Mark which operation absorbs the minus sign.</p>"
+          },
+          {
+            "kind": "furtherCalculusLab",
+            "id": "p3-further-calculus-lab-substitution",
+            "lab": "substitution"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Change the variable and its limits",
+        "question": "<p>Use \\(u=4-x^2\\) to find \\(\\int_1^2 2x(4-x^2)^2\\,dx\\).</p>",
+        "solution": [
+          "<p>Here \\(du=-2x\\,dx\\). At \\(x=1\\), \\(u=3\\). At \\(x=2\\), \\(u=0\\).</p>",
+          "<p>The transformed integral is \\(-\\int_3^0 u^2\\,du=\\int_0^3 u^2\\,du\\).</p>",
+          "<p>Evaluate \\([u^3/3]_0^3=9\\). The original integrand was non-negative, so the sign is plausible.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Replace every part of the integral</h2><p>For \\(u=g(x)\\), write \\(\\mathrm du=g'(x)\\,\\mathrm dx\\). Rewrite any remaining \\(x\\) factors in terms of \\(u\\).</p><h2>Finish in the right variable</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integral type</th><th scope=\"col\">How to finish</th></tr></thead><tbody><tr><th scope=\"row\">Indefinite</th><td>Restore the original variable and add \\(C\\).</td></tr><tr><th scope=\"row\">Definite</th><td>Use the transformed limits in their given order, or restore the original variable and keep the original limits.</td></tr></tbody></table></div><h2>One example</h2><p>\\(\\int_0^4\\sqrt{9-2x}\\,\\mathrm dx\\) becomes \\(-\\frac12\\int_9^1u^{\\frac12}\\,\\mathrm du\\) with \\(u=9-2x\\). Swap the limits to find \\(\\frac13(27-1)=\\frac{26}3\\).</p>",
+      "checks": "<ul><li>Form the new differential with its sign and scale.</li><li>Rewrite the entire integrand in one variable.</li><li>Use endpoint values for the variable in the antiderivative.</li></ul>",
+      "examTip": "<p>With \\(u=\\sin x\\), keep one \\(\\cos x\\) for the differential and replace each extra \\(\\cos^2x\\) by \\(1-u^2\\).</p><p>A decreasing substitution reverses the transformed limits. Keep the minus sign from its differential until you reverse those limits.</p><p>For a given transformed integral, show the endpoint calculations even when the target limits are printed.</p>"
+    }
+  },
+  "orig_9709_p3_int_partial_fractions": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-rational",
+        "title": "Decide what each factor contributes",
+        "label": "Decide what each factor contributes",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Integrate rational functions with repeated or quadratic factors and identify inadmissible intervals.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Check the degree before choosing a decomposition. Divide first when the numerator has at least the degree of the denominator. A repeated factor needs every power up to its multiplicity. The simple term generates a logarithm, while a higher power follows the power rule. Above an irreducible quadratic allow a linear numerator. Retain the excluded points of the original fraction throughout.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/lesson-8-4.svg",
+              "alt": "The three contributions in Worked Example 1 need different integration rules.",
+              "caption": "<p>The three contributions in Worked Example 1 need different integration rules.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-rational",
+            "title": "Rewrite a rational integrand before evaluating",
+            "prompt": "<p>Find \\(\\int _{-1}^1 x^2/(x^2+1)\\,dx\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact integral",
+                "expected": "2-pi/2",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Divide before integrating.</p>",
+            "solution": "<p>Write \\(1-1/(1+x^2)\\).</p><p>Evaluate \\([x-\\arctan x]_{-1}^1\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A log for every term would mishandle a repeated power.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Decide what each factor contributes",
+        "question": "<p>Evaluate \\(\\int_2^3 (x^2+1)/(x-1)^2\\,dx\\).</p>",
+        "solution": [
+          "<p>Using \\(x=(x-1)+1\\) gives \\(x^2+1=(x-1)^2+2(x-1)+2\\).</p>",
+          "<p>Divide through to obtain \\(1+2/(x-1)+2/(x-1)^2\\). Every denominator is positive here.</p>",
+          "<p>Use \\([x+2\\ln(x-1)-2/(x-1)]_2^3\\). The upper value is \\(2+2\\ln2\\) and the lower is zero.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Start with a proper fraction</h2><p>If the degrees are equal, subtract the constant quotient times the denominator. Decompose the remainder.</p><h2>Match each term to its integral</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Partial fraction</th><th scope=\"col\">Antiderivative term</th></tr></thead><tbody><tr><th scope=\"row\">\\(\\frac{A}{ax+b}\\)</th><td>\\(\\frac Aa\\ln|ax+b|\\)</td></tr><tr><th scope=\"row\">\\(\\frac D{(ax+b)^2}\\)</th><td>\\(-\\frac{D}{a(ax+b)}\\)</td></tr><tr><th scope=\"row\">\\(\\frac{Bx+D}{x^2+a^2}\\)</th><td>\\(\\frac B2\\ln(x^2+a^2)+\\frac Da\\tan^{-1}\\!\\left(\\frac xa\\right)\\)</td></tr></tbody></table></div><h2>One example</h2><p>\\(\\frac{5x+7}{(x+1)(x+3)}=\\frac1{x+1}+\\frac4{x+3}\\) gives \\(\\ln|x+1|+4\\ln|x+3|+C\\).</p>",
+      "checks": "<ul><li>Include every power of a repeated factor.</li><li>Check the chain multiplier on a logarithm.</li><li>Check both limits and the interval for poles.</li></ul>",
+      "examTip": "<p>Use absolute values in logarithms of signed linear factors. An antiderivative is valid on each interval where the original function is defined.</p><p>Repeated factors need every denominator power in the decomposition. A squared denominator integrates to a reciprocal term.</p><p>Clear denominators once more to check the coefficients before using them in later parts.</p>"
+    }
+  },
+  "orig_9709_p3_int_parts": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-parts",
+        "title": "Predict the integral left over",
+        "label": "Predict the integral left over",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose factors, apply integration by parts repeatedly and recognise when to change method.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Integrating the product rule gives the formula below. It trades one integral for another, so predict the new integrand before committing. A polynomial loses a degree on differentiation. A logarithm or an inverse tangent produces a rational derivative that may combine with the other factor. Even a single logarithm can be viewed as a product with \\(1\\). For example, taking \\(u=\\ln x\\) and \\(dv=dx\\) gives \\(x\\ln x-x+C\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/8C.svg",
+              "alt": "For $x^2e^x$, differentiating the power twice reduces its degree from two to one and then to zero.",
+              "caption": "<p>For \\(x^2e^x\\), differentiating the power twice reduces its degree from two to one and then to zero.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-parts",
+            "title": "Use a known integral to evaluate a related derivative",
+            "prompt": "<p>Given \\(\\int _0^1 f(x)\\,dx=5\\) and \\(f(1)=7\\), find \\(\\int _0^1xf&#x27;(x)\\,dx\\) for a continuously differentiable \\(f\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact integral",
+                "expected": "2",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Differentiate \\(xf(x)\\).</p>",
+            "solution": "<p>\\(\\int _0^1xf&#x27;(x)\\,dx=[xf(x)]_0^1-\\int _0^1 f(x)\\,dx\\).</p><p>This gives \\(7-5=2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keep a bracket round the entire second result when subtracting it.</p>"
+          },
+          {
+            "kind": "furtherCalculusLab",
+            "id": "p3-further-calculus-lab-parts",
+            "lab": "parts"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Predict the integral left over",
+        "question": "<p>Find \\(\\int x^2e^x\\,dx\\).</p>",
+        "solution": [
+          "<p>Take \\(u=x^2\\) and \\(dv=e^x\\,dx\\). Thus \\(du=2x\\,dx\\) and \\(v=e^x\\).</p>",
+          "<p>The first pass gives \\(x^2e^x-2\\int xe^x\\,dx\\). The remaining power is now one.</p>",
+          "<p>A second pass gives \\(\\int xe^x\\,dx=xe^x-e^x+C\\). Combine to get \\(e^x(x^2-2x+2)+C\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Reverse the product rule: \\(\\int uv'\\,dx=uv-\\int u'v\\,dx\\). Pick \\(u\\) to simplify by differentiation and \\(v'\\) to give an easy primitive.</p>",
+      "checks": "<div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Useful choice</th></tr></thead><tbody><tr><th scope=\"row\">Polynomial times \\(e^{kx}\\) or \\(\\sin kx\\)</th><td>Take the polynomial as \\(u\\). Repeat if a polynomial factor remains.</td></tr><tr><th scope=\"row\">\\(\\ln x\\) or \\(\\arctan x\\)</th><td>Take the named function as \\(u\\). With an isolated function use \\(v'=1\\). If the remainder includes \\(\\frac{x^2}{1+x^2}\\), rewrite it as \\(1-\\frac1{1+x^2}\\).</td></tr><tr><th scope=\"row\">Definite product</th><td>Evaluate \\([uv]_a^b\\) and the remaining integral on the same interval.</td></tr></tbody></table></div><ul><li>Track the sign in \\(uv-\\int u'v\\,dx\\).</li><li>Use one final integration constant for an indefinite primitive.</li><li>Differentiate your result for a quick check.</li></ul>",
+      "examTip": "<p>Keep the lower endpoint in the calculation even when part of the product vanishes at zero.</p><p>Apply both limits to the boundary product. When using integration by parts again, look for a simpler remaining integrand.</p><p>If an earlier part gives a derivative, compare it with the residual integrand before applying parts again.</p>"
+    }
+  },
+  "orig_9709_p3_int_standard": {
+    "sections": [
+      {
+        "id": "p3-further-calculus-geometry",
+        "title": "Let the geometry choose the integral",
+        "label": "Let the geometry choose the integral",
+        "minutes": 8,
+        "level": "further",
+        "intro": "<p>Set up area and volume problems and use a geometric condition to recover a boundary.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A definite integral adds signed contributions. For area, subtract the lower boundary from the upper on each interval where their order stays the same. When rotating a region between a graph and the horizontal axis, a slice produces a disc whose radius is the distance from that axis. Squaring the radius automatically removes its sign. Sketch the slice before choosing either model.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/further-calculus/8D.svg",
+              "alt": "The curve $y=x^2-1$ crosses at $x=1$. The two shaded regions up to $1.8$ contribute with opposite signs to the integral.",
+              "caption": "<p>The curve \\(y=x^2-1\\) crosses at \\(x=1\\). The two shaded regions up to \\(1.8\\) contribute with opposite signs to the integral.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-further-calculus-check-geometry",
+            "title": "Find geometric area on two sides of the axis",
+            "prompt": "<p>Find the area between \\(y=2\\sin x\\) and \\(y=\\sin x\\) for \\(0\\le x\\le 2\\pi\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact area",
+                "expected": "4",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Find where the ordering changes.</p>",
+            "solution": "<p>The gap has magnitude \\(|\\sin x|\\).</p><p>Both halves contribute \\(\\int _0^\\pi \\sin x\\,dx=2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not confuse the square of a function with the function of a square.</p>"
+          },
+          {
+            "kind": "furtherCalculusLab",
+            "id": "p3-further-calculus-lab-geometry",
+            "lab": "geometry"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Let the geometry choose the integral",
+        "question": "<p>Find the area between \\(y=x^2-1\\) and the axis on \\([0,2]\\).</p>",
+        "solution": [
+          "<p>The graph is below the axis from \\(0\\) to \\(1\\) and above from \\(1\\) to \\(2\\).</p>",
+          "<p>With \\(F=x^3/3-x\\) we have \\(F(0)=0\\), \\(F(1)=-2/3\\), \\(F(2)=2/3\\).</p>",
+          "<p>The area is \\(F(0)-F(1)+F(2)-F(1)=2\\). The signed integral is only \\(2/3\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Match the primitive</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Integrand</th><th scope=\"col\">Primitive before adding \\(C\\)</th></tr></thead><tbody><tr><th scope=\"row\">\\(e^{ax+b}\\)</th><td>\\(\\frac1a e^{ax+b}\\)</td></tr><tr><th scope=\"row\">\\(\\frac1{ax+b}\\)</th><td>\\(\\frac1a\\ln|ax+b|\\)</td></tr><tr><th scope=\"row\">\\(\\sin(ax+b)\\)</th><td>\\(-\\frac1a\\cos(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\cos(ax+b)\\)</th><td>\\(\\frac1a\\sin(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\sec^2(ax+b)\\)</th><td>\\(\\frac1a\\tan(ax+b)\\)</td></tr><tr><th scope=\"row\">\\(\\frac1{x^2+c^2}\\), \\(c>0\\)</th><td>\\(\\frac1c\\arctan\\left(\\frac xc\\right)\\)</td></tr></tbody></table></div><h2>Reverse the signed chain factor</h2><p>In the table \\(a\\ne0\\), angles are in radians and the reciprocal quadratic uses \\(c>0\\). For example, \\(\\int6e^{1-2x}\\,\\mathrm dx=-3e^{1-2x}+C\\).</p>",
+      "checks": "<ul><li>Use the whole original argument.</li><li>Add an arbitrary constant to an indefinite integral.</li><li>For definite integration, check that the interval has no excluded input and subtract lower from upper.</li></ul>",
+      "examTip": "<p>Verify signs and multipliers by differentiating your proposed primitive.</p><p>A definite integral evaluates the same primitive at both limits, so its arbitrary constant cancels.</p><p>When an unknown limit gives a difficult equation, carry the exact expression into the numerical method requested.</p>"
+    }
+  }
+}

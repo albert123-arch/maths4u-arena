@@ -79,8 +79,10 @@ import p3Trigonometry from "../../content/original/9709-p3/trigonometry-v1.json"
 import p3TrigonometryStage12D from "../../content/original/9709-p3/trigonometry-stage12d.json";
 import p3Differentiation from "../../content/original/9709-p3/differentiation-v1.json";
 import p3DifferentiationStage12D from "../../content/original/9709-p3/differentiation-stage12d.json";
+import p3FurtherCalculusDifferentiation from "../../content/original/9709-p3/differentiation-further-calculus-stage12d.json";
 import p3Integration from "../../content/original/9709-p3/integration-v1.json";
 import p3IntegrationStage12D from "../../content/original/9709-p3/integration-stage12d.json";
+import p3FurtherCalculusIntegration from "../../content/original/9709-p3/integration-further-calculus-stage12d.json";
 import p3NumericalMethods from "../../content/original/9709-p3/numerical-methods-v1.json";
 import p3NumericalMethodsStage12D from "../../content/original/9709-p3/numerical-methods-stage12d.json";
 import p3Vectors from "../../content/original/9709-p3/vectors-v1.json";
@@ -340,7 +342,17 @@ const velocityRevision = bankRevisions.get(m1Kinematics.key)!;
 bankRevisions.set(m1Kinematics.key, reviseLearningChapter(velocityRevision.current, { ...m1GeneralMotionStage12B, lessons: m1Kinematics.lessons }));
 const workEnergyRevision = bankRevisions.get(m1Energy.key)!;
 bankRevisions.set(m1Energy.key, reviseLearningChapter(workEnergyRevision.current, { ...m1PowerStage12B, lessons: m1Energy.lessons }));
-const revisionHistory: BankRevision[]=[...bankRevisions.values(),workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
+const p3DifferentiationRevision = bankRevisions.get(p3Differentiation.key)!;
+const p3IntegrationRevision = bankRevisions.get(p3Integration.key)!;
+bankRevisions.set(p3Differentiation.key, reviseLearningChapter(p3DifferentiationRevision.current, {
+  ...p3FurtherCalculusDifferentiation, lessons: p3Differentiation.lessons,
+}));
+bankRevisions.set(p3Integration.key, reviseLearningChapter(p3IntegrationRevision.current, {
+  ...p3FurtherCalculusIntegration, lessons: p3Integration.lessons,
+}));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision,
+  workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
+  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

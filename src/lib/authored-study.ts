@@ -19,8 +19,10 @@ import pure3Trigonometry from "../../content/original/9709-p3/trigonometry-study
 import pure3TrigonometryStage12DStudy from "../../content/original/9709-p3/trigonometry-stage12d-study.json";
 import pure3Differentiation from "../../content/original/9709-p3/differentiation-study.json";
 import pure3DifferentiationStage12DStudy from "../../content/original/9709-p3/differentiation-stage12d-study.json";
+import pure3FurtherCalculusDifferentiation from "../../content/original/9709-p3/differentiation-further-calculus-stage12d-study.json";
 import pure3Integration from "../../content/original/9709-p3/integration-study.json";
 import pure3IntegrationStage12DStudy from "../../content/original/9709-p3/integration-stage12d-study.json";
+import pure3FurtherCalculusIntegration from "../../content/original/9709-p3/integration-further-calculus-stage12d-study.json";
 import pure3NumericalMethods from "../../content/original/9709-p3/numerical-methods-study.json";
 import pure3NumericalMethodsStage12DStudy from "../../content/original/9709-p3/numerical-methods-stage12d-study.json";
 import pure3Vectors from "../../content/original/9709-p3/vectors-study.json";
@@ -287,6 +289,7 @@ const lessons = {
   ...study9231StatisticsPgf,
 } as Record<string, AuthoredLesson>;
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
+const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3FurtherCalculusIntegration };
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
   const forces = version === "1.1.0" || version === "1.2.0" || version === "1.3.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
@@ -307,19 +310,21 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const pure3AlgebraEdition = version === "1.1.0" ? pure3AlgebraStage12DStudy[id as keyof typeof pure3AlgebraStage12DStudy] : undefined;
   const pure3LogarithmsEdition = version === "1.1.0" ? pure3LogarithmsStage12DStudy[id as keyof typeof pure3LogarithmsStage12DStudy] : undefined;
   const pure3TrigonometryEdition = version === "1.1.0" ? pure3TrigonometryStage12DStudy[id as keyof typeof pure3TrigonometryStage12DStudy] : undefined;
-  const pure3DifferentiationEdition = version === "1.1.0" ? pure3DifferentiationStage12DStudy[id as keyof typeof pure3DifferentiationStage12DStudy] : undefined;
-  const pure3IntegrationEdition = version === "1.1.0" ? pure3IntegrationStage12DStudy[id as keyof typeof pure3IntegrationStage12DStudy] : undefined;
+  const calculusVersion = version === "1.1.0" || version === "1.2.0";
+  const pure3DifferentiationEdition = calculusVersion ? pure3DifferentiationStage12DStudy[id as keyof typeof pure3DifferentiationStage12DStudy] : undefined;
+  const pure3IntegrationEdition = calculusVersion ? pure3IntegrationStage12DStudy[id as keyof typeof pure3IntegrationStage12DStudy] : undefined;
+  const pure3FurtherCalculusEdition = version === "1.2.0" ? furtherCalculus[id as keyof typeof furtherCalculus] : undefined;
   const pure3NumericalMethodsEdition = version === "1.1.0" ? pure3NumericalMethodsStage12DStudy[id as keyof typeof pure3NumericalMethodsStage12DStudy] : undefined;
   const pure3FurtherAlgebraEdition = version === "1.1.0" ? pure3FurtherAlgebraStage12DStudy[id as keyof typeof pure3FurtherAlgebraStage12DStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
     centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition || binomialGeometricEdition ||
     normalEdition || pure3AlgebraEdition || pure3LogarithmsEdition || pure3TrigonometryEdition || pure3DifferentiationEdition ||
-    pure3IntegrationEdition || pure3NumericalMethodsEdition || pure3FurtherAlgebraEdition) {
+    pure3IntegrationEdition || pure3NumericalMethodsEdition || pure3FurtherAlgebraEdition || pure3FurtherCalculusEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
       centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition, binomialGeometricEdition,
       normalEdition, pure3AlgebraEdition, pure3LogarithmsEdition, pure3TrigonometryEdition, pure3DifferentiationEdition,
-      pure3IntegrationEdition, pure3NumericalMethodsEdition, pure3FurtherAlgebraEdition]) {
+      pure3IntegrationEdition, pure3NumericalMethodsEdition, pure3FurtherAlgebraEdition, pure3FurtherCalculusEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];
