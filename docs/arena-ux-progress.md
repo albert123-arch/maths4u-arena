@@ -273,3 +273,7 @@ The [Chapter 2 Statistics 1 edition](arena-stage12c-central-tendency.md) adds 30
 ## Stage 12C · Measures of variation · 10 December 2026
 
 The [Chapter 3 Statistics 1 edition](arena-stage12c-variation.md) adds 34 tasks, five source examples and five statistics explorers. The isolated import preserved 240 previous tasks and their history. The five lessons passed both viewport checks and A4 printing, with classroom support and the worked-solution check in View as student.
+
+## Stage 12C · Probability · 10 December 2026
+
+The [Chapter 4 Statistics 1 edition](arena-stage12c-probability.md) adds 35 tasks, five worked examples and five probability explorers. The isolated import preserved 240 previous tasks and their history. Chromium verified the lessons at both target widths, the worked tree and all five A4 sheets.

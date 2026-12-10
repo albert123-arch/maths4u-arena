@@ -38,6 +38,7 @@ import centralTendencyStage12CStudy from "../../content/original/9709-s1/central
 import variation from "../../content/original/9709-s1/variation-study.json";
 import variationStage12CStudy from "../../content/original/9709-s1/variation-stage12c-study.json";
 import probability from "../../content/original/9709-s1/probability-study.json";
+import probabilityStage12CStudy from "../../content/original/9709-s1/probability-stage12c-study.json";
 import counting from "../../content/original/9709-s1/counting-study.json";
 import distributions from "../../content/original/9709-s1/distributions-study.json";
 import binomialGeometric from "../../content/original/9709-s1/binomial-geometric-study.json";
@@ -287,9 +288,12 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const representationEdition = version === "1.1.0" ? representationStage12CStudy[id as keyof typeof representationStage12CStudy] : undefined;
   const centreEdition = version === "1.1.0" ? centralTendencyStage12CStudy[id as keyof typeof centralTendencyStage12CStudy] : undefined;
   const variationEdition = version === "1.1.0" ? variationStage12CStudy[id as keyof typeof variationStage12CStudy] : undefined;
-  if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition || centreEdition || variationEdition) {
+  const probabilityEdition = version === "1.1.0" ? probabilityStage12CStudy[id as keyof typeof probabilityStage12CStudy] : undefined;
+  if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
+    centreEdition || variationEdition || probabilityEdition) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition, centreEdition, variationEdition]) {
+    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
+      centreEdition, variationEdition, probabilityEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

@@ -1,0 +1,342 @@
+{
+  "orig_9709_s1_prob_sample_spaces": {
+    "sections": [
+      {
+        "id": "s1prob-outcomes",
+        "title": "Count equally likely elementary outcomes",
+        "label": "Count equally likely elementary outcomes",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Count the ordered pairs that produce the required sum. Use all 16 ordered pairs as the denominator.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/probability/01_dice_grid.svg",
+              "alt": "Sixteen ordered pairs; the four highlighted cells have sum 5.",
+              "caption": "<p>Sixteen ordered pairs; the four highlighted cells have sum 5.</p>",
+              "width": 600,
+              "height": 245
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1prob-check-outcomes",
+            "title": "Use a weighted sample space",
+            "prompt": "<p>A die has face probabilities 0.1, 0.2, 0.1, 0.3, 0.2, 0.1 in order. Find P(prime score).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "1/2"
+              }
+            ],
+            "hint": "<p>List the elementary outcomes or disjoint regions; check whether the outcomes are equally likely.</p>",
+            "solution": "<p>Prime faces are 2,3,5.</p><p>\\[\\frac{1}{10} + \\frac{1}{5} + \\frac{1}{5}=\\frac{1}{2}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A roll has 16 equally likely pairs, but the seven possible totals have different probabilities.</p>"
+          },
+          {
+            "kind": "probabilityLab",
+            "id": "s1prob-lab-outcomes",
+            "lab": "outcomes"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Count equally likely elementary outcomes",
+        "question": "<p>Two fair four-sided dice numbered 1 to 4 are rolled independently. Find the probability that the total is 5.</p>",
+        "solution": [
+          "<p>There are \\(4\\times4=16\\) equally likely pairs. The favourable pairs are \\((1,4),(2,3),(3,2),(4,1)\\). Therefore \\(P(S=5)=4/16=1/4\\). There are seven possible sums, but those seven scores are not equally likely.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Define the elementary outcomes and event regions before choosing a calculation.</p><h2>When can I count equally likely outcomes?</h2><p>For a finite equally likely sample space \\(\\Omega\\),</p>\\[\\mathrm{P}(A)=\\frac{|A|}{|\\Omega|}.\\]<p>Keep trial order. Equal elementary pair probabilities need the stated fairness and independence. Possible totals need not be equally likely. Otherwise sum actual outcome weights.</p><h2>Which regions does the question include?</h2><p>Write \\(a=\\mathrm{P}(A)\\), \\(b=\\mathrm{P}(B)\\), \\(c=\\mathrm{P}(A\\cap B)\\). The four disjoint regions are</p>\\[a-c,\\qquad c,\\qquad b-c,\\qquad1-a-b+c.\\]<p>These are A only, both, B only and neither:</p>\\[\\mathrm{P}(A\\cup B)=a+b-c,\\]\\[\\mathrm{P}(\\text{exactly one})=a+b-2c.\\]<p>Inclusive “or” includes both. Neither complements the union; \\(\\mathrm{P}(A^{\\prime})=1-a\\). Valid regions require</p>\\[\\max(0,a+b-1)\\le c\\le\\min(a,b).\\]<h2>Are the events exclusive or independent?</h2><p>Mutually exclusive: \\(A\\cap B=\\varnothing\\), so their intersection probability is zero. Independent:</p>\\[\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B).\\]<p>Positive-probability disjoint events are dependent. A zero-probability event is independent of any event. Overlap does not rule out independence.</p><h2>How do weights and a condition change the calculation?</h2><p>For independent trials, multiply for one ordered outcome; add disjoint alternatives. Unknown outcome weights must be non-negative and sum to one.</p>\\[\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)},\\qquad\\mathrm{P}(B)&gt;0.\\]<p>The condition supplies the denominator. Use counts only for equally likely outcomes; otherwise divide probability totals. A zero denominator makes this conditional probability undefined.</p>",
+      "checks": "<ul><li>Correct outcomes, weights, event regions and denominator?</li><li>All probabilities valid; independence justified rather than assumed?</li></ul>",
+      "examTip": "<p>All probabilities valid; independence justified rather than assumed?</p><p>A roll has 16 equally likely pairs, but the seven possible totals have different probabilities.</p>"
+    }
+  },
+  "orig_9709_s1_prob_finite_sequences": {
+    "sections": [
+      {
+        "id": "s1prob-trials",
+        "title": "Multiply probabilities along independent paths",
+        "label": "Multiply probabilities along independent paths",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>List the successful paths, multiply along each path, and sum the probabilities of the disjoint paths.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/probability/05_sequences.svg",
+              "alt": "Three disjoint ordered paths, each of weight 9/64.",
+              "caption": "<p>Three disjoint ordered paths, each of weight 9/64.</p>",
+              "width": 600,
+              "height": 207
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1prob-check-trials",
+            "title": "At most one success",
+            "prompt": "<p>Three independent checks have failure probability 0.1. Find P(at most one failure).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "243/250"
+              }
+            ],
+            "hint": "<p>Write the allowed ordered patterns. If the process stops, exclude paths continuing beyond the stopping point.</p>",
+            "solution": "<p>Add no failure and exactly one failure.</p><p>\\[3 \\cdot \\frac{1}{10} \\left(\\frac{9}{10}\\right)^{2} + \\left(\\frac{9}{10}\\right)^{3}=\\frac{243}{250}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Use an equal path multiplier only when the paths have equal weights. Different trial rates can give different path weights.</p>"
+          },
+          {
+            "kind": "probabilityLab",
+            "id": "s1prob-lab-trials",
+            "lab": "trials"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Multiply probabilities along independent paths",
+        "question": "<p>Three independent attempts each succeed with probability \\(1/4\\). Find the probability that exactly one succeeds.</p>",
+        "solution": [
+          "<p>Let S be success and F be failure. The paths SFF, FSF and FFS are disjoint and have the same weight. The answer is \\(3(1/4)(3/4)^2=27/64\\). The factor 3 comes from counting positions, not from the number of trials alone.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Multiply the probabilities on each valid path, then add disjoint alternatives.</p><h2>Fixed independent trials with a constant success chance</h2><p>For \\(0&lt;p&lt;1\\), put \\(q=1-p\\). In \\(n\\) fixed trials, let \\(X\\) count successes. One specified string with \\(k\\) successes has weight \\(p^kq^{n-k}\\).</p>\\[P(X=1)=npq^{n-1},\\qquad P(X\\ge1)=1-q^n.\\]<p>Count every permitted placement. At most one includes zero and one; at least two excludes both. At \\(p=0\\) or \\(p=1\\), only all F or all S can occur.</p><h2>Unequal chances and patterns need their actual path weights</h2><p>For independent chances \\(p_1,p_2,p_3\\),</p>\\[P(\\mathrm{SFS})=p_1(1-p_2)p_3.\\]<p>Other placements may have different weights. For dependent trials, use each reached branch’s conditional probability. Outgoing labels sum to one.</p><p>For adjacency, list full strings once. Overlapping pair-events cannot simply be added.</p><h2>One working key, no repeats, at most \\(r\\) attempts</h2><p>For \\(m\\) distinct keys in uniform random order, exactly one working key and \\(1\\le r\\le m\\),</p>\\[P(\\text{success by }r)=\\frac{r}{m},\\quad P(\\text{reach }r)=\\frac{m-r+1}{m},\\]\\[P(\\text{success on }r\\mid\\text{reach }r)=\\frac{1}{m-r+1}.\\]<p>Include failure at the limit if possible. Stop on success; removing failed keys changes the next chance.</p><h2>First to two wins: end every path immediately</h2><p>Terminal paths: AA, BB, ABA, ABB, BAA, BAB. For independent rounds, A-win chance \\(p\\), and \\(q=1-p\\), let \\(W\\) mean A wins the contest and \\(L\\) mean three rounds:</p>\\[P(W)=p^2+2p^2q,\\qquad P(L)=2pq.\\]\\[P(L\\mid W)=\\frac{2q}{1+2q}\\qquad(p&gt;0).\\]<p>At \\(p=0\\), conditioning on an A win is undefined. Changing-history chances need their actual conditional branches.</p>",
+      "checks": "<ul><li>Disjoint paths, correct branches, stopping rule and positive conditioning denominator?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Use an equal path multiplier only when the paths have equal weights. Different trial rates can give different path weights.</p>"
+    }
+  },
+  "orig_9709_s1_prob_tables_conditioning": {
+    "sections": [
+      {
+        "id": "s1prob-condition",
+        "title": "Restrict the sample space first",
+        "label": "Restrict the sample space first",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>The condition fixes the denominator. The numerator counts the outcomes that also satisfy the requested event.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/probability/09_condition.svg",
+              "alt": "A 60-person table; conditioning on B restricts the sample space to the highlighted row.",
+              "caption": "<p>A 60-person table; conditioning on B restricts the sample space to the highlighted row.</p>",
+              "width": 600,
+              "height": 207
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1prob-check-condition",
+            "title": "Use a two-way table",
+            "prompt": "<p>A frequency table has rows A=(3,8,4), B=(6,12,7), C=(2,5,3). Columns are levels 1,2,3. Find P(level 3 | not B).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "7/25"
+              }
+            ],
+            "hint": "<p>Identify the condition and restrict the denominator to that event. For independence compare the joint and product.</p>",
+            "solution": "<p>Use rows A and C only.</p><p>\\[\\frac{3 + 4}{10 + 15}=\\frac{7}{25}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Interchanging the two events generally changes the denominator.</p>"
+          },
+          {
+            "kind": "probabilityLab",
+            "id": "s1prob-lab-condition",
+            "lab": "condition"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Restrict the sample space first",
+        "question": "<p>In a group of 60, 24 satisfy \\(A\\), 30 satisfy \\(B\\) and 18 satisfy both. Find \\(P(A\\mid B)\\) and \\(P(B\\mid A)\\).</p>",
+        "solution": [
+          "<p>Find \\(P(A\\mid B)\\) and \\(P(B\\mid A)\\). There are 18 people satisfying both events. There are 30 in B and 24 in A. Consequently \\(P(A\\mid B)=18/30=3/5\\) whereas \\(P(B\\mid A)=18/24=3/4\\). The denominator always describes the condition, not the event being sought.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Complete the counts, then choose the selection weights and denominator.</p><h2>A uniform item selection starts from four disjoint cells</h2><table><thead><tr><th></th><th>\\(B\\)</th><th>\\(B^{\\prime}\\)</th><th>Total</th></tr></thead><tbody><tr><th>\\(A\\)</th><td>\\(a\\)</td><td>\\(b\\)</td><td>\\(a+b\\)</td></tr><tr><th>\\(A^{\\prime}\\)</th><td>\\(c\\)</td><td>\\(d\\)</td><td>\\(c+d\\)</td></tr><tr><th>Total</th><td>\\(a+c\\)</td><td>\\(b+d\\)</td><td>\\(N\\)</td></tr></tbody></table><p>Counts are nonnegative integers; \\(N&gt;0\\). Count fractions require equally likely items.</p>\\[P(A\\cap B)=\\frac{a}{N},\\quad P(A\\cup B)=\\frac{a+b+c}{N}.\\]<p>Exactly one has probability \\(\\frac{b+c}{N}\\); neither has probability \\(\\frac{d}{N}\\).</p><h2>The event after the bar supplies the denominator</h2>\\[P(A\\mid B)=\\frac{a}{a+c},\\qquad P(B\\mid A)=\\frac{a}{a+b}.\\]<p>Use a positive denominator. Count all cells in the condition, then its required subset. Reversing a condition can change the answer.</p><h2>Test independence and recover unknown entries</h2>\\[P(A\\cap B)=P(A)P(B)\\quad\\Longleftrightarrow\\quad ad=bc.\\]<p>The product test allows zero marginals; conditioning on a zero marginal is undefined. Recovered counts must be valid integers.</p><p>Find \\(j=P(A)P(B\\mid A)\\), then \\(P(B)=\\frac{j}{P(A\\mid B)}\\) if \\(P(A\\mid B)&gt;0\\).</p><p>Check all four probability regions. Two zero conditionals need not give a unique marginal; never divide by zero.</p><h2>Choosing a group first changes individual weights</h2><p>For two disjoint nonempty groups, choose group \\(i\\) with probability \\(w_i\\), then uniformly within it. Of its \\(n_i\\) items, \\(a_i\\) have A:</p>\\[P(A)=w_1\\frac{a_1}{n_1}+w_2\\frac{a_2}{n_2}.\\]<p>Uniform items: \\(w_i=\\frac{n_i}{n_1+n_2}\\). Uniform groups: \\(w_1=w_2=\\frac{1}{2}\\). Keep the same scheme when conditioning.</p>",
+      "checks": "<ul><li>Correct conditioning group and selection weights; valid cells; exact independence comparison?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Interchanging the two events generally changes the denominator.</p>"
+    }
+  },
+  "orig_9709_s1_prob_tree_mixtures": {
+    "sections": [
+      {
+        "id": "s1prob-mixture",
+        "title": "Reverse a conditional probability using the tree",
+        "label": "Reverse a conditional probability using the tree",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Multiply along the two pass paths and add them. To condition on a pass, divide the A-pass path by the total pass probability.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/probability/13_mixture.svg",
+              "alt": "Completed tree: branch labels and each full-path probability.",
+              "caption": "<p>Completed tree: branch labels and each full-path probability.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1prob-check-mixture",
+            "title": "Combine three sources",
+            "prompt": "<p>Sources with weights 1/2, 1/3, 1/6 have success probabilities 1/5, 1/2, 3/5 respectively. Find P(success).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "11/30"
+              }
+            ],
+            "hint": "<p>Draw or imagine a branch for each source and multiply along each complete path.</p>",
+            "solution": "<p>Sum the weighted success paths.</p><p>\\[1 \\cdot \\frac{1}{2} \\cdot 1 \\cdot \\frac{1}{5} + 1 \\cdot \\frac{1}{6} \\cdot 3 \\cdot \\frac{1}{5} + 1 \\cdot \\frac{1}{3} \\cdot 1 \\cdot \\frac{1}{2}=\\frac{11}{30}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Use every path compatible with the condition in its denominator.</p>"
+          },
+          {
+            "kind": "probabilityLab",
+            "id": "s1prob-lab-mixture",
+            "lab": "mixture"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reverse a conditional probability using the tree",
+        "question": "<p>Supplier A is chosen with probability \\(2/5\\). A part passes with probability \\(3/4\\) from A and \\(2/3\\) from B. Find \\(P(\\text{Pass})\\) and \\(P(A\\mid\\text{Pass})\\).</p>",
+        "solution": [
+          "<p>The passing paths are A-Pass and B-Pass. Their probabilities are \\(3/10\\) and \\(2/5\\). Add to obtain \\(P(\\text{Pass})=7/10\\). The other two terminal probabilities are \\(1/10\\) and \\(1/5\\) and all four sum to 1. Given a pass, \\(P(A\\mid\\text{Pass})=(3/10)/(7/10)=3/7\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Label the history, weight every route, then restrict to the observed outcome.</p><h2>Multiply along a path; add disjoint qualifying paths</h2><p>For positive-probability histories:</p>\\[P(E_1\\cap E_2\\cap E_3)=P(E_1)P(E_2\\mid E_1)P(E_3\\mid E_1\\cap E_2).\\]<p>Each branch uses its full preceding history. Reached-node branches sum to one, as do all complete terminal paths. Stop each path when the process ends.</p><h2>Total probability and reverse conditioning</h2><p>For two exhaustive disjoint sources A and B, let A have weight \\(w\\), with marked-item rates \\(a,b\\). Write \\(m=P(D)\\), where D means marked:</p>\\[m=wa+(1-w)b,\\qquad P(A\\mid D)=\\frac{wa}{m}\\quad(m&gt;0).\\]<p>Include both marked routes in the denominator. For an unmarked item, \\(P(A\\mid D^{\\prime})=\\frac{w(1-a)}{1-m}\\), requiring \\(m&lt;1\\).</p><p>Include every source in the observation total. Conditioning on an impossible observation is undefined.</p><h2>Recover an unknown, then check the original model</h2>\\[w=\\frac{m-b}{a-b}\\quad(a\\ne b),\\qquad b=\\frac{m-wa}{1-w}\\quad(w&lt;1).\\]<p>Every probability must lie in \\([0,1]\\), and \\(\\min(a,b)\\le m\\le\\max(a,b)\\). Check each candidate in the original model.</p><p>If \\(a=b\\), the total equals that rate and cannot identify w. A zero source weight leaves its unused rate undetermined. Keep all admissible quadratic roots until extra information selects one.</p><h2>One shared source differs from a fresh source each time</h2><p>Given one source, suppose two trials are independent with the same source-specific marked rate. Let \\(D_i\\) mean item \\(i\\) is marked. The probability both are marked is</p>\\[J=wa^2+(1-w)b^2.\\]<p>Compare \\(J\\) with \\(m^2\\) to test independence overall. If \\(m&gt;0\\), then \\(P(D_2\\mid D_1)=\\frac{J}{m}\\). With a fresh independent source selection and independent result generation for each trial, the probability both are marked is \\(m^2\\).</p>",
+      "checks": "<ul><li>Correct history and source weights; all routes in the denominator; positive condition; valid recovered probabilities?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Use every path compatible with the condition in its denominator.</p>"
+    }
+  },
+  "orig_9709_s1_prob_changing_samples": {
+    "sections": [
+      {
+        "id": "s1prob-inventory",
+        "title": "Update the sample after a draw",
+        "label": "Update the sample after a draw",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Calculate each second-stage probability from the remaining inventory on that branch. Then add the red-blue and blue-red paths.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/probability/17_without.svg",
+              "alt": "The inventory after drawing red differs from that after drawing blue.",
+              "caption": "<p>The inventory after drawing red differs from that after drawing blue.</p>",
+              "width": 600,
+              "height": 185
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1prob-check-inventory",
+            "title": "Sample three in order",
+            "prompt": "<p>A box has 5 red and 4 blue tokens. Three are drawn without replacement. Find P(RBR in that order).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "10/63"
+              }
+            ],
+            "hint": "<p>Track the inventory separately after each possible first choice; check if order matters.</p>",
+            "solution": "<p>After R and B, there are 4 R among 7.</p><p>\\[5 \\cdot \\frac{1}{9} \\cdot 4 \\cdot \\frac{1}{8} \\cdot 4 \\cdot \\frac{1}{7}=\\frac{10}{63}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Without replacement, both the total and the relevant colour count can change on the second draw.</p>"
+          },
+          {
+            "kind": "probabilityLab",
+            "id": "s1prob-lab-inventory",
+            "lab": "inventory"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Update the sample after a draw",
+        "question": "<p>A bag contains four red and three blue counters. Draw two without replacement. Find the probability of different colours.</p>",
+        "solution": [
+          "<p>The paths RB and BR are disjoint: \\((4/7)(3/6)+(3/7)(4/6)=4/7\\). With combinations, there are \\(4\\times3\\) mixed pairs out of \\(\\binom72=21\\), giving the same answer. With replacement, the answer would be \\(24/49\\). Always read the sampling rule.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Write the actual contents before every draw. Keep colour, identity and stopping rules distinct.</p><h2>Update counts on each reached history</h2><p>For \\(R\\) red and \\(B\\) blue items, \\(N=R+B\\ge2\\), two uniform draws without replacement give</p>\\[P(RR)=\\frac{R(R-1)}{N(N-1)},\\qquad P(\\text{exactly one red})=\\frac{2RB}{N(N-1)}.\\]<p>After red: \\((R-1,B)\\); after blue: \\((R,B-1)\\). Include both colour orders when needed. Impossible paths have probability zero; do not form later conditionals on an unreachable history. Replacement restores counts only when instructed.</p><h2>Use one consistent sample space for an unordered sample</h2>\\[\\binom{n}{k}=\\frac{n!}{k!(n-k)!},\\qquad0!=1.\\]<p>For integers \\(0\\le k\\le n\\), this counts k-item subsets of n distinct objects. A uniform k-subset from \\(R\\) red and \\(B\\) blue items has</p>\\[P(\\text{exactly }j\\text{ red})=\\frac{\\binom{R}{j}\\binom{B}{k-j}}{\\binom{R+B}{k}}.\\]<p>Require \\(0\\le k\\le R+B\\) and \\(\\max(0,k-B)\\le j\\le\\min(R,k)\\), with integer counts. Outside this j-range, the event is impossible. Do not mix ordered and unordered counts.</p><h2>Transfers change the destination; returns do not reset it</h2><p>For each possible transfer, write the new contents of every affected box. Multiply its history weight by the next conditional probability, then add disjoint routes. Carry the resulting state into the next cycle.</p><p>A named object differs from its colour. A uniform k-item sample from \\(N&gt;0\\) objects includes one specified object with probability \\(\\frac{k}{N}\\), for integers \\(0\\le k\\le N\\).</p><h2>Respect conditional rules, stopping and count restrictions</h2><p>Apply return, removal and addition rules within each branch; later totals may differ. End a path as soon as the stated stopping condition is met.</p>\\[P(F\\mid E)=\\frac{P(F\\cap E)}{P(E)},\\qquad P(E)&gt;0.\\]<p>Recover unknown counts from the original process. Keep only nonnegative integers whose contents permit every required draw and reproduce the given probability. Never round a fractional count.</p>",
+      "checks": "<ul><li>All required orders; correct updated totals; no extra draw after stopping; a positive conditioning probability?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Without replacement, both the total and the relevant colour count can change on the second draw.</p>"
+    }
+  }
+}

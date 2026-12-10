@@ -3,14 +3,20 @@
 import { useId, useState } from "react";
 import { centreLabs, statisticReadings, type CentreLab, type StatisticLab } from "@/lib/s1-centre-model";
 import { variationLabs, type VariationLab } from "@/lib/s1-variation-model";
+import { probabilityLabs, type ProbabilityLab } from "@/lib/s1-probability-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
 const format = (n: number) => Number(n.toPrecision(4)).toString();
 
-export default function CentreExplorer(props: { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab }) {
-  const lab = props.chapter === "centre" ? centreLabs[props.lab] : variationLabs[props.lab];
-  const model = `${props.chapter === "centre" ? "s1ct" : "s1var"}-${props.lab}`;
+type StatisticsMode = { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab } |
+  { chapter: "probability"; lab: ProbabilityLab };
+
+export default function CentreExplorer(props: StatisticsMode) {
+  const lab = props.chapter === "centre" ? centreLabs[props.lab] : props.chapter === "variation"
+    ? variationLabs[props.lab] : probabilityLabs[props.lab];
+  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob" };
+  const model = `${prefixes[props.chapter]}-${props.lab}`;
   return <StatisticsExplorer key={model} lab={lab} model={model} />;
 }
 
