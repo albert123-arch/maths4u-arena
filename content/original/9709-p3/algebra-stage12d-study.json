@@ -1,0 +1,391 @@
+{
+  "orig_9709_p3_alg_modulus_graphs": {
+    "sections": [
+      {
+        "id": "p3-algebra-graph",
+        "title": "Reflect the negative part of the line",
+        "label": "Reflect the negative part of the line",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find the zero of the linear expression first. Reflect only the part of its graph below the horizontal axis.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra/01_reflection.svg",
+              "alt": "Reflecting the negative part of a line: the original line is dashed and the modulus is solid.",
+              "caption": "<p>Reflecting the negative part of a line: the original line is dashed and the modulus is solid.</p>",
+              "width": 483,
+              "height": 247
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-check-graph",
+            "title": "Find intercepts and gradients",
+            "prompt": "<p>For \\(y=\\left|{2 x - 8}\\right|\\), find the vertex and y-intercept, and state the gradients of the two branches.</p>",
+            "fields": [
+              {
+                "key": "vertex_x",
+                "label": "Vertex x-coordinate",
+                "type": "number",
+                "expected": "4"
+              },
+              {
+                "key": "vertex_y",
+                "label": "Vertex y-coordinate",
+                "type": "number",
+                "expected": "0"
+              },
+              {
+                "key": "y_intercept_y",
+                "label": "y-intercept ordinate",
+                "type": "number",
+                "expected": "8"
+              },
+              {
+                "key": "left_gradient",
+                "label": "Left gradient",
+                "type": "number",
+                "expected": "-2"
+              },
+              {
+                "key": "right_gradient",
+                "label": "Right gradient",
+                "type": "number",
+                "expected": "2"
+              }
+            ],
+            "hint": "<p>Locate the zero inside the modulus and substitute x=0.</p>",
+            "solution": "<p>Set \\(2 x - 8\\) equal to zero: \\(x=4\\). The minimum is \\(0\\), and substitution at x=0 gives \\(8\\). The left and right gradients are \\(-2\\) and \\(2\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A horizontal shift can move the vertex away from the origin. Solve for the zero before sketching.</p>"
+          },
+          {
+            "kind": "algebraLab",
+            "id": "p3-algebra-lab-graph",
+            "lab": "graph"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reflect the negative part of the line",
+        "question": "<p>Sketch \\(y=|-2x+6|\\), labelling the intercepts and the vertex.</p>",
+        "solution": [
+          "<p>1. Solve \\(-2x+6=0\\), obtaining \\(x=3\\). The vertex and the \\(x\\)-intercept are \\((3,0)\\).</p><p>2. At \\(x=0\\), \\(y=|6|=6\\), so the \\(y\\)-intercept is \\((0,6)\\).</p><p>3. Draw two straight rays of gradients \\(-2\\) and \\(2\\). To the left of 3, the original expression is non-negative; to the right it is negative.</p>",
+          "<p>\\[|-2x+6|=\\begin{cases}6-2x,&amp;x\\le3,\\\\2x-6,&amp;x&gt;3.\\end{cases}\\]</p>",
+          "<p>The two formulae agree at \\(x=3\\), so either branch can include the boundary (but the function must cover it).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Distance and the two branches</h2><p>\\(|u|=u\\) for \\(u\\ge0\\) and \\(|u|=-u\\) for \\(u&lt;0\\). For \\(a\\ne0\\), \\(y=|ax+b|\\) has vertex \\(\\left(-\\frac ba,0\\right)\\), \\(y\\)-intercept \\((0,|b|)\\) and gradients \\(-|a|\\), then \\(|a|\\).</p><h2>Sketch example</h2><p>\\(y=|2x-6|=2|x-3|\\) has vertex \\((3,0)\\) and passes through \\((0,6)\\).</p><p><img src=\"/assets/study/9709/orig_9709_p3_alg_modulus_graphs/linear-modulus-vertex.svg\" width=\"480\" height=\"295\" alt=\"A V-shaped graph of y equals the modulus of 2x minus 6. The vertex is at (3, 0), the y-intercept is (0, 6), and the two branches have gradients −2 and 2.\"></p><h2>Read a horizontal intersection</h2><p>If \\(c&gt;0\\), \\(|ax+b|=c\\) gives two points at distance \\(\\frac{c}{|a|}\\) from the vertex. At \\(c=0\\) there is one point, and at \\(c&lt;0\\) there are none.</p><h2>Recover the scale</h2><p>A point \\((p,h)\\) on a V with vertex \\((r,0)\\) gives \\(k=\\frac{h}{|p-r|}\\) for \\(y=k|x-r|\\).</p>",
+      "checks": "<ul><li>Find the vertex at the zero of the inside expression.</li><li>Leave the positive part of the original line in place.</li><li>Reflect its negative part in the \\(x\\)-axis.</li></ul>",
+      "examTip": "<p>If \\(a&lt;0\\), the formula for the left arm changes, but its gradient is still \\(-|a|\\).</p><p>A horizontal shift can move the vertex away from the origin. Solve for the zero before sketching.</p>"
+    }
+  },
+  "orig_9709_p3_alg_modulus_equations": {
+    "sections": [
+      {
+        "id": "p3-algebra-equations",
+        "title": "Solve the two branches and check the original equation",
+        "label": "Solve the two branches and check the original equation",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>An equation with a positive constant on the right gives two linear possibilities. If the right-hand side depends on x, also check where it is non-negative.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra/02_extraneous.svg",
+              "alt": "The reflected graph, the line and the false candidate. The dashed line is the unreflected expression.",
+              "caption": "<p>The reflected graph, the line and the false candidate. The dashed line is the unreflected expression.</p>",
+              "width": 480,
+              "height": 247
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-check-equations",
+            "title": "Check the sign of the right-hand side",
+            "prompt": "<p>Solve \\(\\left|{x + 4}\\right|=3 - x\\). Give the complete solution set.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complete solution set",
+                "type": "set",
+                "expected": "{-1/2}",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Locate all zeroes of expressions inside modulus signs; work on sign-consistent intervals.</p>",
+            "solution": "<p>On \\(\\left(-\\infty, -4\\right)\\), solve \\(-7=0\\); retain \\(\\emptyset\\). On \\(\\left(-4, \\infty\\right)\\), solve \\(2 x + 1=0\\); retain \\(\\left\\{- \\frac{1}{2}\\right\\}\\). Check the breakpoints \\(-4\\). Therefore the solution set is \\(\\left\\{- \\frac{1}{2}\\right\\}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>After squaring, substitute each candidate into the original equation to remove any false solution.</p>"
+          },
+          {
+            "kind": "algebraLab",
+            "id": "p3-algebra-lab-equations",
+            "lab": "equations"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Solve the two branches and check the original equation",
+        "question": "<p>Solve \\(|5x-4|=11\\).</p>",
+        "solution": [
+          "<p>Since 11 is positive, write \\(5x-4=11\\) or \\(5x-4=-11\\). This gives \\(x=3\\) or \\(x=-7/5\\). Both satisfy the original equation. The full answer is \\(\\{-7/5,3\\}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Equal to a constant</h2><p>\\(|u|=c\\) has cases \\(u=c\\) and \\(u=-c\\) for \\(c&gt;0\\). For \\(c=0\\) use \\(u=0\\); for \\(c&lt;0\\) there are no real solutions.</p><h2>Equal moduli</h2><p>\\(|u|=|v|\\iff u=v\\) or \\(u=-v\\). If you square these non-negative sides, the difference of squares gives the same cases.</p><h2>A signed expression on one side</h2><p>Keep \\(v(x)\\ge0\\) before solving \\(|u(x)|=v(x)\\). For \\(|2x-1|=x+4\\), require \\(x\\ge-4\\). Equating \\(2x-1\\) to \\(x+4\\) or \\(-(x+4)\\) gives \\(x=5\\) or \\(x=-1\\), and both pass the check.</p><img src=\"/assets/study/9709/orig_9709_p3_alg_modulus_equations/signed-modulus-intersections.svg\" width=\"504\" height=\"294\" alt=\"The graph of y equals the modulus of 2x minus 1 intersects y equals x plus 4 at (−1, 3) and (5, 9). The portion of the line to the left of x equals −4 is dashed because it has negative height.\"><h2>Finish with a set</h2><p>List each valid real solution once. Give exact fractions if they are required.</p><h2>Recognise identical branches</h2><p>\\(|u|=u\\) holds for \\(u\\ge0\\) and \\(|u|=-u\\) holds for \\(u\\le0\\). The solution may be an interval rather than isolated roots.</p>",
+      "checks": "<ul><li>Write both signed cases.</li><li>Keep the original sign and domain restrictions.</li><li>Check all roots, then give their complete set.</li></ul>",
+      "examTip": "<p>Squaring when one side may be negative can create extra candidates. Explain why you accept or discard each candidate.</p><p>After squaring, substitute each candidate into the original equation to remove any false solution.</p>"
+    }
+  },
+  "orig_9709_p3_alg_modulus_inequalities": {
+    "sections": [
+      {
+        "id": "p3-algebra-inequalities",
+        "title": "Read both boundaries of the modulus interval",
+        "label": "Read both boundaries of the modulus interval",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>For a positive bound, a modulus below that bound gives the interval between the two equalities. A modulus above it gives the outside rays.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra/03_interval.svg",
+              "alt": "Where the modulus graph is below the straight line. The endpoints are included.",
+              "caption": "<p>Where the modulus graph is below the straight line. The endpoints are included.</p>",
+              "width": 481,
+              "height": 243
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-check-inequalities",
+            "title": "Locate strict interval endpoints",
+            "prompt": "<p>Solve \\(\\left|{3 x - 4}\\right|&lt;\\left|{x + 2}\\right|\\). Give the complete solution set.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Complete solution set",
+                "type": "set",
+                "expected": "(1/2,3)",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Locate all zeroes of expressions inside modulus signs; work on sign-consistent intervals.</p>",
+            "solution": "<p>On \\(\\left(-\\infty, -2\\right)\\), solve \\(6 - 2 x&lt;0\\); retain \\(\\emptyset\\). On \\(\\left(-2, \\frac{4}{3}\\right)\\), solve \\(2 - 4 x&lt;0\\); retain \\(\\left(\\frac{1}{2}, \\frac{4}{3}\\right)\\). On \\(\\left(\\frac{4}{3}, \\infty\\right)\\), solve \\(2 x - 6&lt;0\\); retain \\(\\left(\\frac{4}{3}, 3\\right)\\). Check the breakpoints \\(-2\\), \\(\\frac{4}{3}\\). Therefore the solution set is \\(\\left(\\frac{1}{2}, 3\\right)\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A strict sign excludes equality at each endpoint. For two outside rays use OR.</p>"
+          },
+          {
+            "kind": "algebraLab",
+            "id": "p3-algebra-lab-inequalities",
+            "lab": "inequalities"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read both boundaries of the modulus interval",
+        "question": "<p>Solve \\(|3x+2|\\le8\\).</p>",
+        "solution": [
+          "<p>\\[-8\\le3x+2\\le8\\Longrightarrow -10\\le3x\\le6\\Longrightarrow -\\frac{10}{3}\\le x\\le2.\\]</p>",
+          "<p>By contrast \\(|3x+2|&gt;8\\) gives \\(x&lt;-10/3\\) or \\(x&gt;2\\). These are two separate rays, joined with OR, not AND.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Distance rules</h2><p>For \\(c&gt;0\\), \\(|u|&lt;c\\) means \\(-c&lt;u&lt;c\\). In contrast, \\(|u|&gt;c\\) means \\(u&lt;-c\\) or \\(u&gt;c\\). Include equality at both boundaries for non-strict comparisons.</p><p>Example: \\(|2x+1|&lt;7\\) gives \\(-7&lt;2x+1&lt;7\\), so \\(-4&lt;x&lt;3\\).</p><h2>Two moduli</h2><p>Both sides are non-negative. Square, factor \\(u^2-v^2=(u-v)(u+v)\\) and test the sign in each region.</p><h2>A signed side</h2><p>Split where the inside expression changes sign. Solve each linear comparison, intersect with its branch and join the retained sets. For \\(|u|\\le v\\), equivalently require \\(v\\ge0\\) and \\(-v\\le u\\le v\\).</p><h2>Boundary values</h2><p>A strict comparison excludes equality. Dividing an inequality by a negative number reverses the sign.</p><h2>Check the sign of a constant bound</h2><p>\\(|u|&lt;0\\) is impossible, \\(|u|\\le0\\) holds at \\(u=0\\), and \\(|u|&gt;0\\) excludes that zero case.</p>",
+      "checks": "<ul><li>Find equality points, then test the centre or a point in each region.</li><li>Use open endpoints when equality is excluded.</li><li>Join separate rays with “or”.</li></ul>",
+      "examTip": "<p>For a signed right-hand side, write branch restrictions next to the rearranged inequalities. Keep the intersection on each branch first.</p><p>A strict sign excludes equality at each endpoint. For two outside rays use OR.</p>"
+    }
+  },
+  "orig_9709_p3_alg_polynomial_division": {
+    "sections": [
+      {
+        "id": "p3-algebra-division",
+        "title": "Read the quotient and remainder as separate outputs",
+        "label": "Read the quotient and remainder as separate outputs",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Subtract the appropriate multiple of the divisor until the remainder has smaller degree. Check the reconstructed dividend.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra/04_division.svg",
+              "alt": "Aligned division columns and the constant remainder.",
+              "caption": "<p>Aligned division columns and the constant remainder.</p>",
+              "width": 405,
+              "height": 208
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-check-division",
+            "title": "Find the quotient and remainder",
+            "prompt": "<p>Divide \\(x^{3} + 2 x^{2} - 4 x + 9\\) by \\(x + 3\\). State the quotient and remainder.</p>",
+            "fields": [
+              {
+                "key": "quotient",
+                "label": "Quotient Q(x)",
+                "type": "polynomial",
+                "expected": "x^2 - x - 1",
+                "variables": [
+                  "x"
+                ]
+              },
+              {
+                "key": "remainder",
+                "label": "Remainder R(x)",
+                "type": "polynomial",
+                "expected": "12",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "hint": "<p>Use P=DQ+R and ensure the remainder has lower degree than the divisor.</p>",
+            "solution": "<p>Divide leading terms to obtain \\(x^{2}\\); subtract \\(x^{3} + 3 x^{2}\\) to leave \\(- x^{2} - 4 x + 9\\). Divide leading terms to obtain \\(- x\\); subtract \\(- x^{2} - 3 x\\) to leave \\(9 - x\\). Divide leading terms to obtain \\(-1\\); subtract \\(- x - 3\\) to leave \\(12\\). Thus Q=\\(x^{2} - x - 1\\), R=\\(12\\). Check \\(x^{3} + 2 x^{2} - 4 x + 9\\) = \\(\\left(x + 3\\right) \\left(x^{2} - x - 1\\right) + 12\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Include missing powers with zero coefficients, and do not discard a nonzero remainder.</p>"
+          },
+          {
+            "kind": "algebraLab",
+            "id": "p3-algebra-lab-division",
+            "lab": "division"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read the quotient and remainder as separate outputs",
+        "question": "<p>Divide \\(P(x)=2x^3-x^2-7x+7\\) by \\(D(x)=x-2\\).</p>",
+        "solution": [
+          "<table><thead><tr><th>Step</th><th>Leading term of quotient</th><th>Product subtracted</th><th>Polynomial left</th></tr></thead><tbody><tr><td>1</td><td>\\(2x^2\\)</td><td>\\(2x^3-4x^2\\)</td><td>\\(3x^2-7x+7\\)</td></tr><tr><td>2</td><td>\\(3x\\)</td><td>\\(3x^2-6x\\)</td><td>\\(-x+7\\)</td></tr><tr><td>3</td><td>\\(-1\\)</td><td>\\(-x+2\\)</td><td>\\(5\\)</td></tr></tbody></table>",
+          "<p>\\[Q(x)=2x^2+3x-1,\\qquad R=5.\\]</p>",
+          "<p>Check by multiplying: \\((x-2)(2x^2+3x-1)+5=2x^3-x^2-7x+7\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Use the identity</h2><p>\\(P=DQ+R\\). The remainder is zero or has degree less than \\(D\\). A linear divisor leaves a constant; a quadratic divisor can leave \\(ax+b\\).</p><h2>Repeat three operations</h2><ul><li>Divide the current leading term by the divisor's leading term.</li><li>Multiply the whole divisor by that quotient term.</li><li>Subtract the resulting polynomial and repeat only if the degree still allows another step.</li></ul><h2>Check a quartic division</h2><p>\\(x^4+x=(x^2-1)(x^2+1)+(x+1)\\). Here \\(Q=x^2+1\\) and \\(R=x+1\\). The \\(x^2\\) terms cancel in the product.</p><h2>Non-monic divisors</h2><p>For \\(3x+2\\), divide the leading term by \\(3x\\) first. For \\(2x^2-1\\), divide it by \\(2x^2\\).</p><h2>Rewrite a rational expression</h2><p>\\(\\frac PD=Q+\\frac RD\\) where \\(D\\ne0\\) and the final remainder has degree lower than the divisor.</p>",
+      "checks": "<ul><li>Divide the current leading term by the divisor’s leading term.</li><li>Multiply by the entire divisor and subtract every term.</li><li>Check that the degree drops. Reconstruct the dividend at the end.</li></ul>",
+      "examTip": "<p>State the quotient and remainder separately, even when the remainder is zero.</p><p>Include missing powers with zero coefficients, and do not discard a nonzero remainder.</p>"
+    }
+  },
+  "orig_9709_p3_alg_factor_remainder": {
+    "sections": [
+      {
+        "id": "p3-algebra-remainder",
+        "title": "Evaluate at the zero of the divisor",
+        "label": "Evaluate at the zero of the divisor",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>When the divisor is linear, its zero removes the product of divisor and quotient. The polynomial value at that zero equals the remainder.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra/05_remainder.svg",
+              "alt": "A polynomial's value at c equals its remainder when divided by x-c.",
+              "caption": "<p>A polynomial&#x27;s value at c equals its remainder when divided by x-c.</p>",
+              "width": 480,
+              "height": 243
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-check-remainder",
+            "title": "Evaluate a polynomial remainder",
+            "prompt": "<p>Find the remainder when \\(2 x^{3} + x^{2} - 6\\) is divided by \\(x + 2\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "number",
+                "expected": "-18"
+              }
+            ],
+            "hint": "<p>Set the entire divisor equal to zero.</p>",
+            "solution": "<p>Solve \\(x + 2=0\\): \\(x=-2\\). The remainder theorem gives \\(-18\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>For a non-monic divisor, find its zero first. The remainder itself is the resulting polynomial value.</p>"
+          },
+          {
+            "kind": "algebraLab",
+            "id": "p3-algebra-lab-remainder",
+            "lab": "remainder"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Evaluate at the zero of the divisor",
+        "question": "<p>Find the remainder when \\(P(x)=4x^3-3x^2+2x+7\\) is divided by \\(2x+1\\).</p>",
+        "solution": [
+          "<p>Set \\(2x+1=0\\), so \\(x=-1/2\\). Evaluate rather than dividing:</p>",
+          "<p>\\[P(-1/2)=4(-1/2)^3-3(-1/2)^2+2(-1/2)+7=\\frac{19}{4}.\\]</p>",
+          "<p>Do not divide the result by 2: the constant remainder is already \\(P(-1/2)\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Evaluate at the divisor's zero</h2><p>On division by \\(ax+b\\), \\(r=P\\left(-\\frac ba\\right)\\). A remainder of zero confirms that \\(ax+b\\) is a factor.</p><h2>Translate the condition</h2><p>\\(x-1\\) is a factor means \\(P(1)=0\\). Remainder \\(12\\) for \\(x+2\\) means \\(P(-2)=12\\). Both statements can give equations for unknown coefficients.</p><h2>Solve a polynomial completely</h2><p>From \\(2x^3-9x^2+x+12=(2x-3)(x+1)(x-4)\\), the real roots are \\(-1\\), \\(\\frac32\\) and \\(4\\). Include the root of the divisor as well as those of its quotient.</p><h2>Quadratic divisors</h2><p>For two distinct divisor zeros, use the two dividend values to find the coefficients of an at-most-linear remainder.</p>",
+      "checks": "<ul><li>Check the sign and scale of the input you substitute.</li><li>For several conditions, check each evaluation after solving.</li><li>Factorise the quotient before writing your complete root set.</li></ul>",
+      "examTip": "<p>A zero evaluation proves divisibility by the corresponding linear factor. To solve the polynomial equation, use the quotient to find the remaining roots.</p><p>For a non-monic divisor, find its zero first. The remainder itself is the resulting polynomial value.</p>"
+    }
+  }
+}

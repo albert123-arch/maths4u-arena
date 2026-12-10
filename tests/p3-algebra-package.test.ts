@@ -7,23 +7,23 @@ import { gradeSquare, questionsForTopic, squarePublicLesson } from "../src/lib/s
 import { nextSquareReview, squareSnapshot } from "../src/lib/square-model";
 
 test("Pure 3 Chapter 1 connects its teaching and complete-answer practice to the same lessons", () => {
-  const pack = contentPackage("9709-p3-algebra");
+  const pack = contentPackage("9709-p3-algebra", "1.0.0");
   assert.equal(publicChapterPath(pack), "/courses/maths4u-9709-p3/chapters/algebra");
   assert.equal(pack.lessons.length, 5);
 
   for (const { id } of pack.lessons) {
-    const topic = packageTopic(id);
+    const topic = packageTopic(id, pack.version);
     assert(topic);
     const page = squarePublicLesson(topic);
-    const layout = studyLayout(id);
-    const revision = studyRevision(id);
+    const layout = studyLayout(id, pack.version);
+    const revision = studyRevision(id, pack.version);
     assert(layout && revision);
     assert.equal(page.study?.sections.length, layout.study.sections.length);
     assert(page.study?.sections.every(section => section.blocks.some(block => block.kind === "check")));
     assert(!JSON.stringify([page, revision]).includes("katex-error"));
     assert(!JSON.stringify(page).includes('"expected"'));
 
-    const questions = questionsForTopic(id);
+    const questions = questionsForTopic(id, pack.version);
     for (const question of questions.filter(item => item.collection !== "exam")) {
       const answers = Object.fromEntries(question.fields.map(field =>
         [field.key, Array.isArray(field.expected) ? field.expected.join(";") : field.expected]));

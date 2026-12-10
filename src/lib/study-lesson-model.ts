@@ -43,6 +43,7 @@ export type StudyBlock =
   | { kind: "distributionLab"; id: string; lab: import("./s1-discrete-model").DistributionLab }
   | { kind: "binomialGeometricLab"; id: string; lab: import("./s1-binomial-geometric-model").BinomialGeometricLab }
   | { kind: "normalLab"; id: string; lab: import("./s1-normal-model").NormalLab }
+  | { kind: "algebraLab"; id: string; lab: import("./p3-algebra-model").AlgebraLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

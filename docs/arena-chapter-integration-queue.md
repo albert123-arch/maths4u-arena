@@ -25,19 +25,19 @@ The isolated read-back confirmed all eight Statistics 1 editions at 1.1.0, with 
 
 Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, reconcile `9709_P3_Chapter05_Integration.zip` with `Maths4U_9709_P3_Integration_Codex_Package.zip` before choosing an authoritative bank. For chapters 6–11, reconcile the master bank with the chapter views and import each selected item once. Map Chapter 8’s calculus extensions to the relevant existing Differentiation and Integration lessons in a single commit for that source chapter.
 
-| Ch. | Title | Source |
-| ---: | --- | --- |
-| 1 | Algebra | `9709_P3_Chapter01_Algebra.zip` |
-| 2 | Logarithmic and exponential functions | `9709_P3_Chapter02_Logarithmic_and_Exponential_Functions.zip` |
-| 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` |
-| 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` |
-| 5 | Integration | `9709_P3_Chapter05_Integration.zip` |
-| 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` |
-| 7 | Further algebra | `9709_P3_06-11_Codex.zip` |
-| 8 | Further calculus | `9709_P3_06-11_Codex.zip` |
-| 9 | Vectors | `9709_P3_06-11_Codex.zip` |
-| 10 | Differential equations | `9709_P3_06-11_Codex.zip` |
-| 11 | Complex numbers | `9709_P3_06-11_Codex.zip` |
+| Ch. | Title | Source | Progress |
+| ---: | --- | --- | --- |
+| 1 | Algebra | `9709_P3_Chapter01_Algebra.zip` | [Integrated locally · 1.1.0](arena-stage12d-algebra.md) |
+| 2 | Logarithmic and exponential functions | `9709_P3_Chapter02_Logarithmic_and_Exponential_Functions.zip` | Next |
+| 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` | Queued |
+| 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` | Queued |
+| 5 | Integration | `9709_P3_Chapter05_Integration.zip` | Queued |
+| 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | Queued |
+| 7 | Further algebra | `9709_P3_06-11_Codex.zip` | Queued |
+| 8 | Further calculus | `9709_P3_06-11_Codex.zip` | Queued |
+| 9 | Vectors | `9709_P3_06-11_Codex.zip` | Queued |
+| 10 | Differential equations | `9709_P3_06-11_Codex.zip` | Queued |
+| 11 | Complex numbers | `9709_P3_06-11_Codex.zip` | Queued |
 
 ## 12G · IGCSE Mathematics 0580
 
