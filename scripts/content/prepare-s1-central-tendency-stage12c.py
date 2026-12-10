@@ -12,7 +12,6 @@ from zipfile import ZipFile
 source = runpy.run_path(str(Path(__file__).with_name('prepare-s1-representation-stage12c.py')))
 content = source['CONTENT']
 emit, paragraphs, example_step, vector = (source[key] for key in ('emit', 'paragraphs', 'example_step', 'vector'))
-prefix = 'S1RD-C02-'
 labels = {
     'MCQ': {3: 'Identify a mode', 5: 'Interpret a skewed distribution', 7: 'Recover the original total',
             9: 'Undo a linear code', 11: 'Distinguish exact and estimated results', 14: 'Locate an interpolated median',
@@ -52,50 +51,52 @@ sections = [
 ]
 
 
-def main():
-    archive_path = Path(sys.argv[1])
+def generate(archive_path, *, chapter, slug, chapter_size, edition_prefix, lab_kind, section_specs, question_labels, asset_captions):
     assert sha256(archive_path.read_bytes()).hexdigest() == '28579612ae4e2f8711dc8b515a74d28835747a347ba9618a72afb07acd92aace'
-    base = json.loads((content / 'central-tendency-v1.json').read_text(encoding='utf-8'))
-    previous = json.loads((content / 'central-tendency-study.json').read_text(encoding='utf-8'))
+    base = json.loads((content / f'{slug}-v1.json').read_text(encoding='utf-8'))
+    previous = json.loads((content / f'{slug}-study.json').read_text(encoding='utf-8'))
     assets, edition_study = [], {}
     with ZipFile(archive_path) as archive:
-        bank = json.loads(archive.read('questions/chapter_02.json'))
+        bank = json.loads(archive.read(f'questions/chapter_{chapter:02}.json'))
         records = {q['id']: q for q in bank}
-        assert len(records) == len(bank) == 100 and all(q['chapter'] == 2 for q in bank)
-        selected = {uid: source['question'](archive, records[uid], category, n, assets, base=base, labels=labels, captions=captions)
-                    for category, choices in labels.items() for n in choices for uid in [prefix + f'{category}-{n:03}']}
+        assert len(records) == len(bank) == chapter_size and all(q['chapter'] == chapter for q in bank)
+        question_prefix = f'S1RD-C{chapter:02}-'
+        selected = {uid: source['question'](archive, records[uid], category, n, assets, base=base,
+                                             labels=question_labels, captions=asset_captions)
+                    for category, choices in question_labels.items() for n in choices for uid in [question_prefix + f'{category}-{n:03}']}
         def normal(html):
             return re.sub('[^a-z0-9]+', '', re.sub(r'<[^>]+>', '', html).lower())
         existing = {normal(q['prompt_html']) for q in base['questions']}
         prompts = [normal(q['prompt_html']) for q in selected.values()]
         assert not existing.intersection(prompts) and len(prompts) == len(set(prompts))
-        for index, (lesson, spec) in enumerate(zip(base['lessons'], sections, strict=True), start=1):
+        for index, (lesson, spec) in enumerate(zip(base['lessons'], section_specs, strict=True), start=1):
             lab, title, filename, example, check_num, prompt, intro, mistake = spec
-            text = archive.read(f'theory/lesson_2_{index}.md').decode('utf-8')
+            text = archive.read(f'theory/lesson_{chapter}_{index}.md').decode('utf-8')
             examples = re.split(r'^### Worked example \d+.+$', text, flags=re.M)
             worked = examples[example].split('**Stop & Think:**')[0].strip()
             steps = [example_step(chunk) for chunk in worked.split('\n\n') if not chunk.startswith('![')]
             figure_data, width, height = vector(archive, 'svg/' + filename)
-            target = Path('public/assets/study/9709-s1/central-tendency') / filename
+            target = Path('public/assets/study/9709-s1') / slug / filename
             target.parent.mkdir(parents=True, exist_ok=True)
             # The inline figure is unaddressed; remove Matplotlib's trailing path whitespace.
             target.write_bytes(re.sub(rb'[ \t]+(?=\r?\n)', b'', figure_data))
             caption = re.search(r'!\[([^\]]+)\]', text)[1]
-            check = selected[prefix + f'SHORT-{check_num:03}']
+            check = selected[question_prefix + f'SHORT-{check_num:03}']
             revision = previous[lesson['id']]['revision']
-            edition_study[lesson['id']] = dict(sections=[dict(id='s1ct-' + lab, title=title, label=title, minutes=8,
+            edition_study[lesson['id']] = dict(sections=[dict(id=edition_prefix + lab, title=title, label=title, minutes=8,
                 level='core', intro=paragraphs(intro), blocks=[dict(kind='example', index=0),
                 dict(kind='figure', figure=dict(src='/' + target.relative_to('public').as_posix(), alt=caption,
                                                 caption=paragraphs(caption), width=width, height=height)),
-                dict(kind='check', id='s1ct-check-' + lab, title=check['title'], prompt=check['prompt_html'], fields=check['fields'],
+                dict(kind='check', id=edition_prefix + 'check-' + lab, title=check['title'], prompt=check['prompt_html'], fields=check['fields'],
                      hint=check['hint_html'], solution=check['solution_html']), dict(kind='mistake', html=paragraphs(mistake)),
-                dict(kind='centreLab', id='s1ct-lab-' + lab, lab=lab)])],
+                dict(kind=lab_kind, id=edition_prefix + 'lab-' + lab, lab=lab)])],
                 examples=[dict(title=title, question=paragraphs(prompt), solution=steps)], extraPractice=[],
                 revision={**revision, 'examTip': revision['examTip'] + paragraphs(mistake)})
-    emit(content / 'central-tendency-stage12c.json', dict(version='1.1.0', preserveAllQuestions=True, retiredQuestions=[],
+    emit(content / f'{slug}-stage12c.json', dict(version='1.1.0', preserveAllQuestions=True, retiredQuestions=[],
                                                          practicePool=True, questions=list(selected.values()), assets=assets))
-    emit(content / 'central-tendency-stage12c-study.json', edition_study)
+    emit(content / f'{slug}-stage12c-study.json', edition_study)
 
 
 if __name__ == '__main__':
-    main()
+    generate(Path(sys.argv[1]), chapter=2, slug='central-tendency', chapter_size=100, edition_prefix='s1ct-',
+             lab_kind='centreLab', section_specs=sections, question_labels=labels, asset_captions=captions)

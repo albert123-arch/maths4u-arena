@@ -3,8 +3,10 @@ export type CentreLab = "outlier" | "coding" | "grouping" | "weighted" | "record
 type Parameter = { label: string; min: number; max: number; initial: number };
 type Reading = [label: string, value: number];
 
-export const centreLabs: Record<CentreLab, { title: string; context: string; parameter: Parameter; prompt: string;
-  calculate: (input: number) => Reading[] }> = {
+export type StatisticLab = { title: string; context: string; parameter: Parameter; prompt: string;
+  calculate: (input: number) => Reading[] };
+
+export const centreLabs: Record<CentreLab, StatisticLab> = {
   outlier: {
     title: "Compare mean and median", context: "The recorded values are 6, 8, 12, 14 and 20. Change the last reading.",
     parameter: { label: "Replacement reading", min: 0, max: 100, initial: 20 },
@@ -44,8 +46,12 @@ export const centreLabs: Record<CentreLab, { title: string; context: string; par
 };
 
 export function centreReadings(lab: CentreLab, entry: string) {
+  return statisticReadings(centreLabs[lab], entry);
+}
+
+export function statisticReadings(lab: StatisticLab, entry: string) {
   const value = entry.trim() ? Number(entry) : NaN;
-  const { parameter, calculate } = centreLabs[lab];
+  const { parameter, calculate } = lab;
   if (!Number.isInteger(value) || value < parameter.min || value > parameter.max) return [];
   return calculate(value);
 }

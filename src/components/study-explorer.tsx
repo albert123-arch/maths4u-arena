@@ -32,7 +32,9 @@ const CentreExplorer = dynamic(() => import("./s1-centre-explorer"));
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
     case "centreLab":
-      return <CentreExplorer key={block.id} lab={block.lab} />;
+      return <CentreExplorer key={block.id} chapter="centre" lab={block.lab} />;
+    case "variationLab":
+      return <CentreExplorer key={block.id} chapter="variation" lab={block.lab} />;
     case "representationLab":
       return <RepresentationExplorer key={block.id} lab={block.lab} />;
     case "parabola":

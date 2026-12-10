@@ -29,8 +29,11 @@ const workEnergy = process.argv.includes("--work-energy");
 const power = process.argv.includes("--power");
 const representation = process.argv.includes("--representation");
 const centre = process.argv.includes("--central-tendency");
-assert([friction, connected, generalMotion, momentum, workEnergy, power, representation, centre].filter(Boolean).length <= 1);
-const editions = centre ? [
+const variation = process.argv.includes("--variation");
+assert([friction, connected, generalMotion, momentum, workEnergy, power, representation, centre, variation].filter(Boolean).length <= 1);
+const editions = variation ? [
+  { key: "9709-s1-variation", baseline: "1.0.2", keep: 240, add: 34 },
+] : centre ? [
   { key: "9709-s1-central-tendency", baseline: "1.0.3", keep: 240, add: 30 },
 ] : representation ? [
   { key: "9709-s1-representation", baseline: "1.0.1", keep: 240, add: 32 },
@@ -53,7 +56,8 @@ const editions = centre ? [
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
 const version = connected ? "1.3.0" : friction || generalMotion || power ? "1.2.0" : "1.1.0";
-const evidencePath = centre ? ".local/stage12c-central-tendency" : representation ? ".local/stage12c-representation" : ".local/stage12b-" +
+const evidencePath = variation ? ".local/stage12c-variation" : centre ? ".local/stage12c-central-tendency" :
+  representation ? ".local/stage12c-representation" : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";

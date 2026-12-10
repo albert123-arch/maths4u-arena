@@ -1,0 +1,345 @@
+{
+  "orig_9709_s1_var_raw_moments": {
+    "sections": [
+      {
+        "id": "s1var-raw",
+        "title": "Variance measures spread around the mean",
+        "label": "Variance measures spread around the mean",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Subtract the mean from each observation, square the deviations, and average those squares. The square root restores the original units.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/variation/11_spread.svg",
+              "alt": "Equal mean, unequal spread: both sets centred at 10.",
+              "caption": "<p>Equal mean, unequal spread: both sets centred at 10.</p>",
+              "width": 505,
+              "height": 171
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1var-check-raw",
+            "title": "Find descriptive variance",
+            "prompt": "<p>Five readings (units): 14, 18, 21, 24, 28.</p><p>Find the sum of squared deviations from the mean.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "116"
+              }
+            ],
+            "hint": "<p>Calculate the deviations, square each and sum.</p>",
+            "solution": "<p>Mean=21. Deviations are -7, -3, 0, 3, 7. Sum of squares = 2(3²+7²)=116.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Use the divisor n for these descriptive statistics. Keep the mean unrounded until the calculation is complete.</p>"
+          },
+          {
+            "kind": "variationLab",
+            "id": "s1var-lab-raw",
+            "lab": "raw"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Variance measures spread around the mean",
+        "question": "<p>The readings are 2, 4, 6, 8 and 10. Calculate their variance and standard deviation.</p>",
+        "solution": [
+          "<p>For 2, 4, 6, 8, 10, mean 6, deviations −4, −2, 0, 2, 4. Sum of squares of deviations 40; variance 8; SD \\(\\sqrt8=2\\sqrt2\\). Alternatively \\(\\sum x^2=220\\) and \\(220/5-6^2=8\\).</p>",
+          "<p>In general, expanding the definition gives</p>",
+          "<p>\\[\\frac{\\sum(x-\\bar x)^2}{n}=\\frac{\\sum x^2-2\\bar x\\sum x+n\\bar x^2}{n}=\\frac{\\sum x^2}{n}-\\bar x^2.\\]</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Use centre and spread together. Keep quartile positions and squared deviations distinct.</p><h2>Range and quartiles describe different spans</h2>\\[\\text{range}=x_{\\max}-x_{\\min},\\qquad \\mathrm{IQR}=Q_3-Q_1.\\]<p>Order all records and retain repeats. Quartiles are medians of the two halves. For odd \\(n\\), exclude only the single overall middle record. For even \\(n\\), keep all records in equal halves. Follow any different rule in the question.</p><p>Range uses extremes. An extreme can move while the quartiles and IQR stay fixed.</p><h2>Variance averages squared deviations</h2>\\[V=\\frac{\\sum(x-\\bar{x})^2}{n},\\qquad \\sigma=\\sqrt{V},\\qquad n&gt;0.\\]<p>Use the full count \\(n\\) for these descriptive summaries. Variance has squared units; SD uses the original units. Signed deviations sum to zero at the mean, even when spread is positive. Variance and SD are zero exactly when every observation is equal.</p><h2>Moment totals give the same spread</h2>\\[T=\\sum x,\\quad Q=\\sum x^2,\\quad \\bar{x}=\\frac{T}{n},\\quad V=\\frac{Q}{n}-\\bar{x}^{\\,2}.\\]\\[\\sum(x-\\bar{x})^2=Q-\\frac{T^2}{n}\\ge0.\\]<p>The centred sum is a total: divide by \\(n\\) before taking the square root for SD. Do not confuse \\(\\sum x^2\\) with \\((\\sum x)^2\\). An exact negative variance means an arithmetic error or inconsistent information. Keep full precision until the final answer.</p><h2>The mean minimises squared distance</h2>\\[\\sum(x-a)^2=nV+n(a-\\bar{x})^2.\\]<p>The minimum total is \\(nV\\), only at \\(a=\\bar{x}\\), and is positive for unequal observations. Moving the reference leaves the data and variance fixed. Averaging squared distances about any other reference does not give variance.</p><p>Compare centre and spread with units and context. Equal means or equal IQRs do not prove identical distributions. Limit conclusions to the evidence supplied.</p>",
+      "checks": "<ul><li>Quartile rule stated and every repeated record retained?</li><li>Centred sum distinguished from variance and SD?</li><li>Divisor, units and non-negative square root correct?</li><li>Comparison supported by both figures and context?</li></ul>",
+      "examTip": "<p>Comparison supported by both figures and context?</p><p>Use the divisor n for these descriptive statistics. Keep the mean unrounded until the calculation is complete.</p>"
+    }
+  },
+  "orig_9709_s1_var_coded_totals": {
+    "sections": [
+      {
+        "id": "s1var-transform",
+        "title": "Separate a shift from a change of scale",
+        "label": "Separate a shift from a change of scale",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Apply the full linear code to the mean. Multiply the standard deviation by \\(|a|\\) and the variance by \\(a^2\\) for \\(y=ax+b\\).</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/variation/12_transform.svg",
+              "alt": "Translation and stretch of a dataset, with SD scaling.",
+              "caption": "<p>Translation and stretch of a dataset, with SD scaling.</p>",
+              "width": 455,
+              "height": 171
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1var-check-transform",
+            "title": "Recover variance from a shifted origin",
+            "prompt": "<p>12 readings are summarised by Σ(x − 23)=36, Σ(x − 23)²=540.</p><p>Find the mean of x.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "26"
+              }
+            ],
+            "hint": "<p>Decode the coded mean.</p>",
+            "solution": "<p>Coded mean=36/12=3. Add 23: 26.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A vertical shift moves the centre and leaves the spread unchanged. A negative scale still gives a non-negative standard deviation.</p>"
+          },
+          {
+            "kind": "variationLab",
+            "id": "s1var-lab-transform",
+            "lab": "transform"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Separate a shift from a change of scale",
+        "question": "<p>A data set has mean 8 and standard deviation 2. Find the mean and standard deviation after applying \\(y=3x-7\\). Repeat for \\(y=7-3x\\).</p>",
+        "solution": [
+          "<p>If \\(y=3x-7\\), with \\(\\bar x=8\\) and \\(\\sigma_x=2\\), then \\(\\bar y=17\\), \\(\\sigma_y=6\\), variance 36. If instead \\(y=7-3x\\), then mean \\(=-17\\) while SD is still 6.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Write the inverse, keep signs in the mean, and use squared or absolute scales for spread.</p><h2>Decode the mean and spread</h2>\\[u=\\frac{x-a}{b}\\ \\Longrightarrow\\ x=a+bu,\\qquad b\\ne0.\\]<p>With \\(S=\\sum u\\), \\(R=\\sum u^2\\) and count \\(n&gt;0\\),</p>\\[\\bar{u}=\\frac{S}{n},\\qquad V_u=\\frac{R}{n}-\\bar{u}^{\\,2}.\\]\\[\\bar{x}=a+b\\bar{u},\\qquad V_x=b^2V_u,\\qquad \\sigma_x=|b|\\sigma_u.\\]<p>Range and IQR also scale by \\(|b|\\). A negative multiplier reverses order; it does not give negative spread.</p><h2>Restore the original moment totals</h2>\\[\\sum x=na+bS,\\qquad \\sum x^2=na^2+2abS+b^2R.\\]<p>Keep the signed cross term \\(2abS\\). Square each coded value before summing; \\(R\\) is not \\(S^2\\). Original and coded moments must use consistent counts and units.</p><h2>Move between two origins</h2><p>Let \\(D_c=\\sum(x-c)\\), \\(E_c=\\sum(x-c)^2\\), and \\(h=d-c\\). Then</p>\\[D_d=D_c-nh,\\qquad E_d=E_c-2hD_c+nh^2.\\]<p>For distinct origins, an unknown count is</p>\\[n=\\frac{D_c-D_d}{d-c}.\\]<p>Check that \\(n\\) is a positive integer. Both origins describe the same original mean and variance, although the coded totals change.</p><h2>Keep every valid calibration</h2><p>For \\(y=px+q\\) with \\(\\sigma_x&gt;0\\),</p>\\[|p|=\\frac{\\sigma_y}{\\sigma_x},\\qquad q=\\bar{y}-p\\bar{x}.\\]<p>Retain both signs when the target SD is positive, then use any ordering condition. A zero target SD forces \\(p=0\\). Constant input (\\(\\sigma_x=0\\)) stays constant under every such rule: a positive target SD is impossible, and the mean alone fixes a relation between \\(p,q\\). A zero scale has no inverse.</p>",
+      "checks": "<ul><li>Inverse direction, count and signed cross term correct?</li><li>Coded quantities distinguished from original units and moments?</li><li>Both scale signs and zero-spread exceptions considered?</li></ul>",
+      "examTip": "<p>Both scale signs and zero-spread exceptions considered?</p><p>A vertical shift moves the centre and leaves the spread unchanged. A negative scale still gives a non-negative standard deviation.</p>"
+    }
+  },
+  "orig_9709_s1_var_reconstruction": {
+    "sections": [
+      {
+        "id": "s1var-moments",
+        "title": "Reconstruct a total and a sum of squares",
+        "label": "Reconstruct a total and a sum of squares",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use the count \\(n\\), total \\(T=n\\bar x\\) and sum of squares \\(U=n(\\sigma^2+\\bar x^2)\\). Check feasibility against \\(U\\ge T^2/n\\).</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/variation/13_moments.svg",
+              "alt": "Three totals link to the summary statistics.",
+              "caption": "<p>Three totals link to the summary statistics.</p>",
+              "width": 412,
+              "height": 138
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1var-check-moments",
+            "title": "Reconstruct the total",
+            "prompt": "<p>A set of 21 observations has mean 29 and standard deviation 3.</p><p>Find Σx.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "609"
+              }
+            ],
+            "hint": "<p>Rearrange the mean formula.</p>",
+            "solution": "<p>Σx=n×mean=21×29=609.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A count is a positive integer. A negative variance signals incompatible summaries or premature rounding.</p>"
+          },
+          {
+            "kind": "variationLab",
+            "id": "s1var-lab-moments",
+            "lab": "moments"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reconstruct a total and a sum of squares",
+        "question": "<p>A set of 16 measurements has mean 5 and variance 9. Recover the total and the sum of squares.</p>",
+        "solution": [
+          "<p>A set of 16 measurements has mean 5 and variance 9. Then \\(T=80\\) and \\(U=16(9+25)=544\\). This makes it possible to update the statistics even without the original 16 measurements.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Recover every algebraic candidate, then check whether the original records can exist.</p><h2>Can these moments describe real observations?</h2><p>Let \\(n\\) be a positive integer, \\(T=\\sum x\\), and \\(Q=\\sum x^2\\).</p>\\[\\bar{x}=\\frac{T}{n},\\qquad V=\\frac{Q}{n}-\\left(\\frac{T}{n}\\right)^2,\\qquad Q\\ge\\frac{T^2}{n}.\\]<p>For \\(n\\ge2\\), this bound is sufficient for unrestricted real records. Equality forces every record to equal \\(\\bar{x}\\). For \\(n=1\\), require \\(Q=T^2\\) and \\(V=0\\); the inequality alone is insufficient.</p><h2>How many observations are possible?</h2>\\[Vn^2-Qn+T^2=0.\\]<p>Keep every positive integer root, then check the original moments and all stated conditions. A positive fractional root is not a count. A single record cannot have positive variance.</p><p>If \\(V=0\\) and \\(Q&gt;0\\), use \\(n=\\frac{T^2}{Q}\\) and check the count. If \\(T=Q=V=0\\), every positive integer count works: all records are zero. Other incompatible zero-moment claims must be rejected.</p><h2>Which mean and origin branches survive?</h2>\\[\\bar{x}^{\\,2}=\\frac{Q}{n}-V,\\qquad D_c=n(\\bar{x}-c),\\qquad E_c=nV+\\frac{D_c^2}{n}.\\]<p>A positive mean-square gives two signs; zero gives one mean; a negative result is impossible. Pair each mean with \\(c=\\bar{x}-\\frac{D_c}{n}\\). Check both coded totals, then apply any condition on the mean or origin.</p><h2>Do the records satisfy the context?</h2><p>Counts are positive integers even when measurements may be real. If observations must be non-negative, then \\(T\\ge0\\) and \\(Q\\le T^2\\) are additional necessary checks. Integer records need further checks: a real witness may not be an integer witness.</p><p>Keep exact values until the final answer. Give every valid branch, or explain the specific contradiction if none survives.</p>",
+      "checks": "<ul><li>All roots and signs retained before applying the stated conditions?</li><li>Single-record and zero-variance cases checked separately?</li><li>Original moments, record restrictions and units all satisfied?</li></ul>",
+      "examTip": "<p>Original moments, record restrictions and units all satisfied?</p><p>A count is a positive integer. A negative variance signals incompatible summaries or premature rounding.</p>"
+    }
+  },
+  "orig_9709_s1_var_changes_combining": {
+    "sections": [
+      {
+        "id": "s1var-pooled",
+        "title": "Combine summaries on a common scale",
+        "label": "Combine summaries on a common scale",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Convert both groups to totals and sums of squares in matching units. Add their counts, totals and sums of squares before finding the pooled variance.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/variation/14_pooled.svg",
+              "alt": "Two constant groups have nonzero combined variation.",
+              "caption": "<p>Two constant groups have nonzero combined variation.</p>",
+              "width": 491,
+              "height": 199
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1var-check-pooled",
+            "title": "Find a combined standard deviation",
+            "prompt": "<p>Group A: 10 observations, mean 20, SD 5. Group B: 22 observations, mean 30, SD 6.</p><p>Calculate the combined mean.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "215/8"
+              }
+            ],
+            "hint": "<p>Find the weighted total and divide by total frequency.</p>",
+            "solution": "<p>Sum of values (or midpoint products) = 860. Divide by 32: 215/8.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Group differences can contribute further spread. Averaging the group standard deviations loses this contribution.</p>"
+          },
+          {
+            "kind": "variationLab",
+            "id": "s1var-lab-pooled",
+            "lab": "pooled"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Combine summaries on a common scale",
+        "question": "<p>Group A has 20 times, mean 30 min, SD 4 min. Group B has 30 times, mean 40 min, SD 6 min. Find the pooled mean and spread.</p>",
+        "solution": [
+          "<p>A has 20 delivery times, mean 30 min, SD 4 min. B has 30, mean 40 min, SD 6 min. The total is \\(T=20(30)+30(40)=1800\\) and \\(n=50\\), so pooled mean = 36. Reconstruct \\(U_A=20(16+900)=18320\\) and \\(U_B=30(36+1600)=49080\\). Thus pooled variance \\(=(18320+49080)/50-36^2=52\\), SD \\(=\\sqrt{52}\\approx7.21\\) min. The pooled SD can exceed each within-group SD.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Update the count and both moment totals before calculating spread.</p><h2>Change the complete moment ledger</h2><p>Use \\(n,T=\\sum x,Q=\\sum x^2\\). Replace \\(r\\) by \\(t\\):</p>\\[(n,T,Q)\\longrightarrow(n,T-r+t,Q-r^2+t^2).\\]<p>Add \\(z\\): \\((n+1,T+z,Q+z^2)\\). Remove one \\(z\\): \\((n-1,T-z,Q-z^2)\\). Then</p>\\[\\mu=\\frac{T}{n},\\qquad V=\\frac{Q}{n}-\\mu^2,\\qquad\\sigma=\\sqrt{V}.\\]<p>Use the new count. A singleton has zero variance; an empty list has no mean or spread.</p><h2>Pool two groups or recover a missing group</h2>\\[T_i=n_i\\mu_i,\\qquad Q_i=n_i(V_i+\\mu_i^2).\\]<p>For two nonempty disjoint groups, add \\(n_i,T_i,Q_i\\) on one original scale. Recover a missing group by subtraction, then check feasibility.</p>\\[V=w_AV_A+w_BV_B+w_Aw_B(\\mu_A-\\mu_B)^2,\\]\\[w_A=\\frac{n_A}{n_A+n_B},\\qquad w_B=\\frac{n_B}{n_A+n_B}.\\]<p>The last term is the between-group contribution. Decode all groups to common units before pooling; do not average their SDs.</p><h2>Add one record without changing the SD</h2>\\[V_{\\mathrm{new}}=\\frac{n}{n+1}V+\\frac{n}{(n+1)^2}(z-\\mu)^2.\\]<p>To keep the same SD, require</p>\\[(z-\\mu)^2=\\frac{n+1}{n}V.\\]<p>For \\(V&gt;0\\), retain both signs before applying record restrictions. For \\(V=0\\), only \\(z=\\mu\\) works. Adding \\(\\mu\\) decreases positive variance.</p><h2>Move a symmetric pair and enforce an SD bound</h2><p>Move an existing pair \\(\\mu\\pm d\\) to \\(\\mu\\pm(d+t)\\), with \\(d,t\\ge0\\). The mean stays fixed:</p>\\[V_{\\mathrm{new}}=V+\\frac{4dt+2t^2}{n}.\\]<p>For an SD limit \\(b\\ge0\\), solve \\(V_{\\mathrm{new}}\\le b^2\\), then enforce \\(t\\ge0\\) and all record restrictions.</p>",
+      "checks": "<ul><li>Updated records, squares, count and common scale; hidden group feasible?</li><li>Between-group spread, both addition signs and all bounds included?</li></ul>",
+      "examTip": "<p>Between-group spread, both addition signs and all bounds included?</p><p>Group differences can contribute further spread. Averaging the group standard deviations loses this contribution.</p>"
+    }
+  },
+  "orig_9709_s1_var_frequency_synthesis": {
+    "sections": [
+      {
+        "id": "s1var-grouped",
+        "title": "Link a grouped table to a spread estimate",
+        "label": "Link a grouped table to a spread estimate",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate \\(\\sum fm\\) and \\(\\sum fm^2\\) using class midpoints. Use those totals and the total frequency to estimate the mean and standard deviation.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/variation/15_linked.svg",
+              "alt": "Linked histogram, CF polygon and midpoint statistics for the table.",
+              "caption": "<p>Linked histogram, CF polygon and midpoint statistics for the table.</p>",
+              "width": 576,
+              "height": 190
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1var-check-grouped",
+            "title": "Transform grouped spread",
+            "prompt": "<p>Grouped measurements of x (units): 20 ≤ x &lt; 25: 10; 25 ≤ x &lt; 33: 8; 33 ≤ x &lt; 45: 4; 45 ≤ x &lt; 55: 16. A new measurement is y=2x+8.</p><p>Calculate an estimate of the mean.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "1413/38"
+              }
+            ],
+            "hint": "<p>Find the weighted total and divide by total frequency.</p>",
+            "solution": "<p>Sum of values (or midpoint products) = 1413. Divide by 38: 1413/38.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The grouped values estimate the original spread. Individual values can move within their classes without changing the grouped estimate.</p>"
+          },
+          {
+            "kind": "variationLab",
+            "id": "s1var-lab-grouped",
+            "lab": "grouped"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Link a grouped table to a spread estimate",
+        "question": "<p>Lengths in the classes 0–4, 4–10 and 10–14 cm occur 8, 9 and 3 times. Estimate the mean and standard deviation.</p>",
+        "solution": [
+          "<table><thead><tr><th>Length (cm)</th><th>\\(0\\le x&lt;4\\)</th><th>\\(4\\le x&lt;10\\)</th><th>\\(10\\le x&lt;14\\)</th></tr></thead><tbody><tr><td>\\(f\\)</td><td>8</td><td>9</td><td>3</td></tr><tr><td>\\(m\\)</td><td>2</td><td>7</td><td>12</td></tr><tr><td>\\(fm\\)</td><td>16</td><td>63</td><td>36</td></tr><tr><td>\\(fm^2\\)</td><td>32</td><td>441</td><td>432</td></tr></tbody></table>",
+          "<p>\\(n=20,T=115,U=905\\). Estimated mean \\(=5.75\\) cm; variance \\(=905/20-(115/20)^2=12.1875\\) cm² and SD \\(\\approx3.49\\) cm. For a positive linear transformation, transform these estimates using the rules in lesson 3.2.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Choose the correct model before calculating a spread or percentile.</p><h2>Exact frequencies: weight both moments</h2>\\[N=\\sum f&gt;0,\\quad T=\\sum fx,\\quad Q=\\sum fx^2.\\]\\[\\mu=\\frac{T}{N},\\qquad V=\\frac{Q}{N}-\\mu^2,\\qquad\\sigma=\\sqrt{V}.\\]<p>Frequencies count repetitions: use \\(fx^2\\), not \\((fx)^2\\). Unknown frequencies must be non-negative integers.</p><h2>Grouped moments: replace each class by its midpoint</h2><p>Use \\(m=\\frac{L+U}{2}\\) with weights \\(f\\):</p>\\[\\widehat{\\mu}=\\frac{\\sum fm}{N},\\qquad\\widehat{V}=\\frac{\\sum fm^2}{N}-\\widehat{\\mu}^{\\,2}.\\]<p>These are exact for the midpoint model and estimates of the raw summaries. Histogram area gives \\(f\\); density is not the moment weight. Class boundaries need not be observed extremes.</p><h2>Percentiles: interpolate a cumulative count</h2><p>Assume a continuous model uniform within each class. For target \\(pN\\) inside a positive-frequency class:</p>\\[\\widehat{x}_p=L+\\frac{pN-C}{f}\\,w.\\]<p>Here \\(L\\) is its lower boundary, \\(C\\) the count below \\(L\\), \\(f\\) its frequency and \\(w\\) its width. For an upper count \\(k\\), use target \\(N-k\\). Subtract quartile values for IQR, not their ranks.</p><p>A flat cumulative segment can give an interval of cutoffs for a stated count. Do not divide by zero or invent a unique cutoff.</p><h2>Reverse moments: retain every feasible branch</h2><p>Build mean and variance equations from \\(N,T,Q\\); check all frequency roots in the original table. For two missing real observations, let \\(S=a+b\\) and \\(R=a^2+b^2\\). Then</p>\\[ab=\\frac{S^2-R}{2},\\qquad a,b=\\frac{S\\pm\\sqrt{2R-S^2}}{2}.\\]<p>Real solutions require \\(2R\\ge S^2\\). Include both labelled assignments unless a stated order or context removes one.</p>",
+      "checks": "<ul><li>Exact frequency, midpoint replacement or uniform interpolation?</li><li>Correct weights, cumulative target, units and all valid branches?</li></ul>",
+      "examTip": "<p>Correct weights, cumulative target, units and all valid branches?</p><p>The grouped values estimate the original spread. Individual values can move within their classes without changing the grouped estimate.</p>"
+    }
+  }
+}

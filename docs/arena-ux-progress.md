@@ -269,3 +269,7 @@ The [Chapter 1 Statistics 1 edition](arena-stage12c-representation.md) extends f
 ## Stage 12C · Measures of central tendency · 10 December 2026
 
 The [Chapter 2 Statistics 1 edition](arena-stage12c-central-tendency.md) adds 30 tasks, five examples, five explorers and five checks across existing lessons. The isolated import kept 240 existing task identities and their history. All five lessons passed both viewport checks and A4 printing, and View as student passed the written solution check.
+
+## Stage 12C · Measures of variation · 10 December 2026
+
+The [Chapter 3 Statistics 1 edition](arena-stage12c-variation.md) adds 34 tasks, five source examples and five statistics explorers. The isolated import preserved 240 previous tasks and their history. The five lessons passed both viewport checks and A4 printing, with classroom support and the worked-solution check in View as student.

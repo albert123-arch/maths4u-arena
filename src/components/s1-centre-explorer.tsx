@@ -1,22 +1,29 @@
 "use client";
 
 import { useId, useState } from "react";
-import { centreLabs, centreReadings, type CentreLab } from "@/lib/s1-centre-model";
+import { centreLabs, statisticReadings, type CentreLab, type StatisticLab } from "@/lib/s1-centre-model";
+import { variationLabs, type VariationLab } from "@/lib/s1-variation-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
 const format = (n: number) => Number(n.toPrecision(4)).toString();
 
-export default function CentreExplorer({ lab }: { lab: CentreLab }) {
-  const { title, context, parameter, prompt } = centreLabs[lab];
+export default function CentreExplorer(props: { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab }) {
+  const lab = props.chapter === "centre" ? centreLabs[props.lab] : variationLabs[props.lab];
+  const model = `${props.chapter === "centre" ? "s1ct" : "s1var"}-${props.lab}`;
+  return <StatisticsExplorer key={model} lab={lab} model={model} />;
+}
+
+function StatisticsExplorer({ lab, model }: { lab: StatisticLab; model: string }) {
+  const { title, context, parameter, prompt } = lab;
   const [entry, setEntry] = useState(String(parameter.initial));
   const id = useId();
-  const readings = centreReadings(lab, entry);
+  const readings = statisticReadings(lab, entry);
   const low = Math.min(0, ...readings.map(([, value]) => value));
   const high = Math.max(1, ...readings.map(([, value]) => value));
   const x = (value: number) => 142 + 160 * (value - low) / (high - low);
   const height = 30 + readings.length * 33;
-  return <InteractiveExplorer model={`s1ct-${lab}`} title={title} introduction={<p>{context}</p>} prompt={prompt}
+  return <InteractiveExplorer model={model} title={title} introduction={<p>{context}</p>} prompt={prompt}
     onReset={() => setEntry(String(parameter.initial))}
     controls={<ExplorerRange id={id} parameter="input" label={parameter.label} value={entry} min={parameter.min}
       max={parameter.max} step={1} onChange={(_, value) => setEntry(value)} />}

@@ -14,7 +14,7 @@ import {packageTask} from '../src/lib/content-packages';
 import {contentPackageSchema} from '../src/lib/content-package-schema';
 import {renderContent} from '../src/lib/content';
 
-const p=contentPackage('9709-s1-variation');
+const p=contentPackage('9709-s1-variation','1.0.2');
 test('Measures of variation has distinct course and lesson identities and the entire owner bank without answer or marking edits',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_9709_s1_var_raw_moments','orig_9709_s1_var_coded_totals','orig_9709_s1_var_reconstruction','orig_9709_s1_var_changes_combining','orig_9709_s1_var_frequency_synthesis']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -55,7 +55,7 @@ test('source scope, original reference privacy, book-style stems and all teacher
 
 test('every complete quick answer works; missing and incorrect fields fail; review selects a fresh variant',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,study[l.id as keyof typeof study].examples.length);assert(dto.study?.sections.length);assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     assert.equal(qs.filter(q=>q.collection==='exam'&&q.variant_index===0).length,10);
     for(const forbidden of ['"expected"','source_problem_id','source_exam','ownerProvenance','archiveTaskId'])assert(!JSON.stringify(dto).includes(forbidden),forbidden);
