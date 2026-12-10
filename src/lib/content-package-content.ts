@@ -88,6 +88,7 @@ import p3NumericalMethodsStage12D from "../../content/original/9709-p3/numerical
 import p3Vectors from "../../content/original/9709-p3/vectors-v1.json";
 import p3VectorsStage12D from "../../content/original/9709-p3/vectors-stage12d.json";
 import p3DifferentialEquations from "../../content/original/9709-p3/differential-equations-v1.json";
+import p3DifferentialEquationsStage12D from "../../content/original/9709-p3/differential-equations-stage12d.json";
 import p3ComplexNumbers from "../../content/original/9709-p3/complex-numbers-v1.json";
 import m1Forces from "../../content/original/9709-m1/forces-and-equilibrium-v1.json";
 import m1ForcesStage12B from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-forces.json";
@@ -346,13 +347,17 @@ const workEnergyRevision = bankRevisions.get(m1Energy.key)!;
 bankRevisions.set(m1Energy.key, reviseLearningChapter(workEnergyRevision.current, { ...m1PowerStage12B, lessons: m1Energy.lessons }));
 const p3DifferentiationRevision = bankRevisions.get(p3Differentiation.key)!;
 const p3IntegrationRevision = bankRevisions.get(p3Integration.key)!;
+const p3DifferentialEquationsRevision = bankRevisions.get(p3DifferentialEquations.key)!;
 bankRevisions.set(p3Differentiation.key, reviseLearningChapter(p3DifferentiationRevision.current, {
   ...p3FurtherCalculusDifferentiation, lessons: p3Differentiation.lessons,
 }));
 bankRevisions.set(p3Integration.key, reviseLearningChapter(p3IntegrationRevision.current, {
   ...p3FurtherCalculusIntegration, lessons: p3Integration.lessons,
 }));
-const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision,
+bankRevisions.set(p3DifferentialEquations.key, reviseLearningChapter(p3DifferentialEquationsRevision.current, {
+  ...p3DifferentialEquationsStage12D, lessons: p3DifferentialEquationsRevision.current.lessons,
+}));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}

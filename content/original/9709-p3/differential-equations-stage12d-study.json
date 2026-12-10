@@ -1,0 +1,501 @@
+{
+  "orig_9709_p3_de_forming": {
+    "sections": [
+      {
+        "id": "p3-differential-equations-formulation",
+        "title": "Translating a rate into an equation",
+        "label": "Translating a rate into an equation",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Form a differential equation from a description and determine its constant with units.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Name the dependent variable, its unit and the time scale before writing a derivative. A reading gives a point on a curve. A rate gives its gradient. Replace “proportional to” by multiplication by a constant. If you take \\(k&gt;0\\), put any necessary negative sign in the law. Test your choice at the starting value and at any supposed equilibrium.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/lesson-10-1.svg",
+              "alt": "At 50 litres the net gain is 4 litres per minute. Above 90 litres the predicted net rate is negative.",
+              "caption": "<p>At 50 litres the net gain is 4 litres per minute. Above 90 litres the predicted net rate is negative.</p>",
+              "width": 464,
+              "height": 230
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-formulation",
+            "title": "Calculate the net inflow of a dissolved substance",
+            "prompt": "<p>A uniform solution of volume 12 litres receives 2 litres per minute containing 5 g of sugar per litre. An equal volume leaves each minute. For mass \\(M\\) in grams, find \\(M&#x27;\\) at \\(M=18\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Rate in grams per minute",
+                "type": "number",
+                "expected": "7"
+              }
+            ],
+            "hint": "<p>Subtract the outward mass flow.</p>",
+            "solution": "<p>The inward flow is \\(2(5)=10\\) and the outward flow is \\(2(18/12)=3\\).</p><p>The net gain is 7 g per minute.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the observed net rate as the outflow counts the inflow incorrectly.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Translating a rate into an equation",
+        "question": "<p>A coating of thickness \\(h\\) mm wears away at a rate inversely proportional to its thickness. At \\(h=4\\) the loss is \\(0.3\\) mm per day. Find the law and the rate of change at \\(h=2\\).</p>",
+        "solution": [
+          "<p>Loss makes the gradient negative. Inverse proportion gives \\(dh/dt=-k/h\\) for \\(h&gt;0\\).</p>",
+          "<p>Use the instantaneous reading \\(-0.3=-k/4\\). Hence \\(k=1.2\\) in square millimetres per day.</p>",
+          "<p>Thus \\(dh/dt=-1.2/h\\). At \\(h=2\\) the gradient is \\(-0.6\\) mm per day. A thinner coating wears away faster.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">When you see</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Decrease proportional to amount</th><td>\\(\\frac{\\mathrm dq}{\\mathrm dt}=-kq\\) with \\(k>0\\).</td></tr><tr><th scope=\"row\">Inverse square</th><td>\\(R=\\frac{k}{d^2}\\) for \\(d>0\\).</td></tr><tr><th scope=\"row\">Gain and loss</th><td>Subtract the loss magnitude from the gain rate.</td></tr><tr><th scope=\"row\">Rates linked by area</th><td>\\(\\frac{\\mathrm dA}{\\mathrm dt}=\\frac{\\mathrm dA}{\\mathrm dr}\\frac{\\mathrm dr}{\\mathrm dt}\\).</td></tr></tbody></table></div><h2>Try a quick check</h2><p>At \\(q=8\\) the rate is \\(-4\\) and \\(\\frac{\\mathrm dq}{\\mathrm dt}=-kq\\). Find \\(k\\).</p><p><strong>Check</strong> \\(k=\\frac12\\) in inverse time units.</p>",
+      "checks": "<ul><li>Do not use a negative proportionality constant as well as the explicit minus sign. That would model growth.</li><li>Only the quantity named in the proportionality phrase goes in the denominator. A greater positive distance gives a smaller rate.</li></ul>",
+      "examTip": "<p>At a balance value check that the full derivative equals zero. State the sign and units when evaluating a rate.</p><p>Write the initial reading and initial gradient on separate lines.</p>"
+    }
+  },
+  "orig_9709_p3_de_general": {
+    "sections": [
+      {
+        "id": "p3-differential-equations-family",
+        "title": "Families and constant solutions",
+        "label": "Families and constant solutions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Integrate a known gradient, recognise a family and recover any solutions lost in division.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>If the gradient depends only on \\(x\\), every member of the solution family has the same gradient at that \\(x\\). Vertical translation then preserves the equation. A factor involving \\(y\\) changes this picture. Before dividing by it, test each of its zeros in the original differential equation. Combine the constants from the two integrals into one arbitrary constant.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/10A.svg",
+              "alt": "For $y'=2xy$ the highlighted solution passes through $(0,-1)$. The horizontal axis is also a solution.",
+              "caption": "<p>For \\(y&#x27;=2xy\\) the highlighted solution passes through \\((0,-1)\\). The horizontal axis is also a solution.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-family",
+            "title": "Find all constant solutions",
+            "prompt": "<p>List all constant solutions of \\(y&#x27;=(x^2+1)y(y^2-9)\\).</p>",
+            "fields": [
+              {
+                "key": "values",
+                "label": "All constant y-values",
+                "type": "set",
+                "variables": [
+                  "y"
+                ],
+                "expected": "{-3,0,3}"
+              }
+            ],
+            "hint": "<p>A constant has zero derivative.</p>",
+            "solution": "<p>\\(x^2+1\\) cannot vanish for real \\(x\\).</p><p>Set \\(y(y-3)(y+3)=0\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing only \\(e^C\\) as the multiplier excludes zero and all negative values.</p>"
+          },
+          {
+            "kind": "differentialEquationsLab",
+            "id": "p3-differential-equations-lab-family",
+            "lab": "family"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Families and constant solutions",
+        "question": "<p>A family has gradient \\(3x^2-4\\). Find the members passing through \\((1,0)\\) and \\((1,5)\\).</p>",
+        "solution": [
+          "<p>Integration gives \\(y=x^3-4x+C\\).</p>",
+          "<p>At \\(x=1\\) the value is \\(C-3\\). The two conditions give \\(C=3\\) and \\(C=8\\).</p>",
+          "<p>The curves differ everywhere by 5. Differentiation removes the constant and recovers the same gradient.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">When you see</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">\\(f(x)\\) only</th><td>Integrate with respect to x and keep one constant.</td></tr><tr><th scope=\"row\">Linear exponential</th><td>Divide by the multiplier in its exponent.</td></tr><tr><th scope=\"row\">Linear reciprocal</th><td>Use a logarithm with the chain multiplier accounted for.</td></tr><tr><th scope=\"row\">Sine or cosine</th><td>Check the sign by differentiating.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>Find the general solution for \\(\\frac{\\mathrm dy}{\\mathrm dx}=6x+4\\).</p><p><strong>Check</strong> \\(y=3x^2+4x+C\\).</p>",
+      "checks": "<ul><li>A constant on the right-hand side integrates to a term in x. The arbitrary integration constant is a separate term.</li><li>Do not increase the exponent as with a power of x. The linear exponent remains the same.</li></ul>",
+      "examTip": "<p>Differentiate your final result. Its derivative should match every term of the original rate.</p><p>Show any constant solution before cancelling a factor that could vanish.</p>"
+    }
+  },
+  "orig_9709_p3_de_separation": {
+    "sections": [
+      {
+        "id": "p3-differential-equations-separation",
+        "title": "Choosing two integration methods",
+        "label": "Choosing two integration methods",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Separate variables and decide how to evaluate each integral independently.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Collect the entire \\(y\\)-expression next to \\(dy\\) and the entire \\(x\\)-expression next to \\(dx\\). Inspect the two sides separately. A rational function of equal degrees suggests division. A polynomial multiplied by an exponential suggests integration by parts. A squared trigonometric function often needs a double-angle identity. When an implicit relation is sufficient, avoid trying to invert a sum containing a logarithm.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/lesson-10-3.svg",
+              "alt": "Treat the two separated integrals as independent choices.",
+              "caption": "<p>Treat the two separated integrals as independent choices.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-separation",
+            "title": "Evaluate the result of a trigonometric separation exactly",
+            "prompt": "<p>\\(y&#x27;=y\\sin^2 x\\) with \\(y(0)=3\\). Find \\(y(\\pi)\\) exactly.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact value of y at π",
+                "type": "number",
+                "expected": "3*exp(pi/2)",
+                "constant": {
+                  "kind": "exp",
+                  "argument": "pi/2"
+                }
+              }
+            ],
+            "hint": "<p>Integrate the log derivative.</p>",
+            "solution": "<p>\\(\\ln(y(\\pi)/3)=\\int_0^\\pi(1-\\cos2x)\\,dx/2=\\pi/2\\).</p><p>Exponentiate and multiply by 3.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Cancelling a term across a sum changes the equation.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-differential-equations-stocks",
+        "title": "Two quantities that run down together",
+        "label": "Two quantities that run down together",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Derive and solve a product-of-remaining-amounts model and explain its limiting value.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Let \\(x\\) count completed units. If each uses one unit of both inputs, the amounts still available are \\(a-x\\) and \\(b-x\\). A rate proportional to their product must decrease as either is used up. With \\(x(0)=0\\), an initial rate \\(r\\) fixes \\(k=r/(ab)\\). For \\(0&lt;a&lt;b\\), the admissible range begins at zero and cannot extend beyond \\(a\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/10C.svg",
+              "alt": "Each new unit uses one unit of each reserve. With initial amounts 7 and 10, the gap of 3 stays constant.",
+              "caption": "<p>Each new unit uses one unit of each reserve. With initial amounts 7 and 10, the gap of 3 stays constant.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-stocks",
+            "title": "Find the constant in a two-stock model",
+            "prompt": "<p>The product mass \\(x\\) satisfies \\(x&#x27;=k(8-x)(15-x)\\). At \\(x=3\\) its rate is 1.2. Find \\(k\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Value of k",
+                "type": "number",
+                "expected": "1/50"
+              }
+            ],
+            "hint": "<p>Use both remaining stocks.</p>",
+            "solution": "<p>\\(1.2=k(5)(12)\\).</p><p>Divide by 60 to obtain \\(0.02\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the initial amounts throughout gives a constant rate.</p>"
+          },
+          {
+            "kind": "differentialEquationsLab",
+            "id": "p3-differential-equations-lab-stocks",
+            "lab": "stocks"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choosing two integration methods",
+        "question": "<p>Given \\(y&#x27;=\\dfrac{xe^{2x}(y+1)}{y+4}\\) and \\(y(0)=0\\), find a relation between \\(x\\) and \\(y\\).</p>",
+        "solution": [
+          "<p>Near the initial point \\(y+1&gt;0\\). Separate to give \\(\\int(1+3/(y+1))\\,dy=\\int xe^{2x}\\,dx\\).</p>",
+          "<p>For the right side, take \\(u=x\\) and \\(dv=e^{2x}dx\\). This gives \\(\\tfrac12xe^{2x}-\\tfrac14e^{2x}\\).</p>",
+          "<p>Thus \\(y+3\\ln(y+1)=\\tfrac14(2x-1)e^{2x}+C\\). The initial condition gives \\(C=\\tfrac14\\).</p>"
+        ]
+      },
+      {
+        "title": "Two quantities that run down together",
+        "question": "<p>Stocks start at 4 and 6 units. Production initially runs at 3 units per hour. Find \\(x(t)\\) and its limit.</p>",
+        "solution": [
+          "<p>Use \\(x&#x27;=(4-x)(6-x)/8\\). Separating and integrating gives \\(\\tfrac12\\ln((6-x)/(4-x))=t/8+C\\).</p>",
+          "<p>At zero \\(C=\\tfrac12\\ln(3/2)\\). Therefore \\((6-x)/(4-x)=\\tfrac32 e^{t/4}\\).</p>",
+          "<p>Write \\(E=e^{-t/4}\\). Rearranging \\(2E(6-x)=3(4-x)\\) gives \\(x=12(1-E)/(3-2E)\\).</p>",
+          "<p>As \\(t\\) increases, \\(E\\) tends to zero, so production approaches 4 units. Two units of the second stock remain.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">When you see</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">\\(f(x)g(y)\\)</th><td>Move each factor to its own variable side and integrate.</td></tr><tr><th scope=\"row\">A reciprocal y factor</th><td>\\(\\int\\frac1y\\,\\mathrm dy=\\ln|y|+C\\).</td></tr><tr><th scope=\"row\">Two linear factors</th><td>Use partial fractions on that side.</td></tr><tr><th scope=\"row\">A zero excluded by division</th><td>Check the corresponding constant solution separately.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>Separate and integrate \\(\\frac{\\mathrm dy}{\\mathrm dx}=5xy\\) for \\(y>0\\).</p><p><strong>Check</strong> \\(\\ln y=\\frac52x^2+C\\).</p>",
+      "checks": "<ul><li>Integrate each side with respect to its own variable. Multiplying the integrated equation by a constant also multiplies any integration constant, which can be renamed.</li><li>The logarithm may appear on both sides. Look for a chain multiplier on each side.</li></ul>",
+      "examTip": "<p>Write the separated form before integrating and preserve restrictions used to divide.</p><p>Check the explicit answer at zero before using its limit.</p>"
+    }
+  },
+  "orig_9709_p3_de_particular": {
+    "sections": [
+      {
+        "id": "p3-differential-equations-particular",
+        "title": "Choosing a branch and its interval",
+        "label": "Choosing a branch and its interval",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use initial data to choose the correct branch and state where the solution is valid.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An implicit relation can describe several curves. Substitution of the given point determines the integration constant, yet may still leave a choice of sign. Choose the branch containing the point. Continue on the largest connected interval around it on which the formula is real, differentiable and satisfies the original equation. In an application, also apply the physical restrictions.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/lesson-10-4.svg",
+              "alt": "The lower arc contains $(1,-2)$. Its endpoints are excluded because the given derivative is undefined there.",
+              "caption": "<p>The lower arc contains \\((1,-2)\\). Its endpoints are excluded because the given derivative is undefined there.</p>",
+              "width": 216,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-particular",
+            "title": "Give the particular formula and the connected interval",
+            "prompt": "<p>Solve \\(y&#x27;=y^2\\) for \\(y(0)=2\\) and give the interval through zero.</p>",
+            "fields": [
+              {
+                "key": "solution",
+                "label": "y as an expression in x",
+                "type": "expression",
+                "variables": [
+                  "x"
+                ],
+                "expected": "2/(1-2*x)"
+              },
+              {
+                "key": "domain",
+                "label": "Interval containing zero",
+                "type": "set",
+                "variables": [
+                  "x"
+                ],
+                "expected": "(-inf,1/2)"
+              }
+            ],
+            "hint": "<p>Look for the nearest pole.</p>",
+            "solution": "<p>\\(-1/y=x+C\\) gives \\(C=-1/2\\).</p><p>Invert and take the side of the pole containing 0.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Allowing both signs after using the initial condition usually adds an unwanted branch.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choosing a branch and its interval",
+        "question": "<p>Solve \\(y&#x27;=-x/y\\) through \\((1,-2)\\) and give the interval of validity.</p>",
+        "solution": [
+          "<p>Multiplication by \\(y\\) gives \\(y\\,dy=-x\\,dx\\). Integration yields \\(x^2+y^2=C\\).</p>",
+          "<p>The point gives \\(C=5\\). Its negative ordinate selects \\(y=-\\sqrt{5-x^2}\\).</p>",
+          "<p>At either endpoint \\(y=0\\) makes the original equation undefined. Use \\(-\\sqrt5&lt;x&lt;\\sqrt5\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">When you see</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">One given point</th><td>Substitute both coordinates into the integrated family.</td></tr><tr><th scope=\"row\">Exponent with absolute values</th><td>Choose the sign of the multiplicative constant.</td></tr><tr><th scope=\"row\">Squared relation</th><td>Use the initial point to decide which square root is admissible.</td></tr><tr><th scope=\"row\">Original denominator</th><td>Exclude its zeros even when the integrated relation is defined there.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>Given \\(\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3x}{y}\\) and \\(y(0)=-4\\), write the explicit solution.</p><p><strong>Check</strong> \\(y=-\\sqrt{3x^2+16}\\).</p>",
+      "checks": "<ul><li>The output value at a non-zero input is not generally the integration constant.</li><li>Using \\(A=\\mathrm e^C\\) on a negative branch loses the minus sign. The point fixes both magnitude and sign.</li></ul>",
+      "examTip": "<p>Check that your chosen branch passes through the given point and that the original derivative exists throughout your interval.</p><p>When asked for \\(y\\) in terms of \\(x\\), isolate \\(y\\) before finishing.</p>"
+    }
+  },
+  "orig_9709_p3_de_interpretation": {
+    "sections": [
+      {
+        "id": "p3-differential-equations-limits",
+        "title": "Limits and reachable targets",
+        "label": "Limits and reachable targets",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a second observation to determine a parameter, then interpret a threshold and a limit.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a quantity approaching a fixed value \\(s\\), work with the signed difference \\(D=Q-s\\). Then \\(D&#x27;=-kD\\) when the rate is proportional to the gap and directed towards \\(s\\). The initial condition fixes the amplitude. Another reading fixes the time scale. For \\(k&gt;0\\), the exponential decreases from 1 towards zero and keeps its sign. This gives a quick reachability test.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/10B.svg",
+              "alt": "From 60 towards 20, the curve crosses 35 once. The apparent contact with the horizontal asymptote is due to the scale.",
+              "caption": "<p>From 60 towards 20, the curve crosses 35 once. The apparent contact with the horizontal asymptote is due to the scale.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-limits",
+            "title": "Find the doubling time",
+            "prompt": "<p>An exponentially growing culture rises from 80 to 320 in 9 hours. Find the doubling time.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Doubling time in hours",
+                "type": "number",
+                "expected": "9/2"
+              }
+            ],
+            "hint": "<p>Express the growth factor as a power of 2.</p>",
+            "solution": "<p>\\(320/80=4=2^2\\).</p><p>Two equal doubling intervals cover 9 hours.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Halving the reading instead of the excess gives the wrong time scale.</p>"
+          },
+          {
+            "kind": "differentialEquationsLab",
+            "id": "p3-differential-equations-lab-limits",
+            "lab": "limits"
+          }
+        ]
+      },
+      {
+        "id": "p3-differential-equations-geometry",
+        "title": "Geometry and a changing level",
+        "label": "Geometry and a changing level",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Link a volume law to a height or radius and identify the final instant of a model.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Sketch the changing liquid separately from its container. In a pointed cone the radius of the surface decreases with depth. Use similarity to express the volume in one variable before differentiating. The derivative \\(dV/dh\\) is the cross-sectional area. The same outflow must lower the surface faster where this area is smaller.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/differential-equations/10D.svg",
+              "alt": "In this diagram $r=h/2$. The first worked example uses a different cone. The height fraction lies above the volume fraction during emptying. At 60% elapsed, about 74% of the original height remains.",
+              "caption": "<p>In this diagram \\(r=h/2\\). The first worked example uses a different cone. The height fraction lies above the volume fraction during emptying. At 60% elapsed, about 74% of the original height remains.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-differential-equations-check-geometry",
+            "title": "Use a volume rate to find a radius rate",
+            "prompt": "<p>A spherical bubble grows at \\(dV/dt=12\\pi\\) cm\\(^3\\) per second. Find \\(dr/dt\\) when \\(r=3\\) cm.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Radius rate in centimetres per second",
+                "type": "number",
+                "expected": "1/3"
+              }
+            ],
+            "hint": "<p>Differentiate \\(V=4\\pi r^3/3\\).</p>",
+            "solution": "<p>\\(12\\pi=4\\pi r^2r&#x27;\\).</p><p>At \\(r=3\\) divide by \\(36\\pi\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keeping the surface radius fixed in a cone gives a cylindrical model.</p>"
+          },
+          {
+            "kind": "differentialEquationsLab",
+            "id": "p3-differential-equations-lab-geometry",
+            "lab": "geometry"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Limits and reachable targets",
+        "question": "<p>A sample cools from \\(74^\\circ\\)C towards \\(18^\\circ\\)C. After 6 minutes it is at \\(46^\\circ\\)C. When will it reach \\(25^\\circ\\)C?</p>",
+        "solution": [
+          "<p>The excess starts at 56 and falls to 28. Hence \\(e^{-6k}=1/2\\) and \\(k=(\\ln2)/6\\) per minute.</p>",
+          "<p>At the target the excess is 7. Thus \\(e^{-kt}=7/56=1/8\\).</p>",
+          "<p>Three successive halvings take 18 minutes. The limiting temperature is \\(18^\\circ\\)C.</p>"
+        ]
+      },
+      {
+        "title": "Geometry and a changing level",
+        "question": "<p>Water leaves a cone of height 9 cm and top radius 3 cm at \\(2\\pi\\) cubic centimetres per second. It begins at depth 6 cm. Find the depth and the emptying time.</p>",
+        "solution": [
+          "<p>From \\(r/h=1/3\\) obtain \\(V=\\pi h^3/27\\). Hence \\((\\pi h^2/9)h&#x27;=-2\\pi\\) while \\(h&gt;0\\).</p>",
+          "<p>Thus \\(h^2\\,dh=-18\\,dt\\). Integrate to give \\(h^3=216-54t\\).</p>",
+          "<p>The depth is \\((216-54t)^{1/3}\\) cm until \\(t=4\\) seconds. The rate formula dividing by \\(h^2\\) applies only before that instant.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the next step</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">When you see</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Decaying exponential</th><td>The correction tends to zero. Use its sign for the side of approach.</td></tr><tr><th scope=\"row\">Threshold</th><td>Set the quantity equal to the stated level, isolate the exponential and take a log if needed.</td></tr><tr><th scope=\"row\">Signed rate</th><td>Use the equation or differentiate at the requested level.</td></tr><tr><th scope=\"row\">Validity</th><td>Name the time interval, endpoint and reason the model stops.</td></tr></tbody></table></div><h2>Try a quick check</h2><p>A signal follows \\(S=6+16\\mathrm e^{-t}\\). Find the limit and the time at \\(S=10\\).</p><p><strong>Check</strong> \\(S\to6\\) from above, and \\(t=\\ln4\\).</p>",
+      "checks": "<ul><li>The limiting level is not the initial value. The initial value is \\(L+A\\).</li><li>Taking a log of the whole sum does not split it into logs of the terms. Subtract the constant level first.</li></ul>",
+      "examTip": "<p>Give a numerical prediction in context and distinguish a finite crossing time from a level approached only in the limit.</p><p>State the physical time interval. A real cube root can still be an impossible depth.</p>"
+    }
+  }
+}

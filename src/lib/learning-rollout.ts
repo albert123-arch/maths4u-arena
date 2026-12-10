@@ -9,7 +9,7 @@ export function usesSharedCourseReader(slug: string, packageKey?: string, lesson
     || (slug === "maths4u-9709-p3" && (
       packageKey === "9709-p3-algebra" || packageKey === "9709-p3-logarithms" || packageKey === "9709-p3-trigonometry" ||
       packageKey === "9709-p3-differentiation" || packageKey === "9709-p3-integration" || packageKey === "9709-p3-numerical-methods" ||
-      packageKey === "9709-p3-algebra-extensions" || packageKey === "9709-p3-vectors"))
+      packageKey === "9709-p3-algebra-extensions" || packageKey === "9709-p3-vectors" || packageKey === "9709-p3-differential-equations"))
     || (slug === "maths4u-9709-s1" && (packageKey === "9709-s1-representation" || packageKey === "9709-s1-central-tendency" ||
       packageKey === "9709-s1-variation" || packageKey === "9709-s1-probability" || packageKey === "9709-s1-counting" ||
       packageKey === "9709-s1-distributions" || packageKey === "9709-s1-binomial-geometric" || packageKey === "9709-s1-normal"))

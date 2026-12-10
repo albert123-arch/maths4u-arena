@@ -329,3 +329,7 @@ The [Chapter 8 edition](arena-stage12d-further-calculus.md) adds 35 tasks and si
 ## Stage 12D · Pure 3 Vectors · 11 December 2026
 
 The [Chapter 9 edition](arena-stage12d-vectors.md) adds 35 tasks and seven study sections using the five existing lesson IDs. It kept 55 prior tasks. The standalone build passed seven Chromium cases at both viewport widths, including A4 output and student solution access.
+
+## Stage 12D · Pure 3 Differential equations · 11 December 2026
+
+The [Chapter 10 edition](arena-stage12d-differential-equations.md) adds 35 tasks and seven sections. The isolated import kept 55 prior tasks and the 1.0.2 corrections. The standalone build passed seven Chromium cases including A4 sheets and the student solution reveal.
