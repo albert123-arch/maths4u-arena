@@ -217,3 +217,7 @@ Applied the [Trigonometry edition](arena-stage12a-trigonometry.md) on the isolat
 ## Stage 12A · Series · 10 December 2026
 
 Applied the [Series edition](arena-stage12a-series.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 35 questions and enables CourseReader and QuestionViewer for the five existing lessons. The convergence explorer compares successively filled areas with signed partial sums. All 240 earlier tasks and the existing lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 275 questions were already applied.
+
+## Stage 12A · Binomial Expansion · 10 December 2026
+
+Applied the [Binomial Expansion edition](arena-stage12a-binomial-expansion.md) on the isolated QA database after a matching dry run. Version 1.1.0 adds 36 questions and enables CourseReader and QuestionViewer for the five existing lessons. The Pascal’s triangle explorer links a selected coefficient to its term. All 240 earlier tasks and the existing lesson IDs, assignments and progress passed before/after checks. The repeat dry run confirmed that all 276 questions were already applied.

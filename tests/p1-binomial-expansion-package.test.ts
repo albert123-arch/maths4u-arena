@@ -15,7 +15,7 @@ import {contentPackageSchema} from '../src/lib/content-package-schema';
 import {renderContent} from '../src/lib/content';
 import {automaticPoints} from '../src/lib/works';
 
-const p=contentPackage('9709-p1-binomial-expansion');
+const p=contentPackage('9709-p1-binomial-expansion','1.0.0');
 test('Binomial Expansion preserves lesson identities and the entire owner bank without answer or marking edits',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_binomial_expansion_expansion','orig_binomial_expansion_general_term','orig_binomial_expansion_products','orig_binomial_expansion_parameters','orig_binomial_expansion_approximations']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -32,7 +32,7 @@ test('Binomial Expansion preserves lesson identities and the entire owner bank w
 
 test('every complete quick answer works; missing and incorrect fields fail; review selects a fresh variant',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,study[l.id as keyof typeof study].examples.length);assert(dto.study?.sections.length);assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     assert.equal(qs.filter(q=>q.collection==='exam'&&q.variant_index===0).length,10);
     for(const forbidden of ['"expected"','source_problem_id','source_exam','ownerProvenance','archiveTaskId'])assert(!JSON.stringify(dto).includes(forbidden),forbidden);
