@@ -2,6 +2,7 @@
 
 from collections import Counter
 from ast import literal_eval
+from fractions import Fraction
 from hashlib import sha256
 from html import unescape
 import json
@@ -126,7 +127,7 @@ def source_figure(archive, path):
     for node in root.iter():
         tag = node.tag.removeprefix('{http://www.w3.org/2000/svg}')
         assert tag in {'svg', 'style', 'g', 'rect', 'circle', 'text', 'line', 'polygon', 'path', 'polyline', 'ellipse',
-                       'defs', 'clipPath', 'mask'}, (path, tag)
+                       'defs', 'clipPath', 'mask', 'title', 'desc'}, (path, tag)
         for attribute, value in node.attrib.items():
             assert not attribute.startswith('on') and ':' not in attribute and '{' not in attribute, path
             if re.search(r'url\s*\(', value, flags=re.I):
@@ -491,26 +492,27 @@ def numeric_fields(row):
     return [field]
 
 
-def numeric_project(row, key):
+def numeric_project(row, key, make_fields=numeric_fields, markup=format_text):
     uid = row['id']
-    check = numeric_fields(row)
+    check = make_fields(row)
     title = {'mcq': 'Concept check', 'short-answer': 'Short answer', 'exam-style': 'Written practice'}[row['type']]
-    return dict(id=uid, family_uid=uid, lesson=key, title=title, collection='short' if check else 'exam',
-                fields=check, marks=row.get('marks', 1), prompt_html=format_text(row['question']),
-                hint_html=format_text(row['hint']), answer_html=format_text(row['correct_answer']),
-                solution_html=format_text(row['solution']),
+    return dict(id=uid, family_uid=uid, lesson=key, title=title + (' · Extended' if row['tier'] == 'Extended only' else ''),
+                collection='short' if check else 'exam',
+                fields=check, marks=row.get('marks', 1), prompt_html=markup(row['question']),
+                hint_html=markup(row['hint']), answer_html=markup(row['correct_answer']),
+                solution_html=markup(row['solution']),
                 difficulty={'Foundation': 1, 'Core': 2, 'Extended': 3, 'Exam Standard': 3, 'Advanced': 4}[row['difficulty']],
-                parts=[dict(label='a', marking_criteria=sets_marks(row, format_text))],
+                parts=[dict(label='a', marking_criteria=sets_marks(row, markup))],
                 verification=f'Original owner item {uid}. {row["tier"]}. {row["calculator"]}. '
                              + ', '.join(row['calculator_papers']))
 
 
-def numeric_sections(markdown, archive, prefix, uid, chapter, models, split_example, level='core'):
+def numeric_sections(markdown, archive, prefix, uid, chapter, models, split_example, level='core', kind='powersRootsLab', markup=format_text):
     blocks, examples = [], []
     objective = ''
     for heading, body in re.findall(r'^#{2,3} (.+)\n([\s\S]*?)(?=^#{2,3} |\Z)', markdown, flags=re.M):
         if heading.lower() == 'learning objectives':
-            objective = format_text(body.strip())
+            objective = markup(body.strip())
             continue
         if heading.lower() in ('your turn', 'explore'):
             continue
@@ -522,20 +524,20 @@ def numeric_sections(markdown, archive, prefix, uid, chapter, models, split_exam
             if figure:
                 caption, name = figure.groups()
                 blocks.append(dict(kind='figure', figure=dict(**public_diagram(archive, prefix, name, chapter),
-                                                             alt=caption, caption=format_text(caption))))
+                                                             alt=caption, caption=markup(caption))))
                 continue
             if m := re.match(r'^([1-9]\d*)\. (.+)', heading):
                 question, solution = split_example(uid, int(m[1]), part)
                 blocks.append(dict(kind='example', index=len(examples), tryFirst=True))
-                examples.append(dict(title=m[2], question=format_text(question), solution=[format_text(solution)]))
+                examples.append(dict(title=m[2], question=markup(question), solution=[markup(solution)]))
                 continue
-            kind = {'stop & think': 'further', 'common mistakes': 'mistake', 'exam tips': 'tip'}.get(heading.lower(), 'text')
-            block = dict(kind=kind, html=format_text(part))
-            if kind in ('text', 'further'):
+            block_kind = {'stop & think': 'further', 'common mistakes': 'mistake', 'exam tips': 'tip'}.get(heading.lower(), 'text')
+            block = dict(kind=block_kind, html=markup(part))
+            if block_kind in ('text', 'further'):
                 block['title'] = heading
             blocks.append(block)
     for model in models:
-        blocks.append(dict(kind='powersRootsLab', id=uid + '-' + model, lab=model))
+        blocks.append(dict(kind=kind, id=uid + '-' + model, lab=model))
     return dict(sections=[dict(id=uid + '-owner', title='Develop the method', label='Develop the method', minutes=14,
                                level=level, intro=objective, blocks=blocks)],
                 examples=examples, extraPractice=[])
@@ -630,6 +632,205 @@ def generate_powers(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def equivalent_text(text):
+    # Preserve the authored bar notation and display keyboard periods as bars.
+    pattern = re.compile(r'(?<!\w)([−-]?\d+\.\d*)\((\d+)\)')
+    return format_text(''.join(part if i % 2 else pattern.sub(lambda m: '$' + m[1] + r'\overline{' + m[2] + '}$', part)
+                               for i, part in enumerate(re.split(r'(\$.*?\$)', text, flags=re.S))))
+
+
+def equivalent_fields(row):
+    spec = row['accepted_answer_formats']
+    kind = spec['kind']
+    if kind in ('choice', 'exact-number', 'manual') or row['type'] == 'exam-style':
+        return numeric_fields(row)
+    if not row['auto_check']:
+        return []
+    expected = spec['canonical'].replace('−', '-')
+    if kind == 'recurring-decimal':
+        head, prefix, period = re.fullmatch(r'(\d+)\.(\d*)\((\d+)\)', expected).groups()
+        expected = str(Fraction(int(head + prefix + period) - int(head + prefix),
+                                10 ** len(prefix) * (10 ** len(period) - 1)))
+    elif kind == 'mixed-number':
+        whole, numerator, denominator = re.fullmatch(r'(\d+) (\d+)/(\d+)', expected).groups()
+        expected = str(int(whole) + Fraction(int(numerator), int(denominator)))
+    elif kind == 'percent':
+        assert expected.endswith('%')
+        expected = expected[:-1]
+    descriptor = {
+        'simplest-fraction': {'kind': 'simplest-fraction', 'allowInteger': True},
+        'improper-fraction': {'kind': 'simplest-fraction', 'improper': True},
+        'decimal': {'kind': 'decimal-form', 'allowInteger': True},
+        'percent': {'kind': 'percent'},
+        'mixed-number': {'kind': 'mixed-number'},
+        'recurring-decimal': {'kind': 'recurring-decimal'},
+    }[kind]
+    label = {'simplest-fraction': 'Fraction in simplest form', 'improper-fraction': 'Improper fraction',
+             'decimal': 'Decimal', 'percent': 'Percentage', 'mixed-number': 'Mixed number in simplest form',
+             'recurring-decimal': 'Recurring decimal, for example 0.1(6)'}[kind]
+    return [dict(key='answer', label=label, type='number', expected=expected, igcse_format=descriptor)]
+
+
+def lesson_paper(archive, prefix, ident, title, minutes, rows, intro, tier, markup, gated=False):
+    questions = [sets_paper(archive, prefix, row, i, markup) for i, row in enumerate(rows, 1)]
+    return dict(id=ident, title=title, label=title, minutes=minutes, level='extension' if tier == 'extended' else 'further',
+                syllabusTier=tier, intro=render(intro),
+                blocks=[dict(kind='paperTest', id=ident, questions=questions, **({'gated': True} if gated else {}))])
+
+
+def generate_equivalent_forms(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'a97acf8cc974db338adad8b91fd4779caa7803f12e7e0535bc5a9167fd916c25'
+    slug = 'fractions-decimals-percentages'
+    bank = json.loads((content / (slug + '-v1.json')).read_bytes())
+    baseline = json.loads((content / (slug + '-study.json')).read_bytes())
+    active = {lesson['key']: lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['fractions', 'decimals', 'percent', 'repeat']
+
+    def mapping(row):
+        skill = row['topic_key']
+        if skill == 'convert':
+            return 'percent' if '%' in row['question'] or 'percent' in row['question'].lower() else 'decimals'
+        return {'equiv':'fractions', 'mixed':'fractions', 'recurring':'repeat'}[skill]
+
+    with ZipFile(path) as archive:
+        name, = [name for name in archive.namelist() if name.endswith('questions/question_bank.json')]
+        prefix = name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = load('questions/question_bank.json')
+        source = load('theory/lessons.json')
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert [row['key'] for row in source] == [row['key'] for row in load('coverage/topic_map.json')['topics']]
+        seen = {normal(q['prompt_html']): q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        duplicates = {
+            36: 'ig0580-new-fdp-v1-035',
+            46: 'ig0580-new-fdp-v1-045',
+            49: 'ig0580-new-fdp-v1-048',
+            50: 'ig0580-new-fdp-v1-047',
+            55: 'igcse-0580-fdp-terminating-decimals-P4-1',
+        }
+        for row in rows:
+            if row['type'] in ('chapter-test', 'diagnostic'):
+                continue
+            key = mapping(row)
+            assert (key == 'repeat') == (row['tier'] == 'Extended only'), row['id']
+            fingerprint = normal(equivalent_text(row['question']))
+            if kept := duplicates.get(int(row['id'][-3:])):
+                assert kept in seen.values()
+                skipped[row['id']] = kept
+                continue
+            if fingerprint in seen:
+                skipped[row['id']] = seen[fingerprint]
+                continue
+            seen[fingerprint] = row['id']
+            questions.append(numeric_project(row, key, equivalent_fields, equivalent_text))
+        lessons = {uid: dict(sections=[], examples=[], extraPractice=[], revision=baseline[uid]['revision'])
+                   for uid in active.values()}
+        chapter = 'equivalent-forms'
+        series = {key: [model['id'] for model in load('interactive/catalogue.json') if model['topic_key'] == key]
+                  for key in ('equiv', 'mixed', 'convert', 'recurring')}
+        for row in source:
+            key = row['key']
+            uid = active[{'equiv':'fractions', 'mixed':'fractions', 'convert':'decimals', 'recurring':'repeat'}[key]]
+            def split(_, index, body):
+                if (key, index) == ('recurring', 1):
+                    return r'Convert $0.\overline6$ to a fraction.', body.strip()
+                parts = re.split(r'(?<=[.?])\s+(?=[A-Z])', body.strip())
+                count = 2 if (key, index) in (('equiv', 4), ('mixed', 4)) else 1
+                assert len(parts) > count, (key, index, body)
+                question = ' '.join(parts[:count])
+                suffix = {('equiv', 2): ' Find the missing numerator.',
+                          ('equiv', 4): ' How many squares should be coloured?',
+                          ('mixed', 1): ' Give the result as a mixed number.',
+                          ('mixed', 2): ' Give the result as an improper fraction.',
+                          ('convert', 1): ' Give a decimal and a percentage.',
+                          ('recurring', 3): ' Give a recurring decimal.'}
+                return question + suffix.get((key, index), ''), ' '.join(parts[count:])
+            section_data = numeric_sections(row['markdown'], archive, prefix, uid + '-' + key, chapter, series[key], split,
+                                            level='extension' if key == 'recurring' else 'core',
+                                            kind='equivalentFormsLab', markup=equivalent_text)
+            section, = section_data['sections']
+            section['title'] = section['label'] = row['title']
+            section['syllabusTier'] = 'extended' if key == 'recurring' else 'core'
+            examples = section_data['examples']
+            if key == 'convert':
+                percent_uid = active['percent']
+                core_blocks, percent_blocks = [], []
+                for block in section['blocks']:
+                    if block['kind'] == 'example':
+                        if block['index'] == 1:
+                            core_blocks.append(dict(block, index=0))
+                        else:
+                            percent_blocks.append(dict(block, index=0 if block['index'] == 0 else block['index'] - 1))
+                    elif block['kind'] == 'figure':
+                        (core_blocks if block['figure']['src'].endswith('/place-value.svg') else percent_blocks).append(block)
+                    elif block['kind'] == 'equivalentFormsLab':
+                        (core_blocks if block['lab'] == 'cv' else percent_blocks).append(block)
+                    elif block.get('title') in ('Prerequisite Knowledge', 'Key Ideas'):
+                        html = block['html']
+                        position = html.find('<p>Percent means per hundred.')
+                        if position >= 0:
+                            core_blocks.append(dict(block, html=html[:position]))
+                            percent_blocks.append(dict(block, html=html[position:]))
+                        else:
+                            core_blocks.append(block)
+                    else:
+                        percent_blocks.append(block)
+                lessons[percent_uid]['examples'] = [examples[i] for i in (0, 2, 3)]
+                lessons[percent_uid]['sections'].append(dict(section, id=percent_uid + '-owner',
+                    title='Percentages and equivalent forms', label='Percentages and equivalent forms', blocks=percent_blocks))
+                section = dict(section, title='Fractions and terminating decimals', label='Fractions and terminating decimals',
+                               intro=render('Use place value and powers of ten to convert a terminating decimal exactly.'),
+                               blocks=core_blocks)
+                examples = [examples[1]]
+            offset = len(lessons[uid]['examples'])
+            for block in section['blocks']:
+                if block['kind'] == 'example':
+                    block['index'] += offset
+            lessons[uid]['examples'].extend(examples)
+            lessons[uid]['sections'].append(section)
+        for key, uid in active.items():
+            check = next(q for q in questions if q['lesson'] == key and q['collection'] == 'short' and q['fields'][0]['type']=='number')
+            lessons[uid]['sections'][0]['blocks'].append(dict(kind='check', id=uid + '-check', title='Your turn',
+                prompt=check['prompt_html'], fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']))
+        interactive = archive.read(prefix + 'interactive/ui.js').decode('utf-8')
+        methods = literal_eval(re.search(r'const methods=(\[.+?\]);', interactive)[1])
+        assert len(methods) == 10
+        labels = {'hcf':'Reduce using the HCF', 'scale':'Scale both terms', 'divide':'Find the quotient and remainder',
+                  'count':'Count fractional units', 'pow10':'Use a power of ten', 'percent':'Convert using 100',
+                  'align':'Align the repeating tails', 'remainder':'Track long division remainders'}
+        for key, extended in [('percent', False), ('repeat', True)]:
+            uid = active[key]
+            choices = [[p, labels[m], s] for p, m, s in methods if (m in ('align', 'remainder')) == extended]
+            lessons[uid]['sections'][0]['blocks'].append(dict(kind='equivalentFormsLab', id=uid + '-method',
+                                                             lab='method', methods=choices))
+        diagnostic = [r for r in rows if r['type'] == 'diagnostic']
+        lessons[active['fractions']]['sections'].append(lesson_paper(archive, prefix, '0580-fdp-diagnostic',
+            'Prerequisite diagnostic', 12, diagnostic, 'Complete these ten questions before studying the chapter.', 'core', equivalent_text))
+        mixed = load('assessments/Mixed_Practice.json')
+        for name, tier, key in [('A','core','percent'), ('B','extended','repeat')]:
+            test = [r for r in rows if r.get('assessment') == name]
+            assert len(test) == 10 and sum(r['marks'] for r in test) == 30
+            target = lessons[active[key]]['sections']
+            target.append(lesson_paper(archive, prefix, '0580-fdp-test-' + name,
+                'Chapter Test ' + name, 36, test, 'Non-calculator. Allow 36 minutes for 30 marks. Show your working.', tier, equivalent_text, True))
+            ids = set(mixed['Core' if name == 'A' else 'Extended'])
+            if name == 'B':
+                ids -= set(mixed['Core'])
+            records = sorted((r for r in rows if r['id'] in ids and r['id'] not in skipped),
+                             key=lambda r: sha256(r['id'].encode()).hexdigest())
+            assert name == 'B' or all(r['tier'] != 'Extended only' for r in records)
+            target.append(lesson_paper(archive, prefix, '0580-fdp-mixed-' + tier,
+                'Mixed practice' if name == 'A' else 'Extended mixed practice', 25, records,
+                'Choose a conversion method before opening the solution.', tier, equivalent_text))
+    emit(content / (slug + '-stage12g-bank.json'), dict(version='1.1.0', questions=questions))
+    emit(content / (slug + '-stage12g-study.json'), lessons)
+    print(json.dumps(dict(sha256=digest, imported=len(questions), skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
-    generator = {'--sets': generate_sets, '--powers': generate_powers}.get(sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
+    generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms}.get(
+        sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

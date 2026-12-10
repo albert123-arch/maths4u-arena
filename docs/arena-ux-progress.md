@@ -349,3 +349,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Powers and roots · 11 December 2026
 
 [Chapter 3](arena-stage12g-powers-and-roots.md) is complete locally. The edition adds 84 tasks, seven interactive models and separate paper tests to four existing lessons. It retains 120 tasks. Source, native and Chromium validation passed.
+
+## Stage 12G · IGCSE 0580 Fractions, decimals and percentages · 11 December 2026
+
+[Chapter 4](arena-stage12g-equivalent-forms.md) is complete locally. Four lessons now include eight models and exact checks for fraction, percent and recurring forms. The edition adds 85 tasks and retains 120. Paper-test answer delivery and Chromium regressions passed on the isolated preview.

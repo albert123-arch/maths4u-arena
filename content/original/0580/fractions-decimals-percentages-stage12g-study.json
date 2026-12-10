@@ -1,0 +1,1206 @@
+{
+  "igcse-0580-fdp-fraction-forms": {
+    "sections": [
+      {
+        "id": "igcse-0580-fdp-fraction-forms-equiv-owner",
+        "title": "Equivalent fractions and simplest form",
+        "label": "Equivalent fractions and simplest form",
+        "minutes": 14,
+        "level": "core",
+        "intro": "<p>- Explain a fraction as a quotient and as a proportion of equal-sized parts.</p><p>- Generate and recognise equivalent fractions; reduce them fully using common factors or HCF.</p><p>- Find missing numerators or denominators and justify equivalence without rounding.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<p>Multiplication tables, division, factors and HCF (Chapter 1). A whole must be split into equal parts before it can be described by a fraction. Try diagnostic questions 001, 002 and 008.</p>",
+            "title": "Prerequisite Knowledge"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A fraction \\(\\frac{a}{b}\\) means \\(a\\div b\\), with \\(b\\ne0\\). The numerator counts parts and the denominator specifies the size of each part relative to one whole. For positive denominators, \\(0/b=0\\); \\(a/0\\) is undefined. A fraction is not restricted to a number between 0 and 1.</p><p>Splitting every piece into \\(k\\) equal smaller pieces changes both counts but not the amount shaded. Thus \\(\\frac ab=\\frac{ka}{kb}\\) for nonzero \\(k\\). When simplifying, divide both by the same nonzero common factor. In simplest form the numerator and positive denominator have HCF 1. Use the HCF for a one-step reduction; successive correct reductions are equally valid.</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/fraction-equivalence.svg",
+              "width": 480,
+              "height": 174,
+              "alt": "Equal bars divided differently",
+              "caption": "<p>Equal bars divided differently</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/simplest-form.svg",
+              "width": 480,
+              "height": 130,
+              "alt": "Grouping smaller equal parts",
+              "caption": "<p>Grouping smaller equal parts</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>To check two fractions with nonzero denominators, cross-multiply: \\(\\frac ab=\\frac cd\\) exactly when \\(ad=bc\\). This follows by multiplying both sides by \\(bd\\). Do not rely on rounded decimal approximations.</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "html": "<p>Does adding the same number to numerator and denominator always produce an equivalent fraction? <strong>Feedback:</strong> No. \\(2/5\\ne3/6\\); cross-products are 12 and 15. Multiplying both by the same nonzero factor works; addition does not.</p>",
+            "title": "Stop & Think"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>- Dividing only the numerator or using different scale factors.</p><p>- Stopping after one reduction when the fraction is not yet in lowest terms.</p><p>- Using the unshaded count as denominator instead of the total count.</p><p>- Assuming two rounded calculator values prove exact equivalence.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>When asked for simplest form, give integer numerator and positive denominator with no common factor. A decimal is not a fraction in simplest form even if its value is correct. If asked to explain, show a common factor or cross-product calculation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Equivalent fractions represent the same value. HCF gives the largest common reduction, and cross-products provide an exact check. Explore the Fraction Bar and Equivalent Fraction Challenge models.</p>",
+            "title": "Summary"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-fraction-forms-equiv-bar",
+            "lab": "bar"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-fraction-forms-equiv-eq",
+            "lab": "eq"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-fdp-fraction-forms-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{84}{126}\\) as a fraction in its simplest form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Fraction in simplest form",
+                "type": "number",
+                "expected": "2/3",
+                "igcse_format": {
+                  "kind": "simplest-fraction",
+                  "allowInteger": true
+                }
+              }
+            ],
+            "hint": "<p>Write a fraction and divide both parts by their highest common factor.</p>",
+            "solution": "<p>HCF=42. Divide 84 and 126 by 42: \\(\\frac23\\).</p>"
+          }
+        ],
+        "syllabusTier": "core"
+      },
+      {
+        "id": "igcse-0580-fdp-fraction-forms-mixed-owner",
+        "title": "Proper, improper fractions and mixed numbers",
+        "label": "Proper, improper fractions and mixed numbers",
+        "minutes": 14,
+        "level": "core",
+        "intro": "<p>- Distinguish proper fractions, improper fractions and mixed numbers.</p><p>- Convert both ways using multiplication or quotient and remainder.</p><p>- Interpret quantities above one whole and simplify the fractional part.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<p>Integer division, remainders, equivalent fractions and multiplication. Work with non-negative quantities first; a negative mixed number means the negative of the whole mixed amount, not a positive fractional part added to a negative whole.</p>",
+            "title": "Prerequisite Knowledge"
+          },
+          {
+            "kind": "text",
+            "html": "<p>For a non-negative fraction with positive denominator, a proper fraction has numerator smaller than denominator. An improper fraction has numerator at least the denominator. A mixed number combines a whole part and a proper fractional part. For example, \\(3\\frac25=3+\\frac25\\) (not multiplication).</p><p>Each whole contains \\(b\\) pieces of size \\(1/b\\). If there are \\(w\\) complete wholes and \\(r\\) extra pieces, the total is \\(wb+r\\) pieces. Therefore \\(w\\frac rb=\\frac{wb+r}{b}\\) where \\(0\\leq r&lt;b\\). To reverse the process, divide \\(n\\) by \\(b\\): \\(n=wb+r\\). The quotient is the whole part and the remainder becomes the numerator. Reduce the fractional part if necessary. If the remainder is zero, the answer is a whole number.</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/mixed-units.svg",
+              "width": 480,
+              "height": 145,
+              "alt": "Two complete bars and three fifths of another",
+              "caption": "<p>Two complete bars and three fifths of another</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "html": "<p>A classmate writes \\(3\\frac12=\\frac42\\). Why is this wrong? <strong>Feedback:</strong> Three wholes contain six halves, so with one extra half the correct fraction is \\(7/2\\). The whole part must be multiplied by the denominator.</p>",
+            "title": "Stop & Think"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>- Adding whole part to numerator instead of multiplying by denominator first.</p><p>- Changing the denominator during the conversion.</p><p>- Leaving an improper fraction as the fractional part of a mixed number.</p><p>- Confusing \\(3\\frac14\\) with \\(3\\times\\frac14\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Read whether the question asks for an improper fraction, a mixed number or any exact form. Check by converting your answer back to the original form. In practical questions, distinguish full containers from total container-equivalents.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use quotient and remainder to separate an improper fraction; use whole × denominator + numerator to combine a mixed number. The Mixed Number Builder makes both operations visible.</p>",
+            "title": "Summary"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-fraction-forms-mixed-mix",
+            "lab": "mix"
+          }
+        ],
+        "syllabusTier": "core"
+      },
+      {
+        "id": "0580-fdp-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-fdp-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-fdp-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{12}{18}\\) as a fraction in its simplest form.</p>",
+                "solution": "<p>\\(\\frac{2}{3}\\)</p><p>HCF(12,18)=6; divide both by 6 to obtain \\(\\frac23\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Complete \\(\\frac{3}{7}=\\frac{?}{21}\\).</p>",
+                "solution": "<p>9</p><p>21=7×3, so the numerator is 3×3=9.</p>",
+                "marking": "<ul><li>B1 <p>9</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{13}{4}\\) as a mixed number in simplest form.</p>",
+                "solution": "<p>3 \\(\\frac{1}{4}\\)</p><p>13 = 3 × 4 + 1. Hence 3 \\(\\frac{1}{4}\\).</p>",
+                "marking": "<ul><li>B1 <p>3 \\(\\frac{1}{4}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Write \\(2\\frac15\\) as an improper fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{11}{5}\\)</p><p>Count the 5ths: 2 × 5 + 1 = 11. Hence \\(\\frac{11}{5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{11}{5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{37}{100}\\) as a terminating decimal.</p>",
+                "solution": "<p>0.37</p><p>\\(\\frac{37}{100}\\) = \\(\\frac{37}{100}\\) = 0.37. Divide exactly; the remainder reaches zero.</p>",
+                "marking": "<ul><li>B1 <p>0.37</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Write 0.6 as a percentage.</p>",
+                "solution": "<p>60%</p><p>0.6 = \\(\\frac{3}{5}\\). Multiply by 100: 60. Hence 60%.</p>",
+                "marking": "<ul><li>B1 <p>60%</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Write 35% as a fraction in its simplest form.</p>",
+                "solution": "<p>\\(\\frac{7}{20}\\)</p><p>\\(35\\%=35/100=7/20\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{7}{20}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>How many equal parts make the whole in \\(\\frac{5}{12}\\)?</p>",
+                "solution": "<p>12</p><p>The denominator specifies 12 equal parts.</p>",
+                "marking": "<ul><li>B1 <p>12</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{9}{4}\\) as a terminating decimal.</p>",
+                "solution": "<p>2.25</p><p>\\(\\frac{9}{4}\\) = \\(\\frac{9}{4}\\) = 2.25. Divide exactly; the remainder reaches zero.</p>",
+                "marking": "<ul><li>B1 <p>2.25</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>What is the remainder when 23 is divided by 6?</p>",
+                "solution": "<p>5</p><p>\\(23=3\\times6+5\\).</p>",
+                "marking": "<ul><li>B1 <p>5</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Reduce a fraction fully",
+        "question": "<p>Simplify \\(\\frac{54}{90}\\).</p>",
+        "solution": [
+          "<p>Both numbers share HCF 18. Divide both by 18: \\(\\frac{54\\div18}{90\\div18}=\\frac35\\). Since 3 and 5 share no factor greater than 1, stop.</p>"
+        ]
+      },
+      {
+        "title": "Find a missing numerator",
+        "question": "<p>\\(\\frac{5}{12}=\\frac{n}{84}\\). Find the missing numerator.</p>",
+        "solution": [
+          "<p>The denominator is multiplied by 7. The numerator must also be multiplied by 7: \\(n=35\\). Check: \\(5\\times84=12\\times35=420\\).</p>"
+        ]
+      },
+      {
+        "title": "Recognise equivalent values",
+        "question": "<p>Are \\(\\frac{14}{21}\\) and \\(\\frac{18}{27}\\) equivalent?</p>",
+        "solution": [
+          "<p>Reduce the first by 7 and the second by 9. Both equal \\(\\frac23\\), so they are equivalent. An equally valid check is \\(14\\times27=21\\times18=378\\).</p>"
+        ]
+      },
+      {
+        "title": "Apply equivalence in context",
+        "question": "<p>A board has 45 identical squares, 27 coloured. A new board has 80 identical squares and must keep the same coloured fraction. How many squares should be coloured?</p>",
+        "solution": [
+          "<p>First \\(27/45=3/5\\). As 80 contains 16 groups of 5, colour \\(16\\times3=48\\) squares. The new fraction is \\(48/80=3/5\\).</p>"
+        ]
+      },
+      {
+        "title": "Change an improper fraction to a mixed number",
+        "question": "<p>Convert \\(\\frac{41}{6}\\). Give the result as a mixed number.</p>",
+        "solution": [
+          "<p>Divide: \\(41=6\\times6+5\\). Thus \\(\\frac{41}{6}=6\\frac56\\). Check by counting \\(36+5=41\\) sixths.</p>"
+        ]
+      },
+      {
+        "title": "Change a mixed number to an improper fraction",
+        "question": "<p>Convert \\(5\\frac{4}{9}\\). Give the result as an improper fraction.</p>",
+        "solution": [
+          "<p>Each whole has 9 ninths. Five wholes have 45 ninths; with 4 more, this is \\(\\frac{49}{9}\\). No common factor remains.</p>"
+        ]
+      },
+      {
+        "title": "Reduce the fractional part",
+        "question": "<p>Write \\(\\frac{70}{12}\\) as a mixed number in simplest form.</p>",
+        "solution": [
+          "<p>Since \\(70=5\\times12+10\\), the amount is \\(5\\frac{10}{12}=5\\frac56\\). Do not discard the remainder or reduce the whole part.</p>"
+        ]
+      },
+      {
+        "title": "Reverse a practical interpretation",
+        "question": "<p>A workshop has 29 quarter-metre pieces laid end-to-end. What is the total length in metres, and how many pieces are needed to reach 8 metres? \\(29=7\\times4+1\\), so length is \\(7\\frac14\\) m.</p>",
+        "solution": [
+          "<p>Eight metres contains 32 quarters; need \\(32-29=3\\) more pieces.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Conversion methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Starting point</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Name the form</th><td>A proper fraction is less than one. A mixed number has a separate whole part.</td></tr><tr><th scope=\"row\">Make an equivalent fraction</th><td>Multiply or divide top and bottom by the same number.</td></tr><tr><th scope=\"row\">Mixed → improper</th><td>\\(w\\,\\tfrac ab=\\frac{wb+a}{b}\\)</td></tr><tr><th scope=\"row\">Improper → mixed</th><td>Divide for the whole part. Put the remainder over the original denominator.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Keep the unit size fixed.</li><li>The remainder must be smaller than the denominator.</li><li>Check both parts for a common factor.</li></ul>",
+      "examTip": "<p>Rebuild the original numerator from the whole part and the remainder to verify your answer.</p>"
+    }
+  },
+  "igcse-0580-fdp-terminating-decimals": {
+    "sections": [
+      {
+        "id": "igcse-0580-fdp-terminating-decimals-convert-owner",
+        "title": "Fractions and terminating decimals",
+        "label": "Fractions and terminating decimals",
+        "minutes": 14,
+        "level": "core",
+        "intro": "<p>Use place value and powers of ten to convert a terminating decimal exactly.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<p>Place value, powers of ten, division, HCF, fraction simplification. Recall \\(1/2=0.5=50\\%\\), \\(1/4=0.25=25\\%\\), \\(1/5=0.2=20\\%\\) and \\(1/10=0.1=10\\%\\).</p>",
+            "title": "Prerequisite Knowledge"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A terminating decimal is a finite sum of tenths, hundredths, thousandths, and so on. If it has \\(k\\) decimal places, write the digits as an integer divided by \\(10^k\\), then simplify. Leading zeros count as places. Trailing zeros do not change the value.</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/place-value.svg",
+              "width": 480,
+              "height": 130,
+              "alt": "Place value for a small decimal",
+              "caption": "<p>Place value for a small decimal</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>To convert a fraction to a decimal, either divide numerator by denominator or find an equivalent fraction with denominator 10, 100, 1000, etc. A useful reason for termination: a positive reduced denominator can divide a power of 10 exactly if its only prime factors are 2 and 5. This is a method for checking exactness, not an extra formula to memorise for the examination.</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-terminating-decimals-convert-cv",
+            "lab": "cv"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-fdp-terminating-decimals-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{7}{16}\\) as a terminating decimal.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Decimal",
+                "type": "number",
+                "expected": "0.4375",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "allowInteger": true
+                }
+              }
+            ],
+            "hint": "<p>Divide the numerator by the denominator, or make a power-of-ten denominator.</p>",
+            "solution": "<p>Long division gives digits 4,3,7,5 and remainder zero: 0.4375.</p>"
+          }
+        ],
+        "syllabusTier": "core"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Decimal to fraction",
+        "question": "<p>Write 0.0048 as a fraction in simplest form.</p>",
+        "solution": [
+          "<p>Four decimal places mean \\(48/10000\\). Divide both parts by 16: \\(3/625\\). Check: \\(625\\times16=10000\\) and \\(3\\times16=48\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Conversion methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Starting point</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Read places</th><td>Tenths, hundredths, thousandths.</td></tr><tr><th scope=\"row\">Decimal → fraction</th><td>\\(d\\) places means a starting denominator \\(10^d\\). Simplify.</td></tr><tr><th scope=\"row\">Fraction → decimal</th><td>Scale to an exact power-of-ten denominator or divide top by bottom.</td></tr><tr><th scope=\"row\">Reverse check</th><td>The decimal times the denominator equals the numerator.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Count placeholders after the decimal point.</li><li>Keep exact digits.</li><li>Check whether the value is below or above one.</li></ul>",
+      "examTip": "<p>For a decimal-to-fraction conversion, give the simplest fraction if the question asks for it.</p>"
+    }
+  },
+  "igcse-0580-fdp-percentages": {
+    "sections": [
+      {
+        "id": "igcse-0580-fdp-percentages-owner",
+        "title": "Percentages and equivalent forms",
+        "label": "Percentages and equivalent forms",
+        "minutes": 14,
+        "level": "core",
+        "intro": "<p>- Convert exactly between fractions, terminating decimals and percentages in both directions.</p><p>- Use place value and equivalent power-of-ten denominators; recognise percentages below 1% and above 100%.</p><p>- Choose an efficient conversion method without a calculator and check equivalence.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<p>Percent means per hundred. Thus \\(p\\%=p/100\\). To convert a decimal to a percentage, multiply the number by 100 and write the percent symbol. To convert back, divide by 100. One whole is 100%; 0.5% is half of one percent, i.e. 0.005; 125% is 1.25 wholes. Percentages need not be whole numbers or lie between 0 and 100 (unless a particular context imposes those limits).</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/hundred-grid.svg",
+              "width": 480,
+              "height": 190,
+              "alt": "Hundred square",
+              "caption": "<p>Hundred square</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/conversion-map.svg",
+              "width": 480,
+              "height": 190,
+              "alt": "Connections between all three forms",
+              "caption": "<p>Connections between all three forms</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<table><thead><tr><th>Fraction</th><th>Decimal</th><th>Percentage</th></tr></thead><tbody><tr><td>\\(1/2\\)</td><td>0.5</td><td>50%</td></tr><tr><td>\\(1/4\\)</td><td>0.25</td><td>25%</td></tr><tr><td>\\(3/4\\)</td><td>0.75</td><td>75%</td></tr><tr><td>\\(1/5\\)</td><td>0.2</td><td>20%</td></tr><tr><td>\\(1/8\\)</td><td>0.125</td><td>12.5%</td></tr><tr><td>\\(3/8\\)</td><td>0.375</td><td>37.5%</td></tr><tr><td>\\(1/20\\)</td><td>0.05</td><td>5%</td></tr><tr><td>\\(1/25\\)</td><td>0.04</td><td>4%</td></tr></tbody></table>",
+            "title": "Reference Table"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "html": "<p>Which is larger: 0.09 or 0.09%? <strong>Feedback:</strong> 0.09 is 9%, whereas 0.09% is 0.0009. The first is 100 times as large.</p>",
+            "title": "Stop & Think"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>- Treating 0.4% as 0.4 or 0.04 rather than 0.004.</p><p>- Losing leading zeros when writing a fraction over a power of ten.</p><p>- Rounding a terminating decimal before completing the conversion.</p><p>- Assuming every percentage must be less than 100%.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Paper 1 and Paper 2 do not permit a calculator. Look for a friendly denominator or known fact. For Paper \\(\\frac{3}{4}\\), use exact calculator values where possible, and obey any requested form and precision. Check conversion by returning to the starting form.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>All three representations express the same quantity; fraction means divide and percent means per hundred. Hundred Grid, Place Value Converter and Choose the Method reinforce these connections.</p>",
+            "title": "Summary"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-terminating-decimals-convert-grid",
+            "lab": "grid"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-fdp-percentages-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{21}{125}\\) as a percentage.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Percentage",
+                "type": "number",
+                "expected": "16.8",
+                "igcse_format": {
+                  "kind": "percent"
+                }
+              }
+            ],
+            "hint": "<p>Multiply the number by 100 and attach the percent sign.</p>",
+            "solution": "<p>\\(21/125=168/1000=0.168=16.8\\%\\).</p>"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-percentages-method",
+            "lab": "method",
+            "methods": [
+              [
+                "A fraction 84/126 must be written in lowest terms.",
+                "Reduce using the HCF",
+                "Find HCF 42, then reduce."
+              ],
+              [
+                "Five eighths equals a fraction with denominator 72.",
+                "Scale both terms",
+                "Multiply both by 9."
+              ],
+              [
+                "Convert 41/7 to a mixed number.",
+                "Find the quotient and remainder",
+                "41 = 5×7 + 6."
+              ],
+              [
+                "Convert 3 2/9 to an improper fraction.",
+                "Count fractional units",
+                "Count 3×9+2 ninths."
+              ],
+              [
+                "Write 0.0075 as a fraction.",
+                "Use a power of ten",
+                "Use 75/10000, then reduce."
+              ],
+              [
+                "Convert 0.14% to a decimal.",
+                "Convert using 100",
+                "Divide by 100."
+              ],
+              [
+                "A 36-cell board has 15 coloured cells; find the simplest coloured fraction.",
+                "Reduce using the HCF",
+                "Reduce 15/36."
+              ],
+              [
+                "A meter is at 1.4 of a reference level; write the percentage.",
+                "Convert using 100",
+                "Multiply by 100."
+              ]
+            ]
+          }
+        ],
+        "syllabusTier": "core"
+      },
+      {
+        "id": "0580-fdp-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 36,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator. Allow 36 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-fdp-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-fdp-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>(a) Simplify \\(\\frac{77}{121}\\). (b) Give an equivalent fraction with denominator 55.</p>",
+                "solution": "<p>(a) \\(\\frac{7}{11}\\); (b) \\(\\frac{35}{55}\\)</p><p>Divide by 11; then multiply 7 and 11 by 5.</p>",
+                "marking": "<ul><li>M1 <p>Divide both terms by 11</p></li><li>A1 <p>\\(\\frac{7}{11}\\)</p></li><li>B1 <p>\\(\\frac{35}{55}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A pattern has 56 squares, 21 red. (a) Write the red fraction in simplest form. (b) Write the non-red fraction in simplest form.</p>",
+                "solution": "<p>(a) \\(\\frac{3}{8}\\); (b) \\(\\frac{5}{8}\\)</p><p>\\(\\frac{21}{56}\\)=\\(\\frac{3}{8}\\), and (56−21)/56=\\(\\frac{35}{56}\\)=\\(\\frac{5}{8}\\).</p>",
+                "marking": "<ul><li>M1 <p>Divide by 7</p></li><li>A1 <p>\\(\\frac{3}{8}\\)</p></li><li>B1 <p>\\(\\frac{5}{8}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>(a) Convert \\(\\frac{52}{7}\\) to a mixed number. (b) Convert \\(2\\frac49\\) to an improper fraction.</p>",
+                "solution": "<p>(a) 7 \\(\\frac{3}{7}\\); (b) \\(\\frac{22}{9}\\)</p><p>52=7×7+3; 2×9+4=22.</p>",
+                "marking": "<ul><li>M1 <p>52=7×7+3</p></li><li>A1 <p>7 \\(\\frac{3}{7}\\)</p></li><li>B1 <p>\\(\\frac{22}{9}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A shelf contains 38 sixths of a metre of material. (a) Express its length as a mixed number in simplest form. (b) Give the number of complete metres.</p>",
+                "solution": "<p>(a) 6 \\(\\frac{1}{3}\\); (b) 6</p><p>\\(\\frac{38}{6}\\)=6+\\(\\frac{2}{6}\\)=6 \\(\\frac{1}{3}\\). Six complete metres.</p>",
+                "marking": "<ul><li>M1 <p>38=6×6+2</p></li><li>A1 <p>6 \\(\\frac{1}{3}\\)</p></li><li>B1 <p>6</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>(a) Write \\(23/50\\) as a decimal. (b) Write it as a percentage. (c) Write 0.015 as a fraction in simplest form.</p>",
+                "solution": "<p>(a) 0.46; (b) 46%; (c) \\(\\frac{3}{200}\\)</p><p>\\(\\frac{23}{50}\\)=\\(\\frac{46}{100}\\)=0.46=46%. 0.015=\\(\\frac{15}{1000}\\)=\\(\\frac{3}{200}\\).</p>",
+                "marking": "<ul><li>B1 <p>0.46</p></li><li>B1 <p>46%</p></li><li>B1 <p>\\(\\frac{3}{200}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>(a) Convert 0.72% to a decimal. (b) Write this decimal as a fraction in lowest terms.</p>",
+                "solution": "<p>(a) 0.0072; (b) \\(\\frac{9}{1250}\\)</p><p>0.\\(\\frac{72}{100}\\)=0.0072=\\(\\frac{72}{10000}\\)=\\(\\frac{9}{1250}\\).</p>",
+                "marking": "<ul><li>B1 <p>0.0072</p></li><li>M1 <p>\\(\\frac{72}{10000}\\) or equivalent</p></li><li>A1 <p>\\(\\frac{9}{1250}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A runner has completed 19 of 20 equal sections of a course. (a) Write this as a percentage. (b) Write the remaining fraction in simplest form. (c) Write the remaining decimal.</p>",
+                "solution": "<p>(a) 95%; (b) \\(\\frac{1}{20}\\); (c) 0.05</p><p>\\(\\frac{19}{20}\\)=\\(\\frac{95}{100}\\); remainder \\(\\frac{1}{20}\\)=0.05.</p>",
+                "marking": "<ul><li>B1 <p>95%</p></li><li>B1 <p>\\(\\frac{1}{20}\\)</p></li><li>B1 <p>0.05</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Express 2.05 as (a) a percentage and (b) a mixed number in simplest form.</p>",
+                "solution": "<p>(a) 205%; (b) 2 \\(\\frac{1}{20}\\)</p><p>2.05×100=205%; 0.05=\\(\\frac{5}{100}\\)=\\(\\frac{1}{20}\\).</p>",
+                "marking": "<ul><li>B1 <p>205%</p></li><li>M1 <p>0.05=\\(\\frac{5}{100}\\) or equivalent</p></li><li>A1 <p>2 \\(\\frac{1}{20}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Find the missing numbers: (a) \\(\\frac{9}{16}=\\frac{?}{64}\\). (b) \\(\\frac{18}{?}=\\frac{3}{8}\\). (c) State the simplest form of \\(\\frac{45}{80}\\).</p>",
+                "solution": "<p>(a) 36; (b) 48; (c) \\(\\frac{9}{16}\\)</p><p>(a) Multiply by 4. (b) Multiply 3 and 8 by 6. (c) Divide by 5.</p>",
+                "marking": "<ul><li>B1 <p>36</p></li><li>B1 <p>48</p></li><li>B1 <p>\\(\\frac{9}{16}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A pupil says 150% cannot represent a quantity because percentages stop at 100. Explain why this is wrong, and write 150% as a decimal and mixed number.</p>",
+                "solution": "<p>1.5; 1 \\(\\frac{1}{2}\\); percent can exceed one whole</p><p>150%=\\(\\frac{150}{100}\\)=1.5=1 \\(\\frac{1}{2}\\). Percent expresses parts per hundred; more than 100 parts is more than one whole.</p>",
+                "marking": "<ul><li>B1 <p>Valid explanation of above 100%</p></li><li>B1 <p>1.5</p></li><li>B1 <p>1 \\(\\frac{1}{2}\\)</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-fdp-mixed-core",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a conversion method before opening the solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-fdp-mixed-core",
+            "questions": [
+              {
+                "id": "ig0580-new-fdp-v1-092",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A table has missing values: fraction \\(9/32\\), decimal ___, percentage ___. Fill both spaces exactly. Show how to check the decimal without using rounding.</p>",
+                "solution": "<p>0.28125; 28.125%</p><p>32×3125=100000. 9×3125=28125. Thus \\(\\frac{9}{32}\\)=0.28125 and 28.125%.</p>",
+                "marking": "<ul><li>M1 <p>Exact division or equivalent power-of-ten fraction</p></li><li>A1 <p>0.28125</p></li><li>A1 <p>28.125%</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-081",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A factory reports 63 correct items out of 90. A different batch has 84 correct items. Both batches have exactly the same correct fraction. Find the total size of the second batch and its incorrect fraction in simplest form.</p>",
+                "solution": "<p>120; \\(\\frac{3}{10}\\)</p><p>\\(\\frac{63}{90}\\)=\\(\\frac{7}{10}\\). Each seventh of the correct count corresponds to 12 items; total=120. Incorrect fraction=\\(\\frac{3}{10}\\).</p>",
+                "marking": "<ul><li>M1 <p>Correct fraction \\(\\frac{7}{10}\\)</p></li><li>A1 <p>120</p></li><li>B1 <p>\\(\\frac{3}{10}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-094",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A survey records 137 out of 640 responses as positive. Use a calculator to express this fraction as a decimal and percentage, both exactly. Explain how you know the decimal terminates.</p>",
+                "solution": "<p>0.2140625; 21.40625%</p><p>137÷640=0.2140625; ×100=21.40625%. 640=2^7×5, so its reduced denominator divides a power of 10.</p>",
+                "marking": "<ul><li>B1 <p>0.2140625</p></li><li>B1 <p>21.40625%</p></li><li>B1 <p>Only prime factors 2 and 5 remain</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-078",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>The fractions \\(\\frac{a}{84}\\) and \\(\\frac{5}{7}\\) are equal. (a) Find a. (b) State whether \\(\\frac{a+5}{89}\\) is equal to \\(\\frac57\\), giving a reason.</p>",
+                "solution": "<p>(a) 60; (b) No</p><p>(a) \\(\\frac{84}{7}\\)=12; a=60. (b) \\(\\frac{65}{89}\\) is not \\(\\frac{5}{7}\\) because 65×7=455, but 89×5=445.</p>",
+                "marking": "<ul><li>B1 <p>60</p></li><li>M1 <p>Correct cross-product comparison or equivalent argument</p></li><li>A1 <p>No, supported by unequal values</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-090",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A measuring device displays 0.0875 of full scale. (a) Write the number as a fraction in simplest form. (b) Write it as a percentage.</p>",
+                "solution": "<p>(a) \\(\\frac{7}{80}\\); (b) 8.75%</p><p>\\(\\frac{875}{10000}\\)=\\(\\frac{7}{80}\\) after dividing by 125. 0.0875×100=8.75.</p>",
+                "marking": "<ul><li>M1 <p>\\(\\frac{875}{10000}\\) or equivalent</p></li><li>A1 <p>\\(\\frac{7}{80}\\)</p></li><li>B1 <p>8.75%</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-093",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A learner writes 0.45% = \\(\\frac{45}{100}\\). (a) Explain the error. (b) Give the correct decimal. (c) Write the correct fraction in lowest terms.</p>",
+                "solution": "<p>(a) 0.45 per 100, not 45; (b) 0.0045; (c) \\(\\frac{9}{2000}\\)</p><p>0.45%=0.\\(\\frac{45}{100}\\)=0.0045=\\(\\frac{45}{10000}\\)=\\(\\frac{9}{2000}\\).</p>",
+                "marking": "<ul><li>B1 <p>Explains 0.45 divided by 100</p></li><li>B1 <p>0.0045</p></li><li>B1 <p>\\(\\frac{9}{2000}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-077",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A wall has 72 tiles. 30 are green. (a) Write the green fraction in simplest form. (b) A second wall has 108 tiles and the same green fraction. Find the number of green tiles.</p>",
+                "solution": "<p>(a) \\(\\frac{5}{12}\\); (b) 45</p><p>(a) \\(30/72=5/12\\) by division by 6. (b) \\(108÷12×5=45\\).</p>",
+                "marking": "<ul><li>M1 <p>Divide numerator and denominator by a common factor</p></li><li>A1 <p>\\(\\frac{5}{12}\\) in lowest terms</p></li><li>B1 <p>45; FT from a valid fraction in (a)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-086",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A recipe uses \\(2\\frac56\\) cups of flour. Someone records it as \\(\\frac{17}{12}\\) cups. Explain the error and give the correct improper fraction.</p>",
+                "solution": "<p>\\(\\frac{17}{6}\\)</p><p>Two whole cups contain 12 sixths; add 5 to get 17 sixths. The denominator remains 6, not 12.</p>",
+                "marking": "<ul><li>M1 <p>2×6+5</p></li><li>A1 <p>\\(\\frac{17}{6}\\)</p></li><li>B1 <p>Explains denominator stays 6</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-088",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Four identical one-unit bars and three of eight pieces of another bar are used. (a) Write the amount as an improper fraction. (b) Express it as a terminating decimal.</p>",
+                "solution": "<p>(a) \\(\\frac{35}{8}\\); (b) 4.375</p><p>4×8+3=35. \\(\\frac{35}{8}\\)=4+\\(\\frac{3}{8}\\)=4.375.</p>",
+                "marking": "<ul><li>M1 <p>4×8+3</p></li><li>A1 <p>\\(\\frac{35}{8}\\)</p></li><li>B1 <p>4.375; FT a valid fraction in (a)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-079",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A display uses 96 beads. 42 are orange and the rest are white. Give the orange and white fractions in lowest terms. Explain how to check them without using decimals.</p>",
+                "solution": "<p>\\(\\frac{7}{16}\\); \\(\\frac{9}{16}\\)</p><p>\\(\\frac{42}{96}\\)=\\(\\frac{7}{16}\\). White=\\(\\frac{54}{96}\\)=\\(\\frac{9}{16}\\). Check that \\(\\frac{7}{16}\\)+\\(\\frac{9}{16}\\)=1.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{7}{16}\\)</p></li><li>B1 <p>\\(\\frac{9}{16}\\)</p></li><li>B1 <p>Their sum is 1</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-084",
+                "title": "Question 11",
+                "marks": 3,
+                "question": "<p>A machine packages 57 pieces into boxes of 14. (a) Express the number of box-equivalents as a mixed number. (b) What fraction of one box is empty in the final partly filled box?</p>",
+                "solution": "<p>(a) 4 \\(\\frac{1}{14}\\); (b) \\(\\frac{13}{14}\\)</p><p>57=4×14+1; final box has 1 of 14 occupied, leaving \\(\\frac{13}{14}\\) empty.</p>",
+                "marking": "<ul><li>M1 <p>Divide 57 by 14 to obtain quotient and remainder</p></li><li>A1 <p>4 \\(\\frac{1}{14}\\)</p></li><li>B1 <p>\\(\\frac{13}{14}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-085",
+                "title": "Question 12",
+                "marks": 3,
+                "question": "<p>A container holds \\(3\\frac{9}{15}\\) litres. (a) Write this mixed number in simplest form. (b) Express the amount in fifteenths as an improper fraction, retaining denominator 15.</p>",
+                "solution": "<p>(a) 3 \\(\\frac{3}{5}\\); (b) \\(\\frac{54}{15}\\)</p><p>\\(\\frac{9}{15}\\)=\\(\\frac{3}{5}\\). In fifteenths, 3×15+9=54.</p>",
+                "marking": "<ul><li>B1 <p>3 \\(\\frac{3}{5}\\)</p></li><li>M1 <p>3×15+9</p></li><li>A1 <p>\\(\\frac{54}{15}\\) (specified denominator)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-083",
+                "title": "Question 13",
+                "marks": 3,
+                "question": "<p>A roll contains 43 eighth-metre units. (a) Write its length as a mixed number in metres. (b) How many eighth-metre units are needed to reach 6 metres?</p>",
+                "solution": "<p>(a) 5 \\(\\frac{3}{8}\\); (b) 5</p><p>43=5×8+3; 6 metres=48 eighths, so 48−43=5.</p>",
+                "marking": "<ul><li>M1 <p>43=5×8+3</p></li><li>A1 <p>5 \\(\\frac{3}{8}\\)</p></li><li>B1 <p>5</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-089",
+                "title": "Question 14",
+                "marks": 3,
+                "question": "<p>A sensor completes 17 of 25 equal stages. (a) Express this as a decimal. (b) Express it as a percentage. (c) Express the unfinished fraction in simplest form.</p>",
+                "solution": "<p>(a) 0.68; (b) 68%; (c) \\(\\frac{8}{25}\\)</p><p>\\(\\frac{17}{25}\\)=\\(\\frac{68}{100}\\)=0.68=68%; unfinished=\\(\\frac{8}{25}\\).</p>",
+                "marking": "<ul><li>B1 <p>0.68</p></li><li>B1 <p>68%</p></li><li>B1 <p>\\(\\frac{8}{25}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-087",
+                "title": "Question 15",
+                "marks": 3,
+                "question": "<p>The number \\(n/18\\) is a mixed number with whole part 3 and fractional part \\(5/6\\). Find n and show that the value is greater than 3.5.</p>",
+                "solution": "<p>69; yes</p><p>\\(\\frac{5}{6}\\)=\\(\\frac{15}{18}\\). n=3×18+15=69. \\(\\frac{5}{6}\\)&gt;\\(\\frac{1}{2}\\) since \\(\\frac{5}{6}\\)&gt;\\(\\frac{3}{6}\\).</p>",
+                "marking": "<ul><li>M1 <p>Convert \\(\\frac{5}{6}\\) to \\(\\frac{15}{18}\\)</p></li><li>A1 <p>69</p></li><li>B1 <p>Correct comparison with 3.5</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-091",
+                "title": "Question 16",
+                "marks": 3,
+                "question": "<p>A tank contains 1.625 times its reference amount. (a) Express the multiplier as a mixed number in simplest form. (b) Express it as a percentage of the reference amount.</p>",
+                "solution": "<p>(a) 1 \\(\\frac{5}{8}\\); (b) 162.5%</p><p>1.625=1+\\(\\frac{625}{1000}\\)=1+\\(\\frac{5}{8}\\). Multiply 1.625 by 100 to get 162.5%.</p>",
+                "marking": "<ul><li>M1 <p>\\(\\frac{625}{1000}\\) or equivalent</p></li><li>A1 <p>1 \\(\\frac{5}{8}\\)</p></li><li>B1 <p>162.5%</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-080",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>A fraction equivalent to \\(\\frac{15}{28}\\) has a denominator between 80 and 100. Find the fraction and explain why there is only one such denominator.</p>",
+                "solution": "<p>\\(\\frac{45}{84}\\)</p><p>As 15 and 28 are coprime, the denominator must be a positive multiple of 28. Only 84 is between 80 and 100. Multiply 15 by 3: \\(\\frac{45}{84}\\).</p>",
+                "marking": "<ul><li>M1 <p>Identify denominator as a multiple of 28</p></li><li>A1 <p>84 is the sole multiple in the interval</p></li><li>A1 <p>\\(\\frac{45}{84}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-082",
+                "title": "Question 18",
+                "marks": 3,
+                "question": "<p>A pupil reduces \\(\\frac{90}{126}\\) to \\(\\frac{45}{63}\\) and says it is simplest. (a) Explain why this is false. (b) Give the simplest fraction.</p>",
+                "solution": "<p>(a) HCF(45,63)=9; (b) \\(\\frac{5}{7}\\)</p><p>45 and 63 share 9. Divide both by 9 to get \\(\\frac{5}{7}\\); 5 and 7 are coprime.</p>",
+                "marking": "<ul><li>B1 <p>A common factor greater than 1, e.g. 9</p></li><li>M1 <p>Divide both terms correctly</p></li><li>A1 <p>\\(\\frac{5}{7}\\)</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Fraction to decimal and percentage",
+        "question": "<p>Convert \\(13/40\\). Give a decimal and a percentage.</p>",
+        "solution": [
+          "<p>Multiply numerator and denominator by 25: \\(13/40=325/1000=0.325\\). Multiply 0.325 by 100 to get \\(32.5\\%\\). This is exact and needs no calculator.</p>"
+        ]
+      },
+      {
+        "title": "A percentage below 1%",
+        "question": "<p>Convert 0.35% to a decimal and a fraction. \\(0.35\\%=0.35/100=0.0035=35/10000=7/2000\\).</p>",
+        "solution": [
+          "<p>The percent sign is part of the value; do not move the decimal in the wrong direction.</p>"
+        ]
+      },
+      {
+        "title": "Values above one whole",
+        "question": "<p>Convert \\(2\\frac{7}{20}\\) to decimal and percentage. \\(7/20=35/100=0.35\\), hence \\(2.35=235\\%\\).</p>",
+        "solution": [
+          "<p>A value above 1 must give a percentage above 100.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Conversion methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Starting point</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Meaning</th><td>\\(p\\%=\\tfrac p{100}\\)</td></tr><tr><th scope=\"row\">Decimal → percentage</th><td>Multiply by \\(100\\) and attach \\(\\%\\).</td></tr><tr><th scope=\"row\">Percentage → decimal</th><td>Divide the percentage number by \\(100\\).</td></tr><tr><th scope=\"row\">Percentage → simplest fraction</th><td>Put the number over 100, clear decimals and reduce.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Decide which direction uses multiplication.</li><li>One whole is \\(100\\%\\).</li><li>Check both entries when matching forms.</li></ul>",
+      "examTip": "<p>Write the percent sign in written work. A missing percent sign leaves a different number.</p>"
+    }
+  },
+  "igcse-0580-fdp-recurring": {
+    "sections": [
+      {
+        "id": "igcse-0580-fdp-recurring-recurring-owner",
+        "title": "Recurring decimals and fractions (Extended)",
+        "label": "Recurring decimals and fractions (Extended)",
+        "minutes": 14,
+        "level": "extension",
+        "intro": "<p>- Interpret recurring notation using a bar or dots over the first and last repeating digits.</p><p>- Convert pure and mixed recurring decimals to fractions by aligning and subtracting infinite recurring tails.</p><p>- Convert fractions to recurring decimals using long division; show exactly which block repeats.</p><p>- Combine a recurring decimal with a fraction in a short examination-style problem.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "html": "<p>Equivalent fractions, place value, division with remainder, basic rearrangement of equations and fraction addition for the optional mixed-topic example. This lesson is Extended only (E1.4); it is not a Core assessment requirement.</p>",
+            "title": "Prerequisite Knowledge"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A recurring decimal repeats a finite block of digits forever. The bar covers the repeating block only. For example, \\(0.\\overline{28}=0.282828\\ldots\\), while \\(0.2\\overline{8}=0.288888\\ldots\\). Cambridge may use dots over the first and last repeating digits (one dot if a single digit repeats). The two numbers are different. A finite truncation is an approximation, not an exact equality.</p><p>Let \\(x\\) equal the recurring number. If there are \\(m\\) non-repeating decimal digits and \\(k\\) repeating digits, multiply by \\(10^m\\) and \\(10^{m+k}\\). The fractional tails of these two new numbers are identical; subtract the equations to eliminate them exactly. Then divide and simplify. The resulting denominator before simplification is \\(10^m(10^k-1)\\).</p>",
+            "title": "Key Ideas"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/recurring-alignment.svg",
+              "width": 480,
+              "height": 180,
+              "alt": "Aligned tails in subtraction",
+              "caption": "<p>Aligned tails in subtraction</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/equivalent-forms/division-cycle.svg",
+              "width": 480,
+              "height": 164,
+              "alt": "Remainder loop",
+              "caption": "<p>Remainder loop</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "html": "<p>Is \\(0.\\overline9\\) exactly 1, or only close to 1? <strong>Feedback:</strong> Let \\(x=0.999\\ldots\\). Subtract \\(x\\) from \\(10x=9.999\\ldots\\): \\(9x=9\\), so \\(x=1\\) exactly. This also explains why some terminating numbers have a second recurring representation; prefer the conventional terminating form unless recurring notation is requested.</p>",
+            "title": "Stop & Think"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>- Treating every digit after the decimal point as recurring.</p><p>- Multiplying by a power of ten that does not align the recurring tails.</p><p>- Subtracting truncated finite decimals instead of the identical infinite tails.</p><p>- Giving a fraction with an unsimplified numerator and denominator or decimal terms.</p><p>- Ignoring a leading zero in a repeating block, such as \\(0.\\overline{027}\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the two aligned equations clearly, subtract, then divide and simplify. If a question requires algebraic working, an exact final answer alone may not demonstrate the method. For fraction-to-decimal conversion, show the repeat using a bar or Cambridge dot notation. A calculator display of several digits is not proof of recurrence.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Every recurring decimal is rational. Align the recurring tails before subtraction; detect recurrence in division by tracking remainders, not just repeated digits. Recurring Alignment Lab and Long Division Lab provide independent prediction and feedback.</p>",
+            "title": "Summary"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-recurring-recurring-rec",
+            "lab": "rec"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-recurring-recurring-ld",
+            "lab": "ld"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-fdp-recurring-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(0.\\overline{7}\\) as a fraction in its simplest form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Fraction in simplest form",
+                "type": "number",
+                "expected": "7/9",
+                "igcse_format": {
+                  "kind": "simplest-fraction",
+                  "allowInteger": true
+                }
+              }
+            ],
+            "hint": "<p>Align the repeating tails by multiplying by 1 and 10.</p>",
+            "solution": "<p>Let \\(x=0.77\\ldots\\). Then \\(10x=7.77\\ldots\\) and \\(1x=0.77\\ldots\\). Subtract: \\(9x=7\\). Therefore \\(x=\\frac{7}{9}=\\frac{7}{9}\\).</p>"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "igcse-0580-fdp-recurring-method",
+            "lab": "method",
+            "methods": [
+              [
+                "Convert 1.6(27) to a fraction.",
+                "Align the repeating tails",
+                "Use 10x and 1000x."
+              ],
+              [
+                "Express 5/14 with its repeating block marked.",
+                "Track long division remainders",
+                "Track remainders until one repeats."
+              ]
+            ]
+          }
+        ],
+        "syllabusTier": "extended"
+      },
+      {
+        "id": "0580-fdp-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 36,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Non-calculator. Allow 36 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-fdp-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-fdp-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A reduced fraction has denominator 17. An equivalent fraction has numerator 63 and denominator 119. Find the reduced fraction and justify that it is simplest.</p>",
+                "solution": "<p>\\(\\frac{9}{17}\\)</p><p>119=7×17 and 63=7×9; divide by 7. 17 is prime and does not divide 9.</p>",
+                "marking": "<ul><li>M1 <p>Divide 63 and 119 by 7</p></li><li>A1 <p>\\(\\frac{9}{17}\\)</p></li><li>B1 <p>HCF=1 or equivalent</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A measure is \\(8\\frac{12}{28}\\) units. (a) Simplify the mixed number. (b) Write it as an improper fraction in simplest form.</p>",
+                "solution": "<p>(a) 8 \\(\\frac{3}{7}\\); (b) \\(\\frac{59}{7}\\)</p><p>\\(\\frac{12}{28}\\)=\\(\\frac{3}{7}\\). 8×7+3=59.</p>",
+                "marking": "<ul><li>B1 <p>8 \\(\\frac{3}{7}\\)</p></li><li>M1 <p>8×7+3</p></li><li>A1 <p>\\(\\frac{59}{7}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>(a) Convert 0.00175 to a percentage. (b) Convert 0.00175 to a fraction in simplest form.</p>",
+                "solution": "<p>(a) 0.175%; (b) \\(\\frac{7}{4000}\\)</p><p>Multiply by 100; \\(\\frac{175}{100000}\\)=\\(\\frac{7}{4000}\\) after division by 25.</p>",
+                "marking": "<ul><li>B1 <p>0.175%</p></li><li>M1 <p>\\(\\frac{175}{100000}\\) or equivalent</p></li><li>A1 <p>\\(\\frac{7}{4000}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A meter reading equals \\(31/40\\) of its maximum. (a) Give the exact decimal. (b) Give the percentage. (c) Give the decimal of the remaining proportion.</p>",
+                "solution": "<p>(a) 0.775; (b) 77.5%; (c) 0.225</p><p>\\(\\frac{31}{40}\\)=\\(\\frac{775}{1000}\\)=0.775; ×100=77.5%; \\(\\frac{9}{40}\\)=0.225.</p>",
+                "marking": "<ul><li>B1 <p>0.775</p></li><li>B1 <p>77.5%</p></li><li>B1 <p>0.225</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Use algebra to convert \\(0.\\overline{84}\\) to a fraction in its simplest form.</p>",
+                "solution": "<p>\\(\\frac{28}{33}\\)</p><p>100x=84.8484…; x=0.8484…; 99x=84; x=\\(\\frac{84}{99}\\)=\\(\\frac{28}{33}\\).</p>",
+                "marking": "<ul><li>M1 <p>x and 100x correct</p></li><li>M1 <p>99x=84</p></li><li>A1 <p>\\(\\frac{28}{33}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Write \\(0.24\\overline{6}\\) as a fraction in simplest form. Show working.</p>",
+                "solution": "<p>\\(\\frac{37}{150}\\)</p><p>1000x=246.666…; 100x=24.666…; 900x=222; x=\\(\\frac{37}{150}\\).</p>",
+                "marking": "<ul><li>M1 <p>1000x and 100x aligned</p></li><li>M1 <p>900x=222</p></li><li>A1 <p>\\(\\frac{37}{150}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Show that \\(0.\\overline{105}\\) is equal to \\(35/333\\).</p>",
+                "solution": "<p>\\(\\frac{35}{333}\\)</p><p>1000x=105.105…; x=0.105…; 999x=105; \\(\\frac{105}{999}\\)=\\(\\frac{35}{333}\\).</p>",
+                "marking": "<ul><li>M1 <p>x and 1000x correct</p></li><li>M1 <p>999x=105</p></li><li>A1 <p>\\(\\frac{35}{333}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Use long division to express \\(8/15\\) as a recurring decimal, showing the first repeated remainder.</p>",
+                "solution": "<p>\\(0.5\\overline{3}\\)</p><p>80=5×15+5; 50=3×15+5. Remainder 5 repeats so \\(0.5\\overline3\\).</p>",
+                "marking": "<ul><li>M1 <p>First digit 5 remainder 5</p></li><li>M1 <p>Digit 3 and repeated remainder 5</p></li><li>A1 <p>0.5 with 3 recurring</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Write \\(2.3\\overline{5}\\) as an improper fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{106}{45}\\)</p><p>100x=235.555…; 10x=23.555…; 90x=212; x=\\(\\frac{106}{45}\\).</p>",
+                "marking": "<ul><li>M1 <p>Correct aligned equations</p></li><li>M1 <p>90x=212</p></li><li>A1 <p>\\(\\frac{106}{45}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A student says \\(0.\\overline{81}=81/100\\). Use algebra to find the exact fraction, and explain why \\(\\frac{81}{100}\\) is not equal to the recurring decimal.</p>",
+                "solution": "<p>\\(\\frac{9}{11}\\); \\(\\frac{81}{100}\\) terminates</p><p>100x−x=81, so x=\\(\\frac{81}{99}\\)=\\(\\frac{9}{11}\\). \\(\\frac{81}{100}\\)=0.81 exactly, whereas the recurring decimal contains further nonzero digits.</p>",
+                "marking": "<ul><li>M1 <p>99x=81 from aligned subtraction</p></li><li>A1 <p>\\(\\frac{9}{11}\\)</p></li><li>B1 <p>Explains 0.81 terminates and is smaller</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-fdp-mixed-extended",
+        "title": "Extended mixed practice",
+        "label": "Extended mixed practice",
+        "minutes": 25,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Choose a conversion method before opening the solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-fdp-mixed-extended",
+            "questions": [
+              {
+                "id": "ig0580-new-fdp-v1-100",
+                "title": "Question 1",
+                "marks": 5,
+                "question": "<p>Two students write \\(0.\\overline{45}\\) and \\(0.4\\overline5\\). Use fractions to show that the two values differ. Give their difference as a positive fraction in lowest terms.</p>",
+                "solution": "<p>\\(\\frac{1}{990}\\)</p><p>First: 99x=45, x=\\(\\frac{5}{11}\\). Second: 90y=41, y=\\(\\frac{41}{90}\\). Difference \\(41/90-5/11=(451-450)/990=1/990\\).</p>",
+                "marking": "<ul><li>M1 <p>Correct method for first conversion</p></li><li>A1 <p>\\(\\frac{5}{11}\\)</p></li><li>M1 <p>Correct method for second conversion</p></li><li>A1 <p>\\(\\frac{41}{90}\\)</p></li><li>A1 <p>\\(\\frac{1}{990}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-098",
+                "title": "Question 2",
+                "marks": 4,
+                "question": "<p>A calculator-free task asks for \\(0.\\overline{27}+\\frac{1}{6}\\) as a fraction in lowest terms. Show all working.</p>",
+                "solution": "<p>\\(\\frac{29}{66}\\)</p><p>Let x=0.2727…; 99x=27; x=\\(\\frac{3}{11}\\). \\(\\frac{3}{11}\\)+\\(\\frac{1}{6}\\)=\\(\\frac{18}{66}\\)+\\(\\frac{11}{66}\\)=\\(\\frac{29}{66}\\).</p>",
+                "marking": "<ul><li>M1 <p>Align and subtract to eliminate recurring part</p></li><li>A1 <p>\\(\\frac{3}{11}\\) or equivalent</p></li><li>M1 <p>Use common denominator</p></li><li>A1 <p>\\(\\frac{29}{66}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-095",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Use algebra to show that \\(0.\\overline{72}\\) is equal to \\(8/11\\).</p>",
+                "solution": "<p>\\(\\frac{8}{11}\\)</p><p>Let x=0.7272… . 100x=72.7272… . Subtract x: 99x=72. Therefore x=\\(\\frac{72}{99}\\)=\\(\\frac{8}{11}\\).</p>",
+                "marking": "<ul><li>M1 <p>Set up x and 100x with matching tails</p></li><li>M1 <p>Subtract to obtain 99x=72</p></li><li>A1 <p>\\(\\frac{8}{11}\\), shown exactly</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-099",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Use long division to write \\(13/30\\) as a recurring decimal. Explain the repeated remainder.</p>",
+                "solution": "<p>\\(0.4\\overline{3}\\)</p><p>\\(130÷30\\) gives digit 4 and remainder 10; \\(100÷30\\) gives digit 3 and remainder 10 again. The 3 repeats: \\(0.4\\overline3\\).</p>",
+                "marking": "<ul><li>M1 <p>First digit 4, remainder 10</p></li><li>M1 <p>Next digit 3 and repeated remainder 10</p></li><li>A1 <p>0.4 with only 3 recurring</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-096",
+                "title": "Question 5",
+                "marks": 4,
+                "question": "<p>Use algebra to convert \\(0.6\\overline{2}\\) to a fraction in simplest form. Explain why subtracting x directly from 100x does not remove all the recurring digits.</p>",
+                "solution": "<p>\\(\\frac{28}{45}\\)</p><p>100x=62.222…; 10x=6.222… . 90x=56, so x=\\(\\frac{28}{45}\\). x begins with 6 after the decimal point whereas 100x begins with 2.</p>",
+                "marking": "<ul><li>M1 <p>Correct aligned equations</p></li><li>M1 <p>90x=56</p></li><li>A1 <p>\\(\\frac{28}{45}\\)</p></li><li>B1 <p>Explains tails of x and 100x do not align from the point</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-fdp-v1-097",
+                "title": "Question 6",
+                "marks": 4,
+                "question": "<p>Convert \\(1.0\\overline{18}\\) to an improper fraction in simplest form. Then give the equivalent mixed number.</p>",
+                "solution": "<p>\\(\\frac{56}{55}\\); 1 \\(\\frac{1}{55}\\)</p><p>1000x=1018.1818…; 10x=10.1818…; 990x=1008. x=\\(\\frac{56}{55}\\)=1 \\(\\frac{1}{55}\\).</p>",
+                "marking": "<ul><li>M1 <p>1000x and 10x aligned</p></li><li>M1 <p>990x=1008</p></li><li>A1 <p>\\(\\frac{56}{55}\\)</p></li><li>B1 <p>1 \\(\\frac{1}{55}\\); FT if improper result &gt;1</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "One recurring digit",
+        "question": "<p>Convert \\(0.\\overline6\\) to a fraction.</p>",
+        "solution": [
+          "<p>Convert \\(0.\\overline6\\) to a fraction. Let \\(x=0.666\\ldots\\). Then \\(10x=6.666\\ldots\\). Subtract \\(x\\) from \\(10x\\): \\(9x=6\\), so \\(x=6/9=2/3\\).</p>"
+        ]
+      },
+      {
+        "title": "Mixed recurring decimal with two repeated digits",
+        "question": "<p>Convert \\(0.4\\overline{18}\\) to a fraction.</p>",
+        "solution": [
+          "<p>Let \\(x=0.4181818\\ldots\\). Then \\(10x=4.181818\\ldots\\) and \\(1000x=418.181818\\ldots\\). Subtract: \\(990x=414\\). Divide and simplify: \\(x=414/990=23/55\\). The same digits must be aligned immediately after the decimal point.</p>"
+        ]
+      },
+      {
+        "title": "Fraction to recurring decimal",
+        "question": "<p>Convert \\(4/15\\). Give a recurring decimal.</p>",
+        "solution": [
+          "<p>Long division gives \\(40=2\\times15+10\\); next \\(100=6\\times15+10\\). The nonzero remainder 10 has appeared again, so the next digit will always be 6. Thus \\(4/15=0.2\\overline6\\). If a remainder becomes zero, the decimal terminates instead.</p>"
+        ]
+      },
+      {
+        "title": "A combined exam question",
+        "question": "<p>Find \\(0.1\\overline6+\\frac{3}{8}\\) as a fraction in simplest form.</p>",
+        "solution": [
+          "<p>Let \\(x=0.1666\\ldots\\). \\(100x=16.666\\ldots\\) and \\(10x=1.666\\ldots\\); hence \\(90x=15\\), so \\(x=1/6\\). Then \\(1/6+3/8=4/24+9/24=13/24\\). This combines E1.4 with E1.6; if needed, revisit fraction addition in The Four Operations.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Conversion methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Starting point</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><th scope=\"row\">Read the notation</th><td>Bar above a block, or dots above its first and last digits.</td></tr><tr><th scope=\"row\">Fraction → recurring decimal</th><td>Divide until a non-zero remainder returns.</td></tr><tr><th scope=\"row\">Recurring decimal → fraction</th><td>Use two powers of ten to align the repeated tails, then subtract.</td></tr><tr><th scope=\"row\">Terminating test</th><td>Reduce first. Only prime factors 2 and 5 may remain in the denominator.</td></tr></tbody></table></div>",
+      "checks": "<ul><li>Read the whole prefix before marking the repeat.</li><li>Keep zeros which belong to the repeated block.</li><li>Simplify the final fraction.</li></ul>",
+      "examTip": "<p>Use several written decimal places to show that the recurring tails line up. A rounded calculator value cannot establish an exact fraction.</p>"
+    }
+  }
+}

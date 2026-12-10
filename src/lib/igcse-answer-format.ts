@@ -2,9 +2,12 @@ import { z } from "zod";
 
 export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
-  z.object({ kind: z.literal("simplest-fraction") }).strict(),
-  z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional() }).strict(),
+  z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
+  z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
+  z.object({ kind: z.literal("percent") }).strict(),
+  z.object({ kind: z.literal("mixed-number") }).strict(),
+  z.object({ kind: z.literal("recurring-decimal") }).strict(),
   z.object({ kind: z.literal("prime-product"), indexForm: z.boolean() }).strict(),
   z.object({ kind: z.literal("set-values") }).strict(),
   z.object({ kind: z.enum(["venn-regions", "venn-counts", "venn-elements"]), sets: z.union([z.literal(2), z.literal(3)]) }).strict(),
@@ -49,6 +52,20 @@ function integerOrTokenSet(input: string, expected: (string | number)[]) {
     && tokens.every(token => expected.includes(token));
 }
 
+export function recurringFraction(input: string) {
+  const keyboard = input.trim()
+    .replace(/\\overline\{(\d+)\}/g, "($1)")
+    .replace(/\\dot\{(\d)\}(\d*)\\dot\{(\d)\}/g, "($1$2$3)")
+    .replace(/\\dot\{(\d)\}/g, "($1)");
+  const match = /^([+-]?)(\d*)\.(\d*)\((\d+)\)$/.exec(keyboard);
+  if (!match || input.length > 200) return;
+  const [, sign, whole, prefix, repeat] = match;
+  const numerator = BigInt((whole || "0") + prefix + repeat) - BigInt((whole || "0") + prefix);
+  const denominator = (BigInt(10) ** BigInt(repeat.length) - BigInt(1)) * BigInt(10) ** BigInt(prefix.length);
+  const divisor = commonDivisor(numerator, denominator);
+  return { numerator: (sign === "-" ? -numerator : numerator) / divisor, denominator: denominator / divisor };
+}
+
 export function positiveFactors(n: number) {
   const smaller: number[] = [], larger: number[] = [];
   for (let d = 1; d * d <= n; d++) {
@@ -75,6 +92,23 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "percent": {
+      const percent = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*%$/.exec(raw);
+      return !!percent && equivalent(percent[1], expected);
+    }
+    case "mixed-number": {
+      if (/^[+-]?\d+$/.test(raw)) return equivalent(raw, expected);
+      const match = /^([+-]?\d+)\s+(\d+)\s*[/⁄]\s*(\d+)$/.exec(raw);
+      if (!match) return false;
+      const [whole, numerator, denominator] = match.slice(1).map(value => BigInt(value));
+      if (numerator <= BigInt(0) || numerator >= denominator || commonDivisor(numerator, denominator) !== BigInt(1)) return false;
+      const value = whole * denominator + (match[1].startsWith("-") ? -numerator : numerator);
+      return equivalent(value + "/" + denominator, expected);
+    }
+    case "recurring-decimal": {
+      const value = recurringFraction(raw);
+      return !!value && equivalent(value.numerator + "/" + value.denominator, expected);
+    }
     case "significant-figures": {
       const value = decimalNotation(raw);
       return !!value && equivalent(value.expanded, expected)
@@ -105,11 +139,14 @@ export function checkIgcseFormat(
       return entries.length === values.length && entries.every((entry, index) => equivalent(entry, values[index]));
     }
     case "simplest-fraction": {
+      if (format.allowInteger && /^[+-]?\d+$/.test(raw)) return equivalent(raw, expected);
       const match = /^([+-]?\d+)\s*\/\s*(\d+)$/.exec(raw);
       return !!match && BigInt(match[2]) > BigInt(0) && commonDivisor(BigInt(match[1]), BigInt(match[2])) === BigInt(1)
+        && (!format.improper || (BigInt(match[1]) < BigInt(0) ? -BigInt(match[1]) : BigInt(match[1])) >= BigInt(match[2]))
         && equivalent(raw, expected);
     }
     case "decimal-form": {
+      if (format.allowInteger && format.places === undefined && /^[+-]?\d+$/.test(raw)) return equivalent(raw, expected);
       const match = /^[+-]?\d*\.(\d+)$/.exec(raw);
       return !!match && (format.places === undefined || match[1].length === format.places) && equivalent(raw, expected);
     }

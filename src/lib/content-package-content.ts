@@ -132,6 +132,7 @@ import igcseNumberSets from "../../content/original/0580/number-sets-v1.json";
 import igcseNumberSetsStage12G from "../../content/original/0580/number-sets-stage12g-bank.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-v1.json";
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-v1.json";
+import igcseEquivalentFormsStage12G from "../../content/original/0580/fractions-decimals-percentages-stage12g-bank.json";
 import igcseOrdering from "../../content/original/0580/ordering-v1.json";
 import igcseIndicesI from "../../content/original/0580/indices-i-v1.json";
 import igcseStandardForm from "../../content/original/0580/standard-form-v1.json";
@@ -366,6 +367,7 @@ for (const [base, edition] of [
   [igcseNumberTypes, igcseNumberTypesStage12G],
   [igcseNumberSets, igcseNumberSetsStage12G],
   [igcsePowersRoots, igcsePowersRootsStage12G],
+  [igcseEquivalentForms, igcseEquivalentFormsStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],

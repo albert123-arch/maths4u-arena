@@ -57,6 +57,7 @@ export type StudyBlock =
   | { kind: "numberTypesLab"; id: string; lab: import("./number-types-model").NumberTypesLab }
   | { kind: "setsLab"; id: string; lab: import("./venn-model").SetsLab; sets: import("./venn-model").VennSets }
   | { kind: "powersRootsLab"; id: string; lab: import("./powers-roots-model").PowersRootsLab; methods?: import("./powers-roots-model").PowerMethod[] }
+  | { kind: "equivalentFormsLab"; id: string; lab: import("./equivalent-forms-model").EquivalentFormsLab; methods?: import("./powers-roots-model").PowerMethod[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

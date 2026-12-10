@@ -50,8 +50,8 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 1 | `0580_Chapter01_Types_of_Number.zip` | `0580-number-types` | [Complete locally](arena-stage12g-types-of-number.md) |
 | 2 | `0580_Chapter02_Sets_and_Venn_Diagrams.zip` | `0580-number-sets` | [Complete locally](arena-stage12g-sets-and-venn.md) |
 | 3 | `0580_Chapter03_Powers_and_Roots.zip` | `0580-number-powers` | [Complete locally](arena-stage12g-powers-and-roots.md) |
-| 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` | Next |
-| 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` | Queued |
+| 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` | [Complete locally](arena-stage12g-equivalent-forms.md) |
+| 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` | Next |
 | 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` | Queued |
 | 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | Queued |
 | 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | Queued |

@@ -42,10 +42,13 @@ const DifferentialEquationsExplorer = dynamic(() => import("./p3-differential-eq
 const NumberTypesExplorer = dynamic(() => import("./number-types-explorer"));
 const SetsExplorer = dynamic(() => import("./sets-explorer"));
 const PowersRootsExplorer = dynamic(() => import("./powers-roots-explorer"));
+const EquivalentFormsExplorer = dynamic(() => import("./equivalent-forms-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "equivalentFormsLab":
+      return <EquivalentFormsExplorer key={block.id} lab={block.lab} methods={block.methods} />;
     case "powersRootsLab":
       return <PowersRootsExplorer key={block.id} lab={block.lab} methods={block.methods} />;
     case "setsLab":

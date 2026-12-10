@@ -171,6 +171,7 @@ import igcseRatioProportion from "../../content/original/0580/ratio-proportion-s
 import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accuracy-study.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-study.json";
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-study.json";
+import igcseEquivalentFormsStage12GStudy from "../../content/original/0580/fractions-decimals-percentages-stage12g-study.json";
 import igcseOrdering from "../../content/original/0580/ordering-study.json";
 import { z } from "zod";
 import { displayBankFieldLabel, renderContent } from "./content";
@@ -297,7 +298,7 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3FurtherCalculusIntegration };
 const numberStudyEditions = {
-  "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy },
+  "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -565,7 +566,14 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
-  if(block.kind==="paperTest")return {...block,questions:block.questions.map(q=>({...q,question:renderContent(q.question),solution:renderContent(q.solution),hint:q.hint?renderContent(q.hint):undefined,marking:q.marking?renderContent(q.marking):undefined}))};
+  if (block.kind === "paperTest") return { ...block, questions: block.questions.map(q => ({
+    id: q.id, title: q.title, marks: q.marks, question: renderContent(q.question),
+    solution: block.gated ? "" : renderContent(q.solution),
+    ...(!block.gated && {
+      hint: q.hint ? renderContent(q.hint) : undefined,
+      marking: q.marking ? renderContent(q.marking) : undefined,
+    }),
+  })) };
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
   if (block.kind === "figure") return { ...block, figure: { ...block.figure, caption: renderContent(block.figure.caption) } };
   if (!("html" in block)) return block;
@@ -710,4 +718,13 @@ export function studyCheckSolution(lessonId: string, id: string, version?: strin
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);
   return check?.kind === "check" ? renderContent(check.solution) : undefined;
+}
+
+export function studyPaperSolutions(lessonId: string, id: string, version?: string) {
+  const paper = lessonById(lessonId, version)?.sections.flatMap(section => section.blocks)
+    .find(block => block.kind === "paperTest" && block.gated && block.id === id);
+  if (paper?.kind !== "paperTest") return undefined;
+  return Object.fromEntries(paper.questions.map(q => [q.id, {
+    solution: renderContent(q.solution), ...(q.marking && { marking: renderContent(q.marking) }),
+  }]));
 }

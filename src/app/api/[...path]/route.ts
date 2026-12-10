@@ -39,7 +39,7 @@ import { squarePublicLesson, squarePublicQuestion } from "@/lib/square-content";
 import { questionBatchSize, usesExamQuestionViewer, type QuestionAccountStatus } from "@/lib/question-viewer-model";
 import { activeBankTopic, publicLearningTopic } from "@/lib/public-learning-topic";
 import { assertLessonVisible } from "@/lib/content-access";
-import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution } from "@/lib/authored-study";
+import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution, studyPaperSolutions } from "@/lib/authored-study";
 import { readStudyCheckpoints, recordStudyCheckpoint, studyCheckpointLesson, studyCheckpointRequest } from "@/lib/study-checkpoints";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
@@ -127,10 +127,17 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
     if (route === "learning/study-solution" && method === "POST") {
-      const { lessonId, id } = z.object({ lessonId: studyCheckpointLesson, id: z.string().min(1).max(128) }).strict().parse(input);
+      const { lessonId, id, completedPaper } = z.object({
+        lessonId: studyCheckpointLesson, id: z.string().min(1).max(128), completedPaper: z.literal(true).optional(),
+      }).strict().parse(input);
       const lesson = await publicLearningTopic(lessonId);
       ensure(lesson?.packageKey, 404, "NOT_FOUND");
       await assertLessonVisible(null, lessonId);
+      if (completedPaper) {
+        const paper = studyPaperSolutions(lessonId, id, lesson.version);
+        ensure(paper, 404, "NOT_FOUND");
+        return json({ paper }, 200, { "Cache-Control": "private, no-store" });
+      }
       const html = studyCheckSolution(lessonId, id, lesson.version);
       ensure(html, 404, "NOT_FOUND");
       return json({ html });

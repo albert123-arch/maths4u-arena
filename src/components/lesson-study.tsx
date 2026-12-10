@@ -10,7 +10,7 @@ import { api, MathContent } from "./ui";
 import { useView } from "./view-state";
 import { answerFormat } from "@/lib/square-presentation";
 import type { SquareExample, SquareLesson } from "@/lib/square-model";
-import type { StudyBlock, StudyCheck, StudyCheckpoint, StudyCheckResult, StudyLesson, StudySection } from "@/lib/study-lesson-model";
+import type { StudyBlock, StudyCheck, StudyCheckpoint, StudyCheckResult, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
 import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-progress";
 import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
@@ -183,7 +183,8 @@ function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").S
 const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
     case "paperTest":
-      return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions} gated={block.gated}/></div>;
+      return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions}
+        paper={block.gated ? { id: block.id, lessonId: lesson.topic.lessonId } : undefined} /></div>;
     case "motionlab":
     case "hooke":
     case "mechanics":
@@ -225,6 +226,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "numberTypesLab":
     case "setsLab":
     case "powersRootsLab":
+    case "equivalentFormsLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -285,18 +287,37 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
   </details>;
 }
 
-export function StudyWrittenQuestions({ questions, gated }: { questions: NonNullable<StudyLesson["examPractice"]>["starters"]; gated?: true }) {
-  const [finished, setFinished] = useState(false);
-  const support = !gated || finished;
+type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking">>;
+
+export function StudyWrittenQuestions({ questions, paper }: {
+  questions: StudyPaperQuestion[];
+  paper?: { id: string; lessonId: string };
+}) {
+  const [solutions, setSolutions] = useState<PaperReview>();
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const support = !paper || !!solutions;
   return <>{questions.map(q => <details key={q.id} id={q.id} className="exam-starter">
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks</span></summary>
     <MathContent html={q.question} />
     {support && <>
       {q.hint && <details><summary>Hint</summary><MathContent html={q.hint} /></details>}
-      <details><summary>Worked solution</summary><MathContent html={q.solution} /></details>
-      {q.marking && <details><summary>Marking guidance</summary><MathContent html={q.marking} /></details>}
+      <details><summary>Worked solution</summary><MathContent html={solutions?.[q.id]?.solution ?? q.solution} /></details>
+      {(solutions?.[q.id]?.marking ?? q.marking) && <details><summary>Marking guidance</summary>
+        <MathContent html={(solutions?.[q.id]?.marking ?? q.marking)!} /></details>}
     </>}
-  </details>)}{!support && <Button type="button" onClick={() => setFinished(true)}>I’ve finished the test</Button>}</>;
+  </details>)}{paper && !support && <>
+    <Button type="button" disabled={loading} onClick={async () => {
+      setLoading(true);
+      setFailed(false);
+      try {
+        const data = await api<{ paper: PaperReview }>("learning/study-solution", "POST", { ...paper, completedPaper: true });
+        setSolutions(data.paper);
+      } catch { setFailed(true); }
+      finally { setLoading(false); }
+    }}>{loading ? "Loading solutions…" : "I’ve finished the test"}</Button>
+    {failed && <p role="alert">Solutions could not be loaded. Try again.</p>}
+  </>}</>;
 }
 
 function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
