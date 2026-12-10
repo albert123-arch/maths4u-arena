@@ -201,6 +201,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "connectedLab":
     case "generalMotionLab":
     case "momentumLab":
+    case "workEnergyLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;

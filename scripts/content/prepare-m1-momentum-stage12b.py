@@ -1,16 +1,16 @@
 """Prepare the pinned Momentum chapter against the existing Arena lesson identities."""
 from collections import Counter, defaultdict
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from zipfile import ZipFile
 import json
 import re
 
 from m1_stage12b_source import (CONTENT, ROOT, convert, field, fields_for_part, image_markup, load_sources,
-                               normal_stem, paragraphs, question_asset, sha, statement, study_module)
+                               normal_stem, paragraphs, question_asset, select_representatives, sha,
+                               split_package_solution, statement, study_module)
 
 ORIGIN = "Original Maths4U Arena practice; not an official Cambridge question."
 FOLDER = "stage12b-momentum"
-ORDER = {"mcq": 0, "short": 1, "exam": 2, "proof": 3, "advanced": 4}
 
 
 def read(path):
@@ -21,16 +21,8 @@ def write(name, value):
     (CONTENT / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def source_diagram(path):
-    assert re.fullmatch(r"\.\./shared/svg/[-a-zA-Z0-9_]+_solution\.svg", path), path
-    return PurePosixPath(path).relative_to("..").as_posix()
-
-
 def momentum_field(part):
     contract = part["accepted_answer_formats"]
-    if contract["type"] == "mcq":
-        return field({**part, "accepted_answer_formats": {
-            "type": "mcq", "option_id": contract["correct_option_id"], "text": contract["accepted_text"]}})
     if contract["type"] == "tuple":
         assert contract["ordered"] and len(contract["items"]) == 2
         values = []
@@ -40,20 +32,6 @@ def momentum_field(part):
             values.append(slot)
         return values
     return field(part)
-
-
-def select(module, by_id, formative, seen):
-    items = [by_id[uid] for uid in module["practice_ids"] if uid not in formative and by_id[uid]["type"] in ORDER]
-    families = set()
-    for q in sorted(items, key=lambda q: (ORDER[q["type"]], not q.get("solution_illustration"))):
-        kind = q["type"]
-        family = (kind if kind in {"mcq", "short"} else "written", q["id"] if kind == "mcq" else q["model_family"])
-        stem = normal_stem(statement(q))
-        if q["optional"] or family in families or stem in seen:
-            continue
-        families.add(family)
-        seen.add(stem)
-        yield q
 
 
 def diagnostic(question):
@@ -107,7 +85,7 @@ def main():
             candidates = [by_id[uid] for uid in module["worked_example_ids"]]
             example = next(q for q in candidates if q.get("solution_illustration"))
             example = {**example, "parts": [*example["parts"][:-1],
-                        {**example["parts"][-1], "solution_svg": source_diagram(example["solution_illustration"])}]}
+                        {**example["parts"][-1], "solution_svg": split_package_solution(example["solution_illustration"])}]}
             checks = module["your_turn_ids"][:1]
             lab = {"kind": "momentumLab", "id": module["module_id"] + "-explorer", "lab": module["interactive_id"]}
             notes, extension = [], []
@@ -128,7 +106,7 @@ def main():
                 study[topic]["sections"][-1]["blocks"].append({
                     "kind": "further", "title": "Optional application", "html": paragraphs("\n\n".join(extension))})
             study[topic]["revision"] = revision(archive)
-            for q in select(module, by_id, checks, seen):
+            for q in select_representatives(module, by_id, checks, seen):
                 uid = q["id"]
                 assert q["topic"] == topic and uid not in seen_ids and uid.startswith("arena9709m1-ch07-")
                 seen_ids.add(uid)
@@ -137,7 +115,7 @@ def main():
                 edition["questions"].append(item)
                 if q.get("solution_illustration"):
                     caption = "Momentum diagram for the worked solution"
-                    asset = question_asset(archive, source_diagram(q["solution_illustration"]), uid,
+                    asset = question_asset(archive, split_package_solution(q["solution_illustration"]), uid,
                                            "momentum-stage12b-assets", "SOLUTION", caption)
                     item["solution_html"] += image_markup("/api/files/" + asset["file_id"], caption, asset["width"], asset["height"])
                     edition["assets"].append(asset)

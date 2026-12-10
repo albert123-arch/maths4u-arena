@@ -80,7 +80,7 @@ test("the model and viewer are available in the new chapter edition and keep leg
   assert(usesExamQuestionViewer(topic));
   assert(topic.compatibleVersions?.includes(previous.version));
   assert(usesSharedCourseReader("maths4u-9709-m1", current.key));
-  assert(!usesSharedCourseReader("maths4u-9709-m1", "9709-m1-momentum"));
+  assert(!usesSharedCourseReader("maths4u-9709-m1", "9709-m1-energy-work-power", "orig_9709_m1_energy_power"));
   const blocks = (version: string) => studyLayout(topic.lessonId, version)!.study.sections.flatMap(s => s.blocks);
   assert.deepEqual(studyLayout("orig_9709_m1_kin_variable", previous.version),
     studyLayout("orig_9709_m1_kin_variable", current.version));

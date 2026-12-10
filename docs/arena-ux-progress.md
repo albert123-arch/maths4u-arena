@@ -253,3 +253,7 @@ Applied the [Chapter 6 General Motion edition](arena-stage12b-general-motion.md)
 ## Stage 12B · Momentum · 10 December 2026
 
 Applied the [Chapter 7 Momentum edition](arena-stage12b-momentum.md) in the isolated QA database. Momentum 1.1.0 adds 94 tasks, nine modules, six explorers and twelve prerequisite checks across the five existing lessons. All 55 previous tasks, assignments, archive records and progress passed the preservation audit. The two timed papers remain in the source archive.
+
+## Stage 12B · Work and Energy · 10 December 2026
+
+Applied the [Chapter 8 Work and Energy edition](arena-stage12b-work-energy.md) in the isolated QA database. Energy, work and power 1.1.0 adds 84 tasks, seven modules and twelve prerequisite checks across three existing lessons. The audit preserved all 55 earlier tasks, assigned versions, archive records and progress. Energy in Stages and Power retain their existing content and presentation. Both timed papers remain in the source archive.

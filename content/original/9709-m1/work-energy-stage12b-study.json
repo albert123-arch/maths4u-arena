@@ -1,0 +1,818 @@
+{
+  "orig_9709_m1_energy_energy_principle": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch08-module-06",
+        "title": "Work, Friction and Changes in Energy",
+        "label": "Work, Friction and Changes in Energy",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a basic work–energy balance, including resistance and reachability.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For constant resultant force along a straight line, combining \\(F_{net}=ma\\) with \\(v^2-u^2=2as\\) yields \\(W_{net}=\\Delta K\\). Energy methods also allow overall energy changes to be considered when the motion is not linear, provided the relevant work is known.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>For constant resultant force along a straight line, combining \\(F_{net}=ma\\) with \\(v^2-u^2=2as\\) yields \\(W_{net}=\\Delta K\\). Energy methods also allow overall energy changes to be considered when the motion is not linear, provided the relevant work is known.</p><p>Use either of the two equivalent ledgers:\n\\[\\Delta K=W_{gravity}+W_{driving}+W_{other},\\]\n\\[K_i+U_i+W_{driving}=K_f+U_f+L,\\]\nwhere \\(L\\) is the positive work against dissipative resistance, and the second equation assumes no other energy input or loss. Do not include gravity work again when using \\(U\\). The normal reaction of a fixed smooth track does no work along it. A constant friction magnitude acts over the path length, so \\(L=Fd\\).</p><p>If \\(v^2\\) calculated at a requested endpoint is negative, the endpoint cannot be reached under that model; find the first stop instead. If the question specifies an energy method, show this ledger explicitly, even if a different method could also give the answer. Multi-system energy transfers and power are covered more fully in Chapter 9.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-06-explorer",
+            "lab": "balance"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-016",
+            "prompt": "<p>A particle of mass \\(15\\) kg starts from rest and slides \\(8\\) m down a rough plane, where \\(\\sin\\alpha=\\frac{3}{5}\\) and the coefficient of friction is \\(\\frac{3}{8}\\). Take \\(g=10\\) m/s². Use an energy method.</p><p>Find work done against friction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (J)",
+                "expected": "360",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "360",
+                  "precision": "3sf",
+                  "unit": "J"
+                }
+              }
+            ],
+            "hint": "<p>\\(R=mg\\cos\\alpha=120\\) N.</p>",
+            "solution": "<p>\\(R=mg\\cos\\alpha=120\\) N.</p><p>\\(W_f=\\mu R d=360\\).</p><p>Therefore \\(360\\) J.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Can a negative calculated final KE be interpreted as motion in the negative direction?",
+            "html": "<p>No. It signals inconsistent data or an unreachable endpoint in the assumed model.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Counting gravity twice, or using frictional work with a positive sign on the driving side.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Choose one energy ledger and write every term with consistent signs.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Energy accounting checks speed, height, work input and dissipative loss.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Work, Friction and Changes in Energy",
+        "question": "<p>A particle of mass \\(13\\) kg starts from rest and slides \\(8\\) m down a rough plane, where \\(\\sin\\alpha=\\frac{5}{13}\\) and the coefficient of friction is \\(\\frac{5}{24}\\). Take \\(g=10\\) m/s². Use an energy method.</p><ol class=\"parts\" type=\"a\"><li><p>Find work done against friction.</p></li><li><p>Find the speed at the bottom.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R=mg\\cos\\alpha=120\\) N.</p><p>\\(W_f=\\mu R d=200\\).</p><p>Therefore \\(200\\) J.</p>",
+          "<p>(b) Loss of GPE \\(=400\\) J.</p><p>\\(\\frac12(13)v^2=400-200\\).</p><p>Therefore \\(\\frac{20 \\sqrt{13}}{13}\\) m/s.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_027_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"230\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-012",
+        "title": "Prerequisite check",
+        "prompt": "<p>A mass 4 kg experiences a resultant force 12 N. Find the acceleration.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Use \\(F=ma\\).</p>",
+        "solution": "<p>Use \\(F=ma\\).</p><p>Therefore \\(3\\) m/s².</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[W=Fd\\cos\\theta,\\qquad K=\\tfrac12mv^2,\\qquad U=mgh\\]</p><p>\\[\\Delta K=\\tfrac12m(v^2-u^2),\\qquad W_g=-\\Delta U\\]</p><p>\\[K_i+U_i+W_{driving}=K_f+U_f+L\\]</p><p>Here \\(L\\) is positive work against dissipative resistance; include any other energy transfers if stated. Use \\(g=10\\) m/s² unless specified.</p><ol><li><p>Sketch forces and actual displacement. The angle in \\(W=Fd\\cos\\theta\\) is between them.</p></li><li><p>Resolve perpendicular to the surface first if friction depends on R. For sliding \\(F_f=\\mu R\\).</p></li><li><p>The normal reaction does no work along a fixed plane. Work by opposing resistance is negative; work against it is positive.</p></li><li><p>GPE depends on vertical height change, not slope length. Use \\(\\Delta h=\\pm d\\sin\\alpha\\).</p></li><li><p>Choose either net work equals change in KE or an energy ledger with GPE. Never count gravity twice.</p></li><li><p>Check \\(v^2\\geq0\\) at the requested point. If it is negative, find the first stopping position.</p></li><li><p>For an energy-method instruction show the energy equation explicitly. Compare KE before and after a collision, not individual momentum changes.</p></li></ol>",
+      "checks": "<ul><li><p>\\(\\Delta K\\) is the difference of squares, not the square of the difference.</p></li><li><p>Constant speed gives \\(\\Delta K=0\\), not zero driving work.</p></li><li><p>Friction work depends on actual path length. The choice of GPE datum does not change energy differences.</p></li></ul>",
+      "examTip": "<p>In an energy-method question, write the energy equation for the actual motion before substituting.</p>"
+    }
+  },
+  "orig_9709_m1_energy_kinetic_potential_energy": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch08-module-04",
+        "title": "Kinetic Energy",
+        "label": "Kinetic Energy",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate KE, signed change in KE, percentage changes and inverse quantities.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Kinetic energy is the energy associated with motion:\n\\[K=\\frac12mv^2.\\]\nIt is nonnegative for a body of positive mass. Doubling the speed quadruples KE; doubling mass at fixed speed doubles KE. It is independent of the direction of motion. Before using the formula, convert mass and speed to SI units.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Kinetic energy is the energy associated with motion:\n\\[K=\\frac12mv^2.\\]\nIt is nonnegative for a body of positive mass. Doubling the speed quadruples KE; doubling mass at fixed speed doubles KE. It is independent of the direction of motion. Before using the formula, convert mass and speed to SI units.</p><p>For a body of constant mass, the change is\n\\[\\Delta K=K_f-K_i=\\frac12m(v^2-u^2).\\]\nDo not calculate \\(\\frac12m(v-u)^2\\). A loss is \\(K_i-K_f\\) when the final KE is smaller. A reversal at unchanged speed changes momentum but not KE. For several particles, add the individual energies; the square of a mean velocity is generally not their total energy.</p><p>For inverse problems, use a nonnegative root when asked for speed. If the problem asks for velocity, use the direction information to determine the sign. When calculating a percentage loss, divide by the initial energy. The formula assumes translation of a particle; rotational energy is outside the current model.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-04-explorer",
+            "lab": "energy"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-010",
+            "prompt": "<p>A moving cart has mass \\(11000\\) g and speed \\(\\frac{54}{5}\\) km/h.</p><p>Find its kinetic energy.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (J)",
+                "expected": "99/2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "99/2",
+                  "precision": "3sf",
+                  "unit": "J"
+                }
+              }
+            ],
+            "hint": "<p>Convert to \\(11\\) kg and \\(3\\) m/s.</p>",
+            "solution": "<p>Convert to \\(11\\) kg and \\(3\\) m/s.</p><p>\\(K=\\frac12(11)(3)^2\\).</p><p>Therefore \\(\\frac{99}{2}\\) J.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A ball reverses with unchanged speed. What is its change in KE?",
+            "html": "<p>Zero, because KE uses speed squared.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the square of the velocity difference or omitting the factor one half.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write initial and final KE separately before subtracting.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>KE is scalar, nonnegative, and proportional to speed squared.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch08-module-05",
+        "title": "Gravitational Potential Energy",
+        "label": "Gravitational Potential Energy",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Use a consistent datum and vertical height change to calculate GPE and work by gravity.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Near Earth in the uniform gravitational-field model, choose a fixed datum from which height \\(h\\) is measured upwards. A body of mass \\(m\\) has gravitational potential energy\n\\[U=mgh.\\]\nChanging the datum shifts all GPE values by a constant; differences are unaffected. GPE can be negative relative to a chosen zero level. Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) unless another value is specified.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Near Earth in the uniform gravitational-field model, choose a fixed datum from which height \\(h\\) is measured upwards. A body of mass \\(m\\) has gravitational potential energy\n\\[U=mgh.\\]\nChanging the datum shifts all GPE values by a constant; differences are unaffected. GPE can be negative relative to a chosen zero level. Use \\(g=10\\,\\mathrm{m\\,s^{-2}}\\) unless another value is specified.</p><p>If a body moves from height \\(h_i\\) to \\(h_f\\), then \\(\\Delta U=mg(h_f-h_i)\\) and work done by gravity is \\(-\\Delta U\\). A descent produces a positive work by gravity; ascent produces negative work by gravity. On a slope of length \\(d\\) and inclination \\(\\alpha\\), the vertical height change has magnitude \\(d\\sin\\alpha\\), not \\(d\\).</p><p>Two routes between the same endpoints have the same net gravitational work, even if their lengths and journey times differ. Friction or other resistance can make the total mechanical energy change different. In an ideal smooth track, energy determines the final speed if the endpoint is reached.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-05-explorer",
+            "lab": "height"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-013",
+            "prompt": "<p>A package of mass \\(11\\) kg is at height \\(\\frac{7}{2}\\) m above a floor. It is lowered to height \\(\\frac{3}{2}\\) m. Take \\(g=10\\) m/s².</p><p>Find the signed change in GPE.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (J)",
+                "expected": "-220",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-220",
+                  "precision": "3sf",
+                  "unit": "J"
+                }
+              }
+            ],
+            "hint": "<p>\\(\\Delta U=mg(h_f-h_i)=110(-2)\\).</p>",
+            "solution": "<p>\\(U=mgh=11(10)(\\frac{3}{2})\\).</p><p>Therefore \\(165\\) J.</p><p>\\(\\Delta U=mg(h_f-h_i)=110(-2)\\).</p><p>Therefore \\(-220\\) J.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Two smooth routes descend the same vertical height. Is the gravitational work greater on the longer one?",
+            "html": "<p>No. Gravitational work depends only on the height difference.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using path length instead of vertical height; changing the datum mid-calculation.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Sketch the vertical height difference and decide its sign.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>GPE depends on vertical position; gravity work is minus the GPE change.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch08-module-07",
+        "title": "Energy Loss in Collisions",
+        "label": "Energy Loss in Collisions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Compute KE before and after impacts and compare with conserved momentum.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>In an isolated direct collision, momentum is conserved even when kinetic energy is not. Compute total initial and final KE by adding the energies of each body. If the bodies join, use the combined mass and their common velocity. The difference is the kinetic energy loss, often transferred to deformation, sound or thermal energy in the model.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>In an isolated direct collision, momentum is conserved even when kinetic energy is not. Compute total initial and final KE by adding the energies of each body. If the bodies join, use the combined mass and their common velocity. The difference is the kinetic energy loss, often transferred to deformation, sound or thermal energy in the model.</p><p>For a ball rebounding from a wall or floor, KE depends on the incoming and outgoing speed magnitudes. A rebound speed that is half of the incoming speed leaves one quarter of the incoming KE. The floor is external to the ball, so the momentum of the ball alone is not conserved.</p><p>For simultaneous equations involving total KE loss and momentum, refer to Chapter 7.8. Do not assume all collisions are perfectly elastic. A passive collision with no external energy input has nonnegative KE loss, while a specified release of internal stored energy may increase KE.</p><p>At every successive collision use the speeds immediately before and after that event. Add individual KE losses only over the events in the stated system and time interval.</p>"
+          },
+          {
+            "kind": "momentumLab",
+            "id": "arena9709m1-ch08-module-07-explorer",
+            "lab": "collision"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-022",
+            "prompt": "<p>A ball of mass \\(\\frac{1}{5}\\) kg falls from rest through \\(\\frac{49}{20}\\) m onto a floor. Its speed immediately after each bounce is \\(\\frac{3}{5}\\) of the speed immediately before. Ignore air resistance; \\(g=10\\) m/s².</p><p>Find kinetic energy lost at the first bounce.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (J)",
+                "expected": "392/125",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "392/125",
+                  "precision": "3sf",
+                  "unit": "J"
+                }
+              }
+            ],
+            "hint": "<p>\\(u^2=20H=49\\).</p>",
+            "solution": "<p>\\(u^2=20H=49\\).</p><p>After the bounce KE is multiplied by \\((\\frac{3}{5})^2\\).</p><p>Therefore \\(\\frac{392}{125}\\) J.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If total momentum is conserved, must the total KE be conserved?",
+            "html": "<p>No. The laws refer to different quantities.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the common speed before coalescence, or comparing only one body’s KE.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a separate before-and-after momentum and KE table.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Conserve momentum where applicable; calculate KE change separately.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Kinetic Energy",
+        "question": "<p>A moving cart has mass \\(10000\\) g and speed \\(\\frac{126}{5}\\) km/h.</p><ol class=\"parts\" type=\"a\"><li><p>Find its kinetic energy.</p></li><li><p>Find its KE if its speed is doubled.</p></li></ol>",
+        "solution": [
+          "<p>(a) Convert to \\(10\\) kg and \\(7\\) m/s.</p><p>\\(K=\\frac12(10)(7)^2\\).</p><p>Therefore \\(245\\) J.</p>",
+          "<p>(b) Kinetic energy is proportional to the square of speed. Multiply by four.</p><p>Therefore \\(980\\) J.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_016_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"215\"></p>"
+        ]
+      },
+      {
+        "title": "Gravitational Potential Energy",
+        "question": "<p>A package of mass \\(5\\) kg is at height \\(6\\) m above a floor. It is lowered to height \\(4\\) m. Take \\(g=10\\) m/s².</p><ol class=\"parts\" type=\"a\"><li><p>Find its final gravitational potential energy relative to the floor.</p></li><li><p>Find the signed change in GPE.</p></li><li><p>Find the work done by gravity.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(U=mgh=5(10)(4)\\).</p><p>Therefore \\(200\\) J.</p>",
+          "<p>(b) \\(\\Delta U=mg(h_f-h_i)=50(-2)\\).</p><p>Therefore \\(-100\\) J.</p>",
+          "<p>(c) Work done by gravity is minus the change in GPE.</p><p>Therefore \\(100\\) J.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_021_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"230\"></p>"
+        ]
+      },
+      {
+        "title": "Energy Loss in Collisions",
+        "question": "<p>A ball of mass \\(\\frac{6}{5}\\) kg falls from rest through \\(\\frac{49}{20}\\) m onto a floor. Its speed immediately after each bounce is \\(\\frac{2}{5}\\) of the speed immediately before. Ignore air resistance; \\(g=10\\) m/s².</p><ol class=\"parts\" type=\"a\"><li><p>Find kinetic energy lost at the first bounce.</p></li><li><p>Find the height reached after the second bounce.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(u^2=20H=49\\).</p><p>After the bounce KE is multiplied by \\((\\frac{2}{5})^2\\).</p><p>Therefore \\(\\frac{3087}{125}\\) J.</p>",
+          "<p>(b) Each maximum height is multiplied by \\((\\frac{2}{5})^2\\).</p><p>After two bounces \\(H_2=\\frac{49}{20}(\\frac{2}{5})^4\\).</p><p>Therefore \\(\\frac{196}{3125}\\) m.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_033_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"215\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-008",
+        "title": "Prerequisite check",
+        "prompt": "<p>Evaluate \\(\\frac12(6)(-4)^2\\).</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "48",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "48",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Square the signed quantity before multiplying.</p>",
+        "solution": "<p>Square the signed quantity before multiplying.</p><p>Therefore \\(48\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-009",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve \\(\\frac12(8)v^2=100\\) for positive v.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Divide by 4 and take a square root.</p>",
+        "solution": "<p>Divide by 4 and take a square root.</p><p>Therefore \\(5\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-010",
+        "title": "Prerequisite check",
+        "prompt": "<p>A ramp has length 10 m and sine of inclination 0.3. Find the vertical rise.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Vertical height is slope length times sine.</p>",
+        "solution": "<p>Vertical height is slope length times sine.</p><p>Therefore \\(3\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-011",
+        "title": "Prerequisite check",
+        "prompt": "<p>A load moves from coordinate -2 m to coordinate 5 m upwards. Find the signed height change.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Final minus initial.</p>",
+        "solution": "<p>Final minus initial.</p><p>Therefore \\(7\\) m.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[W=Fd\\cos\\theta,\\qquad K=\\tfrac12mv^2,\\qquad U=mgh\\]</p><p>\\[\\Delta K=\\tfrac12m(v^2-u^2),\\qquad W_g=-\\Delta U\\]</p><p>\\[K_i+U_i+W_{driving}=K_f+U_f+L\\]</p><p>Here \\(L\\) is positive work against dissipative resistance; include any other energy transfers if stated. Use \\(g=10\\) m/s² unless specified.</p><ol><li><p>Sketch forces and actual displacement. The angle in \\(W=Fd\\cos\\theta\\) is between them.</p></li><li><p>Resolve perpendicular to the surface first if friction depends on R. For sliding \\(F_f=\\mu R\\).</p></li><li><p>The normal reaction does no work along a fixed plane. Work by opposing resistance is negative; work against it is positive.</p></li><li><p>GPE depends on vertical height change, not slope length. Use \\(\\Delta h=\\pm d\\sin\\alpha\\).</p></li><li><p>Choose either net work equals change in KE or an energy ledger with GPE. Never count gravity twice.</p></li><li><p>Check \\(v^2\\geq0\\) at the requested point. If it is negative, find the first stopping position.</p></li><li><p>For an energy-method instruction show the energy equation explicitly. Compare KE before and after a collision, not individual momentum changes.</p></li></ol>",
+      "checks": "<ul><li><p>\\(\\Delta K\\) is the difference of squares, not the square of the difference.</p></li><li><p>Constant speed gives \\(\\Delta K=0\\), not zero driving work.</p></li><li><p>Friction work depends on actual path length. The choice of GPE datum does not change energy differences.</p></li></ul>",
+      "examTip": "<p>In an energy-method question, write the energy equation for the actual motion before substituting.</p>"
+    }
+  },
+  "orig_9709_m1_energy_work_done": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch08-module-01",
+        "title": "Understanding Mechanical Work",
+        "label": "Understanding Mechanical Work",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Define mechanical work, determine its sign, use joules.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Mechanical work by a constant force measures energy transfer due to displacement of the point of application. If force and displacement are in the same direction, \\(W=Fd\\). If they are opposite, \\(W=-Fd\\). Work is a scalar: a negative value indicates energy transferred out of the particle by that force, not a direction in space.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Mechanical work by a constant force measures energy transfer due to displacement of the point of application. If force and displacement are in the same direction, \\(W=Fd\\). If they are opposite, \\(W=-Fd\\). Work is a scalar: a negative value indicates energy transferred out of the particle by that force, not a direction in space.</p><p>If the point of application does not move, the mechanical work done on the body is zero. A person holding a heavy load may expend chemical energy while doing zero mechanical work on the stationary load. For a force perpendicular to the motion, the component along the displacement is zero and its work is zero.</p><p>Use N and m, so \\(1\\,\\mathrm{J}=1\\,\\mathrm{N\\,m}\\). Distinguish **work done by** a resisting force (negative) from **work done against** it (a positive magnitude when it opposes the motion). This language matters in Cambridge questions.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-01-explorer",
+            "lab": "projection"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-001",
+            "prompt": "<p>A constant force of \\(20\\) N acts in the direction of a displacement of \\(15\\) m.</p><p>Find the force required to do the same work over twice this distance.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "10",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "10",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>\\(F_2(2d)=Fd\\), so \\(F_2=F/2\\).</p>",
+            "solution": "<p>\\(W=Fd=20\\times15\\).</p><p>Therefore \\(300\\) J.</p><p>\\(F_2(2d)=Fd\\), so \\(F_2=F/2\\).</p><p>Therefore \\(10\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Does a large force always do a large amount of work?",
+            "html": "<p>No. Its displacement component may be zero.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Multiplying force by time instead of displacement; confusing J and N s.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the force direction and displacement before calculating.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Work is a signed scalar energy transfer, not a measure of effort.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch08-module-02",
+        "title": "Work Done by a Force at an Angle",
+        "label": "Work Done by a Force at an Angle",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find signed work by a constant oblique force, including unknown angles and tension.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Let a constant force have magnitude \\(F\\) and the displacement have magnitude \\(d\\). If the included angle is \\(\\theta\\), then\n\\[W=Fd\\cos\\theta.\\]\nThere are two equivalent ways to see this: project the force onto the displacement to get \\(F\\cos\\theta\\), or project the displacement onto the force to get \\(d\\cos\\theta\\). In either case their product gives the work.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let a constant force have magnitude \\(F\\) and the displacement have magnitude \\(d\\). If the included angle is \\(\\theta\\), then\n\\[W=Fd\\cos\\theta.\\]\nThere are two equivalent ways to see this: project the force onto the displacement to get \\(F\\cos\\theta\\), or project the displacement onto the force to get \\(d\\cos\\theta\\). In either case their product gives the work.</p><p>The angle must be measured between the two vectors, not necessarily to the horizontal. A rope at 15 degrees above a ramp does work using the angle 15 degrees when the body moves uphill along the ramp. If a force has an obtuse angle to displacement, the cosine is negative and the work is negative.</p><p>For an inverse problem, rearrange to \\(\\cos\\theta=W/(Fd)\\), with positive \\(F,d\\). A value outside \\([-1,1]\\) is incompatible with the model. Use degree mode for degree answers and keep exact trigonometric ratios when supplied.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-02-explorer",
+            "lab": "projection"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-004",
+            "prompt": "<p>A rope pulls a cart through \\(4\\) m along a straight horizontal track with tension \\(20\\) N. The rope makes an acute angle \\(\\theta\\) with the track, where \\(\\sin\\theta=\\frac{7}{25}\\).</p><p>Find the component of the tension along the motion.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "96/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "96/5",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>\\(\\cos\\theta=\\sqrt{1-(\\frac{7}{25})^2}=\\frac{24}{25}\\).</p>",
+            "solution": "<p>\\(\\cos\\theta=\\sqrt{1-(\\frac{7}{25})^2}=\\frac{24}{25}\\).</p><p>\\(T_\\parallel=20(\\frac{24}{25})\\).</p><p>Therefore \\(\\frac{96}{5}\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A body moves along a slope; the force is at 20 degrees above the slope. Which angle is used?",
+            "html": "<p>20 degrees, the angle between the force and displacement.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the slope angle instead of the included angle or using sine without checking.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Sketch the two vectors from a common point, and mark their included angle.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Work depends on the component parallel to displacement.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch08-module-03",
+        "title": "Work Done by Multiple Forces",
+        "label": "Work Done by Multiple Forces",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate each force’s work, then total net work; distinguish resistances.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A force diagram is useful even in an energy question. Identify weight, normal reaction, friction, driving force and any stated additional resistance. Then compute the work of each force for the actual displacement. Add their signed contributions.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>A force diagram is useful even in an energy question. Identify weight, normal reaction, friction, driving force and any stated additional resistance. Then compute the work of each force for the actual displacement. Add their signed contributions.</p><p>For a particle moving along a fixed straight plane, the normal reaction is perpendicular to displacement and therefore does no work. Weight does \\(-mg\\Delta h\\) work, where positive \\(\\Delta h\\) means an increase in height. Sliding friction on a fixed surface does negative work \\(-Fd\\) for a constant magnitude \\(F\\). If a pulling force changes the reaction, first resolve perpendicular to the surface to find \\(R\\), then use \\(F=\\mu R\\) for sliding.</p><p>Distinguish net work and driving work: the driving force may do positive work even at constant speed, while other forces do equal negative work. “Non-gravitational resistance” excludes weight. In multiple stages, recalculate the forces and sum the work over each travelled segment. Friction work depends on distance, not just final displacement.</p>"
+          },
+          {
+            "kind": "workEnergyLab",
+            "id": "arena9709m1-ch08-module-03-explorer",
+            "lab": "balance"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch08-short-007",
+            "prompt": "<p>A crate of mass \\(3\\) kg slides \\(10\\) m to the right on a rough horizontal floor. It is pulled by a force of \\(15\\) N at an acute angle \\(\\theta\\) above the horizontal, with \\(\\sin\\theta=\\frac{8}{17}\\). The coefficient of friction is \\(\\frac{2}{5}\\). Take \\(g=10\\) m/s².</p><p>Find work done against friction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (J)",
+                "expected": "1560/17",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "1560/17",
+                  "precision": "3sf",
+                  "unit": "J"
+                }
+              }
+            ],
+            "hint": "<p>\\(F_f=\\mu R=\\frac{2}{5}(\\frac{390}{17})\\).</p>",
+            "solution": "<p>\\(R+15\\sin\\theta=30\\).</p><p>Therefore \\(\\frac{390}{17}\\) N.</p><p>\\(F_f=\\mu R=\\frac{2}{5}(\\frac{390}{17})\\).</p><p>Work against friction \\(=\\frac{156}{17}\\times10\\).</p><p>Therefore \\(\\frac{1560}{17}\\) J.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · If a block moves at constant speed, must the work done by its driving force be zero?",
+            "html": "<p>No. Net work is zero; driving work can balance resistance.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Omitting a resistance force or counting the normal reaction as work on a fixed plane.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make a table of forces, displacement components, signs and work.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Add the individual signed work contributions; use the actual path for resistance.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Understanding Mechanical Work",
+        "question": "<p>A constant force of \\(40\\) N acts in the direction of a displacement of \\(11\\) m.</p><ol class=\"parts\" type=\"a\"><li><p>Find the work done by the force.</p></li><li><p>Find the force required to do the same work over twice this distance.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(W=Fd=40\\times11\\).</p><p>Therefore \\(440\\) J.</p>",
+          "<p>(b) \\(F_2(2d)=Fd\\), so \\(F_2=F/2\\).</p><p>Therefore \\(20\\) N.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_001_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"230\"></p>"
+        ]
+      },
+      {
+        "title": "Work Done by a Force at an Angle",
+        "question": "<p>A rope pulls a cart through \\(15\\) m along a straight horizontal track with tension \\(60\\) N. The rope makes an acute angle \\(\\theta\\) with the track, where \\(\\sin\\theta=\\frac{7}{25}\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find the component of the tension along the motion.</p></li><li><p>Find the work done by the tension.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(\\cos\\theta=\\sqrt{1-(\\frac{7}{25})^2}=\\frac{24}{25}\\).</p><p>\\(T_\\parallel=60(\\frac{24}{25})\\).</p><p>Therefore \\(\\frac{288}{5}\\) N.</p>",
+          "<p>(b) \\(W=60\\times15\\times\\frac{24}{25}\\).</p><p>Therefore \\(864\\) J.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_006_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"230\"></p>"
+        ]
+      },
+      {
+        "title": "Work Done by Multiple Forces",
+        "question": "<p>A crate of mass \\(7\\) kg slides \\(4\\) m to the right on a rough horizontal floor. It is pulled by a force of \\(35\\) N at an acute angle \\(\\theta\\) above the horizontal, with \\(\\sin\\theta=\\frac{3}{5}\\). The coefficient of friction is \\(\\frac{1}{5}\\). Take \\(g=10\\) m/s².</p><ol class=\"parts\" type=\"a\"><li><p>Find the normal reaction.</p></li><li><p>Find work done against friction.</p></li><li><p>Find total work done by all forces.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R+35\\sin\\theta=70\\).</p><p>Therefore \\(49\\) N.</p>",
+          "<p>(b) \\(F_f=\\mu R=\\frac{1}{5}(49)\\).</p><p>Work against friction \\(=\\frac{49}{5}\\times4\\).</p><p>Therefore \\(\\frac{196}{5}\\) J.</p>",
+          "<p>(c) The weight and normal reaction do no work. Pulling work \\(=112\\) J.</p><p>Subtract frictional loss \\(\\frac{196}{5}\\) J.</p><p>Therefore \\(\\frac{364}{5}\\) J.</p><p><img src=\"/assets/study/9709/stage12b-work-energy/ch8_011_solution.svg\" alt=\"Diagram for the worked example\" width=\"620\" height=\"230\"></p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert 3.6 kJ into J.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (J)",
+            "expected": "3600",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3600",
+              "precision": "3sf",
+              "unit": "J"
+            }
+          }
+        ],
+        "hint": "<p>Multiply by 1000.</p>",
+        "solution": "<p>Multiply by 1000.</p><p>Therefore \\(3600\\) J.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>Convert 750 cm into m.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m)",
+            "expected": "15/2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "15/2",
+              "precision": "3sf",
+              "unit": "m"
+            }
+          }
+        ],
+        "hint": "<p>Divide by 100.</p>",
+        "solution": "<p>Divide by 100.</p><p>Therefore \\(\\frac{15}{2}\\) m.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>A right triangle has hypotenuse 13 and adjacent side 12. Find the cosine of the included acute angle.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer",
+            "expected": "12/13",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12/13",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<p>Adjacent divided by hypotenuse.</p>",
+        "solution": "<p>Adjacent divided by hypotenuse.</p><p>Therefore \\(\\frac{12}{13}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-004",
+        "title": "Prerequisite check",
+        "prompt": "<p>Find the angle in degrees whose cosine is 0.5.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (°)",
+            "expected": "60",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "60",
+              "precision": "1dp",
+              "unit": "°"
+            }
+          }
+        ],
+        "hint": "<p>Use inverse cosine in degree mode.</p>",
+        "solution": "<p>Use inverse cosine in degree mode.</p><p>Therefore \\(60\\) °. In degrees, this is 60.0° (1 d.p.).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-005",
+        "title": "Prerequisite check",
+        "prompt": "<p>A force of 20 N acts at 60 degrees to the horizontal. Find its horizontal component.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use \\(20\\cos60^\\circ\\).</p>",
+        "solution": "<p>Use \\(20\\cos60^\\circ\\).</p><p>Therefore \\(10\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-006",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 5 kg block rests on horizontal ground with no other vertical forces. Find R using \\(g=10\\) m/s².</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "50",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "50",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Resolve vertically.</p>",
+        "solution": "<p>Resolve vertically.</p><p>Therefore \\(50\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch08-diagnostic-007",
+        "title": "Prerequisite check",
+        "prompt": "<p>A sliding block has R = 40 N and coefficient of friction 0.25. Find friction magnitude.</p><p>Give your answer.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use \\(F=\\mu R\\).</p>",
+        "solution": "<p>Use \\(F=\\mu R\\).</p><p>Therefore \\(10\\) N.</p>"
+      }
+    ],
+    "revision": {
+      "body": "<p>\\[W=Fd\\cos\\theta,\\qquad K=\\tfrac12mv^2,\\qquad U=mgh\\]</p><p>\\[\\Delta K=\\tfrac12m(v^2-u^2),\\qquad W_g=-\\Delta U\\]</p><p>\\[K_i+U_i+W_{driving}=K_f+U_f+L\\]</p><p>Here \\(L\\) is positive work against dissipative resistance; include any other energy transfers if stated. Use \\(g=10\\) m/s² unless specified.</p><ol><li><p>Sketch forces and actual displacement. The angle in \\(W=Fd\\cos\\theta\\) is between them.</p></li><li><p>Resolve perpendicular to the surface first if friction depends on R. For sliding \\(F_f=\\mu R\\).</p></li><li><p>The normal reaction does no work along a fixed plane. Work by opposing resistance is negative; work against it is positive.</p></li><li><p>GPE depends on vertical height change, not slope length. Use \\(\\Delta h=\\pm d\\sin\\alpha\\).</p></li><li><p>Choose either net work equals change in KE or an energy ledger with GPE. Never count gravity twice.</p></li><li><p>Check \\(v^2\\geq0\\) at the requested point. If it is negative, find the first stopping position.</p></li><li><p>For an energy-method instruction show the energy equation explicitly. Compare KE before and after a collision, not individual momentum changes.</p></li></ol>",
+      "checks": "<ul><li><p>\\(\\Delta K\\) is the difference of squares, not the square of the difference.</p></li><li><p>Constant speed gives \\(\\Delta K=0\\), not zero driving work.</p></li><li><p>Friction work depends on actual path length. The choice of GPE datum does not change energy differences.</p></li></ul>",
+      "examTip": "<p>In an energy-method question, write the energy equation for the actual motion before substituting.</p>"
+    }
+  }
+}

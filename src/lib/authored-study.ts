@@ -29,6 +29,7 @@ import frictionStage12BStudy from "../../content/original/9709-m1/friction-stage
 import connectedStage12BStudy from "../../content/original/9709-m1/connected-stage12b-study.json";
 import generalMotionStage12BStudy from "../../content/original/9709-m1/general-motion-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
+import workEnergyStage12BStudy from "../../content/original/9709-m1/work-energy-stage12b-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
 import variation from "../../content/original/9709-s1/variation-study.json";
@@ -277,9 +278,10 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;
   const generalMotion = version === "1.2.0" ? generalMotionStage12BStudy[id as keyof typeof generalMotionStage12BStudy] : undefined;
   const momentum = version === "1.1.0" ? momentumStage12BStudy[id as keyof typeof momentumStage12BStudy] : undefined;
-  if (forces || friction || connected || generalMotion || momentum) {
+  const workEnergy = version === "1.1.0" ? workEnergyStage12BStudy[id as keyof typeof workEnergyStage12BStudy] : undefined;
+  if (forces || friction || connected || generalMotion || momentum || workEnergy) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction, connected, generalMotion, momentum]) {
+    for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

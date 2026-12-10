@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useId, useState } from "react";
 import { collisionSequence, compatibleImpact, directImpact, floorRebound, internalRelease, signedMomentum,
   type Body, type MomentumLab } from "@/lib/m1-momentum-model";
 import { Button, Select } from "./controls";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
+import { EventTimeline } from "./mechanics-motion-controls";
 import styles from "./m1-momentum-explorer.module.css";
 
 type Parameter = [key: string, label: string, min: number, max: number, step: number, initial: number];
@@ -70,29 +71,6 @@ function MotionSketch({ rows }: { rows: { label: string; bodies: Body[] }[] }) {
   </svg></DiagramZoom>;
 }
 
-function Timeline({ end, events, children }: { end: number; events: { time: number; label: string }[]; children: (time: number) => ReactNode }) {
-  const id = useId();
-  const [time, setTime] = useState(0), [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (!playing || time >= end) return;
-    const timer = window.setTimeout(() => setTime(value => Math.min(end, value + end / 100)), 40);
-    return () => window.clearTimeout(timer);
-  }, [playing, time, end]);
-  function seek(target: number) { setPlaying(false); setTime(target); }
-  return <>
-    <label htmlFor={id}>Time (s)</label>{" "}
-    <input id={id} type="range" min={0} max={end} step="any" value={time} aria-valuetext={format(time) + " seconds"}
-      onChange={event => seek(Number(event.target.value))} />
-    <p className={styles.timelineActions}><Button type="button" onClick={() => { if (time >= end) setTime(0); setPlaying(true); }}>Play</Button>{" "}
-      <Button type="button" onClick={() => setPlaying(false)}>Pause</Button>{" "}
-      <Button type="button" onClick={() => seek(Math.min(end, time + end / 50))}>Step forward</Button>{" "}
-      {events.map(({ time, label }, index) => <Button key={index} type="button" variant="outline" onClick={() => seek(time)}>
-        {label} · {format(time)} s
-      </Button>)}</p>
-    {children(time)}
-  </>;
-}
-
 const pair = (m: number, n: number, a: number, b: number): Body[] => [
   { id: "A", mass: m, velocity: a, x: 0 }, { id: "B", mass: n, velocity: b, x: 1 },
 ];
@@ -133,7 +111,7 @@ function MomentumOutput({ lab, p, mode }: { lab: MomentumLab; p: Record<string, 
   if (lab === "rebound") {
     const z = floorRebound(m, p.height, p.fraction);
     return <><p>Take upwards as positive. The floor acts externally on the ball.</p>
-      <Timeline end={z.end} events={[{ time: z.contact, label: "Floor contact" }, { time: z.end, label: "Highest point after contact" }]}>
+      <EventTimeline end={z.end} events={[{ time: z.contact, label: "Floor contact" }, { time: z.end, label: "Highest point after contact" }]}>
         {time => {
           const state = z.at(time), y = 132 - 106 * state.height / p.height;
           return <><DiagramZoom><svg viewBox="0 0 376 160" role="img" aria-label="Height of the rebounding ball">
@@ -142,14 +120,14 @@ function MomentumOutput({ lab, p, mode }: { lab: MomentumLab; p: Record<string, 
           </svg></DiagramZoom>
           <p data-momentum-readout>{format(time)} s · height {format(state.height)} m · velocity {format(state.velocity)} m/s</p></>;
         }}
-      </Timeline>
+      </EventTimeline>
       {metrics([["Incoming velocity", -z.incidentSpeed, "m/s"], ["Outgoing velocity", z.outgoing, "m/s"],
         ["Change in momentum", z.change, "N s"], ["Kinetic-energy loss", z.loss, "J"], ["Maximum rebound height", z.rise, "m"]])}</>;
   }
   if (lab === "sequence") {
     const z = collisionSequence([m, n, p.c], [u, w, p.vc], [p.gap1, p.gap2], p.loss, mode === "stick");
     return <><p>A–B has a specified kinetic-energy loss. B–C coalesce.</p><p role="status">{z.status}</p>
-      <Timeline end={z.end} events={z.frames.map(({ time, label }) => ({ time, label }))}>
+      <EventTimeline end={z.end} events={z.frames.map(({ time, label }) => ({ time, label }))}>
         {time => {
           const bodies = z.at(time);
           return <><MotionSketch rows={[{ label: `At ${format(time)} s`, bodies }]} />
@@ -160,7 +138,7 @@ function MomentumOutput({ lab, p, mode }: { lab: MomentumLab; p: Record<string, 
                 <td>{format(b.x)}</td><td>{format(b.velocity)}</td></tr>)}
             </tbody></table></div></>;
         }}
-      </Timeline></>;
+      </EventTimeline></>;
   }
   if (lab === "coalesce" && mode === "release") {
     const z = internalRelease(m, n, u, p.front);
@@ -192,7 +170,7 @@ function MomentumOutput({ lab, p, mode }: { lab: MomentumLab; p: Record<string, 
       ...(condition === "stick" ? [["Common velocity", z.first, "m/s"] as [string, number, string]]
         : [["Outgoing velocity A", z.first, "m/s"], ["Outgoing velocity B", z.second, "m/s"]] as [string, number, string][]),
       ["Kinetic-energy loss", z.loss, "J"], ["Maximum possible kinetic-energy loss", z.maxLoss, "J"]])}
-      {z.valid && lab === "collision" && <Timeline end={p.gap / (u - w) + 2} events={[{ time: p.gap / (u - w), label: "Contact" }]}>
+      {z.valid && lab === "collision" && <EventTimeline end={p.gap / (u - w) + 2} events={[{ time: p.gap / (u - w), label: "Contact" }]}>
         {time => {
           const contact = p.gap / (u - w), position = u * contact;
           const bodies = time < contact ? pair(m, n, u, w).map((body, i) => ({ ...body, x: (i ? p.gap : 0) + body.velocity * time }))
@@ -200,7 +178,7 @@ function MomentumOutput({ lab, p, mode }: { lab: MomentumLab; p: Record<string, 
               .map(body => ({ ...body, x: position + body.velocity * (time - contact) }));
           return <MotionSketch rows={[{ label: `At ${format(time)} s`, bodies }]} />;
         }}
-      </Timeline>}</>}
+      </EventTimeline>}</>}
   </>;
 }
 

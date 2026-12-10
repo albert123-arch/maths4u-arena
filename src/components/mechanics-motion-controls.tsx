@@ -1,12 +1,39 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { Button, Select } from "./controls";
 import { MotionTrack, type Track } from "./mechanics-lab-diagrams";
+import styles from "./mechanics-motion-controls.module.css";
 
 export type PhaseTrack = Omit<Track, "at"> & { at(time: number): ReturnType<Track["at"]> & { phase: string } };
 type LabMotion = { track: PhaseTrack; other?: PhaseTrack; event?: number; stop?: number };
 const format = (value: number) => Number(value.toPrecision(4)).toString();
+const clockFormat = (value: number) => Math.abs(value) < 1e-9 ? "0" : format(value);
+
+export function EventTimeline({ end, events, children }: {
+  end: number; events: { time: number; label: string }[]; children: (time: number) => ReactNode;
+}) {
+  const id = useId();
+  const [time, setTime] = useState(0), [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing || time >= end) return;
+    const timer = window.setTimeout(() => setTime(value => Math.min(end, value + end / 100)), 40);
+    return () => window.clearTimeout(timer);
+  }, [playing, time, end]);
+  function seek(target: number) { setPlaying(false); setTime(target); }
+  return <>
+    <label htmlFor={id}>Time (s)</label>{" "}
+    <input id={id} type="range" min={0} max={end} step="any" value={time} aria-valuetext={clockFormat(time) + " seconds"}
+      onChange={event => seek(Number(event.target.value))} />
+    <p className={styles.actions}><Button type="button" onClick={() => { if (time >= end) setTime(0); setPlaying(true); }}>Play</Button>{" "}
+      <Button type="button" onClick={() => setPlaying(false)}>Pause</Button>{" "}
+      <Button type="button" onClick={() => seek(Math.min(end, time + end / 50))}>Step forward</Button>{" "}
+      {events.map(({ time, label }, index) => <Button key={index} type="button" variant="outline" onClick={() => seek(time)}>
+        {label} · {clockFormat(time)} s
+      </Button>)}</p>
+    {children(time)}
+  </>;
+}
 
 export function MotionControls({ result }: { result: LabMotion }) {
   const id = useId();

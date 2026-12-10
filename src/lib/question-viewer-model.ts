@@ -31,5 +31,5 @@ export function isExamQuestion(question: Pick<SquareQuestionSummary, "collection
 
 export function usesExamQuestionViewer(topic: QuadraticTopic) {
   const [, root, slug, section] = topic.path.split("/");
-  return !!topic.packageKey && root === "courses" && section === "topics" && usesSharedCourseReader(slug, topic.packageKey);
+  return !!topic.packageKey && root === "courses" && section === "topics" && usesSharedCourseReader(slug, topic.packageKey, topic.lessonId);
 }

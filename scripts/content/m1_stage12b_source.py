@@ -48,8 +48,8 @@ def field(part):
     contract = part["accepted_answer_formats"]
     if contract["type"] == "mcq":
         options = {opt["id"]: markup(opt["text"]) for opt in part["options"]}
-        chosen = contract.get("option_id", contract.get("correct_option"))
-        declared = contract.get("text", part["correct_answer"])
+        chosen = contract.get("option_id", contract.get("correct_option", contract.get("correct_option_id")))
+        declared = contract.get("text", contract.get("accepted_text", part["correct_answer"]))
         assert len(options) == len(part["options"]) and chosen in options and (declared == chosen or options[chosen] == markup(declared))
         return {"key": "answer", "type": "choice", "label": "Answer", "expected": chosen, "options": options}
     if contract["type"] == "interval":
@@ -69,7 +69,7 @@ def field(part):
                 "expected": expected, "mechanics": intervals[0] if len(intervals) == 1 else {"kind": "intervalUnion", "intervals": intervals}}
     assert contract["type"] == "numeric"
     unit = UNITS.get(contract["units"], contract["units"])
-    precision = {"nearest_0.1_degree": "1dp", "exact_or_rounds_to_3sf": "3sf"}[contract["rounding"]]
+    precision = {"nearest_0.1_degree": "1dp", "exact_or_rounds_to_1dp": "1dp", "exact_or_rounds_to_3sf": "3sf"}[contract["rounding"]]
     expected = contract["exact"]
     return {"key": "answer", "type": "number", "label": f"Answer ({unit})" if unit else "Answer",
             "expected": expected, "mechanics": {"kind": "scalar", "expected": expected, "precision": precision, "unit": unit}}
@@ -116,6 +116,26 @@ def normal_stem(value):
     value = html.unescape(re.sub(r"<[^>]*>", " ", value)).lower().replace("−", "-")
     value = re.sub(r"\\(?:mathrm|text|left|right|displaystyle|quad)\b|\\[(),;]", "", value)
     return re.sub(r"[{}$\s]", "", value).strip(".")
+
+
+def split_package_solution(path):
+    assert re.fullmatch(r"\.\./shared/svg/[-a-zA-Z0-9_]+_solution\.svg", path), path
+    return PurePosixPath(path).relative_to("..").as_posix()
+
+
+def select_representatives(module, by_id, formative, seen):
+    order = {"mcq": 0, "short": 1, "exam": 2, "proof": 3, "advanced": 4}
+    items = [by_id[uid] for uid in module["practice_ids"] if uid not in formative and by_id[uid]["type"] in order]
+    families = set()
+    for q in sorted(items, key=lambda q: (order[q["type"]], not q.get("solution_illustration"))):
+        kind = q["type"]
+        family = (kind if kind in {"mcq", "short"} else "written", q["id"] if kind == "mcq" else q["model_family"])
+        stem = normal_stem(statement(q))
+        if q["optional"] or family in families or stem in seen:
+            continue
+        families.add(family)
+        seen.add(stem)
+        yield q
 
 
 def svg(archive, name):
