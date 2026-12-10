@@ -317,3 +317,7 @@ The [Chapter 5 edition](arena-stage12d-integration.md) adds 35 tasks and five te
 ## Stage 12D · Pure 3 Numerical solution of equations · 11 December 2026
 
 The [Chapter 6 edition](arena-stage12d-numerical-methods.md) adds 35 tasks from the shared master bank and five sections covering brackets, rounding and iteration. The isolated import kept 55 prior tasks. The standalone build passed seven Chromium cases.
+
+## Stage 12D · Pure 3 Further algebra · 11 December 2026
+
+The [Chapter 7 edition](arena-stage12d-further-algebra.md) maps seven source sections and 35 tasks to two existing lessons. The isolated import kept 22 prior tasks. Four Chromium cases covered all seven sections at both widths, plus A4 printing, Classroom Mode and View as student.

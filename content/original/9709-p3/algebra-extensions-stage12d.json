@@ -1,0 +1,1588 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "retiredQuestions": [],
+  "practicePool": true,
+  "questions": [
+    {
+      "id": "P3-C07-MCQ-001",
+      "family_uid": "P3-C07-MCQ-001",
+      "lesson": "partial_fractions",
+      "title": "Check when a constant term is needed",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(1/(x-2)\\)",
+            "B": "\\((3x^2+1)/(x^2-4)\\)",
+            "C": "\\(x^3/(x^2+4)\\)",
+            "D": "\\(x/(x^2+1)\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For which expression is the polynomial part a non-zero constant?</p>",
+      "answer_html": "<p>\\((3x^2+1)/(x^2-4)\\)</p>",
+      "hint_html": "<p>Compare degrees.</p>",
+      "solution_html": "<p>Only \\((3x^2+1)/(x^2-4)\\) has equal degrees.</p><p>Its leading coefficient ratio is 3.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-001. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-002",
+      "family_uid": "P3-C07-MCQ-002",
+      "lesson": "partial_fractions",
+      "title": "Read the quotient from the leading terms",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "8",
+            "B": "2",
+            "C": "4",
+            "D": "0"
+          }
+        }
+      ],
+      "prompt_html": "<p>What constant must be included when splitting \\(\\frac{8x^2-3}{(2x+1)(x-4)}\\) into partial fractions?</p>",
+      "answer_html": "<p>4</p>",
+      "hint_html": "<p>Use the leading terms only.</p>",
+      "solution_html": "<p>The leading denominator term is \\(2x^2\\).</p><p>The quotient is \\(8/2=4\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-002. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-010",
+      "family_uid": "P3-C07-SHORT-010",
+      "lesson": "partial_fractions",
+      "title": "Separate the polynomial part and two fractions",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "constant",
+          "label": "Constant term",
+          "expected": "3",
+          "type": "number"
+        },
+        {
+          "key": "at2",
+          "label": "Coefficient of 1/(x − 2)",
+          "expected": "1",
+          "type": "number"
+        },
+        {
+          "key": "atminus3",
+          "label": "Coefficient of 1/(x + 3)",
+          "expected": "-4",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Express \\(\\frac{3 x^{2} - 7}{\\left(x - 2\\right) \\left(x + 3\\right)}\\) in partial fractions.</p>",
+      "answer_html": "<p>\\(3 - \\frac{4}{x + 3} + \\frac{1}{x - 2}\\)</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>The leading coefficient ratio gives the constant \\(3\\). Subtract \\(3\\) from the fraction to leave numerator \\(- 3 x + 11\\) over the original denominator.</p><p>Write the proper fraction as \\(\\frac{A}{x - 2} + \\frac{B}{x + 3}\\).</p><p>Clear the denominator to obtain \\(- 3 x + 11=3 A - 2 B + x \\left(A + B\\right)\\).</p><p>Comparing coefficients gives \\(A + B = -3\\), \\(3 A - 2 B = 11\\).</p><p>In the cleared identity, substitute \\(x=2\\) to get \\(5 A = 5\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=1\\), \\(B=-4\\).</p><p>The decomposition is \\(3 - \\frac{4}{x + 3} + \\frac{1}{x - 2}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-010. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-014",
+      "family_uid": "P3-C07-EXAM-014",
+      "lesson": "partial_fractions",
+      "title": "Decompose a rational function with equal degrees",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{- 8 x^{2} + 14 x - 4}{\\left(2 x - 1\\right)^{2}}\\) in partial fractions. (b) Calculate the value of the original expression at \\(x=0\\) using your result.</p>",
+      "answer_html": "<p>(a) \\(-2 + \\frac{3}{2 x - 1} + \\frac{1}{\\left(2 x - 1\\right)^{2}}\\). (b) \\(-4\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>The leading coefficient ratio gives the constant \\(-2\\). Subtract \\(-2\\) from the fraction to leave numerator \\(6 x - 2\\) over the original denominator.</p><p>Write the proper fraction as \\(\\frac{A}{2 x - 1} + \\frac{B}{\\left(2 x - 1\\right)^{2}}\\).</p><p>Clear the denominator to obtain \\(6 x - 2=2 A x - A + B\\).</p><p>Comparing coefficients gives \\(2 A = 6\\), \\(- A + B = -2\\).</p><p>In the cleared identity, substitute \\(x=\\frac{1}{2}\\) to get \\(B = 1\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=1\\).</p><p>The decomposition is \\(-2 + \\frac{3}{2 x - 1} + \\frac{1}{\\left(2 x - 1\\right)^{2}}\\).</p><p>(b) At \\(x=0\\) the contributions are \\(-2\\), \\(1\\), \\(-3\\). They sum to \\(-4\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{2 x - 1} + \\frac{B}{\\left(2 x - 1\\right)^{2}} - 2\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=3, B=1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(-2 + \\frac{3}{2 x - 1} + \\frac{1}{\\left(2 x - 1\\right)^{2}}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Correct evaluation using their decomposition if defined.</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-014. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-017",
+      "family_uid": "P3-C07-EXAM-017",
+      "lesson": "partial_fractions",
+      "title": "Find the quotient and excluded inputs",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{4 x^{2} - 8 x - 3}{x \\left(x - 3\\right)}\\) in partial fractions. (b) List all real excluded inputs of the original expression.</p>",
+      "answer_html": "<p>(a) \\(4 + \\frac{3}{x - 3} + \\frac{1}{x}\\). (b) \\(3\\), \\(0\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>The leading coefficient ratio gives the constant \\(4\\). Subtract \\(4\\) from the fraction to leave numerator \\(4 x - 3\\) over the original denominator.</p><p>Write the proper fraction as \\(\\frac{A}{x - 3} + \\frac{B}{x}\\).</p><p>Clear the denominator to obtain \\(4 x - 3=- 3 B + x \\left(A + B\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 4\\), \\(- 3 B = -3\\).</p><p>In the cleared identity, substitute \\(x=3\\) to get \\(3 A = 9\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=1\\).</p><p>The decomposition is \\(4 + \\frac{3}{x - 3} + \\frac{1}{x}\\).</p><p>(b) The linear factors vanish at \\(3\\), \\(0\\). Any irreducible quadratic factor here has no real zeros.</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 3} + \\frac{B}{x} + 4\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=3, B=1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(4 + \\frac{3}{x - 3} + \\frac{1}{x}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only the real excluded values \\(3\\), \\(0\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-017. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-004",
+      "family_uid": "P3-C07-MCQ-004",
+      "lesson": "partial_fractions",
+      "title": "Choose a useful value after clearing denominators",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(x=0\\)",
+            "B": "\\(x=-1\\)",
+            "C": "\\(x=2/3\\)",
+            "D": "\\(x=3/2\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>In \\(\\frac{4x+1}{(3x-2)(x+1)}=\\frac A{3x-2}+\\frac B{x+1}\\), which substitution isolates \\(A\\) after clearing denominators?</p>",
+      "answer_html": "<p>\\(x=2/3\\)</p>",
+      "hint_html": "<p>Make the term containing \\(B\\) vanish.</p>",
+      "solution_html": "<p>\\(4x+1=A(x+1)+B(3x-2)\\).</p><p>At \\(x=2/3\\) the second term vanishes and \\(A\\) has a non-zero multiplier.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-004. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-005",
+      "family_uid": "P3-C07-MCQ-005",
+      "lesson": "partial_fractions",
+      "title": "Compare coefficients of the common numerator",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "3",
+            "B": "No finite number",
+            "C": "2",
+            "D": "1"
+          }
+        }
+      ],
+      "prompt_html": "<p>Two decompositions over a common denominator have numerator difference of degree at most 2. How many distinct exact test inputs in their common domain guarantee identity if all results agree?</p>",
+      "answer_html": "<p>3</p>",
+      "hint_html": "<p>Count roots of a non-zero polynomial of degree at most two.</p>",
+      "solution_html": "<p>Each agreement gives a zero of the numerator difference.</p><p>Three distinct zeros force that polynomial to be identically zero.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-005. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-002",
+      "family_uid": "P3-C07-SHORT-002",
+      "lesson": "partial_fractions",
+      "title": "Decompose two different linear factors",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "at1",
+          "label": "Coefficient of 1/(2x − 1)",
+          "expected": "3",
+          "type": "number"
+        },
+        {
+          "key": "atminus4",
+          "label": "Coefficient of 1/(x + 4)",
+          "expected": "-1",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Express \\(\\frac{x + 13}{\\left(x + 4\\right) \\left(2 x - 1\\right)}\\) in partial fractions.</p>",
+      "answer_html": "<p>\\(\\frac{3}{2 x - 1} - \\frac{1}{x + 4}\\)</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 4} + \\frac{B}{2 x - 1}\\).</p><p>Clear the denominator to obtain \\(x + 13=- A + 4 B + x \\left(2 A + B\\right)\\).</p><p>Comparing coefficients gives \\(2 A + B = 1\\), \\(- A + 4 B = 13\\).</p><p>In the cleared identity, substitute \\(x=-4\\) to get \\(- 9 A = 9\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=-1\\), \\(B=3\\).</p><p>The decomposition is \\(\\frac{3}{2 x - 1} - \\frac{1}{x + 4}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-002. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-042",
+      "family_uid": "P3-C07-SHORT-042",
+      "lesson": "partial_fractions",
+      "title": "Find the parameter that cancels the linear term",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "k",
+          "label": "Value of k",
+          "expected": "-2",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Find \\(k\\) such that \\(k/(x+3)+4/(2x-1)\\) has a constant numerator over the product denominator.</p>",
+      "answer_html": "<p>\\(k=-2\\)</p>",
+      "hint_html": "<p>Make the linear coefficient zero.</p>",
+      "solution_html": "<p>The combined numerator is \\(k(2x-1)+4(x+3)\\).</p><p>It is constant when \\(2k+4=0\\). This gives \\(k=-2\\) and numerator 14.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-042. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-013",
+      "family_uid": "P3-C07-EXAM-013",
+      "lesson": "partial_fractions",
+      "title": "Decompose three distinct linear factors",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{5 x^{2} - 6 x + 5}{\\left(x - 1\\right) \\left(x + 1\\right) \\left(3 x - 1\\right)}\\) in partial fractions. (b) Calculate the value of the original expression at \\(x=2\\) using your result.</p>",
+      "answer_html": "<p>(a) \\(- \\frac{4}{3 x - 1} + \\frac{2}{x + 1} + \\frac{1}{x - 1}\\). (b) \\(\\frac{13}{15}\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x - 1} + \\frac{B}{x + 1} + \\frac{C}{3 x - 1}\\).</p><p>Clear the denominator to obtain \\(5 x^{2} - 6 x + 5=- A + B - C + x^{2} \\left(3 A + 3 B + C\\right) + x \\left(2 A - 4 B\\right)\\).</p><p>Comparing coefficients gives \\(3 A + 3 B + C = 5\\), \\(2 A - 4 B = -6\\), \\(- A + B - C = 5\\).</p><p>In the cleared identity, substitute \\(x=1\\) to get \\(4 A = 4\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=1\\), \\(B=2\\), \\(C=-4\\).</p><p>The decomposition is \\(- \\frac{4}{3 x - 1} + \\frac{2}{x + 1} + \\frac{1}{x - 1}\\).</p><p>(b) At \\(x=2\\) the contributions are \\(1\\), \\(- \\frac{4}{5}\\), \\(\\frac{2}{3}\\). They sum to \\(\\frac{13}{15}\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 1} + \\frac{B}{x + 1} + \\frac{C}{3 x - 1}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=1, B=2, C=-4\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(- \\frac{4}{3 x - 1} + \\frac{2}{x + 1} + \\frac{1}{x - 1}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Correct evaluation using their decomposition if defined.</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-013. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-020",
+      "family_uid": "P3-C07-EXAM-020",
+      "lesson": "partial_fractions",
+      "title": "Clear three nonmatching factors and record restrictions",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{26 x^{2} - 46 x + 9}{\\left(x - 5\\right) \\left(2 x + 1\\right) \\left(3 x - 2\\right)}\\) in partial fractions. (b) List all real excluded inputs of the original expression.</p>",
+      "answer_html": "<p>(a) \\(\\frac{1}{3 x - 2} + \\frac{2}{2 x + 1} + \\frac{3}{x - 5}\\). (b) \\(5\\), \\(- \\frac{1}{2}\\), \\(\\frac{2}{3}\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x - 5} + \\frac{B}{2 x + 1} + \\frac{C}{3 x - 2}\\).</p><p>Clear the denominator to obtain \\(26 x^{2} - 46 x + 9=- 2 A + 10 B - 5 C + x^{2} \\left(6 A + 3 B + 2 C\\right) + x \\left(- A - 17 B - 9 C\\right)\\).</p><p>Comparing coefficients gives \\(6 A + 3 B + 2 C = 26\\), \\(- A - 17 B - 9 C = -46\\), \\(- 2 A + 10 B - 5 C = 9\\).</p><p>In the cleared identity, substitute \\(x=5\\) to get \\(143 A = 429\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=2\\), \\(C=1\\).</p><p>The decomposition is \\(\\frac{1}{3 x - 2} + \\frac{2}{2 x + 1} + \\frac{3}{x - 5}\\).</p><p>(b) The linear factors vanish at \\(5\\), \\(- \\frac{1}{2}\\), \\(\\frac{2}{3}\\). Any irreducible quadratic factor here has no real zeros.</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 5} + \\frac{B}{2 x + 1} + \\frac{C}{3 x - 2}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=3, B=2, C=1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{1}{3 x - 2} + \\frac{2}{2 x + 1} + \\frac{3}{x - 5}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only the real excluded values \\(5\\), \\(- \\frac{1}{2}\\), \\(\\frac{2}{3}\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-020. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-006",
+      "family_uid": "P3-C07-MCQ-006",
+      "lesson": "partial_fractions",
+      "title": "Include both powers of a repeated factor",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(x,x^2,x+3\\)",
+            "B": "\\(x,(x+3)^2\\)",
+            "C": "\\(x,x+3,(x+3)^2\\)",
+            "D": "\\(x,x+3\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For \\(\\frac1{x(x+3)^2}\\) which list gives all denominators in the standard partial fractions with constant numerators?</p>",
+      "answer_html": "<p>\\(x,x+3,(x+3)^2\\)</p>",
+      "hint_html": "<p>Include each power up to its multiplicity.</p>",
+      "solution_html": "<p>The simple factor \\(x\\) occurs once.</p><p>The repeated factor contributes both \\(x+3\\) and \\((x+3)^2\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-006. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-008",
+      "family_uid": "P3-C07-MCQ-008",
+      "lesson": "partial_fractions",
+      "title": "Choose a value to isolate a repeated-factor coefficient",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(C\\)",
+            "B": "\\(9A\\)",
+            "C": "\\(-3B\\)",
+            "D": "\\(-3C\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>After clearing denominators, \\(P(x)=A(x+1)^2+B(x-2)(x+1)+C(x-2)\\). What does \\(P(-1)\\) give?</p>",
+      "answer_html": "<p>\\(-3C\\)</p>",
+      "hint_html": "<p>Which terms contain \\(x+1\\)?</p>",
+      "solution_html": "<p>Both the \\(A\\) and \\(B\\) terms vanish.</p><p>The remaining factor is \\(-1-2=-3\\), giving \\(-3C\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-008. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-004",
+      "family_uid": "P3-C07-SHORT-004",
+      "lesson": "partial_fractions",
+      "title": "Find the two coefficients for a repeated factor",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "linear",
+          "label": "Coefficient of 1/(x + 1)",
+          "expected": "1",
+          "type": "number"
+        },
+        {
+          "key": "squared",
+          "label": "Coefficient of 1/(x + 1)²",
+          "expected": "4",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Express \\(\\frac{x + 5}{\\left(x + 1\\right)^{2}}\\) in partial fractions.</p>",
+      "answer_html": "<p>\\(\\frac{1}{x + 1} + \\frac{4}{\\left(x + 1\\right)^{2}}\\)</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 1} + \\frac{B}{\\left(x + 1\\right)^{2}}\\).</p><p>Clear the denominator to obtain \\(x + 5=A x + A + B\\).</p><p>Comparing coefficients gives \\(A = 1\\), \\(A + B = 5\\).</p><p>In the cleared identity, substitute \\(x=-1\\) to get \\(B = 4\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=1\\), \\(B=4\\).</p><p>The decomposition is \\(\\frac{1}{x + 1} + \\frac{4}{\\left(x + 1\\right)^{2}}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-004. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-016",
+      "family_uid": "P3-C07-EXAM-016",
+      "lesson": "partial_fractions",
+      "title": "Decompose a repeated factor and evaluate",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{x^{2} + 9 x - 10}{x^{2} \\left(x - 2\\right)}\\) in partial fractions. (b) Calculate the value of the original expression at \\(x=-1\\) using your result.</p>",
+      "answer_html": "<p>(a) \\(\\frac{3}{x - 2} - \\frac{2}{x} + \\frac{5}{x^{2}}\\). (b) \\(6\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x - 2} + \\frac{B}{x} + \\frac{C}{x^{2}}\\).</p><p>Clear the denominator to obtain \\(x^{2} + 9 x - 10=- 2 C + x^{2} \\left(A + B\\right) + x \\left(- 2 B + C\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 1\\), \\(- 2 B + C = 9\\), \\(- 2 C = -10\\).</p><p>In the cleared identity, substitute \\(x=2\\) to get \\(4 A = 12\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=-2\\), \\(C=5\\).</p><p>The decomposition is \\(\\frac{3}{x - 2} - \\frac{2}{x} + \\frac{5}{x^{2}}\\).</p><p>(b) At \\(x=-1\\) the contributions are \\(2\\), \\(-1\\), \\(5\\). They sum to \\(6\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 2} + \\frac{B}{x} + \\frac{C}{x^{2}}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=3, B=-2, C=5\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{3}{x - 2} - \\frac{2}{x} + \\frac{5}{x^{2}}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Correct evaluation using their decomposition if defined.</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-016. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-019",
+      "family_uid": "P3-C07-EXAM-019",
+      "lesson": "partial_fractions",
+      "title": "Find the full decomposition and its domain",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{- x - 8}{\\left(x - 1\\right) \\left(x + 2\\right)^{2}}\\) in partial fractions. (b) List all real excluded inputs of the original expression.</p>",
+      "answer_html": "<p>(a) \\(\\frac{1}{x + 2} + \\frac{2}{\\left(x + 2\\right)^{2}} - \\frac{1}{x - 1}\\). (b) \\(1\\), \\(-2\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x - 1} + \\frac{B}{x + 2} + \\frac{C}{\\left(x + 2\\right)^{2}}\\).</p><p>Clear the denominator to obtain \\(- x - 8=4 A - 2 B - C + x^{2} \\left(A + B\\right) + x \\left(4 A + B + C\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 0\\), \\(4 A + B + C = -1\\), \\(4 A - 2 B - C = -8\\).</p><p>In the cleared identity, substitute \\(x=1\\) to get \\(9 A = -9\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=-1\\), \\(B=1\\), \\(C=2\\).</p><p>The decomposition is \\(\\frac{1}{x + 2} + \\frac{2}{\\left(x + 2\\right)^{2}} - \\frac{1}{x - 1}\\).</p><p>(b) The linear factors vanish at \\(1\\), \\(-2\\). Any irreducible quadratic factor here has no real zeros.</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 1} + \\frac{B}{x + 2} + \\frac{C}{\\left(x + 2\\right)^{2}}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=-1, B=1, C=2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{1}{x + 2} + \\frac{2}{\\left(x + 2\\right)^{2}} - \\frac{1}{x - 1}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only the real excluded values \\(1\\), \\(-2\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-019. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-009",
+      "family_uid": "P3-C07-MCQ-009",
+      "lesson": "partial_fractions",
+      "title": "Choose the numerator over an irreducible quadratic",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(B\\) only",
+            "B": "\\(Ax^2+Bx+C\\)",
+            "C": "\\(Bx\\) only",
+            "D": "\\(Bx+C\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>What is the most general numerator of a proper partial fraction over \\(2x^2+3\\)?</p>",
+      "answer_html": "<p>\\(Bx+C\\)</p>",
+      "hint_html": "<p>The numerator degree must be strictly smaller.</p>",
+      "solution_html": "<p>The quadratic has no real root, so retain it as a single factor.</p><p>A polynomial of degree below 2 can contain both a linear and a constant term.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-009. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-011",
+      "family_uid": "P3-C07-MCQ-011",
+      "lesson": "partial_fractions",
+      "title": "Identify the irreducible factor",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(x^2-4\\)",
+            "B": "\\(x^2+4\\)",
+            "C": "\\(x^2-4x+4\\)",
+            "D": "\\(x^2+x\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which quadratic must be kept intact when using real linear or irreducible quadratic factors?</p>",
+      "answer_html": "<p>\\(x^2+4\\)</p>",
+      "hint_html": "<p>Look for real roots.</p>",
+      "solution_html": "<p>Three expressions have real zeros by difference of squares, a repeated root or a common factor.</p><p>\\(x^2+4\\) stays positive for real inputs.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-011. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-007",
+      "family_uid": "P3-C07-SHORT-007",
+      "lesson": "partial_fractions",
+      "title": "Find the numerator over a quadratic factor",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "linear",
+          "label": "Coefficient of 1/x",
+          "expected": "3",
+          "type": "number"
+        },
+        {
+          "key": "slope",
+          "label": "Coefficient of x in the quadratic-factor numerator",
+          "expected": "2",
+          "type": "number"
+        },
+        {
+          "key": "intercept",
+          "label": "Constant in the quadratic-factor numerator",
+          "expected": "-1",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Express \\(\\frac{5 x^{2} - x + 3}{x \\left(x^{2} + 1\\right)}\\) in partial fractions.</p>",
+      "answer_html": "<p>\\(\\frac{2 x - 1}{x^{2} + 1} + \\frac{3}{x}\\)</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x} + \\frac{B x + C}{x^{2} + 1}\\).</p><p>Clear the denominator to obtain \\(5 x^{2} - x + 3=A + C x + x^{2} \\left(A + B\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 5\\), \\(C = -1\\), \\(A = 3\\).</p><p>In the cleared identity, substitute \\(x=0\\) to get \\(A = 3\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=2\\), \\(C=-1\\).</p><p>The decomposition is \\(\\frac{2 x - 1}{x^{2} + 1} + \\frac{3}{x}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-007. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-015",
+      "family_uid": "P3-C07-EXAM-015",
+      "lesson": "partial_fractions",
+      "title": "Decompose a linear factor and an irreducible quadratic",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{5 x^{2} + 2 x + 5}{\\left(x + 3\\right) \\left(x^{2} + 2\\right)}\\) in partial fractions. (b) Calculate the value of the original expression at \\(x=1\\) using your result.</p>",
+      "answer_html": "<p>(a) \\(\\frac{x - 1}{x^{2} + 2} + \\frac{4}{x + 3}\\). (b) \\(1\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 3} + \\frac{B x + C}{x^{2} + 2}\\).</p><p>Clear the denominator to obtain \\(5 x^{2} + 2 x + 5=2 A + 3 C + x^{2} \\left(A + B\\right) + x \\left(3 B + C\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 5\\), \\(3 B + C = 2\\), \\(2 A + 3 C = 5\\).</p><p>In the cleared identity, substitute \\(x=-3\\) to get \\(11 A = 44\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=4\\), \\(B=1\\), \\(C=-1\\).</p><p>The decomposition is \\(\\frac{x - 1}{x^{2} + 2} + \\frac{4}{x + 3}\\).</p><p>(b) At \\(x=1\\) the contributions are \\(1\\), \\(0\\). They sum to \\(1\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x + 3} + \\frac{B x + C}{x^{2} + 2}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=4, B=1, C=-1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{x - 1}{x^{2} + 2} + \\frac{4}{x + 3}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Correct evaluation using their decomposition if defined.</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-015. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-018",
+      "family_uid": "P3-C07-EXAM-018",
+      "lesson": "partial_fractions",
+      "title": "Check the quadratic numerator by evaluation",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{5 x^{2} + 14 x + 20}{\\left(x + 4\\right) \\left(x^{2} + 6\\right)}\\) in partial fractions. (b) List all real excluded inputs of the original expression.</p>",
+      "answer_html": "<p>(a) \\(\\frac{3 x + 2}{x^{2} + 6} + \\frac{2}{x + 4}\\). (b) \\(-4\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 4} + \\frac{B x + C}{x^{2} + 6}\\).</p><p>Clear the denominator to obtain \\(5 x^{2} + 14 x + 20=6 A + 4 C + x^{2} \\left(A + B\\right) + x \\left(4 B + C\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 5\\), \\(4 B + C = 14\\), \\(6 A + 4 C = 20\\).</p><p>In the cleared identity, substitute \\(x=-4\\) to get \\(22 A = 44\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=2\\), \\(B=3\\), \\(C=2\\).</p><p>The decomposition is \\(\\frac{3 x + 2}{x^{2} + 6} + \\frac{2}{x + 4}\\).</p><p>(b) The linear factors vanish at \\(-4\\). Any irreducible quadratic factor here has no real zeros.</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x + 4} + \\frac{B x + C}{x^{2} + 6}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=2, B=3, C=2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{3 x + 2}{x^{2} + 6} + \\frac{2}{x + 4}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All and only the real excluded values \\(-4\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-018. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-012",
+      "family_uid": "P3-C07-MCQ-012",
+      "lesson": "fractional_binomial",
+      "title": "Factor an outer constant before expanding",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(1/9\\)",
+            "B": "3",
+            "C": "\\(1/3\\)",
+            "D": "9"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which factor multiplies \\((1-x/9)^{-1/2}\\) when rewriting \\((9-x)^{-1/2}\\)?</p>",
+      "answer_html": "<p>\\(1/3\\)</p>",
+      "hint_html": "<p>Apply the exponent to the extracted 9.</p>",
+      "solution_html": "<p>\\(9-x=9(1-x/9)\\).</p><p>The external factor is \\(9^{-1/2}=1/3\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-012. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-014",
+      "family_uid": "P3-C07-MCQ-014",
+      "lesson": "fractional_binomial",
+      "title": "Find the validity interval for a squared argument",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(x&lt;1/2\\)",
+            "B": "\\(\\lvert x\\rvert&lt;1/2\\)",
+            "C": "All real \\(x\\)",
+            "D": "\\(\\lvert x\\rvert&lt;1/4\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which condition on \\(x\\) is equivalent to \\(\\lvert-4x^2\\rvert&lt;1\\)?</p>",
+      "answer_html": "<p>\\(\\lvert x\\rvert&lt;1/2\\)</p>",
+      "hint_html": "<p>Simplify the modulus.</p>",
+      "solution_html": "<p>\\(4x^2&lt;1\\) gives \\(x^2&lt;1/4\\).</p><p>Both signs are possible within the open interval.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-014. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-013",
+      "family_uid": "P3-C07-SHORT-013",
+      "lesson": "fractional_binomial",
+      "title": "Expand a negative power and give its interval",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "series",
+          "label": "Expansion through the requested power",
+          "type": "polynomial",
+          "variables": [
+            "x"
+          ],
+          "expected": "1-6*x+24*x^2-80*x^3",
+          "form": "expanded"
+        },
+        {
+          "key": "interval",
+          "label": "Interval of validity",
+          "type": "set",
+          "variables": [
+            "x"
+          ],
+          "expected": "(-1/2,1/2)"
+        }
+      ],
+      "prompt_html": "<p>Expand \\(\\left(2 x + 1\\right)^{-3}\\) in ascending powers of \\(x\\) through degree 3. Give the interval obtained from the strict binomial condition.</p>",
+      "answer_html": "<p>\\(1- 6 x+24 x^{2}- 80 x^{3}+\\cdots\\), \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "hint_html": "<p>Extract the constant before applying the exponent. Check the condition on the complete inner expression.</p>",
+      "solution_html": "<p>Use \\(n=-3\\) and \\(u=2 x\\). The outside factor from the power is \\(1\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 3, \\(\\left(2 x + 1\\right)^{-3}\\) contributes \\(1- 6 x+24 x^{2}- 80 x^{3}\\).</p><p>The condition \\(\\lvert 2 x\\rvert&lt;1\\) gives \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-013. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-017",
+      "family_uid": "P3-C07-SHORT-017",
+      "lesson": "fractional_binomial",
+      "title": "Expand a cube root and state its interval",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "series",
+          "label": "Expansion through the requested power",
+          "type": "polynomial",
+          "variables": [
+            "x"
+          ],
+          "expected": "2+x/3-x^2/18+5*x^3/324",
+          "form": "expanded"
+        },
+        {
+          "key": "interval",
+          "label": "Interval of validity",
+          "type": "set",
+          "variables": [
+            "x"
+          ],
+          "expected": "(-2,2)"
+        }
+      ],
+      "prompt_html": "<p>Expand \\(\\left(4 x + 8\\right)^{\\frac{1}{3}}\\) in ascending powers of \\(x\\) through degree 3. Give the interval obtained from the strict binomial condition.</p>",
+      "answer_html": "<p>\\(2+\\frac{x}{3}- \\frac{x^{2}}{18}+\\frac{5 x^{3}}{324}+\\cdots\\), \\(\\lvert x\\rvert&lt;2\\).</p>",
+      "hint_html": "<p>Extract the constant before applying the exponent. Check the condition on the complete inner expression.</p>",
+      "solution_html": "<p>Use \\(n=\\frac{1}{3}\\) and \\(u=\\frac{x}{2}\\). The outside factor from the power is \\(2\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 3, \\(\\left(4 x + 8\\right)^{\\frac{1}{3}}\\) contributes \\(2+\\frac{x}{3}- \\frac{x^{2}}{18}+\\frac{5 x^{3}}{324}\\).</p><p>The condition \\(\\lvert \\frac{x}{2}\\rvert&lt;1\\) gives \\(\\lvert x\\rvert&lt;2\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give all requested values.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-017. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-017",
+      "family_uid": "P3-C07-MCQ-017",
+      "lesson": "fractional_binomial",
+      "title": "Collect two contributions to a cubic coefficient",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "D",
+          "options": {
+            "A": "\\(2c-3a\\)",
+            "B": "\\(-3c\\)",
+            "C": "\\(2b-3c\\)",
+            "D": "\\(2c-3b\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>If \\(S=1+ax+bx^2+cx^3+\\cdots\\), which is the coefficient of \\(x^3\\) in \\((2-3x)S\\)?</p>",
+      "answer_html": "<p>\\(2c-3b\\)</p>",
+      "hint_html": "<p>For each outside term decide the degree needed inside.</p>",
+      "solution_html": "<p>The constant 2 selects \\(cx^3\\).</p><p>The term \\(-3x\\) selects \\(bx^2\\), giving \\(2c-3b\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-017. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-018",
+      "family_uid": "P3-C07-MCQ-018",
+      "lesson": "fractional_binomial",
+      "title": "Find a parameter by cancelling a linear term",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "A",
+          "options": {
+            "A": "\\(-2\\)",
+            "B": "4",
+            "C": "\\(-4\\)",
+            "D": "2"
+          }
+        }
+      ],
+      "prompt_html": "<p>Which value of \\(k\\) makes the linear term of \\((1+kx)(1-4x)^{-1/2}\\) vanish?</p>",
+      "answer_html": "<p>\\(-2\\)</p>",
+      "hint_html": "<p>Expand the second factor to degree 1.</p>",
+      "solution_html": "<p>The inner series starts \\(1+2x\\).</p><p>The product has coefficient \\(k+2\\), so \\(k=-2\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-018. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-029",
+      "family_uid": "P3-C07-SHORT-029",
+      "lesson": "fractional_binomial",
+      "title": "Collect the quadratic coefficient of a product",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "coefficient",
+          "label": "Coefficient of x²",
+          "expected": "1/24",
+          "type": "number"
+        }
+      ],
+      "prompt_html": "<p>Find the coefficient of \\(x^2\\) in the expansion of \\(\\left(- 2 x + 3\\right)\\left(x + 9\\right)^{- \\frac{1}{2}}\\) in ascending powers of \\(x\\).</p>",
+      "answer_html": "<p>\\(\\frac{1}{24}\\)</p>",
+      "hint_html": "<p>Identify which powers in the two factors can combine to produce the requested power.</p>",
+      "solution_html": "<p>Use \\(n=- \\frac{1}{2}\\) and \\(u=\\frac{x}{9}\\). The outside factor from the power is \\(\\frac{1}{3}\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 2, \\(\\left(x + 9\\right)^{- \\frac{1}{2}}\\) contributes \\(\\frac{1}{3}- \\frac{x}{54}+\\frac{x^{2}}{648}\\).</p><p>Pair degrees adding to 2. The required coefficient is \\(\\left(3\\right)\\left(\\frac{1}{648}\\right)+\\left(-2\\right)\\left(- \\frac{1}{54}\\right)=\\frac{1}{24}\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-029. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-SHORT-037",
+      "family_uid": "P3-C07-SHORT-037",
+      "lesson": "fractional_binomial",
+      "title": "Keep both parameter values",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "solutions",
+          "label": "All values of a",
+          "type": "set",
+          "variables": [
+            "a"
+          ],
+          "expected": "{-4,4}"
+        }
+      ],
+      "prompt_html": "<p>For real \\(a\\) the coefficient of \\(x^2\\) in the expansion of \\(\\sqrt{a x + 4}\\) in ascending powers of \\(x\\) is \\(- \\frac{1}{4}\\). Find all possible values of \\(a\\).</p>",
+      "answer_html": "<p>\\(a=-4\\), \\(a=4\\)</p>",
+      "hint_html": "<p>Expand with the parameter still present. Keep every real solution consistent with the premise.</p>",
+      "solution_html": "<p>Use the rational binomial formula with the full expression replacing the variable.</p><p>For \\(\\sqrt{a x + 4}\\), the inner term is \\(\\frac{a x}{4}\\), the power is \\(\\frac{1}{2}\\) and the outside factor is \\(2\\).</p><p>Use \\(1+nu+n(n-1)u^2/2+n(n-1)(n-2)u^3/6\\) through cubic order in \\(u\\).</p><p>Through degree 2, collecting terms gives \\(2+\\frac{a x}{4}- \\frac{a^{2} x^{2}}{64}\\).</p><p>The coefficient condition is \\(- \\frac{a^{2}}{64}=- \\frac{1}{4}\\), or \\(- \\frac{\\left(a - 4\\right) \\left(a + 4\\right)}{64}=0\\). Hence \\(a=-4\\), \\(a=4\\).</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-SHORT-037. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-021",
+      "family_uid": "P3-C07-EXAM-021",
+      "lesson": "fractional_binomial",
+      "title": "Use the first coefficients to find a later term",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Expand \\(\\left(x + 1\\right)^{-4}\\) through degree 3 in ascending powers of \\(x\\). (b) Hence find the coefficient of \\(x^3\\) in \\(\\left(- 3 x + 2\\right)\\left(x + 1\\right)^{-4}\\) and state the interval from the strict binomial condition.</p>",
+      "answer_html": "<p>(a) \\(1- 4 x+10 x^{2}- 20 x^{3}+\\cdots\\). (b) \\(-70\\), \\(\\lvert x\\rvert&lt;1\\).</p>",
+      "hint_html": "<p>Extract the constant before applying the exponent. Check the condition on the complete inner expression.</p>",
+      "solution_html": "<p>Use \\(n=-4\\) and \\(u=x\\). The outside factor from the power is \\(1\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 3, \\(\\left(x + 1\\right)^{-4}\\) contributes \\(1- 4 x+10 x^{2}- 20 x^{3}\\).</p><p>Pair degrees adding to 3. The required coefficient is \\(\\left(2\\right)\\left(-20\\right)+\\left(-3\\right)\\left(10\\right)=-70\\).</p><p>The condition \\(\\lvert x\\rvert&lt;1\\) gives \\(\\lvert x\\rvert&lt;1\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Correct binomial substitution including any outside factor.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct expansion \\(1- 4 x+10 x^{2}- 20 x^{3}\\) through degree 3.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Include all contributions to the coefficient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(-70\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(\\lvert x\\rvert&lt;1\\).</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-021. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-030",
+      "family_uid": "P3-C07-EXAM-030",
+      "lesson": "fractional_binomial",
+      "title": "Use a quadratic coefficient to recover a parameter",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>For real \\(a\\) the coefficient of \\(x^2\\) in the expansion of \\(\\frac{1}{\\sqrt{- a x + 4}}\\) in ascending powers of \\(x\\) is \\(\\frac{3}{4}\\). (a) Find all possible values of \\(a\\). (b) For each, determine the coefficient of \\(x^3\\) in the same expansion.</p>",
+      "answer_html": "<p>(a) \\(a=-8\\), \\(a=8\\). (b) \\(a=-8\\ \\Rightarrow\\ - \\frac{5}{4}\\), \\(a=8\\ \\Rightarrow\\ \\frac{5}{4}\\).</p>",
+      "hint_html": "<p>Expand with the parameter still present. Keep every real solution consistent with the premise.</p>",
+      "solution_html": "<p>Use the rational binomial formula with the full expression replacing the variable.</p><p>For \\(\\frac{1}{\\sqrt{- a x + 4}}\\), the inner term is \\(- \\frac{a x}{4}\\), the power is \\(- \\frac{1}{2}\\) and the outside factor is \\(\\frac{1}{2}\\).</p><p>Use \\(1+nu+n(n-1)u^2/2+n(n-1)(n-2)u^3/6\\) through cubic order in \\(u\\).</p><p>Through degree 3, collecting terms gives \\(\\frac{1}{2}+\\frac{a x}{16}+\\frac{3 a^{2} x^{2}}{256}+\\frac{5 a^{3} x^{3}}{2048}\\).</p><p>The coefficient condition is \\(\\frac{3 a^{2}}{256}=\\frac{3}{4}\\), or \\(\\frac{3 \\left(a - 8\\right) \\left(a + 8\\right)}{256}=0\\). Hence \\(a=-8\\), \\(a=8\\).</p><p>The coefficient of \\(x^3\\) is \\(\\frac{5 a^{3}}{2048}\\). Substitute the admissible values to obtain \\(a=-8\\ \\Rightarrow\\ - \\frac{5}{4}\\), \\(a=8\\ \\Rightarrow\\ \\frac{5}{4}\\).</p>",
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Apply the binomial formula with the correct input.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Form \\(\\frac{3 a^{2}}{256}=\\frac{3}{4}\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Find all values \\(a=-8\\), \\(a=8\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1FT",
+              "marks": 1,
+              "description_html": "<p>B1FT Substitute their parameter values into \\(\\frac{5 a^{3}}{2048}\\).</p>",
+              "guidance_html": "<p>Follow through when the previous method and result are consistent.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>All correct values paired with the parameters.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-030. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-019",
+      "family_uid": "P3-C07-MCQ-019",
+      "lesson": "fractional_binomial",
+      "title": "Intersect two validity intervals",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "C",
+          "options": {
+            "A": "\\(\\lvert x\\rvert&lt;1/2\\)",
+            "B": "\\(\\lvert x\\rvert&lt;5\\)",
+            "C": "\\(\\lvert x\\rvert&lt;1/5\\)",
+            "D": "\\(\\lvert x\\rvert&lt;1/7\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>For simultaneous expansions in \\(2x\\) and \\(-5x\\), which is the full common interval given by the two strict binomial conditions?</p>",
+      "answer_html": "<p>\\(\\lvert x\\rvert&lt;1/5\\)</p>",
+      "hint_html": "<p>Intersect both intervals.</p>",
+      "solution_html": "<p>The bounds are \\(1/2\\) and \\(1/5\\) on the magnitude of \\(x\\).</p><p>The smaller bound ensures both conditions.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-019. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-MCQ-020",
+      "family_uid": "P3-C07-MCQ-020",
+      "lesson": "fractional_binomial",
+      "title": "Distinguish series validity from function domain",
+      "collection": "short",
+      "fields": [
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "choice",
+          "expected": "B",
+          "options": {
+            "A": "\\(1/4\\)",
+            "B": "\\(1/2\\)",
+            "C": "\\(-1/4\\)",
+            "D": "\\(1/3\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>At which value is \\(1/(1-3x)\\) defined although its geometric expansion about 0 diverges?</p>",
+      "answer_html": "<p>\\(1/2\\)</p>",
+      "hint_html": "<p>Check denominator and ratio separately.</p>",
+      "solution_html": "<p>At \\(x=1/2\\) the denominator is \\(-1/2\\).</p><p>The geometric ratio is \\(3/2\\), whose magnitude exceeds 1.</p>",
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give the correct answer.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 2,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-MCQ-020. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-003",
+      "family_uid": "P3-C07-EXAM-003",
+      "lesson": "fractional_binomial",
+      "title": "Expand a three-term decomposition and intersect the intervals",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{3 x^{2} + x - 5}{\\left(x + 1\\right) \\left(x + 2\\right) \\left(2 x - 1\\right)}\\) in partial fractions. (b) Hence expand the original expression in ascending powers of \\(x\\) up to and including \\(x^3\\) and state the common interval given by the strict binomial conditions.</p>",
+      "answer_html": "<p>(a) \\(- \\frac{1}{2 x - 1} + \\frac{1}{x + 2} + \\frac{1}{x + 1}\\). (b) \\(\\frac{5}{2}+\\frac{3 x}{4}+\\frac{41 x^{2}}{8}+\\frac{111 x^{3}}{16}+\\cdots\\), \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x + 1} + \\frac{B}{x + 2} + \\frac{C}{2 x - 1}\\).</p><p>Clear the denominator to obtain \\(3 x^{2} + x - 5=- 2 A - B + 2 C + x^{2} \\left(2 A + 2 B + C\\right) + x \\left(3 A + B + 3 C\\right)\\).</p><p>Comparing coefficients gives \\(2 A + 2 B + C = 3\\), \\(3 A + B + 3 C = 1\\), \\(- 2 A - B + 2 C = -5\\).</p><p>In the cleared identity, substitute \\(x=-1\\) to get \\(- 3 A = -3\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=1\\), \\(B=1\\), \\(C=-1\\).</p><p>The decomposition is \\(- \\frac{1}{2 x - 1} + \\frac{1}{x + 2} + \\frac{1}{x + 1}\\).</p><p>(b) In each denominator extract the constant first. For \\((1+u)^n\\) use \\(1+nu+n(n-1)u^2/2+n(n-1)(n-2)u^3/6+\\cdots\\) as far as needed.</p><p>From \\(\\frac{1}{x + 1}\\) retain \\(1- x+x^{2}- x^{3}\\).</p><p>From \\(\\frac{1}{x + 2}\\) retain \\(\\frac{1}{2}- \\frac{x}{4}+\\frac{x^{2}}{8}- \\frac{x^{3}}{16}\\).</p><p>From \\(- \\frac{1}{2 x - 1}\\) retain \\(1+2 x+4 x^{2}+8 x^{3}\\).</p><p>Adding like powers through degree 3 gives \\(\\frac{5}{2}+\\frac{3 x}{4}+\\frac{41 x^{2}}{8}+\\frac{111 x^{3}}{16}\\).</p><p>The separate bounds are \\(\\lvert x\\rvert&lt;1\\), \\(\\lvert x\\rvert&lt;2\\), \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\). Their intersection gives \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x + 1} + \\frac{B}{x + 2} + \\frac{C}{2 x - 1}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=1, B=1, C=-1\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(- \\frac{1}{2 x - 1} + \\frac{1}{x + 2} + \\frac{1}{x + 1}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand the normalised factors and combine equal powers.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(\\frac{5}{2}+\\frac{3 x}{4}+\\frac{41 x^{2}}{8}+\\frac{111 x^{3}}{16}\\) through degree 3.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\) or an equivalent open interval.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-003. Source algebra and Arena checks."
+    },
+    {
+      "id": "P3-C07-EXAM-005",
+      "family_uid": "P3-C07-EXAM-005",
+      "lesson": "fractional_binomial",
+      "title": "Expand a decomposition with a repeated factor",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>(a) Express \\(\\frac{- 10 x^{2} - 21 x - 5}{\\left(x - 1\\right) \\left(2 x + 1\\right)^{2}}\\) in partial fractions. (b) Hence expand the original expression in ascending powers of \\(x\\) up to and including \\(x^2\\) and state the common interval given by the strict binomial conditions.</p>",
+      "answer_html": "<p>(a) \\(\\frac{3}{2 x + 1} - \\frac{2}{\\left(2 x + 1\\right)^{2}} - \\frac{4}{x - 1}\\). (b) \\(5+6 x- 8 x^{2}+\\cdots\\), \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "hint_html": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+      "solution_html": "<p>Write the proper fraction as \\(\\frac{A}{x - 1} + \\frac{B}{2 x + 1} + \\frac{C}{\\left(2 x + 1\\right)^{2}}\\).</p><p>Clear the denominator to obtain \\(- 10 x^{2} - 21 x - 5=A - B - C + x^{2} \\left(4 A + 2 B\\right) + x \\left(4 A - B + C\\right)\\).</p><p>Comparing coefficients gives \\(4 A + 2 B = -10\\), \\(4 A - B + C = -21\\), \\(A - B - C = -5\\).</p><p>In the cleared identity, substitute \\(x=1\\) to get \\(9 A = -36\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=-4\\), \\(B=3\\), \\(C=-2\\).</p><p>The decomposition is \\(\\frac{3}{2 x + 1} - \\frac{2}{\\left(2 x + 1\\right)^{2}} - \\frac{4}{x - 1}\\).</p><p>(b) In each denominator extract the constant first. For \\((1+u)^n\\) use \\(1+nu+n(n-1)u^2/2+n(n-1)(n-2)u^3/6+\\cdots\\) as far as needed.</p><p>From \\(- \\frac{4}{x - 1}\\) retain \\(4+4 x+4 x^{2}\\).</p><p>From \\(- \\frac{2}{\\left(2 x + 1\\right)^{2}}\\) retain \\(-2+8 x- 24 x^{2}\\).</p><p>From \\(\\frac{3}{2 x + 1}\\) retain \\(3- 6 x+12 x^{2}\\).</p><p>Adding like powers through degree 2 gives \\(5+6 x- 8 x^{2}\\).</p><p>The separate bounds are \\(\\lvert x\\rvert&lt;1\\), \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\). Their intersection gives \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>",
+      "marks": 7,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Use the full form \\(\\frac{A}{x - 1} + \\frac{B}{2 x + 1} + \\frac{C}{\\left(2 x + 1\\right)^{2}}\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clear denominators and use a valid substitution or coefficient comparison.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain at least one correct constant from \\(A=-4, B=3, C=-2\\).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain the complete decomposition \\(\\frac{3}{2 x + 1} - \\frac{2}{\\left(2 x + 1\\right)^{2}} - \\frac{4}{x - 1}\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Expand the normalised factors and combine equal powers.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtain \\(5+6 x- 8 x^{2}\\) through degree 2.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>State \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\) or an equivalent open interval.</p>"
+            }
+          ]
+        }
+      ],
+      "difficulty": 3,
+      "verification": "Owner Pure 3 chapters 6–11 archive item P3-C07-EXAM-005. Source algebra and Arena checks."
+    }
+  ]
+}

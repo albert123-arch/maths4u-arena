@@ -1,0 +1,494 @@
+{
+  "orig_9709_p3_alg_partial_fractions": {
+    "sections": [
+      {
+        "id": "p3-algebra-extensions-polynomial",
+        "title": "Deciding whether a constant is needed",
+        "label": "Deciding whether a constant is needed",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Recognise equal degrees, extract the constant part and preserve the domain of a rational function.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Start with the highest power of the numerator and denominator. A proper fraction has a smaller numerator degree. If the degrees match, dividing the leading terms gives a constant. Subtract its contribution over the original denominator and the remainder will have smaller degree. For the partial fractions in this course, the numerator degree does not exceed the denominator degree.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/lesson-7-1.svg",
+              "alt": "Adding the two columns gives the original numerator $2x^2+6x+1$. The remainder has lower degree.",
+              "caption": "<p>Adding the two columns gives the original numerator \\(2x^2+6x+1\\). The remainder has lower degree.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-polynomial",
+            "title": "Read the quotient from the leading terms",
+            "prompt": "<p>What constant must be included when splitting \\(\\frac{8x^2-3}{(2x+1)(x-4)}\\) into partial fractions?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "C",
+                "options": {
+                  "A": "8",
+                  "B": "2",
+                  "C": "4",
+                  "D": "0"
+                }
+              }
+            ],
+            "hint": "<p>Use the leading terms only.</p>",
+            "solution": "<p>The leading denominator term is \\(2x^2\\).</p><p>The quotient is \\(8/2=4\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The largest coefficient does not determine degree.</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-algebra-extensions-distinct",
+        "title": "Distinct linear factors",
+        "label": "Distinct linear factors",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Split a proper fraction over two or three distinct linear factors and verify the numerator identity.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Give each distinct linear factor its own constant numerator. Multiplying through by the complete denominator turns the equality into a polynomial identity. Now inputs that made the original fraction undefined become useful because they remove terms in the identity. Alternatively, compare coefficients of equal powers. Both approaches express the same requirement for all admissible inputs.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/lesson-7-2.svg",
+              "alt": "After clearing denominators the polynomial identity holds even at the two excluded inputs. Each isolates one coefficient.",
+              "caption": "<p>After clearing denominators the polynomial identity holds even at the two excluded inputs. Each isolates one coefficient.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-distinct",
+            "title": "Decompose two different linear factors",
+            "prompt": "<p>Express \\(\\frac{x + 13}{\\left(x + 4\\right) \\left(2 x - 1\\right)}\\) in partial fractions.</p>",
+            "fields": [
+              {
+                "key": "at1",
+                "label": "Coefficient of 1/(2x − 1)",
+                "expected": "3",
+                "type": "number"
+              },
+              {
+                "key": "atminus4",
+                "label": "Coefficient of 1/(x + 4)",
+                "expected": "-1",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+            "solution": "<p>Write the proper fraction as \\(\\frac{A}{x + 4} + \\frac{B}{2 x - 1}\\).</p><p>Clear the denominator to obtain \\(x + 13=- A + 4 B + x \\left(2 A + B\\right)\\).</p><p>Comparing coefficients gives \\(2 A + B = 1\\), \\(- A + 4 B = 13\\).</p><p>In the cleared identity, substitute \\(x=-4\\) to get \\(- 9 A = 9\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=-1\\), \\(B=3\\).</p><p>The decomposition is \\(\\frac{3}{2 x - 1} - \\frac{1}{x + 4}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>For \\(2x+1\\) the useful input is \\(-1/2\\).</p>"
+          }
+        ]
+      },
+      {
+        "id": "p3-algebra-extensions-repeated",
+        "title": "Repeated linear factors",
+        "label": "Repeated linear factors",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Build a complete decomposition for a repeated linear factor and solve for the remaining coefficient.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A repeated denominator needs a term for each power. Once the common denominator is cleared, the term over the square supplies a constant while the term over the first power supplies a multiple of the linear factor. Without both contributions there is no freedom to match a general linear remainder.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/7A.svg",
+              "alt": "The trial coefficients give constant term 2 instead of 3. Changing $B$ from 2 to 3 fixes that column without changing the other two.",
+              "caption": "<p>The trial coefficients give constant term 2 instead of 3. Changing \\(B\\) from 2 to 3 fixes that column without changing the other two.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-repeated",
+            "title": "Find the two coefficients for a repeated factor",
+            "prompt": "<p>Express \\(\\frac{x + 5}{\\left(x + 1\\right)^{2}}\\) in partial fractions.</p>",
+            "fields": [
+              {
+                "key": "linear",
+                "label": "Coefficient of 1/(x + 1)",
+                "expected": "1",
+                "type": "number"
+              },
+              {
+                "key": "squared",
+                "label": "Coefficient of 1/(x + 1)²",
+                "expected": "4",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+            "solution": "<p>Write the proper fraction as \\(\\frac{A}{x + 1} + \\frac{B}{\\left(x + 1\\right)^{2}}\\).</p><p>Clear the denominator to obtain \\(x + 5=A x + A + B\\).</p><p>Comparing coefficients gives \\(A = 1\\), \\(A + B = 5\\).</p><p>In the cleared identity, substitute \\(x=-1\\) to get \\(B = 4\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=1\\), \\(B=4\\).</p><p>The decomposition is \\(\\frac{1}{x + 1} + \\frac{4}{\\left(x + 1\\right)^{2}}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Repeating the same substitution gives the same equation.</p>"
+          },
+          {
+            "kind": "furtherAlgebraLab",
+            "id": "p3-algebra-extensions-lab-repeated",
+            "lab": "repeated"
+          }
+        ]
+      },
+      {
+        "id": "p3-algebra-extensions-quadratic",
+        "title": "An irreducible quadratic factor",
+        "label": "An irreducible quadratic factor",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose a numerator over a quadratic factor and recognise how it controls a later integral.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>When a quadratic such as \\(x^2+4\\) cannot be factorised into real linear factors, keep it together. Its numerator can have any degree below two. Allow both a linear and a constant term until the identity determines them. If the question later asks for an integral, the linear part matches a derivative and the constant part suggests inverse tangent. Check the scale by differentiating your proposed result.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/lesson-7-4.svg",
+              "alt": "A linear numerator over the quadratic allows all three coefficient equations to be matched.",
+              "caption": "<p>A linear numerator over the quadratic allows all three coefficient equations to be matched.</p>",
+              "width": 420,
+              "height": 197
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-quadratic",
+            "title": "Find the numerator over a quadratic factor",
+            "prompt": "<p>Express \\(\\frac{5 x^{2} - x + 3}{x \\left(x^{2} + 1\\right)}\\) in partial fractions.</p>",
+            "fields": [
+              {
+                "key": "linear",
+                "label": "Coefficient of 1/x",
+                "expected": "3",
+                "type": "number"
+              },
+              {
+                "key": "slope",
+                "label": "Coefficient of x in the quadratic-factor numerator",
+                "expected": "2",
+                "type": "number"
+              },
+              {
+                "key": "intercept",
+                "label": "Constant in the quadratic-factor numerator",
+                "expected": "-1",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Check the degrees first. Include every required power of a repeated factor and use a linear numerator over an irreducible quadratic.</p>",
+            "solution": "<p>Write the proper fraction as \\(\\frac{A}{x} + \\frac{B x + C}{x^{2} + 1}\\).</p><p>Clear the denominator to obtain \\(5 x^{2} - x + 3=A + C x + x^{2} \\left(A + B\\right)\\).</p><p>Comparing coefficients gives \\(A + B = 5\\), \\(C = -1\\), \\(A = 3\\).</p><p>In the cleared identity, substitute \\(x=0\\) to get \\(A = 3\\). Use this with the coefficient equations.</p><p>Solving gives \\(A=3\\), \\(B=2\\), \\(C=-1\\).</p><p>The decomposition is \\(\\frac{2 x - 1}{x^{2} + 1} + \\frac{3}{x}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Check first whether the quadratic factors over the reals.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Deciding whether a constant is needed",
+        "question": "<p>Separate the constant part of \\((2x^2+6x+1)/(x^2+x-2)\\).</p>",
+        "solution": [
+          "<p>The leading terms give \\(K=2x^2/x^2=2\\).</p>",
+          "<p>Subtract the complete product \\(2(x^2+x-2)\\) from the numerator. This leaves \\(4x+5\\).</p>",
+          "<p>The result is \\(2+(4x+5)/[(x+2)(x-1)]\\), with \\(x\\ne-2,1\\).</p>"
+        ]
+      },
+      {
+        "title": "Distinct linear factors",
+        "question": "<p>Resolve \\((4-2x)/[x(x+4)]\\) in two ways.</p>",
+        "solution": [
+          "<p>Clearing the denominator gives \\(4-2x=A(x+4)+Bx\\). At zero, \\(4=4A\\). At \\(-4\\), \\(12=-4B\\).</p>",
+          "<p>Hence \\(A=1\\) and \\(B=-3\\), so the result is \\(1/x-3/(x+4)\\).</p>",
+          "<p>Alternatively, compare constants and linear terms. \\(4A=4\\) and \\(A+B=-2\\) give the same pair.</p>"
+        ]
+      },
+      {
+        "title": "Repeated linear factors",
+        "question": "<p>Resolve \\((3-x+x^2)/(1-x)^2\\) as in the figure.</p>",
+        "solution": [
+          "<p>Equal degrees give \\(K=1\\). Clearing denominators gives \\(3-x+x^2=(1-x)^2+A(1-x)+B\\).</p>",
+          "<p>Comparing linear coefficients gives \\(-1=-2-A\\), so \\(A=-1\\). At \\(x=1\\), the identity gives \\(B=3\\).</p>",
+          "<p>The result is \\(1-1/(1-x)+3/(1-x)^2\\), for \\(x\\ne1\\).</p>"
+        ]
+      },
+      {
+        "title": "An irreducible quadratic factor",
+        "question": "<p>Resolve \\((5x^2-x+9)/[(x+1)(x^2+4)]\\).</p>",
+        "solution": [
+          "<p>Equate the numerator to \\(A(x^2+4)+(Bx+C)(x+1)\\).</p>",
+          "<p>At \\(-1\\) we obtain \\(15=5A\\). The quadratic terms give \\(5=A+B\\) and constants give \\(9=4A+C\\).</p>",
+          "<p>Thus \\(A=3,B=2,C=-3\\). The decomposition is \\(3/(x+1)+(2x-3)/(x^2+4)\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Choose the denominator shape</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Denominator shape</th><th scope=\"col\">Required fractions</th></tr></thead><tbody><tr><th scope=\"row\">\\(L_1L_2L_3\\), distinct linear</th><td>\\(\\frac A{L_1}+\\frac B{L_2}+\\frac C{L_3}\\)</td></tr><tr><th scope=\"row\">\\(LR^2\\), distinct linear \\(L,R\\)</th><td>\\(\\frac AL+\\frac BR+\\frac C{R^2}\\)</td></tr><tr><th scope=\"row\">\\(LQ\\), irreducible quadratic \\(Q\\)</th><td>\\(\\frac AL+\\frac{Bx+C}{Q}\\)</td></tr></tbody></table></div><h2>When the degrees are equal</h2><p>Divide to obtain a constant plus a proper fraction. Decompose only the latter.</p><h2>Solve the identity</h2><p>Clear the whole denominator, then use the roots of linear factors and compare remaining coefficients.</p>",
+      "checks": "<ul><li>Keep every original excluded input.</li><li>Use linear numerators over irreducible quadratics.</li><li>Recombine the coefficients to check the split.</li></ul>",
+      "examTip": "<p>After clearing denominators, write an identity. Root substitutions belong there, even where the original expression is undefined.</p><p>When a later integral is requested, preserve both numerator contributions.</p>"
+    }
+  },
+  "orig_9709_p3_alg_fractional_binomial": {
+    "sections": [
+      {
+        "id": "p3-algebra-extensions-normalise",
+        "title": "Normalising a binomial series",
+        "label": "Normalising a binomial series",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Expand rational powers, state the strict binomial condition and distinguish an approximation from an exact result.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>MF19 gives the series for a bracket beginning with 1. First extract any constant, raising it to the same power as the bracket. Then replace the series variable by the entire remaining term, including its sign. Negative and non-integral powers generally give infinitely many terms. Stopping after a few terms gives a polynomial approximation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/7D.svg",
+              "alt": "At $x=-0.65$ the first four partial sums alternate around the exact value of $1/(1-x)$. The fourth sum lies below it.",
+              "caption": "<p>At \\(x=-0.65\\) the first four partial sums alternate around the exact value of \\(1/(1-x)\\). The fourth sum lies below it.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-normalise",
+            "title": "Expand a negative power and give its interval",
+            "prompt": "<p>Expand \\(\\left(2 x + 1\\right)^{-3}\\) in ascending powers of \\(x\\) through degree 3. Give the interval obtained from the strict binomial condition.</p>",
+            "fields": [
+              {
+                "key": "series",
+                "label": "Expansion through the requested power",
+                "type": "polynomial",
+                "variables": [
+                  "x"
+                ],
+                "expected": "1-6*x+24*x^2-80*x^3",
+                "form": "expanded"
+              },
+              {
+                "key": "interval",
+                "label": "Interval of validity",
+                "type": "set",
+                "variables": [
+                  "x"
+                ],
+                "expected": "(-1/2,1/2)"
+              }
+            ],
+            "hint": "<p>Extract the constant before applying the exponent. Check the condition on the complete inner expression.</p>",
+            "solution": "<p>Use \\(n=-3\\) and \\(u=2 x\\). The outside factor from the power is \\(1\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 3, \\(\\left(2 x + 1\\right)^{-3}\\) contributes \\(1- 6 x+24 x^{2}- 80 x^{3}\\).</p><p>The condition \\(\\lvert 2 x\\rvert&lt;1\\) gives \\(\\lvert x\\rvert&lt;\\frac{1}{2}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Squaring \\(-x/2\\) gives \\(x^2/4\\).</p>"
+          },
+          {
+            "kind": "furtherAlgebraLab",
+            "id": "p3-algebra-extensions-lab-normalise",
+            "lab": "normalise"
+          }
+        ]
+      },
+      {
+        "id": "p3-algebra-extensions-coefficients",
+        "title": "Collecting a coefficient and working backwards",
+        "label": "Collecting a coefficient and working backwards",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find a specified coefficient in a product and recover a parameter from a missing or prescribed term.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>When the first factor is quadratic, a term of degree three may come from degrees zero and three, one and two, or two and one. Plan the matching pairs before expanding. If one factor begins with \\(x\\), the other need only reach degree two for a cubic target. A missing term tells you that its contributions sum to zero.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/7B.svg",
+              "alt": "The highlighted products for degree 3 contribute 8, $-10$ and 2. Their sum vanishes when $a=-2.5$.",
+              "caption": "<p>The highlighted products for degree 3 contribute 8, \\(-10\\) and 2. Their sum vanishes when \\(a=-2.5\\).</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-coefficients",
+            "title": "Collect the quadratic coefficient of a product",
+            "prompt": "<p>Find the coefficient of \\(x^2\\) in the expansion of \\(\\left(- 2 x + 3\\right)\\left(x + 9\\right)^{- \\frac{1}{2}}\\) in ascending powers of \\(x\\).</p>",
+            "fields": [
+              {
+                "key": "coefficient",
+                "label": "Coefficient of x²",
+                "expected": "1/24",
+                "type": "number"
+              }
+            ],
+            "hint": "<p>Identify which powers in the two factors can combine to produce the requested power.</p>",
+            "solution": "<p>Use \\(n=- \\frac{1}{2}\\) and \\(u=\\frac{x}{9}\\). The outside factor from the power is \\(\\frac{1}{3}\\).</p><p>The series starts \\(1+nu+\\frac{n(n-1)}{2}u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\).</p><p>Through degree 2, \\(\\left(x + 9\\right)^{- \\frac{1}{2}}\\) contributes \\(\\frac{1}{3}- \\frac{x}{54}+\\frac{x^{2}}{648}\\).</p><p>Pair degrees adding to 2. The required coefficient is \\(\\left(3\\right)\\left(\\frac{1}{648}\\right)+\\left(-2\\right)\\left(- \\frac{1}{54}\\right)=\\frac{1}{24}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A coefficient is a number or parameter expression. A term includes its power of \\(x\\).</p>"
+          },
+          {
+            "kind": "furtherAlgebraLab",
+            "id": "p3-algebra-extensions-lab-coefficients",
+            "lab": "coefficients"
+          }
+        ]
+      },
+      {
+        "id": "p3-algebra-extensions-common_interval",
+        "title": "From partial fractions to a common interval",
+        "label": "From partial fractions to a common interval",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Select a way to expand a rational expression and decide where all component series may be used together.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A product of denominators can lead to lengthy multiplication. Partial fractions replace it by a sum whose powers can be collected directly. Each resulting series carries its own restriction. Retain only values of the input satisfying every condition. Test the proposed numerical input before trusting a truncated expansion.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/algebra-extensions/7C.svg",
+              "alt": "At $x=0.4$ the condition $\\lvert2x\\rvert<1$ holds but $\\lvert9x^2\\rvert<1$ fails. The common interval is narrower than either function's real domain near zero.",
+              "caption": "<p>At \\(x=0.4\\) the condition \\(\\lvert2x\\rvert&lt;1\\) holds but \\(\\lvert9x^2\\rvert&lt;1\\) fails. The common interval is narrower than either function&#x27;s real domain near zero.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-algebra-extensions-check-common_interval",
+            "title": "Intersect two validity intervals",
+            "prompt": "<p>For simultaneous expansions in \\(2x\\) and \\(-5x\\), which is the full common interval given by the two strict binomial conditions?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "C",
+                "options": {
+                  "A": "\\(\\lvert x\\rvert&lt;1/2\\)",
+                  "B": "\\(\\lvert x\\rvert&lt;5\\)",
+                  "C": "\\(\\lvert x\\rvert&lt;1/5\\)",
+                  "D": "\\(\\lvert x\\rvert&lt;1/7\\)"
+                }
+              }
+            ],
+            "hint": "<p>Intersect both intervals.</p>",
+            "solution": "<p>The bounds are \\(1/2\\) and \\(1/5\\) on the magnitude of \\(x\\).</p><p>The smaller bound ensures both conditions.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Taking the union may admit invalid inputs.</p>"
+          },
+          {
+            "kind": "furtherAlgebraLab",
+            "id": "p3-algebra-extensions-lab-common_interval",
+            "lab": "common_interval"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Normalising a binomial series",
+        "question": "<p>Expand \\(\\sqrt{16-8x}\\) through degree 2 and state the interval from the binomial condition.</p>",
+        "solution": [
+          "<p>Write \\(4(1-x/2)^{1/2}\\). Here \\(u=-x/2\\) and \\(n=1/2\\).</p>",
+          "<p>Inside the bracket the first terms are \\(1+u/2-u^2/8\\). Substitution gives \\(1-x/4-x^2/32\\).</p>",
+          "<p>Multiply by 4 to obtain \\(4-x-x^2/8+\\cdots\\). The condition \\(\\lvert x/2\\rvert&lt;1\\) gives \\(-2&lt;x&lt;2\\).</p>"
+        ]
+      },
+      {
+        "title": "Collecting a coefficient and working backwards",
+        "question": "<p>Find \\(a\\) so that \\((1+ax+x^2)/(1-2x)\\) has no cubic term.</p>",
+        "solution": [
+          "<p>The reciprocal starts \\(1+2x+4x^2+8x^3\\).</p>",
+          "<p>The contributions to the cubic coefficient are \\(8\\), \\(4a\\) and \\(2\\). Their sum gives \\(10+4a=0\\).</p>",
+          "<p>Hence \\(a=-5/2\\). This cancellation is visible along the highlighted diagonal.</p>"
+        ]
+      },
+      {
+        "title": "From partial fractions to a common interval",
+        "question": "<p>Expand \\((3+5x)/[(1-x)(1+3x)]\\) through degree 2 and give the common interval.</p>",
+        "solution": [
+          "<p>Write \\(3+5x=A(1+3x)+B(1-x)\\). At \\(x=1\\) obtain \\(A=2\\), then \\(A+B=3\\) gives \\(B=1\\).</p>",
+          "<p>Use \\(2(1+x+x^2)\\) and \\(1-3x+9x^2\\). Adding gives \\(3-x+11x^2+\\cdots\\).</p>",
+          "<p>The two bounds are \\(\\lvert x\\rvert&lt;1\\) and \\(\\lvert x\\rvert&lt;1/3\\). Their intersection is \\(-1/3&lt;x&lt;1/3\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Normalise, expand and check</h2><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Step</th><th scope=\"col\">What to keep track of</th></tr></thead><tbody><tr><th scope=\"row\">Normalise</th><td>\\((a+bx)^n=a^n\\left(1+\\frac ba x\\right)^n\\), for \\(a>0\\).</td></tr><tr><th scope=\"row\">Expand</th><td>\\(1+nu+\\frac{n(n-1)}2u^2+\\frac{n(n-1)(n-2)}6u^3+\\cdots\\)</td></tr><tr><th scope=\"row\">Scale</th><td>Apply the replacement \\(u=\\frac ba x\\) to every power and multiply each term by \\(a^n\\).</td></tr><tr><th scope=\"row\">Check validity</th><td>\\(\\left|\\frac ba x\\right|<1\\); intersect the valid intervals when combining expansions.</td></tr></tbody></table></div><h2>Example</h2><p>\\((9+18x)^{-\\frac{1}{2}}\\) has terms \\(\\frac13-\\frac13x+\\frac12x^2\\) through the quadratic, valid for \\(|x|<\\frac12\\).</p>",
+      "checks": "<ul><li>Apply the outside scale to every term.</li><li>Track the sign of the inside term in each power.</li><li>Keep both endpoints strict; combine the conditions for every factor.</li></ul>",
+      "examTip": "<p>Use exact coefficients in your working. Round a final numerical estimate only if the question asks for it.</p><p>If the question says “hence”, make the link to the earlier decomposition explicit.</p>"
+    }
+  }
+}

@@ -80,7 +80,7 @@ def build_study(archive, prefix, chapter, lesson, baseline, check, lab_kind, mod
                            dict(kind='check', id=ident + '-check-' + mode, title=check['title'], prompt=check['prompt_html'],
                                 fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']),
                            dict(kind='mistake', html=render(lesson['mistake'])),
-                           dict(kind=lab_kind, id=ident + '-lab-' + mode, lab=mode)])],
+                           *([dict(kind=lab_kind, id=ident + '-lab-' + mode, lab=mode)] if lab_kind else [])])],
         examples=[dict(title=lesson['title'], question=render(example['prompt']), solution=[render(step) for step in example['steps']])],
         extraPractice=[], revision={**baseline, 'examTip': baseline['examTip'] + render(lesson['exam_tip'])},
     )

@@ -46,6 +46,7 @@ const pure3Editions = {
   differentiation: { baseline: "1.0.0", keep: 55, add: 35 },
   integration: { baseline: "1.0.0", keep: 55, add: 35 },
   "numerical-methods": { baseline: "1.0.2", keep: 55, add: 35 },
+  "algebra-extensions": { baseline: "1.0.0", keep: 22, add: 35 },
 };
 const pure3Flags = Object.entries(pure3Editions).filter(([flag]) => process.argv.includes("--p3-" + flag));
 const pure3Edition = pure3Flags[0];

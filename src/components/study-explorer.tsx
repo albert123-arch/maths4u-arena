@@ -35,9 +35,12 @@ const TrigonometryExplorer = dynamic(() => import("./p3-trigonometry-explorer"))
 const DifferentiationExplorer = dynamic(() => import("./p3-differentiation-explorer"));
 const IntegrationExplorer = dynamic(() => import("./p3-integration-explorer"));
 const NumericalMethodsExplorer = dynamic(() => import("./p3-numerical-methods-explorer"));
+const FurtherAlgebraExplorer = dynamic(() => import("./p3-further-algebra-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "furtherAlgebraLab":
+      return <FurtherAlgebraExplorer key={block.id} lab={block.lab} />;
     case "numericalMethodsLab":
       return <NumericalMethodsExplorer key={block.id} lab={block.lab} />;
     case "integrationLab":
