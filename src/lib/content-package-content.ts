@@ -125,6 +125,7 @@ import s1Normal from "../../content/original/9709-s1/normal-v1.json";
 import s1NormalStage12C from "../../content/original/9709-s1/normal-stage12c.json";
 import { contentPackageSchema, type ContentPackage } from "./content-package-schema";
 import igcseNumberTypes from "../../content/original/0580/number-types-v1.json";
+import igcseNumberTypesStage12G from "../../content/original/0580/number-types-stage12g-bank.json";
 import igcsePowersRoots from "../../content/original/0580/powers-roots-v1.json";
 import igcseNumberSets from "../../content/original/0580/number-sets-v1.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-v1.json";
@@ -358,6 +359,10 @@ bankRevisions.set(p3Integration.key, reviseLearningChapter(p3IntegrationRevision
 }));
 bankRevisions.set(p3DifferentialEquations.key, reviseLearningChapter(p3DifferentialEquationsRevision.current, {
   ...p3DifferentialEquationsStage12D, lessons: p3DifferentialEquationsRevision.current.lessons,
+}));
+bankRevisions.set(igcseNumberTypes.key, reviseLearningChapter(igcseNumberTypes, {
+  ...igcseNumberTypesStage12G, lessons: igcseNumberTypes.lessons,
+  practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
 }));
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,

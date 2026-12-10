@@ -6,6 +6,7 @@ import { sameRationalFunction } from "./rational-function-answer";
 import { samePgfExpression } from "./pgf-expression-answer";
 import {checkMechanicsAnswer} from "./mechanics-answer";
 import type {MechanicsAnswer} from "./mechanics-answer-spec";
+import {checkIgcseFormat, type IgcseAnswerFormat} from "./igcse-answer-format";
 
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
@@ -391,7 +392,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { mechanics?:MechanicsAnswer; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -690,6 +691,10 @@ function sameExactConstant(actual:string,expected:string,descriptor:ExactConstan
 export function checkExact(field: ExactField, input: string, prompt?: string): boolean {
   if (typeof input !== "string" || !input.trim() || input.length > 400) fail();
   if(field.mechanics)return checkMechanicsAnswer(field.mechanics,input);
+  if(field.igcse_format){
+    if(field.type!=="number"||typeof field.expected!=="string")return fail();
+    return checkIgcseFormat(field.igcse_format,input,field.expected,(a,b)=>same(poly(a),poly(b)));
+  }
   input = scalarAnswerValue(field, input);
   if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();
   if(field.pgf&&(field.type!=="expression"||field.variables?.length!==1||field.constant||field.form))return fail();

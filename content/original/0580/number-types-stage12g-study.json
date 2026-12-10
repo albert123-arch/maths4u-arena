@@ -1,0 +1,1381 @@
+{
+  "igcse-0580-number-classify": {
+    "sections": [
+      {
+        "id": "igcse-0580-number-classify-owner",
+        "title": "Develop the method",
+        "label": "Develop the method",
+        "intro": "<p>Sort numbers and convert between the figures and words for large whole numbers.</p>",
+        "minutes": 12,
+        "level": "core",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Read units, tens and hundreds; recognise fractions and decimals; locate zero and negative numbers on a number line. Start with diagnostic questions 001–002. If the place value or fraction question is incorrect, revise those prerequisite skills before continuing.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Number families",
+            "html": "<p>A <strong>natural number</strong> is a counting number. In these notes we use the convention \\(1,2,3,\\ldots\\). Some definitions include zero; follow the convention in a question. An <strong>integer</strong> is a whole number, including negative values and zero. An <strong>even integer</strong> can be written as \\(2k\\), and an <strong>odd integer</strong> as \\(2k+1\\), where \\(k\\) is an integer. Zero is even.</p><p>A <strong>rational number</strong> can be expressed as \\(\\frac pq\\), where \\(p\\) and \\(q\\) are integers and \\(q\\ne0\\). Every integer is rational, because \\(n=\\frac n1\\). A terminating decimal is rational, and so is a recurring decimal. A rational number does not have to be positive.</p><p>An <strong>irrational number</strong> cannot be expressed as a ratio of integers. Its decimal expansion neither terminates nor repeats. Examples include \\(\\pi\\) and \\(\\sqrt{10}\\). For a positive integer \\(m\\), \\(\\sqrt m\\) is rational exactly when \\(m\\) is a perfect square. The symbol used to write a number does not determine its type: evaluate it first.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/number-families.svg",
+              "caption": "<p>Number families</p>",
+              "alt": "Number families",
+              "width": 620,
+              "height": 210
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is \\(\\sqrt{121}\\) irrational because a radical symbol appears? Predict first. <strong>Feedback:</strong> No. \\(\\sqrt{121}=11\\), an integer, natural number and rational number.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 2 — Place value and number names",
+            "html": "<p>Group digits into sets of three from the right. A zero group is a placeholder; do not omit its positions in a numeral. For example, the groups millions, thousands and units in \\(25\\,006\\,104\\) are 25, 006 and 104. A <strong>billion</strong> is \\(10^9\\) in this course.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/place-value.svg",
+              "caption": "<p>Place value</p>",
+              "alt": "Place value",
+              "width": 620,
+              "height": 115
+            }
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Common mistakes and exam tips",
+            "html": "<p>- Do not call every number written with a square-root sign irrational. Evaluate exact roots before classification.</p><p>- A finite calculator display is an approximation, not a proof that an irrational number is rational.</p><p>- Distinguish a digit (such as 4) from its value in a number (such as 400 000).</p><p>- For a counterexample, show that the example meets all the assumptions but fails the conclusion.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary / mastery check",
+            "html": "<p>I can distinguish integers, rational non-integers and irrational numbers; recognise parity including zero; construct examples within restrictions; and convert large numbers between digits and words. Move on after you can justify classifications without relying on a calculator.</p>"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-classifier",
+            "lab": "classifier"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-place",
+            "lab": "place"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-number-classify-check",
+            "title": "Your turn",
+            "prompt": "<p>Which number is irrational?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "C",
+                "options": {
+                  "A": "<p>−12</p>",
+                  "B": "<p>0.125</p>",
+                  "C": "<p>\\(\\sqrt{29}\\)</p>",
+                  "D": "<p>\\(\\frac{22}{7}\\)</p>"
+                }
+              }
+            ],
+            "hint": "<p>A rational number can be expressed as p/q.</p>",
+            "solution": "<p>29 is not a perfect square, so \\(\\sqrt{29}\\) is irrational. The other three are ratios of integers.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-types-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "intro": "<p>Complete these ten short questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-types-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-types-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>What is the value of the digit 7 in 507 284?</p>",
+                "hint": "<p>Count place-value columns from the right.</p>",
+                "solution": "<p>7000</p><p>The 7 is in the thousands column, so its value is 7 × 1000.</p>",
+                "marking": "<ul><li>B1 <p>7000</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Write 0.6 as a fraction in its simplest form.</p>",
+                "hint": "<p>Six tenths; divide by a common factor.</p>",
+                "solution": "<p>\\(\\frac{3}{5}\\)</p><p>0.6 = \\(\\frac{6}{10}\\) = \\(\\frac{3}{5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Work out 13 × 6.</p>",
+                "hint": "<p>Split 13 into 10 + 3.</p>",
+                "solution": "<p>78</p><p>10 × 6 + 3 × 6 = 60 + 18 = 78.</p>",
+                "marking": "<ul><li>B1 <p>78</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Work out 96 ÷ 8.</p>",
+                "hint": "<p>Use the inverse operation.</p>",
+                "solution": "<p>12</p><p>8 × 12 = 96.</p>",
+                "marking": "<ul><li>B1 <p>12</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Complete: 4 × □ × 3 = 84.</p>",
+                "hint": "<p>Combine the known factors.</p>",
+                "solution": "<p>7</p><p>4 × 3 = 12; 84 ÷ 12 = 7.</p>",
+                "marking": "<ul><li>B1 <p>7</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Is 57 divisible by 3? Give a reason.</p>",
+                "hint": "<p>Use the digit sum.</p>",
+                "solution": "<p>Yes; 5 + 7 = 12.</p><p>The digit sum is 12, a multiple of 3; 57 = 3 × 19.</p>",
+                "marking": "<ul><li>B1 <p>Yes; 5 + 7 = 12.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>There are 45 stickers. How many groups of 5 can be made?</p>",
+                "hint": "<p>Divide the total by the group size.</p>",
+                "solution": "<p>9</p><p>45 ÷ 5 = 9 groups.</p>",
+                "marking": "<ul><li>B1 <p>9</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Write the next two terms of 11, 22, 33, ... .</p>",
+                "hint": "<p>Find the step between terms.</p>",
+                "solution": "<p>44, 55</p><p>The common difference is 11. Add it twice.</p>",
+                "marking": "<ul><li>B1 <p>44, 55</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Work out 7 × 7.</p>",
+                "hint": "<p>Use a square array.</p>",
+                "solution": "<p>49</p><p>Seven groups of seven give 49.</p>",
+                "marking": "<ul><li>B1 <p>49</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Write the number that makes 5 × □ = 1.</p>",
+                "hint": "<p>Undo multiplication by 5.</p>",
+                "solution": "<p>\\(\\frac{1}{5}\\)</p><p>Divide 1 by 5.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{1}{5}\\)</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Classify exact values",
+        "question": "<p>From \\(-\\sqrt{64},\\;0,\\;\\frac{11}{4},\\;\\sqrt{12},\\;2^3\\), identify the integers and the irrational numbers.</p>",
+        "solution": [
+          "<p><strong>Step 1.</strong> Evaluate exact integer expressions: \\(-\\sqrt{64}=-8\\) and \\(2^3=8\\).</p>",
+          "<p><strong>Step 2.</strong> \\(\\frac{11}{4}=2.75\\) is rational but not an integer. The integers are \\(-8,0,8\\).</p>",
+          "<p><strong>Step 3.</strong> \\(12\\) is not a perfect square, so \\(\\sqrt{12}\\) is irrational. No other value in this list is irrational.</p>"
+        ]
+      },
+      {
+        "title": "Construct a number",
+        "question": "<p>Give a rational number between \\(0.3\\) and \\(0.4\\), and an irrational number between \\(6\\) and \\(7\\). Explain each choice.</p>",
+        "solution": [
+          "<p><strong>Solution.</strong> \\(\\frac{7}{20}=0.35\\) is rational and lies between the endpoints. Since \\(36&lt;38&lt;49\\), \\(6&lt;\\sqrt{38}&lt;7\\). The radicand is not a square, so the second number is irrational. Many answers are possible; test every stated condition.</p>"
+        ]
+      },
+      {
+        "title": "Words to digits",
+        "question": "<p>Write seven million, twelve thousand and four hundred and two in figures.</p>",
+        "solution": [
+          "<p><strong>Step 1.</strong> Write the contributions: \\(7\\,000\\,000+12\\,000+402\\).</p>",
+          "<p><strong>Step 2.</strong> Combine them, preserving each three-digit group: \\(\\boxed{7\\,012\\,402}\\).</p>"
+        ]
+      },
+      {
+        "title": "Reverse place value",
+        "question": "<p>In \\(36\\,407\\,295\\), the digit in the hundred-thousands place is replaced by 8. How much does the number increase?</p>",
+        "solution": [
+          "<p><strong>Solution.</strong> The original digit is 4. Its place has value \\(100\\,000\\). The increase is \\((8-4)\\times100\\,000=400\\,000\\). The question asks for the increase, not the new number.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Which numbers are integers?</h2><p>Start counting natural numbers at 1. Integers include zero and the negative whole numbers.</p><p>Check: A number can have more than one label. For example, 5 is both natural and an integer.</p><h2>Can I write the number as a fraction?</h2><p>Calculate a square root when you can. The root of a perfect square is rational.</p><p>Check: An irrational number can have a rounded calculator display. The rounded decimal is a different number.</p><h2>What does each group of digits count?</h2><p>One million contains 1000 whole thousands. Include those when finding the total number of thousands.</p><p>Check: The middle group on its own does not give the total number of whole thousands.</p><h2>How do I write a large number in words?</h2><p>Read each non-zero group and add its place name. In words, skip a zero group. In figures, keep all three digits for every group after the first.</p><p>Check: A group of three zeros still holds a place. Without it, a billion can become a million.</p><p><img width=\"290\" src=\"/assets/study/0580/number-types/number-line.svg\" alt=\"Number line from negative three to positive three\"></p>",
+      "checks": "<ul><li>Which numbers are integers?</li><li>Can I write the number as a fraction?</li><li>What does each group of digits count?</li><li>Write \\(7\\,006\\,000\\,012\\) in words. Answer: seven billion, six million and twelve.</li></ul>",
+      "examTip": "<p>A group of three zeros still holds a place. Without it, a billion can become a million.</p>"
+    }
+  },
+  "igcse-0580-number-factors": {
+    "sections": [
+      {
+        "id": "igcse-0580-number-factors-owner",
+        "title": "Develop the method",
+        "label": "Develop the method",
+        "intro": "<p>Use factor pairs and multiplication lists to decide what kind of whole number you have.</p>",
+        "minutes": 12,
+        "level": "core",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Recall multiplication and exact division. Complete diagnostic questions 003–004; multiplication and division are inverse operations.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Divisibility and factor pairs",
+            "html": "<p>For positive integers, \\(d\\) is a factor of \\(n\\) when \\(n=d\\times k\\) for an integer \\(k\\). Then \\(n\\) is a multiple of \\(d\\). Here we list positive factors and positive multiples unless the question says otherwise. Every positive integer has factors 1 and itself (these coincide for 1). A proper positive factor is a positive factor smaller than the number itself. A positive multiple list continues indefinitely.</p><p>To list every factor, test possible smaller members of pairs from 1 to \\(\\sqrt n\\). If \\(d\\) divides \\(n\\) exactly, include \\(d\\) and \\(n/d\\). A square has one pair whose two members coincide; list that member once.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/factor-pairs.svg",
+              "caption": "<p>Factor pairs as arrays</p>",
+              "alt": "Factor pairs as arrays",
+              "width": 620,
+              "height": 265
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 2 — Primes and composites",
+            "html": "<p>A <strong>prime number</strong> is a positive integer greater than 1 with exactly two distinct positive factors. A <strong>composite number</strong> is a positive integer greater than 1 with more than two positive factors. The number 1 is neither prime nor composite. The only even prime is 2.</p><p>To decide whether a positive integer is prime, it is enough to test prime divisors up to its square root. If a number is composite, at least one member of a factor pair is at most its square root and has a prime divisor no larger than itself.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 3 — Efficient divisibility tests",
+            "html": "<table><thead><tr><th>Divisor</th><th>Quick test</th></tr></thead><tbody><tr><td>2</td><td>Last digit is even.</td></tr><tr><td>3</td><td>Digit sum is a multiple of 3.</td></tr><tr><td>4</td><td>Last two digits form a multiple of 4.</td></tr><tr><td>5</td><td>Last digit is 0 or 5.</td></tr><tr><td>6</td><td>Divisible by both 2 and 3.</td></tr><tr><td>8</td><td>Last three digits form a multiple of 8.</td></tr><tr><td>9</td><td>Digit sum is a multiple of 9.</td></tr><tr><td>10</td><td>Last digit is 0.</td></tr></tbody></table><p>A divisibility test is a method of checking a number, not an extra assumption about it. For other divisors, exact division or a factorisation is suitable.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Common mistakes and exam tips",
+            "html": "<p>- When asked for all factors, do not give only prime factors. Include 1 and the number itself, with no duplicates.</p><p>- When asked for a multiple, do not divide the given number to obtain a factor.</p><p>- A number can satisfy more than one divisibility test. Check every restriction.</p><p>- Use a systematic list to show completeness; stopping at the first possible answer is not enough.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary / mastery check",
+            "html": "<p>I can list complete factor and multiple sets, identify primes, explain why a number is composite, and solve missing-digit tasks using simultaneous divisibility conditions.</p>"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-pairs",
+            "lab": "pairs"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-sieve",
+            "lab": "sieve"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-number-factors-check",
+            "title": "Your turn",
+            "prompt": "<p>Which of these is prime?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "C",
+                "options": {
+                  "A": "<p>39</p>",
+                  "B": "<p>51</p>",
+                  "C": "<p>67</p>",
+                  "D": "<p>77</p>"
+                }
+              }
+            ],
+            "hint": "<p>Test divisibility by small primes.</p>",
+            "solution": "<p>39=3×13, 51=3×17, 77=7×11. 67 has no prime divisor up to \\(\\sqrt{67}\\).</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a factor list",
+        "question": "<p>List all positive factors of 45.</p>",
+        "solution": [
+          "<p><strong>Solution.</strong> Test \\(1,2,3,4,5,6\\) because \\(6^2&lt;45&lt;7^2\\). The pairs are \\(1\\times45\\), \\(3\\times15\\) and \\(5\\times9\\). Read the small members upwards and large members downwards: \\(1,3,5,9,15,45\\).</p>"
+        ]
+      },
+      {
+        "title": "Multiples with a restriction",
+        "question": "<p>List the positive multiples of 13 greater than 40 but no greater than 100.</p>",
+        "solution": [
+          "<p><strong>Solution.</strong> \\(13\\times3=39\\) is too small. The valid multiples are \\(52,65,78,91\\). The next is \\(104\\), too large. Notice the different endpoint words: greater than excludes 40; no greater than includes 100 if it occurs.</p>"
+        ]
+      },
+      {
+        "title": "Is 113 prime?",
+        "question": "<p>\\(10^2&lt;113&lt;11^2\\). Test 2, 3, 5 and 7. It is odd; its digit sum is 5; its last digit is not 0 or 5; and \\(7\\times16=112\\). None divides 113, so 113 is prime.</p>",
+        "solution": [
+          "<p><strong>Stop &amp; Think.</strong> A student says all odd numbers greater than 1 are prime. Give a counterexample. <strong>Feedback:</strong> \\(35=5\\times7\\) is odd and composite.</p>"
+        ]
+      },
+      {
+        "title": "Missing digit",
+        "question": "<p>The three-digit number \\(4d8\\) is divisible by 4 and 3. Find every possible digit \\(d\\).</p>",
+        "solution": [
+          "<p><strong>Step 1.</strong> Its last two digits are \\(10d+8\\), divisible by 4 exactly when \\(d\\) is even. The choices are \\(0,2,4,6,8\\).</p>",
+          "<p><strong>Step 2.</strong> The digit sum is \\(12+d\\). Divisibility by 3 requires \\(d=0,3,6,9\\).</p>",
+          "<p><strong>Step 3.</strong> The intersection is \\(\\boxed{0,6}\\). Check \\(408\\) and \\(468\\) are both divisible by 12.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How do I find every factor?</h2><p>Start at 1 and work upwards. Stop just before your next pair would reverse an earlier pair.</p><p>Check: If both members of a pair are equal, list that factor once.</p><h2>How can I find a multiple inside a range?</h2><p>Look at the neighbouring multiples to show which one falls in the interval.</p><p>Check: Greater than and less than both exclude equality. Check the endpoints.</p><h2>How can I tell whether a number is prime?</h2><p>The number 2 is the only even prime. Odd numbers can be composite.</p><p>Check: The number 1 has one positive factor. It is neither prime nor composite.</p><p><img width=\"290\" src=\"/assets/study/0580/number-types/factor-arrays.svg\" alt=\"Two arrays of twelve objects. One has two rows of six and the other has three rows of four.\"></p>",
+      "checks": "<ul><li>How do I find every factor?</li><li>How can I find a multiple inside a range?</li><li>How can I tell whether a number is prime?</li></ul>",
+      "examTip": "<p>The number 1 has one positive factor. It is neither prime nor composite.</p>"
+    }
+  },
+  "igcse-0580-number-prime-products": {
+    "sections": [
+      {
+        "id": "igcse-0580-number-prime-products-owner",
+        "title": "Develop the method",
+        "label": "Develop the method",
+        "intro": "<p>Find the prime building blocks of a number and record them with powers.</p>",
+        "minutes": 12,
+        "level": "core",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Factors, prime numbers, multiplication and exact division. Use diagnostic questions 005–006 and revisit Lesson 2 when needed.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Build a factor tree",
+            "html": "<p>Every integer greater than 1 has a unique prime factorisation apart from the order of factors. Split a composite value into two factors greater than 1. Split any composite branches again. Stop only when every leaf is prime. Multiply the leaves to check the original number.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/factor-tree.svg",
+              "caption": "<p>A factor tree</p>",
+              "alt": "A factor tree",
+              "width": 620,
+              "height": 242
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>A tree ends with 2, 3, 9 and 7. Is it complete? <strong>Feedback:</strong> No. The leaf 9 must be split into \\(3\\times3\\). The final prime product is \\(2\\times3^3\\times7\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 2 — Interpret prime powers",
+            "html": "<p>In \\(2^4\\times3^2\\), the first exponent says how many factors of 2 appear, and the second says how many factors of 3 appear. It represents \\(16\\times9=144\\). A divisor can never require more copies of a prime than the number contains. A missing prime has exponent zero.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Common mistakes and exam tips",
+            "html": "<p>- A product like \\(12\\times22\\) is not a prime factorisation: both factors are composite.</p><p>- \\(2^3\\) means \\(2\\times2\\times2\\), not \\(2\\times3\\).</p><p>- A prime may occur more than once. Keep every occurrence, or combine them in index form.</p><p>- If the question specifies index form, collect repeated primes. If it only asks for a product of primes, either repeated factors or powers can be appropriate.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary / mastery check",
+            "html": "<p>I can complete a valid factor tree or repeated division, verify the product, use prime powers and solve reverse questions about exponents or divisors.</p>"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-tree",
+            "lab": "tree"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-number-prime-products-check",
+            "title": "Your turn",
+            "prompt": "<p>Which is a complete prime factorisation of 180?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "B",
+                "options": {
+                  "A": "<p>18 × 10</p>",
+                  "B": "<p>\\(2^{2}\\) × \\(3^{2}\\) × 5</p>",
+                  "C": "<p>2 × 9 × 10</p>",
+                  "D": "<p>\\(2^{3}\\) × 3 × 5</p>"
+                }
+              }
+            ],
+            "hint": "<p>Check both the product and the bases.</p>",
+            "solution": "<p>The second product equals 4 × 9 × 5 = 180, with only prime bases.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Factorise 264",
+        "question": "<p>Start with \\(264=12\\times22\\). Next, \\(12=3\\times4\\), \\(4=2\\times2\\) and \\(22=2\\times11\\). Collect the prime leaves: \\(2,2,2,3,11\\).</p>",
+        "solution": [
+          "<p>\\[264=2\\times2\\times2\\times3\\times11=\\boxed{2^3\\times3\\times11}.\\]</p>",
+          "<p>A different first split, such as \\(264=2\\times132\\), gives the same product of primes. Do not include intermediate branch values in the final product.</p>"
+        ]
+      },
+      {
+        "title": "Repeated division",
+        "question": "<p>Express 693 as a product of primes in index form.</p>",
+        "solution": [
+          "<p>Divide by 3 to get 231, by 3 to get 77, by 7 to get 11, and by 11 to get 1. Therefore \\(693=3^2\\times7\\times11\\). Check: \\(9\\times77=693\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover an exponent",
+        "question": "<p>Given \\(N=2^k\\times3\\times7=336\\), find \\(k\\).</p>",
+        "solution": [
+          "<p>Divide by the known primes: \\(2^k=336\\div21=16\\). Since \\(16=2^4\\), \\(\\boxed{k=4}\\). The answer is an exponent, not the value 16.</p>"
+        ]
+      },
+      {
+        "title": "Square and cube structure (challenge)",
+        "question": "<p>Find the least positive integer that must multiply \\(N=2^5\\times3^2\\times5\\) to make a perfect square.</p>",
+        "solution": [
+          "<p>A square repeats each prime factor an even number of times. Exponents 5 and 1 are odd, while 2 is even. Increase 5 to 6 and 1 to 2. Multiply by \\(2\\times5=10\\).</p>",
+          "<p>\\[10N=2^6\\times3^2\\times5^2=(2^3\\times3\\times5)^2.\\]</p>",
+          "<p>This multiplier is minimal because any valid multiplier must contribute at least one 2 and one 5. Cubes similarly have exponents divisible by 3. This reasoning is useful for harder practice; do not present it as a separate syllabus requirement.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What belongs at the tips of a factor tree?</h2><p>Different first branches give the same prime factors when the tree is finished.</p><p>Check: A branch ending in 4 or 9 is unfinished. Every final factor must be prime.</p><h2>Why do the exponents add?</h2><p>Count each prime separately. The exponent of 2 records only copies of 2.</p><p>Check: Do not multiply the exponents when forming a product of powers with the same base.</p><h2>How can I make the product a square?</h2><p>Check whether each exponent is odd or even. Multiply the primes that need a partner.</p><p>Check: A prime with no printed exponent has exponent 1.</p><p><img width=\"290\" src=\"/assets/study/0580/number-types/prime-tree.svg\" alt=\"84 splits into 12 and 7. The branch 12 splits into 3 and 4.\"></p>",
+      "checks": "<ul><li>What belongs at the tips of a factor tree?</li><li>Why do the exponents add?</li><li>How can I make the product a square?</li></ul>",
+      "examTip": "<p>A prime with no printed exponent has exponent 1.</p>"
+    }
+  },
+  "igcse-0580-number-hcf-lcm": {
+    "sections": [
+      {
+        "id": "igcse-0580-number-hcf-lcm-owner",
+        "title": "Develop the method",
+        "label": "Develop the method",
+        "intro": "<p>Choose the right operation for equal groups and repeating cycles.</p>",
+        "minutes": 12,
+        "level": "core",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>List factors and multiples, use prime factorisations, and divide exactly. Diagnostic questions 007–008 check these prerequisites.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Shared divisors versus shared multiples",
+            "html": "<p>The <strong>highest common factor (HCF)</strong> is the greatest positive integer that divides every given number. The <strong>lowest common multiple (LCM)</strong> is the smallest positive integer divisible by every given number.</p><p>For \\(A=2^a3^b\\) and \\(B=2^c3^d\\) (non-negative integer exponents), the HCF uses the smaller exponent of each prime and the LCM uses the larger one. This extends to any prime bases. A shared divisor cannot demand more factors than either number has; a shared multiple must contain at least as many as each number needs.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/prime-columns.svg",
+              "caption": "<p>Compare prime exponents</p>",
+              "alt": "Compare prime exponents",
+              "width": 620,
+              "height": 218
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 2 — Translate context before calculating",
+            "html": "<p>Do not use isolated keywords as a substitute for reasoning. Ask whether the unknown quantity <strong>divides</strong> the given numbers or is <strong>divisible by</strong> them.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Two different tasks recur every 12 and 18 minutes. Would the next shared occurrence be after 6 minutes? <strong>Feedback:</strong> No. Six divides both intervals, but neither task has completed its full cycle at six minutes. The LCM is 36 minutes.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 3 — Reverse questions (challenge)",
+            "html": "<p>For two positive integers only, \\(AB=\\operatorname{HCF}(A,B)\\operatorname{LCM}(A,B)\\). For each prime, minimum plus maximum exponent equals the sum of the original two exponents. The relationship is not generally valid for three integers, and a reverse problem must still be checked.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Common mistakes and exam tips",
+            "html": "<p>- HCF uses common primes only and minimum exponents; LCM includes all primes and maximum exponents.</p><p>- If the task asks for the next event after now, exclude time zero.</p><p>- Distinguish number of packs, items per pack, cut length and number of pieces.</p><p>- Show a method and a contextual answer with the correct units. For inverse problems, verify both HCF and LCM.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary / mastery check",
+            "html": "<p>I can find HCF and LCM; select the method in a word problem without a hint; check that the answer has the intended meaning; and solve harder reverse conditions with verification.</p>"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-shared",
+            "lab": "shared"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-number-hcf-lcm-check",
+            "title": "Your turn",
+            "prompt": "<p>A printer has 54 blue cards and 81 yellow cards. It makes the greatest possible number of identical bundles using all cards. Which first step is best?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "B",
+                "options": {
+                  "A": "<p>Find 54 + 81.</p>",
+                  "B": "<p>Find HCF(54,81).</p>",
+                  "C": "<p>Find LCM(54,81).</p>",
+                  "D": "<p>Find 81 − 54.</p>"
+                }
+              }
+            ],
+            "hint": "<p>The number of bundles divides each stock.</p>",
+            "solution": "<p>The bundle count must divide both quantities and be as large as possible.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Two methods, one structure",
+        "question": "<p>Find the HCF and LCM of 90 and 126.</p>",
+        "solution": [
+          "<p>\\[90=2\\times3^2\\times5,\\qquad126=2\\times3^2\\times7.\\]</p>",
+          "<table><thead><tr><th>Prime</th><th>2</th><th>3</th><th>5</th><th>7</th></tr></thead><tbody><tr><td>90</td><td>1</td><td>2</td><td>1</td><td>0</td></tr><tr><td>126</td><td>1</td><td>2</td><td>0</td><td>1</td></tr><tr><td>HCF (minimum)</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>LCM (maximum)</td><td>1</td><td>2</td><td>1</td><td>1</td></tr></tbody></table>",
+          "<p>\\[\\operatorname{HCF}=2\\times3^2=18,\\quad \\operatorname{LCM}=2\\times3^2\\times5\\times7=630.\\]</p>",
+          "<p>Check: \\(90\\div18=5\\), \\(126\\div18=7\\); \\(630\\div90=7\\) and \\(630\\div126=5\\). For small numbers, listing factors or multiples is equally valid.</p>"
+        ]
+      },
+      {
+        "title": "Equal cuts (HCF)",
+        "question": "<p>Two boards are 132 cm and 180 cm long. Cut both into the longest equal pieces with no waste. If each piece is \\(d\\) cm, then both \\(132/d\\) and \\(180/d\\) must be whole numbers.</p>",
+        "solution": [
+          "<p>\\(132=2^2\\times3\\times11\\), \\(180=2^2\\times3^2\\times5\\). Their HCF is \\(2^2\\times3=12\\). The answer is <strong>12 cm per piece</strong>; the boards yield 11 and 15 pieces, or 26 pieces altogether. The longest length is not the number of pieces.</p>"
+        ]
+      },
+      {
+        "title": "Repeating events (LCM)",
+        "question": "<p>Two equipment inspections repeat every 15 and 24 minutes. They both occur at 14:20. When will both next occur together?</p>",
+        "solution": [
+          "<p>The elapsed time must be divisible by 15 and 24. Since \\(15=3\\times5\\) and \\(24=2^3\\times3\\), the LCM is \\(120\\) min. Add two hours to get \\(\\boxed{16{:}20}\\). Do not give 120 as a clock time.</p>",
+          "<p>![A common-multiple timeline](../visuals/common-timeline.svg)</p>"
+        ]
+      },
+      {
+        "title": "Reconstruct an unknown integer",
+        "question": "<p>The HCF of \\(42\\) and \\(B\\) is 14, and the LCM is 210. Find \\(B\\).</p>",
+        "solution": [
+          "<p>\\[B=\\frac{14\\times210}{42}=70.\\]</p>",
+          "<p>Check \\(42=2\\times3\\times7\\) and \\(70=2\\times5\\times7\\): their HCF is 14 and LCM is 210. Thus 70 is a valid answer. For a restricted interval or multiple solutions, list all admissible candidates and check every condition.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What is the largest number of identical groups?</h2><p>For the HCF keep only the prime copies found in both factor lists.</p><p>Check: Read whether the question wants the number of groups or the number in each group.</p><h2>When do the two events next meet?</h2><p>The common start at zero has already happened. Find the next shared time.</p><p>Check: The product of the periods is a common multiple. A smaller common multiple may come first.</p><h2>How do I choose between HCF and LCM?</h2><p>HCF: take the smaller power of every shared prime. LCM: take the larger power of every prime used.</p><p>Check: Convert to the same units before comparing times. Keep the answer in the units requested.</p><p><img width=\"290\" src=\"/assets/study/0580/number-types/timelines.svg\" alt=\"Two timelines with markers every four and six seconds. Their first common positive marker is twelve seconds.\"></p>",
+      "checks": "<ul><li>What is the largest number of identical groups?</li><li>When do the two events next meet?</li><li>How do I choose between HCF and LCM?</li></ul>",
+      "examTip": "<p>Convert to the same units before comparing times. Keep the answer in the units requested.</p>"
+    }
+  },
+  "igcse-0580-number-powers-and-reciprocals": {
+    "sections": [
+      {
+        "id": "igcse-0580-number-powers-and-reciprocals-owner",
+        "title": "Develop the method",
+        "label": "Develop the method",
+        "intro": "<p>Recognise squares and cubes, then use multiplication to check a reciprocal.</p>",
+        "minutes": 12,
+        "level": "core",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Multiplication, division, fractions and powers. Complete diagnostic questions 009–010. The deeper calculation of other powers and roots belongs to the separate Arena Powers and roots chapter (C1.3/E1.3).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Square and cube numbers",
+            "html": "<p>A square number can be written as \\(n^2=n\\times n\\), and a cube number as \\(n^3=n\\times n\\times n\\) for an integer \\(n\\). We usually list positive square and cube numbers in this chapter; zero is also a square and a cube, and negative integer cubes are possible. Square numbers cannot be negative.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/square-cube.svg",
+              "caption": "<p>Square and cube models</p>",
+              "alt": "Square and cube models",
+              "width": 620,
+              "height": 245
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 1 — Square and cube numbers",
+            "html": "<p>Recall these values; the current syllabus specifies recall of squares and their roots from 1 to 15, and cubes and their roots of 1, 2, 3, 4, 5 and 10 (C1.3/E1.3).</p><table><thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>n²</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td></tr></tbody></table><table><thead><tr><th>n</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><td>n²</td><td>81</td><td>100</td><td>121</td><td>144</td><td>169</td><td>196</td><td>225</td></tr></tbody></table><table><thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>10</th></tr></thead><tbody><tr><td>n³</td><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>1000</td></tr></tbody></table>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 2 — Roots reverse powers",
+            "html": "<p>The symbol \\(\\sqrt m\\) denotes the non-negative square root of \\(m\\ge0\\). For example, \\(\\sqrt{36}=6\\); solving \\(x^2=36\\) gives both \\(x=6\\) and \\(x=-6\\). A real cube root can be negative: \\(\\sqrt[3]{-125}=-5\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Does \\(\\sqrt{(-9)^2}=-9\\)? <strong>Feedback:</strong> No. The square is 81; the principal square root is 9. An equation involving \\(x^2\\) is different from a square-root expression.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Key idea 3 — A reciprocal makes a product of one",
+            "html": "<p>For \\(x\\ne0\\), its reciprocal is \\(\\frac1x\\). Thus \\(x\\cdot\\frac1x=1\\). If \\(x=\\frac ab\\) with nonzero integers \\(a,b\\), the reciprocal is \\(\\frac ba\\). Zero has no reciprocal. A reciprocal is not the opposite (additive inverse): \\(-x\\) makes a sum of zero, not generally a product of one.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/types-of-number/reciprocal.svg",
+              "caption": "<p>Reciprocal pairs</p>",
+              "alt": "Reciprocal pairs",
+              "width": 620,
+              "height": 120
+            }
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "text",
+            "title": "Common mistakes and exam tips",
+            "html": "<p>- The reciprocal of 5 is \\(1/5\\), not −5. Convert decimals and mixed numbers to improper fractions before reversing.</p><p>- Do not use \\(\\pm\\) in a direct square-root evaluation.</p><p>- If a simplified fraction is requested, a decimal alone does not satisfy the form requirement even when numerically equal.</p><p>- If an approximation is required, keep precision until the final rounding. For exact answers do not replace a radical or fraction by a rounded decimal.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary / mastery check",
+            "html": "<p>I can identify squares and cubes, interpret principal roots, calculate exact reciprocals in the required form, and transfer them to areas, volumes and reciprocal rates.</p>"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-powers",
+            "lab": "powers"
+          },
+          {
+            "kind": "numberTypesLab",
+            "id": "0580-types-reciprocal",
+            "lab": "reciprocal"
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-number-powers-and-reciprocals-check",
+            "title": "Your turn",
+            "prompt": "<p>What is the reciprocal of \\(-\\frac{4}{9}\\)?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "C",
+                "options": {
+                  "A": "<p>\\(\\frac{4}{9}\\)</p>",
+                  "B": "<p>\\(\\frac{9}{4}\\)</p>",
+                  "C": "<p>\\(-\\frac{9}{4}\\)</p>",
+                  "D": "<p>\\(-\\frac{4}{9}\\)</p>"
+                }
+              }
+            ],
+            "hint": "<p>Find the number that multiplies to 1.</p>",
+            "solution": "<p>(\\(-\\frac{4}{9}\\)) × (\\(-\\frac{9}{4}\\)) = 1. The sign remains negative.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-types-test-A",
+        "title": "Chapter Test A",
+        "label": "Test A",
+        "minutes": 36,
+        "level": "further",
+        "intro": "<p>Non-calculator. Allow 36 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-types-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-types-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>From −6, 1.25, 0, \\(\\sqrt{81}\\), \\(\\sqrt{22}\\), list (a) the integers, evaluating exact roots, and (b) the irrational number. Explain (b).</p>",
+                "hint": "<p>Evaluate roots.</p>",
+                "solution": "<p>(a) −6,0,9; (b) \\(\\sqrt{22}\\); 22 is not a square.</p><p>\\(\\sqrt{81}\\)=9. \\(\\sqrt{22}\\) is irrational; 1.25 is rational, not an integer.</p>",
+                "marking": "<ul><li>B1 <p>m1. all integers</p></li><li>B1 <p>m2. \\(\\sqrt{22}\\)</p></li><li>B1 <p>m3. reason</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-102",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>(a) Write 2 907 004 in words. (b) Give the value of the digit 9.</p>",
+                "hint": "<p>Group into threes.</p>",
+                "solution": "<p>(a) Two million, nine hundred and seven thousand and four; (b) 900 000</p><p>Group 2|907|004. The 9 is in the hundred-thousands column.</p>",
+                "marking": "<ul><li>B1 <p>m1. words</p></li><li>B1 <p>m2. 900000</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>(a) List all positive factors of 52. Show your factor pairs. (b) State its greatest proper factor.</p>",
+                "hint": "<p>Use factor pairs.</p>",
+                "solution": "<p>(a) 1,2,4,13,26,52; (b) 26</p><p>Factor pairs are 1×52, 2×26, 4×13. Arrange the six factors in order. Excluding 52 itself, the greatest is 26.</p>",
+                "marking": "<ul><li>M1 <p>m1. systematic factor pairs, including 1 × 52</p></li><li>A1 <p>m2. all six factors with no others</p><p>Depends on m1.</p></li><li>B1 <p>m3. 26 as the greatest proper factor</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-104",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>Find all positive multiples of 19 between 50 and 120 inclusive.</p>",
+                "hint": "<p>Use a times table.</p>",
+                "solution": "<p>57,76,95,114</p><p>19×3 through 19×6; 38 and 133 outside.</p>",
+                "marking": "<ul><li>M1 <p>m1. systematic multiples</p></li><li>A1 <p>m2. complete list</p><p>Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Express 330 as a product of prime factors. Then give its largest prime factor.</p>",
+                "hint": "<p>Split into primes.</p>",
+                "solution": "<p>2×3×5×11; 11</p><p>330=33×10=3×11×2×5. Largest prime leaf 11.</p>",
+                "marking": "<ul><li>M1 <p>m1. valid process</p></li><li>A1 <p>m2. complete product</p><p>Depends on m1.</p></li><li>B1 <p>m3. 11</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A = \\(2^{3}\\) × \\(3^{2}\\) × 7. (a) Find A. (b) Is A divisible by 18? Explain.</p>",
+                "hint": "<p>Check exponent or exact division.</p>",
+                "solution": "<p>(a) 504; (b) yes, 18=2×\\(3^{2}\\).</p><p>8×9×7=504. \\(\\frac{504}{18}\\)=28.</p>",
+                "marking": "<ul><li>M1 <p>m1. 8×9×7</p></li><li>A1 <p>m2. 504</p><p>Depends on m1.</p></li><li>B1 <p>m3. yes with valid reason</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A florist has 65 white and 91 orange flowers. Find the greatest number of identical bunches using all flowers and the number of each colour in a bunch.</p>",
+                "hint": "<p>The bunch count divides both.</p>",
+                "solution": "<p>13 bunches; 5 white and 7 orange</p><p>HCF(65,91)=13. Divide both quantities by 13.</p>",
+                "marking": "<ul><li>M1 <p>m1. common factor method</p></li><li>A1 <p>m2. 13</p><p>Depends on m1.</p></li><li>A1 <p>m3. 5 and 7</p><p>Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-108",
+                "title": "Question 8",
+                "marks": 4,
+                "question": "<p>Two alarms repeat every 22 and 33 minutes. Both ring at 07:10. Find the next time they ring together.</p>",
+                "hint": "<p>Find common multiple before clock time.</p>",
+                "solution": "<p>08:16</p><p>LCM=66 minutes. 07:10+1h06=08:16.</p>",
+                "marking": "<ul><li>M1 <p>m1. LCM method</p></li><li>A1 <p>m2. 66 min</p><p>Depends on m1.</p></li><li>M1 <p>m3. convert or add to initial time (FT their elapsed time)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m4. 08:16</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>(a) Find \\(\\sqrt{169}\\). (b) Find the cube root of 1000. (c) State a positive square number greater than 169 and less than 200.</p>",
+                "hint": "<p>Recall squares and cubes.</p>",
+                "solution": "<p>(a) 13; (b) 10; (c) 196</p><p>\\(13^{2}\\)=169; \\(10^{3}\\)=1000; \\(14^{2}\\)=196 and \\(15^{2}\\)=225.</p>",
+                "marking": "<ul><li>B1 <p>m1. 13</p></li><li>B1 <p>m2. 10</p></li><li>B1 <p>m3. 196</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-110",
+                "title": "Question 10",
+                "marks": 4,
+                "question": "<p>(a) Find the reciprocal of 1 \\(\\frac{2}{5}\\) in simplest form. (b) Multiply the number by its reciprocal. (c) Explain why zero has no reciprocal.</p>",
+                "hint": "<p>Convert the mixed number.</p>",
+                "solution": "<p>(a) \\(\\frac{5}{7}\\); (b) 1; (c) 0 times any real number is 0.</p><p>1 \\(\\frac{2}{5}\\)=\\(\\frac{7}{5}\\). Reciprocal=\\(\\frac{5}{7}\\). Their product is 1. Zero cannot have such a product.</p>",
+                "marking": "<ul><li>M1 <p>m1. \\(\\frac{7}{5}\\)</p></li><li>A1 <p>m2. \\(\\frac{5}{7}\\)</p><p>Depends on m1.</p></li><li>B1 <p>m3. 1</p></li><li>B1 <p>m4. valid zero explanation</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0580-types-test-B",
+        "title": "Chapter Test B",
+        "label": "Test B",
+        "minutes": 36,
+        "level": "further",
+        "intro": "<p>Non-calculator. Allow 36 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-types-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-types-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Give (a) a rational non-integer between −2 and −1 and (b) an irrational number between 7 and 8. Explain each choice.</p>",
+                "hint": "<p>Use a fraction and a non-square radicand.</p>",
+                "solution": "<p>(a) \\(-\\frac{3}{2}\\); (b) \\(\\sqrt{53}\\) (examples)</p><p>\\(-\\frac{3}{2}\\)=−1.5. 49&lt;53&lt;64, with 53 not a perfect square. Other valid examples accepted.</p>",
+                "marking": "<ul><li>B1 <p>m1. valid rational</p></li><li>B1 <p>m2. valid irrational</p></li><li>B1 <p>m3. correct justification of both</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-112",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>Use digits 1, 3, 5, 6, 8 exactly once. Find (a) the greatest five-digit odd number and (b) the smallest five-digit even number.</p>",
+                "hint": "<p>Check the last digit before finalising.</p>",
+                "solution": "<p>(a) 86531; (b) 13568</p><p>Descending order ends in an odd digit. Ascending order ends in an even digit, so both satisfy the constraints.</p>",
+                "marking": "<ul><li>B1 <p>m1. 86531</p></li><li>B1 <p>m2. 13568</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Find every digit d such that 7d2 is divisible by 4 and 3. Show why there are no other values.</p>",
+                "hint": "<p>Intersect the two digit conditions.</p>",
+                "solution": "<p>3,9</p><p>Last two digits 10d+2 divisible by 4 requires odd d. Digit sum 9+d divisible by 3 requires d=0,3,6,9. The intersection is 3,9.</p>",
+                "marking": "<ul><li>M1 <p>m1. correct condition for 4</p></li><li>M1 <p>m2. correct condition for 3</p></li><li>A1 <p>m3. 3 and 9</p><p>Depends on m1, m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Find the number between 40 and 70 inclusive having exactly three positive factors. Explain.</p>",
+                "hint": "<p>Consider the repeated middle factor.</p>",
+                "solution": "<p>49</p><p>A number with exactly three factors is \\(p^{2}\\) for a prime p. 49=\\(7^{2}\\) has 1,7,49; 64=\\(8^{2}\\) is not a prime square.</p>",
+                "marking": "<ul><li>M1 <p>m1. prime-square or exhaustive factor argument</p></li><li>A1 <p>m2. 49</p><p>Depends on m1.</p></li><li>B1 <p>m3. completeness explanation</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>(a) Express 882 as a product of prime factors. (b) Find the least positive multiplier that makes 882 a square.</p>",
+                "hint": "<p>Make every exponent even.</p>",
+                "solution": "<p>(a) 2×\\(3^{2}\\)×\\(7^{2}\\); (b) 2</p><p>882=2×441=2×\\(21^{2}\\). Only the 2 exponent is odd, so multiply by 2.</p>",
+                "marking": "<ul><li>M1 <p>m1. factorisation method</p></li><li>A1 <p>m2. correct product</p><p>Depends on m1.</p></li><li>B1 <p>m3. 2</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-116",
+                "title": "Question 6",
+                "marks": 2,
+                "question": "<p>If N=\\(2^{4}\\)×\\(3^{3}\\)×5, find the greatest cube number that is a factor of N.</p>",
+                "hint": "<p>Use groups of three prime factors.</p>",
+                "solution": "<p>216</p><p>Use largest exponents divisible by 3 that do not exceed (4,3,1): (3,3,0). \\(2^{3}\\)×\\(3^{3}\\)=216.</p>",
+                "marking": "<ul><li>M1 <p>m1. choose powers</p></li><li>A1 <p>m2. 216</p><p>Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>The HCF of A and B is 7 and their LCM is 126. A=21. Determine whether such a positive integer B exists. Justify your answer.</p>",
+                "hint": "<p>Check the candidate rather than trusting the product relationship alone.</p>",
+                "solution": "<p>No such B</p><p>The product relationship gives B=7×126÷21=42. But HCF(21,42)=21, not 7, and LCM(21,42)=42, not 126. Therefore no such positive integer B exists.</p>",
+                "marking": "<ul><li>M1 <p>m1. derive candidate 42</p></li><li>B1 <p>m2. notice HCF is 21 not 7 (or 21 divides 126 and incompatible LCM condition shown)</p></li><li>A1 <p>m3. no such B</p><p>Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-118",
+                "title": "Question 8",
+                "marks": 4,
+                "question": "<p>Two robots finish cycles every 36 s and 50 s. They finish together now. (a) When do they next finish together? (b) How many complete cycles has each made in that time?</p>",
+                "hint": "<p>Find shared elapsed time first.</p>",
+                "solution": "<p>(a) 900 s; (b) 25 and 18</p><p>36=\\(2^{2}\\)×\\(3^{2}\\),50=2×\\(5^{2}\\). LCM=900. Divide by 36 and 50 respectively.</p>",
+                "marking": "<ul><li>M1 <p>m1. LCM calculation</p></li><li>A1 <p>m2. 900</p><p>Depends on m1.</p></li><li>M1 <p>m3. divide by cycle lengths (FT their common time)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m4. 25 and 18</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-119",
+                "title": "Question 9",
+                "marks": 4,
+                "question": "<p>(a) Find the reciprocal of −0.28 in simplest fraction form. (b) Find the reciprocal of twice the original number.</p>",
+                "hint": "<p>Keep the negative sign.</p>",
+                "solution": "<p>(a) \\(-\\frac{25}{7}\\); (b) \\(-\\frac{25}{14}\\)</p><p>−0.28=\\(-\\frac{7}{25}\\). Invert. Twice original=\\(-\\frac{14}{25}\\), whose reciprocal is \\(-\\frac{25}{14}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. \\(-\\frac{7}{25}\\)</p></li><li>A1 <p>m2. \\(-\\frac{25}{7}\\)</p><p>Depends on m1.</p></li><li>M1 <p>m3. invert doubled original</p></li><li>A1 <p>m4. \\(-\\frac{25}{14}\\)</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>The positive integer 2ᵏ×\\(3^{6}\\) is both a square and a cube. Find the least positive k and the square root of the resulting integer.</p>",
+                "hint": "<p>Use divisibility of exponents.</p>",
+                "solution": "<p>k=6; √N=216</p><p>k must be divisible by 2 and 3, hence least positive k=6. √N=\\(2^{3}\\)×\\(3^{3}\\)=216.</p>",
+                "marking": "<ul><li>B1 <p>m1. k=6</p></li><li>M1 <p>m2. halve exponents</p></li><li>A1 <p>m3. 216</p><p>Depends on m2.</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "0580-types-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 30,
+        "level": "further",
+        "intro": "<p>Choose a method for each problem before opening the hint.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-types-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-types-v1-097",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A cube has a volume of 512 \\(cm^{3}\\). (a) Find its side length. (b) Its six faces are each tiled with unit squares. Find the number of squares used.</p>",
+                "hint": "<p>Use cube root before square.</p>",
+                "solution": "<p>(a) 8 cm; (b) 384</p><p>\\(8^{3}\\)=512. Each face has \\(8^{2}\\)=64 unit squares; 6×64=384.</p>",
+                "marking": "<ul><li>B1 <p>m1. 8</p></li><li>M1 <p>m2. 6×\\(8^{2}\\) (FT their positive side length)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m3. 384</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-084",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A box holds between 110 and 170 counters inclusive. The counters can be arranged in rows of 8 or rows of 14 with none left. Find every possible number of counters.</p>",
+                "hint": "<p>Find the repeating common multiple.</p>",
+                "solution": "<p>112, 168</p><p>Common multiples of 8 and 14 are multiples of 56. In the given interval 56×2=112 and 56×3=168.</p>",
+                "marking": "<ul><li>M1 <p>m1. LCM or systematic common multiples</p></li><li>A1 <p>m2. 112</p><p>Depends on m1.</p></li><li>A1 <p>m3. 168 and no additional value</p><p>Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-079",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Write down one number satisfying each condition: (a) a negative integer that is a multiple of 7; (b) a positive rational non-integer less than 0.1; (c) an irrational number between 3 and 4.</p>",
+                "hint": "<p>Use definitions and endpoint checks.</p>",
+                "solution": "<p>(a) −21; (b) \\(\\frac{1}{20}\\); (c) \\(\\sqrt{11}\\) (examples).</p><p>−21=7×(−3). \\(\\frac{1}{20}\\)=0.05. 9&lt;11&lt;16 and 11 is not a square. Other valid examples are accepted.</p>",
+                "marking": "<ul><li>B1 <p>m1. valid (a)</p></li><li>B1 <p>m2. valid (b)</p></li><li>B1 <p>m3. valid (c)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-124",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>A candidate number for a rectangular grid of exactly 12 345 pixels is claimed to have a factor of 17. Check the claim using division and explain.</p>",
+                "hint": "<p>Use quotient and remainder.</p>",
+                "solution": "<p>No. 12 345 = 17×726 + 3.</p><p>17×726=12 342, remainder 3. Division is not exact.</p>",
+                "marking": "<ul><li>B1 <p>No. 12 345 = 17×726 + 3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-085",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A student tests whether 97 is prime by trying divisibility by 2, 3, 5 and 7. Explain why this is sufficient and state the conclusion.</p>",
+                "hint": "<p>Use factor pairs.</p>",
+                "solution": "<p>97 is prime; any composite 97 would have a prime factor ≤ \\(\\sqrt{97}\\) &lt; 10.</p><p>A composite number has a factor pair with a member at most its square root. The only primes below 10 are 2,3,5,7; none divide 97.</p>",
+                "marking": "<ul><li>B1 <p>m1. prime divisors 2,3,5,7 do not divide 97</p></li><li>M1 <p>m2. square-root factor-pair reasoning</p></li><li>A1 <p>m3. 97 is prime</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-078",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A pupil claims that the sum of any two rational numbers is always an integer. Give a counterexample and explain why it disproves the claim.</p>",
+                "hint": "<p>Choose two simple fractions.</p>",
+                "solution": "<p>For example \\(\\frac{1}{4}\\) + \\(\\frac{1}{4}\\) = \\(\\frac{1}{2}\\), not an integer.</p><p>Both \\(\\frac{1}{4}\\) terms are rational. Their sum is \\(\\frac{1}{2}\\), which is not an integer. A single counterexample disproves an always statement.</p>",
+                "marking": "<ul><li>B1 <p>m1. two rational operands</p></li><li>M1 <p>m2. correct addition</p></li><li>A1 <p>m3. non-integer sum and conclusion</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-076",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Here are −9, 0, \\(\\sqrt{16}\\), \\(\\frac{2}{7}\\), \\(\\sqrt{18}\\), \\(4^{3}\\). (a) List all integers, evaluating powers and exact roots. (b) Write down the irrational number and explain your choice.</p>",
+                "hint": "<p>Evaluate powers and exact roots first.</p>",
+                "solution": "<p>(a) −9, 0, 4, 64; (b) \\(\\sqrt{18}\\), non-square integer radicand.</p><p>\\(\\sqrt{16}\\)=4 and \\(4^{3}\\)=64. The rational non-integer is \\(\\frac{2}{7}\\). Since 18 lies between \\(4^{2}\\) and \\(5^{2}\\), \\(\\sqrt{18}\\) is irrational.</p>",
+                "marking": "<ul><li>B1 <p>m1. all four integers and no others</p></li><li>B1 <p>m2. \\(\\sqrt{18}\\) identified</p></li><li>B1 <p>m3. valid non-square or irrationality reason</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-126",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A file contains \\(2^{12}\\) × \\(3^{5}\\) bytes. A copy is compressed to one twelfth of that size. Find the compressed size in bytes.</p>",
+                "hint": "<p>Factorise 12 before dividing.</p>",
+                "solution": "<p>82944</p><p>12=\\(2^{2}\\)×3. The compressed size is \\(2^{10}\\)×\\(3^{4}\\)=1024×81=82 944 bytes.</p>",
+                "marking": "<ul><li>B1 <p>82944</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-092",
+                "title": "Question 9",
+                "marks": 4,
+                "question": "<p>Two shuttle services leave the terminal at 09:35. They return to depart every 24 min and 35 min respectively. (a) Find the time until the next simultaneous departure. (b) Find its clock time.</p>",
+                "hint": "<p>Convert minutes only after finding LCM.</p>",
+                "solution": "<p>(a) 840 min; (b) 23:35</p><p>24=\\(2^{3}\\)×3 and 35=5×7; LCM=840 min=14 h. 09:35+14 h=23:35.</p>",
+                "marking": "<ul><li>M1 <p>m1. LCM calculation</p></li><li>A1 <p>m2. 840 min</p><p>Depends on m1.</p></li><li>M1 <p>m3. convert to 14 h (FT their time)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m4. 23:35</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-086",
+                "title": "Question 10",
+                "marks": 4,
+                "question": "<p>(a) Express 756 as a product of prime factors. (b) Use your factorisation to find the greatest square number that divides 756 exactly.</p>",
+                "hint": "<p>A square has even prime exponents.</p>",
+                "solution": "<p>(a) \\(2^{2}\\) × \\(3^{3}\\) × 7; (b) 36</p><p>756=4×189=\\(2^{2}\\)×\\(3^{3}\\)×7. The greatest even exponents not exceeding 2,3,1 are 2,2,0. \\(2^{2}\\)×\\(3^{2}\\)=36.</p>",
+                "marking": "<ul><li>M1 <p>m1. valid prime factorisation process</p></li><li>A1 <p>m2. \\(2^{2}\\)×\\(3^{3}\\)×7</p><p>Depends on m1.</p></li><li>M1 <p>m3. choose even powers</p></li><li>A1 <p>m4. 36</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-089",
+                "title": "Question 11",
+                "marks": 3,
+                "question": "<p>N = \\(2^{3}\\) × \\(5^{2}\\) × 13. (a) Write N as an ordinary integer. (b) State with a reason whether N is divisible by 200.</p>",
+                "hint": "<p>Factorise the proposed divisor.</p>",
+                "solution": "<p>(a) 2600; (b) yes, 200=\\(2^{3}\\)×\\(5^{2}\\).</p><p>8×25×13=2600. 200 divides N because its prime exponents do not exceed the corresponding exponents of N; N/200=13.</p>",
+                "marking": "<ul><li>M1 <p>m1. 8×25×13</p></li><li>A1 <p>m2. 2600</p><p>Depends on m1.</p></li><li>B1 <p>m3. yes with valid factorisation or division</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-129",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>A square floor has area 1372 \\(m^{2}\\). Find its side length correct to 3 significant figures.</p>",
+                "hint": "<p>Use the principal square root; keep three significant digits.</p>",
+                "solution": "<p>37.0</p><p>\\(\\sqrt{1372}\\)≈37.040518; the side is 37.0 m to 3 significant figures.</p>",
+                "marking": "<ul><li>B1 <p>37.0</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-094",
+                "title": "Question 13",
+                "marks": 5,
+                "question": "<p>A school has 72 pens and 108 pencils. (a) Find the greatest number of identical prize packs. (b) A packing machine produces a pen pack every 18 s and a pencil pack every 27 s. Starting together, find the next shared production time in seconds. Explain why the two methods differ.</p>",
+                "hint": "<p>Ask whether the unknown divides or is divisible by the given numbers.</p>",
+                "solution": "<p>(a) 36; (b) 54 s; HCF divides stocks, LCM is a shared elapsed time.</p><p>HCF(72,108)=36. LCM(18,27)=54. The first asks for a shared divisor, the second a shared multiple.</p>",
+                "marking": "<ul><li>M1 <p>m1. HCF method</p></li><li>A1 <p>m2. 36</p><p>Depends on m1.</p></li><li>M1 <p>m3. LCM method</p></li><li>A1 <p>m4. 54</p><p>Depends on m3.</p></li><li>B1 <p>m5. correct explanation</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-130",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>A machine completes 2.56 cycles each second. Find the time for one cycle, giving an exact decimal in seconds.</p>",
+                "hint": "<p>Invert the rate.</p>",
+                "solution": "<p>0.390625</p><p>Time per cycle is 1÷2.56 = \\(\\frac{100}{256}\\)=\\(\\frac{25}{64}\\)=0.390625 s.</p>",
+                "marking": "<ul><li>B1 <p>0.390625</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-098",
+                "title": "Question 15",
+                "marks": 4,
+                "question": "<p>A number is both a perfect square and a perfect cube. It lies strictly between 700 and 5000. Find all possible values, explaining how you know the list is complete.</p>",
+                "hint": "<p>Use the sixth-power property.</p>",
+                "solution": "<p>729, 4096</p><p>Prime exponents must be divisible by 6, so the number is a sixth power. \\(3^{6}\\)=729 and \\(4^{6}\\)=4096; \\(2^{6}\\)=64 and \\(5^{6}\\)=15625 are outside.</p>",
+                "marking": "<ul><li>M1 <p>m1. recognise sixth powers or exhaustive valid method</p></li><li>A1 <p>m2. 729</p><p>Depends on m1.</p></li><li>A1 <p>m3. 4096 only</p><p>Depends on m1.</p></li><li>B1 <p>m4. boundary argument</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-099",
+                "title": "Question 16",
+                "marks": 3,
+                "question": "<p>A square courtyard has area 150 \\(m^{2}\\). A supplier sells border pieces in whole metres. (a) State between which consecutive integers the side length lies. (b) Find the minimum whole number of metres of border needed. Give a calculation to justify.</p>",
+                "hint": "<p>Compare squares or use calculator in part (b).</p>",
+                "solution": "<p>(a) 12 and 13 m; (b) 49 m</p><p>\\(12^{2}\\)=144&lt;150&lt;169=\\(13^{2}\\). Perimeter=4√150≈48.98979486 m. \\(48^{2}\\)&lt; (4√150)²=2400 &lt;\\(49^{2}\\)=2401. Therefore 49 m is the minimum.</p>",
+                "marking": "<ul><li>B1 <p>m1. 12 and 13</p></li><li>M1 <p>m2. 4√150</p></li><li>A1 <p>m3. 49 with correct upward rounding</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-091",
+                "title": "Question 17",
+                "marks": 4,
+                "question": "<p>A workshop has 96 bolts, 144 washers and 168 nuts. It makes the greatest number of identical kits using everything. Find the number of kits and the contents of each.</p>",
+                "hint": "<p>A kit count must divide all three quantities.</p>",
+                "solution": "<p>24 kits; 4 bolts, 6 washers, 7 nuts.</p><p>HCF(96,144,168)=24 (96=\\(2^{5}\\)×3,144=\\(2^{4}\\)×\\(3^{2}\\),168=\\(2^{3}\\)×3×7). Divide each stock by 24.</p>",
+                "marking": "<ul><li>M1 <p>m1. find common factors or prime factorizations</p></li><li>A1 <p>m2. 24</p><p>Depends on m1.</p></li><li>M1 <p>m3. divide each quantity by 24 (FT their valid kit count)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m4. 4,6,7</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-087",
+                "title": "Question 18",
+                "marks": 4,
+                "question": "<p>A = \\(2^{2}\\) × \\(3^{4}\\) × 5. B = \\(2^{3}\\) × 3 × \\(5^{2}\\). (a) Express AB in prime index form. (b) Find the least positive integer that multiplies AB to make a cube.</p>",
+                "hint": "<p>Group factors in threes.</p>",
+                "solution": "<p>(a) \\(2^{5}\\) × \\(3^{5}\\) × \\(5^{3}\\); (b) 6</p><p>Add exponents: (5,5,3). Raise the first two to 6 and leave \\(5^{3}\\) unchanged by multiplying by 2×3.</p>",
+                "marking": "<ul><li>M1 <p>m1. add corresponding exponents</p></li><li>A1 <p>m2. correct product</p><p>Depends on m1.</p></li><li>M1 <p>m3. identify deficient exponents</p></li><li>A1 <p>m4. 6</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-093",
+                "title": "Question 19",
+                "marks": 4,
+                "question": "<p>Two positive integers have HCF 12 and LCM 420. One of them is 60. Find the other and verify both conditions.</p>",
+                "hint": "<p>Use the product relationship for two integers.</p>",
+                "solution": "<p>84</p><p>Other=12×420÷60=84. 60=\\(2^{2}\\)×3×5,84=\\(2^{2}\\)×3×7; HCF=12, LCM=420.</p>",
+                "marking": "<ul><li>M1 <p>m1. 12×420÷60 or equivalent construction</p></li><li>A1 <p>m2. 84</p><p>Depends on m1.</p></li><li>B1 <p>m3. verify HCF</p></li><li>B1 <p>m4. verify LCM</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-077",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>A database has 6 040 095 records. (a) Write this in words. (b) The digit in the ten-thousands place is changed to 7. Find the increase.</p>",
+                "hint": "<p>Name the digit place, not just the digit.</p>",
+                "solution": "<p>(a) Six million, forty thousand and ninety-five; (b) 30 000</p><p>The original ten-thousands digit is 4. Change from 4 to 7 adds 3×10 000=30 000.</p>",
+                "marking": "<ul><li>B1 <p>m1. correct wording</p></li><li>M1 <p>m2. (7−4)×10 000 or equivalent</p></li><li>A1 <p>m3. 30 000</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-100",
+                "title": "Question 21",
+                "marks": 4,
+                "question": "<p>The reciprocal of a positive number is 0.16. (a) Find the original number as a mixed number. (b) The original number is multiplied by 4. Find the reciprocal of the result.</p>",
+                "hint": "<p>First invert \\(\\frac{4}{25}\\).</p>",
+                "solution": "<p>(a) 6 \\(\\frac{1}{4}\\); (b) \\(\\frac{1}{25}\\)</p><p>0.16=\\(\\frac{4}{25}\\). Original=\\(\\frac{25}{4}\\)=6 \\(\\frac{1}{4}\\). Four times this is 25; reciprocal=\\(\\frac{1}{25}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. convert 0.16 and invert</p></li><li>A1 <p>m2. 6 \\(\\frac{1}{4}\\)</p><p>Depends on m1.</p></li><li>M1 <p>m3. multiply original by 4 then invert (FT their nonzero number)</p><p>Allow follow through from the previous result when the method is correct.</p></li><li>A1 <p>m4. \\(\\frac{1}{25}\\)</p><p>Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-081",
+                "title": "Question 22",
+                "marks": 3,
+                "question": "<p>A rectangular display contains 56 identical square tiles without gaps. Both side lengths in tiles are greater than 1. List all possible unordered pairs of side lengths, and identify the pair with the smallest perimeter.</p>",
+                "hint": "<p>Factor pairs represent rows and columns.</p>",
+                "solution": "<p>(2,28), (4,14), (7,8); smallest perimeter pair (7,8).</p><p>Factor pairs excluding 1×56. Perimeters are 60,36 and 30 tile sides respectively.</p>",
+                "marking": "<ul><li>B1 <p>m1. all three valid pairs</p></li><li>M1 <p>m2. compare perimeters or equivalent</p></li><li>A1 <p>m3. (7,8)</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-128",
+                "title": "Question 23",
+                "marks": 1,
+                "question": "<p>Two automated tests run every 84 min and 132 min. Both start at noon on Monday. Find the elapsed time before the next simultaneous start, in hours and minutes.</p>",
+                "hint": "<p>Find a common multiple, then convert units.</p>",
+                "solution": "<p>15 h 24 min</p><p>LCM(84,132)=924 min. 924=15×60+24.</p>",
+                "marking": "<ul><li>B1 <p>15 h 24 min</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-083",
+                "title": "Question 24",
+                "marks": 3,
+                "question": "<p>A safe uses a two-digit prime greater than 40 and less than 60. Its digits add to 10. Determine whether such a code exists. Justify your answer.</p>",
+                "hint": "<p>List candidates before testing primality.</p>",
+                "solution": "<p>No such code.</p><p>Only 46 and 55 have digit sum 10 in this interval. 46 is even; 55 is divisible by 5. Therefore neither is prime.</p>",
+                "marking": "<ul><li>B1 <p>m1. 46 and 55</p></li><li>M1 <p>m2. valid composite reason for both</p></li><li>A1 <p>m3. no solution</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-096",
+                "title": "Question 25",
+                "marks": 3,
+                "question": "<p>(a) Find the reciprocal of 0.375 as a fraction in simplest form. (b) Explain why the reciprocal is greater than 1.</p>",
+                "hint": "<p>Convert to a fraction, then invert.</p>",
+                "solution": "<p>(a) \\(\\frac{8}{3}\\); (b) 0&lt;0.375&lt;1, so its reciprocal exceeds 1.</p><p>0.375=\\(\\frac{375}{1000}\\)=\\(\\frac{3}{8}\\). Reciprocal=\\(\\frac{8}{3}\\). Multiplying a number between 0 and 1 by a number at most 1 cannot give 1.</p>",
+                "marking": "<ul><li>M1 <p>m1. \\(\\frac{3}{8}\\) or equivalent fraction conversion</p></li><li>A1 <p>m2. \\(\\frac{8}{3}\\)</p><p>Depends on m1.</p></li><li>B1 <p>m3. valid comparison reasoning</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-121",
+                "title": "Question 26",
+                "marks": 1,
+                "question": "<p>A sensor stores 12 507 093 readings. It records 4 085 762 more. Write the new total in figures, then in words.</p>",
+                "hint": "<p>Calculate before reading place values.</p>",
+                "solution": "<p>16 592 855; sixteen million, five hundred and ninety-two thousand, eight hundred and fifty-five</p><p>12 507 093 + 4 085 762 = 16 592 855. Group the result as 16|592|855.</p>",
+                "marking": "<ul><li>B1 <p>16 592 855; sixteen million, five hundred and ninety-two thousand, eight hundred and fifty-five</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-090",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>A positive integer N has prime factorisation 2ᵃ × \\(3^{2}\\), with 1 ≤ a ≤ 5. (a) List the possible values of a for which N is a square. (b) For the largest such a find √N.</p>",
+                "hint": "<p>Halve even exponents to take a square root.</p>",
+                "solution": "<p>(a) 2, 4; (b) 12</p><p>Both exponents must be even, so a is 2 or 4. With a=4, √N=\\(2^{2}\\)×3=12.</p>",
+                "marking": "<ul><li>B1 <p>m1. a=2,4 only</p></li><li>M1 <p>m2. use a=4 and halve exponents</p></li><li>A1 <p>m3. 12</p><p>Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-082",
+                "title": "Question 28",
+                "marks": 3,
+                "question": "<p>The code 3a6 represents a three-digit number, where a is a digit. It is divisible by 6 and 9. Find all possible values of a.</p>",
+                "hint": "<p>Check both divisibility conditions.</p>",
+                "solution": "<p>0 and 9</p><p>Last digit 6 is even. Digit sum 9+a is divisible by 9 when a=0 or 9. Both are divisible by 2 and 3, hence by 6.</p>",
+                "marking": "<ul><li>M1 <p>m1. digit sum 9+a</p></li><li>A1 <p>m2. 0 and 9</p><p>Depends on m1.</p></li><li>B1 <p>m3. verify divisibility by 6</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-080",
+                "title": "Question 29",
+                "marks": 3,
+                "question": "<p>Use digits 0, 2, 4, 5, 8, 9 exactly once each. (a) Make the smallest six-digit positive integer. (b) Make the greatest six-digit even integer.</p>",
+                "hint": "<p>The leading digit cannot be zero.</p>",
+                "solution": "<p>(a) 204589; (b) 985420</p><p>For the smallest, choose the smallest nonzero leading digit then sort the rest ascending. For the greatest, arrange descending; the last digit 0 is even.</p>",
+                "marking": "<ul><li>M1 <p>m1. smallest nonzero first and remaining digits ascending</p></li><li>A1 <p>m2. 204589</p><p>Depends on m1.</p></li><li>B1 <p>m3. 985420</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-095",
+                "title": "Question 30",
+                "marks": 3,
+                "question": "<p>A cycling event has a water station every 18 km and a checkpoint every 30 km, including at 0 km. The route is 200 km long. How many strictly positive positions on the route have both? Give their distances.</p>",
+                "hint": "<p>Include all multiples of the common interval, but not zero.</p>",
+                "solution": "<p>2 positions: 90 km, 180 km.</p><p>LCM(18,30)=90. Positive multiples not exceeding 200 are 90 and 180; 270 is too large.</p>",
+                "marking": "<ul><li>M1 <p>m1. find LCM 90</p></li><li>A1 <p>m2. 90 and 180 only</p><p>Depends on m1.</p></li><li>B1 <p>m3. 2 positions</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-122",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>A calculator displays 2.64575131 for \\(\\sqrt{7}\\). Does the display show that \\(\\sqrt{7}\\) is rational? Explain.</p>",
+                "hint": "<p>Distinguish an approximation from the exact number.</p>",
+                "solution": "<p>No. The display is a rounded approximation; \\(\\sqrt{7}\\) is irrational.</p><p>7 is not a perfect square. A finite calculator display is not the exact value of \\(\\sqrt{7}\\).</p>",
+                "marking": "<ul><li>B1 <p>No. The display is a rounded approximation; \\(\\sqrt{7}\\) is irrational.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-123",
+                "title": "Question 32",
+                "marks": 1,
+                "question": "<p>A warehouse receives 18 947 screws. A full tray contains 36 screws. Find the number of full trays and the number of screws left over.</p>",
+                "hint": "<p>Find the integer quotient and remainder.</p>",
+                "solution": "<p>526 full trays; 11 screws</p><p>36×526=18 936; 18 947−18 936=11. Since 11&lt;36 no more full trays can be filled.</p>",
+                "marking": "<ul><li>B1 <p>526 full trays; 11 screws</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-types-v1-088",
+                "title": "Question 33",
+                "marks": 3,
+                "question": "<p>A factor tree ends at 2, 3, 3, 5, and a prime p. The original number is 630. (a) Find p. (b) Write 630 in prime index form.</p>",
+                "hint": "<p>Multiply the known leaves.</p>",
+                "solution": "<p>(a) 7; (b) 2 × \\(3^{2}\\) × 5 × 7</p><p>The known product is 90. 630÷90=7; collect the repeated 3 factors.</p>",
+                "marking": "<ul><li>M1 <p>m1. 630/(2×3×3×5)</p></li><li>A1 <p>m2. p=7</p><p>Depends on m1.</p></li><li>B1 <p>m3. complete prime index form</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Locate a non-square root",
+        "question": "<p>Between which consecutive integers is \\(\\sqrt{85}\\)?</p>",
+        "solution": [
+          "<p>\\(9^2=81&lt;85&lt;100=10^2\\). Therefore \\(\\boxed{9&lt;\\sqrt{85}&lt;10}\\). A calculator is unnecessary. Compare squares of positive numbers to justify the bounds.</p>"
+        ]
+      },
+      {
+        "title": "Recognise a shared property",
+        "question": "<p>Is 4096 both a square and a cube?</p>",
+        "solution": [
+          "<p>\\(4096=2^{12}=(2^6)^2=(2^4)^3\\). Yes: \\(64^2=4096\\) and \\(16^3=4096\\). The exponent 12 is divisible by both 2 and 3. In general a positive integer that is both a square and a cube is a sixth power.</p>"
+        ]
+      },
+      {
+        "title": "Reciprocals in different forms",
+        "question": "<p>Find the reciprocals of \\(-8\\), \\(0.45\\) and \\(2\\frac23\\) in simplest fraction form.</p>",
+        "solution": [
+          "<p>\\(-8\\) has reciprocal \\(-\\frac18\\); \\(0.45=\\frac{45}{100}=\\frac9{20}\\), so its reciprocal is \\(\\frac{20}{9}\\); \\(2\\frac23=\\frac83\\), so its reciprocal is \\(\\frac38\\). Check by multiplication. Retain a negative sign when the original number is negative.</p>"
+        ]
+      },
+      {
+        "title": "A rate and its reciprocal",
+        "question": "<p>A device completes \\(\\frac52\\) operations per second. How long does one operation take?</p>",
+        "solution": [
+          "<p>Time for one operation is the reciprocal of the rate: \\(\\frac25\\) second, or \\(0.4\\) s. Check \\((5/2)\\times(2/5)=1\\) operation. The units also invert, from operations per second to seconds per operation.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Why is a square number called a square?</h2><p>The square-root symbol gives the non-negative root.</p><p>Check: A power of 2 tells you to multiply the number by itself. For example, doubling 5 gives 10, while squaring it gives 25.</p><h2>What does a third factor do?</h2><p>Cubing a negative number gives a negative cube. Its real cube root is negative.</p><p>Check: A negative value has a real cube root. It has no real square root.</p><h2>Which number will multiply to make one?</h2><p>To find the reciprocal of a non-zero fraction, interchange the numerator and denominator.</p><p>Check: Zero has no reciprocal because multiplying by zero always gives zero.</p><p><img width=\"290\" src=\"/assets/study/0580/number-types/square-tiles.svg\" alt=\"Four rows and four columns of square tiles.\"></p>",
+      "checks": "<ul><li>Why is a square number called a square?</li><li>What does a third factor do?</li><li>Which number will multiply to make one?</li></ul>",
+      "examTip": "<p>Zero has no reciprocal because multiplying by zero always gives zero.</p>"
+    }
+  }
+}

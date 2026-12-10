@@ -45,14 +45,14 @@ All eleven source chapters are verified. Ten published packages hold 902 mapped 
 
 Source directory `D:\new_books\my books\0580`. The supplied archives are listed in their chapter order. Verify the source’s Core and Extended designations against the applicable 0580 syllabus and keep the existing Arena destinations.
 
-| Ch. | Source archive | Existing Arena package |
-| ---: | --- | --- |
-| 1 | `0580_Chapter01_Types_of_Number.zip` | `0580-number-types` |
-| 2 | `0580_Chapter02_Sets_and_Venn_Diagrams.zip` | `0580-number-sets` |
-| 3 | `0580_Chapter03_Powers_and_Roots.zip` | `0580-number-powers` |
-| 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` |
-| 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` |
-| 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` |
-| 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` |
-| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` |
-| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` |
+| Ch. | Source archive | Existing Arena package | Progress |
+| ---: | --- | --- | --- |
+| 1 | `0580_Chapter01_Types_of_Number.zip` | `0580-number-types` | [Complete locally](arena-stage12g-types-of-number.md) |
+| 2 | `0580_Chapter02_Sets_and_Venn_Diagrams.zip` | `0580-number-sets` | Next |
+| 3 | `0580_Chapter03_Powers_and_Roots.zip` | `0580-number-powers` | Queued |
+| 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` | Queued |
+| 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` | Queued |
+| 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` | Queued |
+| 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | Queued |
+| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | Queued |
+| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | Queued |

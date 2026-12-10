@@ -1,0 +1,12 @@
+.explorer { display: grid; gap: .7rem; padding: 1rem; }
+.explorer h3, .explorer p { margin: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; min-inline-size: 0; }
+.controls label { display: grid; gap: .25rem; max-width: 100%; }
+.controls :is(input, select) { max-width: 100%; }
+.controls input:not([type="checkbox"]) { width: 10rem; }
+.controls label:has([type="checkbox"]) { display: flex; align-items: center; }
+.results { display: flex; flex-wrap: wrap; gap: 1rem; }
+.results dd { margin-inline-start: 0; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 32rem; }
+.grid span { padding: .3rem 0; text-align: center; border: 1px solid currentColor; }
+.grid .crossed { opacity: .65; text-decoration: line-through; }

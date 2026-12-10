@@ -337,3 +337,7 @@ The [Chapter 10 edition](arena-stage12d-differential-equations.md) adds 35 tasks
 ## Stage 12D · Pure 3 Complex numbers · 11 December 2026
 
 The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine sections and two statement diagrams. All eleven source chapters are now integrated across ten Arena packages. The isolated read-back confirmed 902 mapped tasks. The focused Pure 3 suite passed 85 tests and all seven Chapter 11 Chromium cases passed across the main and targeted reruns.
+
+## Stage 12G · IGCSE 0580 Types of number · 11 December 2026
+
+[Chapter 1](arena-stage12g-types-of-number.md) is complete locally. Five lessons now include eight diagrams, eight models, a diagnostic and two separate paper tests. The revision adds 94 tasks and retains 154. The source, native and Chromium checks passed on the isolated fixture.
