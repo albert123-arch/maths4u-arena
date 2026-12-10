@@ -20,8 +20,8 @@
 | 12B · Friction | COMPLETE LOCALLY | [Chapter 4](arena-stage12b-friction.md) applied locally as Forces and Equilibrium and Newton’s Laws 1.2.0. Three lessons received ten modules, eight explorers and 100 questions. All 208 prior tasks were retained. |
 | 12B · Connected Particles | COMPLETE LOCALLY | [Chapter 5](arena-stage12b-connected-particles.md) applied locally as Forces and Equilibrium and Newton’s Laws 1.3.0. Four lessons received twelve modules, nine explorers and 98 questions. All 308 prior tasks were retained. |
 | 12B · Mechanics | COMPLETE LOCALLY | The last Mechanics chapter was committed in `f28de806`. See the [progress log](arena-ux-progress.md#stage-12b--power--10-december-2026). |
-| 12C · Statistics 1 | IN PROGRESS | Chapter 1 was committed in `16abc3b2`. Chapters 2–8 follow the [authorized queue](arena-chapter-integration-queue.md#12c--9709-probability--statistics-1). |
-| 12D · Pure 3 | QUEUED | Chapters 1–11 follow Statistics 1 in the [authorized queue](arena-chapter-integration-queue.md#12d--9709-pure-mathematics-3). |
+| 12C · Statistics 1 | COMPLETE LOCALLY | All eight chapters are published in the isolated preview. The [authorized queue](arena-chapter-integration-queue.md#12c--9709-probability--statistics-1) links the edition records. |
+| 12D · Pure 3 | NEXT | Chapters 1–11 follow Statistics 1 in the [authorized queue](arena-chapter-integration-queue.md#12d--9709-pure-mathematics-3). |
 | 12G · IGCSE 0580 | QUEUED | The nine supplied chapters follow Pure 3 in the [authorized queue](arena-chapter-integration-queue.md#12g--igcse-mathematics-0580). |
 
 ## Verified local preview

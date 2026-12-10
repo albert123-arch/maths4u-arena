@@ -17,7 +17,9 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\statistics1`. Use each sh
 | 5 | Counting | `9709_S1_Chapter_05_Counting_Arena_Upgrade` | [Integrated locally · 1.1.0](arena-stage12c-counting.md) |
 | 6 | Probability distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-distributions.md) |
 | 7 | Binomial and geometric distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-binomial-geometric.md) |
-| 8 | Normal distribution | `9709_S1_Chapter_08_Normal_Distribution_Arena_Upgrade.zip` | Next |
+| 8 | Normal distribution | `9709_S1_Chapter_08_Normal_Distribution_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-normal.md) |
+
+The isolated read-back confirmed all eight Statistics 1 editions at 1.1.0, with 2,191 mapped tasks.
 
 ## 12D · 9709 Pure Mathematics 3
 

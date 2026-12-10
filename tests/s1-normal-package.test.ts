@@ -15,7 +15,7 @@ import {renderContent} from '../src/lib/content';
 import {notationProgressPolicy} from '../src/lib/content-progress-policy';
 import {readSquareDevice} from '../src/lib/square-device-progress';
 
-const p=contentPackage('9709-s1-normal');
+const p=contentPackage('9709-s1-normal','1.0.1');
 test('Normal distribution has distinct course and lesson identities and the entire owner bank without answer or marking edits',async()=>{
   assert.deepEqual(p.lessons.map(l=>l.id),['orig_9709_s1_norm_normal_areas','orig_9709_s1_norm_inverse_normal','orig_9709_s1_norm_normal_models','orig_9709_s1_norm_binomial_approximation','orig_9709_s1_norm_mixed_inverse']);
   assert.equal(p.questions.length,240);assert.equal(p.questions.filter(q=>q.variant_index===0).length,50);assert.equal(p.questions.filter(q=>(q.variant_index??0)>0).length,150);
@@ -40,7 +40,7 @@ test('normal notation, conditioning and exact continuity boundaries stay distinc
  const strict=q('BINOMIAL_APPROXIMATION-3-0');assert(checkExact(strict.fields[0],'34.5'));assert(checkExact(strict.fields[1],'45.5'));assert(!checkExact(strict.fields[0],'33.5'));
  const notEnough=q('BINOMIAL_APPROXIMATION-1-1');assert(checkExact(notEnough.fields[2],'C'));
  const integer=q('MIXED_INVERSE-2-0');assert(checkExact(integer.fields[1],'57'));assert(!checkExact(integer.fields[1],'56.41'));
- for(const l of p.lessons){const dto=squarePublicLesson(packageTopic(l.id)!);assert(!JSON.stringify(dto).includes('absolute_tolerance'));assert(!JSON.stringify(dto).includes('minimum'));}
+ for(const l of p.lessons){const dto=squarePublicLesson(packageTopic(l.id,p.version)!);assert(!JSON.stringify(dto).includes('absolute_tolerance'));assert(!JSON.stringify(dto).includes('minimum'));}
 });
 
 test('the fifty selected families do not claim replacement of all 289 source records',async()=>{
@@ -54,7 +54,7 @@ test('the fifty selected families do not claim replacement of all 289 source rec
 
 test('only the approved notation correction retains prior Normal checks and guest mastery',()=>{
  assert.equal(p.version,'1.0.1');assert.equal(notationProgressPolicy(p).length,1);
- const topic=packageTopic(p.lessons[0].id)!;assert.deepEqual(topic.compatibleVersions,['1.0.0']);
+ const topic=packageTopic(p.lessons[0].id,p.version)!;assert.deepEqual(topic.compatibleVersions,['1.0.0']);
  const q=p.questions.find(q=>q.collection==='short')!;
  const events=[{eventKey:'old-normal',uid:q.id,answers:{sd:'4',z:'1',probability:'.1587'},helpUsed:false,at:1000,result:{eventKey:'old-normal',uid:q.id,family:q.family_uid,correct:true,helpUsed:false,at:1000}}];
  const raw=JSON.stringify({version:'1.0.0',events}),restored=readSquareDevice(raw,topic);assert.deepEqual(restored.events,events.map(event=>({...event,contentVersion:'1.0.0'})));assert.deepEqual(readSquareDevice(JSON.stringify(restored),topic),restored);assert.equal(restored.version,'1.0.1');assert.equal(JSON.parse(raw).version,'1.0.0');
@@ -64,7 +64,7 @@ test('only the approved notation correction retains prior Normal checks and gues
 
 test('every complete quick answer works; missing and incorrect fields fail; review selects a fresh variant',()=>{
   for(const l of p.lessons){
-    const dto=squarePublicLesson(packageTopic(l.id)!),qs=questionsForTopic(l.id);
+    const dto=squarePublicLesson(packageTopic(l.id,p.version)!),qs=questionsForTopic(l.id,p.version);
     assert.equal(dto.examples.length,7);assert.equal(qs.filter(q=>q.collection!=='exam').length,8);
     assert.equal(dto.study?.sections.length,5);
     assert.equal(dto.study?.extraPractice?.length,9);

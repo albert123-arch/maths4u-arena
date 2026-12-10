@@ -79,10 +79,12 @@ def figure(archive, path, uid, role, assets):
     return f'<figure><img src="/api/files/{file_id}" alt="{escape(caption)}"></figure>'
 
 
-def project(archive, row, label, assets, topic_keys, figure_for=figure, source_label='Owner ZIP', render=paragraphs):
+def project(archive, row, label, assets, topic_keys, figure_for=figure, source_label='Owner ZIP', render=paragraphs,
+            numeric_answer=lambda answer: math(answer['value'])):
     uid, mode, raw_parts = row['id'], row['type'], row['parts']
     first = raw_parts[0]['answer']
-    assert row['source'].startswith('Original Maths4U practice') and row['scope'] == 'bank'
+    assert row['source'] in {'Original Maths4U practice; not an official Cambridge question.',
+                             'Original Maths4U Arena practice; not an official Cambridge question.'} and row['scope'] == 'bank'
     fields = []
     prompt = render(row['question'])
     if mode == 'mcq':
@@ -93,7 +95,7 @@ def project(archive, row, label, assets, topic_keys, figure_for=figure, source_l
         assert first['kind'] == 'numeric'
         exact = first['rounding']['mode'] == 'exact'
         fields = [dict(type='number', key='answer', label='Exact answer' if exact else 'Answer', expected=first['value'])]
-        answer = math(first['value'])
+        answer = numeric_answer(first)
     else:
         prompt += ''.join(figure_for(archive, asset, uid, 'STATEMENT', assets) for asset in row.get('assets', []))
         prompt += parts_list(render(part['question']) for part in raw_parts)
@@ -106,7 +108,7 @@ def project(archive, row, label, assets, topic_keys, figure_for=figure, source_l
         if asset:
             worked += figure_for(archive, asset, uid, 'SOLUTION', assets)
         solutions.append(worked)
-        answers.append(math(part['answer']['value']) if part['answer']['kind'] == 'numeric' else worked)
+        answers.append(numeric_answer(part['answer']) if part['answer']['kind'] == 'numeric' else worked)
         criteria = [dict(code=m['code'], marks=m['marks'], description_html=render(m['criterion']),
                          **({'guidance_html': paragraphs('Requires the corresponding method mark.')} if m.get('depends_on') else {}))
                     for m in part['mark_scheme']]

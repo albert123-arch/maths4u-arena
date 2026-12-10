@@ -289,3 +289,7 @@ The [Chapter 6 Statistics 1 edition](arena-stage12c-distributions.md) adds 35 ta
 ## Stage 12C · Binomial and geometric distributions · 10 December 2026
 
 The [Chapter 7 Statistics 1 edition](arena-stage12c-binomial-geometric.md) adds 35 tasks and five examples and explorers. The isolated import preserved 240 previous tasks. The seven browser checks covered the five lessons at both widths, classroom use of the geometric explorer, a capped waiting solution in View as student and individual A4 pages.
+
+## Stage 12C · Normal distribution · 11 December 2026
+
+The [Chapter 8 Statistics 1 edition](arena-stage12c-normal.md) adds 35 tasks, five editable normal curves and protected solution diagrams. The isolated import preserved 240 earlier tasks and their history. The five lessons passed both viewport and A4 checks, as well as the classroom and student solution checks. The course audit found eight published editions at 1.1.0 with 2,191 mappings. Statistics 1 is complete locally.

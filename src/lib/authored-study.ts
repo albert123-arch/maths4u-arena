@@ -46,6 +46,7 @@ import distributionsStage12CStudy from "../../content/original/9709-s1/distribut
 import binomialGeometric from "../../content/original/9709-s1/binomial-geometric-study.json";
 import binomialGeometricStage12CStudy from "../../content/original/9709-s1/binomial-geometric-stage12c-study.json";
 import normal from "../../content/original/9709-s1/normal-study.json";
+import normalStage12CStudy from "../../content/original/9709-s1/normal-stage12c-study.json";
 import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
 import previous9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
 import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study-v2.json";
@@ -295,11 +296,12 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const countingEdition = version === "1.1.0" ? countingStage12CStudy[id as keyof typeof countingStage12CStudy] : undefined;
   const distributionsEdition = version === "1.1.0" ? distributionsStage12CStudy[id as keyof typeof distributionsStage12CStudy] : undefined;
   const binomialGeometricEdition = version === "1.1.0" ? binomialGeometricStage12CStudy[id as keyof typeof binomialGeometricStage12CStudy] : undefined;
+  const normalEdition = version === "1.1.0" ? normalStage12CStudy[id as keyof typeof normalStage12CStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
-    centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition || binomialGeometricEdition) {
+    centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition || binomialGeometricEdition || normalEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
-      centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition, binomialGeometricEdition]) {
+      centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition, binomialGeometricEdition, normalEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

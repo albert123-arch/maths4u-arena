@@ -110,6 +110,7 @@ import s1DistributionsStage12C from "../../content/original/9709-s1/distribution
 import s1BinomialGeometric from "../../content/original/9709-s1/binomial-geometric-v1.json";
 import s1BinomialGeometricStage12C from "../../content/original/9709-s1/binomial-geometric-stage12c.json";
 import s1Normal from "../../content/original/9709-s1/normal-v1.json";
+import s1NormalStage12C from "../../content/original/9709-s1/normal-stage12c.json";
 import { contentPackageSchema, type ContentPackage } from "./content-package-schema";
 import igcseNumberTypes from "../../content/original/0580/number-types-v1.json";
 import igcsePowersRoots from "../../content/original/0580/powers-roots-v1.json";
@@ -297,6 +298,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(s1Counting, { ...s1CountingStage12C, lessons: s1Counting.lessons }),
   reviseLearningChapter(s1Distributions, { ...s1DistributionsStage12C, lessons: s1Distributions.lessons }),
   reviseLearningChapter(s1BinomialGeometric, { ...s1BinomialGeometricStage12C, lessons: s1BinomialGeometric.lessons }),
+  reviseLearningChapter(s1Normal, { ...s1NormalStage12C, lessons: s1Normal.lessons }),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),

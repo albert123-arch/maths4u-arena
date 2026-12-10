@@ -1,0 +1,347 @@
+{
+  "orig_9709_s1_norm_normal_areas": {
+    "sections": [
+      {
+        "id": "s1norm-areas",
+        "title": "Read a shaded area after standardising",
+        "label": "Read a shaded area after standardising",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Use the standard deviation to measure how far the boundary lies from the mean. Choose the correct shaded side before evaluating an area.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/normal/s1norm-ex-1-01-a.svg",
+              "alt": "Normal curve and probability region from the worked example.",
+              "caption": "<p>Normal curve and probability region from the worked example.</p>",
+              "width": 471,
+              "height": 161
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1norm-check-areas",
+            "title": "Find a left-tail probability",
+            "prompt": "<p>\\(X\\sim N(46,64)\\).</p><p>Find \\(P(X&lt;39)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "0.190786952853"
+              }
+            ],
+            "hint": "<p>Sketch the curve and standardise each boundary.</p>",
+            "solution": "<p>Standardise the boundary value(s), using standard deviation 8, not variance: \\[z=\\frac{39-46}{8}=-0.875\\] The required area is \\[\\Phi((39-46)/8)=0.1907869529.\\] Retain unrounded values until the end.</p><p><strong>Answer:</strong> 0.191.</p><figure><img src=\"/api/files/pkg_s1norm_304c35e008511975a8daed3a583cd9cb8bc91cb9850839a8eb647f2b91d437b4\" alt=\"Normal curve with the lower-tail region shaded.\"></figure>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The second parameter of the normal notation is the variance. The standardisation denominator is its square root.</p>"
+          },
+          {
+            "kind": "normalLab",
+            "id": "s1norm-lab-areas",
+            "lab": "areas"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read a shaded area after standardising",
+        "question": "<p>Two devices report measurements with distributions \\(A\\sim N(12,4)\\) and \\(B\\sim N(15,9)\\).</p><p>Compare the curves and sketch them on common axes.</p>",
+        "solution": [
+          "<p>SDs are 2 and 3. The centre is the mean. The larger SD makes B wider and lower. Both curves have total area 1.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Read the parameters, standardise the boundaries and identify the required area before using a normal table.</p><h2>Notation and continuous probability</h2>\\[X\\sim\\mathrm{N}(\\mu,\\sigma^2),\\qquad\\sigma&gt;0.\\]<p>The parameters are the mean and variance. The standard deviation is the positive square root of the variance. Probabilities are areas under the density curve, whose total area is one. Curve height is not point probability. For every real \\(a\\), \\(P(X=a)=0\\), so changing a strict endpoint to an inclusive one leaves the probability unchanged.</p><h2>Convert each boundary to a standard score</h2>\\[Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathrm{N}(0,1),\\qquad z_a=\\frac{a-\\mu}{\\sigma}.\\]<p>The mean maps to zero; values above it have positive standard scores and values below it have negative scores. Use the standard deviation in the denominator. For an interval, convert both boundaries. Since \\(\\sigma&gt;0\\), standardisation preserves the direction of each inequality.</p><h2>Lower-cumulative tables, negatives and tails</h2>\\[\\Phi(z)=P(Z\\le z),\\qquad\\Phi(-z)=1-\\Phi(z).\\]\\[P(Z&gt;z)=1-\\Phi(z).\\]<p>Read the table’s convention first. A lower-cumulative table gives the whole area to the left. If a table instead gives the area from zero to a positive \\(z\\), add one half to obtain \\(\\Phi(z)\\). Sketch the tail so that its side agrees with the event.</p><h2>Subtract intervals and use reflection</h2>\\[P(a&lt;X&lt;b)=\\Phi(z_b)-\\Phi(z_a).\\]\\[P(|Z|&lt;c)=2\\cdot\\Phi(c)-1\\qquad(c&gt;0).\\]<p>Subtract the lower cumulative area from the upper, including when both boundaries lie on the same side of the mean. Reflected intervals have equal areas; equal widths alone do not guarantee this. Keep calculator precision until final rounding. Combining four-decimal table entries can change the last reported decimal, so use the stated table accuracy.</p>",
+      "checks": "<ul><li>Variance identified; positive standard deviation; both boundaries standardised; sign checked; table convention read; correct tail or interval shaded; cumulative areas subtracted in order; final rounding.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>The second parameter of the normal notation is the variance. The standardisation denominator is its square root.</p>"
+    }
+  },
+  "orig_9709_s1_norm_inverse_normal": {
+    "sections": [
+      {
+        "id": "s1norm-inverse",
+        "title": "Go from a probability to its measurement cutoff",
+        "label": "Go from a probability to its measurement cutoff",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Convert the required area to a left-tail probability, recover its standard normal quantile, then return to the original units.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/normal/s1norm-ex-2-01-a.svg",
+              "alt": "Normal curve and probability region from the worked example.",
+              "caption": "<p>Normal curve and probability region from the worked example.</p>",
+              "width": 467,
+              "height": 170
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1norm-check-inverse",
+            "title": "Find a lower quantile",
+            "prompt": "<p>\\(X\\sim N(52,36)\\).</p><p>Find \\(a\\) such that \\(P(X &lt; a)=0.12\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "44.9500792476"
+              }
+            ],
+            "hint": "<p>Correct signed inverse normal value.</p>",
+            "solution": "<p>The left-tail area is 0.12. Therefore \\(z=\\Phi^{-1}(0.12)\\approx -1.174987\\). Rearrange \\(z=(a-\\mu)/\\sigma\\) to obtain \\[a=52+6(-1.17498679)=44.95007925.\\]</p><p><strong>Answer:</strong> 45.</p><figure><img src=\"/api/files/pkg_s1norm_fc04f34d97982dc75e71a921c5f8ec6cd2a8738bdf068b12c825f08d677db9ac\" alt=\"Normal curve with the lower-tail region shaded.\"></figure>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A lower-tail probability below one half gives a cutoff below the mean.</p>"
+          },
+          {
+            "kind": "normalLab",
+            "id": "s1norm-lab-inverse",
+            "lab": "inverse"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Go from a probability to its measurement cutoff",
+        "question": "<p>\\(X\\sim N(160,49)\\).</p><p>Find \\(a\\) such that \\(P(X &lt; a)=0.2\\).</p>",
+        "solution": [
+          "<p>The left-tail area is 0.2. Therefore \\(z=\\Phi^{-1}(0.2)\\approx -0.8416212\\). Rearrange \\(z=(a-\\mu)/\\sigma\\) to obtain \\[a=160+7(-0.841621234)=154.1086514.\\]</p>",
+          "<p><strong>Answer:</strong> 154.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Convert the stated area to a lower-cumulative probability, then pair its quantile with the corresponding measured cutoff.</p><h2>Choose the cumulative area and the sign</h2>\\[z_q=\\Phi^{-1}(q),\\qquad0&lt;q&lt;1.\\]<p>Upper-tail probability \\(r\\) uses cumulative probability \\(1-r\\); a lower tail uses its stated area. Quantiles are negative for \\(q&lt;0.5\\), zero for \\(q=0.5\\), positive for \\(q&gt;0.5\\). Neither \\(q=0\\) nor \\(q=1\\) has a finite normal quantile.</p><h2>Percentiles and one unknown parameter</h2>\\[x_q=\\mu+\\sigma z_q,\\qquad\\sigma&gt;0.\\]<p>In \\(\\mathrm{N}(\\mu,\\sigma^2)\\), take the positive square root of the variance. Known \\(\\sigma\\) determines \\(\\mu\\). Known \\(\\mu\\) determines a candidate \\(\\sigma\\) only if \\(z_q\\ne0\\); require \\(\\sigma&gt;0\\). A matching median leaves spread undetermined. Retain chosen quantiles until final rounding. Quantile rounding can amplify parameter error.</p><h2>A central interval splits the missing probability</h2><p>For a symmetric central probability \\(0&lt;C&lt;1\\), put</p>\\[\\alpha=\\frac{1-C}{2},\\qquad k=z_{1-\\alpha}.\\]\\[\\text{endpoints: }\\mu-\\sigma k,\\quad\\mu+\\sigma k.\\]<p>Each excluded tail has probability \\(\\alpha\\). The mean is the midpoint, and \\(\\sigma k\\) is the half-width. An interval containing a stated probability is not automatically central: equal tails or symmetry must be specified.</p><h2>Two parameters need two independent equations</h2><p>Pair distinct quantiles: \\(a=\\mu+\\sigma z_1\\), \\(b=\\mu+\\sigma z_2\\). Then</p>\\[\\sigma=\\frac{b-a}{z_2-z_1},\\qquad\\mu=a-\\sigma z_1.\\]<p>Require \\(\\sigma&gt;0\\) and check both equations. Duplicate information leaves parameters undetermined; reversed cutoff and percentile order is inconsistent. For variance, square the unrounded standard deviation.</p>",
+      "checks": "<ul><li>Lower-cumulative area identified; quantile sign checked; omitted central mass halved; cutoff and quantile paired; equations independent; standard deviation positive; variance squared after solving; rounding delayed.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>A lower-tail probability below one half gives a cutoff below the mean.</p>"
+    }
+  },
+  "orig_9709_s1_norm_normal_models": {
+    "sections": [
+      {
+        "id": "s1norm-counts",
+        "title": "Use one probability to estimate a count",
+        "label": "Use one probability to estimate a count",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Calculate the probability for one measurement first. Multiply by the number of observations to find the expected count.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/normal/s1norm-ex-3-01-a.svg",
+              "alt": "Normal curve and probability region from the worked example.",
+              "caption": "<p>Normal curve and probability region from the worked example.</p>",
+              "width": 467,
+              "height": 170
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1norm-check-counts",
+            "title": "Estimate a count",
+            "prompt": "<p>\\(X\\sim N(200,25)\\). A shipment contains 180 items.</p><p>Estimate the number below 193. Give your answer to the nearest integer.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact answer",
+                "expected": "15"
+              }
+            ],
+            "hint": "<p>Multiply correct normal probability by 180.</p>",
+            "solution": "<p>\\(180\\Phi(-1.4)\\) gives the expected count; round the estimate to a whole item.</p><p><strong>Answer:</strong> 15.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keep the unrounded probability until the count is calculated. An expected count describes an average across repeated samples.</p>"
+          },
+          {
+            "kind": "normalLab",
+            "id": "s1norm-lab-counts",
+            "lab": "counts"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Use one probability to estimate a count",
+        "question": "<p>A delivery time has a normal distribution with mean 110 and standard deviation 7 min. Let \\(X\\) denote the measurement.</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(P(X&lt;99)\\).</p></li><li><p>Estimate the number of deliveries satisfying this event in 420 observations (nearest integer).</p></li></ol>",
+        "solution": [
+          "<p>Standardise the boundary value(s), using standard deviation 7, not variance: \\[z=\\frac{99-110}{7}=-1.57143\\] The required area is \\[\\Phi((99-110)/7)=0.05804156687.\\] Retain unrounded values until the end.</p><p><strong>Answer:</strong> 0.058.</p>",
+          "<p>Multiply the unrounded event probability by 420. Round the estimated count to the nearest whole number.</p><p><strong>Answer:</strong> 24.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Identify the observation and the population being sampled before choosing a conditional probability or a count model.</p><h2>Conditional normal areas need an intersection</h2>\\[P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\qquad P(B)&gt;0.\\]<p>For one measurement, intersect the requested interval with the conditioning region first. The denominator is the whole conditioning region. A zero-probability condition does not define this event-ratio probability. Independence of separate readings does not apply to nested events of one reading.</p><h2>Expected count needs the individual probabilities</h2>\\[E(K)=Nq.\\]<p>Here \\(K\\) counts an event among \\(N\\) observations, each with event probability \\(q\\). This expectation does not require independence and need not be an integer. Dependence can still change the entire count distribution.</p><h2>Independent threshold outcomes form a binomial count</h2><p>Calculate \\(q\\) from the normal area. For a fixed \\(N\\), independent observations with this common event probability give</p>\\[K\\sim\\mathrm{B}(N,q),\\qquad P(K=k)=\\binom{N}{k}q^k(1-q)^{N-k}.\\]\\[P(K\\ge1)=1-(1-q)^N.\\]<p>The measurement is normal; its threshold indicator is binary. Check independence for the actual observations being counted.</p><h2>Selection changes the probability used for counting</h2><p>For independent fresh accepted measurements, calculate the event probability within the accepted region before building the count model. Repeated copies of a reading are dependent. Use a supplied intermediate probability when instructed; otherwise retain calculator precision or propagate the declared table rounding through ratios, expected counts and binomial calculations.</p>",
+      "checks": "<ul><li>Same or different observation; intersection formed; denominator positive; original or accepted population; fixed count; common probability; independence established; intermediate accuracy retained.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Keep the unrounded probability until the count is calculated. An expected count describes an average across repeated samples.</p>"
+    }
+  },
+  "orig_9709_s1_norm_binomial_approximation": {
+    "sections": [
+      {
+        "id": "s1norm-correction",
+        "title": "Translate discrete integers into a continuous region",
+        "label": "Translate discrete integers into a continuous region",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Check the two binomial expected counts. Find the last integer included and place the continuous cutoff half a unit beyond it.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/normal/s1norm-ex-4-01-b.svg",
+              "alt": "Normal curve and probability region from the worked example.",
+              "caption": "<p>Normal curve and probability region from the worked example.</p>",
+              "width": 467,
+              "height": 170
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1norm-check-correction",
+            "title": "Apply a continuity correction",
+            "prompt": "<p>\\(X\\sim B(75,0.4)\\).</p><p>Use a normal approximation to estimate \\(P(X\\le 26)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "0.204697743105"
+              }
+            ],
+            "hint": "<p>Correct normal mean and variance.</p>",
+            "solution": "<p>For \\(X\\sim B(75,0.4)\\), \\(np=30&gt;5\\) and \\(n(1-p)=45&gt;5\\). Use \\(Y\\sim N(30,18)\\). The event includes integer counts 0 to 26. The corrected continuous event is \\(Y&lt;26.5\\). Standardise using \\(\\sqrt{18}\\): \\[\\Phi(\\frac{26.5-30}{\\sqrt{18}})=0.2046977431.\\] This is an approximation, not the exact binomial probability.</p><p><strong>Answer:</strong> 0.205.</p><figure><img src=\"/api/files/pkg_s1norm_d72577fc67b142f80cc17e131788a07c493f481628eacfd644c32e630bf1aa10\" alt=\"Normal curve with the lower-tail region shaded.\"></figure>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>For a strict event such as fewer than 33 successes, 32 is the last included integer and the corrected boundary is 32.5.</p>"
+          },
+          {
+            "kind": "normalLab",
+            "id": "s1norm-lab-correction",
+            "lab": "correction"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Translate discrete integers into a continuous region",
+        "question": "<p>\\(X\\sim B(90,0.4)\\).</p><ol class=\"parts\" type=\"a\"><li><p>Justify whether a normal approximation is appropriate.</p></li><li><p>Estimate \\(P(X&lt;33)\\) using a normal approximation.</p></li></ol>",
+        "solution": [
+          "<p>\\(np=36\\) and \\(nq=54\\). Both are strictly greater than 5, so the syllabus criterion is met.</p>",
+          "<p>For \\(X\\sim B(90,0.4)\\), \\(np=36&gt;5\\) and \\(n(1-p)=54&gt;5\\). Use \\(Y\\sim N(36,21.6)\\). The event includes integer counts 0 to 32. The corrected continuous event is \\(Y&lt;32.5\\). Standardise using \\(\\sqrt{21.6}\\): \\[\\Phi(\\frac{32.5-36}{\\sqrt{21.6}})=0.2257008924.\\] This is an approximation, not the exact binomial probability.</p><p><strong>Answer:</strong> 0.226.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Identify the included integer counts, move to half-integer boundaries, then standardise using the matched normal parameters.</p><h2>Check both strict conditions and match the moments</h2>\\[X\\sim\\mathrm{B}(n,p),\\qquad np&gt;5,\\quad n(1-p)&gt;5.\\]\\[Y\\sim\\mathrm{N}\\bigl(np,np(1-p)\\bigr).\\]<p>The second normal parameter is variance; its positive square root is the standard deviation. Equality with five fails either condition. A constant binomial endpoint model needs exact calculation.</p><h2>Read the largest or smallest included integer</h2><p>For an integer boundary \\(k\\), the standard continuity corrections are</p>\\[X\\le k:\\ Y&lt;k+\\frac{1}{2},\\qquad X&lt;k:\\ Y&lt;k-\\frac{1}{2}.\\]\\[X\\ge k:\\ Y&gt;k-\\frac{1}{2},\\qquad X&gt;k:\\ Y&gt;k+\\frac{1}{2}.\\]<p>Apply the shift to the original count scale before standardising.</p><h2>An exact count becomes a cell of width one</h2>\\[X=k:\\quad k-\\frac{1}{2}&lt;Y&lt;k+\\frac{1}{2}.\\]\\[a\\le X\\le b:\\quad a-\\frac{1}{2}&lt;Y&lt;b+\\frac{1}{2}.\\]<p>Here \\(a,b\\) are included integer endpoints. A continuous point has probability zero; the interval represents a discrete probability mass. Convert strict discrete endpoints to included integers first.</p><h2>Standardise, shade and judge the approximation</h2>\\[z=\\frac{y-np}{\\sqrt{np(1-p)}}.\\]<p>Retain unrounded boundaries and standard scores unless a table route is specified. An event containing every possible count or none has exact probability one or zero. The normal model has unbounded tails and is not renormalised to the count support. Passing both conditions does not guarantee a particular decimal accuracy; compare with the exact binomial sum when needed.</p>",
+      "checks": "<ul><li>Both strict tests; variance versus standard deviation; included integer endpoints; half-unit correction before standardising; correct tail or interval; stated rounding route; approximation sign.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>For a strict event such as fewer than 33 successes, 32 is the last included integer and the corrected boundary is 32.5.</p>"
+    }
+  },
+  "orig_9709_s1_norm_mixed_inverse": {
+    "sections": [
+      {
+        "id": "s1norm-mixed",
+        "title": "Change the random variable when the question changes",
+        "label": "Change the random variable when the question changes",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Start with the normal model for one measurement to find its qualifying probability. Then model a count of independent qualifying observations.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/normal/s1norm-ex-5-01-a.svg",
+              "alt": "Normal curve and probability region from the worked example.",
+              "caption": "<p>Normal curve and probability region from the worked example.</p>",
+              "width": 467,
+              "height": 170
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1norm-check-mixed",
+            "title": "Find the probability of a rounded measurement",
+            "prompt": "<p>\\(X\\sim N(23,2.25)\\). The measurement is rounded to the nearest whole number.</p><p>Find the probability the recorded value is 24.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "0.21078608625"
+              }
+            ],
+            "hint": "<p>Sketch the curve and standardise each boundary.</p>",
+            "solution": "<p>Standardise the boundary value(s), using standard deviation 1.5, not variance: \\[z_1=\\frac{23.5-23}{1.5}=0.333333,\\quad z_2=\\frac{24.5-23}{1.5}=1\\] The required area is \\[\\Phi(1)-\\Phi(0.333333333)=0.2107860863.\\] Retain unrounded values until the end.</p><p><strong>Answer:</strong> 0.211.</p><figure><img src=\"/api/files/pkg_s1norm_eaaae07e4f1693f661e996812aa0b01347e8a60b7ed5016caf46580d784efc9c\" alt=\"Normal curve with the requested interval shaded.\"></figure>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Use continuity correction for a normal approximation to a binomial count. A rounded measurement instead needs its actual rounding boundaries.</p>"
+          },
+          {
+            "kind": "normalLab",
+            "id": "s1norm-lab-mixed",
+            "lab": "mixed"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Change the random variable when the question changes",
+        "question": "<p>The mass of a packet has a normal distribution with mean 250 and standard deviation 8 g. Let \\(X\\) denote the measurement. Underweight means below 240 g; packets are independent.</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(P(X&lt;240)\\).</p></li><li><p>Find the probability that exactly 2 of 12 independent observations satisfy the event.</p></li><li><p>Using a normal approximation, estimate the probability that at least 20 of 150 independent observations satisfy the event.</p></li></ol>",
+        "solution": [
+          "<p>Standardise the boundary value(s), using standard deviation 8, not variance: \\[z=\\frac{240-250}{8}=-1.25\\] The required area is \\[\\Phi((240-250)/8)=0.1056497737.\\] Retain unrounded values until the end.</p><p><strong>Answer:</strong> 0.106.</p>",
+          "<p>Use the single-observation probability \\(p=0.105649774\\). If \\(Y\\) counts the event, \\(Y\\sim B(12,p)\\). Calculate \\(\\binom{12}{2}p^{2}(1-p)^{10}\\).</p><p><strong>Answer:</strong> 0.241.</p>",
+          "<p>For \\(X\\sim B(150,0.10564977366685535)\\), \\(np=15.84746605&gt;5\\) and \\(n(1-p)=134.15253395&gt;5\\). Use \\(Y\\sim N(15.84746605,14.1731848486)\\). The event includes integer counts 20 to 150. The corrected continuous event is \\(Y&gt;19.5\\). Standardise using \\(\\sqrt{14.1731848486}\\): \\[1-\\Phi(\\frac{19.5-15.84746605}{\\sqrt{14.1731848486}})=0.1659738143.\\] This is an approximation, not the exact binomial probability.</p><p><strong>Answer:</strong> 0.166.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Keep each probability attached to its own experiment, then work backwards while preserving the model assumptions.</p><h2>Undo independent repetitions before taking a quantile</h2><p>For independent measurements from one normal model, write \\(F(c)=P(X\\le c)\\).</p>\\[P(\\text{all }n\\text{ below }c)=F(c)^n.\\]\\[P(\\text{at least one above }c)=1-F(c)^n.\\]<p>Recover the single-observation cumulative area first. Then use \\(z=\\Phi^{-1}(F(c))\\) and \\(c=\\mu+\\sigma z\\), with \\(\\sigma&gt;0\\).</p><h2>Weight probabilities for a population mixture</h2>\\[q=wq_A+(1-w)q_B,\\qquad0\\le w\\le1.\\]<p>The component probabilities refer to the same event. Averaging normal parameters does not generally produce the mixture distribution. A proposed mixture probability must lie between its component probabilities. If \\(q_A=q_B\\), that event probability cannot identify the weight.</p><h2>Fresh type choices and one shared type are different experiments</h2><p>Independent trials, each with a fresh type choice, give \\(Y\\sim\\mathrm{B}(n,q)\\). For one shared type, observations are conditionally independent given that type. Calculate the group event \\(H\\) within each component, then combine:</p>\\[P(H)=wP(H\\mid A)+(1-w)P(H\\mid B).\\]<p>Both mechanisms have expected count \\(nq\\), but they can have different count distributions.</p><h2>Check inverse equations before accepting a candidate</h2>\\[x_i=\\mu+\\sigma z_i,\\qquad\\frac{b-np}{\\sqrt{np(1-p)}}=z.\\]<p>In an inverse approximation, \\(b\\) is the continuity-corrected boundary. Test squared roots in the original signed equation. Check positive standard deviation, admissible probabilities, integer trial count and both strict conditions \\(np&gt;5\\), \\(n(1-p)&gt;5\\). Substitute into every original condition; retain the prescribed working precision. An approximate model does not make its inferred probability exact.</p>",
+      "checks": "<ul><li>Correct experiment and conditioning; independence at the right stage; single-event probability recovered; compatible mixture weights; quantile sign; corrected boundary; original equations and parameter domains; final back-substitution.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Use continuity correction for a normal approximation to a binomial count. A rounded measurement instead needs its actual rounding boundaries.</p>"
+    }
+  }
+}

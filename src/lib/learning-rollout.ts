@@ -8,7 +8,7 @@ export function usesSharedCourseReader(slug: string, packageKey?: string, lesson
   return readerCourses.has(slug)
     || (slug === "maths4u-9709-s1" && (packageKey === "9709-s1-representation" || packageKey === "9709-s1-central-tendency" ||
       packageKey === "9709-s1-variation" || packageKey === "9709-s1-probability" || packageKey === "9709-s1-counting" ||
-      packageKey === "9709-s1-distributions" || packageKey === "9709-s1-binomial-geometric"))
+      packageKey === "9709-s1-distributions" || packageKey === "9709-s1-binomial-geometric" || packageKey === "9709-s1-normal"))
     || (slug === "maths4u-9231-fp1" && packageKey === "9231-fp1-polar")
     || (slug === "maths4u-9709-m1" && (packageKey === "9709-m1-kinematics" ||
       packageKey === "9709-m1-forces-and-equilibrium" || packageKey === "9709-m1-newtons-laws" ||

@@ -28,9 +28,12 @@ const WorkEnergyExplorer = dynamic(() => import("./m1-work-energy-explorer"));
 const PowerExplorer = dynamic(() => import("./m1-power-explorer"));
 const RepresentationExplorer = dynamic(() => import("./s1-representation-explorer"));
 const CentreExplorer = dynamic(() => import("./s1-centre-explorer"));
+const NormalExplorer = dynamic(() => import("./s1-normal-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "normalLab":
+      return <NormalExplorer key={block.id} lab={block.lab} />;
     case "centreLab":
       return <CentreExplorer key={block.id} chapter="centre" lab={block.lab} />;
     case "variationLab":

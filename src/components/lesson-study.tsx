@@ -210,6 +210,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "countingLab":
     case "distributionLab":
     case "binomialGeometricLab":
+    case "normalLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;

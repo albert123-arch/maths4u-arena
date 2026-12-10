@@ -35,6 +35,7 @@ const statisticsEditions = {
   counting: { baseline: "1.0.0", add: 35 },
   distributions: { baseline: "1.0.1", add: 35 },
   "binomial-geometric": { baseline: "1.0.1", add: 35 },
+  normal: { baseline: "1.0.1", add: 35 },
 };
 const statisticsFlags = Object.entries(statisticsEditions).filter(([flag]) => process.argv.includes("--" + flag));
 const statsEdition = statisticsFlags[0];
