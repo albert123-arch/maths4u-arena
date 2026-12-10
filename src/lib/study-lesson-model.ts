@@ -59,6 +59,7 @@ export type StudyBlock =
   | { kind: "powersRootsLab"; id: string; lab: import("./powers-roots-model").PowersRootsLab; methods?: import("./powers-roots-model").PowerMethod[] }
   | { kind: "equivalentFormsLab"; id: string; lab: import("./equivalent-forms-model").EquivalentFormsLab; methods?: import("./powers-roots-model").PowerMethod[] }
   | { kind: "orderingLab"; id: string; lab: import("./ordering-model").OrderingLab; methods?: import("./ordering-model").OrderingMethod[]; cards?: string[][] }
+  | { kind: "operationsLab"; id: string; lab: import("./four-operations-model").OperationsLab; methods?: import("./powers-roots-model").PowerMethod[]; orders?: import("./four-operations-model").OrderScenario[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

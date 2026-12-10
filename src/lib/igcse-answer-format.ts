@@ -4,6 +4,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
+  z.object({ kind: z.literal("exact-rational") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
@@ -125,6 +126,8 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "exact-rational":
+      return compareRationalValues(raw, expected) === 0;
     case "comparison-symbol": {
       const aliases: Record<string, string> = { "<=": "≤", ">=": "≥", "!=": "≠", "≦": "≤", "≧": "≥",
         "\\leq": "≤", "\\geq": "≥", "\\neq": "≠" };

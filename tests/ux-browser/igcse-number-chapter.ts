@@ -4,6 +4,7 @@ import { expect, test, type Locator } from "@playwright/test";
 type NumberChapter = {
   prefix: string;
   topics: Record<string, string[]>;
+  tableTopics?: string[];
   labAttribute: string;
   explorerKind: string;
   classroomTopic: string;
@@ -23,11 +24,14 @@ export function checkNumberChapter(settings: NumberChapter) {
         expect((await page.goto(topic(suffix)))?.status()).toBe(200);
         await expect(page.locator("[data-course-reader] h1")).toBeVisible();
         const notes = page.locator("#notes");
-        const diagram = notes.locator('figure img[src*="/assets/study/0580/"]').last();
-        await expect(async () => {
-          await diagram.scrollIntoViewIfNeeded({ timeout: 1500 });
-          await expect.poll(() => diagram.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 1500 }).toBeGreaterThan(0);
-        }).toPass({ timeout: 15000 });
+        if (settings.tableTopics?.includes(suffix)) await expect(notes.locator("table").last()).toBeVisible();
+        else {
+          const diagram = notes.locator('figure img[src*="/assets/study/0580/"]').last();
+          await expect(async () => {
+            await diagram.scrollIntoViewIfNeeded({ timeout: 1500 });
+            await expect.poll(() => diagram.evaluate((img: HTMLImageElement) => img.naturalWidth), { timeout: 1500 }).toBeGreaterThan(0);
+          }).toPass({ timeout: 15000 });
+        }
         for (const name of labs) {
           const lab = notes.locator(`[${settings.labAttribute}="${name}"]`);
           await expect(lab).toHaveCount(1);

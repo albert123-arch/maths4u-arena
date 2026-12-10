@@ -357,3 +357,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Ordering · 11 December 2026
 
 [Chapter 5](arena-stage12g-ordering.md) is complete locally. Three lessons now include six models and exact answers for symbols and ordered values with ties. The edition adds 72 tasks, retains 90 and keeps recurring comparison in an Extended supplement. Source, native and Chromium validation passed.
+
+## Stage 12G · IGCSE 0580 The four operations · 11 December 2026
+
+[Chapter 6](arena-stage12g-four-operations.md) is complete locally. Six lessons include eight models and exact signed and fractional forms. The edition adds 103 tasks and retains 180. Source, native and Chromium checks passed for both paper calculator settings.

@@ -52,7 +52,7 @@ def format_text(text):
         return '$' + base + '^{' + exponent.translate(digits) + '}$'
 
     return render(''.join(part if i % 2 else math.sub(token, part)
-                          for i, part in enumerate(re.split(r'(\$\$?.*?\$\$?)', text, flags=re.S))))
+                          for i, part in enumerate(re.split(r'(\$\$?.*?\$\$?|\\\(.*?\\\)|\\\[.*?\\\])', text, flags=re.S))))
 
 
 def fields(row):
@@ -398,7 +398,7 @@ def sets_teaching(archive, prefix, lesson, baseline):
     return dict(sections=sections, examples=examples, extraPractice=[])
 
 
-def sets_paper(archive, prefix, row, index, markup=sets_text):
+def sets_paper(archive, prefix, row, index, markup=sets_text, mark=sets_marks):
     problem = markup(row['question'])
     if row['type'] == 'mcq':
         options = [item['text'] if isinstance(item, dict) else item for item in row['options']]
@@ -407,7 +407,7 @@ def sets_paper(archive, prefix, row, index, markup=sets_text):
         asset = public_diagram(archive, prefix, Path(row['diagram']['student_svg']).name, 'sets-and-venn')
         problem += f'<p><img src="{asset["src"]}" alt="Venn diagram" width="{asset["width"]}" height="{asset["height"]}"></p>'
     marking = '<ul>' + ''.join('<li>' + mark['code'] + ' ' + mark['description_html'] + '</li>'
-                               for mark in sets_marks(row, markup)) + '</ul>'
+                               for mark in mark(row, markup)) + '</ul>'
     return dict(id=row['id'], title=f'Question {index}', marks=row.get('marks', 1), question=problem,
                 solution=markup(row['correct_answer'] + '\n\n' + row['solution']), marking=marking)
 
@@ -674,8 +674,8 @@ def equivalent_fields(row):
     return [dict(key='answer', label=label, type='number', expected=expected, igcse_format=descriptor)]
 
 
-def lesson_paper(archive, prefix, ident, title, minutes, rows, intro, tier, markup, gated=False):
-    questions = [sets_paper(archive, prefix, row, i, markup) for i, row in enumerate(rows, 1)]
+def lesson_paper(archive, prefix, ident, title, minutes, rows, intro, tier, markup, gated=False, mark=sets_marks):
+    questions = [sets_paper(archive, prefix, row, i, markup, mark) for i, row in enumerate(rows, 1)]
     return dict(id=ident, title=title, label=title, minutes=minutes, level='extension' if tier == 'extended' else 'further',
                 syllabusTier=tier, intro=render(intro),
                 blocks=[dict(kind='paperTest', id=ident, questions=questions, **({'gated': True} if gated else {}))])
@@ -984,8 +984,192 @@ def generate_ordering(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def operations_text(text):
+    # This source uses the TeX parenthesis delimiters and literal currency dollars.
+    return format_text(text.replace('$', 'CURRENCYDOLLAR')).replace('CURRENCYDOLLAR', '&#36;')
+
+
+def operations_marks(row, markup):
+    if not row.get('mark_scheme'):
+        return [dict(code='B1', marks=1, description_html=markup(row['correct_answer']))]
+    marks = []
+    available = set()
+    for entry in row['mark_scheme']:
+        parts = [entry['id'] + '. ' + entry['criterion']]
+        if dep := entry.get('dependent_on'):
+            assert dep in available
+            parts.append('Depends on ' + dep + '.')
+        if entry.get('follow_through'):
+            parts.append('Allow the specified follow through from the preceding result.')
+        available.add(entry['id'])
+        marks.append(dict(code=entry['code'], marks=entry['marks'], description_html=markup(' '.join(parts))))
+    assert sum(mark['marks'] for mark in marks) == row['marks']
+    return marks
+
+
+def operations_question(row, key):
+    uid = row['id']
+    fields = []
+    form = row['accepted_answer_formats']['kind']
+    if row['type'] == 'mcq':
+        assert row['correct_answer'] in row['options']
+        options = dict(zip('ABCDE', row['options']))
+        answer, = (k for k, value in options.items() if value == row['correct_answer'])
+        fields = [dict(key='answer', label='Answer', type='choice', expected=answer,
+                       options={k: operations_text(value) for k, value in options.items()})]
+    elif row['type'] == 'short_answer':
+        if form == 'exact-number':
+            fields = [dict(key='answer', type='number', label='Exact answer',
+                           expected=row['correct_answer'].replace('−', '-'), igcse_format={'kind': 'exact-rational'})]
+        else:
+            converted = {'type':'short-answer', 'accepted_answer_formats':{**row['accepted_answer_formats'],
+                         'kind':'simplest-fraction' if form == 'fraction' else form}}
+            fields = equivalent_fields({**row, **converted})
+    else:
+        assert row['type'] == 'exam'
+    markings = operations_marks(row, operations_text)
+    parts = {}
+    for original, criterion in zip(row.get('mark_scheme') or [{}], markings, strict=True):
+        parts.setdefault(original.get('part_id', 'a'), []).append(criterion)
+    for part in row.get('parts', []):
+        assert sum(m['marks'] for m in parts[part['part_id']]) == part['marks']
+    mode = 'Calculator' if row['calculator'] == 'calculator' else 'Non-calculator'
+    label = {'mcq':'Concept check', 'short_answer':'Short answer', 'exam':'Written practice'}[row['type']]
+    return dict(id=uid, family_uid=uid, lesson=key, title=label + (' · ' + mode if mode == 'Calculator' else ''),
+        collection='short' if fields else 'exam', fields=fields, marks=row.get('marks', 1),
+        prompt_html=operations_text(row['question']), hint_html=operations_text(row['hint']),
+        answer_html=operations_text(row['correct_answer']), solution_html=operations_text(row['solution']),
+        difficulty={'Foundation': 1, 'Core': 2, 'Exam Standard': 3, 'Advanced': 4}[row['difficulty']],
+        parts=[dict(label=label, marking_criteria=marks) for label, marks in parts.items()],
+        verification=f'Original owner item {uid}. {row["tier"]}. {mode}. {row["ao"]}. '
+                     + ', '.join([*row['calculator_papers'], *row['skill_tags']]))
+
+
+def generate_operations(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'd1fbef88844ecc724f63f2ce2499fe3793f0b11fd439c1f8c73ac0d6dcb3d159'
+    slug = 'four-operations'
+    bank = json.loads((content / (slug + '-v1.json')).read_bytes())
+    baseline = json.loads((content / (slug + '-study.json')).read_bytes())
+    active = {l['key']: l['id'] for l in bank['lessons']}
+    keys = {'signed_add':'signed', 'signed_mult':'signed', 'fraction_add':'fraction-add-subtract',
+            'fraction_mult':'fraction-multiply-divide', 'order':'operation-order'}
+    decimal_add = {25, 27, 59, 60, 64, 101, 104}
+    assert set(active) == set(keys.values()) | {'decimal-add-subtract', 'decimal-multiply-divide'}
+    with ZipFile(path) as archive:
+        name, = [name for name in archive.namelist() if name.endswith('questions/question_bank.json')]
+        prefix = name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = load('questions/question_bank.json')
+        source = load('theory/lessons.json')
+        assert len(rows) == len({r['id'] for r in rows}) == 140
+        assert [r['topic_key'] for r in source] == [r['proposed_topic_key'] for r in load('coverage/topic_map.json')]
+        seen = {normal(q['prompt_html']): q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        duplicates = {
+            45: 'igcse-0580-operations-signed-P2-0',
+            51: 'igcse-0580-operations-signed-P3-0',
+            52: 'igcse-0580-operations-signed-P5-0',
+            60: 'igcse-0580-operations-decimal-add-subtract-P1-0',
+            90: 'igcse-0580-operations-operation-order-P3-0',
+        }
+        for row in rows:
+            if row['type'] in ('diagnostic', 'test'):
+                continue
+            number = int(row['id'][-3:])
+            if kept := duplicates.get(number):
+                assert kept in seen.values()
+                skipped[row['id']] = kept
+                continue
+            key = keys[row['topic_key']] if row['topic_key'] != 'decimal' else (
+                'decimal-add-subtract' if number in decimal_add else 'decimal-multiply-divide')
+            fingerprint = normal(operations_text(row['question']))
+            if fingerprint in seen:
+                skipped[row['id']] = seen[fingerprint]
+                continue
+            seen[fingerprint] = row['id']
+            questions.append(operations_question(row, key))
+
+        lessons = {uid: dict(sections=[], examples=[], extraPractice=[], revision=baseline[uid]['revision'])
+                   for uid in active.values()}
+        catalogue = load('interactive/catalogue.json')
+        executable_reference = archive.read(prefix + 'interactive/ui.js').decode('utf-8')
+        order_literal = re.search(r'const ORDER=(\[.+?\]);', executable_reference)[1]
+        orders = literal_eval(re.sub(r'(?<=\{|,)(name|steps):', r'"\1":', order_literal))
+        methods = literal_eval(re.search(r'const CASES=(\[.+?\]);', executable_reference)[1])
+        assert len(orders) == 4 and len(methods) == 10
+        for order in orders:
+            assert all(step[2] in step[1] for step in order['steps'])
+            assert all(first[3] == second[0] for first, second in zip(order['steps'], order['steps'][1:]))
+        extras = {'decimal':['decimal-scaling.svg'], 'fraction_add':['mixed-number.svg']}
+
+        def teaching(row, key, heading, examples, ideas, visual_names, models):
+            uid = active[key]
+            lesson = lessons[uid]
+            blocks = [dict(kind='text', title='Prerequisite knowledge', html=operations_text(row['prerequisite_knowledge'])),
+                      dict(kind='key', html=operations_text('\n\n'.join(ideas)))]
+            if key == 'decimal-add-subtract':
+                table = '| Units | Tenths | Hundredths | Thousandths |\n|---|---|---|---|\n| 6 | 3 | 0 | 7 |\n| 2 | 8 | 0 | 0 |'
+                blocks.append(dict(kind='text', title='Align the decimal places', html=render(table)))
+            for name in visual_names:
+                caption = name.removesuffix('.svg').replace('-', ' ').capitalize()
+                blocks.append(dict(kind='figure', figure=dict(**public_diagram(archive, prefix, name, slug),
+                                                             alt=caption, caption=render(caption))))
+            for example in examples:
+                blocks.append(dict(kind='example', index=len(lesson['examples']), tryFirst=True))
+                lesson['examples'].append(dict(title='Apply the method', question=operations_text(example['question']),
+                                               solution=[operations_text(example['solution'])]))
+            if key != 'decimal-add-subtract':
+                question, answer = row['stop_and_think']
+                blocks.append(dict(kind='further', title='Stop and think', html=operations_text(question + '\n\n' + answer)))
+            blocks.extend(dict(kind='mistake', html=operations_text(text)) for text in row['common_mistakes']
+                          if key != 'decimal-add-subtract' or 'align' in text.lower())
+            blocks.extend(dict(kind='tip', html=operations_text(text)) for text in row['exam_tips'])
+            for model in models:
+                data = {'orders': orders} if model == 'orderlab' else {'methods': methods} if model == 'methodlab' else {}
+                blocks.append(dict(kind='operationsLab', id=uid + '-' + model, lab=model, **data))
+            check = next(q for q in questions if q['lesson'] == key and q['collection'] == 'short'
+                         and q['fields'][0]['type']=='number'
+                         and (key != 'signed' or (int(q['id'][-3:]) >= 51) == (row['topic_key'] == 'signed_mult')))
+            blocks.append(dict(kind='check', id=uid + '-' + row['topic_key'] + '-check', title='Your turn',
+                               prompt=check['prompt_html'], fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']))
+            blocks.append(dict(kind='text', title='Summary', html=operations_text(row['summary'])))
+            lesson['sections'].append(dict(id=uid + '-' + row['topic_key'], title=heading, label=heading,
+                minutes=13, level='core', intro=operations_text('\n\n'.join(row['learning_objectives'])), blocks=blocks))
+
+        for row in source:
+            key = row['topic_key']
+            models = [m['id'] for m in catalogue if m['topic_key'] == key]
+            visuals = [row['visual'], *extras.get(key, [])]
+            if key == 'decimal':
+                teaching(row, 'decimal-add-subtract', 'Align decimal places', row['worked_examples'][:2], row['key_ideas'][:1], [], [])
+                teaching(row, 'decimal-multiply-divide', 'Scale products and quotients', row['worked_examples'][2:], row['key_ideas'][1:], visuals, models)
+            else:
+                teaching(row, keys[key], row['title'], row['worked_examples'], row['key_ideas'], visuals, models)
+
+        first, last = (lessons[active[key]]['sections'] for key in ('signed', 'operation-order'))
+        diagnostics = [r for r in rows if r['type'] == 'diagnostic']
+        assert len(diagnostics) == 12
+        first.append(lesson_paper(archive, prefix, '0580-operations-diagnostic', 'Prerequisite diagnostic', 14, diagnostics,
+            'Complete these twelve short questions before studying the chapter.', 'core', operations_text, mark=operations_marks))
+        for name, mode in [('A', 'Non-calculator'), ('B', 'Calculator allowed')]:
+            test = [r for r in rows if r.get('assessment') == name]
+            assert len(test) == 10 and sum(r['marks'] for r in test) == 30
+            last.append(lesson_paper(archive, prefix, '0580-operations-test-' + name, 'Chapter Test ' + name,
+                36, test, mode + '. Allow 36 minutes for 30 marks. Show your working.', 'core', operations_text, True, mark=operations_marks))
+        mixed_ids = set(load('assessments/Mixed_Practice.json')['question_ids'])
+        practice = sorted((r for r in rows if r['id'] in mixed_ids and r['id'] not in skipped),
+                          key=lambda r: sha256(r['id'].encode()).hexdigest())
+        last.append(lesson_paper(archive, prefix, '0580-operations-mixed', 'Mixed practice', 30, practice,
+            'Choose a method before opening the solution.', 'core', operations_text, mark=operations_marks))
+    emit(content / (slug + '-stage12g-bank.json'), dict(version='1.1.0', questions=questions))
+    emit(content / (slug + '-stage12g-study.json'), lessons)
+    print(json.dumps(dict(sha256=digest, imported=len(questions), skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
-                 '--ordering': generate_ordering}.get(
+                 '--ordering': generate_ordering, '--four-operations': generate_operations}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

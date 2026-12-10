@@ -3,11 +3,15 @@ import { commonDivisor } from "./igcse-answer-format";
 export type EquivalentFormsLab = "bar" | "eq" | "mix" | "grid" | "cv" | "rec" | "ld" | "method";
 
 export function reducedFraction(n: bigint, d: bigint) {
+  if (!d) throw Error("Zero denominator");
+  if (d < BigInt(0)) { n = -n; d = -d; }
   const divisor = commonDivisor(n, d);
   return { n: n / divisor, d: d / divisor };
 }
 
 export function terminatingDecimal(n: bigint, d: bigint) {
+  const sign = n < BigInt(0) ? "-" : "";
+  if (sign) n = -n;
   const whole = n / d;
   let remainder = n % d;
   let digits = "";
@@ -16,7 +20,7 @@ export function terminatingDecimal(n: bigint, d: bigint) {
     digits += String(value / d);
     remainder = value % d;
   }
-  return remainder ? undefined : String(whole) + (digits ? "." + digits : "");
+  return remainder ? undefined : sign + whole + (digits ? "." + digits : "");
 }
 
 export function decimalFraction(value: string) {
