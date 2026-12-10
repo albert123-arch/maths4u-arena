@@ -7,7 +7,7 @@ const epsilon = 1e-9;
 const gravity = 10;
 const clean = (value: number) => Math.abs(value) < epsilon ? 0 : value;
 
-function frictionState(mass: number, coefficient: number, required: number, drive: number, velocity: number) {
+export function frictionState(mass: number, coefficient: number, required: number, drive: number, velocity: number) {
   const contact = required >= -epsilon;
   const reaction = Math.max(0, required);
   const limit = coefficient * reaction;

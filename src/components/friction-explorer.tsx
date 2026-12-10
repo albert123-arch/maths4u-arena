@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { Button, Select } from "./controls";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
-import { ForceArrows, MotionTrack, type Arrow, type Track } from "./mechanics-lab-diagrams";
+import { ForceArrows, type Arrow } from "./mechanics-lab-diagrams";
+import { MotionControls, type PhaseTrack } from "./mechanics-motion-controls";
 import { checkForceDiagram, forceDirections, type DiagramChoices, type ForceName } from "@/lib/force-lab-model";
 import { changeSurface, contactResultant, equilibriumRange, frictionDriveCoast, frictionIncline,
   roughWire, uphillAndReturn, wireRanges, type ForceRange, type FrictionLab } from "@/lib/friction-lab-model";
 
 type Control = readonly [key: string, label: string, min: number, max: number, step: number, initial: number];
 type Metric = [label: string, value: string | number, unit?: string];
-type FrictionTrack = Omit<Track, "at"> & { at(time: number): ReturnType<Track["at"]> & { phase: string } };
 type Report = { metrics: Metric[]; arrows?: Arrow[]; slope?: number; ranges?: ForceRange[];
-  track?: FrictionTrack; event?: number; stop?: number; note?: string };
+  track?: PhaseTrack; event?: number; stop?: number; note?: string };
 type Settings = Record<string, number>;
 
 const mass = ["mass", "Mass (kg)", 2, 30, 1, 10] as const;
@@ -138,36 +138,6 @@ function FrictionDiagramCheck() {
       {!!review.extra.length && <p>Remove {names(review.extra)}.</p>}
     </> : <p>All forces and directions are correct.</p>)}</div>
   </details>;
-}
-
-function MotionControls({ result }: { result: Report & { track: NonNullable<Report["track"]> } }) {
-  const id = useId();
-  const [time, setTime] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [graph, setGraph] = useState<"position" | "velocity" | "acceleration">("velocity");
-  const { duration } = result.track;
-  useEffect(() => {
-    if (!playing || time >= duration) return;
-    const timer = window.setTimeout(() => setTime(value => Math.min(value + duration / 100, duration)), 45);
-    return () => window.clearTimeout(timer);
-  }, [playing, time, duration]);
-  const sample = result.track.at(time);
-  const jump = (time: number) => { setPlaying(false); setTime(time); };
-  return <>
-    <label htmlFor={id + "time"}>Fraction of motion</label>
-    <input id={id + "time"} type="range" min="0" max="1" step="0.01" value={time / duration}
-      onChange={event => jump(Number(event.target.value) * duration)} />
-    <p><Button type="button" onClick={() => { if (time >= duration) setTime(0); setPlaying(true); }}>Play</Button>{" "}
-      <Button type="button" onClick={() => setPlaying(false)}>Pause</Button>{" "}
-      {result.event !== undefined && <Button type="button" onClick={() => jump(result.event!)}>Show phase boundary</Button>}{" "}
-      {result.stop !== undefined && Number.isFinite(result.stop) && <Button type="button" onClick={() => jump(result.stop!)}>Show first rest</Button>}</p>
-    <label htmlFor={id + "graph"}>Graph</label>
-    <Select id={id + "graph"} value={graph} onChange={event => setGraph(event.target.value as typeof graph)}>
-      <option value="position">Displacement</option><option value="velocity">Velocity</option><option value="acceleration">Acceleration</option>
-    </Select>
-    <MotionTrack track={result.track} time={time} graph={graph} eventTime={result.event} stopTime={result.stop} />
-    <p role="status">{sample.phase} · {format(time)} s · {format(sample.position)} m · {format(sample.velocity)} m/s · {format(sample.acceleration)} m/s²</p>
-  </>;
 }
 
 export default function FrictionExplorer({ lab }: { lab: FrictionLab }) {

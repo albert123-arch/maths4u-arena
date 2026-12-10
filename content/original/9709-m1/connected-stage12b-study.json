@@ -1,0 +1,1528 @@
+{
+  "orig_9709_m1_dyn_connections": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch05-module-02",
+        "title": "Modelling Connections",
+        "label": "Modelling Connections",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Interpret light, rigid, inextensible, taut and slack connections; determine the consequences for tension and acceleration.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A light rigid rod can push or pull. A light rope or string can pull but cannot push. A taut inextensible string imposes a constant-length constraint.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/rope_and_rod.svg",
+              "alt": "Modelling Connections",
+              "caption": "<p>Modelling Connections</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A light connector has negligible mass. A rigid rod keeps the separation of its endpoints fixed; for two bodies moving along the same straight line this gives the same signed acceleration. A string is inextensible if its length does not change. While taut over a fixed smooth pulley, an increase in one straight section is balanced by an equal decrease in the other, so speed and acceleration magnitudes coincide in the usual one-to-one arrangement. With the same downward positive axis on both hanging bodies, \\(y_A+y_B=\\mathrm{constant}\\) and \\(a_A+a_B=0\\).</p><p>In the ideal model, a light string passing over a smooth pulley has the same tension magnitude on either side. This is a force assumption, distinct from the length constraint. Separate strings need not have equal tensions.</p><p>A negative signed tension in a rod means compression (thrust). A negative tension in a rope is impossible; reject the taut assumption and analyse the resulting slack phase. At \\(T=0\\) inspect the actual length and subsequent tendency rather than declaring slack automatically. Slack or broken strings carry no tension. An inextensible string that becomes taut again can cause an impulsive interaction; do not apply the old constant-acceleration model through that event.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-02-explorer",
+            "lab": "car-trailer"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-003",
+            "prompt": "<p>Two bodies A (8 kg) and B (2 kg) move right, A in front. A forward force of 8 N acts on A. Resistances of 32 N and 2 N act on A and B respectively. They are first joined by a light rigid rod.</p><p>Find the signed common acceleration, right positive.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "-13/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-13/5",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Consider the complete system.</p>",
+            "solution": "<p>\\((8+2)a=8-32-2\\). Therefore \\(- \\frac{13}{5}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately -2.6 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Which assumption gives equal tension, and which gives equal speed magnitudes in a simple fixed-pulley system?",
+            "html": "<p>Light string and smooth pulley give equal tension; a taut, inextensible string with one-to-one geometry gives equal speed magnitudes.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating ‘light’ as ‘inextensible’; making every tension in a multi-string system equal; interpreting a negative rope tension as thrust.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State assumptions as mathematical consequences. Do not simply list ‘light, smooth, inextensible’ without explaining their role.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Check which constraints apply before solving. Rods allow signed compression; strings require nonnegative tension.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-03",
+        "title": "Whole System and Individual Bodies",
+        "label": "Whole System and Individual Bodies",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose a suitable system boundary, find common acceleration and recover internal forces using separate equations.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For collinear bodies with the same signed acceleration, the external resultant equals total mass times acceleration. Internal forces cancel.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/system_boundary.svg",
+              "alt": "Whole System and Individual Bodies",
+              "caption": "<p>Whole System and Individual Bodies</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/tow_bar.svg",
+              "alt": "Whole System and Individual Bodies",
+              "caption": "<p>Whole System and Individual Bodies</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let A lead B along a straight track. Choose forwards as positive and call the signed external longitudinal forces (excluding the connector) \\(P_A\\) and \\(P_B\\). Draw the rod force as a tension T: it acts backwards on A and forwards on B. The individual equations are \\(P_A-T=m_Aa\\) and \\(P_B+T=m_Ba\\). Adding gives</p><p>\\[a=\\frac{P_A+P_B}{m_A+m_B}.\\]</p><p>Substitute into either individual equation, for example \\(T=m_Ba-P_B\\). Check the second equation to detect sign errors. A negative signed acceleration means the acceleration is opposite the chosen positive direction, not that a mass or a force magnitude is negative.</p><p>If particles move along different straight paths (for example through a pulley arrangement), apply Newton’s second law separately along each path. Add scalar equations written with compatible directions to eliminate tension. Do not combine nonparallel accelerations as though they were the same vector.</p><p>For inverse problems, use the measured acceleration or obtain it from SUVAT before solving for the unknown mass or force.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-03-explorer",
+            "lab": "system-boundary"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-007",
+            "prompt": "<p>On a smooth horizontal track, a 7 kg trolley A pulls a 5 kg trolley B using a light taut inextensible string. A force of 35 N acts on A along the track.</p><p>Find the common acceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "35/12",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "35/12",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Internal tension cancels.</p>",
+            "solution": "<p>For the whole system, \\(35=(7+5)a\\). Therefore \\(\\frac{35}{12}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 2.92 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A cart and trailer move at constant velocity against resistance. Can their connector have a non-zero tension?",
+            "html": "<p>Yes. The rear body needs a tension to balance its resistance, despite its zero resultant force.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Including both internal connector forces in a whole-system resultant; using the total mass in an equation for the trailer alone.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the system equation first if acceleration is unknown. Then isolate the body with the fewest unknown forces.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The system determines acceleration; a suitable subsystem determines the connector force.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-04",
+        "title": "Tension, Thrust and Tow-bars",
+        "label": "Tension, Thrust and Tow-bars",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find tension or thrust for vehicles with resistances, including gradients, braking and maximum permitted loads.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Assume the tow-bar is in tension; the sign of the computed T identifies the type of connector force.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/tow_bar.svg",
+              "alt": "Tension, Thrust and Tow-bars",
+              "caption": "<p>Tension, Thrust and Tow-bars</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/rope_and_rod.svg",
+              "alt": "Tension, Thrust and Tow-bars",
+              "caption": "<p>Tension, Thrust and Tow-bars</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Take forwards as positive on a level road. For car mass \\(m_A\\), trailer mass \\(m_B\\), engine drive P and resistances \\(r_A,r_B\\) opposing forward motion,</p><p>\\[P-r_A-r_B=(m_A+m_B)a,\\qquad T-r_B=m_Ba.\\]</p><p>If \\(T&gt;0\\), the bar is in tension. If \\(T&lt;0\\), the force is a thrust of magnitude \\(-T\\). If \\(T=0\\), the connector exerts no longitudinal force. Deceleration alone does not imply thrust: the rear body may have greater resistance per kilogram and require a forward pull to keep up. For a rope, a negative required T means the bodies cannot remain constrained by a taut rope.</p><p>On an uphill road of angle \\(\\alpha\\), include the downslope components \\(m_Ag\\sin\\alpha\\) and \\(m_Bg\\sin\\alpha\\). The common acceleration becomes \\((P-r_A-r_B)/(m_A+m_B)-g\\sin\\alpha\\). The trailer equation is \\(T-r_B-m_Bg\\sin\\alpha=m_Ba\\). With fixed drive and resistances on the same straight slope, gravity changes acceleration but cancels from the expression for the signed connector force. For downhill positive use the correct positive weight components.</p><p>When the engine switches off or braking begins, construct a new force diagram and calculate a new acceleration and connector force. Use SUVAT only while each set of forces stays constant and before reversal or rest. For a maximum permitted tension, solve the inequality \\(T\\leq T_{\\max}\\), and include any additional driving or compression limits stated in the problem.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-04-explorer",
+            "lab": "car-trailer"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-011",
+            "prompt": "<p>A vehicle of mass 500 kg tows a trailer of mass 300 kg along a straight level road. The engine produces 1658 N; resistances are 22 N on the vehicle and 34 N on the trailer. A light rigid tow-bar joins them.</p><p>Find the acceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "801/400",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "801/400",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Treat both as one system.</p>",
+            "solution": "<p>\\(1658-22-34=(500+300)a\\). Therefore \\(\\frac{801}{400}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 2 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · Both vehicles are slowing down. Must a rigid tow-bar be in compression?",
+            "html": "<p>No. The sign of \\(T=m_Ba+r_B\\) decides. For large rear resistance, T may remain positive even if a is negative.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reporting a negative magnitude; forgetting resistances during braking; reusing the old acceleration after changing engine force.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make a final explicit statement ‘tension’ or ‘thrust’ with a positive magnitude. Keep the signed value in algebra.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use a consistent signed convention, calculate the whole-system acceleration, and interpret T from the trailer equation.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-05",
+        "title": "Multiple Connected Bodies",
+        "label": "Multiple Connected Bodies",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate different coupling and contact forces in trains, chains and multiple-body systems.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Cut the system at the connector you need, and include all bodies on one side of that cut.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/train_cut.svg",
+              "alt": "Multiple Connected Bodies",
+              "caption": "<p>Multiple Connected Bodies</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>A locomotive pulls several wagons. First find the common acceleration from total mass and all external longitudinal forces. For the coupling immediately in front of wagon j, consider wagon j and every wagon behind it. Internal forces within that rear subsystem cancel. If the wagons travel forwards on a level track,</p><p>\\[T_j-\\sum_{i=j}^n r_i=a\\sum_{i=j}^n m_i.\\]</p><p>This works for tension and signed thrust in rigid rods. The largest force is not necessarily in the first coupling if external forces or braking conditions differ. Redistribution of a fixed load leaves the whole-system acceleration unchanged only if total external forces remain unchanged; individual coupling loads can change.</p><p>For vertical strings supporting a chain at rest, the tension at any level equals the total weight of the masses below that level. If the chain accelerates, use Newton’s law instead of simply adding weights.</p><p>For blocks in contact rather than joined by a rod, normal contact forces can push but cannot pull. A negative computed contact force means that a maintained-contact assumption is invalid. Use the smallest subsystem that gives the desired force.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-05-explorer",
+            "lab": "train-couplings"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-019",
+            "prompt": "<p>A locomotive and two wagons have masses 22, 6 and 6 kg, in that order. They move along a level track. Resistances are 2, 3 and 1 N respectively, and the locomotive provides 122 N. Couplings are light rigid rods.</p><p>Find the acceleration.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "58/17",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "58/17",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Use the complete train.</p>",
+            "solution": "<p>\\(122-6=34a\\). Therefore \\(\\frac{58}{17}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.41 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · The same total cargo moves from the last wagon to the first. What remains unchanged if the external drive and all resistances are unchanged?",
+            "html": "<p>The total mass and acceleration. Some coupling forces change because the mass behind each coupling changes.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Giving every coupling the same force; counting the locomotive mass in the rear subsystem.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Mark the cut on your diagram and circle the bodies behind it. This makes the mass and resistance sums visible.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The same acceleration does not imply the same internal force; use a cut through the connector.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Modelling Connections",
+        "question": "<p>Two bodies A (4 kg) and B (5 kg) move right, A in front. A forward force of 4 N acts on A. Resistances of 16 N and 5 N act on A and B respectively. They are first joined by a light rigid rod.</p><ol class=\"parts\" type=\"a\"><li><p>Find the signed common acceleration, right positive.</p></li><li><p>Find the magnitude of the thrust in the rod.</p></li><li><p>If the rod is replaced by a light rope, explain why the same model is invalid.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\((4+5)a=4-16-5\\). Therefore \\(- \\frac{17}{9}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately -1.89 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) Assuming tension positive, \\(T-5=5a\\), giving \\(T=- \\frac{40}{9}\\) N. The sign indicates compression. Therefore \\(\\frac{40}{9}\\) N. (Approximately 4.44 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) A negative tension is not physically possible for a rope. Recalculate the accelerations separately with zero tension.</p>"
+        ]
+      },
+      {
+        "title": "Whole System and Individual Bodies",
+        "question": "<p>On a smooth horizontal track, a 4 kg trolley A pulls a 5 kg trolley B using a light taut inextensible string. A force of 19 N acts on A along the track.</p><ol class=\"parts\" type=\"a\"><li><p>Find the common acceleration.</p></li><li><p>Find the tension.</p></li><li><p>Explain why tension is not included in the whole-system equation.</p></li></ol>",
+        "solution": [
+          "<p>(a) For the whole system, \\(19=(4+5)a\\). Therefore \\(\\frac{19}{9}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 2.11 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) For B, \\(T=5a\\). Therefore \\(\\frac{95}{9}\\) N. (Approximately 10.6 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) The forces of the connector on A and B cancel when summed along the track.</p>"
+        ]
+      },
+      {
+        "title": "Tension, Thrust and Tow-bars",
+        "question": "<p>A vehicle of mass 400 kg tows a trailer of mass 500 kg along a straight level road. The engine produces 1854 N; resistances are 21 N on the vehicle and 32 N on the trailer. A light rigid tow-bar joins them.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration.</p></li><li><p>Find the force in the tow-bar.</p></li><li><p>Give the type of force in the tow-bar.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(1854-21-32=(400+500)a\\). Therefore \\(\\frac{1801}{900}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 2 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(T-32=500a\\). It is tension because \\(T&gt;0\\). Therefore \\(\\frac{9293}{9}\\) N. (Approximately 1.03e+03 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) The tow-bar pulls the trailer forward and pulls back on the vehicle.</p>"
+        ]
+      },
+      {
+        "title": "Multiple Connected Bodies",
+        "question": "<p>A locomotive and two wagons have masses 9, 5 and 3 kg, in that order. They move along a level track. Resistances are 2, 3 and 1 N respectively, and the locomotive provides 58 N. Couplings are light rigid rods.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration.</p></li><li><p>Find the tension in the first coupling.</p></li><li><p>Find the tension in the second coupling.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(58-6=17a\\). Therefore \\(\\frac{52}{17}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.06 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) For both wagons, \\(T_1-4=(5+3)a\\). Therefore \\(\\frac{484}{17}\\) N. (Approximately 28.5 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) For the final wagon, \\(T_2-1=3a\\). Therefore \\(\\frac{173}{17}\\) N. (Approximately 10.2 N to 3 s.f. where rounding is needed.)</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-001",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 3 kg particle experiences a resultant of 10 N.</p><p>Find the acceleration.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "10/3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10/3",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Use Newton’s second law.</p>",
+        "solution": "<p>\\(10=3a\\). Therefore \\(\\frac{10}{3}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.33 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-002",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 4 kg particle experiences a resultant of 15 N.</p><p>Find the acceleration.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "15/4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "15/4",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Use Newton’s second law.</p>",
+        "solution": "<p>\\(15=4a\\). Therefore \\(\\frac{15}{4}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.75 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-003",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 5 kg particle experiences a resultant of 20 N.</p><p>Find the acceleration.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s²)",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "precision": "3sf",
+              "unit": "m/s²"
+            }
+          }
+        ],
+        "hint": "<p>Use Newton’s second law.</p>",
+        "solution": "<p>\\(20=5a\\). Therefore \\(4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-004",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve the simultaneous equations \\(x+y=7\\) and \\(2x-y=-1\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find x.</p></li><li><p>Find y.</p></li></ol>",
+        "fields": [
+          {
+            "key": "part-a",
+            "type": "number",
+            "label": "Part (a) · Answer",
+            "expected": "2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "2",
+              "precision": "3sf",
+              "unit": ""
+            }
+          },
+          {
+            "key": "part-b",
+            "type": "number",
+            "label": "Part (b) · Answer",
+            "expected": "5",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "5",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<ol class=\"parts\" type=\"a\"><li><p>Eliminate y.</p></li><li><p>Substitute.</p></li></ol>",
+        "solution": "<ol class=\"parts\" type=\"a\"><li><p>Adding gives \\(3x=6\\). Therefore \\(2\\).</p></li><li><p>\\(y=7-x\\). Therefore \\(5\\).</p></li></ol>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-005",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve the simultaneous equations \\(x+y=10\\) and \\(2x-y=-1\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find x.</p></li><li><p>Find y.</p></li></ol>",
+        "fields": [
+          {
+            "key": "part-a",
+            "type": "number",
+            "label": "Part (a) · Answer",
+            "expected": "3",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "3",
+              "precision": "3sf",
+              "unit": ""
+            }
+          },
+          {
+            "key": "part-b",
+            "type": "number",
+            "label": "Part (b) · Answer",
+            "expected": "7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<ol class=\"parts\" type=\"a\"><li><p>Eliminate y.</p></li><li><p>Substitute.</p></li></ol>",
+        "solution": "<ol class=\"parts\" type=\"a\"><li><p>Adding gives \\(3x=9\\). Therefore \\(3\\).</p></li><li><p>\\(y=10-x\\). Therefore \\(7\\).</p></li></ol>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-006",
+        "title": "Prerequisite check",
+        "prompt": "<p>Solve the simultaneous equations \\(x+y=13\\) and \\(2x-y=-1\\).</p><ol class=\"parts\" type=\"a\"><li><p>Find x.</p></li><li><p>Find y.</p></li></ol>",
+        "fields": [
+          {
+            "key": "part-a",
+            "type": "number",
+            "label": "Part (a) · Answer",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "precision": "3sf",
+              "unit": ""
+            }
+          },
+          {
+            "key": "part-b",
+            "type": "number",
+            "label": "Part (b) · Answer",
+            "expected": "9",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "9",
+              "precision": "3sf",
+              "unit": ""
+            }
+          }
+        ],
+        "hint": "<ol class=\"parts\" type=\"a\"><li><p>Eliminate y.</p></li><li><p>Substitute.</p></li></ol>",
+        "solution": "<ol class=\"parts\" type=\"a\"><li><p>Adding gives \\(3x=12\\). Therefore \\(4\\).</p></li><li><p>\\(y=13-x\\). Therefore \\(9\\).</p></li></ol>"
+      }
+    ]
+  },
+  "orig_9709_m1_dyn_pulleys": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch05-module-06",
+        "title": "Two Hanging Particles",
+        "label": "Two Hanging Particles",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Derive and apply the equations for a simple fixed pulley, including inverse mass and tension problems.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For two freely hanging particles linked by a taut light inextensible string over a small smooth fixed pulley, take A upwards and B downwards as compatible positive directions.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/two_hanging.svg",
+              "alt": "Two Hanging Particles",
+              "caption": "<p>Two Hanging Particles</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Let the masses be \\(m_A\\) and \\(m_B\\). If \\(m_B&gt;m_A\\), B descends and A rises when released. Draw T upwards and each weight downwards on separate diagrams. The equations are</p><p>\\[T-m_Ag=m_Aa,\\qquad m_Bg-T=m_Ba.\\]</p><p>Eliminate T to obtain \\(a=g(m_B-m_A)/(m_A+m_B)\\), then use \\(T=m_A(g+a)\\) to obtain \\(T=2gm_Am_B/(m_A+m_B)\\). These formulas are derived for this particular geometry. They are not a substitute for Newton’s law in other arrangements.</p><p>If a is negative, the acceleration is opposite the assumed directions. If the masses are equal and the system is released from rest, a is zero, but T equals either weight. With unequal positive masses, \\(|a|&lt;g\\) and T lies between the two weights. This gives a quick check. The forces from the two vertical sections on the pulley are both downward; their resultant is 2T. If the pulley’s weight is relevant to a support reaction, include it separately.</p><p>After finding a, use SUVAT to obtain time, distance or speed, but check the first obstacle reached by either particle. The taut equations cannot continue after a collision that changes the constraint.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-06-explorer",
+            "lab": "atwood"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-025",
+            "prompt": "<p>Particles A and B of masses 10 kg and 12 kg hang on opposite sides of a small fixed smooth pulley, connected by a light inextensible taut string. They are released from rest.</p><p>Find the acceleration magnitude.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "10/11",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "10/11",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>A rises, B descends.</p>",
+            "solution": "<p>\\(T-100=10a\\), \\(120-T=12a\\); add to eliminate \\(T\\). Therefore \\(\\frac{10}{11}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 0.909 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · The two masses are equal. Does this imply that the string has no tension?",
+            "html": "<p>No. T balances the weight of each mass, while acceleration is zero.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing the larger weight minus the smaller as the tension; drawing both accelerations downwards when using a common magnitude.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write two separate equations and check that the tension is positive and the acceleration magnitude is less than g.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use opposite positive directions and a common signed acceleration. Derive, rather than memorise, the specific formulas.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-07",
+        "title": "Horizontal Surface and Hanging Mass",
+        "label": "Horizontal Surface and Hanging Mass",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Resolve forces and decide whether a table–pulley system is at rest or sliding; find unknown friction, mass or tension.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a block A on a table and a hanging block B, the string pulls A horizontally and B vertically. Friction on A depends on the state of motion.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/table_hanger.svg",
+              "alt": "Horizontal Surface and Hanging Mass",
+              "caption": "<p>Horizontal Surface and Hanging Mass</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/phase_change.svg",
+              "alt": "Horizontal Surface and Hanging Mass",
+              "caption": "<p>Horizontal Surface and Hanging Mass</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Suppose A has mass m and B has mass M. The string is horizontal from A to a small smooth pulley and vertical to B. With no other vertical force on A, \\(R=mg\\). If both are initially at rest, equilibrium would require \\(T=Mg\\) and friction of magnitude Mg on A. The maximum available friction is \\(\\mu mg\\). Therefore the system remains at rest if \\(M\\leq\\mu m\\). At equality it is in limiting equilibrium.</p><p>If \\(M&gt;\\mu m\\), B descends and A moves towards the pulley. In this sliding model \\(F=\\mu mg\\). With compatible positive directions,</p><p>\\[T-\\mu mg=ma,\\qquad Mg-T=Ma.\\]</p><p>Adding gives \\(a=g(M-\\mu m)/(m+M)\\) and then \\(T=M(g-a)\\). On a smooth table put \\(\\mu=0\\). If the system is already sliding the friction direction opposes its actual velocity, not its acceleration. The release-from-rest condition must not be used to infer the friction direction for a moving system.</p><p>If a question supplies a measured speed, time or displacement, find a using the constant-acceleration equations, then work backwards to the unknown resistance or mass. Check \\(\\mu\\geq0\\), \\(T\\geq0\\) and that the chosen phase lasts long enough for the measured event.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-07-explorer",
+            "lab": "inclined-pulley"
+          },
+          {
+            "kind": "example",
+            "index": 1
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-031",
+            "prompt": "<p>A 5 kg particle A rests on a smooth horizontal table. A light inextensible string passes horizontally to a small smooth pulley at the edge and vertically down to a 3 kg particle B. The taut system is released from rest.</p><p>Find the acceleration magnitude.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "15/4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "15/4",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Write two equations.</p>",
+            "solution": "<p>\\(T=5a\\), \\(30-T=3a\\). Add. Therefore \\(\\frac{15}{4}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.75 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A rough table can supply up to 24 N of friction. A freely hanging mass weighs 18 N and the system is initially at rest. What is the actual friction?",
+            "html": "<p>18 N. The system can remain in equilibrium and friction balances the hanging weight, not its own maximum.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using F=μR for every stationary system; using mg for the hanging body’s friction; bending a single vector equation around the pulley.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Resolve the table particle vertically first. Compare the required and limiting friction before assuming the direction of motion.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>In equilibrium friction adapts; in sliding it has limiting magnitude. Write one equation for each particle.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-08",
+        "title": "Connected Particles on Inclined Planes",
+        "label": "Connected Particles on Inclined Planes",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Solve upper-pulley, opposing-face and lower-pulley configurations with different friction directions.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Draw the actual string route. Tension acts towards the pulley along the string; the geometry determines the displacement constraint.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/incline_hanger.svg",
+              "alt": "Connected Particles on Inclined Planes",
+              "caption": "<p>Connected Particles on Inclined Planes</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/two_faces.svg",
+              "alt": "Connected Particles on Inclined Planes",
+              "caption": "<p>Connected Particles on Inclined Planes</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/lower_pulley.svg",
+              "alt": "Connected Particles on Inclined Planes",
+              "caption": "<p>Connected Particles on Inclined Planes</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>For A of mass m on a plane inclined at \\(\\alpha\\) and B of mass M hanging from a pulley at the top, take uphill for A and downwards for B as positive. The components of the weight of A are \\(mg\\sin\\alpha\\) downhill and \\(mg\\cos\\alpha\\) into the surface. If tension is parallel to the plane then \\(R=mg\\cos\\alpha\\). With signed friction f positive uphill,</p><p>\\[T-mg\\sin\\alpha+f=ma,\\qquad Mg-T=Ma.\\]</p><p>At release from rest compare the driving difference \\(D=Mg-mg\\sin\\alpha\\) with \\(\\mu R\\). If \\(D&gt;\\mu R\\), A moves uphill and \\(f=-\\mu R\\). If \\(D&lt;-\\mu R\\), A moves downhill and \\(f=+\\mu R\\). Otherwise equilibrium is possible and \\(f=-D\\). After solving, verify the sign of a and the assumed friction.</p><p>For two opposite faces take A uphill and B downhill, resolve each normal reaction separately and compare the two downslope weight components with the sum of the two friction limits. If B descends, both frictions oppose the positive path directions. At rest the tensions and individual static frictions may not be uniquely determined: find a common admissible tension interval.</p><p>A pulley at the foot of a slope reverses the direction of tension on A: tension now acts downhill. If A moves towards this pulley, the other straight string section must lengthen. For B on a horizontal surface this means B moves away from the pulley; an external pull may be needed. Both equations must respect that geometry. If a required tension is negative, reject the assumed taut state. Do not assume a lower pulley behaves like an upper pulley.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-08-explorer",
+            "lab": "inclined-pulley"
+          },
+          {
+            "kind": "example",
+            "index": 2
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-039",
+            "prompt": "<p>A 34 kg particle lies on a smooth plane inclined at \\(\\alpha\\) where \\(\\sin\\alpha=3/5\\). A light taut string runs up the plane over a small smooth pulley and down to a hanging 34 kg particle. Released from rest, the hanging particle descends.</p><p>Find the normal reaction on the plane particle.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "272",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "272",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve perpendicular.</p>",
+            "solution": "<p>\\(R=10(34)(4/5)\\). Therefore \\(272\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A string runs down the slope from A to a pulley at its foot. Is the tension on A uphill or downhill?",
+            "html": "<p>Downhill. Tension pulls towards the pulley, regardless of the direction of acceleration.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Drawing tension uphill for every configuration; using the same normal reaction for different particles; treating static friction as limiting without justification.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Label the slope angle, positive paths and tension directions. Derive exact sine and cosine values from given ratios before rounding.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>The geometry defines the constraint; resolve separately, decide friction directions and verify tension.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-09",
+        "title": "Equilibrium, Motion Thresholds and Three Particles",
+        "label": "Equilibrium, Motion Thresholds and Three Particles",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Find intervals of masses and tensions that permit equilibrium; solve three-body systems with multiple strings.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>At rest solve equilibrium equations and friction inequalities first. In a three-body sliding system each distinct string has its own tension.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/equilibrium_range.svg",
+              "alt": "Equilibrium, Motion Thresholds and Three Particles",
+              "caption": "<p>Equilibrium, Motion Thresholds and Three Particles</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/three_particles.svg",
+              "alt": "Equilibrium, Motion Thresholds and Three Particles",
+              "caption": "<p>Equilibrium, Motion Thresholds and Three Particles</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/two_faces.svg",
+              "alt": "Equilibrium, Motion Thresholds and Three Particles",
+              "caption": "<p>Equilibrium, Motion Thresholds and Three Particles</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>For an upper pulley with A on an incline and B hanging, equilibrium requires \\(T=Mg\\), \\(f=mg\\sin\\alpha-Mg\\) and \\(|f|\\leq\\mu mg\\cos\\alpha\\). Thus</p><p>\\[m(\\sin\\alpha-\\mu\\cos\\alpha)\\leq M\\leq m(\\sin\\alpha+\\mu\\cos\\alpha).\\]</p><p>Intersect this with \\(M&gt;0\\). Both friction-limited endpoints are included. If the lower bound is negative, the positive-mass constraint is still strict. If a range of coefficients is requested, use an inequality, not an equality, unless limiting equilibrium is specified. For two inclined faces, derive each allowable tension interval and require their intersection to be nonempty. Static friction can be distributed between the contacts in different ways; do not invent a unique tension when a range is possible.</p><p>For three particles A, B, C where B rests on a rough horizontal table and A and C hang at opposite ends, take A upwards, B rightwards and C downwards as positive. Let left-string tension be \\(T_1\\) and right-string tension \\(T_2\\). If C descends, friction F on B is leftwards. Then</p><p>\\[T_1-m_Ag=m_Aa,\\]\n\\[T_2-T_1-F=m_Ba,\\]\n\\[m_Cg-T_2=m_Ca.\\]</p><p>Add all three to solve for a. Determine \\(T_1\\) and \\(T_2\\) using the hanging particles. If released from rest, first compare \\(|m_Cg-m_Ag|\\) with \\(\\mu m_Bg\\). If B and C instead hang in a vertical chain, combine them to find a and the upper tension, then isolate C for the lower tension. The tension in the lower string is not the same as in the string passing over the pulley.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-09-explorer",
+            "lab": "three-particles"
+          },
+          {
+            "kind": "example",
+            "index": 3
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-047",
+            "prompt": "<p>A particle of mass 56 kg rests on a rough incline where \\(\\sin\\alpha=3/5\\) and \\(\\mu=1/4\\). It is joined by a light taut inextensible string up the slope over a smooth pulley to a hanging particle of mass M kg.</p><p>Find the minimum possible M for equilibrium.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (kg)",
+                "expected": "112/5",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "112/5",
+                  "precision": "3sf",
+                  "unit": "kg"
+                }
+              }
+            ],
+            "hint": "<p>At the lower boundary friction acts uphill.</p>",
+            "solution": "<p>\\(10M+\\mu R=6(56)\\), \\(R=8(56)\\). Therefore \\(\\frac{112}{5}\\) kg. (Approximately 22.4 kg to 3 s.f. where rounding is needed.)</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A system is at rest at the upper endpoint of its admissible hanging-mass interval. Is the acceleration non-zero?",
+            "html": "<p>No. It is in limiting equilibrium. A larger mass would produce motion, but the endpoint itself is included.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Finding only one endpoint; using one tension for both strings; ignoring the feasibility of a zero or negative mass.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write both bounds with units and endpoint inclusivity. In three-body models label every string separately before writing equations.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Equilibrium requires feasible static friction and nonnegative tension. For moving systems eliminate internal tensions using separate scalar equations.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-10",
+        "title": "Changes of Constraint",
+        "label": "Changes of Constraint",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Solve multi-stage problems after an impact, break, slackening or change of surface; select the first physical event.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>At each event preserve the position and any unaffected boundary velocity. Rebuild the force diagram, recompute acceleration and restrict the next phase to its valid interval.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/phase_change.svg",
+              "alt": "Changes of Constraint",
+              "caption": "<p>Changes of Constraint</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/table_hanger.svg",
+              "alt": "Changes of Constraint",
+              "caption": "<p>Changes of Constraint</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/incline_hanger.svg",
+              "alt": "Changes of Constraint",
+              "caption": "<p>Changes of Constraint</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Create a phase table with columns for event, duration, initial velocity, acceleration, displacement and final velocity. In the first connected phase solve for a and T. From rest, a hanging mass initially h above the floor reaches it after \\(t_1=\\sqrt{2h/a}\\) and its speed then is \\(v_1=\\sqrt{2ah}\\), provided it moves down and no other obstacle is reached sooner. Check the table or incline particle’s clearance from the pulley.</p><p>When B hits the floor and remains there, the string can become slack. In the standard problem, A retains its speed \\(v_1\\) immediately after impact and T becomes zero. On a rough horizontal table its acceleration while sliding is \\(-\\mu g\\) if positive is towards the pulley. It stops after an extra \\(v_1^2/(2\\mu g)\\) metres if \\(\\mu&gt;0\\) and no obstacle intervenes. If the table is smooth, A continues at constant velocity until a boundary; it does not stop through friction.</p><p>If A moves uphill after slackening, its acceleration is \\(-g(\\sin\\alpha+\\mu\\cos\\alpha)\\). At instantaneous rest check whether static friction can hold it; if not it begins sliding downhill, with a new friction direction. If it reaches the length at which the slack string becomes taut, stop and apply only the additional interaction law stated by the question.</p><p>When the string breaks before either particle reaches an obstacle, each moves independently. The falling particle now accelerates at g if gravity is its only force, and the other particle follows its new force equation. Do not replace their boundary velocities with zero. When A crosses from rough to smooth while the string stays taut, both masses remain constrained but acceleration and tension must be recalculated.</p><p>An event may occur before a calculated stopping time, so compare possible event times or distances. For example, if the computed coast distance exceeds the remaining distance to the pulley, the pulley is reached first. Draw separate force diagrams for each stage; do not extrapolate a graph beyond its physical boundary.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-10-explorer",
+            "lab": "constraint-changes"
+          },
+          {
+            "kind": "example",
+            "index": 4
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-055",
+            "prompt": "<p>A and B have equal mass 13 kg. A is on a rough horizontal table (\\(\\mu=0.2\\)), joined to hanging B by a light taut inextensible string over a smooth pulley. B is \\(1\\) m above the floor and A is \\(4\\) m from the pulley. Released from rest, B hits the floor and remains there; the string goes slack.</p><p>Find the acceleration before B hits the floor.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "4",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "4",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Use the connected phase.</p>",
+            "solution": "<p>\\(T-2(13)=13a\\), \\(10(13)-T=13a\\). Add. Therefore \\(4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · When a hanging mass hits the floor and stays there, must the other particle instantly come to rest?",
+            "html": "<p>No. In the usual slackening model it keeps its boundary velocity. The acceleration changes because the tension disappears.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the connected acceleration after the string slackens; forgetting to include the first-stage time or distance; extending a phase past its first obstacle.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write ‘immediately before’ and ‘immediately after’ at the event. A finite force change alters acceleration, not velocity instantaneously. An impact may change the velocity of the struck body.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Solve the first phase, carry over valid boundary data, solve new force equations and check which event occurs next.</p>"
+          }
+        ]
+      },
+      {
+        "id": "arena9709m1-ch05-module-12",
+        "title": "Complex Pulley Arrangements (Optional)",
+        "label": "Complex Pulley Arrangements (Optional)",
+        "minutes": 8,
+        "level": "extension",
+        "intro": "<p>Derive a simple movable-pulley constraint and solve a symmetric string-equilibrium extension.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Count changing string segments. Equal speed magnitudes are not a universal consequence of an inextensible string.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/movable.svg",
+              "alt": "Complex Pulley Arrangements (Optional)",
+              "caption": "<p>Complex Pulley Arrangements (Optional)</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>This optional module goes beyond the ordinary one-to-one fixed-pulley arrangement explicitly illustrated in the syllabus. In a simple arrangement, a string is fixed overhead, passes under a movable pulley carrying mass M, passes over a fixed smooth pulley and supports a hanging mass m. All straight sections are vertical and the string is light, inextensible and taut. Measure both positions downwards. Two supporting sections change with \\(y_M\\) and the free section with \\(y_m\\), so</p><p>\\[2y_M+y_m+\\ell_0=L,\\quad 2a_M+a_m=0.\\]</p><p>Newton’s second law on the movable load and free mass gives \\(Mg-2T=Ma_M\\) and \\(mg-T=ma_m\\). Substitute \\(a_m=-2a_M\\) and solve: \\(a_M=g(M-2m)/(M+4m)\\). If \\(M=2m\\), the system can remain at rest. The support force is 2T because two vertical segments pull on the movable pulley. Check that the string remains taut and that neither body reaches an obstacle.</p><p>A different extension uses two fixed pulleys supporting a central mass symmetrically. Derive the angle from the given lengths, find the side tensions from their hanging masses and resolve at the central particle. Equal tensions here follow from symmetry and equilibrium, not from a general assumption about different strings.</p><p>Do not memorise an acceleration ratio for all pulley systems. Derive a length constraint for the actual geometry. No pulley inertia, elastic strings or impulses are included in the core model.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-12-explorer",
+            "lab": "movable-pulley"
+          },
+          {
+            "kind": "example",
+            "index": 5
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-069",
+            "prompt": "<p>Extension: a light string is fixed overhead, descends vertically under a small smooth movable pulley carrying total mass 19 kg, rises vertically over a small fixed smooth pulley, then descends to a hanging 19 kg particle. All straight sections remain vertical and taut. Release from rest.</p><p>Find the magnitude of the acceleration of the movable pulley.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "2",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "2",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Use the constraint, not equal magnitudes.</p>",
+            "solution": "<p>\\(10(19)-2T=19a_M\\), \\(10(19)-T=19a_m\\) with \\(a_m=-2a_M\\). The movable pulley rises. Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A movable pulley rises by 0.2 m and is supported by two changing vertical string segments. How far does the free end descend?",
+            "html": "<p>0.4 m: the two supporting sections each shorten by 0.2 m.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Assuming a common acceleration magnitude when the string has two changing supporting lengths.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use this as extension practice only. Core Paper 4 questions normally use simpler fixed-pulley and straight-line connections.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Count segments, derive the length constraint, then apply Newton’s laws separately.</p>"
+          }
+        ],
+        "requirementStatus": "optional"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Two Hanging Particles",
+        "question": "<p>Particles A and B of masses 3 kg and 6 kg hang on opposite sides of a small fixed smooth pulley, connected by a light inextensible taut string. They are released from rest.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration magnitude.</p></li><li><p>Find the tension.</p></li><li><p>Find the speed after moving 0.6 m, before any collision.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(T-30=3a\\), \\(60-T=6a\\); add to eliminate \\(T\\). Therefore \\(\\frac{10}{3}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 3.33 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(T=3(10+a)\\). Therefore \\(40\\) N.</p>",
+          "<p>(c) \\(v^2=2a(0.6)\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+        ]
+      },
+      {
+        "title": "Horizontal Surface and Hanging Mass",
+        "question": "<p>A 6 kg block A rests on a rough horizontal table (coefficient 0.1), joined by a light taut inextensible string over a small smooth pulley to a hanging 6 kg block B. The system is released from rest.</p><ol class=\"parts\" type=\"a\"><li><p>Find the friction on A once moving.</p></li><li><p>Find the acceleration.</p></li><li><p>Find the tension.</p></li></ol><p><img src=\"/assets/study/9709/stage12b-connected/arena9709m1-ch05-worked-030.svg\" alt=\"Diagram for the worked example\" width=\"680\" height=\"320\"></p>",
+        "solution": [
+          "<p>(a) \\(R=60\\) and \\(F=0.1R=6\\). The hanging weight exceeds this limit. Therefore \\(6\\) N.</p>",
+          "<p>(b) \\(T-6=6a\\), \\(60-T=6a\\). Add. Therefore \\(\\frac{9}{2}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 4.5 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) \\(T=6a+6\\). Therefore \\(33\\) N.</p>"
+        ]
+      },
+      {
+        "title": "Connected Particles on Inclined Planes",
+        "question": "<p>A 8 kg particle lies on a smooth plane inclined at \\(\\alpha\\) where \\(\\sin\\alpha=3/5\\). A light taut string runs up the plane over a small smooth pulley and down to a hanging 8 kg particle. Released from rest, the hanging particle descends.</p><ol class=\"parts\" type=\"a\"><li><p>Find the normal reaction on the plane particle.</p></li><li><p>Find the common acceleration magnitude.</p></li><li><p>Find the tension.</p></li></ol><p><img src=\"/assets/study/9709/stage12b-connected/arena9709m1-ch05-worked-035.svg\" alt=\"Diagram for the worked example\" width=\"680\" height=\"320\"></p>",
+        "solution": [
+          "<p>(a) \\(R=10(8)(4/5)\\). Therefore \\(64\\) N.</p>",
+          "<p>(b) \\(T-6(8)=8a\\), \\(10(8)-T=8a\\). Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(c) \\(T=8(10-2)\\). Therefore \\(64\\) N.</p>"
+        ]
+      },
+      {
+        "title": "Equilibrium, Motion Thresholds and Three Particles",
+        "question": "<p>A (13 kg) hangs on one side of a smooth fixed pulley, B (12 kg) hangs on the other side of the same light taut inextensible string. C (3 kg) hangs directly below B on a second light taut inextensible string. The system is released from rest.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration magnitude.</p></li><li><p>Find the tension in the string over the pulley.</p></li><li><p>Find the tension in the lower string.</p></li></ol><p><img src=\"/assets/study/9709/stage12b-connected/arena9709m1-ch05-worked-045.svg\" alt=\"Diagram for the worked example\" width=\"680\" height=\"320\"></p>",
+        "solution": [
+          "<p>(a) B and C descend since \\(12+3&gt;13\\). \\(T_1-130=13a\\) and \\(10(12+3)-T_1=(12+3)a\\). Therefore \\(\\frac{5}{7}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately 0.714 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(T_1=13(10+a)\\). Therefore \\(\\frac{975}{7}\\) N. (Approximately 139 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) For C, \\(30-T_2=3a\\). Therefore \\(\\frac{195}{7}\\) N. (Approximately 27.9 N to 3 s.f. where rounding is needed.)</p>"
+        ]
+      },
+      {
+        "title": "Changes of Constraint",
+        "question": "<p>A (10 kg) rests on a rough slope (\\(\\tan\\alpha=3/4\\), \\(\\mu=1/4\\)), \\(\\frac{4}{5}\\) m from the pulley at the top. A light taut string runs up the slope over the smooth pulley to B (20 kg), initially \\(\\frac{2}{5}\\) m above the floor. Released from rest. B hits the floor, stays there and the string slackens.</p><ol class=\"parts\" type=\"a\"><li><p>Find the acceleration before the floor impact.</p></li><li><p>Find the speed at impact.</p></li><li><p>Find the total distance up the slope to the first instantaneous rest.</p></li></ol><p><img src=\"/assets/study/9709/stage12b-connected/arena9709m1-ch05-worked-050.svg\" alt=\"Diagram for the worked example\" width=\"680\" height=\"320\"></p>",
+        "solution": [
+          "<p>(a) \\(T-8(10)=10a\\), \\(20(10)-T=2(10)a\\). Therefore \\(4\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(b) \\(v^2=2(4)(\\frac{2}{5})\\). Therefore \\(\\frac{4 \\sqrt{5}}{5}\\) \\(\\mathrm{m\\,s^{-1}}\\). (Approximately 1.79 \\(\\mathrm{m\\,s^{-1}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) After slackening, \\(a_A=-10(3/5+\\tfrac14\\cdot4/5)=-8\\). Extra distance \\(=v^2/16=\\frac{1}{5}\\). Total \\(=\\frac{3}{5}&lt;\\frac{4}{5}\\), so the pulley is not reached. Therefore \\(\\frac{3}{5}\\) m. (Approximately 0.6 m to 3 s.f. where rounding is needed.)</p>"
+        ]
+      },
+      {
+        "title": "Complex Pulley Arrangements (Optional)",
+        "question": "<p>Extension: a light string is fixed overhead, descends vertically under a small smooth movable pulley carrying total mass 6 kg, rises vertically over a small fixed smooth pulley, then descends to a hanging 6 kg particle. All straight sections remain vertical and taut. Release from rest.</p><ol class=\"parts\" type=\"a\"><li><p>State the acceleration constraint, downward positive for both bodies.</p></li><li><p>Find the magnitude of the acceleration of the movable pulley.</p></li><li><p>Find the string tension.</p></li></ol>",
+        "solution": [
+          "<p>(a) The length is \\(2y_M+y_m+\\mathrm{constant}\\), hence \\(2a_M+a_m=0\\).</p>",
+          "<p>(b) \\(10(6)-2T=6a_M\\), \\(10(6)-T=6a_m\\) with \\(a_m=-2a_M\\). The movable pulley rises. Therefore \\(2\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>",
+          "<p>(c) \\(T=6(10-a_m)\\) and \\(a_m=4\\). Therefore \\(36\\) N.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-007",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle has weight 20 N on a slope with \\(\\tan\\alpha=3/4\\).</p><p>Find the component of weight down the slope.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "12",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use a 3-4-5 triangle.</p>",
+        "solution": "<p>\\(\\sin\\alpha=3/5\\), so the component is \\(20(3/5)\\). Therefore \\(12\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-008",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle has weight 30 N on a slope with \\(\\tan\\alpha=3/4\\).</p><p>Find the component of weight down the slope.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "18",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "18",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use a 3-4-5 triangle.</p>",
+        "solution": "<p>\\(\\sin\\alpha=3/5\\), so the component is \\(30(3/5)\\). Therefore \\(18\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-009",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle has weight 40 N on a slope with \\(\\tan\\alpha=3/4\\).</p><p>Find the component of weight down the slope.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "24",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "24",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Use a 3-4-5 triangle.</p>",
+        "solution": "<p>\\(\\sin\\alpha=3/5\\), so the component is \\(40(3/5)\\). Therefore \\(24\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-010",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle moves with initial speed 2 m/s and constant acceleration 2 m/s² in the direction of motion for 1 s.</p><p>Find the final speed.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "4",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "4",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Use v=u+at.</p>",
+        "solution": "<p>\\(v=2+2(1)\\). Therefore \\(4\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-011",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle moves with initial speed 3 m/s and constant acceleration 2 m/s² in the direction of motion for 2 s.</p><p>Find the final speed.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "7",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "7",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Use v=u+at.</p>",
+        "solution": "<p>\\(v=3+2(2)\\). Therefore \\(7\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-012",
+        "title": "Prerequisite check",
+        "prompt": "<p>A particle moves with initial speed 4 m/s and constant acceleration 2 m/s² in the direction of motion for 3 s.</p><p>Find the final speed.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (m/s)",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "m/s"
+            }
+          }
+        ],
+        "hint": "<p>Use v=u+at.</p>",
+        "solution": "<p>\\(v=4+2(3)\\). Therefore \\(10\\) \\(\\mathrm{m\\,s^{-1}}\\).</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-013",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 4 kg block at rest on a horizontal floor (coefficient 0.4) is pulled horizontally with force 8 N.</p><p>Find the actual friction magnitude.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "8",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "8",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Check whether it moves.</p>",
+        "solution": "<p>\\(R=40\\), \\(\\mu R=16\\); since \\(8&lt;16\\), friction balances the pull. Therefore \\(8\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-014",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 5 kg block at rest on a horizontal floor (coefficient 0.4) is pulled horizontally with force 10 N.</p><p>Find the actual friction magnitude.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "10",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "10",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Check whether it moves.</p>",
+        "solution": "<p>\\(R=50\\), \\(\\mu R=20\\); since \\(10&lt;20\\), friction balances the pull. Therefore \\(10\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-015",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 6 kg block at rest on a horizontal floor (coefficient 0.4) is pulled horizontally with force 12 N.</p><p>Find the actual friction magnitude.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "12",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "12",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Check whether it moves.</p>",
+        "solution": "<p>\\(R=60\\), \\(\\mu R=24\\); since \\(12&lt;24\\), friction balances the pull. Therefore \\(12\\) N.</p>"
+      }
+    ]
+  },
+  "orig_9709_m1_dyn_vertical": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch05-module-11",
+        "title": "Lifts and Connected Loads",
+        "label": "Lifts and Connected Loads",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Calculate cable tension, normal reactions and safe maximum load for accelerating lifts and stacked boxes.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For the lift and all loads, contact forces are internal. For a passenger or stack they become external support forces.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/lift_load.svg",
+              "alt": "Lifts and Connected Loads",
+              "caption": "<p>Lifts and Connected Loads</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Take upwards as positive. A lift of mass M carries a passenger of mass m. Its cable tension is T and its signed acceleration a. The whole-system equation is \\(T-(M+m)g=(M+m)a\\), so \\(T=(M+m)(g+a)\\). For the passenger alone, \\(R-mg=ma\\), giving \\(R=m(g+a)\\). The scale measures R, not the true gravitational weight. A scale calibrated in kg divides this force by g.</p><p>An upward acceleration increases R, whether the lift is moving up or down. A downward acceleration decreases R. Zero velocity does not imply zero acceleration, and at constant velocity R equals mg. At the ideal free-fall boundary \\(a=-g\\), T and R are zero. If a prescribed constrained-contact model would require a negative reaction, reject the contact assumption; an ordinary floor cannot pull a passenger down.</p><p>For separate passengers apply the same acceleration to each individual mass. For stacked boxes, take the mass supported above a particular contact. For a bottom box of mass \\(m_1\\) and top box of mass \\(m_2\\), \\(R_{\\mathrm{between}}=m_2(g+a)\\) and \\(R_{\\mathrm{floor}}=(m_1+m_2)(g+a)\\). For a cable capacity \\(T_{\\max}\\), enforce \\(T\\leq T_{\\max}\\); when the answer is a number of people, take the greatest allowed integer.</p><p>For inverse problems use a measured scale reading to find a, then substitute it in the whole-system equation to determine the lift’s mass or cable tension.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-11-explorer",
+            "lab": "lift-loads"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-063",
+            "prompt": "<p>A lift of mass 150 kg carries a passenger of mass 65 kg. The cable tension is \\(1935\\) N. The floor is horizontal and the passenger stays in contact with it.</p><p>Find the signed acceleration, upwards positive.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (m/s²)",
+                "expected": "-1",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "-1",
+                  "precision": "3sf",
+                  "unit": "m/s²"
+                }
+              }
+            ],
+            "hint": "<p>Use the entire lift and passenger.</p>",
+            "solution": "<p>\\(1935-10(150+65)=(150+65)a\\). Therefore \\(-1\\) \\(\\mathrm{m\\,s^{-2}}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A lift travels downwards but slows down. Is the scale reading greater or smaller than the person’s true weight?",
+            "html": "<p>Greater, because the acceleration is upwards.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Selecting the acceleration sign from the direction of velocity; using total lift mass to find one passenger’s reaction; rounding the maximum number of passengers upwards.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Always distinguish true weight, normal reaction and cable tension. Label the mass included in each equation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Use the whole system for cable tension and individual supported masses for normal reactions.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Lifts and Connected Loads",
+        "question": "<p>A lift of mass 110 kg carries a passenger of mass 45 kg. The cable tension is \\(\\frac{2945}{2}\\) N. The floor is horizontal and the passenger stays in contact with it.</p><ol class=\"parts\" type=\"a\"><li><p>Find the signed acceleration, upwards positive.</p></li><li><p>Find the normal reaction on the passenger.</p></li><li><p>Does the acceleration tell you the direction of velocity?</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(\\frac{2945}{2}-10(110+45)=(110+45)a\\). Therefore \\(- \\frac{1}{2}\\) \\(\\mathrm{m\\,s^{-2}}\\). (Approximately -0.5 \\(\\mathrm{m\\,s^{-2}}\\) to 3 s.f. where rounding is needed.)</p>",
+          "<p>(b) \\(R-10(45)=45a\\). Therefore \\(\\frac{855}{2}\\) N. (Approximately 428 N to 3 s.f. where rounding is needed.)</p>",
+          "<p>(c) The lift may be travelling either way. Acceleration indicates the change in velocity.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-016",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 5 kg particle rests on a horizontal platform accelerating vertically upwards at \\(\\frac{1}{2}\\) m/s².</p><p>Find the normal reaction.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "105/2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "105/2",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Resolve upwards.</p>",
+        "solution": "<p>\\(R-10(5)=5(\\frac{1}{2})\\). Therefore \\(\\frac{105}{2}\\) N. (Approximately 52.5 N to 3 s.f. where rounding is needed.)</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-017",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 6 kg particle rests on a horizontal platform accelerating vertically upwards at \\(1\\) m/s².</p><p>Find the normal reaction.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "66",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "66",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Resolve upwards.</p>",
+        "solution": "<p>\\(R-10(6)=6(1)\\). Therefore \\(66\\) N.</p>"
+      },
+      {
+        "kind": "check",
+        "id": "arena9709m1-ch05-diagnostic-018",
+        "title": "Prerequisite check",
+        "prompt": "<p>A 7 kg particle rests on a horizontal platform accelerating vertically upwards at \\(\\frac{3}{2}\\) m/s².</p><p>Find the normal reaction.</p>",
+        "fields": [
+          {
+            "key": "answer",
+            "type": "number",
+            "label": "Answer (N)",
+            "expected": "161/2",
+            "mechanics": {
+              "kind": "scalar",
+              "expected": "161/2",
+              "precision": "3sf",
+              "unit": "N"
+            }
+          }
+        ],
+        "hint": "<p>Resolve upwards.</p>",
+        "solution": "<p>\\(R-10(7)=7(\\frac{3}{2})\\). Therefore \\(\\frac{161}{2}\\) N. (Approximately 80.5 N to 3 s.f. where rounding is needed.)</p>"
+      }
+    ]
+  },
+  "orig_9709_m1_forces_force_models": {
+    "sections": [
+      {
+        "id": "arena9709m1-ch05-module-01",
+        "title": "Newton’s Third Law",
+        "label": "Newton’s Third Law",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Identify genuine action–reaction pairs and distinguish them from balanced forces on one body.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An interaction produces two forces of equal magnitude in opposite directions on different bodies. This is true whether either body is stationary or accelerating.</p>",
+            "figure": {
+              "src": "/assets/study/9709/stage12b-connected/third_law.svg",
+              "alt": "Newton’s Third Law",
+              "caption": "<p>Newton’s Third Law</p>",
+              "width": 680,
+              "height": 320
+            }
+          },
+          {
+            "kind": "text",
+            "html": "<p>Isolate one body before drawing arrows. If A pulls B, the force on B due to A is directed towards A; its third-law partner acts on A due to B. The two forces never cancel in the equation for B alone. They cancel when both interacting bodies are included in a single system.</p><p>Consider a parcel resting on a bench. Its weight acts downwards, and the normal reaction acts upwards. Those two forces balance if there is no vertical acceleration, but they are not a third-law pair because both act on the parcel. The partner of the reaction is the force exerted by the parcel on the bench; the partner of its weight is the gravitational force it exerts on Earth. In a lift the reaction may differ from the weight, without changing Newton’s third law.</p><p>A force diagram contains forces acting on the chosen body, not forces exerted by that body on something else. A resultant may be drawn separately, but must not be counted as an additional force.</p>"
+          },
+          {
+            "kind": "connectedLab",
+            "id": "arena9709m1-ch05-module-01-explorer",
+            "lab": "system-boundary"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "check",
+            "id": "arena9709m1-ch05-short-001",
+            "prompt": "<p>A parcel of mass 6 kg rests on a horizontal bench. No other forces act on the parcel apart from its weight and the contact force.</p><p>Find the normal reaction on the parcel.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer (N)",
+                "expected": "60",
+                "mechanics": {
+                  "kind": "scalar",
+                  "expected": "60",
+                  "precision": "3sf",
+                  "unit": "N"
+                }
+              }
+            ],
+            "hint": "<p>Resolve vertically.</p>",
+            "solution": "<p>\\(R-60=0\\) by vertical equilibrium. Therefore \\(60\\) N.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think · A car and trailer accelerate. The trailer is lighter than the car. Does the car exert a greater force on the trailer than the trailer exerts on the car?",
+            "html": "<p>No. Their mutual forces have equal magnitudes. Their different resultant forces arise from the different external forces on each body.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Pairing weight and normal reaction; cancelling third-law forces inside a single-body equation.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write ‘force of X on Y’ beside a disputed arrow. The partner is ‘force of Y on X’.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>Third-law pairs act on different bodies; equilibrium and acceleration are determined by the resultant on one chosen body.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Newton’s Third Law",
+        "question": "<p>A parcel of mass 5 kg rests on a horizontal bench. No other forces act on the parcel apart from its weight and the contact force.</p><ol class=\"parts\" type=\"a\"><li><p>Find the normal reaction on the parcel.</p></li><li><p>Identify the third-law partner of the normal reaction.</p></li><li><p>Explain why the weight and normal reaction are not a third-law pair.</p></li></ol>",
+        "solution": [
+          "<p>(a) \\(R-50=0\\) by vertical equilibrium. Therefore \\(50\\) N.</p>",
+          "<p>(b) The bench exerts 50 N upwards on the parcel. The parcel exerts 50 N downwards on the bench. These act on different bodies.</p>",
+          "<p>(c) The partner of the weight is the gravitational force exerted by the parcel on Earth.</p>"
+        ]
+      }
+    ],
+    "extraPractice": []
+  }
+}

@@ -1,4 +1,4 @@
-/** Dry-run or apply the pinned Forces or Friction editions on the curriculum QA fixture. */
+/** Dry-run or apply a pinned Mechanics edition on the curriculum QA fixture. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -22,15 +22,20 @@ const sql = await mysql.createConnection({ host: destination.hostname, port: Num
   password: decodeURIComponent(destination.password), connectTimeout: 5_000 });
 
 const friction = process.argv.includes("--friction");
-const editions = friction ? [
+const connected = process.argv.includes("--connected");
+assert(!(friction && connected));
+const editions = connected ? [
+  { key: "9709-m1-forces-and-equilibrium", baseline: "1.2.0", keep: 172, add: 3 },
+  { key: "9709-m1-newtons-laws", baseline: "1.2.0", keep: 136, add: 95 },
+] : friction ? [
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.1.0", keep: 111, add: 61 },
   { key: "9709-m1-newtons-laws", baseline: "1.1.0", keep: 97, add: 39 },
 ] : [
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", keep: 55, add: 56 },
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
-const version = friction ? "1.2.0" : "1.1.0";
-const evidencePath = ".local/stage12b-" + (friction ? "friction" : "forces");
+const version = connected ? "1.3.0" : friction ? "1.2.0" : "1.1.0";
+const evidencePath = ".local/stage12b-" + (connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 

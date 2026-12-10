@@ -22,7 +22,8 @@ for (const [name, retained, added, lessons] of [
   test(`${name} preserves both previous releases and verifies each Friction task`, async () => {
     const before = contentPackage(key, oldVersion);
     const after = contentPackage(key, version);
-    assert.deepEqual(contentPackageVersions(key).map(pack => pack.version),
+    const versions = contentPackageVersions(key).map(pack => pack.version);
+    assert.deepEqual(versions.slice(versions.indexOf(version)),
       [version, oldVersion, name === "newtons-laws" ? "1.0.1" : "1.0.2"]);
     assert.deepEqual(before.lessons, after.lessons);
     assert.equal(before.questions.length, retained);

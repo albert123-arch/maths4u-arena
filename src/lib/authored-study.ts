@@ -25,6 +25,7 @@ import mechanicsMomentumStudy from "../../content/original/9709-m1/momentum-stud
 import mechanicsNewtonStudy from "../../content/original/9709-m1/newtons-laws-study.json";
 import forcesStage12BStudy from "../../content/original/9709-m1/forces-stage12b-study.json";
 import frictionStage12BStudy from "../../content/original/9709-m1/friction-stage12b-study.json";
+import connectedStage12BStudy from "../../content/original/9709-m1/connected-stage12b-study.json";
 import mechanicsEnergyStudy from "../../content/original/9709-m1/energy-work-power-study.json";
 import representation from "../../content/original/9709-s1/representation-study.json";
 import centralTendency from "../../content/original/9709-s1/central-tendency-study.json";
@@ -269,11 +270,12 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
-  const forces = version === "1.1.0" || version === "1.2.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
-  const friction = version === "1.2.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
-  if (forces || friction) {
+  const forces = version === "1.1.0" || version === "1.2.0" || version === "1.3.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
+  const friction = version === "1.2.0" || version === "1.3.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
+  const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;
+  if (forces || friction || connected) {
     let lesson = lessons[id];
-    for (const edition of [forces, friction]) {
+    for (const edition of [forces, friction, connected]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

@@ -17,7 +17,9 @@ def sha(data):
 
 
 def markup(value):
-    return re.sub(r"\$([^$\n]+)\$", lambda m: r"\(" + m[1] + r"\)", html.escape(value, quote=False))
+    return re.sub(r"\$\$([\s\S]+?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)",
+                  lambda m: r"\[" + m[1] + r"\]" if m[1] is not None else r"\(" + m[2] + r"\)",
+                  html.escape(value, quote=False))
 
 
 def paragraphs(value):
@@ -42,7 +44,8 @@ def field(part):
     if contract["type"] == "mcq":
         options = {opt["id"]: markup(opt["text"]) for opt in part["options"]}
         chosen = contract.get("option_id", contract.get("correct_option"))
-        assert len(options) == len(part["options"]) and options[chosen] == markup(contract.get("text", part["correct_answer"]))
+        declared = contract.get("text", part["correct_answer"])
+        assert len(options) == len(part["options"]) and chosen in options and (declared == chosen or options[chosen] == markup(declared))
         return {"key": "answer", "type": "choice", "label": "Answer", "expected": chosen, "options": options}
     if contract["type"] == "interval":
         assert contract["endpoint_rounding"] == "exact_or_rounds_to_3sf"
@@ -91,6 +94,8 @@ def convert(question, lesson, source="Forces"):
         marking = [{"label": "a", "marking_criteria": [{"code": "B1", "marks": 1,
                                                      "description_html": "<p>Give the correct answer.</p>"}]}]
         answer, solution, hint = (paragraphs(part[key]) for key in ("correct_answer", "solution", "hint"))
+        if fields[0]["type"] == "choice" and fields[0]["expected"] == part["correct_answer"]:
+            answer = "<p>" + fields[0]["options"][fields[0]["expected"]] + "</p>"
     return {"id": question["id"], "family_uid": question["id"], "lesson": lesson,
             "title": "Written problem" if written else question["skill_tags"][0].capitalize(),
             "collection": "exam" if written else "short", "prompt_html": statement(question),
@@ -129,7 +134,7 @@ def study_figure(archive, name, title, asset_folder):
             "caption": paragraphs(title), "width": width, "height": height}
 
 
-def solution_asset(archive, name, uid, asset_folder="forces-assets"):
+def question_asset(archive, name, uid, asset_folder, role, caption):
     data, _, width, height = svg(archive, name)
     digest = sha(data)
     path = CONTENT / asset_folder / (digest + ".svg")
@@ -137,7 +142,15 @@ def solution_asset(archive, name, uid, asset_folder="forces-assets"):
     path.write_bytes(data)
     return {"question_uid": uid, "file_id": "pkg_" + digest, "path": path.relative_to(ROOT).as_posix(),
             "sha256": digest, "size": len(data), "width": width, "height": height, "mime": "image/svg+xml",
-            "role": "SOLUTION", "caption": "Free-body diagram for the worked solution"}
+            "role": role, "caption": caption}
+
+
+def solution_asset(archive, name, uid, asset_folder="forces-assets"):
+    return question_asset(archive, name, uid, asset_folder, "SOLUTION", "Free-body diagram for the worked solution")
+
+
+def image_markup(src, alt, width, height):
+    return f'<p><img src="{src}" alt="{html.escape(alt, quote=True)}" width="{width}" height="{height}"></p>'
 
 
 def study_module(archive, module, worked, checks, study, *, asset_folder="stage12b-forces", optional=False, labs=None):
@@ -149,9 +162,13 @@ def study_module(archive, module, worked, checks, study, *, asset_folder="stage1
         step = paragraphs(tag + part["solution"])
         if part.get("solution_svg"):
             figure = study_figure(archive, part["solution_svg"], "Worked free-body diagram", asset_folder)
-            step += f'<p><img src="{figure["src"]}" alt="{html.escape(figure["alt"], quote=True)}" width="{figure["width"]}" height="{figure["height"]}"></p>'
+            step += image_markup(figure["src"], figure["alt"], figure["width"], figure["height"])
         steps.append(step)
-    study["examples"].append({"title": module["title"], "question": statement(worked), "solution": steps})
+    question = statement(worked)
+    if worked.get("diagram_svg"):
+        figure = study_figure(archive, worked["diagram_svg"], "Diagram for the worked example", asset_folder)
+        question += image_markup(figure["src"], figure["alt"], figure["width"], figure["height"])
+    study["examples"].append({"title": module["title"], "question": question, "solution": steps})
     figure_blocks = [{"kind": "key", "html": paragraphs(module["key_ideas"]),
                       "figure": study_figure(archive, name, module["title"], asset_folder)} if index == 0 else
                      {"kind": "figure", "figure": study_figure(archive, name, module["title"], asset_folder)}

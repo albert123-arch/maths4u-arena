@@ -34,6 +34,7 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
   const sections = required.length ? required : layout.study.sections;
   const blocks = sections.flatMap(section => section.blocks);
   const explorer = blocks.find(block => block.kind === "frictionLab") ?? blocks.find(isExplorerBlock);
+  const connected = blocks.find(block => block.kind === "connectedLab");
   const explanation = blocks.find(block => block.kind === "key") ?? blocks.find(block => block.kind === "text");
   const worked = blocks.find(block => block.kind === "example");
   const exampleIndex = worked?.index ?? 0, example = layout.examples[exampleIndex];
@@ -47,6 +48,8 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
       html: explanation && "html" in explanation ? explanation.html : sections[0]?.intro ?? renderContent(summary),
       ...((explanation?.kind === "key") && { figure: explanation.figure }) },
     ...(explorer ? [{ id: "explore", title: "Explore the model", minutes: 4, kind: "explorer" as const, block: explorer }] : []),
+    ...(connected && connected !== explorer ? [{ id: "explore-connected", title: "Explore the connected particles", minutes: 4,
+      kind: "explorer" as const, block: connected }] : []),
     ...(example ? [{
       id: "example", title: "Worked example", note: example.title, minutes: 8, kind: "text" as const, html: example.question,
     }, {

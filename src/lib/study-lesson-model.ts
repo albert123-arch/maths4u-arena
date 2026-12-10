@@ -30,6 +30,7 @@ export type StudyBlock =
   | { kind: "uniformAcceleration"; id: string }
   | { kind: "forceLab"; id: string; lab: import("./force-lab-model").ForceLab }
   | { kind: "frictionLab"; id: string; lab: import("./friction-lab-model").FrictionLab }
+  | { kind: "connectedLab"; id: string; lab: import("./connected-lab-model").ConnectedLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

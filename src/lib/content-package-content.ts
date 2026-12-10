@@ -82,12 +82,14 @@ import p3ComplexNumbers from "../../content/original/9709-p3/complex-numbers-v1.
 import m1Forces from "../../content/original/9709-m1/forces-and-equilibrium-v1.json";
 import m1ForcesStage12B from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-forces.json";
 import m1FrictionEquilibrium from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-friction.json";
+import m1ConnectedForces from "../../content/original/9709-m1/forces-and-equilibrium-stage12b-connected.json";
 import m1Kinematics from "../../content/original/9709-m1/kinematics-v1.json";
 import m1VelocityStage12B from "../../content/original/9709-m1/kinematics-stage12b-velocity.json";
 import m1Momentum from "../../content/original/9709-m1/momentum-v1.json";
 import m1Newton from "../../content/original/9709-m1/newtons-laws-v1.json";
 import m1NewtonStage12B from "../../content/original/9709-m1/newtons-laws-stage12b-forces.json";
 import m1FrictionDynamics from "../../content/original/9709-m1/newtons-laws-stage12b-friction.json";
+import m1ConnectedDynamics from "../../content/original/9709-m1/newtons-laws-stage12b-connected.json";
 import m1Energy from "../../content/original/9709-m1/energy-work-power-v1.json";
 import s1Representation from "../../content/original/9709-s1/representation-v1.json";
 import s1CentralTendency from "../../content/original/9709-s1/central-tendency-v1.json";
@@ -294,9 +296,11 @@ const correctedCircular=reviseQuestionBank(circularLearningRevision.current,mech
 bankRevisions.set("9231-mechanics-circular",{...correctedCircular,retired:circularLearningRevision.retired,preserveRetiredProgress:true});
 const forcesLearningRevision = bankRevisions.get(m1Forces.key)!;
 const newtonLearningRevision = bankRevisions.get(m1Newton.key)!;
-bankRevisions.set(m1Forces.key, reviseLearningChapter(forcesLearningRevision.current, { ...m1FrictionEquilibrium, lessons: m1Forces.lessons }));
-bankRevisions.set(m1Newton.key, reviseLearningChapter(newtonLearningRevision.current, { ...m1FrictionDynamics, lessons: m1Newton.lessons }));
-const revisionHistory: BankRevision[]=[...bankRevisions.values(),forcesLearningRevision,newtonLearningRevision,circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
+const frictionForcesRevision = reviseLearningChapter(forcesLearningRevision.current, { ...m1FrictionEquilibrium, lessons: m1Forces.lessons });
+const frictionDynamicsRevision = reviseLearningChapter(newtonLearningRevision.current, { ...m1FrictionDynamics, lessons: m1Newton.lessons });
+bankRevisions.set(m1Forces.key, reviseLearningChapter(frictionForcesRevision.current, { ...m1ConnectedForces, lessons: m1Forces.lessons }));
+bankRevisions.set(m1Newton.key, reviseLearningChapter(frictionDynamicsRevision.current, { ...m1ConnectedDynamics, lessons: m1Newton.lessons }));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(),frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

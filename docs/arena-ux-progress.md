@@ -241,3 +241,7 @@ Applied the [combined Forces Chapters 2–3 edition](arena-stage12b-forces.md) i
 ## Stage 12B · Friction · 10 December 2026
 
 Applied the [Chapter 4 Friction edition](arena-stage12b-friction.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.2.0 add 100 tasks, ten modules and eight explorers across three existing lessons. The rough-wire practice supports disjoint equilibrium intervals. The matching dry runs and before-and-after digests confirmed preservation of 208 existing tasks, assignments, archive records and progress. The two timed papers remain in the source archive.
+
+## Stage 12B · Connected Particles · 10 December 2026
+
+Applied the [Chapter 5 Connected Particles edition](arena-stage12b-connected-particles.md) in the isolated QA database. Forces and Equilibrium and Newton’s Laws 1.3.0 add 98 tasks, twelve modules, nine explorers and eighteen prerequisite checks across four existing lessons. The audit preserved all 308 earlier tasks, assignments, archive records and progress. The two timed papers and the mixed Chapters 1–5 playlist remain in the source archive.
