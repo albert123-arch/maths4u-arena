@@ -2,7 +2,7 @@ import type { StudyBlock, StudyFigure } from "./study-lesson-model";
 
 export type ExplorerBlock = Extract<StudyBlock, {
   kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "inverseReflection" |
-    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea" | "uniformAcceleration" | "forceLab" | "frictionLab" | "connectedLab" | "generalMotionLab" | "momentumLab" | "workEnergyLab" | "powerLab" | "representationLab" | "centreLab" | "variationLab" | "probabilityLab";
+    "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea" | "uniformAcceleration" | "forceLab" | "frictionLab" | "connectedLab" | "generalMotionLab" | "momentumLab" | "workEnergyLab" | "powerLab" | "representationLab" | "centreLab" | "variationLab" | "probabilityLab" | "countingLab";
 }>;
 
 export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
@@ -12,7 +12,8 @@ export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
     block.kind === "seriesConvergence" || block.kind === "pascalBinomial" || block.kind === "secantTangent" || block.kind === "signedArea" ||
     block.kind === "uniformAcceleration" || block.kind === "forceLab" || block.kind === "frictionLab" || block.kind === "connectedLab" ||
     block.kind === "generalMotionLab" || block.kind === "momentumLab" || block.kind === "workEnergyLab" || block.kind === "powerLab" ||
-    block.kind === "representationLab" || block.kind === "centreLab" || block.kind === "variationLab" || block.kind === "probabilityLab";
+    block.kind === "representationLab" || block.kind === "centreLab" || block.kind === "variationLab" || block.kind === "probabilityLab" ||
+    block.kind === "countingLab";
 }
 
 export type ClassroomQuestion = { taskId: string; versionId: string; title: string };

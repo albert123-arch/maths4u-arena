@@ -1,0 +1,352 @@
+{
+  "orig_9709_s1_count_distinct_arrangements": {
+    "sections": [
+      {
+        "id": "s1count-slots",
+        "title": "Assign distinct objects to ordered positions",
+        "label": "Assign distinct objects to ordered positions",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Fill the numbered positions one by one. Each choice removes one poster from the available pool.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/counting/02_slots.svg",
+              "alt": "Four slots with successively fewer available objects.",
+              "caption": "<p>Four slots with successively fewer available objects.</p>",
+              "width": 760,
+              "height": 130
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1count-check-slots",
+            "title": "Count even arrangements with zero",
+            "prompt": "<p>Using digits 0,1,2,3,4 exactly once each, how many five-digit even numbers are possible?</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact answer",
+                "expected": "60"
+              }
+            ],
+            "hint": "<p>If the units digit is 0, arrange the four non-zero digits. If it is 2 or 4, the first digit has three choices and the middle three digits can be permuted.</p>",
+            "solution": "<p>If the units digit is 0, arrange the four non-zero digits. If it is 2 or 4, the first digit has three choices and the middle three digits can be permuted.</p><p>\\[4!+2\\times 3\\times 3!=60\\]</p><p>\\[4!+2\\times 3\\times 3!=60\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Arrange the four chosen posters. The remaining posters play no role in the order.</p>"
+          },
+          {
+            "kind": "countingLab",
+            "id": "s1count-lab-slots",
+            "lab": "slots"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Assign distinct objects to ordered positions",
+        "question": "<p>A shop displays four of its eight distinct posters in four numbered positions. How many displays are possible?</p>",
+        "solution": [
+          "<p>A shop displays four of its eight distinct posters in four numbered positions. How many displays are possible?</p>",
+          "<p>There are eight choices for the first position, seven for the second, six for the third and five for the fourth.</p>",
+          "<p>\\[{}^8P_4=8\\times7\\times6\\times5=1680.\\]</p>",
+          "<p>The four unused posters are not arranged. Do not use \\(8!\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Define what makes an outcome different. Fill restricted positions first, and count every permitted row once.</p><h2>When do I multiply, add or subtract?</h2><p>Multiply when each partial construction has the stated number of continuations. Otherwise split into disjoint cases and add. For forbidden events A and B:</p>\\[N(\\text{neither})=N(\\text{all})-N(A)-N(B)+N(A\\cap B).\\]<p>A number cannot start with zero. For distinct-digit even numbers, separate final zero from other even endings. Check whether repetition is allowed.</p><h2>Factorials and ordered selections</h2>\\[0!=1,\\qquad n!=n(n-1)\\cdots1,\\qquad{}^{n}P_r=\\frac{n!}{(n-r)!}.\\]<p>Use nonnegative integers \\(n,r\\); the product applies for \\(n\\ge1\\). Full rows of distinct objects: \\(n!\\). For \\(r\\) ordered places without reuse, require \\(0\\le r\\le n\\). To include a named object, choose its position then fill the rest: \\(r\\cdot{}^{n-1}P_{r-1}\\), for \\(1\\le r\\le n\\).</p><p>Fixed places remove objects and slots. Cancel only nonzero factors; keep valid integer sizes.</p><h2>Position restrictions, exact gaps and relative order</h2><p>In a full row of \\(n\\) distinct objects, exactly \\(g\\) objects between two names means a position difference of \\(g+1\\):</p>\\[N=2(n-g-1)(n-2)!,\\qquad0\\le g\\le n-2.\\]<p>Use integers \\(n\\ge2\\) and \\(g\\). For a prescribed order, omit the factor 2. Adjacency gives \\(2(n-1)!\\): one block with two internal orders.</p><p>A specified relative order of \\(m\\) named objects in unrestricted rows gives \\(\\frac{n!}{m!}\\), for integers \\(1\\le m\\le n\\). Extra restrictions may break the required equal counts for their relative orders.</p><h2>Use the sample space named in the question</h2><p>For equally likely elementary arrangements,</p>\\[P(E)=\\frac{N(E)}{N(\\Omega)},\\qquad P(E\\mid F)=\\frac{N(E\\cap F)}{N(F)},\\quad N(F)&gt;0.\\]<p>Use matching outcome types. Conditioning changes the denominator. Uniform choices at each local step need not give uniform final valid rows.</p>",
+      "checks": "<ul><li>Order, distinctness and repetition stated; leading zero excluded; cases disjoint; every restriction and denominator checked?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Arrange the four chosen posters. The remaining posters play no role in the order.</p>"
+    }
+  },
+  "orig_9709_s1_count_repeated_objects": {
+    "sections": [
+      {
+        "id": "s1count-blocks",
+        "title": "Count the allowed orders inside a block",
+        "label": "Count the allowed orders inside a block",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Treat the consecutive people as one unit, then multiply by the number of internal orders that satisfy the restriction.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/counting/08_block.svg",
+              "alt": "Three constrained objects form one block; only ABC or CBA is allowed.",
+              "caption": "<p>Three constrained objects form one block; only ABC or CBA is allowed.</p>",
+              "width": 760,
+              "height": 145
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1count-check-blocks",
+            "title": "Arrange two adjacent pairs",
+            "prompt": "<p>Eight distinct books include P,Q and R,S. Each named pair must be adjacent. How many orders?</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact answer",
+                "expected": "2880"
+              }
+            ],
+            "hint": "<p>Treat each pair as one block; six units remain and each block has two internal orders.</p>",
+            "solution": "<p>Treat each pair as one block; six units remain and each block has two internal orders.</p><p>\\[6!\\times 2\\times 2=2880\\]</p><p>\\[6!\\times 2\\times 2=2880\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Here only ABC and CBA are allowed. Counting all six internal orders ignores the condition on B.</p>"
+          },
+          {
+            "kind": "countingLab",
+            "id": "s1count-lab-blocks",
+            "lab": "blocks"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Count the allowed orders inside a block",
+        "question": "<p>Six distinct people stand in a line. A, B and C must be consecutive, with B between A and C. How many arrangements are possible?</p>",
+        "solution": [
+          "<p>Six distinct people stand in a line. A, B and C must be consecutive, with B between A and C. The allowed internal orders are ABC and CBA. The block and the three other people make four units.</p>",
+          "<p>\\[4!\\times2=48.\\]</p>",
+          "<p>If instead the three objects were identical A tiles, the internal order factor would be 1, giving \\(4!=24\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Count visible patterns once. Decide which objects and blocks are distinguishable before multiplying.</p><h2>Repeated symbols and fixed positions</h2><p>For multiplicities \\(a,b,\\ldots\\) totalling \\(n\\), all nonnegative integers,</p>\\[N=\\frac{n!}{a!b!\\cdots},\\qquad0!=1.\\]<p>Remove fixed symbols and recount remaining multiplicities. For numbers, subtract leading-zero strings. Exactly two copies of one symbol with \\(g\\) objects between them use \\(n-g-1\\) position pairs, for \\(0\\le g\\le n-2\\), without an orientation factor. Arrange the remaining multiset.</p><h2>Blocks and overlapping pair-events</h2><p>Arrange outer units, then their distinct internal patterns. A block of \\(k\\) distinct objects among \\(n\\) distinct objects gives \\((n-k+1)!k!\\), for integers \\(1\\le k\\le n\\). Identical-symbol blocks have one internal pattern; identical blocks are unlabelled.</p><p>For pair-events with counts \\(e,f\\) and intersection count \\(h\\):</p>\\[N(\\text{at least one})=e+f-h,\\qquad N(\\text{exactly one})=e+f-2h.\\]<p>“Not all together” complements the whole-block event; smaller adjacent groups remain allowed.</p><h2>Choose gaps, then assign the inserted objects</h2><p>Arrange \\(q\\) distinct ordinary objects: \\(q!\\) ways and \\(q+1\\) gaps including the ends. For \\(m\\) separated special objects:</p>\\[N_{\\text{identical}}=q!\\binom{q+1}{m},\\qquad N_{\\text{distinct}}=q!\\binom{q+1}{m}m!.\\]<p>Require integers \\(q\\ge0\\), \\(0\\le m\\le q+1\\); excess objects cannot fit. Ordinary ends permit only \\(q-1\\) internal gaps, for \\(q\\ge1\\).</p><p>For three identical reds, exactly one pair uses a pair-gap and a different single-gap: \\(q!(q+1)q\\). A triple is separate. Two identical RR blocks use an unordered pair of gaps. A run is a maximal consecutive group.</p><h2>Partial displays and probabilities</h2><p>Split shorter displays by retained multiplicities or omitted symbol types, then add disjoint counts. Do not label identical copies.</p>\\[P(E\\mid F)=\\frac{N(E\\cap F)}{N(F)},\\qquad N(F)&gt;0.\\]<p>Shorter physical draws may weight visible strings unequally. This count ratio requires equally likely outcomes and matching sample spaces.</p>",
+      "checks": "<ul><li>Check remaining copies, allowed gaps, block identities, runs and the sampling model.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Here only ABC and CBA are allowed. Counting all six internal orders ignores the condition on B.</p>"
+    }
+  },
+  "orig_9709_s1_count_selections": {
+    "sections": [
+      {
+        "id": "s1count-composition",
+        "title": "Count one composition at a time",
+        "label": "Count one composition at a time",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>List the feasible compositions. Multiply the two category counts within a composition, then add across disjoint compositions.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/counting/12_compositions.svg",
+              "alt": "Exactly two feasible category compositions.",
+              "caption": "<p>Exactly two feasible category compositions.</p>",
+              "width": 760,
+              "height": 170
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1count-check-composition",
+            "title": "Select one complete couple",
+            "prompt": "<p>There are four married couples. Choose three people including a complete couple. How many choices?</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact answer",
+                "expected": "24"
+              }
+            ],
+            "hint": "<p>Choose the complete couple, then one of the six people outside it. No group of three can contain two couples.</p>",
+            "solution": "<p>Choose the complete couple, then one of the six people outside it. No group of three can contain two couples.</p><p>\\[4\\times 6=24\\]</p><p>\\[4\\times 6=24\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A single binomial coefficient ignores the required composition of the selection.</p>"
+          },
+          {
+            "kind": "countingLab",
+            "id": "s1count-lab-composition",
+            "lab": "composition"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Count one composition at a time",
+        "question": "<p>Select five books from six distinct novels and four distinct textbooks, with at least two of each type. How many selections are possible?</p>",
+        "solution": [
+          "<p>A selection of five books is made from six distinct novels and four distinct textbooks. At least two of each type must be chosen.</p>",
+          "<table><thead><tr><th>Novels</th><th>Textbooks</th><th>Number of selections</th></tr></thead><tbody><tr><td>2</td><td>3</td><td>\\(\\binom62\\binom43=60\\)</td></tr><tr><td>3</td><td>2</td><td>\\(\\binom63\\binom42=120\\)</td></tr></tbody></table>",
+          "<p>\\[60+120=180.\\]</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Define one complete selection. Count its composition and membership conditions exactly once.</p><h2>Does order or an assigned role matter?</h2>\\[\\binom{n}{r}=\\frac{n!}{r!(n-r)!}=\\frac{{}^{n}P_r}{r!},\\qquad\\binom{n}{0}=\\binom{n}{n}=1.\\]<p>For distinct objects use integers \\(0\\le r\\le n\\). A committee has no internal order. If all selected members are eligible, a chair gives \\(r\\) choices; two distinct officers give \\(r(r-1)\\). An impossible selection has count zero; never evaluate a negative factorial.</p><h2>Build disjoint compositions before counting</h2><p>From disjoint groups of sizes \\(a\\) and \\(b\\), an \\(r\\)-person selection with \\(k\\) from the first group has</p>\\[N_k=\\binom{a}{k}\\binom{b}{r-k},\\qquad\\max(0,r-b)\\le k\\le\\min(a,r).\\]<p>Use integer counts with \\(0\\le r\\le a+b\\). Sum feasible cases for at-least or at-most conditions. For overlapping categories, split into disjoint membership regions first. Choosing a designated member before the group can create variable overcounting.</p><h2>Apply named-member rules before filling places</h2><p>For two named people among \\(n\\ge2\\), choosing \\(r\\) people gives:</p>\\[N_{\\text{both}}=\\binom{n-2}{r-2},\\quad N_{\\text{neither}}=\\binom{n-2}{r},\\quad N_{\\text{exactly one}}=2\\binom{n-2}{r-1}.\\]<p>Treat out-of-range selections as zero. “Not both” includes neither; “both or neither” excludes exactly one. For complete-pair restrictions, choose the source pairs, then their selected members; prevent extra complete pairs when required.</p><h2>Keep the sampling model and denominator consistent</h2>\\[P(E\\mid F)=\\frac{N(E\\cap F)}{N(F)},\\qquad N(F)&gt;0.\\]<p>This count ratio requires equally likely elementary outcomes. A visible letter-multiplicity vector counts once, but its physical-subset weight is a product such as \\(\\binom{a}{i}\\binom{b}{j}\\). Do not assume the visible types are uniform. Recover unknown sizes within their integer domain and verify the original probability.</p>",
+      "checks": "<ul><li>Correct outcome, feasible composition, named restrictions, positive denominator and integer sizes?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>A single binomial coefficient ignores the required composition of the selection.</p>"
+    }
+  },
+  "orig_9709_s1_count_allocations": {
+    "sections": [
+      {
+        "id": "s1count-groups",
+        "title": "Divide out only interchangeable groups",
+        "label": "Divide out only interchangeable groups",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Choose the group distinguished by size. When counting the other groups by order of selection, divide out equivalent orderings.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/counting/17_mixed_groups.svg",
+              "alt": "The pair has unique size; only the two triples can be swapped.",
+              "caption": "<p>The pair has unique size; only the two triples can be swapped.</p>",
+              "width": 760,
+              "height": 150
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1count-check-groups",
+            "title": "Split equally sized unnamed groups",
+            "prompt": "<p>Nine students are divided into three unnamed groups of three. How many divisions?</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact answer",
+                "expected": "280"
+              }
+            ],
+            "hint": "<p>Count labelled groups, then divide by the six ways to name the three groups.</p>",
+            "solution": "<p>Count labelled groups, then divide by the six ways to name the three groups.</p><p>\\[\\frac{\\binom{9}{3}\\times \\binom{6}{3}}{3!}=280\\]</p><p>\\[\\frac{\\binom{9}{3}\\times \\binom{6}{3}}{3!}=280\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Only the two triples are interchangeable here. The pair has a different size.</p>"
+          },
+          {
+            "kind": "countingLab",
+            "id": "s1count-lab-groups",
+            "lab": "groups"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Divide out only interchangeable groups",
+        "question": "<p>Eight people are divided into unnamed groups of sizes 2, 3 and 3. How many such divisions are possible?</p>",
+        "solution": [
+          "<p>Eight people are divided into unnamed groups of sizes 2, 3 and 3. The pair is unique by size. Choose it, then choose a triple. Only the triples are interchangeable.</p>",
+          "<p>\\[\\binom82\\frac{\\binom63}{2!}=28\\times10=280.\\]</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Decide what distinguishes the groups, the people and the positions before choosing a formula.</p><h2>Are the destinations named, with fixed sizes?</h2>\\[N_{\\text{labelled}}=\\frac{n!}{s_1!s_2!\\cdots s_k!},\\qquad s_1+\\cdots+s_k=n.\\]<p>Use nonnegative integer sizes and distinct people; there is no order inside each group. Treat unassigned people as a separate, identifiable group. With free assignments to \\(k\\) labelled boxes, empty boxes allowed and no capacity limit, each of \\(n\\) people has \\(k\\) choices: \\(k^n\\), for \\(k\\ge1\\).</p><h2>Which unnamed groups really can exchange labels?</h2><p>Divide only by a constant label multiplicity among equivalent nonempty groups. For unnamed sizes \\(a,a,b\\), where \\(a,b\\ge1\\) and \\(a\\ne b\\):</p>\\[N=\\frac{(2a+b)!}{a!a!b!\\,2!}.\\]<p>The different size identifies the third group. A required member can identify a team instead. Check that restrictions preserve the label symmetry; named destinations are never swapped away.</p><h2>Numbered seats require positions as well as membership</h2>\\[N=\\frac{q!}{(q-n)!},\\qquad0\\le n\\le q.\\]<p>Place \\(n\\) distinct people in \\(q\\) distinct seats; empty places have no identities. Restore internal row orders after choosing membership. Adjacency stays within a row. Arrange \\(m\\) people first to create \\(m+1\\) gaps, including both ends; isolated empties use different gaps. A block of empties has one internal arrangement.</p><h2>Keep restrictions and probability outcomes consistent</h2>\\[P(E\\mid F)=\\frac{N(E\\cap F)}{N(F)},\\qquad N(F)&gt;0.\\]<p>Use equally likely outcomes of the same kind in both counts. Split cases before counting: same row is weaker than adjacency; not all together is weaker than complete separation. For multiple named pairs, distinguish pairs in one row from pairs in different rows.</p>",
+      "checks": "<ul><li>Group labels, capacities, internal order, named restrictions, empty-seat identity and conditional denominator?</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Only the two triples are interchangeable here. The pair has a different size.</p>"
+    }
+  },
+  "orig_9709_s1_count_mixed_counting": {
+    "sections": [
+      {
+        "id": "s1count-conditional",
+        "title": "Restrict the denominator to allowed selections",
+        "label": "Restrict the denominator to allowed selections",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Count favourable selections and all selections compatible with the condition. Use the same outcome units in both counts.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/counting/22_condition.svg",
+              "alt": "The restricted denominator contains only the two valid compositions.",
+              "caption": "<p>The restricted denominator contains only the two valid compositions.</p>",
+              "width": 760,
+              "height": 150
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1count-check-conditional",
+            "title": "Count only the feasible compositions",
+            "prompt": "<p>Four of 6 red and 5 blue counters are randomly chosen. Given at least three red, find the probability all four are red.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "3/23"
+              }
+            ],
+            "hint": "<p>The condition allows only four red or three red and one blue.</p>",
+            "solution": "<p>The condition allows only four red or three red and one blue.</p><p>\\[\\frac{\\binom{6}{4}}{\\binom{6}{4}+\\binom{6}{3}\\times 5}=\\frac{3}{23}\\]</p><p>\\[\\frac{\\binom{6}{4}}{\\binom{6}{4}+\\binom{6}{3}\\times 5}=\\frac{3}{23}\\]</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Selections with fewer than three seniors are excluded from the denominator.</p>"
+          },
+          {
+            "kind": "countingLab",
+            "id": "s1count-lab-conditional",
+            "lab": "conditional"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Restrict the denominator to allowed selections",
+        "question": "<p>Select four people uniformly from seven seniors and five juniors. Given at least three seniors were selected, find the probability of exactly three seniors.</p>",
+        "solution": [
+          "<p>Select four different people uniformly from seven seniors and five juniors. Given that at least three seniors are selected, find the probability that exactly three seniors are selected.</p>",
+          "<p>The condition permits (3 seniors,1 junior) and (4 seniors,0 juniors) only.</p>",
+          "<p>\\[P=\\frac{\\binom73\\binom51}{\\binom73\\binom51+\\binom74}=\\frac{175}{210}=\\frac56.\\]</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Describe one finished outcome, then make every construction count it the right number of times.</p><h2>Does my construction remember something the outcome forgets?</h2><p>Count selections, role assignments and position orders separately. Divide a route count only when every finished outcome has the same positive number \\(m\\) of valid routes:</p>\\[N_{\\text{outcomes}}=\\frac{N_{\\text{routes}}}{m}.\\]<p>A forgotten leader gives \\(r\\) routes per \\(r\\)-person group only when every member could have been that leader. A qualification restriction can make the multiplicity vary.</p><h2>Do role choices depend on composition?</h2><p>A team of size \\(r\\) with \\(k\\) eligible chairs has \\(k\\) chair choices. If its deputy must come from the other category, there are \\(k(r-k)\\) role assignments. Sum the weighted counts over valid compositions. Roles remain named even when their holders come from the same category.</p>\\[N=\\sum_k N(\\text{composition }k)\\,N(\\text{roles}\\mid k).\\]<h2>Are my cases disjoint and exhaustive?</h2>\\[N(A\\cup B)=N(A)+N(B)-N(A\\cap B).\\]<p>Separate special final digits, zero positions or category counts before multiplying. Leading zeroes are forbidden for ordinary numbers. Blocks need their internal orders; repeated visible symbols do not. “Not both” allows either one and differs from “neither”.</p><h2>What is uniform, and what is given?</h2>\\[P(E\\mid F)=\\frac{N(E\\cap F)}{N(F)},\\qquad N(F)&gt;0.\\]<p>Both counts must use the same equally likely elementary outcomes. Physical labelled objects can give visible patterns unequal weights. A uniform team and a uniform team-with-roles need not be the same experiment. For inverse counts, state the integer domain, solve, then check the original relation.</p>",
+      "checks": "<ul><li>Finished outcome; constant multiplicity; eligible roles; disjoint cases; repeated identities; uniform space; given event; integer domain.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Selections with fewer than three seniors are excluded from the denominator.</p>"
+    }
+  }
+}

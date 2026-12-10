@@ -277,3 +277,7 @@ The [Chapter 3 Statistics 1 edition](arena-stage12c-variation.md) adds 34 tasks,
 ## Stage 12C · Probability · 10 December 2026
 
 The [Chapter 4 Statistics 1 edition](arena-stage12c-probability.md) adds 35 tasks, five worked examples and five probability explorers. The isolated import preserved 240 previous tasks and their history. Chromium verified the lessons at both target widths, the worked tree and all five A4 sheets.
+
+## Stage 12C · Counting · 10 December 2026
+
+The [Chapter 5 Statistics 1 edition](arena-stage12c-counting.md) adds 35 tasks, five worked examples and five counting explorers. The isolated import preserved 240 previous tasks. The revised lessons passed both viewport checks, A4 printing, classroom use and written-solution access in View as student.

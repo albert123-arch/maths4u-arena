@@ -14,8 +14,8 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\statistics1`. Use each sh
 | 2 | Measures of central tendency | `9709_S1_Chapters_01-03_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-central-tendency.md) |
 | 3 | Measures of variation | `9709_S1_Chapters_01-03_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-variation.md) |
 | 4 | Probability | `9709_S1_Chapter_04_Probability_Arena_Upgrade.zip` | [Integrated locally · 1.1.0](arena-stage12c-probability.md) |
-| 5 | Counting | `9709_S1_Chapter_05_Counting_Arena_Upgrade` | Next |
-| 6 | Probability distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | Queued |
+| 5 | Counting | `9709_S1_Chapter_05_Counting_Arena_Upgrade` | [Integrated locally · 1.1.0](arena-stage12c-counting.md) |
+| 6 | Probability distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | Next |
 | 7 | Binomial and geometric distributions | `9709_S1_Chapters_06-07_Distributions_Arena_Upgrade.zip` | Queued |
 | 8 | Normal distribution | `9709_S1_Chapter_08_Normal_Distribution_Arena_Upgrade.zip` | Queued |
 

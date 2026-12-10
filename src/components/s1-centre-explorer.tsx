@@ -4,18 +4,19 @@ import { useId, useState } from "react";
 import { centreLabs, statisticReadings, type CentreLab, type StatisticLab } from "@/lib/s1-centre-model";
 import { variationLabs, type VariationLab } from "@/lib/s1-variation-model";
 import { probabilityLabs, type ProbabilityLab } from "@/lib/s1-probability-model";
+import { countingLabs, type CountingLab } from "@/lib/s1-counting-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-const format = (n: number) => Number(n.toPrecision(4)).toString();
+const format = (n: number) => Number.isSafeInteger(n) ? String(n) : Number(n.toPrecision(4)).toString();
 
 type StatisticsMode = { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab } |
-  { chapter: "probability"; lab: ProbabilityLab };
+  { chapter: "probability"; lab: ProbabilityLab } | { chapter: "counting"; lab: CountingLab };
 
 export default function CentreExplorer(props: StatisticsMode) {
   const lab = props.chapter === "centre" ? centreLabs[props.lab] : props.chapter === "variation"
-    ? variationLabs[props.lab] : probabilityLabs[props.lab];
-  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob" };
+    ? variationLabs[props.lab] : props.chapter === "probability" ? probabilityLabs[props.lab] : countingLabs[props.lab];
+  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob", counting: "s1count" };
   const model = `${prefixes[props.chapter]}-${props.lab}`;
   return <StatisticsExplorer key={model} lab={lab} model={model} />;
 }
@@ -27,7 +28,7 @@ function StatisticsExplorer({ lab, model }: { lab: StatisticLab; model: string }
   const readings = statisticReadings(lab, entry);
   const low = Math.min(0, ...readings.map(([, value]) => value));
   const high = Math.max(1, ...readings.map(([, value]) => value));
-  const x = (value: number) => 142 + 160 * (value - low) / (high - low);
+  const x = (value: number) => 174 + 128 * (value - low) / (high - low);
   const height = 30 + readings.length * 33;
   return <InteractiveExplorer model={model} title={title} introduction={<p>{context}</p>} prompt={prompt}
     onReset={() => setEntry(String(parameter.initial))}

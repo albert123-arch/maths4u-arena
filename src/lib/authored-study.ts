@@ -40,6 +40,7 @@ import variationStage12CStudy from "../../content/original/9709-s1/variation-sta
 import probability from "../../content/original/9709-s1/probability-study.json";
 import probabilityStage12CStudy from "../../content/original/9709-s1/probability-stage12c-study.json";
 import counting from "../../content/original/9709-s1/counting-study.json";
+import countingStage12CStudy from "../../content/original/9709-s1/counting-stage12c-study.json";
 import distributions from "../../content/original/9709-s1/distributions-study.json";
 import binomialGeometric from "../../content/original/9709-s1/binomial-geometric-study.json";
 import normal from "../../content/original/9709-s1/normal-study.json";
@@ -289,11 +290,12 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   const centreEdition = version === "1.1.0" ? centralTendencyStage12CStudy[id as keyof typeof centralTendencyStage12CStudy] : undefined;
   const variationEdition = version === "1.1.0" ? variationStage12CStudy[id as keyof typeof variationStage12CStudy] : undefined;
   const probabilityEdition = version === "1.1.0" ? probabilityStage12CStudy[id as keyof typeof probabilityStage12CStudy] : undefined;
+  const countingEdition = version === "1.1.0" ? countingStage12CStudy[id as keyof typeof countingStage12CStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
-    centreEdition || variationEdition || probabilityEdition) {
+    centreEdition || variationEdition || probabilityEdition || countingEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
-      centreEdition, variationEdition, probabilityEdition]) {
+      centreEdition, variationEdition, probabilityEdition, countingEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];

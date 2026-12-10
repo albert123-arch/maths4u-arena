@@ -1,0 +1,1752 @@
+{
+  "version": "1.1.0",
+  "preserveAllQuestions": true,
+  "retiredQuestions": [],
+  "practicePool": true,
+  "questions": [
+    {
+      "id": "S1COUNT-BANK-013",
+      "family_uid": "S1COUNT-BANK-013",
+      "lesson": "distinct_arrangements",
+      "title": "Assign different medals",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "A",
+          "options": {
+            "A": "\\(504\\)",
+            "B": "\\(84\\)",
+            "C": "\\(729\\)",
+            "D": "\\(362880\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>How many ways can 3 different medals be awarded to 9 competitors, with no ties and no competitor receiving two medals?</p>",
+      "answer_html": "<p>\\(504\\)</p>",
+      "hint_html": "<p>The medals are distinct positions, so use \\(9\\times8\\times7\\).</p>",
+      "solution_html": "<p>The medals are distinct positions, so use \\(9\\times8\\times7\\).</p><p>\\[{}^{9}P_{3}=504\\]</p><p>\\[{}^{9}P_{3}=504\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option A.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-013. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-015",
+      "family_uid": "S1COUNT-BANK-015",
+      "lesson": "distinct_arrangements",
+      "title": "Handle a leading zero",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(60\\)",
+            "B": "\\(64\\)",
+            "C": "\\(48\\)",
+            "D": "\\(24\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>How many three-digit numbers can be made from 0, 2, 4, 5, 7 without repeating a digit?</p>",
+      "answer_html": "<p>\\(48\\)</p>",
+      "hint_html": "<p>The hundreds digit has four non-zero choices; then four and three choices remain.</p>",
+      "solution_html": "<p>The hundreds digit has four non-zero choices; then four and three choices remain.</p><p>\\[4\\times 4\\times 3=48\\]</p><p>\\[4\\times 4\\times 3=48\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-015. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-019",
+      "family_uid": "S1COUNT-BANK-019",
+      "lesson": "repeated_objects",
+      "title": "Order the objects inside a block",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(120\\)",
+            "B": "\\(4320\\)",
+            "C": "\\(720\\)",
+            "D": "\\(840\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Seven distinct objects include X, Y and Z. All three must be consecutive in any order. How many arrangements?</p>",
+      "answer_html": "<p>\\(720\\)</p>",
+      "hint_html": "<p>Treat XYZ as one unit with six internal orders; arrange five units.</p>",
+      "solution_html": "<p>Treat XYZ as one unit with six internal orders; arrange five units.</p><p>\\[5!\\times 3!=720\\]</p><p>\\[5!\\times 3!=720\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-019. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-021",
+      "family_uid": "S1COUNT-BANK-021",
+      "lesson": "repeated_objects",
+      "title": "Distinguish absence of a full block from no adjacent pair",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "B",
+          "options": {
+            "A": "No two red counters are adjacent.",
+            "B": "The four red counters do not form a single consecutive block.",
+            "C": "Exactly one adjacent red pair.",
+            "D": "Exactly two red counters are adjacent."
+          }
+        }
+      ],
+      "prompt_html": "<p>Which condition is the complement of “all four red counters are consecutive”?</p>",
+      "answer_html": "<p>The four red counters do not form a single consecutive block.</p>",
+      "hint_html": "<p>Identify what makes two outcomes different.</p>",
+      "solution_html": "<p>The complement excludes only a single block containing all four. It allows smaller runs.</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option B.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-021. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-024",
+      "family_uid": "S1COUNT-BANK-024",
+      "lesson": "selections",
+      "title": "Include a named member",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "D",
+          "options": {
+            "A": "\\(252\\)",
+            "B": "\\(84\\)",
+            "C": "\\(3024\\)",
+            "D": "\\(126\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>A team of 5 is chosen from 10 players and must include the captain. How many teams?</p>",
+      "answer_html": "<p>\\(126\\)</p>",
+      "hint_html": "<p>Include the captain and choose four of the remaining nine.</p>",
+      "solution_html": "<p>Include the captain and choose four of the remaining nine.</p><p>\\[\\binom{9}{4}=126\\]</p><p>\\[\\binom{9}{4}=126\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option D.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-024. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-026",
+      "family_uid": "S1COUNT-BANK-026",
+      "lesson": "selections",
+      "title": "Count visible selections",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "B",
+          "options": {
+            "A": "\\(6\\)",
+            "B": "\\(4\\)",
+            "C": "\\(12\\)",
+            "D": "\\(3\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>How many distinct unordered selections of two letters can be made from A, A, B, C?</p>",
+      "answer_html": "<p>\\(4\\)</p>",
+      "hint_html": "<p>The possible selections are AA, AB, AC and BC.</p>",
+      "solution_html": "<p>The possible selections are AA, AB, AC and BC.</p><p>\\[4=4\\]</p><p>\\[4=4\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option B.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-026. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-029",
+      "family_uid": "S1COUNT-BANK-029",
+      "lesson": "allocations",
+      "title": "Remove group labels",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "A",
+          "options": {
+            "A": "\\(35\\)",
+            "B": "\\(70\\)",
+            "C": "\\(1680\\)",
+            "D": "\\(576\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Eight distinct people are partitioned into two unnamed groups of four. How many divisions?</p>",
+      "answer_html": "<p>\\(35\\)</p>",
+      "hint_html": "<p>Each partition appears twice if one group is chosen first.</p>",
+      "solution_html": "<p>Each partition appears twice if one group is chosen first.</p><p>\\[\\frac{\\binom{8}{4}}{2}=35\\]</p><p>\\[\\frac{\\binom{8}{4}}{2}=35\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option A.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-029. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-030",
+      "family_uid": "S1COUNT-BANK-030",
+      "lesson": "allocations",
+      "title": "Allocate numbered seats",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "B",
+          "options": {
+            "A": "\\(15\\)",
+            "B": "\\(360\\)",
+            "C": "\\(24\\)",
+            "D": "\\(720\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Four different passengers sit in six numbered seats. How many assignments?</p>",
+      "answer_html": "<p>\\(360\\)</p>",
+      "hint_html": "<p>Choose four seats and assign people, equivalently \\(6P4\\).</p>",
+      "solution_html": "<p>Choose four seats and assign people, equivalently \\(6P4\\).</p><p>\\[{}^{6}P_{4}=360\\]</p><p>\\[{}^{6}P_{4}=360\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option B.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-030. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-033",
+      "family_uid": "S1COUNT-BANK-033",
+      "lesson": "mixed_counting",
+      "title": "Restrict the denominator",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "A",
+          "options": {
+            "A": "\\(\\frac{1}{7}\\)",
+            "B": "\\(\\frac{1}{10}\\)",
+            "C": "\\(\\frac{1}{4}\\)",
+            "D": "\\(\\frac{2}{5}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Two physical cards are selected uniformly from A, A, B, C, D. Given at least one A, find the probability of two As.</p>",
+      "answer_html": "<p>\\(\\frac{1}{7}\\)</p>",
+      "hint_html": "<p>There is one AA subset and seven subsets with at least one A.</p>",
+      "solution_html": "<p>There is one AA subset and seven subsets with at least one A.</p><p>\\[\\frac{1}{\\binom{5}{2}-\\binom{3}{2}}=\\frac{1}{7}\\]</p><p>\\[\\frac{1}{\\binom{5}{2}-\\binom{3}{2}}=\\frac{1}{7}\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option A.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-033. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-035",
+      "family_uid": "S1COUNT-BANK-035",
+      "lesson": "mixed_counting",
+      "title": "Account for repeated visible labels",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "choice",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "C",
+          "options": {
+            "A": "\\(\\frac{1}{2}\\)",
+            "B": "\\(\\frac{1}{6}\\)",
+            "C": "\\(\\frac{1}{3}\\)",
+            "D": "\\(\\frac{2}{3}\\)"
+          }
+        }
+      ],
+      "prompt_html": "<p>Three cards A, A, B are sampled uniformly one at a time without replacement. Find the probability the first two visible letters are AB in that order.</p>",
+      "answer_html": "<p>\\(\\frac{1}{3}\\)</p>",
+      "hint_html": "<p>Choose either A first, then the unique B from two remaining cards.</p>",
+      "solution_html": "<p>Choose either A first, then the unique B from two remaining cards.</p><p>\\[\\frac{\\frac{2}{3}\\times 1}{2}=\\frac{1}{3}\\]</p><p>\\[\\frac{\\frac{2}{3}\\times 1}{2}=\\frac{1}{3}\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Correct option C.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 1,
+      "difficulty": 1,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-035. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-038",
+      "family_uid": "S1COUNT-BANK-038",
+      "lesson": "distinct_arrangements",
+      "title": "Count even arrangements with zero",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "60"
+        }
+      ],
+      "prompt_html": "<p>Using digits 0,1,2,3,4 exactly once each, how many five-digit even numbers are possible?</p>",
+      "answer_html": "<p>\\(60\\)</p>",
+      "hint_html": "<p>If the units digit is 0, arrange the four non-zero digits. If it is 2 or 4, the first digit has three choices and the middle three digits can be permuted.</p>",
+      "solution_html": "<p>If the units digit is 0, arrange the four non-zero digits. If it is 2 or 4, the first digit has three choices and the middle three digits can be permuted.</p><p>\\[4!+2\\times 3\\times 3!=60\\]</p><p>\\[4!+2\\times 3\\times 3!=60\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>If the units digit is 0, arrange the four non-zero digits. If it is 2 or 4, the first digit has three choices and the middle three digits can be permuted.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 60.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-038. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-040",
+      "family_uid": "S1COUNT-BANK-040",
+      "lesson": "distinct_arrangements",
+      "title": "Fix a position before arranging",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "1680"
+        }
+      ],
+      "prompt_html": "<p>Five of nine different books are displayed in a row. A particular book must be in the middle. How many displays?</p>",
+      "answer_html": "<p>\\(1680\\)</p>",
+      "hint_html": "<p>Fix the named book, then fill the other four places from eight.</p>",
+      "solution_html": "<p>Fix the named book, then fill the other four places from eight.</p><p>\\[{}^{8}P_{4}=1680\\]</p><p>\\[{}^{8}P_{4}=1680\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fix the named book, then fill the other four places from eight.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 1680.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-040. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-044",
+      "family_uid": "S1COUNT-BANK-044",
+      "lesson": "repeated_objects",
+      "title": "Arrange two adjacent pairs",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "2880"
+        }
+      ],
+      "prompt_html": "<p>Eight distinct books include P,Q and R,S. Each named pair must be adjacent. How many orders?</p>",
+      "answer_html": "<p>\\(2880\\)</p>",
+      "hint_html": "<p>Treat each pair as one block; six units remain and each block has two internal orders.</p>",
+      "solution_html": "<p>Treat each pair as one block; six units remain and each block has two internal orders.</p><p>\\[6!\\times 2\\times 2=2880\\]</p><p>\\[6!\\times 2\\times 2=2880\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Treat each pair as one block; six units remain and each block has two internal orders.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2880.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-044. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-045",
+      "family_uid": "S1COUNT-BANK-045",
+      "lesson": "repeated_objects",
+      "title": "Check the number of available gaps",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "0"
+        }
+      ],
+      "prompt_html": "<p>Four identical red counters and two distinct blue counters are arranged in a line. How many orders have no adjacent red counters?</p>",
+      "answer_html": "<p>\\(0\\)</p>",
+      "hint_html": "<p>Two blue counters create only three gaps. Four red counters cannot occupy distinct gaps.</p>",
+      "solution_html": "<p>Two blue counters create only three gaps. Four red counters cannot occupy distinct gaps.</p><p>\\[0=0\\]</p><p>\\[0=0\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Two blue counters create only three gaps. Four red counters cannot occupy distinct gaps.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 0.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-045. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-047",
+      "family_uid": "S1COUNT-BANK-047",
+      "lesson": "selections",
+      "title": "Select from three categories",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "600"
+        }
+      ],
+      "prompt_html": "<p>A selection of five contains exactly two of 6 red, one of 4 green and two of 5 blue objects. All objects distinct. How many?</p>",
+      "answer_html": "<p>\\(600\\)</p>",
+      "hint_html": "<p>Choose separately from each category and multiply.</p>",
+      "solution_html": "<p>Choose separately from each category and multiply.</p><p>\\[\\binom{6}{2}\\times \\binom{4}{1}\\times \\binom{5}{2}=600\\]</p><p>\\[\\binom{6}{2}\\times \\binom{4}{1}\\times \\binom{5}{2}=600\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose separately from each category and multiply.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 600.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-047. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-049",
+      "family_uid": "S1COUNT-BANK-049",
+      "lesson": "selections",
+      "title": "Select one complete couple",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "24"
+        }
+      ],
+      "prompt_html": "<p>There are four married couples. Choose three people including a complete couple. How many choices?</p>",
+      "answer_html": "<p>\\(24\\)</p>",
+      "hint_html": "<p>Choose the complete couple, then one of the six people outside it. No group of three can contain two couples.</p>",
+      "solution_html": "<p>Choose the complete couple, then one of the six people outside it. No group of three can contain two couples.</p><p>\\[4\\times 6=24\\]</p><p>\\[4\\times 6=24\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose the complete couple, then one of the six people outside it. No group of three can contain two couples.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 24.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-049. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-053",
+      "family_uid": "S1COUNT-BANK-053",
+      "lesson": "allocations",
+      "title": "Split equally sized unnamed groups",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "280"
+        }
+      ],
+      "prompt_html": "<p>Nine students are divided into three unnamed groups of three. How many divisions?</p>",
+      "answer_html": "<p>\\(280\\)</p>",
+      "hint_html": "<p>Count labelled groups, then divide by the six ways to name the three groups.</p>",
+      "solution_html": "<p>Count labelled groups, then divide by the six ways to name the three groups.</p><p>\\[\\frac{\\binom{9}{3}\\times \\binom{6}{3}}{3!}=280\\]</p><p>\\[\\frac{\\binom{9}{3}\\times \\binom{6}{3}}{3!}=280\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Count labelled groups, then divide by the six ways to name the three groups.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 280.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-053. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-055",
+      "family_uid": "S1COUNT-BANK-055",
+      "lesson": "allocations",
+      "title": "Choose seats across rows",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "7200"
+        }
+      ],
+      "prompt_html": "<p>Two rows contain 3 and 5 seats. Six distinct people sit in them; all three seats in the shorter row must be occupied. How many assignments?</p>",
+      "answer_html": "<p>\\(7200\\)</p>",
+      "hint_html": "<p>Select and arrange occupants of the short row, then place the remaining three in the long row.</p>",
+      "solution_html": "<p>Select and arrange occupants of the short row, then place the remaining three in the long row.</p><p>\\[\\binom{6}{3}\\times 3!\\times {}^{5}P_{3}=7200\\]</p><p>\\[\\binom{6}{3}\\times 3!\\times {}^{5}P_{3}=7200\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Select and arrange occupants of the short row, then place the remaining three in the long row.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 7200.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-055. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-056",
+      "family_uid": "S1COUNT-BANK-056",
+      "lesson": "mixed_counting",
+      "title": "Choose then arrange",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Exact answer",
+          "expected": "840"
+        }
+      ],
+      "prompt_html": "<p>Four of eight distinct paintings are chosen and displayed in a row. One named painting must appear. How many displays?</p>",
+      "answer_html": "<p>\\(840\\)</p>",
+      "hint_html": "<p>Choose three more paintings and arrange all four.</p>",
+      "solution_html": "<p>Choose three more paintings and arrange all four.</p><p>\\[\\binom{7}{3}\\times 4!=840\\]</p><p>\\[\\binom{7}{3}\\times 4!=840\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose three more paintings and arrange all four.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 840.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-056. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-059",
+      "family_uid": "S1COUNT-BANK-059",
+      "lesson": "mixed_counting",
+      "title": "Count only the feasible compositions",
+      "collection": "short",
+      "fields": [
+        {
+          "type": "number",
+          "key": "answer",
+          "label": "Answer",
+          "expected": "3/23"
+        }
+      ],
+      "prompt_html": "<p>Four of 6 red and 5 blue counters are randomly chosen. Given at least three red, find the probability all four are red.</p>",
+      "answer_html": "<p>\\(\\frac{3}{23}\\)</p>",
+      "hint_html": "<p>The condition allows only four red or three red and one blue.</p>",
+      "solution_html": "<p>The condition allows only four red or three red and one blue.</p><p>\\[\\frac{\\binom{6}{4}}{\\binom{6}{4}+\\binom{6}{3}\\times 5}=\\frac{3}{23}\\]</p><p>\\[\\frac{\\binom{6}{4}}{\\binom{6}{4}+\\binom{6}{3}\\times 5}=\\frac{3}{23}\\]</p>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The condition allows only four red or three red and one blue.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 3/23.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 2,
+      "difficulty": 2,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-059. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-061",
+      "family_uid": "S1COUNT-BANK-061",
+      "lesson": "distinct_arrangements",
+      "title": "Count restricted digits in cases",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>The digits 0, 1, 2, 3, 4 and 6 are available. Four-digit numbers are formed without repeating digits.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of such four-digit numbers.</p></li><li><p>Find the number of even numbers greater than 3000.</p></li><li><p>One of the even numbers is selected uniformly at random. Find the probability that it exceeds 3000.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(300\\)</p></li><li><p>\\(120\\)</p></li><li><p>\\(\\frac{10}{17}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose one of five non-zero leading digits.</p></li><li><p>With leading 3, there are four even units choices; with leading 4 or 6, there are three each.</p></li><li><p>For units 0 there are five leading choices; for each of 2,4,6 there are four.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose one of five non-zero leading digits. Arrange three of the five remaining digits.</p><p>\\[5\\times {}^{5}P_{3}=300\\]</p><p>\\[5\\times {}^{5}P_{3}=300\\]</p></li><li><p>With leading 3, there are four even units choices; with leading 4 or 6, there are three each. For each of these ten pairs, fill the two middle positions with two of the other four digits.</p><p>\\[(4+3+3)\\times {}^{4}P_{2}=120\\]</p><p>\\[(4+3+3)\\times {}^{4}P_{2}=120\\]</p></li><li><p>For units 0 there are five leading choices; for each of 2,4,6 there are four. Use the count from (b) over the total count of even numbers.</p><p>\\[\\frac{120}{(5+3\\times 4)\\times {}^{4}P_{2}}=\\frac{10}{17}\\]</p><p>\\[\\frac{120}{(5+3\\times 4)\\times {}^{4}P_{2}}=\\frac{10}{17}\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose one of five non-zero leading digits.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Arrange three of the five remaining digits.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 300.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>With leading 3, there are four even units choices; with leading 4 or 6, there are three each.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>For each of these ten pairs, fill the two middle positions with two of the other four digits.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 120.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>For units 0 there are five leading choices; for each of 2,4,6 there are four.</p>"
+            },
+            {
+              "code": "DM1",
+              "marks": 1,
+              "description_html": "<p>Use the count from (b) over the total count of even numbers.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 10/17.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-061. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-063",
+      "family_uid": "S1COUNT-BANK-063",
+      "lesson": "distinct_arrangements",
+      "title": "Fix the relative order of three objects",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Seven distinct files include A, B and C. All are arranged in a line.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of orders in which A appears before B and B before C (not necessarily consecutively).</p></li><li><p>Find the number of these orders in which A, B and C are consecutive.</p></li><li><p>Find the number of orders in which A precedes B, B precedes C, but the three files are not all consecutive.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(840\\)</p></li><li><p>\\(120\\)</p></li><li><p>\\(720\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>The six relative orders of A,B,C occur equally often by relabelling them.</p></li><li><p>Treat ABC as a single unit; its internal order is fixed.</p></li><li><p>Subtract the consecutive arrangements from the count with the required relative order.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>The six relative orders of A,B,C occur equally often by relabelling them. Exactly one relative order is valid.</p><p>\\[\\frac{7!}{3!}=840\\]</p><p>\\[\\frac{7!}{3!}=840\\]</p></li><li><p>Treat ABC as a single unit; its internal order is fixed. Arrange the five units.</p><p>\\[5!=120\\]</p><p>\\[5!=120\\]</p></li><li><p>Subtract the consecutive arrangements from the count with the required relative order.</p><p>\\[\\frac{7!}{3!}-5!=720\\]</p><p>\\[\\frac{7!}{3!}-5!=720\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The six relative orders of A,B,C occur equally often by relabelling them.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Exactly one relative order is valid.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 840.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Treat ABC as a single unit; its internal order is fixed.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Arrange the five units.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 120.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the consecutive arrangements from the count with the required relative order.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 720.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 8,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-063. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-067",
+      "family_uid": "S1COUNT-BANK-067",
+      "lesson": "distinct_arrangements",
+      "title": "Count forbidden successive choices",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A studio displays three photographs in three numbered frames. There are six distinct landscape photographs and four distinct portraits; no photograph may be reused.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of displays in which the first and third frames contain landscapes and the middle frame contains a portrait.</p></li><li><p>Find the number of displays containing at least one portrait.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(120\\)</p></li><li><p>\\(600\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>The first landscape has six choices and the second has five. The portrait has four choices.</p></li><li><p>Count all ordered selections of three.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>The first landscape has six choices and the second has five. The portrait has four choices.</p><p>\\[6\\times 4\\times 5=120\\]</p><p>\\[6\\times 4\\times 5=120\\]</p></li><li><p>Count all ordered selections of three. Subtract the displays using landscapes only.</p><p>\\[{}^{10}P_{3}-{}^{6}P_{3}=600\\]</p><p>\\[{}^{10}P_{3}-{}^{6}P_{3}=600\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The first landscape has six choices and the second has five. The portrait has four choices.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 120.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Count all ordered selections of three.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Subtract the displays using landscapes only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 600.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-067. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-069",
+      "family_uid": "S1COUNT-BANK-069",
+      "lesson": "repeated_objects",
+      "title": "Arrange repeated objects with end conditions",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>The letters in the word BALLOON are arranged in a line.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of distinct arrangements.</p></li><li><p>Find the number of distinct arrangements beginning and ending with the same letter.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(1260\\)</p></li><li><p>\\(120\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Divide by \\(2!\\) for the two Ls and \\(2!\\) for the two Os.</p></li><li><p>Only L or O can occupy both ends.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Divide by \\(2!\\) for the two Ls and \\(2!\\) for the two Os.</p><p>\\[\\frac{7!}{2!\\times 2!}=1260\\]</p><p>\\[\\frac{7!}{2!\\times 2!}=1260\\]</p></li><li><p>Only L or O can occupy both ends. For each case, arrange the five remaining letters with one repeated pair.</p><p>\\[\\frac{5!}{2}+\\frac{5!}{2}=120\\]</p><p>\\[\\frac{5!}{2}+\\frac{5!}{2}=120\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide by \\(2!\\) for the two Ls and \\(2!\\) for the two Os.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 1260.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Only L or O can occupy both ends.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>For each case, arrange the five remaining letters with one repeated pair.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 120.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-069. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-071",
+      "family_uid": "S1COUNT-BANK-071",
+      "lesson": "repeated_objects",
+      "title": "Find exactly two runs",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Three identical A tiles and five distinct tiles B,C,D,E,F are arranged in a row.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of orders with no two As adjacent.</p></li><li><p>Find the number of orders with exactly two runs of As.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(2400\\)</p></li><li><p>\\(3600\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Arrange the five other tiles; place the As into three of six gaps.</p></li><li><p>The two runs must have lengths 2 and 1.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Arrange the five other tiles; place the As into three of six gaps.</p><p>\\[5!\\times \\binom{6}{3}=2400\\]</p><p>\\[5!\\times \\binom{6}{3}=2400\\]</p></li><li><p>The two runs must have lengths 2 and 1. Choose one of six gaps for AA and a different gap for A, after ordering the other tiles.</p><p>\\[5!\\times 6\\times 5=3600\\]</p><p>\\[5!\\times 6\\times 5=3600\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Arrange the five other tiles; place the As into three of six gaps.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2400.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The two runs must have lengths 2 and 1.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose one of six gaps for AA and a different gap for A, after ordering the other tiles.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 3600.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-071. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-076",
+      "family_uid": "S1COUNT-BANK-076",
+      "lesson": "repeated_objects",
+      "title": "Separate identical objects and fix ends",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Five identical white counters and three identical black counters are arranged in a row.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of distinct arrangements with a black counter at each end.</p></li><li><p>Find the number of arrangements in which no two black counters are adjacent and the first counter is white.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(6\\)</p></li><li><p>\\(10\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Fix two blacks at the ends. The remaining black can occupy any of six positions.</p></li><li><p>The five whites provide six gaps.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Fix two blacks at the ends. The remaining black can occupy any of six positions.</p><p>\\[\\binom{6}{1}=6\\]</p><p>\\[\\binom{6}{1}=6\\]</p></li><li><p>The five whites provide six gaps. The gap before the first white must be empty, leaving five gaps for three blacks.</p><p>\\[\\binom{5}{3}=10\\]</p><p>\\[\\binom{5}{3}=10\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fix two blacks at the ends. The remaining black can occupy any of six positions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 6.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The five whites provide six gaps.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The gap before the first white must be empty, leaving five gaps for three blacks.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 10.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-076. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-077",
+      "family_uid": "S1COUNT-BANK-077",
+      "lesson": "selections",
+      "title": "Count selections with category minima",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A club owns 5 logic games, 4 strategy games and 3 word games, all different. Six games are selected.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of selections containing two of each type.</p></li><li><p>Find the number of selections containing at least one game of each type and exactly three strategy games.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(180\\)</p></li><li><p>\\(180\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose two from each of the three groups.</p></li><li><p>With three strategy games the remaining composition is (logic,word)=(1,2) or (2,1).</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose two from each of the three groups.</p><p>\\[\\binom{5}{2}\\times \\binom{4}{2}\\times \\binom{3}{2}=180\\]</p><p>\\[\\binom{5}{2}\\times \\binom{4}{2}\\times \\binom{3}{2}=180\\]</p></li><li><p>With three strategy games the remaining composition is (logic,word)=(1,2) or (2,1). Add the counts for these disjoint cases.</p><p>\\[\\binom{4}{3}\\times (5\\times \\binom{3}{2}+\\binom{5}{2}\\times 3)=180\\]</p><p>\\[\\binom{4}{3}\\times (5\\times \\binom{3}{2}+\\binom{5}{2}\\times 3)=180\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose two from each of the three groups.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 180.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>With three strategy games the remaining composition is (logic,word)=(1,2) or (2,1).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Add the counts for these disjoint cases.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 180.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-077. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-079",
+      "family_uid": "S1COUNT-BANK-079",
+      "lesson": "selections",
+      "title": "Count selections of complete pairs",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>There are five pairs of debate partners (ten different people). Four people are chosen.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of selections consisting of two complete pairs.</p></li><li><p>Find the number of selections containing exactly one complete pair.</p></li><li><p>Find the number of selections containing no complete pair.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(10\\)</p></li><li><p>\\(120\\)</p></li><li><p>\\(80\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose which two of the five pairs are present.</p></li><li><p>Choose the complete pair.</p></li><li><p>Choose four different pairs, then one of the two people in each pair.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose which two of the five pairs are present.</p><p>\\[\\binom{5}{2}=10\\]</p><p>\\[\\binom{5}{2}=10\\]</p></li><li><p>Choose the complete pair. Choose two different other pairs, then one person from each; no second full pair is created.</p><p>\\[5\\times \\binom{4}{2}\\times 2^{2}=120\\]</p><p>\\[5\\times \\binom{4}{2}\\times 2^{2}=120\\]</p></li><li><p>Choose four different pairs, then one of the two people in each pair.</p><p>\\[\\binom{5}{4}\\times 2^{4}=80\\]</p><p>\\[\\binom{5}{4}\\times 2^{4}=80\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose which two of the five pairs are present.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 10.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose the complete pair.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose two different other pairs, then one person from each; no second full pair is created.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 120.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose four different pairs, then one of the two people in each pair.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 80.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 7,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-079. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-084",
+      "family_uid": "S1COUNT-BANK-084",
+      "lesson": "selections",
+      "title": "Recover an unknown group size",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A committee of two is chosen from \\(n\\) people. There are 66 possible committees.</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(n\\).</p></li><li><p>A third member is added to the selection, and a named person must be included. Find the number of three-person committees.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(12\\)</p></li><li><p>\\(55\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Solve \\(n(n-1)/2=66\\), so \\((n-12)(n+11)=0\\).</p></li><li><p>Fix the named person and select two of the other eleven.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Solve \\(n(n-1)/2=66\\), so \\((n-12)(n+11)=0\\). Only the positive integer 12 is valid.</p><p>\\[12=12\\]</p><p>\\[12=12\\]</p></li><li><p>Fix the named person and select two of the other eleven.</p><p>\\[\\binom{11}{2}=55\\]</p><p>\\[\\binom{11}{2}=55\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve \\(n(n-1)/2=66\\), so \\((n-12)(n+11)=0\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Only the positive integer 12 is valid.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 12.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fix the named person and select two of the other eleven.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 55.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-084. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-087",
+      "family_uid": "S1COUNT-BANK-087",
+      "lesson": "allocations",
+      "title": "Divide into unnamed groups of different sizes",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Nine distinct participants are divided into three unnamed groups of sizes 2, 2 and 5.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of possible divisions.</p></li><li><p>Find the number of divisions in which X and Y both belong to the group of five.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(378\\)</p></li><li><p>\\(105\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose the group of five, then one of the two pairs.</p></li><li><p>Fix X,Y in the unique group of five.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose the group of five, then one of the two pairs. Divide by two for the interchangeable pairs only.</p><p>\\[\\frac{\\binom{9}{5}\\times \\binom{4}{2}}{2}=378\\]</p><p>\\[\\frac{\\binom{9}{5}\\times \\binom{4}{2}}{2}=378\\]</p></li><li><p>Fix X,Y in the unique group of five. Choose its other three members; divide the four remaining people into unnamed pairs.</p><p>\\[\\frac{\\binom{7}{3}\\times \\binom{4}{2}}{2}=105\\]</p><p>\\[\\frac{\\binom{7}{3}\\times \\binom{4}{2}}{2}=105\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose the group of five, then one of the two pairs.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divide by two for the interchangeable pairs only.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 378.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fix X,Y in the unique group of five.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose its other three members; divide the four remaining people into unnamed pairs.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 105.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 6,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-087. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-088",
+      "family_uid": "S1COUNT-BANK-088",
+      "lesson": "allocations",
+      "title": "Apply constraints across two rows",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Seven distinct guests occupy all seats in two separate rows of 3 and 4 numbered seats. Adjacent means side by side in the same row.</p><ol class=\"parts\" type=\"a\"><li><p>Find the number of seat assignments in which A and B are adjacent.</p></li><li><p>Find the number in which A and B are in different rows.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(1200\\)</p></li><li><p>\\(2880\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>There are two neighbouring pairs in the short row and three in the long row.</p></li><li><p>Choose which guest sits in the short row, then one seat in each row.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>There are two neighbouring pairs in the short row and three in the long row. Choose the order of A,B and arrange the other five guests.</p><p>\\[(2+3)\\times 2\\times 5!=1200\\]</p><p>\\[(2+3)\\times 2\\times 5!=1200\\]</p></li><li><p>Choose which guest sits in the short row, then one seat in each row. Arrange the other five guests.</p><p>\\[2\\times 3\\times 4\\times 5!=2880\\]</p><p>\\[2\\times 3\\times 4\\times 5!=2880\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>There are two neighbouring pairs in the short row and three in the long row.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose the order of A,B and arrange the other five guests.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 1200.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose which guest sits in the short row, then one seat in each row.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Arrange the other five guests.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2880.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 6,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-088. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-089",
+      "family_uid": "S1COUNT-BANK-089",
+      "lesson": "allocations",
+      "title": "Handle vacant seats and an aisle",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Six distinct passengers occupy six of eight numbered seats in two rows. Each row has two seats on each side of an aisle. Seats on opposite sides of the aisle are not adjacent.</p><figure><img src=\"/api/files/pkg_s1count_ebf7e2aefdee1b7367c5c90ca3662e6397b11ad7f0de13662d7c42f79340b352\" alt=\"Eight labelled seats in two rows, with an aisle between the left and right seats.\"></figure><ol class=\"parts\" type=\"a\"><li><p>Find the number of seat assignments with the two front-left seats occupied by A and B in either order.</p></li><li><p>Find the number of assignments in which A and B sit adjacent.</p></li><li><p>Find the number of assignments in which A and B sit adjacent, and C sits in the same row on the opposite side of the aisle.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(720\\)</p></li><li><p>\\(2880\\)</p></li><li><p>\\(960\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Fix the pair in the specified two seats, allowing two orders.</p></li><li><p>There are four physical adjacent pairs (two in each row).</p></li><li><p>Choose one of the four adjacent pairs and the order of A,B.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Fix the pair in the specified two seats, allowing two orders. Seat four remaining passengers among six available seats.</p><p>\\[2\\times {}^{6}P_{4}=720\\]</p><p>\\[2\\times {}^{6}P_{4}=720\\]</p></li><li><p>There are four physical adjacent pairs (two in each row). Place A,B in either order, then assign the remaining four to six seats.</p><p>\\[4\\times 2\\times {}^{6}P_{4}=2880\\]</p><p>\\[4\\times 2\\times {}^{6}P_{4}=2880\\]</p></li><li><p>Choose one of the four adjacent pairs and the order of A,B. Choose one of the two opposite-side seats in that row for C. Assign the other three people to five free seats.</p><p>\\[4\\times 2\\times 2\\times {}^{5}P_{3}=960\\]</p><p>\\[4\\times 2\\times 2\\times {}^{5}P_{3}=960\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Fix the pair in the specified two seats, allowing two orders.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Seat four remaining passengers among six available seats.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 720.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>There are four physical adjacent pairs (two in each row).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Place A,B in either order, then assign the remaining four to six seats.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2880.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose one of the four adjacent pairs and the order of A,B.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose one of the two opposite-side seats in that row for C. Assign the other three people to five free seats.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 960.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 9,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-089. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-093",
+      "family_uid": "S1COUNT-BANK-093",
+      "lesson": "mixed_counting",
+      "title": "Condition on physical selections",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A box contains 3 red, 4 green and 5 yellow distinct counters. Four are selected uniformly without replacement.</p><ol class=\"parts\" type=\"a\"><li><p>Find the probability that exactly two counters are green.</p></li><li><p>Given that exactly two counters are green, find the probability that the other two are of different colours.</p></li><li><p>Given that at least one green counter is chosen, find the probability that all three colours occur.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{56}{165}\\)</p></li><li><p>\\(\\frac{15}{28}\\)</p></li><li><p>\\(\\frac{54}{85}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose two green and two non-green counters; use all four-counter subsets in the denominator.</p></li><li><p>The condition leaves an unordered selection of two from the eight non-green counters.</p></li><li><p>The all-three-colours compositions have one colour occurring twice and the other two once.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Choose two green and two non-green counters; use all four-counter subsets in the denominator.</p><p>\\[\\frac{\\binom{4}{2}\\times \\binom{8}{2}}{\\binom{12}{4}}=\\frac{56}{165}\\]</p><p>\\[\\frac{\\binom{4}{2}\\times \\binom{8}{2}}{\\binom{12}{4}}=\\frac{56}{165}\\]</p></li><li><p>The condition leaves an unordered selection of two from the eight non-green counters. Choose one red and one yellow.</p><p>\\[\\frac{3\\times 5}{\\binom{8}{2}}=\\frac{15}{28}\\]</p><p>\\[\\frac{3\\times 5}{\\binom{8}{2}}=\\frac{15}{28}\\]</p></li><li><p>The all-three-colours compositions have one colour occurring twice and the other two once. Add the three distinct favourable counts. The denominator excludes samples without green.</p><p>\\[\\frac{\\binom{4}{2}\\times 3\\times 5+\\binom{3}{2}\\times 4\\times 5+\\binom{5}{2}\\times 3\\times 4}{\\binom{12}{4}-\\binom{8}{4}}=\\frac{54}{85}\\]</p><p>\\[\\frac{\\binom{4}{2}\\times 3\\times 5+\\binom{3}{2}\\times 4\\times 5+\\binom{5}{2}\\times 3\\times 4}{\\binom{12}{4}-\\binom{8}{4}}=\\frac{54}{85}\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose two green and two non-green counters; use all four-counter subsets in the denominator.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 56/165.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The condition leaves an unordered selection of two from the eight non-green counters.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Choose one red and one yellow.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 15/28.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "c",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The all-three-colours compositions have one colour occurring twice and the other two once.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Add the three distinct favourable counts. The denominator excludes samples without green.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 54/85.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 8,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-093. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-096",
+      "family_uid": "S1COUNT-BANK-096",
+      "lesson": "mixed_counting",
+      "title": "Find the probability of two seating conditions",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>Six distinct guests occupy two straight rows of three labelled seats. In each row, only consecutive seats are adjacent.</p><ol class=\"parts\" type=\"a\"><li><p>Find the probability that A and B are in the same row.</p></li><li><p>Given that A and B are in the same row, find the probability that they are adjacent.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{2}{5}\\)</p></li><li><p>\\(\\frac{2}{3}\\)</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>Count unordered seat pairs in either row and divide by all seat pairs.</p></li><li><p>There are two adjacent pairs in each row.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>Count unordered seat pairs in either row and divide by all seat pairs.</p><p>\\[\\frac{2\\times \\binom{3}{2}}{\\binom{6}{2}}=\\frac{2}{5}\\]</p><p>\\[\\frac{2\\times \\binom{3}{2}}{\\binom{6}{2}}=\\frac{2}{5}\\]</p></li><li><p>There are two adjacent pairs in each row. The condition restricts the denominator to the six same-row pairs.</p><p>\\[\\frac{4}{2\\times \\binom{3}{2}}=\\frac{2}{3}\\]</p><p>\\[\\frac{4}{2\\times \\binom{3}{2}}=\\frac{2}{3}\\]</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Count unordered seat pairs in either row and divide by all seat pairs.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2/5.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>There are two adjacent pairs in each row.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The condition restricts the denominator to the six same-row pairs.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 2/3.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-096. Source arithmetic and Arena package checks."
+    },
+    {
+      "id": "S1COUNT-BANK-098",
+      "family_uid": "S1COUNT-BANK-098",
+      "lesson": "mixed_counting",
+      "title": "Test independence by counting",
+      "collection": "exam",
+      "fields": [],
+      "prompt_html": "<p>A fair random permutation of the distinct digits 1,2,3,4,5 is formed. Event A: the first digit is odd. Event B: the last digit is odd.</p><ol class=\"parts\" type=\"a\"><li><p>Find \\(P(A\\cap B)\\).</p></li><li><p>Determine whether A and B are independent, with justification.</p></li></ol>",
+      "answer_html": "<ol class=\"parts\" type=\"a\"><li><p>\\(\\frac{3}{10}\\)</p></li><li><p>\\(P(A)=P(B)=3/5\\), because each digit is equally likely at either position.</p><p>\\(P(A)P(B)=9/25\\) whereas \\(P(A\\cap B)=3/10\\).</p><p>The two values differ, so the events are not independent.</p></li></ol>",
+      "hint_html": "<ol class=\"parts\" type=\"a\"><li><p>There are three odd leading choices, then two odd ending choices; the ordered end pair has 20 possible outcomes.</p></li><li><p>Define the outcomes and explain the counting principle.</p></li></ol>",
+      "solution_html": "<ol class=\"parts\" type=\"a\"><li><p>There are three odd leading choices, then two odd ending choices; the ordered end pair has 20 possible outcomes.</p><p>\\[\\frac{3\\times 2}{5\\times 4}=\\frac{3}{10}\\]</p><p>\\[\\frac{3\\times 2}{5\\times 4}=\\frac{3}{10}\\]</p></li><li><p>\\(P(A)=P(B)=3/5\\), because each digit is equally likely at either position.</p><p>\\(P(A)P(B)=9/25\\) whereas \\(P(A\\cap B)=3/10\\).</p><p>The two values differ, so the events are not independent.</p></li></ol>",
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>There are three odd leading choices, then two odd ending choices; the ordered end pair has 20 possible outcomes.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Correct answer 3/10.</p>",
+              "guidance_html": "<p>Requires the corresponding method mark.</p>"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>\\(P(A)=P(B)=3/5\\), because each digit is equally likely at either position.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>\\(P(A)P(B)=9/25\\) whereas \\(P(A\\cap B)=3/10\\).</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>The two values differ, so the events are not independent.</p>"
+            }
+          ]
+        }
+      ],
+      "marks": 5,
+      "difficulty": 3,
+      "verification": "Owner directory chapter 5, S1COUNT-BANK-098. Source arithmetic and Arena package checks."
+    }
+  ],
+  "assets": [
+    {
+      "question_uid": "S1COUNT-BANK-089",
+      "file_id": "pkg_s1count_ebf7e2aefdee1b7367c5c90ca3662e6397b11ad7f0de13662d7c42f79340b352",
+      "path": "content/original/9709-s1/counting/ebf7e2aefdee1b7367c5c90ca3662e6397b11ad7f0de13662d7c42f79340b352.svg",
+      "sha256": "ebf7e2aefdee1b7367c5c90ca3662e6397b11ad7f0de13662d7c42f79340b352",
+      "size": 2939,
+      "width": 760,
+      "height": 215,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "Eight labelled seats in two rows, with an aisle between the left and right seats."
+    }
+  ]
+}

@@ -31,8 +31,11 @@ const representation = process.argv.includes("--representation");
 const centre = process.argv.includes("--central-tendency");
 const variation = process.argv.includes("--variation");
 const probability = process.argv.includes("--probability");
-assert([friction, connected, generalMotion, momentum, workEnergy, power, representation, centre, variation, probability].filter(Boolean).length <= 1);
-const editions = probability ? [
+const counting = process.argv.includes("--counting");
+assert([friction, connected, generalMotion, momentum, workEnergy, power, representation, centre, variation, probability, counting].filter(Boolean).length <= 1);
+const editions = counting ? [
+  { key: "9709-s1-counting", baseline: "1.0.0", keep: 240, add: 35 },
+] : probability ? [
   { key: "9709-s1-probability", baseline: "1.0.0", keep: 240, add: 35 },
 ] : variation ? [
   { key: "9709-s1-variation", baseline: "1.0.2", keep: 240, add: 34 },
@@ -59,7 +62,8 @@ const editions = probability ? [
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
 const version = connected ? "1.3.0" : friction || generalMotion || power ? "1.2.0" : "1.1.0";
-const evidencePath = probability ? ".local/stage12c-probability" : variation ? ".local/stage12c-variation" : centre ? ".local/stage12c-central-tendency" :
+const evidencePath = counting ? ".local/stage12c-counting" : probability ? ".local/stage12c-probability" :
+  variation ? ".local/stage12c-variation" : centre ? ".local/stage12c-central-tendency" :
   representation ? ".local/stage12c-representation" : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");
