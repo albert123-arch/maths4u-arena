@@ -183,7 +183,7 @@ function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").S
 const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
     case "paperTest":
-      return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions}/></div>;
+      return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions} gated={block.gated}/></div>;
     case "motionlab":
     case "hooke":
     case "mechanics":
@@ -223,6 +223,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "differentialEquationsLab":
     case "complexNumbersLab":
     case "numberTypesLab":
+    case "setsLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -283,14 +284,18 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
   </details>;
 }
 
-export function StudyWrittenQuestions({ questions }: { questions: NonNullable<StudyLesson["examPractice"]>["starters"] }) {
-  return questions.map(q => <details key={q.id} id={q.id} className="exam-starter">
+export function StudyWrittenQuestions({ questions, gated }: { questions: NonNullable<StudyLesson["examPractice"]>["starters"]; gated?: true }) {
+  const [finished, setFinished] = useState(false);
+  const support = !gated || finished;
+  return <>{questions.map(q => <details key={q.id} id={q.id} className="exam-starter">
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks</span></summary>
     <MathContent html={q.question} />
-    {q.hint && <details><summary>Hint</summary><MathContent html={q.hint} /></details>}
-    <details><summary>Worked solution</summary><MathContent html={q.solution} /></details>
-    {q.marking && <details><summary>Marking guidance</summary><MathContent html={q.marking} /></details>}
-  </details>);
+    {support && <>
+      {q.hint && <details><summary>Hint</summary><MathContent html={q.hint} /></details>}
+      <details><summary>Worked solution</summary><MathContent html={q.solution} /></details>
+      {q.marking && <details><summary>Marking guidance</summary><MathContent html={q.marking} /></details>}
+    </>}
+  </details>)}{!support && <Button type="button" onClick={() => setFinished(true)}>I’ve finished the test</Button>}</>;
 }
 
 function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {

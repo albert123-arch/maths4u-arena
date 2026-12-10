@@ -5,9 +5,32 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("simplest-fraction") }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional() }).strict(),
   z.object({ kind: z.literal("prime-product"), indexForm: z.boolean() }).strict(),
+  z.object({ kind: z.literal("set-values") }).strict(),
+  z.object({ kind: z.enum(["venn-regions", "venn-counts", "venn-elements"]), sets: z.union([z.literal(2), z.literal(3)]) }).strict(),
 ]);
 
 export type IgcseAnswerFormat = z.infer<typeof igcseAnswerFormat>;
+
+export const vennLabels = {
+  2: ["Neither", "A only", "B only", "Both"],
+  3: ["Neither", "A only", "B only", "AB only", "C only", "AC only", "BC only", "All three"],
+};
+
+function exactInteger(input: string) {
+  const value = input.replace(/[−–]/g, "-").trim();
+  return /^[+-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:\.0+)?$/.test(value)
+    ? Number(value.replace(/[ \u00a0\u202f]/g, "")) : NaN;
+}
+
+function integerOrTokenSet(input: string, expected: (string | number)[]) {
+  const value = input.trim();
+  if (/^(?:∅|empty|\{\s*\})$/i.test(value)) return expected.length === 0;
+  if (value.startsWith("{") !== value.endsWith("}")) return false;
+  const items = value.replace(/^\{|\}$/g, "").trim().split(/\s*[,;]\s*|\s+/);
+  const tokens = expected.every(entry => typeof entry === "number") ? items.map(exactInteger) : items;
+  return tokens.length === expected.length && new Set<string | number>(tokens).size === tokens.length
+    && tokens.every(token => expected.includes(token));
+}
 
 export function positiveFactors(n: number) {
   const smaller: number[] = [], larger: number[] = [];
@@ -35,6 +58,25 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "set-values":
+      return integerOrTokenSet(raw, JSON.parse(expected));
+    case "venn-regions": {
+      const labels = vennLabels[format.sets];
+      const targets: number[] = JSON.parse(expected);
+      const values = raw.split(/\s*[,;]\s*/).map(value => labels.findIndex(label => label.toLowerCase() === value.toLowerCase()));
+      return values.length === targets.length && new Set(values).size === values.length
+        && values.every(value => targets.includes(value));
+    }
+    case "venn-counts":
+    case "venn-elements": {
+      const labels = vennLabels[format.sets];
+      const values = raw.split(/\s*;\s*/);
+      const targets: Record<string, number | (string | number)[]> = JSON.parse(expected);
+      return values.length === labels.length && values.every((entry, i) => {
+        const target = targets[i];
+        return Array.isArray(target) ? integerOrTokenSet(entry, target) : exactInteger(entry) === target;
+      });
+    }
     case "ordered-list": {
       const entries = raw.replace(/^\[([^\]]*)\]$|^\(([^()]*)\)$/g, "$1$2").split(/\s*[,;]\s*/);
       const values = expected.split(",");

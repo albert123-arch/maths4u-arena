@@ -113,6 +113,7 @@ import igcseNumberTypes from "../../content/original/0580/number-types-study.jso
 import igcseNumberTypesStage12GStudy from "../../content/original/0580/number-types-stage12g-study.json";
 import igcsePowersRoots from "../../content/original/0580/powers-roots-study.json";
 import igcseNumberSets from "../../content/original/0580/number-sets-study.json";
+import igcseNumberSetsStage12GStudy from "../../content/original/0580/number-sets-stage12g-study.json";
 import igcseIndicesI from "../../content/original/0580/indices-i-study.json";
 import igcseStandardForm from "../../content/original/0580/standard-form-study.json";
 import igcseEstimation from "../../content/original/0580/estimation-study.json";
@@ -327,23 +328,25 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
     ? pure3ComplexNumbersStage12DStudy[id as keyof typeof pure3ComplexNumbersStage12DStudy] : undefined;
   const numberTypesEdition = version === "1.2.0"
     ? igcseNumberTypesStage12GStudy[id as keyof typeof igcseNumberTypesStage12GStudy] : undefined;
+  const setsEdition = version === "1.1.0"
+    ? igcseNumberSetsStage12GStudy[id as keyof typeof igcseNumberSetsStage12GStudy] : undefined;
   if (forces || friction || connected || generalMotion || momentum || workEnergy || power || representationEdition ||
     centreEdition || variationEdition || probabilityEdition || countingEdition || distributionsEdition || binomialGeometricEdition ||
     normalEdition || pure3AlgebraEdition || pure3LogarithmsEdition || pure3TrigonometryEdition || pure3DifferentiationEdition ||
     pure3IntegrationEdition || pure3NumericalMethodsEdition || pure3FurtherAlgebraEdition || pure3FurtherCalculusEdition ||
-    pure3VectorsEdition || pure3DifferentialEquationsEdition || pure3ComplexNumbersEdition || numberTypesEdition) {
+    pure3VectorsEdition || pure3DifferentialEquationsEdition || pure3ComplexNumbersEdition || numberTypesEdition || setsEdition) {
     let lesson = lessons[id];
     for (const edition of [forces, friction, connected, generalMotion, momentum, workEnergy, power, representationEdition,
       centreEdition, variationEdition, probabilityEdition, countingEdition, distributionsEdition, binomialGeometricEdition,
       normalEdition, pure3AlgebraEdition, pure3LogarithmsEdition, pure3TrigonometryEdition, pure3DifferentiationEdition,
       pure3IntegrationEdition, pure3NumericalMethodsEdition, pure3FurtherAlgebraEdition, pure3FurtherCalculusEdition,
-      pure3VectorsEdition, pure3DifferentialEquationsEdition, pure3ComplexNumbersEdition, numberTypesEdition]) {
+      pure3VectorsEdition, pure3DifferentialEquationsEdition, pure3ComplexNumbersEdition, numberTypesEdition, setsEdition]) {
       if (!edition) continue;
       const offset = lesson.examples.length;
       const additions = edition.sections as AuthoredLesson["sections"];
       lesson = {
         ...lesson,
-        updatedOn: edition === numberTypesEdition ? "2026-12-11" : "2026-12-10",
+        updatedOn: edition === numberTypesEdition || edition === setsEdition ? "2026-12-11" : "2026-12-10",
         examples: [...lesson.examples, ...edition.examples],
         sections: [...lesson.sections, ...additions.map(section => ({ ...section, blocks: section.blocks.map(block =>
           block.kind === "example" ? { ...block, index: block.index + offset } : block) }))],

@@ -128,6 +128,7 @@ import igcseNumberTypes from "../../content/original/0580/number-types-v1.json";
 import igcseNumberTypesStage12G from "../../content/original/0580/number-types-stage12g-bank.json";
 import igcsePowersRoots from "../../content/original/0580/powers-roots-v1.json";
 import igcseNumberSets from "../../content/original/0580/number-sets-v1.json";
+import igcseNumberSetsStage12G from "../../content/original/0580/number-sets-stage12g-bank.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-v1.json";
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-v1.json";
 import igcseOrdering from "../../content/original/0580/ordering-v1.json";
@@ -362,6 +363,10 @@ bankRevisions.set(p3DifferentialEquations.key, reviseLearningChapter(p3Different
 }));
 bankRevisions.set(igcseNumberTypes.key, reviseLearningChapter(igcseNumberTypes, {
   ...igcseNumberTypesStage12G, lessons: igcseNumberTypes.lessons,
+  practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
+}));
+bankRevisions.set(igcseNumberSets.key, reviseLearningChapter(igcseNumberSets, {
+  ...igcseNumberSetsStage12G, lessons: igcseNumberSets.lessons,
   practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
 }));
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,

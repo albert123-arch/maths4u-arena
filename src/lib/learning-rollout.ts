@@ -6,7 +6,7 @@ const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709
 
 export function usesSharedCourseReader(slug: string, packageKey?: string, lessonId?: string) {
   return readerCourses.has(slug)
-    || (slug === "maths4u-0580" && packageKey === "0580-number-types")
+    || (slug === "maths4u-0580" && (packageKey === "0580-number-types" || packageKey === "0580-number-sets"))
     || (slug === "maths4u-9709-p3" && (
       packageKey === "9709-p3-algebra" || packageKey === "9709-p3-logarithms" || packageKey === "9709-p3-trigonometry" ||
       packageKey === "9709-p3-differentiation" || packageKey === "9709-p3-integration" || packageKey === "9709-p3-numerical-methods" ||

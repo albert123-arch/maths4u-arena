@@ -123,9 +123,12 @@ def source_figure(archive, path):
     root = ElementTree.fromstring(data)
     for node in root.iter():
         tag = node.tag.removeprefix('{http://www.w3.org/2000/svg}')
-        assert tag in {'svg', 'style', 'g', 'rect', 'circle', 'text', 'line', 'polygon', 'path', 'polyline', 'ellipse'}, (path, tag)
-        assert all(not attribute.startswith('on') and ':' not in attribute and '{' not in attribute
-                   and not re.search(r'url\s*\(', value, flags=re.I) for attribute, value in node.attrib.items()), path
+        assert tag in {'svg', 'style', 'g', 'rect', 'circle', 'text', 'line', 'polygon', 'path', 'polyline', 'ellipse',
+                       'defs', 'clipPath', 'mask'}, (path, tag)
+        for attribute, value in node.attrib.items():
+            assert not attribute.startswith('on') and ':' not in attribute and '{' not in attribute, path
+            if re.search(r'url\s*\(', value, flags=re.I):
+                assert attribute in {'mask', 'clip-path'} and re.fullmatch(r'url\(#[a-zA-Z][\w-]*\)', value), path
         if tag == 'style':
             assert re.fullmatch(r'[\w\s.#,:;{}-]+', node.text or ''), path
     _, _, width, height = (int(value) for value in root.attrib['viewBox'].split())
@@ -253,5 +256,219 @@ def generate_types(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def bank_diagram(archive, prefix, name, uid, role, assets, chapter):
+    data, width, height = source_figure(archive, prefix + name)
+    # Install exactly the checked bytes independently of git checkout line endings.
+    data = data.strip().replace(b'\r', b'').replace(b'\n', b'')
+    digest = sha256(data).hexdigest()
+    file_id = 'pkg_0580_' + digest
+    path = content / chapter / (digest + '.svg')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    caption = 'Venn diagram for the question' if role == 'STATEMENT' else 'Completed Venn diagram'
+    assets.append(dict(question_uid=uid, file_id=file_id, path=path.as_posix(), sha256=digest,
+                       size=len(data), width=width, height=height, mime='image/svg+xml', role=role, caption=caption))
+    return f'<figure><img src="/api/files/{file_id}" alt="{caption}" width="{width}" height="{height}"></figure>'
+
+
+def public_diagram(archive, prefix, name, chapter):
+    data, width, height = source_figure(archive, prefix + 'visuals/' + name)
+    target = Path('public/assets/study/0580') / chapter / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return dict(src='/' + target.relative_to('public').as_posix(), width=width, height=height)
+
+
+set_symbols = {'∪':r'\cup', '∩':r'\cap', '∈':r'\in', '∉':r'\notin', '⊆':r'\subseteq', '⊈':r'\nsubseteq',
+               '∅':r'\varnothing', 'ℰ':r'\mathcal{E}', '≤':r'\le', '≥':r'\ge', '′':r'\prime'}
+set_regions = ('Neither', 'A only', 'B only', 'Both'), ('Neither', 'A only', 'B only', 'AB only', 'C only', 'AC only', 'BC only', 'All three')
+
+
+def sets_text(text):
+    math = re.compile(r"(?:(?:[A-Z]|\([A-Z] [∪∩] [A-Z]\))[′]?(?:\s*[∪∩⊆⊈]\s*(?:[A-Z][′]?|\([A-Z] [∪∩] [A-Z]\)[′]?))+|[A-Z]′|[∅ℰ≤≥∈∉])")
+    return format_text(math.sub(lambda m: '$' + ''.join(set_symbols.get(ch, ch) + (' ' if ch in set_symbols else '')
+                                                       for ch in m[0]) + '$', text))
+
+
+def sets_fields(row):
+    kind = row['accepted_answer_formats']['kind']
+    value = row['accepted_answer_formats']['value']
+    if row['type'] == 'exam-style' or not row['auto_check']:
+        return [], ''
+    if kind == 'choice':
+        options = {str(item['id']): sets_text(item['text']) for item in row['options']}
+        assert str(value) in options
+        return [dict(key='answer', label='Answer', type='choice', expected=str(value), options=options)], ''
+    if kind == 'integer':
+        return [dict(key='answer', label='Number of elements', type='number', expected=str(value))], ''
+    if kind == 'set':
+        return [dict(key='answer', label='Set of elements', type='number', expected=json.dumps(value, separators=(',', ':')),
+                     igcse_format={'kind': 'set-values'})], ''
+    sets = row['diagram']['sets']
+    labels = set_regions[sets - 2]
+    if kind == 'regions':
+        instruction = 'Enter the name of every shaded region, separated by commas. Region names: ' + ', '.join(labels) + '.'
+        out_kind = 'venn-regions'
+    else:
+        assert kind in ('region-counts', 'region-elements')
+        out_kind = 'venn-counts' if kind == 'region-counts' else 'venn-elements'
+        instruction = ('Enter one count for each region' if kind == 'region-counts' else 'Enter the set of elements for each region')
+        instruction += ', in this order, separated by semicolons: ' + ', '.join(labels) + '.'
+    return [dict(key='answer', label='Venn regions', type='number', expected=json.dumps(value, separators=(',', ':')),
+                 igcse_format={'kind': out_kind, 'sets': sets})], '<p>' + instruction + '</p>'
+
+
+def sets_marks(row):
+    if not row.get('mark_scheme'):
+        return [dict(code='B1', marks=1, description_html=sets_text(row['correct_answer']))]
+    result = []
+    for mark in row['mark_scheme']:
+        guidance = mark.get('dependent_on')
+        result.append(dict(code=mark['mark'], marks=mark['marks'], description_html=sets_text(mark['criterion'])
+                           + (render('Depends on ' + str(guidance) + '.') if guidance else '')))
+    assert sum(mark['marks'] for mark in result) == row['marks']
+    return result
+
+
+def sets_project(row, key, archive, prefix, assets):
+    uid = row['id']
+    fields, instruction = sets_fields(row)
+    stem, solution = sets_text(row['question']), sets_text(row['solution'])
+    if row.get('diagram'):
+        stem += bank_diagram(archive, prefix, row['diagram']['student_svg'], uid, 'STATEMENT', assets, 'sets-and-venn')
+        solution += bank_diagram(archive, prefix, row['diagram']['solution_svg'], uid, 'SOLUTION', assets, 'sets-and-venn')
+    tier = row['tier'] == 'Extended only'
+    assert row['tier'] in ('Core and Extended', 'Extended only')
+    title = {'mcq': 'Concept check', 'short-answer': 'Short answer', 'exam-style': 'Written practice'}[row['type']]
+    return dict(id=uid, family_uid=uid, lesson=key, title=title + (' · Extended' if tier else ''),
+                collection='short' if fields else 'exam', fields=fields, marks=row.get('marks', 1),
+                prompt_html=stem + instruction, hint_html=sets_text(row['hint']),
+                answer_html=sets_text(row['correct_answer']), solution_html=solution,
+                difficulty={'Foundation': 1, 'Core': 2, 'Extended': 3, 'Exam Standard': 3, 'Advanced': 4}[row['difficulty']],
+                parts=[dict(label='a', marking_criteria=sets_marks(row))],
+                verification=f'Original owner item {uid}. {row["tier"]}. {row["calculator"]}. ' + ', '.join(row['calculator_papers']))
+
+
+def sets_teaching(archive, prefix, lesson, baseline):
+    uid, key = baseline['id'], lesson['key']
+    separate = key == 'notation'
+    advanced_only = key == 'three-set'
+    blocks, advanced, examples = [], [], []
+    section_blocks = advanced if advanced_only else blocks
+    for title, idea in lesson['key_ideas']:
+        target = advanced if title.startswith('Extended:') else section_blocks
+        target.append(dict(kind='text', title=title.removeprefix('Extended: '), html=sets_text(idea)))
+    for i, example in enumerate(lesson['worked_examples']):
+        prompt = example['question']
+        target = advanced if prompt.startswith('Extended:') else section_blocks
+        target.append(dict(kind='example', index=i, tryFirst=True))
+        examples.append(dict(title='Apply the method', question=sets_text(prompt.removeprefix('Extended: ')),
+                             solution=[sets_text(step) for step in [*example['steps'], example['answer']]]))
+    for name in lesson['visuals']:
+        caption = name.removesuffix('.svg').replace('-', ' ').capitalize()
+        target = advanced if name == 'subset.svg' else section_blocks
+        target.append(dict(kind='figure', figure=dict(**public_diagram(archive, prefix, name, 'sets-and-venn'),
+                                                     alt=caption, caption=render(caption))))
+    for reflection in lesson['stop_and_think']:
+        target = advanced if 'Extended' in reflection['answer'] else section_blocks
+        text = sets_text(reflection['question'] + '\n\n' + reflection['answer'].replace(' [Extended notation]', ''))
+        target.append(dict(kind='further', title='Stop and think', html=text))
+    for title, items in [('Common mistakes', lesson['common_mistakes']), ('Exam tips', lesson['exam_tips'])]:
+        for item in items:
+            target = advanced if item.startswith('Extended:') else section_blocks
+            target.append(dict(kind='mistake' if title == 'Common mistakes' else 'tip', html=sets_text(item.removeprefix('Extended: '))))
+    for model in {'notation':['roster', 'subset'], 'operations':['shade'], 'two-set':['sort', 'two'],
+                  'three-set':['shade', 'sort', 'three']}[key]:
+        target = advanced if model == 'subset' else section_blocks
+        target.append(dict(kind='setsLab', lab=model, sets=3 if advanced_only else 2, id=uid + '-' + model))
+    objectives = lesson['learning_objectives']
+    intro = lambda only: ''.join(sets_text(t.removeprefix('Extended: ')) for t in objectives
+                                 if not separate or t.startswith('Extended:') == only)
+    sections = []
+    if blocks:
+        sections.append(dict(id=uid + '-owner', title=lesson['title'], label=lesson['title'], minutes=14,
+                             level='core', syllabusTier='core', intro=intro(False), blocks=blocks))
+    if advanced:
+        title = 'Membership and subsets' if separate else lesson['title']
+        sections.append(dict(id=uid + '-owner-extended', title=title, label=title, minutes=14,
+                             level='extension', syllabusTier='extended', intro=intro(True), blocks=advanced))
+    return dict(sections=sections, examples=examples, extraPractice=[])
+
+
+def sets_paper(archive, prefix, row, index):
+    problem = sets_text(row['question'])
+    if row.get('diagram'):
+        asset = public_diagram(archive, prefix, Path(row['diagram']['student_svg']).name, 'sets-and-venn')
+        problem += f'<p><img src="{asset["src"]}" alt="Venn diagram" width="{asset["width"]}" height="{asset["height"]}"></p>'
+    marking = '<ul>' + ''.join('<li>' + mark['code'] + ' ' + mark['description_html'] + '</li>'
+                               for mark in sets_marks(row)) + '</ul>'
+    return dict(id=row['id'], title=f'Question {index}', marks=row.get('marks', 1), question=problem,
+                solution=sets_text(row['correct_answer'] + '\n\n' + row['solution']), marking=marking)
+
+
+def generate_sets(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'c36471505e6a1109d8c787389a038422999c20b36f0687e4901ceaade4747493'
+    bank = json.loads((content / 'number-sets-v1.json').read_bytes())
+    base = json.loads((content / 'number-sets-study.json').read_bytes())
+    keys = dict(zip(('notation', 'operations', 'two-set', 'three-set'),
+                    ('notation', 'two-regions', 'two-counts', 'three-regions'), strict=True))
+    with ZipFile(path) as archive:
+        name, = [name for name in archive.namelist() if name.endswith('questions/question_bank.json')]
+        prefix = name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = load('questions/question_bank.json')
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        source = {keys[lesson['key']]: lesson for lesson in load('theory/lessons.json')}
+        assert list(source) == [lesson['key'] for lesson in bank['lessons']]
+        assert {keys[t['key']] for t in load('coverage/topic_map.json')['topics']} == set(source)
+        seen = {normal(q['prompt_html']): q['id'] for q in bank['questions']}
+        questions, assets, skipped = [], [], {}
+        for row in rows:
+            if row['type'] in ('chapter-test', 'diagnostic'):
+                continue
+            fingerprint = normal(sets_text(row['question']))
+            if row['id'] == 'ig0580-new-sets-v1-040':
+                kept = 'M4U-0580-SETS-notation-P4-0'
+                assert kept in seen.values()
+                skipped[row['id']] = kept
+                continue
+            if fingerprint in seen:
+                skipped[row['id']] = seen[fingerprint]
+                continue
+            seen[fingerprint] = row['id']
+            questions.append(sets_project(row, keys[row['topic_key']], archive, prefix, assets))
+        edition = {l['id']: dict(sets_teaching(archive, prefix, source[l['key']], l), revision=base[l['id']]['revision'])
+                   for l in bank['lessons']}
+        first, last = (edition[bank['lessons'][i]['id']]['sections'] for i in (0, -1))
+        def assessment(ident, title, minutes, items, intro, target, tier='core', gated=False):
+            questions = [sets_paper(archive, prefix, row, index) for index, row in enumerate(items, 1)]
+            target.append(dict(id=ident, title=title, label=title, minutes=minutes, level='further' if tier == 'core' else 'extension',
+                               syllabusTier=tier, intro=render(intro),
+                               blocks=[dict(kind='paperTest', id=ident, questions=questions, **({'gated': True} if gated else {}))]))
+        assessment('0580-sets-diagnostic', 'Prerequisite diagnostic', 12, [row for row in rows if row['type'] == 'diagnostic'],
+                   'Complete these ten short questions before studying the chapter.', first)
+        for name, tier, target in [('A', 'core', first), ('B', 'extended', last)]:
+            test = [row for row in rows if row.get('assessment') == name]
+            assert len(test) == 10 and sum(row['marks'] for row in test) == 30
+            assert name != 'A' or all(row['tier'] == 'Core and Extended' for row in test)
+            assessment(f'0580-sets-test-{name}', f'Chapter Test {name}', 36, test,
+                       'Non-calculator. Allow 36 minutes for 30 marks. Show your working.', target, tier, gated=True)
+        mixed = load('assessments/Mixed_Practice.json')
+        core_ids = set(mixed['core_ids'])
+        extension_ids = set(mixed['extended_ids']) - core_ids
+        for tier, ids, target in [('core', core_ids, first), ('extended', extension_ids, last)]:
+            selected = sorted((r for r in rows if r['id'] in ids and r['id'] not in skipped),
+                              key=lambda r: sha256(r['id'].encode()).hexdigest())
+            assert all(r['type'] not in ('chapter-test', 'diagnostic') for r in selected)
+            assert tier != 'core' or all(r['tier'] == 'Core and Extended' for r in selected)
+            assessment('0580-sets-mixed-' + tier, 'Mixed practice' if tier == 'core' else 'Extended mixed practice',
+                       25, selected, 'Choose a method before opening the solution.', target, tier)
+    emit(content / 'number-sets-stage12g-bank.json', dict(version='1.1.0', questions=questions, assets=assets))
+    emit(content / 'number-sets-stage12g-study.json', edition)
+    print(json.dumps(dict(sha256=digest, imported=len(questions), assets=len(assets), skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
-    generate_types(Path(sys.argv[1]))
+    (generate_sets if '--sets' in sys.argv else generate_types)(Path(sys.argv[1]))

@@ -55,9 +55,10 @@ export type StudyBlock =
   | { kind: "differentialEquationsLab"; id: string; lab: import("./p3-differential-equations-model").DifferentialEquationsLab }
   | { kind: "complexNumbersLab"; id: string; lab: import("./p3-complex-numbers-model").ComplexNumbersLab }
   | { kind: "numberTypesLab"; id: string; lab: import("./number-types-model").NumberTypesLab }
+  | { kind: "setsLab"; id: string; lab: import("./venn-model").SetsLab; sets: import("./venn-model").VennSets }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
-  | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
+  | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
   | {kind:"hooke";id:string;exploration:string}
   | {kind:"mechanics";id:string;chapter:"circular";exploration:import("@/components/circular-explorer").CircularExploration}
   | {kind:"mechanics";id:string;chapter:"equilibrium";exploration:import("@/components/equilibrium-explorer").EquilibriumExploration}

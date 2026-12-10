@@ -55,8 +55,9 @@ const pure3Flags = Object.entries(pure3Editions).filter(([flag]) => process.argv
 const pure3Edition = pure3Flags[0];
 const furtherCalculus = process.argv.includes("--p3-further-calculus");
 const numberTypes = process.argv.includes("--igcse-number-types");
-assert([friction, connected, generalMotion, momentum, workEnergy, power, furtherCalculus, numberTypes].filter(Boolean).length + statisticsFlags.length + pure3Flags.length <= 1);
-const editions = numberTypes ? [{ key: "0580-number-types", baseline: "1.1.0", keep: 154, add: 94 }] : furtherCalculus ? [
+const numberSets = process.argv.includes("--igcse-number-sets");
+assert([friction, connected, generalMotion, momentum, workEnergy, power, furtherCalculus, numberTypes, numberSets].filter(Boolean).length + statisticsFlags.length + pure3Flags.length <= 1);
+const editions = numberSets ? [{ key: "0580-number-sets", baseline: "1.0.0", keep: 120, add: 89 }] : numberTypes ? [{ key: "0580-number-types", baseline: "1.1.0", keep: 154, add: 94 }] : furtherCalculus ? [
   { key: "9709-p3-differentiation", baseline: "1.1.0", keep: 90, add: 8 },
   { key: "9709-p3-integration", baseline: "1.1.0", keep: 90, add: 27 },
 ] : pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Edition[1] }]
@@ -79,7 +80,7 @@ const editions = numberTypes ? [{ key: "0580-number-types", baseline: "1.1.0", k
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
 const version = connected ? "1.3.0" : friction || generalMotion || power || furtherCalculus || numberTypes ? "1.2.0" : "1.1.0";
-const evidencePath = numberTypes ? ".local/stage12g-number-types" : furtherCalculus ? ".local/stage12d-further-calculus" : pure3Edition ? ".local/stage12d-" + pure3Edition[0]
+const evidencePath = numberSets ? ".local/stage12g-number-sets" : numberTypes ? ".local/stage12g-number-types" : furtherCalculus ? ".local/stage12d-further-calculus" : pure3Edition ? ".local/stage12d-" + pure3Edition[0]
   : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");

@@ -341,3 +341,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Types of number · 11 December 2026
 
 [Chapter 1](arena-stage12g-types-of-number.md) is complete locally. Five lessons now include eight diagrams, eight models, a diagnostic and two separate paper tests. The revision adds 94 tasks and retains 154. The source, native and Chromium checks passed on the isolated fixture.
+
+## Stage 12G · IGCSE 0580 Sets and Venn diagrams · 11 December 2026
+
+[Chapter 2](arena-stage12g-sets-and-venn.md) is complete locally. Four lessons include six models and separate Core and Extended paper tests. The revision adds 89 tasks with 52 protected SVG placements and retains all 120 existing tasks. Source, native and Chromium checks passed.

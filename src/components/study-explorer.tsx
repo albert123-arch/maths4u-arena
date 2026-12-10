@@ -40,10 +40,13 @@ const FurtherCalculusExplorer = dynamic(() => import("./p3-further-calculus-expl
 const VectorsExplorer = dynamic(() => import("./p3-vectors-explorer"));
 const DifferentialEquationsExplorer = dynamic(() => import("./p3-differential-equations-explorer"));
 const NumberTypesExplorer = dynamic(() => import("./number-types-explorer"));
+const SetsExplorer = dynamic(() => import("./sets-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "setsLab":
+      return <SetsExplorer key={block.id} lab={block.lab} sets={block.sets} />;
     case "numberTypesLab":
       return <NumberTypesExplorer key={block.id} lab={block.lab} />;
     case "complexNumbersLab":
