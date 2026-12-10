@@ -189,3 +189,7 @@ The existing Moments and Vertical circular motion explorers use InteractiveExplo
 Verified the Stage 9 pilot at `4d17f716` and left its existing standalone build running on loopback. A read-only SQL query confirmed the local QA schema and MariaDB bind address. Chrome opened all four pilot courses and representative lessons, the Moments exam question, the mobile contents drawer and both staff dashboards with synthetic accounts. Local health returned HTTP 200.
 
 The preview is awaiting owner review. The [stage status](arena-stage-status.md) records the verified links, restart commands and remaining rollout scope.
+
+## Stage 11 · 10 December 2026
+
+Inventoried the prepared Pure 1, Mechanics and Statistics 1 sources and checked them against the isolated Arena catalogue. The [inventory and revised queue](arena-content-inventory.md) distinguish the existing published editions from the 20 selected authoring inputs. The first future pilot is Pure 1 Quadratics, followed by separately approved Mechanics and Statistics 1 work. Pure 3 awaits the finished owner sources. Stage 11 performed source, catalogue and route checks without changing the application or database.

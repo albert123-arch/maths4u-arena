@@ -5,6 +5,9 @@
 | 9 | COMPLETE | Pilot at `4d17f716` in `content/linear-momentum-9231-20261208`. Shared reader for Further Mechanics, Further Pure 2 and Cambridge Lower Secondary Stage 7, with the canonical Polar Coordinates chapter in Further Pure 1. |
 | 9R | AWAITING OWNER REVIEW | Existing standalone build started locally. Loopback test database, health and representative browser routes verified. |
 | 9B | NOT STARTED | Recommended after owner acceptance. Remaining Cambridge 9231 rollout includes Further Pure 1 outside Polar Coordinates and Further Statistics. |
+| 11 | COMPLETE | Scoped to 9709 Pure 1, Mechanics and Statistics 1. The [inventory](arena-content-inventory.md) and [manifest](arena-content-import-manifest.json) select 20 sources and reconcile them with 22 published packages. |
+| 12A–12C | NOT STARTED | Revised queue starts with Pure 1 Quadratics, then Mechanics and Statistics 1 in separately approved runs. Validate the 9709 reader and viewer as each course is brought onto the shared layout. |
+| 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 
 ## Verified local preview
 
