@@ -2,6 +2,8 @@ import { z } from "zod";
 
 export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
+  z.object({ kind: z.literal("ordered-values") }).strict(),
+  z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
@@ -66,6 +68,37 @@ export function recurringFraction(input: string) {
   return { numerator: (sign === "-" ? -numerator : numerator) / divisor, denominator: denominator / divisor };
 }
 
+export function rationalValue(input: string) {
+  const raw = input.trim().replace(/[−–]/g, "-").replace(/⁄/g, "/");
+  if (!raw || raw.length > 200) return undefined;
+  const recurring = recurringFraction(raw);
+  if (recurring) return recurring;
+  const fractional = /^([+-]?)(?:(\d+)\s+)?(\d+)\s*\/\s*([+-]?\d+)$/.exec(raw);
+  if (fractional) {
+    const [, sign, whole, top, bottom] = fractional;
+    let numerator = BigInt(top), denominator = BigInt(bottom);
+    if (!denominator || whole !== undefined && (denominator < BigInt(0) || numerator >= denominator)) return undefined;
+    numerator += BigInt(whole ?? 0) * denominator;
+    if (sign === "-") numerator = -numerator;
+    if (denominator < BigInt(0)) { denominator = -denominator; numerator = -numerator; }
+    return { numerator, denominator };
+  }
+  const decimal = /^([+-]?)(\d*)(?:\.(\d+))?\s*(%)?$/.exec(raw);
+  if (!decimal || !(decimal[2] || decimal[3])) return undefined;
+  const [, sign, whole, places = "", percent] = decimal;
+  return {
+    numerator: BigInt((sign === "-" ? "-" : "") + (whole || "0") + places),
+    denominator: BigInt(10) ** BigInt(places.length + (percent ? 2 : 0)),
+  };
+}
+
+export function compareRationalValues(left: string, right: string) {
+  const a = rationalValue(left), b = rationalValue(right);
+  if (!a || !b) return undefined;
+  const difference = a.numerator * b.denominator - b.numerator * a.denominator;
+  return difference < BigInt(0) ? -1 : difference > BigInt(0) ? 1 : 0;
+}
+
 export function positiveFactors(n: number) {
   const smaller: number[] = [], larger: number[] = [];
   for (let d = 1; d * d <= n; d++) {
@@ -92,6 +125,16 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "comparison-symbol": {
+      const aliases: Record<string, string> = { "<=": "≤", ">=": "≥", "!=": "≠", "≦": "≤", "≧": "≥",
+        "\\leq": "≤", "\\geq": "≥", "\\neq": "≠" };
+      return (Object.hasOwn(aliases, raw) ? aliases[raw] : raw) === expected;
+    }
+    case "ordered-values": {
+      const canonical: string[] = JSON.parse(expected);
+      const values = raw.replace(/^\[([^\]]*)\]$/, "$1").split(/\s*[,;]\s*/);
+      return values.length === canonical.length && values.every((value, index) => compareRationalValues(value, canonical[index]) === 0);
+    }
     case "percent": {
       const percent = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*%$/.exec(raw);
       return !!percent && equivalent(percent[1], expected);

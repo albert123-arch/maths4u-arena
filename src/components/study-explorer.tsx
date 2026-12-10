@@ -43,10 +43,13 @@ const NumberTypesExplorer = dynamic(() => import("./number-types-explorer"));
 const SetsExplorer = dynamic(() => import("./sets-explorer"));
 const PowersRootsExplorer = dynamic(() => import("./powers-roots-explorer"));
 const EquivalentFormsExplorer = dynamic(() => import("./equivalent-forms-explorer"));
+const OrderingExplorer = dynamic(() => import("./ordering-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "orderingLab":
+      return <OrderingExplorer key={block.id} lab={block.lab} methods={block.methods} cards={block.cards} />;
     case "equivalentFormsLab":
       return <EquivalentFormsExplorer key={block.id} lab={block.lab} methods={block.methods} />;
     case "powersRootsLab":

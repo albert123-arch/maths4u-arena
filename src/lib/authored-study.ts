@@ -173,6 +173,7 @@ import igcseFourOperations from "../../content/original/0580/four-operations-stu
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-study.json";
 import igcseEquivalentFormsStage12GStudy from "../../content/original/0580/fractions-decimals-percentages-stage12g-study.json";
 import igcseOrdering from "../../content/original/0580/ordering-study.json";
+import igcseOrderingStage12GStudy from "../../content/original/0580/ordering-stage12g-study.json";
 import { z } from "zod";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { monicEquationFeedback, checkExact, checkExactInverseAngle, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isRoundedNumberAnswer, AnswerVariableError, type ExactField, type InverseAngle } from "./exact-answer";
@@ -298,7 +299,7 @@ const lessons = {
 const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "starters"> & { starters?: StudyExamPractice["starters"] }>;
 const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3FurtherCalculusIntegration };
 const numberStudyEditions = {
-  "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy },
+  "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy, ...igcseOrderingStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 

@@ -353,3 +353,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Fractions, decimals and percentages · 11 December 2026
 
 [Chapter 4](arena-stage12g-equivalent-forms.md) is complete locally. Four lessons now include eight models and exact checks for fraction, percent and recurring forms. The edition adds 85 tasks and retains 120. Paper-test answer delivery and Chromium regressions passed on the isolated preview.
+
+## Stage 12G · IGCSE 0580 Ordering · 11 December 2026
+
+[Chapter 5](arena-stage12g-ordering.md) is complete locally. Three lessons now include six models and exact answers for symbols and ordered values with ties. The edition adds 72 tasks, retains 90 and keeps recurring comparison in an Extended supplement. Source, native and Chromium validation passed.

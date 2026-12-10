@@ -466,7 +466,7 @@ export function scalarAnswerValue(field: ExactField, input: string): string {
 }
 
 export function isRoundedNumberAnswer(field: ExactField, input: string, includeInteger = false) {
-  if (field.type !== "number" || typeof field.expected !== "string" || field.constant) return false;
+  if (field.type !== "number" || typeof field.expected !== "string" || field.constant || field.igcse_format) return false;
   const entered = normalize(scalarAnswerValue(field, input));
   const decimals = /^[+-]?\d*\.(\d+)$/.exec(entered)?.[1].length
     ?? (includeInteger && /^[+-]?\d+$/.test(entered) ? 0 : undefined);
@@ -476,7 +476,7 @@ export function isRoundedNumberAnswer(field: ExactField, input: string, includeI
 }
 
 function roundableScalar(field: ExactField, allowInteger: boolean) {
-  if (field.type !== "number" || typeof field.expected !== "string" || field.variables?.length || field.constant) return undefined;
+  if (field.type !== "number" || typeof field.expected !== "string" || field.variables?.length || field.constant || field.igcse_format) return undefined;
   const value = numeric(field.expected);
   return Number.isFinite(value) && (!Number.isInteger(value) || allowInteger && Math.abs(value) >= 1000) ? value : undefined;
 }

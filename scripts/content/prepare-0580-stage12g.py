@@ -400,6 +400,9 @@ def sets_teaching(archive, prefix, lesson, baseline):
 
 def sets_paper(archive, prefix, row, index, markup=sets_text):
     problem = markup(row['question'])
+    if row['type'] == 'mcq':
+        options = [item['text'] if isinstance(item, dict) else item for item in row['options']]
+        problem += '<ul>' + ''.join('<li>' + markup(option) + '</li>' for option in options) + '</ul>'
     if row.get('diagram'):
         asset = public_diagram(archive, prefix, Path(row['diagram']['student_svg']).name, 'sets-and-venn')
         problem += f'<p><img src="{asset["src"]}" alt="Venn diagram" width="{asset["width"]}" height="{asset["height"]}"></p>'
@@ -830,7 +833,159 @@ def generate_equivalent_forms(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def ordering_fields(row):
+    spec = row['accepted_answer_formats']
+    kind = spec['kind']
+    if kind == 'choice' and row['type'] == 'mcq':
+        return fields({**row, 'auto_check': True})
+    if kind not in ('ordered-list', 'symbol') or not row['auto_check'] or row['type'] == 'exam-style':
+        return numeric_fields(row)
+    variants = {'<', '>', '=', '≠', '≤', '≥'}
+    label = 'Comparison symbol' if kind == 'symbol' else 'Values in order, separated by commas'
+    canonical = spec['canonical']
+    if kind == 'symbol':
+        assert canonical in variants, row['id']
+        expected = canonical
+    else:
+        expected = json.dumps([value.strip() for value in canonical.split(',')], separators=(',', ':'))
+    return [dict(key='answer', type='number', label=label, expected=expected,
+                 igcse_format={'kind': 'comparison-symbol' if kind == 'symbol' else 'ordered-values'})]
+
+
+def generate_ordering(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '1ed4fc0c74cf77470b6e57bedf4736d693535771582a0c50f8e52fcba8f58039'
+    bank = json.loads((content / 'ordering-v1.json').read_bytes())
+    baseline = json.loads((content / 'ordering-study.json').read_bytes())
+    active = {lesson['key']: lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['signed-values', 'same-form', 'mixed-forms']
+    chapter = 'ordering'
+    same_form = {36, 37, 39, 42, 43, 44, 46, 47, 48}
+    mixed_comparison = {59, 60, 61}
+    with ZipFile(path) as archive:
+        name, = [name for name in archive.namelist() if name.endswith('questions/question_bank.json')]
+        prefix = name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = load('questions/question_bank.json')
+        source = load('theory/lessons.json')
+        assert len(rows) == len({r['id'] for r in rows}) == 110
+        assert [row['key'] for row in source] == [row['key'] for row in load('coverage/topic_map.json')['topics']]
+        seen = {normal(q['prompt_html']): q['id'] for q in bank['questions']}
+        questions, extra, skipped = [], [], {}
+        duplicates = {40: 'ig0580-new-order-v1-035', 48: 'ig0580-new-order-v1-047'}
+        for row in rows:
+            if row['type'] in ('chapter-test', 'diagnostic'):
+                continue
+            if row['tier'] == 'Extended only':
+                extra.append(row)
+                continue
+            number = int(row['id'][-3:])
+            if kept := duplicates.get(number):
+                assert kept in seen.values()
+                skipped[row['id']] = kept
+                continue
+            key = ('same-form' if number in same_form else
+                   'mixed-forms' if row['topic_key'] == 'mixed' or number in mixed_comparison else 'signed-values')
+            fingerprint = normal(equivalent_text(row['question']))
+            if fingerprint in seen:
+                skipped[row['id']] = seen[fingerprint]
+                continue
+            seen[fingerprint] = row['id']
+            questions.append(numeric_project(row, key, ordering_fields, equivalent_text))
+        assert len(extra) == 6
+        lessons = {uid: dict(sections=[], examples=[], extraPractice=[], revision=baseline[uid]['revision'])
+                   for uid in active.values()}
+        variants = {key: [model['id'] for model in load('interactive/catalogue.json') if model['topic_key'] == key]
+                    for key in ('signed', 'mixed', 'symbols')}
+        interactive = archive.read(prefix + 'interactive/ui.js').decode('utf-8')
+        methods = literal_eval(re.search(r'\{let Q=(\[.+?\]);', interactive)[1])
+        cards = literal_eval(re.search(r'\{let sets=(\[.+?\]);', interactive)[1])
+        assert len(methods) == 8 and len(cards) == 4
+
+        def add(key, title, slug, blocks, examples, intro, tier='core'):
+            lesson = lessons[active[key]]
+            output = []
+            for block in blocks:
+                if block['kind'] == 'example':
+                    output.append(dict(block, index=len(lesson['examples'])))
+                    lesson['examples'].append(examples[block['index']])
+                else:
+                    output.append(block)
+            lesson['sections'].append(dict(id=active[key] + '-' + slug, title=title, label=title, minutes=12,
+                level='core' if tier == 'core' else 'extension', syllabusTier=tier, intro=intro, blocks=output))
+
+        for row in source:
+            key = row['key']
+            def split(_, index, body):
+                parts = re.split(r'(?<=[.?])\s+(?=[A-Z])', body.strip())
+                count = 2 if (key, index) in (('signed', 4), ('symbols', 2)) else 1
+                assert len(parts) > count, (key, index, body)
+                return ' '.join(parts[:count]) + (' Write the two comparison signs.' if (key, index)==('symbols', 2) else ''), ' '.join(parts[count:])
+            markdown = row['markdown'].replace(' Extended: recurring decimal conversion from Chapter 4.', '')
+            parsed = numeric_sections(markdown, archive, prefix, '0580-ordering-' + key, chapter, variants[key], split,
+                                      kind='orderingLab', markup=equivalent_text)
+            section, = parsed['sections']
+            examples, intro = parsed['examples'], section['intro']
+            signed, same, mixed, extended = [], [], [], []
+            for item in section['blocks']:
+                if key == 'symbols':
+                    signed.append(dict(item, methods=methods) if item.get('lab') == 'method' else item)
+                elif key == 'signed':
+                    in_same = item.get('lab') == 'decimal' or item.get('figure', {}).get('src', '').endswith('/place-value.svg')
+                    in_same |= item['kind'] == 'example' and item['index'] in (1, 2)
+                    (same if in_same else signed).append(item)
+                elif item['kind'] == 'example':
+                    (same if item['index'] < 2 else extended if item['index'] == 4 else mixed).append(item)
+                elif item.get('lab') == 'fraction' or item.get('figure', {}).get('src', '').endswith('/fraction-bars.svg'):
+                    same.append(item)
+                elif item.get('lab') == 'sort':
+                    mixed.append(dict(item, cards=cards))
+                elif item['kind'] == 'text' and '<strong>Extended link:</strong>' in item['html']:
+                    paragraph = item['html'].find('<p><strong>Extended link:</strong>')
+                    assert paragraph >= 0
+                    mixed.append(dict(item, html=item['html'][:paragraph]))
+                    extended.append(dict(item, html=item['html'][paragraph:]))
+                else:
+                    mixed.append(item)
+            if signed:
+                add('signed-values', row['title'], key, signed, examples, intro)
+            if same:
+                add('same-form', 'Align place values' if key == 'signed' else 'Compare fractions', key,
+                    same, examples, render('Compare values in the same representation.'))
+            if mixed:
+                add('mixed-forms', row['title'], key, mixed, examples, intro)
+            if extended:
+                add('mixed-forms', 'Order recurring values', 'recurring', extended, examples,
+                    render('Use exact recurring conversions before deciding the order.'), 'extended')
+        for key, uid in active.items():
+            check = next(q for q in questions if q['lesson'] == key and q['collection'] == 'short' and q['fields'][0]['type']=='number')
+            lessons[uid]['sections'][0]['blocks'].append(dict(kind='check', id=uid + '-check', title='Your turn',
+                prompt=check['prompt_html'], fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']))
+        diagnostic = [r for r in rows if r['type'] == 'diagnostic']
+        lessons[active['signed-values']]['sections'].append(lesson_paper(archive, prefix, '0580-ordering-diagnostic',
+            'Prerequisite diagnostic', 12, diagnostic, 'Complete these ten questions before studying the chapter.', 'core', equivalent_text))
+        target = lessons[active['mixed-forms']]['sections']
+        mixed_ids = set(load('assessments/Mixed_Practice.json')['Core'])
+        records = sorted((r for r in rows if r['id'] in mixed_ids and r['id'] not in skipped),
+                         key=lambda r: sha256(r['id'].encode()).hexdigest())
+        assert all(r['tier']=='Core and Extended' for r in records)
+        target.append(lesson_paper(archive, prefix, '0580-ordering-mixed', 'Mixed practice', 25, records,
+            'Choose a method before opening the solution.', 'core', equivalent_text))
+        target.append(lesson_paper(archive, prefix, '0580-ordering-extended-practice',
+            'Recurring comparison practice', 20, extra, 'Use exact conversions and keep equal-value entries.', 'extended', equivalent_text))
+        for name, tier in [('A', 'core'), ('B', 'extended')]:
+            test = [r for r in rows if r.get('assessment') == name]
+            assert len(test) == 10 and sum(r['marks'] for r in test) == 30
+            target.append(lesson_paper(archive, prefix, '0580-ordering-test-' + name, 'Chapter Test ' + name, 36, test,
+                'Non-calculator. Allow 36 minutes for 30 marks. Show your working.', tier, equivalent_text, True))
+    emit(content / 'ordering-stage12g-bank.json', dict(version='1.1.0', questions=questions))
+    emit(content / 'ordering-stage12g-study.json', lessons)
+    print(json.dumps(dict(sha256=digest, imported=len(questions), extension=len(extra), skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
-    generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms}.get(
+    generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
+                 '--ordering': generate_ordering}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))
