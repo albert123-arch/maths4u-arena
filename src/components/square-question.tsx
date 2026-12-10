@@ -2,9 +2,9 @@
 import {ReportError} from "./report-error";
 import { useView } from "./view-state";
 /* eslint-disable react-hooks/set-state-in-effect -- Restore versioned drafts after authentication/hydration. */
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button, Input } from "./controls";
-import { ActorContext, api, ErrorNotice, Loading, MathContent, useLocale, useResource } from "./ui";
+import { ActorContext, api, ApiError, ErrorNotice, Loading, MathContent, useLocale, useResource } from "./ui";
 import { Feedback } from "./feedback";
 import { QuestionSupport } from "./question-support";
 import { MatrixInput } from "./matrix-input";
@@ -15,6 +15,7 @@ import { firstStoredValue } from "@/lib/square-device-progress";
 import { TeacherTaskPreview } from "./teacher-task-preview";
 import type { TeacherTaskPreviewDto } from "@/lib/teacher-task-preview-model";
 import { answerFormat, questionTitle } from "@/lib/square-presentation";
+import type { QuestionActivity } from "@/lib/question-viewer-model";
 
 import type { QuadraticTopic, SquareQuestion, SquareQuestionSummary, CheckResult, CheckEvent } from "@/lib/square-model";
 
@@ -24,10 +25,49 @@ function QuestionPartMarks({ parts }: { parts?: SquareQuestion["partMarks"] }) {
   </ul>;
 }
 
+export const QuestionStatement = memo(function QuestionStatement({ question, heading }: { question: SquareQuestion; heading?: string }) {
+  const { t } = useLocale();
+  return <>
+    <div className="row spread"><h3>{heading ?? questionTitle(question)}</h3>
+      <span className="badge">{question.marks} {question.marks === 1 ? t("балл", "mark") : t("баллов", "marks")}</span></div>
+    <MathContent html={question.prompt} />
+    {heading && <QuestionPartMarks parts={question.partMarks} />}
+  </>;
+});
+
 export function TeacherLessonQuestion({ topic, q, heading }: { topic: QuadraticTopic; q: SquareQuestionSummary; heading?: string }) {
   const query = new URLSearchParams({ lessonId: topic.lessonId, uid: q.uid, version: topic.version, lang: "en", ...(heading && { questionOnly: "1" }) });
   const r = useResource<(Pick<TeacherTaskPreviewDto, "taskId" | "versionId" | "question"> & { partMarks?: SquareQuestion["partMarks"] }) | TeacherTaskPreviewDto>("teacher/package-task-preview?" + query);
   return <article className="square-question"><div className="row spread"><h3>{heading ?? questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span></div><ErrorNotice error={r.error}/>{r.data && "partMarks" in r.data && <QuestionPartMarks parts={r.data.partMarks} />}{r.data ? <TeacherTaskPreview taskId={r.data.taskId} version={r.data.question} initial={"solution" in r.data ? r.data : undefined}/> : !r.error && <Loading/>}</article>;
+}
+
+const pendingQuestions = new WeakMap<Map<string, SquareQuestion>, Map<string, Promise<SquareQuestion | undefined>>>();
+
+export function loadSquareQuestions(topic: Pick<QuadraticTopic, "api" | "version">, cache: Map<string, SquareQuestion>, uids: string[], batch = false) {
+  let requests = pendingQuestions.get(cache);
+  if (!requests) {
+    requests = new Map();
+    pendingQuestions.set(cache, requests);
+  }
+  const pending = requests;
+  const key = (uid: string) => topic.version + ":" + uid;
+  const missing = uids.filter(uid => !cache.has(key(uid)) && !pending.has(key(uid)));
+  if (missing.length) {
+    const query = new URLSearchParams({ version: topic.version });
+    missing.forEach(uid => query.append("uid", uid));
+    if (batch) query.set("batch", "1");
+    const url = topic.api + "/question?" + query;
+    const response = batch ? api<SquareQuestion[]>(url) : api<SquareQuestion>(url).then(question => [question]);
+    for (const uid of missing) {
+      const id = key(uid);
+      pending.set(id, response.then(questions => {
+        const question = questions.find(item => item.uid === uid);
+        if (question) cache.set(id, question);
+        return question;
+      }).finally(() => pending.delete(id)));
+    }
+  }
+  return Promise.all(uids.map(uid => cache.get(key(uid)) ?? pending.get(key(uid))));
 }
 
 export function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof SquareQuestionForm>[0], "q"> & {
@@ -41,11 +81,11 @@ export function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof 
   const [error, setError] = useState<unknown>(null);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (preloaded || cache.has(key)) return;
+    if (preloaded) return;
     let live = true;
-    const query = new URLSearchParams({ uid: q.uid, version: topic.version });
-    api<SquareQuestion>(topic.api + "/question?" + query).then(result => {
-      if (live) { cache.set(key, result); setQuestion(result); }
+    loadSquareQuestions({ api: topic.api, version: topic.version }, cache, [q.uid]).then(([result]) => {
+      if (!result) throw new ApiError("NOT_FOUND", 404);
+      if (live) setQuestion(result);
     }).catch(err => { if (live) setError(err); });
     return () => { live = false; };
   }, [preloaded, cache, key, q.uid, topic.api, topic.version, retry]);
@@ -54,10 +94,16 @@ export function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof 
   return <Loading />;
 }
 
-function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading }: { heading?: string; reportReady:boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean; onResult: (event: CheckEvent, result: CheckResult) => Promise<void> }) {
+function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading, onActivity }: {
+  heading?: string; reportReady: boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean;
+  onResult: (event: CheckEvent, result: CheckResult) => Promise<void>;
+  onActivity?: (activity: QuestionActivity) => void;
+}) {
   const lens = useView();
   const { t } = useLocale(), actor = useContext(ActorContext), form = useRef<HTMLFormElement>(null);
   const pendingFocus = useRef<HTMLElement | null>(null);
+  const started = useRef(false);
+  const fieldId = useId();
   const [attempted, setAttempted] = useState(false), [paper, setPaper] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({}), [helpUsed, setHelpUsed] = useState(false), [result, setResult] = useState<CheckResult | null>(null), [error, setError] = useState<unknown>(null), [busy, setBusy] = useState(false), [storageIssue, setStorageIssue] = useState(false);
   const draftKey = topic.storage + ".draft." + (actor?.id ?? "guest") + "." + topic.version + "." + q.uid;
@@ -79,21 +125,28 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading 
     } catch { setStorageIssue(true); }
   }, [enabled, draftKey, q.fields, lens, actor?.id, q.uid, compatibleDraftVersions, topic.storage]);
   function save(values: Record<string, string>, used: boolean, checkedAt?: number, didAttempt = attempted) { if (lens) return; try { localStorage.setItem(draftKey, JSON.stringify({ answers: values, helpUsed: used, checkedAt, attempted: didAttempt })); } catch { setStorageIssue(true); } }
-  function change(k: string, value: string) { const next = { ...answers, [k]: value }; setAnswers(next); setResult(null); save(next, helpUsed); }
+  function change(k: string, value: string) {
+    const next = { ...answers, [k]: value };
+    setAnswers(next); setResult(null); save(next, helpUsed);
+    if (value.trim() && !started.current) {
+      started.current = true;
+      onActivity?.({});
+    }
+  }
   function preserveFocus() {
     const focused = document.activeElement;
     return () => { pendingFocus.current = focused instanceof HTMLElement ? focused : null; };
   }
-  return <article className="square-question"><div className="row spread"><h3>{heading ?? questionTitle(q)}</h3><span className="badge">{q.marks} {q.marks === 1 ? t("балл", "mark") : t("баллов", "marks")}</span></div><AdminArchiveLinks uid={q.uid}/><MathContent html={q.prompt} />
-    {heading && <QuestionPartMarks parts={q.partMarks} />}
+  return <article className="square-question"><QuestionStatement question={q} heading={heading} /><AdminArchiveLinks uid={q.uid}/>
     {q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
     {q.fields.length>0&&<form ref={form} onSubmit={async e => {
       e.preventDefault(); const restoreFocus = preserveFocus(); setBusy(true); setError(null); setAttempted(true); save(answers, helpUsed, undefined, true);
+      onActivity?.({ attempted: true });
       const event = { eventKey: crypto.randomUUID(), uid: q.uid, answers, helpUsed, at: Date.now() };
       try { const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version }); setResult(r); if (r.valid) { save(answers, helpUsed, event.at, true); await onResult(event, r); } } catch (err) { setError(err); } finally { setBusy(false); restoreFocus(); }
     }}>
       <div className="square-answer-grid">{q.fields.map(f => {
-        const field = result?.fields[f.key], format = answerFormat(f), invalid = field && !field.correct, feedbackId = "feedback-" + f.key, helpId = "format-" + f.key;
+        const field = result?.fields[f.key], format = answerFormat(f), invalid = field && !field.correct, feedbackId = fieldId + "-feedback-" + f.key, helpId = fieldId + "-format-" + f.key;
         return <div className="square-answer" key={f.key}>
           {f.type === "choice" ? <fieldset aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId}><legend>{f.label}</legend>{Object.entries(f.options ?? {}).map(([key, html]) => <label className="square-choice" data-state={answers[f.key] === key && field ? field.correct ? "correct" : "again" : undefined} key={key}><Input type="radio" name={f.key} value={key} aria-invalid={answers[f.key] === key && invalid || undefined} aria-describedby={helpId + " " + feedbackId} checked={answers[f.key] === key} onChange={() => change(f.key, key)} required disabled={!enabled || busy} /><MathContent html={html} />{answers[f.key] === key && field && <span className="square-choice-status" aria-label={field.correct ? t("Верно", "Correct") : t("Попробуйте ещё", "Look again")}>{field.correct ? "✓" : "↻"}</span>}</label>)}</fieldset> : f.type === "matrix" && f.rows && f.columns ?
             <MatrixInput label={f.label} rows={f.rows} columns={f.columns} columnLabels={f.geometry ? (f.geometry === "line" ? ["Position", "Direction"] : ["Position", "First direction", "Second direction"]) : undefined} value={answers[f.key] ?? ""}
@@ -112,7 +165,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading 
     <ErrorNotice error={error} />
     <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
     {q.manual && <p className="muted">{q.fields.length?t("Проверяются только итоговые ответы. Сравните объяснение, рисунок и метод с разобранным решением; баллы за метод требуют проверки.", "The checker checks final answers only. Compare your explanation, sketch and method with the worked solution; method marks need review."):t("Решите задачу на бумаге, затем сравните работу с решением и критериями.", "Solve the complete problem on paper, then compare your working with the solution and marking guidance.")}</p>}
-    <QuestionSupport storageKey={draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={(kind,access)=>api<SupportContent>(topic.api+'/help','POST',{uid:q.uid,kind,version:topic.version,...(access?{access}:{}),...(access==='attempt'?{answers}:{})})} assess={actor&&!lens?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
+    <QuestionSupport storageKey={draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onPaperAttempt={()=>onActivity?.({ attempted: true })} onSelfMark={points=>onActivity?.({ attempted: true, selfPoints: points })} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={(kind,access)=>api<SupportContent>(topic.api+'/help','POST',{uid:q.uid,kind,version:topic.version,...(access?{access}:{}),...(access==='attempt'?{answers}:{})})} assess={actor&&!lens?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
     <ReportError disabled={!reportReady} source={{topic:topic.key,uid:q.uid,version:topic.version}}/>
     {storageIssue && <p role="alert">{t("Не удалось сохранить черновик в браузере. Не закрывайте страницу до окончания работы.", "This draft could not be saved in your browser. Keep the page open until you finish.")}</p>}
   </article>;

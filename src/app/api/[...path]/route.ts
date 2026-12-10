@@ -35,6 +35,7 @@ import { contentPackage, packageTopic } from "@/lib/content-package-content";
 import { contentPackageStatus, planContentPackage, applyContentPackage, changeContentPackage } from "@/lib/content-packages";
 import { adminArchiveContext, planCourseTree, applyCourseTree, disableCourseTree, archivePresentationLessons } from '@/lib/course-tree';
 import { squarePublicLesson, squarePublicQuestion } from "@/lib/square-content";
+import { questionBatchSize, usesExamQuestionViewer, type QuestionAccountStatus } from "@/lib/question-viewer-model";
 import { activeBankTopic, publicLearningTopic } from "@/lib/public-learning-topic";
 import { assertLessonVisible } from "@/lib/content-access";
 import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution } from "@/lib/authored-study";
@@ -154,9 +155,18 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     }
     if (parts[0] === "learning" && parts[1] === "packages" && parts.length === 4 && parts[3] === "question" && method === "GET") {
       const published = await publicLearningTopic(parts[2]);
-      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
       ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
       await assertLessonVisible(null, published.lessonId);
+      if (url.searchParams.get("batch") === "1") {
+        ensure(usesExamQuestionViewer(published), 404, "NOT_FOUND");
+        const uids = [...new Set(z.array(z.string().min(1).max(80)).min(1).max(questionBatchSize).parse(url.searchParams.getAll("uid")))];
+        const visible = await visibleSquareMappings(null, published, uids);
+        return json(uids.flatMap(uid => {
+          const question = visible.has(uid) && squarePublicQuestion(published, uid);
+          return question ? [question] : [];
+        }));
+      }
+      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
       const visible = await visibleSquareMappings(null, published, uid);
       const question = visible.has(uid) && squarePublicQuestion(published, uid);
       ensure(question, 404, "NOT_FOUND");
@@ -166,9 +176,37 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const actor = await requireActor(request);
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
       const published = await publicLearningTopic(parts[2]);
-      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
       ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
       await assertLessonVisible(null, published.lessonId);
+      if (method === "GET" && !url.searchParams.has("uid")) {
+        ensure(usesExamQuestionViewer(published), 404, "NOT_FOUND");
+        const visible = await visibleSquareMappings(null, published);
+        const ids = [...visible.values()];
+        const [bookmarks, assessments] = await Promise.all([
+          db().taskBookmark.findMany({
+            where: { userId: actor.id, task: { versions: { some: { id: { in: ids } } } } },
+            select: { task: { select: { versions: { where: { id: { in: ids } }, select: { id: true } } } } },
+          }),
+          db().practiceStudy.findMany({
+            where: { lessonId: published.lessonId, selfDirected: true, selfCheckedAt: { not: null }, selfPoints: { not: null },
+              attempt: { userId: actor.id, workVersion: { items: { some: { taskVersionId: { in: ids } } } } } },
+            orderBy: [{ selfCheckedAt: "desc" }, { attemptId: "desc" }],
+            select: { selfPoints: true, attempt: { select: { workVersion: { select: { items: { where: { taskVersionId: { in: ids } }, select: { taskVersionId: true } } } } } } },
+          }),
+        ]);
+        const byVersion = new Map<string, QuestionAccountStatus>();
+        for (const { task } of bookmarks) for (const { id } of task.versions) byVersion.set(id, { saved: true });
+        for (const assessment of assessments) {
+          for (const { taskVersionId } of assessment.attempt.workVersion.items) {
+            const status = byVersion.get(taskVersionId) ?? {};
+            if (status.selfPoints === undefined && assessment.selfPoints !== null) {
+              byVersion.set(taskVersionId, { ...status, selfPoints: assessment.selfPoints });
+            }
+          }
+        }
+        return json(Object.fromEntries([...visible].flatMap(([uid, id]) => byVersion.has(id) ? [[uid, byVersion.get(id)]] : [])));
+      }
+      const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
       const versionId = (await visibleSquareMappings(null, published, uid)).get(uid);
       ensure(versionId, 404, "NOT_FOUND");
       const task = await db().taskVersion.findUnique({ where: { id: versionId }, select: { taskId: true } });

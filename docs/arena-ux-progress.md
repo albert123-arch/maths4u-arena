@@ -99,3 +99,18 @@ Legacy item links continue to open Practice directly. Existing searchable titles
 - Chromium at 1280 and 375 px verified numbered selection, single-question requests, Back and Forward, diagrams, marks, hidden solutions, focus and native fullscreen. Switching questions kept the notes element in place and issued no lesson navigation request.
 - Signed-in checks covered bookmarks across reload, written self-assessment, exact-answer grading and recorded progress. Legacy item links, teacher resource reveal and View as student continued to work.
 - Further Pure 2 Hyperbolic Functions passed both exact-answer grading and written solution reveal in its existing lesson interface. A final smoke check also verified the administrator package preview kept its existing navigation.
+
+## Stage 5B · 10 December 2026
+
+Further Mechanics Practice and Exam-style sets offer One at a time and All questions. Textbook mode shows numbered statements, diagrams, total marks and available subpart marks. It shows the first five questions and adds up to five with Load more questions. Work on question opens the existing answer or written-work controls inline. Worked solutions and marking guidance open on request.
+
+The numbered selector distinguishes unattempted, attempted, correct, incorrect, partial and bookmarked questions using existing independent checks, device drafts, self-assessments and bookmarks. Written work remains unassessed until marks are explicitly entered. Self-assessed marks are labelled separately from automatic checks and formal grades. The signed-in viewer reads bookmark and self-assessment metadata once per lesson and keeps the existing canonical bookmark and progress writes.
+
+Practice reuses its existing resume position and draft. Exam-style offers Resume question on this device when returning without a question link. Legacy item and exam links keep their existing IDs and take precedence over the saved position. The change requires no database migration.
+
+### Verification
+
+- Webpack standalone build, TypeScript, targeted ESLint and all 45 focused tests passed.
+- Chromium at 1280 and 375 px verified the textbook layout, diagrams, marks, keyboard focus on selection, Back and Forward, written attempt and self-assessment indicators, collapsed solutions and exam-set resume. In Moments, opening textbook mode requested four missing statements in one batch alongside the preloaded question. Load more requested the next five in one batch. Selecting a loaded question reused its statement.
+- A synthetic student verified incorrect and correct numeric checks, answer draft restoration, bookmark changes and a saved written self-assessment read in a fresh browser context. The checks also covered legacy exam-item links, Further Pure 2 numeric grading and written solutions, batch limits and access to private account metadata.
+- Chromium also verified Practice resume without an item link, the teacher's worked solution, View as student and the existing administrator package preview.

@@ -87,9 +87,9 @@ async function recordCheck(actor: Actor, event: z.infer<typeof eventSchema>, map
     await tx.independentCheck.create({ data: { userId: actor.id, taskVersionId: mappings.get(q.id)!, eventKey: event.eventKey, contentVersion, answers: event.answers, correct: result.correct, helpUsed: event.helpUsed, imported, checkedAt } });
   });
 }
-export async function visibleSquareMappings(actor: Actor | null, topic: QuadraticTopic = quadraticTopic(), uid?: string) {
+export async function visibleSquareMappings(actor: Actor | null, topic: QuadraticTopic = quadraticTopic(), uid?: string | readonly string[]) {
   const all=await squareMappings(topic.key,topic.version);
-  const idsToCheck = uid ? [all.get(uid)].filter((id): id is string => id !== undefined) : [...all.values()];
+  const idsToCheck = uid ? (typeof uid === "string" ? [uid] : uid).map(key => all.get(key)).filter((id): id is string => id !== undefined) : [...all.values()];
   const rows=await db().taskVersion.findMany({where:{id:{in:idsToCheck},task:{AND:[{archivedAt:null,...archiveWhere(actor)},await taskPermission(actor)]}},select:{id:true}});
   const ids=new Set(rows.map(r=>r.id));return new Map([...all].filter(([,id])=>ids.has(id)));
 }

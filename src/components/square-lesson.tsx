@@ -14,8 +14,8 @@ import { questionTitle } from "@/lib/square-presentation";
 import { quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
 
 import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
-import { SquareExamViewer } from "./square-exam-viewer";
-import { isExamQuestion } from "@/lib/question-viewer-model";
+import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
+import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-model";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
@@ -38,6 +38,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const queue = nextSquareReview(lesson.questions, state.snapshot), current = lesson.questions.find(q => q.uid === uid) ?? diagnostic;
   const examRoute = study?.examPractice;
   const examViewer = !lesson.draft && !!lesson.initialExamUid;
+  const pilot = !lesson.draft && inCourseReader && usesExamQuestionViewer(topic);
+  const account = useQuestionAccountStatus(topic, (pilot || examViewer) && sessionReady && !lens);
   const exams = lesson.questions.filter(q => (q.collection === "exam" || q.collection === "mixed") && !q.variantIndex);
   const readyExams = exams.filter(q => !examRoute?.needs[q.family]);
   const mixedExams = exams.filter(q => examRoute?.needs[q.family]);
@@ -150,12 +152,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     };
   }, [lang]);
 
-  function choose(q: SquareQuestionSummary) {
+  function choose(q: SquareQuestionSummary, scroll = true) {
     setUid(q.uid);
     try { if (!lens) localStorage.setItem(storageKey, q.uid); } catch { /* draft writer shows failure */ }
     const url = new URL(location.href); url.searchParams.set("item", q.uid); url.hash = "practice";
     history.replaceState(history.state, "", url);
-    document.getElementById("practice")?.scrollIntoView({ behavior: "instant", block: "start" });
+    if (scroll) document.getElementById("practice")?.scrollIntoView({ behavior: "instant", block: "start" });
   }
   const examVariants=current.variantIndex!==undefined?lesson.questions.filter(q=>q.family===current.family):[];
   const lastPreparedS1Variant=topic.packageKey?.startsWith("9709-s1-")&&current.variantIndex===3;
@@ -209,6 +211,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
     <section id="practice" className="card square-practice"><h2>{t("Практика метода", "Practise the method")}</h2>
+      {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
+        enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
+        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache}
+        choose={id => { const question = ordered.find(q => q.uid === id); if (question && id !== uid) choose(question, false); }}
+        progress={state.snapshot} account={account} prerequisites={() => null}
+        onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>
       <div className="square-question-nav" aria-label={t("Навигация по вопросам", "Question navigation")}>
         <div className="row spread"><div><span className="square-collection">{collectionLabel(current.collection)}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button><Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button></div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
@@ -217,6 +225,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {examVariants.length>1&&<div className="row spread"><p>Same skill, fresh numbers · {current.variantIndex===0?"Main question":"Variant "+current.variantIndex}</p>{lastPreparedS1Variant?<p>This is the last prepared variant. Review your method or choose another question.</p>:<Button onClick={()=>choose(examVariants.find(q=>q.variantIndex===((current.variantIndex??0)+1)%4)!)}>Try a fresh version of this question →</Button>}</div>}
       {examRoute?.needs[current.family] && <ExamPrerequisites lesson={lesson} family={current.family} />}
       {teacher && !lens ? <TeacherLessonQuestion key={uid} topic={topic} q={current} /> : <SelectedQuestion cache={questionCache} reportReady={restored && sessionReady} topic={topic} key={topic.version + ":" + current.uid + ":" + (actor?.id ?? "guest")} q={current} enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"} onResult={async (event, result) => { await state.record(event, current.family, result); }} />}
+      </>}
       <div className="square-next row">{next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
       {study?.extraPractice && <ExtraStudyPractice checks={study.extraPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
@@ -227,7 +236,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <p>{t("Запишите решение на бумаге и сравните его с разбором и критериями.", "Show your working on paper and compare it with the worked solution and marking guidance.")}</p>
       {!examViewer && examRoute && <h3>Start after this lesson</h3>}
       {!examViewer && !!examRoute?.starters.length && <StudyWrittenQuestions questions={examRoute.starters} />}
-      {examViewer ? <SquareExamViewer lesson={lesson} sessionReady={sessionReady}
+      {examViewer ? <SquareExamViewer lesson={lesson} sessionReady={sessionReady} progress={state.snapshot} account={account} cache={questionCache}
         enabled={sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
         prerequisites={family => <ExamPrerequisites lesson={lesson} family={family} />}
         onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>

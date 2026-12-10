@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { packageTopic } from "../src/lib/content-package-content";
-import { isExamQuestion, usesExamQuestionViewer } from "../src/lib/question-viewer-model";
+import { isExamQuestion, questionIndicator, usesExamQuestionViewer } from "../src/lib/question-viewer-model";
 import { questionsForTopic, squarePublicLesson, squarePublicQuestion } from "../src/lib/square-content";
 
 test("the Further Mechanics viewer projects one selected exam question and its existing marks", () => {
@@ -40,4 +40,24 @@ test("legacy item IDs remain selectable and Further Pure 2 keeps its existing en
   assert.equal(projected.uid, paper.id);
   assert(projected.manual);
   assert(projected.prompt.includes("katex"));
+});
+
+test("question indicators distinguish unfinished work from actual automatic results", () => {
+  const question = { manual: false, marks: 3 };
+  assert.equal(questionIndicator(question, undefined, undefined, { saved: true }).state, "unattempted");
+  assert.equal(questionIndicator(question, undefined, { attempted: true }).state, "attempted");
+  assert.deepEqual(questionIndicator(question, { correct: true }), { state: "correct", label: "Correct (automatic check)" });
+  assert.equal(questionIndicator(question, { correct: false }).state, "incorrect");
+});
+
+test("written indicators require a self-assessment even when final answers were automatically checked", () => {
+  const question = { manual: true, marks: 6 };
+  for (const correct of [true, false]) {
+    assert.deepEqual(questionIndicator(question, { correct }), { state: "attempted", label: "Attempted (written work unassessed)" });
+  }
+  assert.equal(questionIndicator(question, undefined, { attempted: true }).state, "attempted");
+  assert.deepEqual(questionIndicator(question, undefined, undefined, { selfPoints: 2 }), { state: "partial", label: "Self-assessed 2/6" });
+  assert.equal(questionIndicator(question, undefined, { selfPoints: 0 }, { selfPoints: 2 }).label, "Self-assessed 0/6");
+  assert.equal(questionIndicator(question, undefined, { selfPoints: 6 }).label, "Self-assessed 6/6");
+  assert.equal(questionIndicator(question, undefined, { selfPoints: 7 }).state, "unattempted");
 });
