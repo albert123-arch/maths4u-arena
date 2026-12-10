@@ -1168,8 +1168,145 @@ def generate_operations(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def indices_record(row):
+    parts = [dict(part, part_id=part['label']) for part in row.get('parts', [])]
+    remaining = [(part['part_id'], part['marks']) for part in parts]
+    labels = [label for label, marks in remaining for _ in range(marks)]
+    offset = 0
+    marks = []
+    for index, criterion in enumerate(row.get('mark_scheme', []), 1):
+        label = labels[offset] if labels else 'a'
+        assert not labels or all(x == label for x in labels[offset:offset + criterion['marks']])
+        wording = criterion['criterion']
+        if dep := criterion.get('dependent_on'):
+            wording += ' This accuracy mark depends on ' + dep + '.'
+        offset += criterion['marks']
+        marks.append(dict(code=criterion['code'], marks=criterion['marks'], criterion=wording,
+                          id=f'{label}-{index}', part_id=label))
+    if marks and row.get('mark_scheme_note'):
+        marks[-1]['criterion'] += ' ' + row['mark_scheme_note']
+    return dict(row, parts=parts, mark_scheme=marks) if marks else row
+
+
+def generate_indices(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'c815292cfb4c7306d404599deee81459653c7cc15e2aede4f83046e52788c567'
+    slug = 'indices-i'
+    bank = json.loads((content / (slug + '-v1.json')).read_bytes())
+    baseline = json.loads((content / (slug + '-study.json')).read_bytes())
+    active = {l['key']: l['id'] for l in bank['lessons']}
+    assert list(active) == ['integer-laws', 'zero-negative', 'mixed-integer', 'fractional-extended']
+    with ZipFile(path) as archive:
+        name, = [name for name in archive.namelist() if name.endswith('questions/question_bank.json')]
+        prefix = name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = [indices_record(r) for r in load('questions/question_bank.json')]
+        source = {r['topic_key']:r for r in load('theory/lessons.json')}
+        assert len(rows) == len({r['id'] for r in rows}) == 120
+        assert list(source) == [r['proposed_topic_key'] for r in load('coverage/topic_map.json')]
+        legacy = [*bank['questions'], *json.loads((content / 'powers-roots-v1.json').read_bytes())['questions'],
+                  *json.loads((content / 'powers-roots-stage12g-bank.json').read_bytes())['questions']]
+        seen = {normal(q['prompt_html']): q['id'] for q in legacy}
+        questions, skipped = [], {}
+        mixed_ids = {48,49,50,51,52,57,58,59,60,61,62,74,84,85,86,89,90,91,92,93,94}
+        duplicates = {35:'ig0580-new-powers-v1-035', 36:'ig0580-new-powers-v1-048',
+                      37:'igcse-0580-powers-squares-P5-0', 38:'igcse-0580-powers-mixed-P3-0',
+                      73:'igcse-0580-powers-cubes-P2-0'}
+        for row in rows:
+            if row['type'] in ('diagnostic', 'test'):
+                continue
+            number, skill = int(row['id'][-3:]), row['topic_key']
+            key = ('fractional-extended' if skill=='fractional' else 'mixed-integer' if number in mixed_ids
+                   else 'integer-laws' if skill=='laws' else 'zero-negative')
+            assert (key=='fractional-extended') == (row['tier']=='Extended only'), row['id']
+            fingerprint = normal(operations_text(row['question']))
+            if kept := duplicates.get(number, seen.get(fingerprint)):
+                assert kept in seen.values()
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            question = operations_question(row, key)
+            if key == 'fractional-extended':
+                question['title'] += ' · Extended'
+            questions.append(question)
+
+        lessons = {uid: dict(sections=[], examples=[], extraPractice=[], revision=baseline[uid]['revision'])
+                   for uid in active.values()}
+        interactive = archive.read(prefix + 'interactive/ui.js').decode('utf-8')
+        methods = literal_eval(re.search(r'const CASES=(\[.+?\]);', interactive)[1])
+        assert len(methods) == 10
+        for method in methods:
+            method.append(['Take a reciprocal'] if method[1] == 'Take the indicated root first' and method[0].startswith('(25/36)') else [])
+        assert {m['id'] for m in load('interactive/catalogue.json')} == {'factor','stairs','cancel','groups','common','reciprocal','fractional','method'}
+
+        def teaching(key, source_key, suffix, title, examples, ideas, diagrams, models):
+            uid, row = active[key], source[source_key]
+            lesson = lessons[uid]
+            extended = key == 'fractional-extended'
+            blocks = [dict(kind='text', title='Prerequisite knowledge', html=operations_text(row['prerequisite_knowledge'])),
+                      dict(kind='key', html=operations_text('\n\n'.join(ideas)))]
+            for name in diagrams:
+                caption = name.removesuffix('.svg').replace('-', ' ').capitalize()
+                blocks.append(dict(kind='figure', figure=dict(**public_diagram(archive, prefix, name, slug),
+                                                             alt=caption, caption=render(caption))))
+            for example in examples:
+                blocks.append(dict(kind='example', index=len(lesson['examples']), tryFirst=True))
+                lesson['examples'].append(dict(title='Apply the index rule', question=operations_text(example['question']),
+                                               solution=[operations_text(example['solution'])]))
+            prompt, feedback = row['stop_and_think']
+            blocks.append(dict(kind='further', title='Stop and think', html=operations_text(prompt + '\n\n' + feedback)))
+            blocks.extend(dict(kind='mistake', html=operations_text(t)) for t in row['common_mistakes'])
+            blocks.extend(dict(kind='tip', html=operations_text(t)) for t in row['exam_tips'])
+            for model in models:
+                metadata = {'methodCases': [m for m in methods if (m[3]=='Extended') == extended]} if model=='method' else {}
+                blocks.append(dict(kind='indicesLab', id=uid + '-' + model, lab=model, **metadata))
+            blocks.append(dict(kind='text', title='Summary', html=operations_text(row['summary'])))
+            lesson['sections'].append(dict(id=uid + '-' + suffix, title=title, label=title, minutes=13,
+                level='extension' if extended else 'core', syllabusTier='extended' if extended else 'core',
+                intro=operations_text('\n\n'.join(row['learning_objectives'])), blocks=blocks))
+
+        laws, negative, positive, fraction = (source[k] for k in ('laws','negative','positive_zero','fractional'))
+        teaching('integer-laws','laws','rules','Combine powers of the same base',laws['worked_examples'][:3],laws['key_ideas'][:2],
+                 [laws['visual'],'power-grid.svg'], ['cancel','groups'])
+        teaching('zero-negative','positive_zero','zero','Positive and zero indices',positive['worked_examples'],positive['key_ideas'],
+                 [positive['visual']], ['factor','stairs'])
+        teaching('zero-negative','negative','reciprocal','Negative integer indices',negative['worked_examples'][:3],negative['key_ideas'],
+                 [negative['visual'],'reciprocal-sign.svg'], ['reciprocal'])
+        teaching('mixed-integer','laws','common','Rewrite a common base',laws['worked_examples'][3:] + negative['worked_examples'][3:],
+                 laws['key_ideas'][2:], ['common-base.svg'], ['common','method'])
+        teaching('fractional-extended','fractional','roots','Fractional indices',fraction['worked_examples'],fraction['key_ideas'],
+                 [fraction['visual']], ['fractional','method'])
+        for key, uid in active.items():
+            check = next(q for q in questions if q['lesson'] == key and q['collection']=='short' and q['fields'][0]['type']=='number')
+            lessons[uid]['sections'][0]['blocks'].append(dict(kind='check', id=uid + '-check', title='Your turn',
+                prompt=check['prompt_html'], fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']))
+        first = lessons[active['zero-negative']]['sections']
+        first.append(lesson_paper(archive,prefix,'0580-indices-diagnostic','Prerequisite diagnostic',12,
+            [r for r in rows if r['type']=='diagnostic'],'Complete these ten questions before studying the chapter.',
+            'core', operations_text, mark=operations_marks))
+        practice_ids = set(load('assessments/Mixed_Practice.json')['ids'])
+        for name, tier, key in [('A','core','mixed-integer'), ('B','extended','fractional-extended')]:
+            test = [r for r in rows if r.get('assessment')==name]
+            assert len(test) == 10 and sum(r['marks'] for r in test)==30
+            allowed = name == 'B'
+            assert all(r.get('assessment_calculator_allowed', False) == allowed for r in test)
+            mode = 'Calculator allowed. Try efficient methods on the non-calculator-style examples.' if allowed else 'Non-calculator.'
+            target = lessons[active[key]]['sections']
+            target.append(lesson_paper(archive,prefix,'0580-indices-test-'+name,'Chapter Test '+name,40,test,
+                mode + ' Allow 40 minutes for 30 marks. Show your working.',tier,operations_text,True,mark=operations_marks))
+            mixed = sorted((r for r in rows if r['id'] in practice_ids and r['id'] not in skipped
+                           and (r['tier']=='Extended only')==allowed), key=lambda r: sha256(r['id'].encode()).hexdigest())
+            target.append(lesson_paper(archive,prefix,'0580-indices-mixed-'+tier,
+                'Mixed practice' if name=='A' else 'Extended mixed practice',25,mixed,
+                'Choose a method before opening the worked solution.',tier,operations_text,mark=operations_marks))
+    emit(content / (slug + '-stage12g-bank.json'), dict(version='1.1.0', questions=questions))
+    emit(content / (slug + '-stage12g-study.json'), lessons)
+    print(json.dumps(dict(sha256=digest, imported=len(questions), skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
-                 '--ordering': generate_ordering, '--four-operations': generate_operations}.get(
+                 '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

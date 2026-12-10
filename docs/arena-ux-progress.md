@@ -361,3 +361,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 The four operations · 11 December 2026
 
 [Chapter 6](arena-stage12g-four-operations.md) is complete locally. Six lessons include eight models and exact signed and fractional forms. The edition adds 103 tasks and retains 180. Source, native and Chromium checks passed for both paper calculator settings.
+
+## Stage 12G · IGCSE 0580 Indices I · 11 December 2026
+
+[Chapter 7](arena-stage12g-indices-i.md) is complete locally. Four lessons include eight models, exact numerical powers and separate Extended fractional-index practice. The edition adds 85 tasks and retains 120. Source, native and Chromium checks passed.

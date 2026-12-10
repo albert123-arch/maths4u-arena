@@ -53,6 +53,6 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 4 | `0580_Chapter04_Fractions_Decimals_and_Percentages.zip` | `0580-number-equivalent-forms` | [Complete locally](arena-stage12g-equivalent-forms.md) |
 | 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` | [Complete locally](arena-stage12g-ordering.md) |
 | 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` | [Complete locally](arena-stage12g-four-operations.md) |
-| 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | Next |
-| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | Queued |
+| 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | [Complete locally](arena-stage12g-indices-i.md) |
+| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | Next |
 | 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | Queued |

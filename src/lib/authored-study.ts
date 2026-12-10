@@ -116,6 +116,7 @@ import igcsePowersRootsStage12GStudy from "../../content/original/0580/powers-ro
 import igcseNumberSets from "../../content/original/0580/number-sets-study.json";
 import igcseNumberSetsStage12GStudy from "../../content/original/0580/number-sets-stage12g-study.json";
 import igcseIndicesI from "../../content/original/0580/indices-i-study.json";
+import igcseIndicesIStage12GStudy from "../../content/original/0580/indices-i-stage12g-study.json";
 import igcseStandardForm from "../../content/original/0580/standard-form-study.json";
 import igcseEstimation from "../../content/original/0580/estimation-study.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-study.json";
@@ -301,7 +302,7 @@ const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "s
 const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3FurtherCalculusIntegration };
 const numberStudyEditions = {
   "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy,
-    ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy },
+    ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
