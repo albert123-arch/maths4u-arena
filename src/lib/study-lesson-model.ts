@@ -35,6 +35,7 @@ export type StudyBlock =
   | { kind: "momentumLab"; id: string; lab: import("./m1-momentum-model").MomentumLab }
   | { kind: "workEnergyLab"; id: string; lab: import("./m1-work-energy-model").WorkEnergyLab }
   | { kind: "powerLab"; id: string; lab: import("./m1-power-model").PowerLab }
+  | { kind: "representationLab"; id: string; lab: import("./s1-representation-model").RepresentationLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

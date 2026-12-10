@@ -261,3 +261,7 @@ Applied the [Chapter 8 Work and Energy edition](arena-stage12b-work-energy.md) i
 ## Stage 12B · Power · 10 December 2026
 
 The [Chapter 9 Power supplement](arena-stage12b-power.md) extends the existing Power lesson in edition 1.2.0. It adds 26 original tasks, three modules, three explorers and three prerequisite checks. The isolated QA import preserves 139 prior tasks and their progress, including the Chapter 8 Work and Energy edition and Energy in Stages.
+
+## Stage 12C · Representation of data · 10 December 2026
+
+The [Chapter 1 Statistics 1 edition](arena-stage12c-representation.md) extends five existing lessons and adds 32 original tasks. Each lesson adds a worked example, an independent check, a construction lab and revised A4 guidance. The isolated QA import keeps the 240 existing task identities and their history.

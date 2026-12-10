@@ -1,0 +1,344 @@
+{
+  "orig_9709_s1_rep_stem_reading": {
+    "sections": [
+      {
+        "id": "s1rd-split-stems",
+        "title": "Split stems and decimal keys",
+        "label": "Split stems and decimal keys",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Use two rows for each whole-number stem. Put leaves 0–4 on the first row and 5–9 on the second. The key gives the place value and unit.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/representation/01_stem.svg",
+              "alt": "Stem-and-leaf diagram with key and repeated leaves from the first example.",
+              "caption": "<p>Stem-and-leaf diagram with key and repeated leaves from the first example.</p>",
+              "width": 356,
+              "height": 149
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1rd-check-split-stems",
+            "title": "Count leaves on split stems",
+            "prompt": "<p>A set of decimal readings is represented by split stems (key 3 | 4 = 3.4): 2 (0–4): 0 4; 2 (5–9): 5 5; 3 (0–4): 0; 3 (5–9): 9; 4 (0–4): 0 2 3 3; 4 (5–9): 8.</p><p>State the number of readings.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "11"
+              }
+            ],
+            "hint": "<p>Read or identify the required quantity.</p>",
+            "solution": "<p>Count all 11 leaves.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Keep repeated observations and intervening empty rows. For example, two leaves of 3 represent two observations.</p>"
+          },
+          {
+            "kind": "representationLab",
+            "id": "s1rd-stem",
+            "lab": "stem"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Split stems and decimal keys",
+        "question": "<p>The readings 2.1, 2.3, 2.3, 2.8, 3.0, 3.6 and 4.2 are recorded to one decimal place. Construct split stems and find the count below 3.5.</p>",
+        "solution": [
+          "<p>The readings 2.1, 2.3, 2.3, 2.8, 3.0, 3.6, 4.2 are recorded to 1 decimal place. For width 0.5, write rows <code>2 (0–4): 1 3 3</code>, <code>2 (5–9): 8</code>, <code>3 (0–4): 0</code>, <code>3 (5–9): 6</code>, <code>4 (0–4): 2</code>, <code>4 (5–9): —</code>. Key: \\(2\\mid3\\) represents 2.3. Exactly 5 readings are below 3.5. Do not interpret 2|3 as 23.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Read the variable and key, preserve every record, then count ordered positions.</p><h2>Classify the underlying variable</h2><p><strong>Qualitative:</strong> categories, including numerical identifiers. <strong>Discrete quantitative:</strong> separated numerical possibilities, such as a count. <strong>Continuous quantitative:</strong> measurements such as mass or time. A continuous measurement remains continuous when its recorded value is rounded.</p><h2>Construct and decode a stem-and-leaf diagram</h2><p>Choose a place-value scale. Order the stems and the single-digit leaves. Keep repetitions and empty intermediate stems; count all leaves to check the total. A stem can contain several digits.</p><p>Give a key with units: \\(2\\mid4=2.4\\) cm. For split stems use a low row with leaves \\(0\\)–\\(4\\) and a high row with leaves \\(5\\)–\\(9\\). Splitting changes layout, not the observations.</p><h2>Use ordered positions and the stated quartile convention</h2><p>For odd \\(n\\), the median is observation \\(\\frac{n+1}{2}\\). For even \\(n\\), average observations \\(\\frac{n}{2}\\) and \\(\\frac{n}{2}+1\\).</p><p>Here \\(Q_1\\) and \\(Q_3\\) are the medians of the lower and upper halves. Exclude the overall median when \\(n\\) is odd; split even data into two equal halves. Follow a different convention if a question explicitly supplies one.</p>\\[\\mathrm{IQR}=Q_3-Q_1,\\qquad\\mathrm{range}=\\mathrm{maximum}-\\mathrm{minimum}.\\]<p>These are differences of values, not of positions; retain the original units.</p><h2>Choose a display by its purpose</h2><p>A stem-and-leaf display preserves each recorded value and is useful for a small data set. Grouped displays summarise larger data sets but lose individual values. A box plot highlights selected summaries; a histogram shows a grouped numerical distribution. A key, readable scale and honest labelling are essential. Recorded rounded data cannot recover the original unrounded measurements.</p>",
+      "checks": "<ul><li>Variable distinguished from its label and recording accuracy?</li><li>Key, units, ordered leaves and repeated values included?</li><li>All observations counted, including both split-stem rows?</li><li>Quartile halves formed consistently before calculating IQR?</li></ul>",
+      "examTip": "<p>Quartile halves formed consistently before calculating IQR?</p><p>Keep repeated observations and intervening empty rows. For example, two leaves of 3 represent two observations.</p>"
+    }
+  },
+  "orig_9709_s1_rep_stem_comparison": {
+    "sections": [
+      {
+        "id": "s1rd-paired-groups",
+        "title": "Compare groups of different sizes",
+        "label": "Compare groups of different sizes",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Use common stems and read each side outwards from the stem, starting with its smallest leaf. Divide the count above a threshold by its own group size.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/representation/02_back_to_back.svg",
+              "alt": "Back-to-back stem-and-leaf diagram for route times.",
+              "caption": "<p>Back-to-back stem-and-leaf diagram for route times.</p>",
+              "width": 356,
+              "height": 149
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1rd-check-paired-groups",
+            "title": "Recover a missing leaf",
+            "prompt": "<p>A stem-and-leaf diagram (key 6|2 = 62) has rows 5|2 8; 6|2 p 8; 7|1 7. The exact mean is 453/7 units.</p><p>Find the missing leaf p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "5"
+              }
+            ],
+            "hint": "<p>Reconstruct total and subtract the six known values.</p>",
+            "solution": "<p>Known total = 388. Required total = 7 × 453/7 = 453. Missing value 65 implies p=5.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Sorting each group independently removes pairing. The finished diagram cannot identify which two journeys happened on the same day.</p>"
+          },
+          {
+            "kind": "representationLab",
+            "id": "s1rd-comparison",
+            "lab": "comparison"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Compare groups of different sizes",
+        "question": "<p>Two routes have journey times in minutes: A = 21, 24, 26, 31, 34, 36, 42; B = 18, 20, 27, 28, 32, 39, 45, 47. Use one common stem.</p>",
+        "solution": [
+          "<p>Median A = 31; median B = \\((28+32)/2=30\\). The proportions over 35 minutes are \\(2/7\\) and \\(3/8\\). Although the second group has a larger fraction of long journeys, its median is slightly lower. Its range is \\(47-18=29\\) versus \\(42-21=21\\) minutes. Do not infer which journeys occurred on the same day.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Keep each sample separate, compare centre and spread, then test every permitted missing value.</p><h2>Read both sides and compare in context</h2><p>Use shared stems and a two-sided unit key. Leaves increase away from each stem; left rows descend left to right. Count each sample separately.</p><p>Compare medians for typical values and IQRs for central spread. Name both samples, values, units and context. With unequal sample sizes, compare proportions. Similar summaries need not mean identical data.</p><h2>Use the correct total and updated count</h2>\\[T=n\\bar{x},\\qquad x_{\\rm missing}=T_{\\rm complete}-T_{\\rm known}.\\]<p>Restoring or adding a record changes the count. Replacing a record keeps the count and changes the total by new value minus old value. Reorder the completed data before finding the median or quartiles.</p><h2>Constrain missing leaves before solving</h2><p>A leaf is an integer from \\(0\\) to \\(9\\). Impose row order, using equality when repeats are permitted. Locate the actual median and quartile positions for that sample size; only then form equations.</p><p>Use medians of halves; exclude the overall middle observation for odd counts. Check all digit, order and summary conditions. Retain every valid candidate and distinct labelled assignment.</p><h2>Mixed application: combine summary totals</h2><p>For each group, with descriptive variance \\(\\sigma_i^2\\),</p>\\[T_i=n_i\\bar{x}_i,\\qquad U_i=n_i(\\sigma_i^2+\\bar{x}_i^2).\\]<p>Add the counts, totals and sums of squares:</p>\\[N=\\sum n_i,\\quad\\bar{x}=\\frac{\\sum T_i}{N},\\quad\\sigma^2=\\frac{\\sum U_i}{N}-\\bar{x}^{\\,2}.\\]<p>Square a supplied standard deviation first. Do not average standard deviations or ignore the different group means. This block uses the mean and variance methods developed in the next two chapters.</p>",
+      "checks": "<ul><li>Both sides decoded with the correct key and counts?</li><li>Centre and spread compared with numbers and context?</li><li>Updated total, count, ranks and repeated observations correct?</li><li>All permissible digits or labelled assignments checked?</li></ul>",
+      "examTip": "<p>All permissible digits or labelled assignments checked?</p><p>Sorting each group independently removes pairing. The finished diagram cannot identify which two journeys happened on the same day.</p>"
+    }
+  },
+  "orig_9709_s1_rep_histograms": {
+    "sections": [
+      {
+        "id": "s1rd-bar-areas",
+        "title": "Bar areas and partial classes",
+        "label": "Bar areas and partial classes",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Calculate the width of each class from its continuous boundaries. Divide frequency by width to get the bar height on a frequency density scale.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/representation/03_histogram.svg",
+              "alt": "Histogram: bar areas 8, 30, 24; shading from 6 to 15.",
+              "caption": "<p>Histogram: bar areas 8, 30, 24; shading from 6 to 15.</p>",
+              "width": 439,
+              "height": 200
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1rd-check-bar-areas",
+            "title": "Calibrate the printed bar area",
+            "prompt": "<p>A histogram is drawn on paper with an arbitrary vertical scale. One bar is 2 cm wide, 2 cm high and represents 16 items. Another bar is 6 cm wide and 5 cm high.</p><p>Find the frequency represented by the second bar.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "120"
+              }
+            ],
+            "hint": "<p>Use proportional bar areas, calibrating the scale from the first bar.</p>",
+            "solution": "<p>Scale factor = 16/(2×2) = 4 items/cm². Frequency = 6×5×4 = 120.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The frequency is the area. A count over part of a class assumes observations are distributed uniformly within the class.</p>"
+          },
+          {
+            "kind": "representationLab",
+            "id": "s1rd-histogram",
+            "lab": "histogram"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Bar areas and partial classes",
+        "question": "<p>Times in the classes 0–4, 4–10 and 10–20 minutes have frequencies 8, 30 and 24. Construct a histogram and estimate the number of times from 6 to 15 minutes.</p>",
+        "solution": [
+          "<table><thead><tr><th>Time \\(t\\) (min)</th><th>\\(0\\le t&lt;4\\)</th><th>\\(4\\le t&lt;10\\)</th><th>\\(10\\le t&lt;20\\)</th></tr></thead><tbody><tr><td>Frequency</td><td>8</td><td>30</td><td>24</td></tr><tr><td>Width</td><td>4</td><td>6</td><td>10</td></tr><tr><td>Density</td><td>2</td><td>5</td><td>2.4</td></tr></tbody></table>",
+          "<p>The modal class is \\(4\\le t&lt;10\\). Estimate the number with \\(6\\le t&lt;15\\): assume uniform distribution within each class, so the estimated count is \\(4(5)+5(2.4)=32\\). At actual class boundaries a whole-class count is exact. Within a class, the estimate is model-dependent.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Read boundaries and scales first. Use bar areas for frequencies and state the assumptions behind grouped estimates.</p><h2>Which boundaries define the class?</h2><p>For rounded measurements, adjust recorded endpoint labels by half the stated precision. Apply the given halfway rule. Use supplied continuous boundaries directly.</p><p>Class width is upper minus lower boundary. Adjacent classes touch. Label the horizontal axis with the measured variable and units.</p><h2>Area gives frequency</h2>\\[d=\\frac{f}{w},\\qquad f=dw.\\]<p>Label the vertical axis frequency density. Calculate each width separately: the tallest bar need not have greatest frequency. Convert paper height using the vertical scale before multiplying by class width. A physical paper-area calculation needs both drawing scales.</p><h2>Midpoints give estimates</h2><p>Use midpoint \\(m\\), halfway between the boundaries, and total \\(N=\\sum f\\).</p>\\[\\widehat{\\bar{x}}=\\frac{\\sum fm}{N},\\qquad\\widehat{\\sigma^2}=\\frac{\\sum fm^2}{N}-\\widehat{\\bar{x}}^{\\,2}.\\]\\[\\widehat{\\sigma}=\\sqrt{\\widehat{\\sigma^2}}.\\]<p>Square each midpoint before multiplying by frequency. Use divisor \\(N\\). Variance has squared units; standard deviation has the original units. Keep unrounded values through the calculation.</p><h2>Know what grouping loses</h2><p>For a partial class, assume uniformity before using</p>\\[\\text{estimated count}=f\\times\\frac{\\text{included width}}{w}.\\]<p>Whole-class counts are known; within-class positions are not. Midpoint summaries and partial-class counts are estimates. A corrected record within the same class leaves frequencies and midpoint estimates unchanged, even if the exact raw statistics change.</p>",
+      "checks": "<ul><li>Boundaries, widths and both plotting scales identified?</li><li>Frequency calculated from area, not height alone?</li><li>Midpoint moments and final units correct?</li><li>Each estimate and within-class assumption identified?</li></ul>",
+      "examTip": "<p>Each estimate and within-class assumption identified?</p><p>The frequency is the area. A count over part of a class assumes observations are distributed uniformly within the class.</p>"
+    }
+  },
+  "orig_9709_s1_rep_cumulative": {
+    "sections": [
+      {
+        "id": "s1rd-cumulative-graphs",
+        "title": "Read a curve or interpolate a polygon",
+        "label": "Read a curve or interpolate a polygon",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Begin at the lowest class boundary with cumulative frequency zero. Use upper boundaries for the subsequent running totals.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/representation/04_cf.svg",
+              "alt": "Cumulative frequency polygon with quartile guides.",
+              "caption": "<p>Cumulative frequency polygon with quartile guides.</p>",
+              "width": 452,
+              "height": 218
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1rd-check-cumulative-graphs",
+            "title": "Find a largest-quarter threshold",
+            "prompt": "<p>A grouped frequency table for x (units) is 10 ≤ x &lt; 14: 18; 14 ≤ x &lt; 22: 16; 22 ≤ x &lt; 25: 12; 25 ≤ x &lt; 30: 6. Assume linear interpolation within classes.</p><p>Estimate the lower boundary of the largest 25% of values.</p><p>Three significant figures are accepted alongside the exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Answer",
+                "expected": "93/4"
+              }
+            ],
+            "hint": "<p>Locate cumulative rank 0.75n and interpolate.</p>",
+            "solution": "<p>The top 25% begins at CF 39. The interpolated x-value is 93/4. Use previous CF and the fraction of the relevant class.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Read a supplied smooth curve directly. If the question specifies a polygon or linear interpolation, use the straight segment between consecutive points.</p>"
+          },
+          {
+            "kind": "representationLab",
+            "id": "s1rd-cumulative",
+            "lab": "cumulative"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Read a curve or interpolate a polygon",
+        "question": "<p>A distribution of 80 times has cumulative counts 0, 10, 30, 60, 75 and 80 at boundaries 0, 10, 20, 30, 40 and 50 seconds. Draw a polygon and estimate the median.</p>",
+        "solution": [
+          "<table><thead><tr><th>Time (s), upper boundary</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr></thead><tbody><tr><td>Cumulative frequency</td><td>0</td><td>10</td><td>30</td><td>60</td><td>75</td><td>80</td></tr></tbody></table>",
+          "<p>For \\(n=80\\), the quartile ranks are 20, 40, 60. Reading the polygon gives \\(Q_1=15\\), median \\(=20+10(10/30)=70/3\\approx23.3\\), and \\(Q_3=30\\) seconds. The IQR estimate is \\(30-15=15\\) s. The point at 30 seconds gives an exact cumulative count of 60. The estimate at 25 s is \\(30+\\frac5{10}(30)=45\\); so an estimated 35 observations take at least 25 s.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Start from the correct axis, use the total count, and distinguish grouped estimates from exact raw records.</p><h2>Build a cumulative-frequency graph</h2><p>Plot running totals at upper class boundaries. Start at the first lower boundary with zero; label both axes with consistent scales. Subtract consecutive totals to recover class frequencies. The graph cannot decrease. A flat segment represents an empty class. Boundaries need not be observed minima or maxima.</p><h2>From a value to a count</h2><p>Let \\(C(a)\\) count observations below \\(a\\). Read up from the measurement axis, then across to the count axis.</p>\\[n_{x\\ge a}=N-C(a),\\qquad n_{a\\le x&lt;b}=C(b)-C(a).\\]<p>Divide by \\(N\\) to obtain a fraction; multiply by \\(100\\%\\) for a percentage. Counts inside a grouped class require an estimate.</p><h2>From a percentile to a value</h2>\\[r=pN,\\qquad Q_1:\\frac{N}{4},\\quad M:\\frac{N}{2},\\quad Q_3:\\frac{3N}{4}.\\]<p>Here \\(p\\) is the percentile as a proportion. Read across from cumulative level \\(r\\), then down to the measured value. For a stated straight segment,</p>\\[x=L+\\frac{r-C_{\\rm before}}{f}\\,w.\\]<p>Use that class’s lower boundary \\(L\\), width \\(w\\) and positive frequency \\(f\\). Subtract quartile values to obtain IQR. Use each sample’s own \\(N\\).</p><h2>State what the model can tell you</h2><p>Straight segments assume uniformity within each class. Their calculated percentiles are still estimates of raw-data summaries. A freely drawn curve allows reading uncertainty.</p><p>Do not interpolate by dividing by a zero frequency. A target exactly on a plateau can correspond to an interval of cutoff values. Raw-list quartile conventions and grouped cumulative levels are different methods.</p>",
+      "checks": "<ul><li>Upper boundaries and starting zero plotted?</li><li>Correct axis and cumulative level selected?</li><li>Counts, measured values and percentages kept distinct?</li><li>Interpolation assumption and any plateau handled?</li></ul>",
+      "examTip": "<p>Interpolation assumption and any plateau handled?</p><p>Read a supplied smooth curve directly. If the question specifies a polygon or linear interpolation, use the straight segment between consecutive points.</p>"
+    }
+  },
+  "orig_9709_s1_rep_boxplots": {
+    "sections": [
+      {
+        "id": "s1rd-compare-displays",
+        "title": "Choose a display and compare on one scale",
+        "label": "Choose a display and compare on one scale",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Use a common linear scale. Draw the box from Q₁ to Q₃, mark the median in that box and place whiskers at the stated extremes.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/representation/05_box.svg",
+              "alt": "Comparative box plots on a shared scale.",
+              "caption": "<p>Comparative box plots on a shared scale.</p>",
+              "width": 426,
+              "height": 163
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1rd-check-compare-displays",
+            "title": "Bound the overlap",
+            "prompt": "<p>For 52 components, two separate graphs show that 19 satisfy the length requirement and 35 satisfy the mass requirement. The graphs do not identify individual components.</p><p>Find the greatest possible number satisfying both requirements.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "19"
+              }
+            ],
+            "hint": "<p>The intersection cannot exceed the smaller marginal count.</p>",
+            "solution": "<p>At most the smaller of 19 and 35 can belong to both groups: 19.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Compare the median and IQR in context. A box plot summarises the sample; it cannot provide its exact mean or pair records across variables.</p>"
+          },
+          {
+            "kind": "representationLab",
+            "id": "s1rd-box",
+            "lab": "box"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choose a display and compare on one scale",
+        "question": "<p>Two machines produce components; the five-number summaries (mm) are:</p><p>Construct and compare both plots on the same scale.</p><table><thead><tr><th>Machine</th><th>Min</th><th>\\(Q_1\\)</th><th>Median</th><th>\\(Q_3\\)</th><th>Max</th></tr></thead><tbody><tr><td>A</td><td>10</td><td>14</td><td>17</td><td>20</td><td>27</td></tr><tr><td>B</td><td>12</td><td>15</td><td>16</td><td>18</td><td>23</td></tr></tbody></table>",
+        "solution": [
+          "<p>Median A = 17 mm, larger than 16 mm for B; A tends to produce longer components. IQR A = 6 mm, IQR B = 3 mm; B is more consistent in the middle half. A has a longer right whisker, suggesting a right tail but not proving a particular distribution shape. Two datasets with the same box plot can still have different means.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Use the stated quartile and whisker conventions, then compare only what the summaries support.</p><h2>Locate the five-number summary</h2>\\[\\text{minimum},\\quad Q_1,\\quad M,\\quad Q_3,\\quad\\text{maximum}.\\]<p>Order the raw data, retaining repeats. Here quartiles are medians of the halves; exclude the overall middle observation only for an odd count. Draw the box from \\(Q_1\\) to \\(Q_3\\), with a median line at \\(M\\).</p>\\[\\mathrm{IQR}=Q_3-Q_1,\\qquad\\mathrm{range}=\\text{maximum}-\\text{minimum}.\\]<h2>Apply the stated outlier rule strictly</h2>\\[L=Q_1-1.5\\mathrm{IQR},\\qquad U=Q_3+1.5\\mathrm{IQR}.\\]<p>An observation is an outlier under this rule when \\(x&lt;L\\) or \\(x&gt;U\\). Equality at a fence is not an outlier. A fence need not be an observed value. Investigate unusual observations; the rule alone does not justify deleting them.</p><h2>Choose the correct whisker endpoints</h2><p><strong>Default in this chapter:</strong> whiskers reach the minimum and maximum, including outliers.</p><p><strong>Only when explicitly requested:</strong> modified whiskers reach the most extreme non-outlier observations; plot outliers separately. Do not draw a whisker to a fence unless that fence is the relevant observed endpoint. Keep the box and median unchanged when switching conventions.</p><h2>Compare centre and spread in context</h2><p>Use one shared measurement scale. Compare medians for typical values and IQRs for central spread, quoting values and units. A smaller IQR indicates greater central consistency; a higher median is not automatically better.</p><p>A box plot does not reveal the exact mean, every observation or usually the sample size. Ties and finite-sample quartile rules prevent automatic exact percentage counts. Apparent symmetry does not prove a normal distribution.</p>",
+      "checks": "<ul><li>Correct ordering, quartile ranks and repeated values?</li><li>Strict outlier comparisons, including fence equality?</li><li>Whiskers follow the stated convention?</li><li>Centre and spread compared with values and context?</li></ul>",
+      "examTip": "<p>Centre and spread compared with values and context?</p><p>Compare the median and IQR in context. A box plot summarises the sample; it cannot provide its exact mean or pair records across variables.</p>"
+    }
+  }
+}

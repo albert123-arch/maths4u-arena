@@ -27,8 +27,11 @@ const generalMotion = process.argv.includes("--general-motion");
 const momentum = process.argv.includes("--momentum");
 const workEnergy = process.argv.includes("--work-energy");
 const power = process.argv.includes("--power");
-assert([friction, connected, generalMotion, momentum, workEnergy, power].filter(Boolean).length <= 1);
-const editions = power ? [
+const representation = process.argv.includes("--representation");
+assert([friction, connected, generalMotion, momentum, workEnergy, power, representation].filter(Boolean).length <= 1);
+const editions = representation ? [
+  { key: "9709-s1-representation", baseline: "1.0.1", keep: 240, add: 32 },
+] : power ? [
   { key: "9709-m1-energy-work-power", baseline: "1.1.0", keep: 139, add: 26 },
 ] : workEnergy ? [
   { key: "9709-m1-energy-work-power", baseline: "1.0.1", keep: 55, add: 84 },
@@ -47,8 +50,9 @@ const editions = power ? [
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
 const version = connected ? "1.3.0" : friction || generalMotion || power ? "1.2.0" : "1.1.0";
-const evidencePath = ".local/stage12b-" + (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" :
-  generalMotion ? "general-motion" : connected ? "connected" : friction ? "friction" : "forces");
+const evidencePath = representation ? ".local/stage12c-representation" : ".local/stage12b-" +
+  (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
+    connected ? "connected" : friction ? "friction" : "forces");
 const planFile = evidencePath + "-plans.json";
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 

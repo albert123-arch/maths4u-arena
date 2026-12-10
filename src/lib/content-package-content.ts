@@ -96,6 +96,7 @@ import m1Energy from "../../content/original/9709-m1/energy-work-power-v1.json";
 import m1WorkEnergyStage12B from "../../content/original/9709-m1/energy-work-power-stage12b-work-energy.json";
 import m1PowerStage12B from "../../content/original/9709-m1/energy-work-power-stage12b-power.json";
 import s1Representation from "../../content/original/9709-s1/representation-v1.json";
+import s1RepresentationStage12C from "../../content/original/9709-s1/representation-stage12c.json";
 import s1CentralTendency from "../../content/original/9709-s1/central-tendency-v1.json";
 import s1Variation from "../../content/original/9709-s1/variation-v1.json";
 import s1Probability from "../../content/original/9709-s1/probability-v1.json";
@@ -283,6 +284,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(statsChi2, statsChi2LearningV1),
   reviseLearningChapter(statsNonparam, statsNonparamLearningV1),
   reviseLearningChapter(statsPgf, statsPgfLearningV1),
+  reviseLearningChapter(s1Representation, { ...s1RepresentationStage12C, lessons: s1Representation.lessons }),
   reviseQuestionBank(p3DifferentialEquations, differentialEquationsRevision),
   reviseQuestionBank(igcseGeometry, geometryCurriculum),
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),
