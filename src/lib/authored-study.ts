@@ -118,6 +118,7 @@ import igcseNumberSetsStage12GStudy from "../../content/original/0580/number-set
 import igcseIndicesI from "../../content/original/0580/indices-i-study.json";
 import igcseIndicesIStage12GStudy from "../../content/original/0580/indices-i-stage12g-study.json";
 import igcseStandardForm from "../../content/original/0580/standard-form-study.json";
+import igcseStandardFormStage12GStudy from "../../content/original/0580/standard-form-stage12g-study.json";
 import igcseEstimation from "../../content/original/0580/estimation-study.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-study.json";
 import igcseGeometry from "../../content/original/0580/geometry-study.json";
@@ -302,7 +303,8 @@ const examPaths = examPracticePaths as Record<string, Omit<StudyExamPractice, "s
 const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3FurtherCalculusIntegration };
 const numberStudyEditions = {
   "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy,
-    ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy },
+    ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
+    ...igcseStandardFormStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -572,6 +574,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
   if (block.kind === "paperTest") return { ...block, questions: block.questions.map(q => ({
     id: q.id, title: q.title, marks: q.marks, question: renderContent(q.question),
+    ...(q.paperNumbers && { paperNumbers: q.paperNumbers }),
     solution: block.gated ? "" : renderContent(q.solution),
     ...(!block.gated && {
       hint: q.hint ? renderContent(q.hint) : undefined,

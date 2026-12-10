@@ -33,6 +33,7 @@ const question = z.object({ id, family_uid: id, lesson: id, title: z.string().mi
   fields: z.array(field).max(12), parts: z.array(z.object({ label: z.string().max(20), marking_criteria: z.array(criterion).min(1) }).strict()).min(1),
   provenance: z.object({ original_id: z.string(), original_uid: z.string(), archiveTaskId: z.string(), similarity: z.number().min(0).max(1).optional(), sourceSha256: z.string().length(64), ownerProvenance: z.record(z.string(), z.unknown()) }).strict().optional(),
   verification: z.string().min(1), variant_index: z.number().int().min(0).max(3).optional(),
+  paper_numbers: z.array(z.number().int().min(1).max(4)).min(1).max(4).optional(),
 }).strict();
 export const contentPackageSchema = z.object({ schema_version: z.literal(1), practice_pool:z.literal(true).optional(), key: packageKey, version: z.string().regex(/^\d+\.\d+\.\d+$/),
   course: z.object({ slug: z.string().regex(/^[a-z0-9-]{2,120}$/), title: z.string().min(1), code: z.string(), direction: z.string() }).strict(),

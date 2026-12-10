@@ -54,5 +54,5 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 5 | `0580_Chapter05_Ordering.zip` | `0580-number-ordering` | [Complete locally](arena-stage12g-ordering.md) |
 | 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` | [Complete locally](arena-stage12g-four-operations.md) |
 | 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | [Complete locally](arena-stage12g-indices-i.md) |
-| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | Next |
-| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | Queued |
+| 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | [Complete locally](arena-stage12g-standard-form.md) |
+| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | Next |

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { connection } from "next/server";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, standardFormPaperFilter } from "./square-model";
 import { cookies } from 'next/headers';
 import { COOKIE } from './security';
 import { resolveRequestView } from './view-lens';
@@ -156,7 +157,17 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     }) : undefined;
   if (reader?.slug === mechanicsReaderSlug && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
-  if (topic && search.view !== "legacy" && !oldPractice) { await assertLessonVisible(null,topic.lessonId); const visible=await visibleSquareMappings(null,topic); const lesson=squarePublicLesson(topic, visible, { item: search.item, exam: search.exam }); if (!lesson.questions.length) notFound(); return <>{schema}<Platform square={lesson} squareRevision={locale === "en" && !!(topic.packageKey && lessonChapter && lesson.study)} reader={reader} languagePair={pair} /></>; }
+  if (topic && search.view !== "legacy" && !oldPractice) {
+    await assertLessonVisible(null, topic.lessonId);
+    const paper = standardFormPaperFilter(topic) ? igcsePaperNumbers.find(n => String(n) === search.paper) : undefined;
+    if (paper === 1 && standardFormCalculation(topic)) {
+      redirect(topic.path.replace(topic.lessonId, standardFormConversionLesson) + "?paper=1#practice");
+    }
+    const visible = await visibleSquareMappings(null, topic);
+    const lesson = squarePublicLesson(topic, visible, { item: search.item, exam: search.exam, paper });
+    if (!lesson.questions.length) notFound();
+    return <>{schema}<Platform square={lesson} squareRevision={locale === "en" && !!(topic.packageKey && lessonChapter && lesson.study)} reader={reader} languagePair={pair} /></>;
+  }
   const discovery = discoveryRoute(parts);
   if (discovery) {
     let data: DiscoveryData;

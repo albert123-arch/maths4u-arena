@@ -5,6 +5,8 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("standard-form") }).strict(),
+  z.object({ kind: z.literal("ordinary-decimal") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
@@ -43,6 +45,25 @@ function decimalNotation(value: string) {
   const significant = digits.replace(/^0+/, "");
   const figures = (explicit ? significant : significant.replace(/0+$/, "")).length || 1;
   return { expanded: sign + expanded, figures, ambiguous: !explicit && /0$/.test(digits) };
+}
+
+export function standardFormValue(input: string) {
+  if (input.length > 200) return;
+  const superscript = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const raw = input.trim().replace(/[−–]/g, "-").replace(/\\times|[xX]/g, "×")
+    .replace(/\^\{([+-]?\d+)\}/g, "^$1")
+    .replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, part => "^" + Array.from(part, c =>
+      c === "⁻" ? "-" : c === "⁺" ? "+" : superscript.indexOf(c)).join(""));
+  const match = /^(\d+(?:\.\d+)?)\s*(?:e\s*|[×*]\s*10\s*\^\s*)([+-]?\d{1,2})$/i.exec(raw);
+  if (!match || compareRationalValues(match[1], "1") === -1 || compareRationalValues(match[1], "10") !== -1) return;
+  const value = decimalNotation(match[1] + "e" + match[2])!;
+  return { coefficient: match[1], exponent: Number(match[2]), ordinary: value.expanded };
+}
+
+function ordinaryDecimal(raw: string) {
+  const grouped = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$|^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:\.\d+)?$/;
+  const value = grouped.test(raw) ? raw.replace(/[, \u00a0\u202f]/g, "") : raw;
+  return /^[+-]?(?:\d+|\d*\.\d+)$/.test(value) ? value : undefined;
 }
 
 function integerOrTokenSet(input: string, expected: (string | number)[]) {
@@ -128,6 +149,14 @@ export function checkIgcseFormat(
   switch (format.kind) {
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
+    case "standard-form": {
+      const value = standardFormValue(raw);
+      return !!value && compareRationalValues(value.ordinary, expected) === 0;
+    }
+    case "ordinary-decimal": {
+      const value = ordinaryDecimal(raw);
+      return value !== undefined && compareRationalValues(value, expected) === 0;
+    }
     case "comparison-symbol": {
       const aliases: Record<string, string> = { "<=": "≤", ">=": "≥", "!=": "≠", "≦": "≤", "≧": "≥",
         "\\leq": "≤", "\\geq": "≥", "\\neq": "≠" };

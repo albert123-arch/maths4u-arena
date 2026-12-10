@@ -61,6 +61,7 @@ export type StudyBlock =
   | { kind: "orderingLab"; id: string; lab: import("./ordering-model").OrderingLab; methods?: import("./ordering-model").OrderingMethod[]; cards?: string[][] }
   | { kind: "operationsLab"; id: string; lab: import("./four-operations-model").OperationsLab; methods?: import("./powers-roots-model").PowerMethod[]; orders?: import("./four-operations-model").OrderScenario[] }
   | { kind: "indicesLab"; id: string; lab: import("./indices-i-model").IndicesLab; methodCases?: import("./indices-i-model").IndexMethod[] }
+  | { kind: "standardFormLab"; id: string; lab: import("./standard-form-model").StandardFormLab; cases?: import("./standard-form-model").StandardFormCase[]; methods?: import("./standard-form-model").StandardFormMethod[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
@@ -83,6 +84,7 @@ export type StudySection = {
   level: "core" | "further" | "extension";
   requirementStatus?: "required" | "optional";
   syllabusTier?: "core" | "extended";
+  paperNumbers?: number[];
   objectiveCodes?: string[];
   intro: string;
   blocks: StudyBlock[];
@@ -90,6 +92,7 @@ export type StudySection = {
 
 export type StudyPaperQuestion = {
   id: string;
+  paperNumbers?: number[];
   title: string;
   marks: number;
   question: string;

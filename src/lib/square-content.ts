@@ -17,7 +17,7 @@ import pack from "../../content/original/completing-square-20261105-v1.json";
 import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
-import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic } from "./square-model";
+import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, standardFormCalculation, standardFormPaperFilter } from "./square-model";
 import type { MarkingRow, SupportKind } from "./question-support-model";
 import { packageQuestions, packageTeaching, packageTopic } from "./content-package-content";
 import { legacyQuadraticsStudy, studyLayout } from "./authored-study";
@@ -30,7 +30,7 @@ import { mixedNumberFeedback } from "./mixed-number";
 import { projectSolutionImages } from "./solution-image-display";
 
 type Criterion = { marks: number; code: string; description_html: string; guidance_html?: string };
-export type SourceQuestion = { id: string; family_uid: string; title: string; collection: string; prompt_html: string; hint_html: string; solution_html: string; answer_html: string; marks: number; difficulty: number; variant_index?: number; revisedBank?: boolean; fields: ExactField[]; precisionPolicy?: LessonPrecision; marking_criteria?: Criterion[]; parts?: { label: string; marking_criteria: Criterion[] }[]; provenance?: { type: string; past_paper_reference: unknown } };
+export type SourceQuestion = { id: string; family_uid: string; title: string; collection: string; prompt_html: string; hint_html: string; solution_html: string; answer_html: string; marks: number; difficulty: number; variant_index?: number; revisedBank?: boolean; paperNumbers?: number[]; fields: ExactField[]; precisionPolicy?: LessonPrecision; marking_criteria?: Criterion[]; parts?: { label: string; marking_criteria: Criterion[] }[]; provenance?: { type: string; past_paper_reference: unknown } };
 /** Named proof checkpoints do not replace the complete written argument. */
 export function usesWrittenPractice(q: Pick<SourceQuestion,"id"|"collection"|"prompt_html">) {
   return q.collection === "exam" || q.collection === "mixed" || /sketch|explain|justify/i.test(q.prompt_html) || (q.id.startsWith("M4U-9231-ODE-V2-") || q.id.startsWith("M4U-9231-IND-V2-") || q.id.startsWith("M4U-9231-INT-V2-") && /derive|recurrence|by parts/i.test(q.prompt_html) || q.id.startsWith("M4U-9231-CPX-V2-") && /derive|de Moivre|show that|express|using complex|using.*pairing/i.test(q.prompt_html));
@@ -118,16 +118,24 @@ function practiceChoiceText(uid: string, field: ExactField, option: string, text
   return ambiguousHorizontalContact ? "It acts horizontally along the table." : text;
 }
 
+type LessonSelection = { item?: string; exam?: string; paper?: number };
+
 export function squarePublicLesson(topic?: QuadraticTopic, visible?: ReadonlyMap<string, string>): SquareLesson;
-export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<string, string>, defer: { item?: string; exam?: string }): SquareLesson<SquareQuestionSummary>;
-export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: { item?: string; exam?: string }): SquareLesson<SquareQuestionSummary> {
+export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<string, string>, defer: LessonSelection): SquareLesson<SquareQuestionSummary>;
+export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: LessonSelection): SquareLesson<SquareQuestionSummary> {
   const packaged=packageTeaching(topic);
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
+  const paper = standardFormPaperFilter(topic) ? defer?.paper : undefined;
+  const allowed = (papers?: number[]) => !paper || !papers || papers.includes(paper);
+  if (layout && paper) layout.study.sections = layout.study.sections.filter(s => allowed(s.paperNumbers)).map(s => ({
+    ...s, blocks: s.blocks.map(b => b.kind === "paperTest" ? { ...b, questions: b.questions.filter(q => allowed(q.paperNumbers)) } : b),
+  }));
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
-  const source = questionsForTopic(topic.key, topic.version).filter(q => !visible || visible.has(q.id));
+  const source = questionsForTopic(topic.key, topic.version).filter(q =>
+    (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? (paper && standardFormCalculation(topic) ? [2, 3, 4] : undefined)));
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
@@ -139,6 +147,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
     ? renderSquareQuestion(q, topic) : questionSummary(q));
   const dto:SquareLesson<SquareQuestionSummary> = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions };
   if (requested) dto.initialUid = requested.id;
+  if (paper) dto.practicePaper = paper;
   if (selectedExam) dto.initialExamUid = selectedExam.id;
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(dto) : dto;
 }

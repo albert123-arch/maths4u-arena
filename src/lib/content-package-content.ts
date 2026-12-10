@@ -139,6 +139,7 @@ import igcseOrderingStage12G from "../../content/original/0580/ordering-stage12g
 import igcseIndicesI from "../../content/original/0580/indices-i-v1.json";
 import igcseIndicesIStage12G from "../../content/original/0580/indices-i-stage12g-bank.json";
 import igcseStandardForm from "../../content/original/0580/standard-form-v1.json";
+import igcseStandardFormStage12G from "../../content/original/0580/standard-form-stage12g-bank.json";
 import igcseEstimation from "../../content/original/0580/estimation-v1.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-v1.json";
 import igcseGeometry from "../../content/original/0580/geometry-v1.json";
@@ -374,6 +375,7 @@ for (const [base, edition] of [
   [igcseOrdering, igcseOrderingStage12G],
   [igcseFourOperations, igcseFourOperationsStage12G],
   [igcseIndicesI, igcseIndicesIStage12G],
+  [igcseStandardForm, igcseStandardFormStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
@@ -489,6 +491,7 @@ export function packageQuestions(key:string, version?: string) {
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
       answer_html:q.answer_html,solution_html:q.solution_html,hint_html:q.hint_html,marks:q.marks,difficulty:q.difficulty,fields:q.fields,parts:q.parts,
       ...(precisionPolicy && { precisionPolicy }),
+      ...(q.paper_numbers && { paperNumbers: q.paper_numbers }),
       ...(q.variant_index!==undefined?{variant_index:q.variant_index}:{})};
   });
 }
