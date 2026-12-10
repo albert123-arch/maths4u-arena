@@ -1,12 +1,13 @@
 export const mechanicsReaderSlug = "maths4u-9231-mechanics";
 
 const readerCourses = new Set([mechanicsReaderSlug, "maths4u-9231-fp2", "maths4u-0862-stage-7"]);
+const numberReaderPackages = new Set(["0580-number-types", "0580-number-sets", "0580-number-powers"]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);
 
 export function usesSharedCourseReader(slug: string, packageKey?: string, lessonId?: string) {
   return readerCourses.has(slug)
-    || (slug === "maths4u-0580" && (packageKey === "0580-number-types" || packageKey === "0580-number-sets"))
+    || (slug === "maths4u-0580" && packageKey !== undefined && numberReaderPackages.has(packageKey))
     || (slug === "maths4u-9709-p3" && (
       packageKey === "9709-p3-algebra" || packageKey === "9709-p3-logarithms" || packageKey === "9709-p3-trigonometry" ||
       packageKey === "9709-p3-differentiation" || packageKey === "9709-p3-integration" || packageKey === "9709-p3-numerical-methods" ||

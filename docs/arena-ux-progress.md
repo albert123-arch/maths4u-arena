@@ -345,3 +345,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Sets and Venn diagrams · 11 December 2026
 
 [Chapter 2](arena-stage12g-sets-and-venn.md) is complete locally. Four lessons include six models and separate Core and Extended paper tests. The revision adds 89 tasks with 52 protected SVG placements and retains all 120 existing tasks. Source, native and Chromium checks passed.
+
+## Stage 12G · IGCSE 0580 Powers and roots · 11 December 2026
+
+[Chapter 3](arena-stage12g-powers-and-roots.md) is complete locally. The edition adds 84 tasks, seven interactive models and separate paper tests to four existing lessons. It retains 120 tasks. Source, native and Chromium validation passed.

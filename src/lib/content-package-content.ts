@@ -127,6 +127,7 @@ import { contentPackageSchema, type ContentPackage } from "./content-package-sch
 import igcseNumberTypes from "../../content/original/0580/number-types-v1.json";
 import igcseNumberTypesStage12G from "../../content/original/0580/number-types-stage12g-bank.json";
 import igcsePowersRoots from "../../content/original/0580/powers-roots-v1.json";
+import igcsePowersRootsStage12G from "../../content/original/0580/powers-roots-stage12g-bank.json";
 import igcseNumberSets from "../../content/original/0580/number-sets-v1.json";
 import igcseNumberSetsStage12G from "../../content/original/0580/number-sets-stage12g-bank.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-v1.json";
@@ -361,14 +362,15 @@ bankRevisions.set(p3Integration.key, reviseLearningChapter(p3IntegrationRevision
 bankRevisions.set(p3DifferentialEquations.key, reviseLearningChapter(p3DifferentialEquationsRevision.current, {
   ...p3DifferentialEquationsStage12D, lessons: p3DifferentialEquationsRevision.current.lessons,
 }));
-bankRevisions.set(igcseNumberTypes.key, reviseLearningChapter(igcseNumberTypes, {
-  ...igcseNumberTypesStage12G, lessons: igcseNumberTypes.lessons,
-  practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
-}));
-bankRevisions.set(igcseNumberSets.key, reviseLearningChapter(igcseNumberSets, {
-  ...igcseNumberSetsStage12G, lessons: igcseNumberSets.lessons,
-  practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
-}));
+for (const [base, edition] of [
+  [igcseNumberTypes, igcseNumberTypesStage12G],
+  [igcseNumberSets, igcseNumberSetsStage12G],
+  [igcsePowersRoots, igcsePowersRootsStage12G],
+] as const) {
+  bankRevisions.set(base.key, reviseLearningChapter(base, {
+    ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
+  }));
+}
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision];

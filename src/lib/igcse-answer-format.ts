@@ -4,6 +4,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
   z.object({ kind: z.literal("simplest-fraction") }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional() }).strict(),
+  z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
   z.object({ kind: z.literal("prime-product"), indexForm: z.boolean() }).strict(),
   z.object({ kind: z.literal("set-values") }).strict(),
   z.object({ kind: z.enum(["venn-regions", "venn-counts", "venn-elements"]), sets: z.union([z.literal(2), z.literal(3)]) }).strict(),
@@ -20,6 +21,22 @@ function exactInteger(input: string) {
   const value = input.replace(/[−–]/g, "-").trim();
   return /^[+-]?(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:\.0+)?$/.test(value)
     ? Number(value.replace(/[ \u00a0\u202f]/g, "")) : NaN;
+}
+
+function decimalNotation(value: string) {
+  const match = /^([+-]?)((?:\d+(?:\.\d*)?|\.\d+))(?:\s*(?:e\s*|[×*]\s*10\s*\^\s*)([+-]?\d{1,2}))?$/i.exec(value);
+  if (!match) return;
+  const [, sign, mantissa, rawExponent] = match;
+  const [whole, fractional = ""] = mantissa.split(".");
+  const digits = whole + fractional;
+  const point = whole.length + Number(rawExponent ?? 0);
+  const expanded = point <= 0 ? "0." + "0".repeat(-point) + digits
+    : point >= digits.length ? digits + "0".repeat(point - digits.length)
+    : digits.slice(0, point) + "." + digits.slice(point);
+  const explicit = mantissa.includes(".") || rawExponent !== undefined;
+  const significant = digits.replace(/^0+/, "");
+  const figures = (explicit ? significant : significant.replace(/0+$/, "")).length || 1;
+  return { expanded: sign + expanded, figures, ambiguous: !explicit && /0$/.test(digits) };
 }
 
 function integerOrTokenSet(input: string, expected: (string | number)[]) {
@@ -58,6 +75,11 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "significant-figures": {
+      const value = decimalNotation(raw);
+      return !!value && equivalent(value.expanded, expected)
+        && (value.figures === format.figures || value.ambiguous && /^\d+0$/.test(expected.replace(/^-/, "")));
+    }
     case "set-values":
       return integerOrTokenSet(raw, JSON.parse(expected));
     case "venn-regions": {
