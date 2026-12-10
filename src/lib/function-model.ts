@@ -4,6 +4,7 @@ export type FunctionPlot = {
   curves: Curve[];
   axes?: [string, string];
   vertical?: number;
+  trail?: [number, number][];
 };
 export type FunctionModel = {
   title: string;

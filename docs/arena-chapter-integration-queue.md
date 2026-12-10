@@ -32,8 +32,8 @@ Source directory `D:\new_books\my books\AS&Alevel 9709\Pure 3`. For Chapter 5, r
 | 3 | Trigonometry | `9709_P3_Chapter03_Trigonometry.zip` | [Integrated locally · 1.1.0](arena-stage12d-trigonometry.md) |
 | 4 | Differentiation | `9709_P3_Chapter04_Differentiation.zip` | [Integrated locally · 1.1.0](arena-stage12d-differentiation.md) |
 | 5 | Integration | `9709_P3_Chapter05_Integration.zip` | [Integrated locally · 1.1.0](arena-stage12d-integration.md) |
-| 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | Next |
-| 7 | Further algebra | `9709_P3_06-11_Codex.zip` | Queued |
+| 6 | Numerical solution of equations | `9709_P3_06-11_Codex.zip` | [Integrated locally · 1.1.0](arena-stage12d-numerical-methods.md) |
+| 7 | Further algebra | `9709_P3_06-11_Codex.zip` | Next |
 | 8 | Further calculus | `9709_P3_06-11_Codex.zip` | Queued |
 | 9 | Vectors | `9709_P3_06-11_Codex.zip` | Queued |
 | 10 | Differential equations | `9709_P3_06-11_Codex.zip` | Queued |

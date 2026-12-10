@@ -1,0 +1,414 @@
+{
+  "orig_9709_p3_num_bracketing": {
+    "sections": [
+      {
+        "id": "p3-numerical-methods-bracketing",
+        "title": "Choosing graphs and counting solutions",
+        "label": "Choosing graphs and counting solutions",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Choose a pair of graphs that reveals how many solutions an equation has on a stated interval.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>At an intersection the same input produces equal outputs. Choose two familiar graphs by moving terms across the equality. The horizontal coordinate answers the equation. A labelled sketch should make the crossing visible and show why another crossing cannot hide elsewhere. Mark any excluded endpoints. For opposite directions of change, one crossing is the most that can occur.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/numerical-methods/lesson-6-1.svg",
+              "alt": "The exponential and the falling line meet once. The required root is the horizontal coordinate of that crossing.",
+              "caption": "<p>The exponential and the falling line meet once. The required root is the horizontal coordinate of that crossing.</p>",
+              "width": 432,
+              "height": 210
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-numerical-methods-check-bracketing",
+            "title": "Count the intersections with a horizontal line",
+            "prompt": "<p>Use the shape of \\(y=(x-2)^2\\) to count solutions of \\((x-2)^2=k\\) when \\(k&lt;0\\), \\(k=0\\) and \\(k&gt;0\\).</p>",
+            "fields": [
+              {
+                "key": "value1",
+                "label": "For k below zero",
+                "type": "number",
+                "expected": "0"
+              },
+              {
+                "key": "value2",
+                "label": "For k equal to zero",
+                "type": "number",
+                "expected": "1"
+              },
+              {
+                "key": "value3",
+                "label": "For k above zero",
+                "type": "number",
+                "expected": "2"
+              }
+            ],
+            "hint": "<p>Locate the vertex.</p>",
+            "solution": "<p>The parabola has vertex \\((2,0)\\) and opens upwards.</p><p>A horizontal line below 0 misses it, at 0 it touches once, and above 0 it cuts both arms.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Here \\(\\csc x\\) is undefined at \\(0\\) and \\(\\pi\\). Do not join its graph across either vertical asymptote.</p>"
+          },
+          {
+            "kind": "numericalMethodsLab",
+            "id": "p3-numerical-methods-lab-bracketing",
+            "lab": "bracketing"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Choosing graphs and counting solutions",
+        "question": "<p>Show graphically that \\(e^x+2x=4\\) has exactly one real solution.</p>",
+        "solution": [
+          "<p>Sketch \\(y=e^x\\) through \\((0,1)\\), approaching the horizontal axis on the left. Draw \\(y=4-2x\\) through \\((0,4)\\) and \\((2,0)\\).</p>",
+          "<p>At zero the line is higher. At 2 the exponential is higher, so mark a crossing between them.</p>",
+          "<p>The curve rises strictly while the line falls strictly. Hence there is exactly one intersection.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>For an equation with two sides, test the difference. When a continuous function has opposite signs at the endpoints, a zero lies strictly between them.</p><p>Here \\(f(1)=-7\\) and \\(f(2)=1\\). The signs identify an interval containing the crossing.</p><table><thead><tr><th scope=\"col\">Finding</th><th scope=\"col\">What to conclude</th></tr></thead><tbody><tr><td>An exact zero at a test input</td><td>That input is a root.</td></tr><tr><td>Opposite signs on a continuous interval</td><td>At least one root.</td></tr><tr><td>Opposite signs and strict monotonicity</td><td>Exactly one root on that interval.</td></tr></tbody></table>",
+      "checks": "<ul><li>Use function values to decide the signs.</li><li>Use the original domain and state the interval.</li><li>Give separate evidence for uniqueness if asked.</li></ul>",
+      "examTip": "<p>Display enough digits to make both signs unambiguous.</p><p>Label both graphs and identify their intersections explicitly.</p>"
+    }
+  },
+  "orig_9709_p3_num_sign_limits": {
+    "sections": [
+      {
+        "id": "p3-numerical-methods-sign_limits",
+        "title": "What a change of sign proves",
+        "label": "What a change of sign proves",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Locate roots by calculation and explain when an endpoint test cannot settle the question.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Imagine following a continuous curve from below the axis to above it. It must pass through height zero somewhere between the endpoints. A vertical asymptote breaks that argument. Equal signs are also inconclusive because a graph may touch the axis, cross twice or remain on one side. A zero at an endpoint identifies that endpoint only.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/numerical-methods/6A.svg",
+              "alt": "For $f(x)=x-1$, the marked inputs 0.2 and 1.8 give opposite signs. The line is continuous between them.",
+              "caption": "<p>For \\(f(x)=x-1\\), the marked inputs 0.2 and 1.8 give opposite signs. The line is continuous between them.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-numerical-methods-check-sign_limits",
+            "title": "Bracket a cubic root",
+            "prompt": "<p>Locate a root of \\(x^3+x-6=0\\) between two consecutive positive integers by calculation.</p>",
+            "fields": [
+              {
+                "key": "value1",
+                "label": "Lower endpoint",
+                "type": "number",
+                "expected": "1"
+              },
+              {
+                "key": "value2",
+                "label": "Upper endpoint",
+                "type": "number",
+                "expected": "2"
+              }
+            ],
+            "hint": "<p>Evaluate the left-hand side at two admissible inputs and state what the signs imply.</p>",
+            "solution": "<p>Use \\(f(x)=x^3+x-6\\), which is a polynomial.</p><p>\\(f(1)\\approx -4.0000000\\) and \\(f(2)\\approx 4.0000000\\).</p><p>The opposite signs and continuity imply at least one root in \\((1,2)\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A positive product does not rule out a zero.</p>"
+          },
+          {
+            "kind": "numericalMethodsLab",
+            "id": "p3-numerical-methods-lab-sign_limits",
+            "lab": "sign_limits"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "What a change of sign proves",
+        "question": "<p>Locate a root of \\(x^3+2x=5\\) between consecutive integers.</p>",
+        "solution": [
+          "<p>Use the same difference at both inputs, \\(f(x)=x^3+2x-5\\).</p>",
+          "<p>Calculate \\(f(1)=1+2-5=-2\\) and \\(f(2)=8+4-5=7\\).</p>",
+          "<p>This polynomial is continuous. The opposite signs show that at least one root lies strictly between 1 and 2.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Check continuity before interpreting \\(f(a)f(b)<0\\). For \\(f(x)=\\frac{(x-a)^2}{x-a}\\), the simplification to \\(x-a\\) leaves \\(x=a\\) excluded.</p><table><thead><tr><th scope=\"col\">Pattern</th><th scope=\"col\">What to check</th></tr></thead><tbody><tr><td>Same signs</td><td>A touch or an even number of crossings may be hidden.</td></tr><tr><td>Different signs</td><td>A zero is guaranteed if the function is continuous throughout.</td></tr><tr><td>After cancellation</td><td>The original excluded inputs still apply.</td></tr><tr><td>A horizontal tangent</td><td>Use signs or multiplicity to distinguish touch from crossing.</td></tr></tbody></table>",
+      "checks": "<ul><li>Test the original function on the whole bracket.</li><li>Find any factor that vanishes in the bracket.</li><li>Use a graph or exact argument if endpoints alone are inconclusive.</li></ul>",
+      "examTip": "<p>Describe whether there is an actual zero or a break in the domain before interpreting a change of sign.</p><p>For a calculated verification, show both values, compare their signs and write a conclusion.</p>"
+    }
+  },
+  "orig_9709_p3_num_accuracy": {
+    "sections": [
+      {
+        "id": "p3-numerical-methods-accuracy",
+        "title": "Certifying the final digits",
+        "label": "Certifying the final digits",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Justify a rounded root and distinguish decimal places from significant figures.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A reported answer represents a band of possible values. To verify it, identify the place value of the last retained digit. Move half that unit in each direction and test the original continuous difference. A strict sign change puts a root inside the band. Use the known location or uniqueness of the required root to identify it.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/numerical-methods/6C.svg",
+              "alt": "After five updates the proposed value is 3.192. Both boundary values are negative, so the proposed digits still need checking.",
+              "caption": "<p>After five updates the proposed value is 3.192. Both boundary values are negative, so the proposed digits still need checking.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-numerical-methods-check-accuracy",
+            "title": "Find rounding boundaries for a negative report",
+            "prompt": "<p>Give the half-unit test values for checking a root reported as \\(-0.084\\) to 3 decimal places.</p>",
+            "fields": [
+              {
+                "key": "value1",
+                "label": "Lower test value",
+                "type": "number",
+                "expected": "-0.0845"
+              },
+              {
+                "key": "value2",
+                "label": "Upper test value",
+                "type": "number",
+                "expected": "-0.0835"
+              }
+            ],
+            "hint": "<p>Use the place value of the last digit.</p>",
+            "solution": "<p>Half a thousandth is \\(0.0005\\).</p><p>Subtract and add this to \\(-0.084\\), remembering the order on the negative axis.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Repeatedly rounding stored values can produce a false standstill.</p>"
+          },
+          {
+            "kind": "numericalMethodsLab",
+            "id": "p3-numerical-methods-lab-accuracy",
+            "lab": "accuracy"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Certifying the final digits",
+        "question": "<p>Verify the positive root of \\(x^2-x-7=0\\) to 3 decimal places.</p>",
+        "solution": [
+          "<p>For the candidate 3.192, \\(f(3.1915)\\) and \\(f(3.1925)\\) are both negative. Test the next band.</p>",
+          "<p>Now \\(f(3.1925)=-0.00044375\\) and \\(f(3.1935)=0.00494225\\).</p>",
+          "<p>The polynomial is continuous and has one positive root because its roots have opposite signs. The answer is therefore 3.193.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Find a plausible rounded root. Take half a step on each side using the final place value. Test both edges on the original continuous function. Verify that the window belongs to the required root.</p><table><thead><tr><th scope=\"col\">Candidate</th><th scope=\"col\">Test inputs</th></tr></thead><tbody><tr><td>\\(2.55\\) to 2 d.p.</td><td>\\(2.545,\\;2.555\\)</td></tr><tr><td>\\(-4.28\\) to 2 d.p.</td><td>\\(-4.285,\\;-4.275\\)</td></tr><tr><td>\\(0.0864\\) to 3 s.f.</td><td>\\(0.08635,\\;0.08645\\)</td></tr></tbody></table>",
+      "checks": "<ul><li>Choose the intended root.</li><li>Keep enough digits to decide the signs at the two boundaries.</li><li>Write the requested precision in the conclusion.</li></ul>",
+      "examTip": "<p>If the question asks for proof, give the boundary calculations even when a calculator supplies the candidate.</p><p>Show boundary calculations with enough figures to preserve each sign.</p>"
+    }
+  },
+  "orig_9709_p3_num_iteration": {
+    "sections": [
+      {
+        "id": "p3-numerical-methods-iteration",
+        "title": "From an equation to an iteration",
+        "label": "From an equation to an iteration",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Connect an equation to a fixed point, generate indexed approximations and check the resulting root.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Rearrange the equation so that one copy of the unknown stands alone. Feed each output back as the next input. On the graph move vertically to the curve and horizontally to the diagonal, where input and output agree. If a sequence converges to a point where the rule is continuous, taking limits gives the fixed-point equation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/numerical-methods/6B.svg",
+              "alt": "Starting at 0.5, the update $F(x)=2-0.6(x-2)$ crosses the diagonal repeatedly. Each new error is smaller and has the opposite sign.",
+              "caption": "<p>Starting at 0.5, the update \\(F(x)=2-0.6(x-2)\\) crosses the diagonal repeatedly. Each new error is smaller and has the opposite sign.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-numerical-methods-check-iteration",
+            "title": "Record three ordered square-root iterates",
+            "prompt": "<p>With \\(x_0=2\\) and \\(x_{n+1}=\\sqrt{x_n+5}\\), give \\(x_1\\) through \\(x_3\\) in order to 5 d.p. Use radians where relevant.</p>",
+            "fields": [
+              {
+                "key": "value1",
+                "label": "x₁ to 5 d.p.",
+                "type": "number",
+                "expected": "2.64575"
+              },
+              {
+                "key": "value2",
+                "label": "x₂ to 5 d.p.",
+                "type": "number",
+                "expected": "2.76510"
+              },
+              {
+                "key": "value3",
+                "label": "x₃ to 5 d.p.",
+                "type": "number",
+                "expected": "2.78659"
+              }
+            ],
+            "hint": "<p>Keep the unrounded value in memory after each update.</p>",
+            "solution": "<p>Use \\(x_0=2\\) to obtain \\(x_1\\approx 2.64575\\).</p><p>Feed each stored result back into the same expression. The remaining displayed values are \\(2.76510, 2.78659\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The fixed-point equation alone does not prove convergence.</p>"
+          },
+          {
+            "kind": "numericalMethodsLab",
+            "id": "p3-numerical-methods-lab-iteration",
+            "lab": "iteration"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "From an equation to an iteration",
+        "question": "<p>Use \\(x_0=1.8\\) and \\(x_{n+1}=\\ln(8-x_n)\\) to solve \\(e^x+x=8\\) to 2 d.p., showing steps to 4 d.p.</p>",
+        "solution": [
+          "<p>Isolate \\(e^x=8-x\\). For \\(x&lt;8\\), taking logs gives the specified fixed-point form.</p>",
+          "<p>Using stored results gives \\(x_1=1.8245\\), \\(x_2=1.8206\\), \\(x_3=1.8212\\) to 4 d.p.</p>",
+          "<p>The original difference at 1.815 and 1.825 is approximately \\(-0.04392\\) and \\(0.02780\\). The unique root rounds to 1.82.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Start at the supplied value. Apply the update to the preceding value each time. If a sequence converges and the update is continuous at its limit, \\(\\alpha=g(\\alpha)\\). Use the original equation for a precision check.</p><table><thead><tr><th scope=\"col\">Decision</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><td>Indexing</td><td>\\(x_1=g(x_0)\\) then \\(x_2=g(x_1)\\).</td></tr><tr><td>Domains</td><td>Keep denominators nonzero and check radicals and logarithms.</td></tr><tr><td>Working</td><td>Keep calculator digits until the final answer.</td></tr></tbody></table>",
+      "checks": "<ul><li>Check the initial index.</li><li>Use the previous value at full precision.</li><li>Check the original equation and its restrictions.</li></ul>",
+      "examTip": "<p>Show enough iterations and keep the displayed accuracy consistent.</p><p>Distinguish the requested display precision from the precision carried forward.</p>"
+    }
+  },
+  "orig_9709_p3_num_convergence": {
+    "sections": [
+      {
+        "id": "p3-numerical-methods-convergence",
+        "title": "When iteration works and what the root means",
+        "label": "When iteration works and what the root means",
+        "minutes": 8,
+        "level": "core",
+        "intro": "<p>Recognise convergence, cycles and divergence, then recover an unknown boundary from an area.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Different rearrangements can have the same fixed point and very different behaviour. Track the signed differences from the proposed limit. Shrinking differences may approach from one side or alternate. A repeating pair never settles. If the next expression is undefined, stop and check the domain. A formal convergence test is outside this course.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-p3/numerical-methods/6D.svg",
+              "alt": "The shaded area to $t=1$ is about 48.95% of the total up to 1.6. The cut must move right to reach half.",
+              "caption": "<p>The shaded area to \\(t=1\\) is about 48.95% of the total up to 1.6. The cut must move right to reach half.</p>",
+              "width": 560,
+              "height": 314
+            }
+          },
+          {
+            "kind": "check",
+            "id": "p3-numerical-methods-check-convergence",
+            "title": "Detect a two-cycle",
+            "prompt": "<p>With \\(x_0=1\\) and \\(x_{n+1}=6-x_n\\), what happens?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer",
+                "type": "choice",
+                "expected": "A",
+                "options": {
+                  "A": "The terms alternate between 1 and 5.",
+                  "B": "They stay at 1.",
+                  "C": "They converge to 3.",
+                  "D": "They increase without bound."
+                }
+              }
+            ],
+            "hint": "<p>Compute two updates.</p>",
+            "solution": "<p>\\(x_1=5\\) and \\(x_2=1\\).</p><p>The same rule now repeats the pair indefinitely.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Agreement of displayed digits may hide slow motion.</p>"
+          },
+          {
+            "kind": "numericalMethodsLab",
+            "id": "p3-numerical-methods-lab-convergence",
+            "lab": "convergence"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "When iteration works and what the root means",
+        "question": "<p>Compare \\(F(x)=2+m(x-2)\\) for \\(m=0.5,-1,1.5\\) from \\(x_0=1\\).</p>",
+        "solution": [
+          "<p>The first error from 2 is \\(-1\\). Each update multiplies it by \\(m\\).</p>",
+          "<p>For \\(m=0.5\\) the terms start \\(1,1.5,1.75\\) and rise towards 2. For \\(m=-1\\) they repeat \\(1,3,1\\).</p>",
+          "<p>For \\(m=1.5\\) the errors grow in magnitude, so the terms move away.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Draw \\(y=g(x)\\) and \\(y=x\\). From \\((x_n,x_n)\\), go vertically to \\((x_n,g(x_n))\\) and horizontally back to the diagonal. Read \\(x_{n+1}=g(x_n)\\) as the next input.</p><table><thead><tr><th scope=\"col\">Pattern</th><th scope=\"col\">Interpretation</th></tr></thead><tbody><tr><td>Stays on one side and approaches</td><td>Converges from one side.</td></tr><tr><td>Alternates and approaches</td><td>Converges from both sides.</td></tr><tr><td>Repeats a distinct pair</td><td>A cycle fails to converge.</td></tr><tr><td>Moves away</td><td>This starting value and update are unsuitable.</td></tr></tbody></table><p>Use the original equation to confirm the requested accuracy.</p>",
+      "checks": "<ul><li>Identify the diagonal and the update.</li><li>Use the same first move in either diagram.</li><li>Compare distances as well as signs.</li></ul>",
+      "examTip": "<p>Use a short sequence or a sketch to describe behaviour. A general derivative test for convergence is unnecessary for Cambridge 9709.</p><p>Return to the quantity asked for, especially when a parameter represents a position indirectly.</p>"
+    }
+  }
+}

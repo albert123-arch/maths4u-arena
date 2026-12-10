@@ -5,13 +5,15 @@ import type { FunctionModel, FunctionPlot } from "@/lib/function-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, title }: FunctionPlot & { title: string }) {
+function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, title }: FunctionPlot & { title: string }) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
   const y = (value: number) => 255 - 240 * (value - low) / (high - low);
+  const axisX = x(Math.max(left, Math.min(right, 0)));
+  const axisY = y(Math.max(low, Math.min(high, 0)));
   return <DiagramZoom><svg viewBox="0 0 300 275" role="img" aria-label={title}>
     <defs><clipPath id={clip}><rect x="25" y="15" width="240" height="240" /></clipPath></defs>
-    <path d={`M25 ${y(0)}H265 M${x(0)} 15V255`} stroke="currentColor" opacity=".5" />
+    <path d={`M25 ${axisY}H265 M${axisX} 15V255`} stroke="currentColor" opacity=".5" />
     <g clipPath={`url(#${clip})`}>
       {vertical !== undefined && <path d={`M${x(vertical)} 15V255`} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />}
       {curves.map((curve, index) => {
@@ -30,9 +32,11 @@ function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], ve
         return <path key={index} d={path} fill="none" stroke={index === 1 ? "currentColor" : "var(--c-primary)"}
           strokeWidth="2" strokeDasharray={index === 1 ? "4 4" : undefined} />;
       })}
+      {trail && <polyline points={trail.map(([u, v]) => `${x(u)},${y(v)}`).join(" ")}
+        fill="none" stroke="currentColor" strokeWidth="1.5" />}
     </g>
-    <text x="268" y={y(0) + 4} fill="currentColor" fontSize="12">{axes[0]}</text>
-    <text x={x(0) + 4} y="12" fill="currentColor" fontSize="12">{axes[1]}</text>
+    <text x="268" y={axisY + 4} fill="currentColor" fontSize="12">{axes[0]}</text>
+    <text x={axisX + 4} y="12" fill="currentColor" fontSize="12">{axes[1]}</text>
   </svg></DiagramZoom>;
 }
 
