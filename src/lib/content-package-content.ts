@@ -66,6 +66,7 @@ import p1SeriesStage12A from "../../content/original/9709-p1/series-stage12a.jso
 import p1BinomialExpansion from "../../content/original/9709-p1/binomial-expansion-v1.json";
 import p1BinomialStage12A from "../../content/original/9709-p1/binomial-expansion-stage12a.json";
 import p1Differentiation from "../../content/original/9709-p1/differentiation-v1.json";
+import p1DifferentiationStage12A from "../../content/original/9709-p1/differentiation-stage12a.json";
 import p1Integration from "../../content/original/9709-p1/integration-v1.json";
 import p3Algebra from "../../content/original/9709-p3/algebra-v1.json";
 import p3FurtherAlgebra from "../../content/original/9709-p3/algebra-extensions-v1.json";
@@ -239,6 +240,7 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseLearningChapter(p1Trigonometry, { ...p1TrigonometryStage12A, lessons: p1Trigonometry.lessons }),
   reviseLearningChapter(p1Series, { ...p1SeriesStage12A, lessons: p1Series.lessons }),
   reviseLearningChapter(p1BinomialExpansion, { ...p1BinomialStage12A, lessons: p1BinomialExpansion.lessons }),
+  reviseLearningChapter(p1Differentiation, { ...p1DifferentiationStage12A, lessons: p1Differentiation.lessons }),
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),

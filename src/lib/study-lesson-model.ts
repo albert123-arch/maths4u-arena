@@ -25,6 +25,7 @@ export type StudyBlock =
   | { kind: "unitCircle"; id: string }
   | { kind: "seriesConvergence"; id: string }
   | { kind: "pascalBinomial"; id: string }
+  | { kind: "secantTangent"; id: string }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
   | {kind:"hooke";id:string;exploration:string}

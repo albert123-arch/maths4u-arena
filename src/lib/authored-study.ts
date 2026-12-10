@@ -337,6 +337,16 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
         : section),
     };
   }
+  if (id === "orig_differentiation_derivatives" && version === "1.1.0") {
+    const lesson = lessons[id];
+    return {
+      ...lesson,
+      updatedOn: "2026-12-10",
+      sections: lesson.sections.map(section => section.id === "derivative-meaning"
+        ? { ...section, blocks: [...section.blocks, { kind: "secantTangent", id: "secant-tangent-explorer" }] }
+        : section),
+    };
+  }
   if(version==='1.0.0'&&Object.hasOwn(previous9231MechanicsMomentum,id))return (previous9231MechanicsMomentum as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version)&&Object.hasOwn(previous9231MechanicsVariable,id))return (previous9231MechanicsVariable as Record<string,AuthoredLesson>)[id];
   if(version && /^1\.0\.[01]$/.test(version) && Object.hasOwn(previous9231MechanicsHooke,id))return (previous9231MechanicsHooke as Record<string,AuthoredLesson>)[id];

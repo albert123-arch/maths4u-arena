@@ -16,6 +16,7 @@ const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
 const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"));
 const SeriesConvergenceExplorer = dynamic(() => import("./series-convergence-explorer"));
 const PascalBinomialExplorer = dynamic(() => import("./pascal-binomial-explorer"));
+const SecantTangentExplorer = dynamic(() => import("./secant-tangent-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
@@ -33,6 +34,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <SeriesConvergenceExplorer />;
     case "pascalBinomial":
       return <PascalBinomialExplorer />;
+    case "secantTangent":
+      return <SecantTangentExplorer />;
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
     case "hooke":

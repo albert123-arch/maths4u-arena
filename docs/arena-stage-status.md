@@ -13,6 +13,7 @@
 | 12A · Trigonometry | COMPLETE | [Trigonometry edition](arena-stage12a-trigonometry.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 53 added questions and the unit-circle explorer. |
 | 12A · Series | COMPLETE | [Series edition](arena-stage12a-series.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 35 added questions and the geometric convergence explorer. |
 | 12A · Binomial Expansion | COMPLETE | [Binomial Expansion edition](arena-stage12a-binomial-expansion.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 36 added questions and the Pascal’s triangle explorer. |
+| 12A · Differentiation | COMPLETE | [Differentiation edition](arena-stage12a-differentiation.md) applied locally as 1.1.0. Five lessons and 240 tasks retained, with 64 added questions and the secant-to-tangent explorer. |
 | 12A · remaining Pure 1 and 12B–12C | NOT STARTED | Remaining chapters and courses await separate approval. Validate the 9709 reader and viewer as each course is brought onto the shared layout. |
 | 12D | NOT STARTED | Pure 3 awaits the owner's finished sources and a separate inventory. |
 
