@@ -95,7 +95,8 @@ def generate(path, chapter, slug, prefix, lab_kind, titles, specs):
             target.write_bytes(data)
             caption = title + '.'
             check, revision = questions[check_index], old[lesson['id']]['revision']
-            study[lesson['id']] = dict(sections=[dict(id=prefix + mode, title=title, label=title, minutes=9, level='core',
+            level = 'further' if chapter == 7 and i == 5 else 'core'
+            study[lesson['id']] = dict(sections=[dict(id=prefix + mode, title=title, label=title, minutes=9, level=level,
                 intro=render(intro), blocks=[dict(kind='example', index=0), dict(kind='figure', figure=dict(
                     src='/' + target.relative_to('public').as_posix(), alt=caption, caption=render(caption), width=w, height=h)),
                     dict(kind='check', id=prefix + 'check-' + mode, title=check['title'], prompt=check['prompt_html'],

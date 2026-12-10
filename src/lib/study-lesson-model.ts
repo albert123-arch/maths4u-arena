@@ -41,6 +41,7 @@ export type StudyBlock =
   | { kind: "probabilityLab"; id: string; lab: import("./s1-probability-model").ProbabilityLab }
   | { kind: "countingLab"; id: string; lab: import("./s1-counting-model").CountingLab }
   | { kind: "distributionLab"; id: string; lab: import("./s1-discrete-model").DistributionLab }
+  | { kind: "binomialGeometricLab"; id: string; lab: import("./s1-binomial-geometric-model").BinomialGeometricLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}

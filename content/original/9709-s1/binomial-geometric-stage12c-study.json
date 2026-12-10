@@ -1,0 +1,342 @@
+{
+  "orig_9709_s1_bg_binomial_models": {
+    "sections": [
+      {
+        "id": "s1bg-binomial",
+        "title": "Use the conditions for a binomial count",
+        "label": "Use the conditions for a binomial count",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Check the fixed trial count, independent trials and the common success probability. Apply the binomial coefficient to count which trials succeeded.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/binomial-geometric/ex-7-1-01.svg",
+              "alt": "Use the conditions for a binomial count.",
+              "caption": "<p>Use the conditions for a binomial count.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1bg-check-binomial",
+            "title": "Find exactly the required successes",
+            "prompt": "<p>A sensor independently detects an object with probability \\(\\frac{2}{5}\\) on each of 10 scans. Let \\(X\\) count detections.</p><p>Find the probability of fewer than two detections.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "452709/9765625"
+              }
+            ],
+            "hint": "<p>For a count with distribution \\(B(10,\\frac{2}{5})\\), sum \\(\\binom{10}r(\\frac{2}{5})^r(\\frac{3}{5})^{10-r}\\) for the integers \\(r=0,\\ldots,1\\). A complement is equally valid when shorter.</p>",
+            "solution": "<p>For a count with distribution \\(B(10,\\frac{2}{5})\\), sum \\(\\binom{10}r(\\frac{2}{5})^r(\\frac{3}{5})^{10-r}\\) for the integers \\(r=0,\\ldots,1\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{452709}{9765625}\\) (approximately 0.0464).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The coefficient counts success positions. The probability of one fixed order has no coefficient.</p>"
+          },
+          {
+            "kind": "binomialGeometricLab",
+            "id": "s1bg-lab-binomial",
+            "lab": "binomial"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Use the conditions for a binomial count",
+        "question": "<p>A sensor independently detects an object with probability \\(\\frac{1}{3}\\) on each of 10 scans. Let \\(X\\) count detections.</p><p><strong>(a)</strong> State an appropriate distribution for X and justify it.</p><p><strong>(b)</strong> Find \\(P(X=2)\\).</p><p><strong>(c)</strong> Find the probability of fewer than two detections.</p>",
+        "solution": [
+          "<p><strong>(a)</strong> \\(X\\sim B(10,\\frac{1}{3})\\): there is a fixed number of independent trials, two classified outcomes, and constant probability of success.</p><p><strong>(b)</strong> For a count with distribution \\(B(10,\\frac{1}{3})\\), use \\(\\binom{10}{2}(\\frac{1}{3})^{2}(\\frac{2}{3})^{8}\\).</p><p>Answer: \\(\\frac{1280}{6561}\\) (approximately 0.195).</p><p><strong>(c)</strong> For a count with distribution \\(B(10,\\frac{1}{3})\\), sum \\(\\binom{10}r(\\frac{1}{3})^r(\\frac{2}{3})^{10-r}\\) for the integers \\(r=0,\\ldots,1\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{2048}{19683}\\) (approximately 0.104).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Check the trial model, define the counted outcome, then translate the event into allowed integer counts.</p><h2>When is the success count binomial?</h2><p>Use \\(X\\sim\\mathrm{B}(n,p)\\) when there are a fixed number \\(n\\) of independent trials, each classified as success or failure, with the same success probability \\(p\\). The variable counts successes, so the count lies in \\(0,1,\\ldots,n\\). “Success” may mean a defect or a loss if that is what is counted.</p><h2>One ordered pattern versus all permitted orders</h2>\\[P(X=r)=\\binom{n}{r}p^r(1-p)^{n-r},\\qquad r=0,\\ldots,n.\\]<p>A particular pattern with \\(r\\) successes has probability \\(p^r(1-p)^{n-r}\\). The binomial coefficient chooses the success positions. Include it for any order, but not for one already specified order. Impossible counts have probability zero.</p><h2>Translate strict and inclusive integer endpoints</h2>\\[P(X\\ge a)=1-P(X\\le a-1),\\qquad P(X&gt;a)=1-P(X\\le a).\\]\\[P(a\\le X\\le b)=P(X\\le b)-P(X\\le a-1).\\]<p>These bounds use integer \\(a,b\\). For an open interval, list the included integers first. “At least one” is the complement of zero; “at least two” excludes both zero and one.</p><h2>Choose a useful count and check the calculation</h2><p>For a fixed trial total, failures equal \\(n-X\\); translate both endpoints when changing from one count to the other. Check support, failure probability and exponents summing to \\(n\\). When removing objects changes the conditional success probability, without-replacement draws do not satisfy the independent constant-probability trial assumptions. Keep full precision until the final rounding step.</p>",
+      "checks": "<ul><li>Fixed trial total; independence; constant probability; counted event; position factor; integer bounds; complement; final accuracy.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>The coefficient counts success positions. The probability of one fixed order has no coefficient.</p>"
+    }
+  },
+  "orig_9709_s1_bg_inverse_binomial": {
+    "sections": [
+      {
+        "id": "s1bg-inverse",
+        "title": "Recover the parameters from the two moments",
+        "label": "Recover the parameters from the two moments",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>For a positive mean, divide the variance by the mean to find the failure probability. Recover n from the mean and the resulting success probability.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/binomial-geometric/ex-7-2-01.svg",
+              "alt": "Recover the parameters from the two moments.",
+              "caption": "<p>Recover the parameters from the two moments.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1bg-check-inverse",
+            "title": "Recover a binomial parameter",
+            "prompt": "<p>\\(X\\sim B(n,p)\\), with \\(E(X)=16\\) and \\(\\operatorname{Var}(X)=\\frac{16}{5}\\).</p><p>Find \\(P(1\\le X\\le2)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "624/19073486328125"
+              }
+            ],
+            "hint": "<p>For a count with distribution \\(B(20,\\frac{4}{5})\\), sum \\(\\binom{20}r(\\frac{4}{5})^r(\\frac{1}{5})^{20-r}\\) for the integers \\(r=1,\\ldots,2\\). A complement is equally valid when shorter.</p>",
+            "solution": "<p>For a count with distribution \\(B(20,\\frac{4}{5})\\), sum \\(\\binom{20}r(\\frac{4}{5})^r(\\frac{1}{5})^{20-r}\\) for the integers \\(r=1,\\ldots,2\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{624}{19073486328125}\\) (approximately 3.27e-11).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Check that the recovered n is an integer and that p is a valid probability.</p>"
+          },
+          {
+            "kind": "binomialGeometricLab",
+            "id": "s1bg-lab-inverse",
+            "lab": "inverse"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Recover the parameters from the two moments",
+        "question": "<p>\\(X\\sim B(n,p)\\), with \\(E(X)=\\frac{84}{5}\\) and \\(\\operatorname{Var}(X)=\\frac{84}{25}\\).</p><p><strong>(a)</strong> Find \\(p\\).</p><p><strong>(b)</strong> Find \\(n\\).</p><p><strong>(c)</strong> Find \\(P(1\\le X\\le2)\\).</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Divide variance by mean: \\(1-p=\\frac{84}{25}/\\frac{84}{5}\\).</p><p>Answer: \\(\\frac{4}{5}\\) (approximately 0.8).</p><p><strong>(b)</strong> Use \\(n=E(X)/p=\\frac{84}{5}/\\frac{4}{5}\\).</p><p>Answer: \\(21\\).</p><p><strong>(c)</strong> For a count with distribution \\(B(21,\\frac{4}{5})\\), sum \\(\\binom{21}r(\\frac{4}{5})^r(\\frac{1}{5})^{21-r}\\) for the integers \\(r=1,\\ldots,2\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{3444}{476837158203125}\\) (approximately 7.22e-12).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Identify the stated moment, keep probability domains, and verify integer boundaries in the original event.</p><h2>Mean, variance and standard deviation</h2>\\[X\\sim\\mathrm{B}(n,p):\\qquad\\mu=np,\\quad v=np(1-p),\\quad\\sigma=\\sqrt{v}.\\]<p>Square a given standard deviation before using it as variance. For a positive integer trial total, zero mean forces \\(p=0\\) but does not identify \\(n\\). Positive mean with zero variance forces \\(p=1\\), so the mean equals the trial total.</p><h2>Recover parameters from exact moments</h2><p>For exact mean \\(\\mu&gt;0\\) and variance \\(v\\),</p>\\[p=1-\\frac{v}{\\mu},\\qquad n=\\frac{\\mu}{p}.\\]<p>A valid positive-mean model needs \\(0\\le v&lt;\\mu\\) and a positive integer \\(n\\). Check both original moment equations. Do not round a noninteger trial total into a model with different exact moments. Treat zero mean before any division.</p><h2>Inverse event equations have domain conditions</h2>\\[P(X=0)=(1-p)^n.\\]<p>The failure probability is between zero and one. For \\(0&lt;p&lt;1\\) and integers \\(0\\le r&lt;n\\), an adjacent-probability ratio simplifies to</p>\\[\\frac{P(X=r+1)}{P(X=r)}=\\frac{n-r}{r+1}\\cdot\\frac{p}{1-p}.\\]<p>Use this only when the denominator probability is nonzero. An equality of two zero probabilities can retain endpoint solutions that a defined ratio excludes.</p><h2>Minimum and maximum integers need neighbour evidence</h2><p>Translate the requirement using its exact strict or inclusive inequality. Dividing by a negative logarithm reverses the inequality. For a minimum, verify that the chosen integer passes and the previous one fails; for a maximum, verify that the next one fails. For a count percentile, compare consecutive cumulative binomial probabilities. Decide using unrounded values.</p>",
+      "checks": "<ul><li>Variance or standard deviation; exact moments; zero-mean case; parameter domains; all roots; integer total; inequality direction; neighbour check.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Check that the recovered n is an integer and that p is a valid probability.</p>"
+    }
+  },
+  "orig_9709_s1_bg_mixed_binomial": {
+    "sections": [
+      {
+        "id": "s1bg-mixed",
+        "title": "Combine groups with distinct success probabilities",
+        "label": "Combine groups with distinct success probabilities",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>Write the model of each group separately. For a fixed total, list the disjoint pairs of group counts and multiply the probabilities within each pair.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/binomial-geometric/ex-7-3-01.svg",
+              "alt": "Combine groups with distinct success probabilities.",
+              "caption": "<p>Combine groups with distinct success probabilities.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1bg-check-mixed",
+            "title": "Use a batch qualifying event",
+            "prompt": "<p>Each batch contains 3 independently tested items; each item succeeds with probability \\(\\frac{2}{5}\\). Batches are independent. A batch qualifies if it has at least two successes. A total of 7 batches are tested.</p><p>Find the probability that at least one batch qualifies.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "453960365748164/476837158203125"
+              }
+            ],
+            "hint": "<p>For a count with distribution \\(B(7,\\frac{44}{125})\\), sum \\(\\binom{7}r(\\frac{44}{125})^r(\\frac{81}{125})^{7-r}\\) for the integers \\(r=1,\\ldots,7\\). A complement is equally valid when shorter.</p>",
+            "solution": "<p>For a count with distribution \\(B(7,\\frac{44}{125})\\), sum \\(\\binom{7}r(\\frac{44}{125})^r(\\frac{81}{125})^{7-r}\\) for the integers \\(r=1,\\ldots,7\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{453960365748164}{476837158203125}\\) (approximately 0.952).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Different group rates prevent the full count from being a single binomial with a common rate.</p>"
+          },
+          {
+            "kind": "binomialGeometricLab",
+            "id": "s1bg-lab-mixed",
+            "lab": "mixed"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Combine groups with distinct success probabilities",
+        "question": "<p>Two independent groups contain 3 and 4 devices. Success probabilities are \\(\\frac{1}{3}\\) and \\(\\frac{4}{5}\\) in the respective groups, and all individual trials are independent.</p><p><strong>(a)</strong> Find the probability of exactly one success in the first group.</p><p><strong>(b)</strong> Find the probability of exactly 2 successes across both groups.</p>",
+        "solution": [
+          "<p><strong>(a)</strong> For a count with distribution \\(B(3,\\frac{1}{3})\\), use \\(\\binom{3}{1}(\\frac{1}{3})^{1}(\\frac{2}{3})^{2}\\).</p><p>Answer: \\(\\frac{4}{9}\\) (approximately 0.444).</p><p><strong>(b)</strong> Let the two counts be independent binomial variables U and V with the stated parameters. Sum the products of their probabilities for the disjoint pairs (0,2), (1,1), (2,0).</p><p>Answer: \\(\\frac{322}{5625}\\) (approximately 0.0572).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Identify what is conditioned on, what is repeated independently, and whether a hidden type is chosen afresh or shared.</p><h2>The conditional numerator is an intersection</h2>\\[P(E\\mid F)=\\frac{P(E\\cap F)}{P(F)},\\qquad P(F)&gt;0.\\]<p>Translate both events into allowed integer counts before evaluating their intersection. Normalize by the whole given event. Conditioning a success count does not automatically create another binomial model with a smaller trial total.</p><h2>An independent batch event can become an outer success</h2><p>First calculate \\(q\\), the probability that one batch meets the required event. If \\(N\\) batches are independent and identically generated, the number meeting that event has</p>\\[Y\\sim\\mathrm{B}(N,q).\\]<p>The outer probability is the batch event probability, not the original single-trial probability. A hidden state shared across batches can invalidate the required independence.</p><h2>Fresh and shared type choices must be distinguished</h2><p>Independent fresh type choices before every trial give marginal probability</p>\\[p_*=wp_A+(1-w)p_B.\\]<p>When the trials are also generated independently, their count is binomial with \\(p_*\\). For one type shared across the whole experiment, calculate each conditional binomial table and mix it with the initial branch weights. For a posterior, divide the chosen branch’s joint weight by the full observed-event weight.</p><h2>Joint counts require the actual dependence structure</h2><p>For independent counts,</p>\\[P(X=r,Y=s)=P(X=r)P(Y=s).\\]<p>For a fixed sum, add the disjoint count pairs giving that sum. Do not average unequal trial probabilities to claim one binomial model for the full combined trial count. Counts sharing trials, or sharing a hidden type, need their true joint sample space; marginal binomial labels alone do not imply independence.</p>",
+      "checks": "<ul><li>Intersection; nonzero condition; inner event; outer trial total; independent batches; fresh or shared type; joint weight; overlap.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>Different group rates prevent the full count from being a single binomial with a common rate.</p>"
+    }
+  },
+  "orig_9709_s1_bg_geometric": {
+    "sections": [
+      {
+        "id": "s1bg-geometric",
+        "title": "Separate the first-success point from the tail",
+        "label": "Separate the first-success point from the tail",
+        "minutes": 9,
+        "level": "core",
+        "intro": "<p>A first success on attempt r requires r−1 failures followed by a success. A wait exceeding r requires r failures.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/binomial-geometric/ex-7-4-01.svg",
+              "alt": "Separate the first-success point from the tail.",
+              "caption": "<p>Separate the first-success point from the tail.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1bg-check-geometric",
+            "title": "Recover p from a waiting-time mean",
+            "prompt": "<p>An independent process stops on the first success. The expected number of trials is \\(\\frac{5}{2}\\).</p><p>Find the probability that the first success occurs after trial 2.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "9/25"
+              }
+            ],
+            "hint": "<p>Let \\(q=1-p=\\frac{3}{5}\\). The first 2 trials must fail: \\(q^{2}\\).</p>",
+            "solution": "<p>Let \\(q=1-p=\\frac{3}{5}\\). The first 2 trials must fail: \\(q^{2}\\).</p><p>Answer: \\(\\frac{9}{25}\\) (approximately 0.36).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The first attempt has index one. Match “on”, “after” and “by” to the correct event.</p>"
+          },
+          {
+            "kind": "binomialGeometricLab",
+            "id": "s1bg-lab-geometric",
+            "lab": "geometric"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Separate the first-success point from the tail",
+        "question": "<p>A service request is independently accepted with probability \\(\\frac{1}{3}\\) per attempt. Attempts continue until the first acceptance.</p><p><strong>(a)</strong> Find the probability that the first acceptance is on attempt 2.</p><p><strong>(b)</strong> Find the probability that more than 2 attempts are needed.</p><p><strong>(c)</strong> Find the probability that at most 2 attempts are needed.</p>",
+        "solution": [
+          "<p><strong>(a)</strong> Let \\(q=1-p=\\frac{2}{3}\\). First success on trial 2 means 1 failures then a success: \\(q^{1}p\\).</p><p>Answer: \\(\\frac{2}{9}\\) (approximately 0.222).</p><p><strong>(b)</strong> Let \\(q=1-p=\\frac{2}{3}\\). The first 2 trials must fail: \\(q^{2}\\).</p><p>Answer: \\(\\frac{4}{9}\\) (approximately 0.444).</p><p><strong>(c)</strong> Let \\(q=1-p=\\frac{2}{3}\\). Use the complement of 2 consecutive failures: \\(1-q^{2}\\).</p><p>Answer: \\(\\frac{5}{9}\\) (approximately 0.556).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Count the successful trial itself: a first success on trial \\(r\\) means exactly \\(r-1\\) preceding failures.</p><h2>First-success assumptions and endpoints</h2><p>Trials must be independent with the same success probability \\(p\\). The variable records a positive trial number, including the successful trial. For \\(0&lt;p&lt;1\\), any positive integer is possible. If \\(p=1\\), the variable is certainly one. If \\(p=0\\), no finite first success occurs, so there is no proper positive-integer waiting distribution.</p><h2>Exact success, strict survival and an interval</h2><p>For \\(0&lt;p&lt;1\\), put \\(q=1-p\\). For integers \\(r\\ge1\\) and \\(1\\le a\\le b\\),</p>\\[P(X=r)=q^{r-1}p,\\qquad P(X&gt;r)=q^r.\\]\\[P(X\\ge r)=q^{r-1},\\qquad P(a\\le X\\le b)=q^{a-1}-q^b.\\]<p>Only the exact first-success event includes a final success factor. Handle the certain-success endpoint directly.</p><h2>Expected wait and the additional wait after failures</h2>\\[E(X)=\\frac{1}{p},\\qquad0&lt;p\\le1.\\]<p>The mean need not be a whole number and is not a maximum wait. For \\(0&lt;p&lt;1\\) and nonnegative integers \\(s,t\\),</p>\\[P(X&gt;s+t\\mid X&gt;s)=q^t.\\]<p>The condition has positive probability. Known failures leave the additional independent trials unchanged; keep original and additional trial numbers distinct.</p><h2>Inverse probabilities and integer completion thresholds</h2><p>Solve the event equation within \\(0&lt;p\\le1\\) and check every candidate. A given probability such as \\(P(X=2)=p(1-p)\\) may allow two models. For completion by trial \\(m\\), use \\(P(X\\le m)=1-q^m\\). Reverse the inequality when dividing by \\(\\ln q&lt;0\\); then check the candidate integer and its neighbour in the original event, before rounding.</p>",
+      "checks": "<ul><li>Successful trial included; constant probability; first \\(r-1\\) failures; strict endpoint; conditional event possible; additional wait; all roots; neighbour check.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>The first attempt has index one. Match “on”, “after” and “by” to the correct event.</p>"
+    }
+  },
+  "orig_9709_s1_bg_success_sequences": {
+    "sections": [
+      {
+        "id": "s1bg-rank",
+        "title": "Convert a success-rank deadline to a fixed-trial count",
+        "label": "Convert a success-rank deadline to a fixed-trial count",
+        "minutes": 9,
+        "level": "further",
+        "intro": "<p>If the second success occurs exactly on trial r, trial r succeeds and there is exactly one earlier success. By trial r, the fixed-trial count must be at least two.</p>",
+        "blocks": [
+          {
+            "kind": "example",
+            "index": 0
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/9709-s1/binomial-geometric/ex-7-5-01.svg",
+              "alt": "Convert a success-rank deadline to a fixed-trial count.",
+              "caption": "<p>Convert a success-rank deadline to a fixed-trial count.</p>",
+              "width": 600,
+              "height": 250
+            }
+          },
+          {
+            "kind": "check",
+            "id": "s1bg-check-rank",
+            "title": "Find the chance of reaching a success rank",
+            "prompt": "<p>Independent trials succeed with probability \\(\\frac{2}{5}\\). Let \\(T\\) be the trial number of the 2nd success.</p><p>Find \\(P(T&gt;8)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Answer",
+                "expected": "41553/390625"
+              }
+            ],
+            "hint": "<p>For a count with distribution \\(B(8,\\frac{2}{5})\\), sum \\(\\binom{8}r(\\frac{2}{5})^r(\\frac{3}{5})^{8-r}\\) for the integers \\(r=0,\\ldots,1\\). A complement is equally valid when shorter.</p>",
+            "solution": "<p>For a count with distribution \\(B(8,\\frac{2}{5})\\), sum \\(\\binom{8}r(\\frac{2}{5})^r(\\frac{3}{5})^{8-r}\\) for the integers \\(r=0,\\ldots,1\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{41553}{390625}\\) (approximately 0.106).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>For an exact final trial, the final success has a fixed position and is excluded from the earlier choices.</p>"
+          },
+          {
+            "kind": "binomialGeometricLab",
+            "id": "s1bg-lab-rank",
+            "lab": "rank"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Convert a success-rank deadline to a fixed-trial count",
+        "question": "<p>Independent trials succeed with probability \\(\\frac{1}{3}\\). Let \\(T\\) be the trial on which success number 2 occurs.</p><p><strong>(a)</strong> Find \\(P(T=7)\\).</p><p><strong>(b)</strong> Find the probability that success number 2 occurs by trial 7.</p>",
+        "solution": [
+          "<p><strong>(a)</strong> The final trial must succeed. Choose 1 success positions among the first 6 trials, giving \\(\\binom{6}{1}p^{2}q^{5}\\).</p><p>Answer: \\(\\frac{64}{729}\\) (approximately 0.0878).</p><p><strong>(b)</strong> For a count with distribution \\(B(7,\\frac{1}{3})\\), sum \\(\\binom{7}r(\\frac{1}{3})^r(\\frac{2}{3})^{7-r}\\) for the integers \\(r=2,\\ldots,7\\). A complement is equally valid when shorter.</p><p>Answer: \\(\\frac{179}{243}\\) (approximately 0.737).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Write the stopping rule before assigning probabilities. A final trial count can include both successful completion and failure at the cap.</p><h2>Fix the final required success</h2><p>For independent trials with constant success probability \\(0&lt;p&lt;1\\), put \\(q=1-p\\). The \\(r\\)th success occurs on trial \\(k\\) only if exactly \\(r-1\\) of the first \\(k-1\\) trials succeed and the last trial succeeds. For positive integers \\(k\\ge r\\),</p>\\[P(T_r=k)=\\binom{k-1}{r-1}p^r q^{k-r}.\\]<p>Completion by a deadline means at least \\(r\\) successes in that many trials. Completion on the deadline fixes its final success position.</p><h2>Fresh waits and changed stages</h2><p>For independent fresh waits, multiply the probabilities of a specified pair of waits. For a total wait, add all permitted positive-integer pairs; each pair is a disjoint case. Keep each stage’s success probability and its own trial numbering. If entry to a stage depends on earlier success, include that branch probability. If the success chance or dependence changes, reassess the model instead of applying memorylessness across that change.</p><h2>A first-success cap collects the remaining mass</h2><p>Stop at the first success or at a positive-integer cap \\(N\\). For \\(0&lt;p&lt;1\\), the actual trial count \\(T\\) has</p>\\[P(T=t)=q^{t-1}p\\ (1\\le t&lt;N),\\qquad P(T=N)=q^{N-1}.\\]<p>The last row splits into final success, \\(q^{N-1}p\\), and no success, \\(q^N\\). Keep these separate if they pay different rewards. At \\(p=0\\), \\(T=N\\); at \\(p=1\\), \\(T=1\\). These endpoint statements use the rule directly.</p><h2>Build the full terminal table before taking moments</h2><p>Remove paths that would already have stopped. Track completion separately from trial count, and combine paths only when they produce the same recorded value. For a finite variable \\(Z\\),</p>\\[E(Z)=\\sum_z zP(Z=z),\\qquad E(Z^2)=\\sum_z z^2P(Z=z).\\]\\[\\operatorname{Var}(Z)=E(Z^2)-[E(Z)]^2.\\]<p>Check that the full table sums to one. For a conditional question, retain only the conditioning event and divide by its positive probability. Reaching the cap does not itself prove completion.</p>",
+      "checks": "<ul><li>Final success fixed; earlier successes counted; stage probabilities separated; cap mass complete; reward states retained; earlier stops removed; table normalized; conditional denominator positive.</li></ul>",
+      "examTip": "<p>Show each method, retain the required precision and state the complete answer.</p><p>For an exact final trial, the final success has a fixed position and is excluded from the earlier choices.</p>"
+    }
+  }
+}

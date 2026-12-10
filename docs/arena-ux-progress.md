@@ -285,3 +285,7 @@ The [Chapter 5 Statistics 1 edition](arena-stage12c-counting.md) adds 35 tasks, 
 ## Stage 12C · Probability distributions · 10 December 2026
 
 The [Chapter 6 Statistics 1 edition](arena-stage12c-distributions.md) adds 35 tasks and five examples and explorers. The isolated import preserved 240 previous tasks and their history. Browser verification covered both viewport widths, the distribution table, the classroom and student previews and all five A4 print layouts.
+
+## Stage 12C · Binomial and geometric distributions · 10 December 2026
+
+The [Chapter 7 Statistics 1 edition](arena-stage12c-binomial-geometric.md) adds 35 tasks and five examples and explorers. The isolated import preserved 240 previous tasks. The seven browser checks covered the five lessons at both widths, classroom use of the geometric explorer, a capped waiting solution in View as student and individual A4 pages.

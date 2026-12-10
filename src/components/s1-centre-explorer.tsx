@@ -6,6 +6,7 @@ import { variationLabs, type VariationLab } from "@/lib/s1-variation-model";
 import { probabilityLabs, type ProbabilityLab } from "@/lib/s1-probability-model";
 import { countingLabs, type CountingLab } from "@/lib/s1-counting-model";
 import { distributionLabs, type DistributionLab } from "@/lib/s1-discrete-model";
+import { binomialGeometricLabs, type BinomialGeometricLab } from "@/lib/s1-binomial-geometric-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
@@ -13,13 +14,15 @@ const format = (n: number) => Number.isSafeInteger(n) ? String(n) : Number(n.toP
 
 type StatisticsMode = { chapter: "centre"; lab: CentreLab } | { chapter: "variation"; lab: VariationLab } |
   { chapter: "probability"; lab: ProbabilityLab } | { chapter: "counting"; lab: CountingLab } |
-  { chapter: "distributions"; lab: DistributionLab };
+  { chapter: "distributions"; lab: DistributionLab } | { chapter: "binomialGeometric"; lab: BinomialGeometricLab };
 
 export default function CentreExplorer(props: StatisticsMode) {
   const lab = props.chapter === "centre" ? centreLabs[props.lab] : props.chapter === "variation"
     ? variationLabs[props.lab] : props.chapter === "probability" ? probabilityLabs[props.lab]
-      : props.chapter === "counting" ? countingLabs[props.lab] : distributionLabs[props.lab];
-  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob", counting: "s1count", distributions: "s1dist" };
+      : props.chapter === "counting" ? countingLabs[props.lab] : props.chapter === "distributions"
+        ? distributionLabs[props.lab] : binomialGeometricLabs[props.lab];
+  const prefixes = { centre: "s1ct", variation: "s1var", probability: "s1prob", counting: "s1count", distributions: "s1dist",
+    binomialGeometric: "s1bg" };
   const model = `${prefixes[props.chapter]}-${props.lab}`;
   return <StatisticsExplorer key={model} lab={lab} model={model} />;
 }
