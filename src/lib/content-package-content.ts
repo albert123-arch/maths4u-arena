@@ -52,6 +52,7 @@ import polar from "../../content/original/9231-fp1/polar-v1.json";
 import matrices1LearningV1 from "../../content/original/9231-fp1/matrices1-learning-v1.json";
 import matrices1 from "../../content/original/9231-fp1/matrices1-v1.json";
 import p1Quadratics from "../../content/original/9709-p1/quadratics-v1.json";
+import p1QuadraticsStage12A from "../../content/original/9709-p1/quadratics-stage12a.json";
 import p1Functions from "../../content/original/9709-p1/functions-v1.json";
 import p1CoordinateGeometry from "../../content/original/9709-p1/coordinate-geometry-v1.json";
 import p1CircularMeasure from "../../content/original/9709-p1/circular-measure-v1.json";
@@ -225,6 +226,7 @@ const crvCurriculumRevision = reviseQuestionBank(statsCrv, crvCurriculum);
 const inductionNotationRevision = reviseQuestionBank(induction, inductionCurriculum);
 type BankRevision = ReturnType<typeof reviseQuestionBank> & { retired?: ReadonlySet<string>; preserveRetiredProgress?: boolean };
 const bankRevisions = new Map<string, BankRevision>([
+  reviseLearningChapter(p1Quadratics, { ...p1QuadraticsStage12A, lessons: p1Quadratics.lessons }),
   reviseLearningChapter(mechanicsProjectiles, mechanicsProjectilesLearningV1),
   reviseLearningChapter(mechanicsEquilibrium, mechanicsEquilibriumLearningV1),
   reviseLearningChapter(mechanicsCircular, mechanicsCircularLearningV1),

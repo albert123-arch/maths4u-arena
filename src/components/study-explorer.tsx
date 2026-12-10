@@ -9,9 +9,12 @@ const ProjectilesExplorer = dynamic(() => import("./projectiles-explorer"));
 const PgfExplorer = dynamic(() => import("./pgf-explorer"));
 const MotionExplorer = dynamic(() => import("./motion-explorer"));
 const HookeExplorer = dynamic(() => import("./hooke-explorer"));
+const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "parabola":
+      return <ParabolaExplorer />;
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
     case "hooke":

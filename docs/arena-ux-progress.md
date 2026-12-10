@@ -193,3 +193,7 @@ The preview is awaiting owner review. The [stage status](arena-stage-status.md) 
 ## Stage 11 · 10 December 2026
 
 Inventoried the prepared Pure 1, Mechanics and Statistics 1 sources and checked them against the isolated Arena catalogue. The [inventory and revised queue](arena-content-inventory.md) distinguish the existing published editions from the 20 selected authoring inputs. The first future pilot is Pure 1 Quadratics, followed by separately approved Mechanics and Statistics 1 work. Pure 3 awaits the finished owner sources. Stage 11 performed source, catalogue and route checks without changing the application or database.
+
+## Stage 12A · Quadratics · 10 December 2026
+
+Applied the versioned [Quadratics pilot](arena-stage12a-quadratics.md) on the isolated QA database after a matching dry run. The chapter now uses the shared reader and question viewer and includes the Parabola explorer. Version 1.1.0 adds 41 reviewed questions while retaining the five lesson IDs, all 240 earlier tasks and existing progress. The other Pure 1 chapters await separate approval.

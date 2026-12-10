@@ -14,7 +14,7 @@ import { gradeStudyCheck as gradeQuadraticsStudyCheck, studyRevision as quadrati
 import { answerFormat } from "../src/lib/square-presentation";
 import {publicLearningTopic} from '../src/lib/public-learning-topic';
 
-const p=contentPackage('9709-p1-quadratics');
+const p=contentPackage('9709-p1-quadratics', '1.0.0');
 test('old lessons remain available until the exact new package is published',async()=>{
   const id=p.lessons[0].id,old=quadraticTopics[0];
   assert.deepEqual(await publicLearningTopic(id,async()=>null),old);
@@ -43,7 +43,7 @@ test('Quadratics reuses all five canonical lessons and keeps every source part a
 
 test('all complete quick answers work; wrong or missing fields fail; review changes the numbers',()=>{
   for(const l of p.lessons){
-    const topic=packageTopic(l.id)!,dto=squarePublicLesson(topic),qs=questionsForTopic(l.id);
+    const topic=packageTopic(l.id, p.version)!,dto=squarePublicLesson(topic),qs=questionsForTopic(l.id, p.version);
     assert(dto.study);
     assert.equal(dto.study.sections.filter(s => s.level !== "extension").length, 6);
     assert.equal(qs.filter(q=>q.collection!=='exam').length,8);

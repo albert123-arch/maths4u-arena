@@ -18,6 +18,7 @@ export type StudyCheck = {
 };
 
 export type StudyBlock =
+  | { kind: "parabola"; id: string }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[]}
   | {kind:"hooke";id:string;exploration:string}
