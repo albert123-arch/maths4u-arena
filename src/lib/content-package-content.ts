@@ -141,6 +141,7 @@ import igcseIndicesIStage12G from "../../content/original/0580/indices-i-stage12
 import igcseStandardForm from "../../content/original/0580/standard-form-v1.json";
 import igcseStandardFormStage12G from "../../content/original/0580/standard-form-stage12g-bank.json";
 import igcseEstimation from "../../content/original/0580/estimation-v1.json";
+import igcseEstimationStage12G from "../../content/original/0580/estimation-stage12g-bank.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-v1.json";
 import igcseGeometry from "../../content/original/0580/geometry-v1.json";
 import igcseMensuration from "../../content/original/0580/mensuration-v1.json";
@@ -376,6 +377,7 @@ for (const [base, edition] of [
   [igcseFourOperations, igcseFourOperationsStage12G],
   [igcseIndicesI, igcseIndicesIStage12G],
   [igcseStandardForm, igcseStandardFormStage12G],
+  [igcseEstimation, igcseEstimationStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],

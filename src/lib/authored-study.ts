@@ -120,6 +120,7 @@ import igcseIndicesIStage12GStudy from "../../content/original/0580/indices-i-st
 import igcseStandardForm from "../../content/original/0580/standard-form-study.json";
 import igcseStandardFormStage12GStudy from "../../content/original/0580/standard-form-stage12g-study.json";
 import igcseEstimation from "../../content/original/0580/estimation-study.json";
+import igcseEstimationStage12GStudy from "../../content/original/0580/estimation-stage12g-study.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-study.json";
 import igcseGeometry from "../../content/original/0580/geometry-study.json";
 import igcseMensuration from "../../content/original/0580/mensuration-study.json";
@@ -304,7 +305,7 @@ const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3Furthe
 const numberStudyEditions = {
   "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy,
     ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
-    ...igcseStandardFormStage12GStudy },
+    ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 

@@ -1461,9 +1461,137 @@ def generate_standard_form(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def estimation_fields(row):
+    spec = row['accepted_answer_formats']
+    kind, expected = spec['kind'], spec['canonical'].replace('−', '-').replace(' ', '')
+    if kind == 'dp':
+        descriptor = {'kind':'decimal-form','places':spec['digits']}
+        label = f"Answer to {spec['digits']} d.p."
+    elif kind == 'sf':
+        descriptor = {'kind':'significant-figures','figures':spec['digits']}
+        label = f"Answer to {spec['digits']} s.f."
+    else:
+        assert kind == 'exact-number'
+        descriptor, label = {'kind':'exact-rational'}, 'Exact answer'
+    return [dict(key='answer', label=label, type='number', expected=expected, igcse_format=descriptor)]
+
+
+def estimation_record(row):
+    marks = []
+    for i, m in enumerate(row.get('mark_scheme', []), 1):
+        dep = m.get('dependent_on')
+        assert dep is None or 1 <= dep < i
+        marks.append(dict(m, id=f'm{i}', **({'dependent_on':f'm{dep}'} if dep else {})))
+    return dict(row, mark_scheme=marks)
+
+
+def generate_estimation(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '954e1eb790ed451998af56bd92b04e5877c0eeb6a43a8924b6f91fcc0d034782'
+    slug = 'estimation'
+    bank = json.loads((content / (slug + '-v1.json')).read_bytes())
+    baseline = json.loads((content / (slug + '-study.json')).read_bytes())
+    active = {l['key']: l['id'] for l in bank['lessons']}
+    mapping = dict(decimal_places='rounding-places', significant_figures='significant-figures',
+                   estimation='estimate-calculations', context='appropriate-accuracy')
+    assert list(active) == list(mapping.values())
+    with ZipFile(path) as archive:
+        bank_name, = [n for n in archive.namelist() if n.endswith('questions/question_bank.json')]
+        prefix = bank_name.removesuffix('questions/question_bank.json')
+        load = lambda name: json.loads(archive.read(prefix + name))
+        rows = [estimation_record(r) for r in load('questions/question_bank.json')]
+        assert len(rows) == len({r['id'] for r in rows}) == 120
+        seen = {normal(q['prompt_html']): q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        for row in rows:
+            if row['type'] in ('diagnostic', 'test'):
+                continue
+            fingerprint = normal(operations_text(row['question']))
+            if fingerprint in seen:
+                skipped[row['id']] = seen[fingerprint]
+                continue
+            seen[fingerprint] = row['id']
+            question = operations_question(row, mapping[row['topic_key']], short_fields=estimation_fields)
+            question['paper_numbers'] = paper_numbers(row)
+            questions.append(question)
+
+        titles = {'line','dp','sf','carry','estimate','direction','context','reasonable','method'}
+        models = load('interactive/catalogue.json')
+        assert {m['id'] for m in models} == titles
+        interactive = archive.read(prefix + 'interactive/ui.js').decode('utf-8')
+        cases = {}
+        for lab, identifier in [('estimate','EX'),('direction','ERR'),('reasonable','REAS'),('method','METHODS')]:
+            raw = re.search(r'const ' + identifier + r'=(.+?);\n', interactive)[1]
+            if lab == 'estimate':
+                raw = raw.replace('{v:',"{'v':").replace(',op:',",'op':")
+                cases[lab] = [[*r['v'], r['op']] for r in literal_eval(raw)]
+            else:
+                cases[lab] = literal_eval(raw)
+        for lab in ('dp','sf','carry'):
+            cases[lab] = literal_eval(re.search(r"'" + lab + r"-x','Value',choices\((\[.+?\])\)", interactive)[1])
+        revision = archive.read(prefix + 'theory/Revision_Sheet.md').decode('utf-8').split('\n\n', 1)[1]
+        extra_figures = {'significant_figures':['carry.svg'], 'estimation':['direction.svg','cancellation.svg']}
+        lessons = {}
+        for row in load('theory/lessons.json'):
+            skill, title = row['topic_key'], row['title']
+            key, uid = mapping[skill], active[mapping[skill]]
+            examples = [dict(title=f'Worked example {i}', question=operations_text(e['question']),
+                             solution=[operations_text(e['solution'])]) for i, e in enumerate(row['worked_examples'], 1)]
+            blocks = [dict(kind='text', title='Prerequisite knowledge', html=operations_text(row['prerequisite_knowledge'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            for name in [row['visual'], *extra_figures.get(skill, [])]:
+                caption = name.removesuffix('.svg').replace('-', ' ').capitalize()
+                blocks.append(dict(kind='figure', figure=dict(**public_diagram(archive,prefix,name,slug),
+                    alt=caption, caption=render(caption))))
+            blocks.extend(dict(kind='example',index=i,tryFirst=True) for i in range(len(examples)))
+            prompt, feedback = row['stop_and_think']
+            blocks.append(dict(kind='further',title='Stop and think',html=operations_text(prompt+'\n\n'+feedback)))
+            blocks.extend(dict(kind='mistake',html=operations_text(t)) for t in row['common_mistakes'])
+            blocks.extend(dict(kind='tip',html=operations_text(t)) for t in row['exam_tips'])
+            for m in models:
+                if m['topic_key']==skill:
+                    lab = m['id']
+                    blocks.append(dict(kind='estimationLab',id=uid+'-'+lab,lab=lab,
+                                       **({lab+'Cases': cases[lab]} if lab in cases else {})))
+            check = next(q for q in questions if q['lesson']==key and q['fields'] and q['fields'][0]['type']=='number')
+            blocks.append(dict(kind='check',id=uid+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            practice, answer = row['your_turn']
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice+'\n\n'+answer)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            section = dict(id=uid+'-owner',title=title,label=title,minutes=16,level='core',syllabusTier='core',
+                            intro=operations_text('\n\n'.join(row['learning_objectives'])),blocks=blocks)
+            lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],
+                                revision=dict(baseline[uid]['revision'],body=operations_text(revision)))
+        first = lessons[active['rounding-places']]['sections']
+        first.append(lesson_paper(archive,prefix,'0580-estimation-diagnostic','Prerequisite diagnostic',12,
+            [r for r in rows if r['type']=='diagnostic'],'Complete these ten questions before studying the chapter.',
+            'core',operations_text,mark=operations_marks))
+        target = lessons[active['appropriate-accuracy']]['sections']
+        for name, papers, mode in [('A',[1,2],'Non-calculator.'),('B',[3,4],'Calculator allowed.')]:
+            test = [r for r in rows if r.get('assessment')==name]
+            assert len(test)==10 and sum(r['marks'] for r in test)==30
+            assert all(paper_numbers(r)==papers for r in test)
+            section = lesson_paper(archive,prefix,'0580-estimation-test-'+name,f'Chapter Test {name}',40,test,
+                mode+' Allow 40 minutes for 30 marks. Show your working.','core',operations_text,True,mark=operations_marks)
+            target.append(dict(section,paperNumbers=papers))
+        mixed_ids = set(load('assessments/Mixed_Practice.json'))
+        mixed = sorted((r for r in rows if r['id'] in mixed_ids and r['id'] not in skipped),
+                       key=lambda r: sha256(r['id'].encode()).hexdigest())
+        section = lesson_paper(archive,prefix,'0580-estimation-mixed','Mixed practice',28,mixed,
+            'Choose a method before opening the worked solution.','core',operations_text,mark=operations_marks)
+        for item, row in zip(section['blocks'][0]['questions'],mixed,strict=True):
+            item['paperNumbers'] = paper_numbers(row)
+        target.append(section)
+    emit(content / (slug + '-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content / (slug + '-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
-                 '--standard-form': generate_standard_form}.get(
+                 '--standard-form': generate_standard_form, '--estimation': generate_estimation}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

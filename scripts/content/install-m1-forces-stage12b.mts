@@ -63,6 +63,7 @@ const igcseEditions = {
   "number-four-operations": { baseline: "1.0.2", version: "1.1.0", keep: 180, add: 103 },
   "number-indices": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 85 },
   "number-standard-form": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
+  "number-estimation": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

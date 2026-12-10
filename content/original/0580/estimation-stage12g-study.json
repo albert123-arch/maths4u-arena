@@ -1,0 +1,3861 @@
+{
+  "igcse-0580-estimation-rounding-places": {
+    "sections": [
+      {
+        "id": "igcse-0580-estimation-rounding-places-owner",
+        "title": "Rounding to decimal places and powers of ten",
+        "label": "Rounding to decimal places and powers of ten",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Identify the required place value and round directly to it.</p><p>Handle carrying, negative values and trailing zeros.</p><p>Distinguish an exact equality from an approximation.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Place value (Chapter 1), ordering signed numbers (Chapter 5), decimal arithmetic (Chapter 6).</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Rounding replaces a value with a nearby multiple of a chosen rounding unit. To the nearest hundred the unit is 100; to 2 decimal places (d.p.) it is 0.01. On a number line the two candidate values are the adjacent multiples of that unit. Choose the one with the smaller distance.</p><p>For positive numbers, retain the digit in the required place and inspect the next digit. If it is 0–4, keep the retained digit; if it is 5–9, increase it by one. Carry through any nines as needed. For negative numbers, round the magnitude and restore the sign; in this chapter exact ties use the usual school convention of rounding away from zero.</p><p>For decimal places, count from the decimal point, not the first non-zero digit. Preserve trailing zeros when they state the requested decimal-place precision: 2.400 has three decimal places. For whole-number rounding replace removed places with zeros. Use ≈ for a rounded value, not = unless the values are equal.</p><p>Round the original value directly. Rounding 5.449 to one decimal place gives 5.4, but rounding first to 5.45 and then to one decimal place gives 5.5. The first answer is the correct direct rounding.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/number-line.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Number line",
+              "caption": "<p>Number line</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is 0.03 written to 3 d.p.?</p><p>No. 0.03 has two decimal places; 0.030 has three. They represent the same value but the second notation records the requested precision.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Counting from the first significant digit instead of the decimal point.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Removing place-holder zeros from whole numbers.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding a negative value towards zero even when the other integer is nearer.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding twice rather than rounding directly.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>U</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>;</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-rounding-places-line",
+            "lab": "line"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-rounding-places-dp",
+            "lab": "dp",
+            "dpCases": [
+              "6.37284",
+              "19.995",
+              "0.0049",
+              "-8.765",
+              "3.00451",
+              "9.9998"
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-estimation-rounding-places-check",
+            "title": "Your turn",
+            "prompt": "<p>Write 94.749 correct to 1 decimal place.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 1 d.p.",
+                "type": "number",
+                "expected": "94.7",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "places": 1
+                }
+              }
+            ],
+            "hint": "<p>Identify the retained place and inspect the digit immediately to its right.</p>",
+            "solution": "<p>The rounding unit is 0.1. Compare 94.749 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 94.7.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Round 209 651 to the nearest ten thousand; write 0.00785 to 3 d.p.; round −5.26 to 1 d.p.</p><p>210 000; 0.008; −5.3.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Find the rounding unit, compare adjacent multiples, round once, and record the required decimal places.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-estimation-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-estimation-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-est-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Write 683 correct to the nearest 10.</p>",
+                "solution": "<p>680</p><p>The rounding unit is 10. Compare 683 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 680.</p>",
+                "marking": "<ul><li>B1 <p>680</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Write 5.682 correct to 1 decimal place.</p>",
+                "solution": "<p>5.7</p><p>The rounding unit is 0.1. Compare 5.682 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 5.7.</p>",
+                "marking": "<ul><li>B1 <p>5.7</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Write 0.0964 correct to 2 decimal places.</p>",
+                "solution": "<p>0.10</p><p>The rounding unit is 0.01. Compare 0.0964 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 0.10.</p>",
+                "marking": "<ul><li>B1 <p>0.10</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Write 6381 correct to the nearest 100.</p>",
+                "solution": "<p>6400</p><p>The rounding unit is 100. Compare 6381 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 6400.</p>",
+                "marking": "<ul><li>B1 <p>6400</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Write 7362 correct to 1 significant figure.</p>",
+                "solution": "<p>7000</p><p>The first significant digit is the first non-zero digit. Retain 1 significant digit(s); the rounding unit before any carry is 1000. Round once to obtain 7000.</p>",
+                "marking": "<ul><li>B1 <p>7000</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Write 0.00784 correct to 2 significant figures.</p>",
+                "solution": "<p>0.0078</p><p>The first significant digit is the first non-zero digit. Retain 2 significant digit(s); the rounding unit before any carry is 0.0001. Round once to obtain 0.0078.</p>",
+                "marking": "<ul><li>B1 <p>0.0078</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Calculate 7 × 80.</p>",
+                "solution": "<p>560</p><p>7 × 8 = 56; multiply by ten.</p>",
+                "marking": "<ul><li>B1 <p>560</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Calculate 0.6 × 50.</p>",
+                "solution": "<p>30</p><p>Six tenths of 50 is 30.</p>",
+                "marking": "<ul><li>B1 <p>30</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Calculate (40 + 20) ÷ 5.</p>",
+                "solution": "<p>12</p><p>Add first, then divide 60 by 5.</p>",
+                "marking": "<ul><li>B1 <p>12</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Calculate 900 ÷ 0.3.</p>",
+                "solution": "<p>3000</p><p>Multiply both numbers by ten: 9000 ÷ 3.</p>",
+                "marking": "<ul><li>B1 <p>3000</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Round 63 748 to the nearest thousand.</p>",
+        "solution": [
+          "<p>The adjacent thousands are 63 000 and 64 000. The hundreds digit is 7, so choose 64 000. \\(63748\\approx64000\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Write 2.73649 correct to 3 d.p.</p>",
+        "solution": [
+          "<p>Retain the thousandths digit 6. The next digit is 4; leave 6 unchanged. Answer: 2.736.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Write 14.997 correct to 2 d.p.</p>",
+        "solution": [
+          "<p>The hundredths digit is 9 and the next digit is 7. Carry through both nines and the units. Answer: 15.00 (not 15).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Round −12.64 to the nearest whole number.</p>",
+        "solution": [
+          "<p>The adjacent integers are −13 and −12. The distances are 0.36 and 0.64. The nearer integer is −13.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p><strong>Nearest unit:</strong> choose the nearest multiple of the rounding unit. E.g. 83 547 ≈ 84 000 to the nearest thousand. Round directly, not twice.</p><p><strong>Decimal places:</strong> count digits after the decimal point. 0.00689 ≈ 0.007 (3 d.p.); 8.995 ≈ 9.00 (2 d.p.). Retain required zeros.</p><p><strong>Significant figures:</strong> start at the first non-zero digit. 0.0007092 ≈ 0.000709 (3 s.f.); 0.0997 ≈ 0.10 (2 s.f.). Preserve magnitude and precision.</p><p><strong>Estimate:</strong> when instructed, round each input to 1 s.f. before calculation. For example, \\(\\frac{58.2\\times0.39}{2.98}\\approx\\frac{60\\times0.4}{3}=8\\).</p><p><strong>Direction:</strong> increasing two positive factors increases their product. A larger denominator decreases a positive quotient. Mixed changes may have an uncertain net effect. Close-value subtraction can lose all useful information after rounding.</p><p><strong>Context:</strong> minimum vehicles/boxes → round up if needed; maximum complete items → round down; money to cents → 2 d.p. when required. Keep full accuracy until the end of an exact calculation.</p><p><strong>Exam check:</strong> correct precision? input rounding shown? brackets preserved? sensible magnitude and units? Follow the requested accuracy. Bounds belong to Chapter 10.</p>",
+      "checks": "<ul><li>Rounding to the nearest hundred is about distance to multiples of 100. It does not always mean moving up.</li><li>A carry can increase the ones and leave a zero in the tenths. Write the zero if the question asks for one decimal place.</li><li>On the negative side, the nearest value may be further left or further right. Keep the sign when you give the answer.</li></ul>",
+      "examTip": "<p>For a negative non-halfway value, a short number line can check which marked position is closest.</p>"
+    }
+  },
+  "igcse-0580-estimation-significant-figures": {
+    "sections": [
+      {
+        "id": "igcse-0580-estimation-significant-figures-owner",
+        "title": "Rounding to significant figures",
+        "label": "Rounding to significant figures",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Identify significant digits in large and small numbers.</p><p>Round to a specified number of significant figures (s.f.).</p><p>Explain the role of leading, internal and trailing zeros.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Powers of ten and standard form (Chapters 7–8), decimal place rounding.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Significant figures describe the precision relative to the size of the number. Start with the first non-zero digit and count every digit after it, including internal zeros. Leading zeros never count: in 0.0005037 the first three significant digits are 5, 0 and 3.</p><p>Retain the requested number of significant digits and inspect the following digit. Use the same rounding rule as for decimal places. For large whole numbers, insert zeros to preserve their place values. For small numbers retain leading zeros to preserve the scale. Do not turn 0.0005037 into 0.504.</p><p>A carry can change the magnitude of the result: 9.996 to 3 s.f. is 10.0, because the retained significant digits are 1, 0, 0. For whole numbers, trailing zeros can be ambiguous when no precision is stated; standard form can express precision clearly, for example \\(4.00\\times10^4\\) is unambiguously 3 s.f.</p><p>Decimal places and significant figures are different. 0.06478 to 2 d.p. is 0.06; to 2 s.f. it is 0.065. Zero has no first non-zero digit; use the precision specified by the question rather than attempting to count significant digits from a leading zero.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/significant.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Significant",
+              "caption": "<p>Significant</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/carry.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Carry",
+              "caption": "<p>Carry</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Which has more significant figures: 0.030 or 0.003?</p><p>0.030 has two significant figures (3 and 0). 0.003 has one (3).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Counting leading zeros as significant digits.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dropping an internal zero and changing the value.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing 0.1 instead of 0.10 when asked for 2 s.f.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Failing to preserve the magnitude after rounding a large number.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>W</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>3</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>-</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>z</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>I</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>v</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>-</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>z</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>U</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>q</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>q</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-significant-figures-sf",
+            "lab": "sf",
+            "sfCases": [
+              "0.00050786",
+              "0.09987",
+              "746218",
+              "99985",
+              "3.9998",
+              "0.003006"
+            ]
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-significant-figures-carry",
+            "lab": "carry",
+            "carryCases": [
+              "5.449",
+              "19.9949",
+              "2.349",
+              "0.00495",
+              "9.9951",
+              "-3.449"
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-estimation-significant-figures-check",
+            "title": "Your turn",
+            "prompt": "<p>Write 0.00039076 correct to 2 significant figures.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 2 s.f.",
+                "type": "number",
+                "expected": "0.00039",
+                "igcse_format": {
+                  "kind": "significant-figures",
+                  "figures": 2
+                }
+              }
+            ],
+            "hint": "<p>Start at the first non-zero digit, count the requested significant figures, then inspect the next digit.</p>",
+            "solution": "<p>The first significant digit is the first non-zero digit. Retain 2 significant digit(s); the rounding unit before any carry is 0.00001. Round once to obtain 0.00039.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Write 0.00096148 to 2 s.f.; 605 721 to 3 s.f.; 3.9998 to 4 s.f.</p><p>0.00096; 606 000; 4.000.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Significant figures start at the first non-zero digit. Decimal places start after the decimal point. Both use one direct rounding step.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Write 0.00050786 correct to 3 s.f.</p>",
+        "solution": [
+          "<p>Retain 5, 0, 7 and inspect 8. Round 7 to 8. Answer: 0.000508.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Round 746 218 to 2 s.f.</p>",
+        "solution": [
+          "<p>Retain 7 and 4; the next digit is 6. Increase 4 to 5. Answer: 750 000.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Round 0.09987 to 2 s.f.</p>",
+        "solution": [
+          "<p>The first two digits are 9 and 9; the next is 8. Carry into the tenths place. Answer: 0.10.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Write 99 985 correct to 3 s.f.</p>",
+        "solution": [
+          "<p>Retain 9, 9, 9 and inspect 8. The carry produces 100 000. In standard form this is \\(1.00\\times10^5\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p><strong>Nearest unit:</strong> choose the nearest multiple of the rounding unit. E.g. 83 547 ≈ 84 000 to the nearest thousand. Round directly, not twice.</p><p><strong>Decimal places:</strong> count digits after the decimal point. 0.00689 ≈ 0.007 (3 d.p.); 8.995 ≈ 9.00 (2 d.p.). Retain required zeros.</p><p><strong>Significant figures:</strong> start at the first non-zero digit. 0.0007092 ≈ 0.000709 (3 s.f.); 0.0997 ≈ 0.10 (2 s.f.). Preserve magnitude and precision.</p><p><strong>Estimate:</strong> when instructed, round each input to 1 s.f. before calculation. For example, \\(\\frac{58.2\\times0.39}{2.98}\\approx\\frac{60\\times0.4}{3}=8\\).</p><p><strong>Direction:</strong> increasing two positive factors increases their product. A larger denominator decreases a positive quotient. Mixed changes may have an uncertain net effect. Close-value subtraction can lose all useful information after rounding.</p><p><strong>Context:</strong> minimum vehicles/boxes → round up if needed; maximum complete items → round down; money to cents → 2 d.p. when required. Keep full accuracy until the end of an exact calculation.</p><p><strong>Exam check:</strong> correct precision? input rounding shown? brackets preserved? sensible magnitude and units? Follow the requested accuracy. Bounds belong to Chapter 10.</p>",
+      "checks": "<ul><li>Starting at the decimal point works for decimal places. Significant figures start at the first non-zero digit.</li><li>Dropping the last zero in \\(0.010\\) would leave only one significant figure visible.</li><li>Two decimal places and two significant figures often need different digits even when there is only one digit before the point.</li></ul>",
+      "examTip": "<p>Use the requested accuracy. Where a result is not exact and the question gives no instruction, the 0580 convention is normally three significant figures, with angles in degrees given to one decimal place.</p>"
+    }
+  },
+  "igcse-0580-estimation-estimate-calculations": {
+    "sections": [
+      {
+        "id": "igcse-0580-estimation-estimate-calculations-owner",
+        "title": "Estimating calculations",
+        "label": "Estimating calculations",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Round each given value before evaluating an expression.</p><p>Use mental arithmetic, brackets, powers and compatible numbers correctly.</p><p>Judge when an estimate is likely to be above or below the true value.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Significant figures, BIDMAS, fraction operations, powers and roots.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>An estimate is a deliberately approximate calculation. If the instruction says round each number to 1 s.f., show all the rounded input values before calculating. Keep the original operations and brackets: do not round only the final answer. Exponents indicating an operation (such as the 2 in a square) are not measured input values.</p><p>For a product or quotient, choose the rounded values, then simplify using mental arithmetic. For a sum or difference, preserve signs and brackets. When the task simply asks for a sensible estimate without specifying 1 s.f., compatible numbers may be more helpful: \\(\\sqrt{65}\\approx\\sqrt{64}=8\\). Do not silently use this extra adjustment when the question explicitly requires every value to be rounded to 1 s.f.</p><p>The symbol ≈ connects the original expression to a rounded expression; use = between exact steps of the rounded expression. If rounded inputs leave a quotient such as \\(\\frac{25}{3}\\), keep it as a fraction or express it to a reasonable accuracy as appropriate.</p><p>For positive factors, rounding both upward increases a product. For a positive quotient, increasing its numerator increases the value, while increasing its denominator decreases the value. If both numerator and denominator increase, the net direction cannot be inferred from those directions alone. Subtracting close numbers can give a poor estimate if both round to the same value.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/estimate-flow.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Estimate flow",
+              "caption": "<p>Estimate flow</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/direction.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Direction",
+              "caption": "<p>Direction</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/cancellation.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Cancellation",
+              "caption": "<p>Cancellation</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>For an estimate, a student rounds the exact answer instead of the three input values. Is that the requested method when told to round each number?</p><p>No. The question tests rounding the inputs and doing simpler arithmetic, not rounding a calculator result.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding the result rather than the inputs.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Changing operations or losing brackets.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating an exact exponent or conversion constant as a measured value.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Assuming all estimates are close or always larger than exact answers.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>S</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>U</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-estimate-calculations-estimate",
+            "lab": "estimate",
+            "estimateCases": [
+              [
+                "78.4",
+                "0.31",
+                "5.92",
+                "product_div"
+              ],
+              [
+                "31.8",
+                "17.9",
+                "4.87",
+                "sum_div"
+              ],
+              [
+                "6.08",
+                "0.48",
+                "1",
+                "square_product"
+              ],
+              [
+                "62.1",
+                "59.7",
+                "8.9",
+                "difference_product"
+              ],
+              [
+                "0.071",
+                "0.019",
+                "1",
+                "quotient"
+              ],
+              [
+                "298",
+                "2.94",
+                "0.19",
+                "product_div"
+              ]
+            ]
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-estimate-calculations-direction",
+            "lab": "direction",
+            "directionCases": [
+              [
+                "48.7",
+                "2.91",
+                "product"
+              ],
+              [
+                "57.2",
+                "3.82",
+                "quotient"
+              ],
+              [
+                "29.3",
+                "4.12",
+                "quotient"
+              ],
+              [
+                "0.389",
+                "5.92",
+                "product"
+              ],
+              [
+                "5.21",
+                "2.41",
+                "product"
+              ],
+              [
+                "8.2",
+                "2.08",
+                "quotient"
+              ]
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-estimation-estimate-calculations-check",
+            "title": "Your turn",
+            "prompt": "<p>By rounding each given number to 1 significant figure, estimate \\(47.3\\times 0.198\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "10",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Round every given value as requested before applying the order of operations.</p>",
+            "solution": "<p>Round first: 47.3 ≈ 50, 0.198 ≈ 0.2. Then \\(50\\times 0.2\\) = 10.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Estimate (91.2 − 29.6) ÷ 3.09 to 1 s.f. per value. Then estimate 0.398 × 51.8.</p><p>(90 − 30) ÷ 3 = 20; 0.4 × 50 = 20.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Round the inputs as directed, preserve the expression structure, calculate, and interpret the approximation.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Estimate \\(\\frac{78.4\\times0.31}{5.92}\\) by rounding each value to 1 s.f.</p>",
+        "solution": [
+          "<p>Round 78.4 → 80, 0.31 → 0.3, 5.92 → 6. Then \\(\\frac{78.4\\times0.31}{5.92}\\approx\\frac{80\\times0.3}{6}=\\frac{24}{6}=4\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Estimate \\(\\frac{31.8+17.9}{4.87}\\) using 1 s.f. per given number.</p>",
+        "solution": [
+          "<p>Round 31.8 → 30, 17.9 → 20, 4.87 → 5. \\(\\frac{31.8+17.9}{4.87}\\approx\\frac{30+20}{5}=10\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Estimate \\(6.08^2\\times0.48\\) using 1 s.f. per given value.</p>",
+        "solution": [
+          "<p>Round the base to 6 and the other factor to 0.5. \\(6.08^2\\times0.48\\approx6^2\\times0.5=18\\). The power 2 stays unchanged.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Estimate (62.1 − 59.7) × 8.9 using 1 s.f.; explain a limitation.</p>",
+        "solution": [
+          "<p>60 − 60 = 0, then multiply by 9. Estimate 0. But the original difference is 2.4, so the exact product is 21.36. Rounding erased the difference.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p><strong>Nearest unit:</strong> choose the nearest multiple of the rounding unit. E.g. 83 547 ≈ 84 000 to the nearest thousand. Round directly, not twice.</p><p><strong>Decimal places:</strong> count digits after the decimal point. 0.00689 ≈ 0.007 (3 d.p.); 8.995 ≈ 9.00 (2 d.p.). Retain required zeros.</p><p><strong>Significant figures:</strong> start at the first non-zero digit. 0.0007092 ≈ 0.000709 (3 s.f.); 0.0997 ≈ 0.10 (2 s.f.). Preserve magnitude and precision.</p><p><strong>Estimate:</strong> when instructed, round each input to 1 s.f. before calculation. For example, \\(\\frac{58.2\\times0.39}{2.98}\\approx\\frac{60\\times0.4}{3}=8\\).</p><p><strong>Direction:</strong> increasing two positive factors increases their product. A larger denominator decreases a positive quotient. Mixed changes may have an uncertain net effect. Close-value subtraction can lose all useful information after rounding.</p><p><strong>Context:</strong> minimum vehicles/boxes → round up if needed; maximum complete items → round down; money to cents → 2 d.p. when required. Keep full accuracy until the end of an exact calculation.</p><p><strong>Exam check:</strong> correct precision? input rounding shown? brackets preserved? sensible magnitude and units? Follow the requested accuracy. Bounds belong to Chapter 10.</p>",
+      "checks": "<ul><li>Rounding the exact answer afterward does not show how the estimate was obtained.</li><li>A zero in the ones place does not mean the decimal has no significant digits.</li><li>An estimate can flag a possible error. It does not prove that an exact answer is correct.</li></ul>",
+      "examTip": "<p>Keep the full calculator value in working when you later need an accurate result.</p>"
+    }
+  },
+  "igcse-0580-estimation-appropriate-accuracy": {
+    "sections": [
+      {
+        "id": "igcse-0580-estimation-appropriate-accuracy-owner",
+        "title": "Reasonable accuracy and checking answers",
+        "label": "Reasonable accuracy and checking answers",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Use appropriate precision in a practical context.</p><p>Choose rounding up, down, or to the nearest unit according to meaning.</p><p>Check a calculator answer using an independent estimate and avoid premature rounding.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Division, whole-number counts, decimals, and estimation.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Rounding an exact calculation for reporting is not the same as estimating. In an exact calculation, keep the exact value or sufficient guard digits until the final step. Follow the accuracy in the question. When the examination does not specify accuracy, Cambridge normally expects non-exact numerical answers to three significant figures and angles in degrees to one decimal place. Money may need the nearest cent or other stated currency unit.</p><p>A quantity that must cover a need, such as vehicles or boxes, is rounded up to the next integer if a remainder exists. A quantity counting complete items obtainable from fixed material is rounded down. Neither is the same rule as rounding to the nearest integer. Exact division needs no extra item.</p><p>Distinguish the number of complete groups from the amount left over: multiply the group count by the size of a group, then subtract from the original amount. Use the same units. A fractional part of a count is not automatically a length or mass.</p><p>Use a quick estimate to detect an incorrect decimal point, a wrong operation or an unrealistic quantity. An estimate is a check, not a replacement for a required exact calculation. If a problem calls for an approximate measurement, choose an accuracy appropriate to the data and state it.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/estimation/context.svg",
+              "width": 600,
+              "height": 146,
+              "alt": "Context",
+              "caption": "<p>Context</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>A quotient of 4.2 represents the number of boxes needed to transport all objects. Should it be rounded to 4?</p><p>No. Four boxes are insufficient; five are needed. The direction of rounding is determined by the context.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding a minimum required count down.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding a maximum feasible count up.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding intermediate values in an exact calculation.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Forgetting units or the requested decimal-place precision.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>R</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>S</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-appropriate-accuracy-context",
+            "lab": "context"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-appropriate-accuracy-reasonable",
+            "lab": "reasonable",
+            "reasonableCases": [
+              [
+                "0.209",
+                "498",
+                "product",
+                "10.4082"
+              ],
+              [
+                "82.735",
+                "0.418",
+                "quotient",
+                "19.793"
+              ],
+              [
+                "3.97",
+                "49.6",
+                "product",
+                "196.912"
+              ],
+              [
+                "0.081",
+                "0.39",
+                "product",
+                "3.159"
+              ],
+              [
+                "91.1",
+                "3.02",
+                "quotient",
+                "30.1656"
+              ],
+              [
+                "498",
+                "0.51",
+                "product",
+                "2539.8"
+              ]
+            ]
+          },
+          {
+            "kind": "estimationLab",
+            "id": "igcse-0580-estimation-appropriate-accuracy-method",
+            "lab": "method",
+            "methodCases": [
+              [
+                "Write 0.0006812 to 2 s.f.",
+                "significant figures",
+                "Start at 6, not the decimal point."
+              ],
+              [
+                "Give 8.995 to 2 d.p.",
+                "decimal places",
+                "Count from the decimal point and carry."
+              ],
+              [
+                "Estimate (51.2 + 9.7) ÷ 2.91 as directed.",
+                "round inputs",
+                "Round each number before evaluating."
+              ],
+              [
+                "A bus seats 40; 81 people travel.",
+                "round up",
+                "Two buses are insufficient."
+              ],
+              [
+                "Cut complete 1.2 m pieces from 8.9 m.",
+                "round down",
+                "Only complete pieces count."
+              ],
+              [
+                "Check a reported value of 1.5 for 0.49 × 30.1.",
+                "estimate to check",
+                "0.5 × 30 = 15."
+              ],
+              [
+                "Calculate exactly, then give the result to 3 s.f.",
+                "round final answer",
+                "Keep guard digits until the last step."
+              ],
+              [
+                "Find a sensible estimate for √49.8, with no specified rounding.",
+                "compatible number",
+                "49 is a nearby perfect square."
+              ]
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-estimation-appropriate-accuracy-check",
+            "title": "Your turn",
+            "prompt": "<p>How many 8-seat cars are needed for 51 passengers?</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "7",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Decide whether the answer is approximate, a whole count, or a required precision.</p>",
+            "solution": "<p>51 ÷ 8 = 6 remainder 3; the remaining passengers need another car.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>A tank holds 18.2 L. Each complete container holds 2.5 L. Find the full containers and unused liquid. A bill is &#36;42.805; give it to the nearest cent.</p><p>7 full containers; 0.7 L remains. &#36;42.81.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Choose precision and rounding direction from the question. Keep full accuracy during exact calculations; use an independent estimate to check the result.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-estimation-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-estimation-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-est-v1-101",
+                "title": "Question 1",
+                "marks": 2,
+                "question": "<p>(a) Round 7.3851 to 2 decimal places. (b) Round 0.08964 to 2 significant figures.</p>",
+                "solution": "<p>(a) 7.39; (b) 0.090</p><p>(a) Retain the place requested and inspect the next digit: 7.39. (b) Round directly at the requested place: 0.090.</p>",
+                "marking": "<ul><li>B1 <p>m1. 7.39</p></li><li>B1 <p>m2. 0.090</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-102",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>(a) Round 94281 to the nearest 100. (b) Round 0.009496 to 1 significant figures.</p>",
+                "solution": "<p>(a) 94300; (b) 0.009</p><p>(a) Retain the place requested and inspect the next digit: 94300. (b) Round directly at the requested place: 0.009.</p>",
+                "marking": "<ul><li>B1 <p>m1. 94300</p></li><li>B1 <p>m2. 0.009</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-103",
+                "title": "Question 3",
+                "marks": 2,
+                "question": "<p>(a) Round 49.955 to 1 decimal places. (b) Round 0.0006841 to 3 significant figures.</p>",
+                "solution": "<p>(a) 50.0; (b) 0.000684</p><p>(a) Retain the place requested and inspect the next digit: 50.0. (b) Round directly at the requested place: 0.000684.</p>",
+                "marking": "<ul><li>B1 <p>m1. 50.0</p></li><li>B1 <p>m2. 0.000684</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-104",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(58.6\\times 0.49\\).</p>",
+                "solution": "<p>30</p><p>Round first: 58.6 ≈ 60, 0.49 ≈ 0.5. Then \\(60\\times 0.5\\) = 30.</p>",
+                "marking": "<ul><li>M1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>A1 <p>m2. Correct estimate 30 using the rounded values. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{(29.2+11.4)}{4.88}\\).</p>",
+                "solution": "<p>8</p><p>Round first: 29.2 ≈ 30, 11.4 ≈ 10, 4.88 ≈ 5. Then \\(\\frac{(30+10)}{5}\\) = 8.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 8. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A bakery has 86 rolls. Boxes hold 9 rolls. Find the minimum number of boxes, and the empty spaces in the last box.</p>",
+                "solution": "<p>10 boxes; 4 spaces</p><p>86 ÷ 9 = 9 remainder 5. 10 boxes are needed; 90 − 86 = 4 spaces.</p>",
+                "marking": "<ul><li>M1 <p>m1. 86 ÷ 9.</p></li><li>A1 <p>m2. 10 boxes. Depends on m1.</p></li><li>B1 <p>m3. 4 spaces.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-107",
+                "title": "Question 7",
+                "marks": 4,
+                "question": "<p>A plank is 9.4 m long. A shelf requires 1.6 m. (a) Find the number of full shelves. (b) Find the length left. (c) Explain why rounding the quotient to the nearest whole number would be wrong.</p>",
+                "solution": "<p>5; 1.4 m; 6 shelves would require 9.6 m</p><p>9.4 ÷ 1.6 = 5.875. Only 5 full shelves fit. 9.4 − 8 = 1.4 m. Six would need 9.6 m.</p>",
+                "marking": "<ul><li>M1 <p>m1. 9.4 ÷ 1.6.</p></li><li>A1 <p>m2. 5. Depends on m1.</p></li><li>B1 <p>m3. 1.4 m.</p></li><li>B1 <p>m4. 6 would exceed available length.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-108",
+                "title": "Question 8",
+                "marks": 4,
+                "question": "<p>A gardener measures a rectangular plot 7.8 m by 4.9 m. (a) Estimate its area by rounding both dimensions to 1 s.f. (b) Calculate the exact area. (c) State whether your estimate is above or below the exact area, with a reason.</p>",
+                "solution": "<p>40 \\(m^{2}\\); 38.22 \\(m^{2}\\); above</p><p>8 × 5 = 40. 7.8 × 4.9 = 38.22. Both positive dimensions increased.</p>",
+                "marking": "<ul><li>M1 <p>m1. 8 × 5.</p></li><li>A1 <p>m2. 40. Depends on m1.</p></li><li>B1 <p>m3. 38.22.</p></li><li>B1 <p>m4. Above, both dimensions increased.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-109",
+                "title": "Question 9",
+                "marks": 4,
+                "question": "<p>(a) Round 0.003975 to 2 s.f. (b) Round the same number to 3 d.p. (c) Explain why the written answers express different precision, even though their values agree.</p>",
+                "solution": "<p>0.0040; 0.004; different precision</p><p>At 2 s.f. carry from 9 to the next place, giving 0.0040. At 3 d.p. retain thousandths, giving 0.004. The last zero in 0.0040 states a finer rounding unit.</p>",
+                "marking": "<ul><li>B1 <p>m1. 0.0040.</p></li><li>B1 <p>m2. 0.004.</p></li><li>B1 <p>m3. Same numerical value.</p></li><li>B1 <p>m4. Explains difference in precision.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-110",
+                "title": "Question 10",
+                "marks": 4,
+                "question": "<p>A student estimates (22.8 − 18.3) × 7.9 as 0. (a) Show how this estimate is obtained using 1 s.f. (b) Work out the exact value. (c) Explain why the estimate is not useful here.</p>",
+                "solution": "<p>0; 35.55; cancellation</p><p>20 − 20 = 0, and 0 × 8 = 0. Exact difference 4.5; 4.5 × 7.9 = 35.55. The rounding has erased the non-zero difference.</p>",
+                "marking": "<ul><li>M1 <p>m1. 20,20,8.</p></li><li>A1 <p>m2. 0. Depends on m1.</p></li><li>B1 <p>m3. 35.55.</p></li><li>B1 <p>m4. Difference erased by rounding.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "0580-estimation-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Calculator allowed. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-estimation-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-est-v1-111",
+                "title": "Question 1",
+                "marks": 2,
+                "question": "<p>(a) Round 0.00086527 to 3 significant figures. (b) Round 10.9949 to 2 decimal places.</p>",
+                "solution": "<p>(a) 0.000865; (b) 10.99</p><p>(a) Retain the place requested and inspect the next digit: 0.000865. (b) Round directly at the requested place: 10.99.</p>",
+                "marking": "<ul><li>B1 <p>m1. 0.000865</p></li><li>B1 <p>m2. 10.99</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-112",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>(a) Round 648599 to the nearest 10000. (b) Round 0.005867 to 4 decimal places.</p>",
+                "solution": "<p>(a) 650000; (b) 0.0059</p><p>(a) Retain the place requested and inspect the next digit: 650000. (b) Round directly at the requested place: 0.0059.</p>",
+                "marking": "<ul><li>B1 <p>m1. 650000</p></li><li>B1 <p>m2. 0.0059</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-113",
+                "title": "Question 3",
+                "marks": 2,
+                "question": "<p>(a) Round 9996.3 to 3 significant figures. (b) Round 24.0051 to 2 decimal places.</p>",
+                "solution": "<p>(a) 10000; (b) 24.01</p><p>(a) Retain the place requested and inspect the next digit: 10000. (b) Round directly at the requested place: 24.01.</p>",
+                "marking": "<ul><li>B1 <p>m1. 10000</p></li><li>B1 <p>m2. 24.01</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-114",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{0.0798}{0.0041}\\).</p>",
+                "solution": "<p>20</p><p>Round first: 0.0798 ≈ 0.08, 0.0041 ≈ 0.004. Then \\(\\frac{0.08}{0.004}\\) = 20.</p>",
+                "marking": "<ul><li>M1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>A1 <p>m2. Correct estimate 20 using the rounded values. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{8.17^{2}}{(1.89\\times 0.51)}\\).</p>",
+                "solution": "<p>64</p><p>Round first: 8.17 ≈ 8, 1.89 ≈ 2, 0.51 ≈ 0.5. Then \\(\\frac{8^{2}}{(2\\times 0.5)}\\) = 64.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 64. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Calculate 18.742 ÷ 0.0635. Write at least five significant figures of the quotient, then give the answer to 3 s.f.</p>",
+                "solution": "<p>295.15…; 295</p><p>18.742 ÷ 0.0635 = 295.149606… . The fourth significant digit is 1. Answer 295.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct calculator expression.</p></li><li>A1 <p>m2. 295.15… or at least five accurate significant figures. Depends on m1.</p></li><li>B1 <p>m3. 295 to 3 s.f.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-117",
+                "title": "Question 7",
+                "marks": 4,
+                "question": "<p>A workshop has 23.74 kg of material. Each complete kit uses 1.28 kg. (a) Find the maximum number of complete kits. (b) Find the mass remaining. (c) Explain the rounding decision.</p>",
+                "solution": "<p>18 kits; 0.70 kg</p><p>23.74 ÷ 1.28 = 18.546875. Only 18 complete kits are possible. 23.74 − 18 × 1.28 = 0.70 kg.</p>",
+                "marking": "<ul><li>M1 <p>m1. 23.74 ÷ 1.28.</p></li><li>A1 <p>m2. 18. Depends on m1.</p></li><li>B1 <p>m3. 0.70 kg.</p></li><li>B1 <p>m4. 19 complete kits would exceed the material.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-118",
+                "title": "Question 8",
+                "marks": 4,
+                "question": "<p>A formula is V = πr²h. Take π as 3 and round r = 2.84 and h = 5.18 to 1 s.f. (a) Estimate V. (b) Using the calculator π key and original values, find V to 3 s.f.</p>",
+                "solution": "<p>135; 131</p><p>Estimate: 3 × \\(3^{2}\\) × 5 = 135. Actual: π × 2.\\(84^{2}\\) × 5.18 = 131.255…; to 3 s.f., 131.</p>",
+                "marking": "<ul><li>B1 <p>m1. 3,3,5.</p></li><li>B1 <p>m2. 135.</p></li><li>M1 <p>m3. π × 2.\\(84^{2}\\) × 5.18.</p></li><li>A1 <p>m4. 131. Depends on m3.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-119",
+                "title": "Question 9",
+                "marks": 4,
+                "question": "<p>A hotel charges &#36;48.76 per room per night. 7 rooms are booked for 3 nights. (a) Estimate the cost by rounding the nightly price to 1 s.f. (b) Calculate the exact cost. (c) Is the estimate larger or smaller, and why?</p>",
+                "solution": "<p>&#36;1050; &#36;1023.96; larger</p><p>50 × 7 × 3 = 1050. Exact: 48.76 × 21 = 1023.96. The only changed positive factor increased.</p>",
+                "marking": "<ul><li>M1 <p>m1. 50 × 7 × 3.</p></li><li>A1 <p>m2. 1050. Depends on m1.</p></li><li>B1 <p>m3. 1023.96.</p></li><li>B1 <p>m4. Larger; price rounded upwards.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-est-v1-120",
+                "title": "Question 10",
+                "marks": 4,
+                "question": "<p>A student reports 82.735 ÷ 0.418 as 19.793. (a) Estimate the quotient using 1 s.f. (b) Explain why the report is unreasonable. (c) Calculate the correct quotient to 3 s.f.</p>",
+                "solution": "<p>200; about ten times too small; 198</p><p>80 ÷ 0.4 = 200. The reported value is about a tenth of this. Actual quotient 197.930622… gives 198.</p>",
+                "marking": "<ul><li>M1 <p>m1. 80 ÷ 0.4.</p></li><li>A1 <p>m2. 200. Depends on m1.</p></li><li>B1 <p>m3. Report is about ten times too small.</p></li><li>B1 <p>m4. 198.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "0580-estimation-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 28,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-estimation-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-est-v1-089",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(3.12^{2}+19.7\\times 0.48\\).</p>",
+                "solution": "<p>19</p><p>Round first: 3.12 ≈ 3, 19.7 ≈ 20, 0.48 ≈ 0.5. Then \\(3^{2}+20\\times 0.5\\) = 19.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 19. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-081",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Write 0.038049 correct to 3 significant figures.</p>",
+                "solution": "<p>0.0380</p><p>The first significant digit is the first non-zero digit. Retain 3 significant digit(s); the rounding unit before any carry is 0.0001. Round once to obtain 0.0380.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-077",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Write 284.6751 correct to 2 decimal places.</p>",
+                "solution": "<p>284.68</p><p>The rounding unit is 0.01. Compare 284.6751 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 284.68.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-090",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{298}{(2.94\\times 0.19)}\\).</p>",
+                "solution": "<p>500</p><p>Round first: 298 ≈ 300, 2.94 ≈ 3, 0.19 ≈ 0.2. Then \\(\\frac{300}{(3\\times 0.2)}\\) = 500.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 500. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-080",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Write 9.9991 correct to 2 decimal places.</p>",
+                "solution": "<p>10.00</p><p>The rounding unit is 0.01. Compare 9.9991 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 10.00.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-100",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>By rounding each given value to 1 s.f., estimate \\(\\sqrt{(49.2-9.83)\\times0.39}\\).</p>",
+                "solution": "<p>4</p><p>Round 49.2 → 50, 9.83 → 10, 0.39 → 0.4. \\(\\sqrt{(50-10)\\times0.4}=\\sqrt{16}=4\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. 50, 10 and 0.4 shown.</p></li><li>M1 <p>m2. Correct rounded expression under the square root.</p></li><li>A1 <p>m3. 4. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-099",
+                "title": "Question 7",
+                "marks": 2,
+                "question": "<p>Use a calculator to work out 73.86 ÷ 2.413. Give your answer correct to 3 significant figures. Show sufficient digits before rounding.</p>",
+                "solution": "<p>30.6</p><p>73.86 ÷ 2.413 = 30.609200166…; the fourth significant digit is 0. Answer 30.6.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct quotient.</p></li><li>A1 <p>m2. 30.6 with requested precision. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-087",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{(7.86-1.12)}{0.39}\\).</p>",
+                "solution": "<p>17.5</p><p>Round first: 7.86 ≈ 8, 1.12 ≈ 1, 0.39 ≈ 0.4. Then \\(\\frac{(8-1)}{0.4}\\) = 17.5.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 17.5. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-096",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A cyclist travels 57.2 km in 3.82 h. Estimate the speed by rounding to 1 s.f. Explain whether the estimate is definitely above or below the exact speed using only the directions of rounding.</p>",
+                "solution": "<p>15 km/h; cannot decide from directions alone</p><p>60 ÷ 4 = 15. Both numerator and denominator increased. These changes act in opposite directions, so their directions alone cannot determine the comparison.</p>",
+                "marking": "<ul><li>M1 <p>m1. 60 ÷ 4.</p></li><li>A1 <p>m2. 15 km/h. Depends on m1.</p></li><li>B1 <p>m3. Explains opposite effects on a quotient.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-095",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A store sells 48.7 kg of grain at &#36;2.91 per kg. (a) Estimate the revenue by rounding both values to 1 s.f. (b) Is the estimate greater or less than the exact revenue? Explain.</p>",
+                "solution": "<p>&#36;150; greater</p><p>(a) 50 × 3 = 150. (b) Both positive factors increased, so the estimate is greater.</p>",
+                "marking": "<ul><li>M1 <p>m1. 50 and 3 used.</p></li><li>A1 <p>m2. 150. Depends on m1.</p></li><li>B1 <p>m3. Greater, because both positive factors were rounded up.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-097",
+                "title": "Question 11",
+                "marks": 3,
+                "question": "<p>The price of 7 identical items is &#36;4.97 each. Calculate the total price, then give an estimate using 1 s.f. for the price per item. Explain why your estimate is sensible.</p>",
+                "solution": "<p>&#36;34.79; about &#36;35</p><p>Exact: 7 × 4.97 = 34.79. Estimate: 7 × 5 = 35. Both are close; the price was rounded up slightly.</p>",
+                "marking": "<ul><li>M1 <p>m1. 7 × 4.97.</p></li><li>A1 <p>m2. 34.79. Depends on m1.</p></li><li>B1 <p>m3. 35 with sensible explanation.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-086",
+                "title": "Question 12",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{0.0874\\times 399}{1.96}\\).</p>",
+                "solution": "<p>18</p><p>Round first: 0.0874 ≈ 0.09, 399 ≈ 400, 1.96 ≈ 2. Then \\(\\frac{0.09\\times 400}{2}\\) = 18.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 18. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-084",
+                "title": "Question 13",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{28.6\\times 0.48}{3.12}\\).</p>",
+                "solution": "<p>5</p><p>Round first: 28.6 ≈ 30, 0.48 ≈ 0.5, 3.12 ≈ 3. Then \\(\\frac{30\\times 0.5}{3}\\) = 5.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 5. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-079",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>Write 319499 correct to the nearest 1000.</p>",
+                "solution": "<p>319000</p><p>The rounding unit is 1000. Compare 319499 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 319000.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-098",
+                "title": "Question 15",
+                "marks": 3,
+                "question": "<p>A formula gives P = (a − b) × c. The values are a = 51.3, b = 48.9 and c = 8.1. Estimate P by rounding each value to 1 s.f., then explain why this estimate is poor.</p>",
+                "solution": "<p>0; subtraction of close values loses information</p><p>50 − 50 = 0, so 0 × 8 = 0. The original difference is 2.4, not zero; rounding both values to the same number destroys the difference.</p>",
+                "marking": "<ul><li>B1 <p>m1. 50, 50 and 8.</p></li><li>B1 <p>m2. 0.</p></li><li>B1 <p>m3. Identifies cancellation of close values.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-083",
+                "title": "Question 16",
+                "marks": 1,
+                "question": "<p>Write 176501 correct to the nearest 10000.</p>",
+                "solution": "<p>180000</p><p>The rounding unit is 10000. Compare 176501 with the adjacent multiples of this unit; choose the nearer one (halfway: away from zero). The answer is 180000.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-078",
+                "title": "Question 17",
+                "marks": 1,
+                "question": "<p>Write 0.00079496 correct to 3 significant figures.</p>",
+                "solution": "<p>0.000795</p><p>The first significant digit is the first non-zero digit. Retain 3 significant digit(s); the rounding unit before any carry is 0.000001. Round once to obtain 0.000795.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-094",
+                "title": "Question 18",
+                "marks": 3,
+                "question": "<p>A 15.3 m cable is cut into full lengths of 0.7 m. Find the maximum number of lengths and the unused cable length.</p>",
+                "solution": "<p>21 lengths; 0.6 m</p><p>15.3 ÷ 0.7 = 21 remainder 0.6 m. 21 × 0.7 = 14.7 m; 15.3 − 14.7 = 0.6 m.</p>",
+                "marking": "<ul><li>M1 <p>m1. 15.3 ÷ 0.7.</p></li><li>A1 <p>m2. 21 full lengths. Depends on m1.</p></li><li>B1 <p>m3. 0.6 m unused.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-088",
+                "title": "Question 19",
+                "marks": 2,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{5.91^{2}}{1.98}\\).</p>",
+                "solution": "<p>18</p><p>Round first: 5.91 ≈ 6, 1.98 ≈ 2. Then \\(\\frac{6^{2}}{2}\\) = 18.</p>",
+                "marking": "<ul><li>M1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>A1 <p>m2. Correct estimate 18 using the rounded values. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-085",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\((41.7+18.9)\\times 0.29\\).</p>",
+                "solution": "<p>18</p><p>Round first: 41.7 ≈ 40, 18.9 ≈ 20, 0.29 ≈ 0.3. Then \\((40+20)\\times 0.3\\) = 18.</p>",
+                "marking": "<ul><li>B1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>M1 <p>m2. Correct substitution and order of operations using rounded values.</p></li><li>A1 <p>m3. Correct estimate 18. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-091",
+                "title": "Question 21",
+                "marks": 2,
+                "question": "<p>By rounding each given number to 1 significant figure, estimate \\(\\frac{0.00489}{0.0206}\\).</p>",
+                "solution": "<p>0.25</p><p>Round first: 0.00489 ≈ 0.005, 0.0206 ≈ 0.02. Then \\(\\frac{0.005}{0.02}\\) = 0.25.</p>",
+                "marking": "<ul><li>M1 <p>m1. All given values rounded correctly to 1 significant figure.</p></li><li>A1 <p>m2. Correct estimate 0.25 using the rounded values. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-092",
+                "title": "Question 22",
+                "marks": 3,
+                "question": "<p>A display shows 6.848 kg. (a) Give the mass correct to 2 d.p. (b) A student rounds to 1 d.p. first, then to the nearest kg. Explain why intermediate rounding is generally unsafe.</p>",
+                "solution": "<p>(a) 6.85 kg; (b) intermediate rounding can change a later result.</p><p>(a) 6.848 ≈ 6.85. (b) For instance 6.49 rounds to 6 kg directly, but to 6.5 at 1 d.p. and then 7 kg. Round once to the required accuracy.</p>",
+                "marking": "<ul><li>B1 <p>m1. 6.85 kg.</p></li><li>B1 <p>m2. Recognises rounding twice may change the result.</p></li><li>B1 <p>m3. Valid example or explanation.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-093",
+                "title": "Question 23",
+                "marks": 3,
+                "question": "<p>A community centre needs chairs for 137 guests. Chairs are delivered in packs of 12. Find the minimum number of packs and the number of spare chairs.</p>",
+                "solution": "<p>12 packs; 7 spare</p><p>137 ÷ 12 = 11 remainder 5; 12 packs are needed. 12 × 12 − 137 = 7.</p>",
+                "marking": "<ul><li>M1 <p>m1. 137 ÷ 12.</p></li><li>A1 <p>m2. 12 packs. Depends on m1.</p></li><li>B1 <p>m3. 7 spare chairs.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-est-v1-082",
+                "title": "Question 24",
+                "marks": 1,
+                "question": "<p>Write 985.7 correct to 2 significant figures.</p>",
+                "solution": "<p>990</p><p>The first significant digit is the first non-zero digit. Retain 2 significant digit(s); the rounding unit before any carry is 10. Round once to obtain 990.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct rounded value in the requested form.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A coach holds 46 people. How many coaches are needed for 187 people?</p>",
+        "solution": [
+          "<p>187 ÷ 46 = 4 remainder 3. Four coaches seat 184. A fifth coach is needed. Answer: 5.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A 12.8 m roll is cut into pieces of 1.5 m. Find the maximum number of full pieces and the remaining length.</p>",
+        "solution": [
+          "<p>12.8 ÷ 1.5 = 8.533…; take 8 full pieces. Used length = 8 × 1.5 = 12 m; remainder = 0.8 m.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A calculator gives 27.38962 for a length in cm. Report to 3 s.f. and to 2 d.p.</p>",
+        "solution": [
+          "<p>To 3 s.f.: 27.4 cm. To 2 d.p.: 27.39 cm. The two instructions are different.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>A student writes 0.209 × 498 = 10.4082. Check by estimating.</p>",
+        "solution": [
+          "<p>0.2 × 500 = 100, so the reported value is about ten times too small. The exact product is 104.082. The estimate identifies the likely decimal-place error.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p><strong>Nearest unit:</strong> choose the nearest multiple of the rounding unit. E.g. 83 547 ≈ 84 000 to the nearest thousand. Round directly, not twice.</p><p><strong>Decimal places:</strong> count digits after the decimal point. 0.00689 ≈ 0.007 (3 d.p.); 8.995 ≈ 9.00 (2 d.p.). Retain required zeros.</p><p><strong>Significant figures:</strong> start at the first non-zero digit. 0.0007092 ≈ 0.000709 (3 s.f.); 0.0997 ≈ 0.10 (2 s.f.). Preserve magnitude and precision.</p><p><strong>Estimate:</strong> when instructed, round each input to 1 s.f. before calculation. For example, \\(\\frac{58.2\\times0.39}{2.98}\\approx\\frac{60\\times0.4}{3}=8\\).</p><p><strong>Direction:</strong> increasing two positive factors increases their product. A larger denominator decreases a positive quotient. Mixed changes may have an uncertain net effect. Close-value subtraction can lose all useful information after rounding.</p><p><strong>Context:</strong> minimum vehicles/boxes → round up if needed; maximum complete items → round down; money to cents → 2 d.p. when required. Keep full accuracy until the end of an exact calculation.</p><p><strong>Exam check:</strong> correct precision? input rounding shown? brackets preserved? sensible magnitude and units? Follow the requested accuracy. Bounds belong to Chapter 10.</p>",
+      "checks": "<ul><li>Rounding to the nearest whole number can undercount the containers you need or overcount the items you can cut.</li><li>Keep the units in the result. Copying the same digits with a different unit changes the stated quantity.</li><li>Rounding intermediate results can shift the final answer. Keep the unrounded result when it feeds another part.</li></ul>",
+      "examTip": "<p>Report the final answer to the right accuracy and include the correct units.</p>"
+    }
+  }
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { connection } from "next/server";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, standardFormPaperFilter } from "./square-model";
+import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, igcsePaperFilter } from "./square-model";
 import { cookies } from 'next/headers';
 import { COOKIE } from './security';
 import { resolveRequestView } from './view-lens';
@@ -159,7 +159,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
   if (topic && search.view !== "legacy" && !oldPractice) {
     await assertLessonVisible(null, topic.lessonId);
-    const paper = standardFormPaperFilter(topic) ? igcsePaperNumbers.find(n => String(n) === search.paper) : undefined;
+    const paper = igcsePaperFilter(topic) ? igcsePaperNumbers.find(n => String(n) === search.paper) : undefined;
     if (paper === 1 && standardFormCalculation(topic)) {
       redirect(topic.path.replace(topic.lessonId, standardFormConversionLesson) + "?paper=1#practice");
     }

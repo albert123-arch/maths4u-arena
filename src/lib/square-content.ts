@@ -17,7 +17,7 @@ import pack from "../../content/original/completing-square-20261105-v1.json";
 import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
-import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, standardFormCalculation, standardFormPaperFilter } from "./square-model";
+import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, standardFormCalculation, igcsePaperFilter } from "./square-model";
 import type { MarkingRow, SupportKind } from "./question-support-model";
 import { packageQuestions, packageTeaching, packageTopic } from "./content-package-content";
 import { legacyQuadraticsStudy, studyLayout } from "./authored-study";
@@ -125,7 +125,7 @@ export function squarePublicLesson(topic: QuadraticTopic, visible: ReadonlyMap<s
 export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), visible?: ReadonlyMap<string, string>, defer?: LessonSelection): SquareLesson<SquareQuestionSummary> {
   const packaged=packageTeaching(topic);
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
-  const paper = standardFormPaperFilter(topic) ? defer?.paper : undefined;
+  const paper = igcsePaperFilter(topic) ? defer?.paper : undefined;
   const allowed = (papers?: number[]) => !paper || !papers || papers.includes(paper);
   if (layout && paper) layout.study.sections = layout.study.sections.filter(s => allowed(s.paperNumbers)).map(s => ({
     ...s, blocks: s.blocks.map(b => b.kind === "paperTest" ? { ...b, questions: b.questions.filter(q => allowed(q.paperNumbers)) } : b),

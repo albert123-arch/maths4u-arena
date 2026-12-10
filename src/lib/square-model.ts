@@ -18,12 +18,13 @@ export type SquareQuestion = SquareQuestionSummary & { prompt: string; fields: S
 export type SquareExample = { title: string; question: string; solution: string; steps?: string[] };
 export type SquareLesson<Q extends SquareQuestionSummary = SquareQuestion> = { version: string; topic: QuadraticTopic; title: string; summaryHtml?: string; notes: string; examples: SquareExample[]; study?: StudyLesson; initialUid?: string; initialExamUid?: string; questions: Q[]; practicePaper?: number; draft?:boolean; navigation?:{directionPath:string;directionTitle:string;coursePath:string;courseTitle:string;courseCode?:string;chapterTitle:string;chapterPath?:string;topics:{key:string;title:string;path:string}[]} };
 export const igcsePaperNumbers = [1, 2, 3, 4] as const;
-export function standardFormPaperFilter(topic: QuadraticTopic) {
-  return topic.packageKey === "0580-number-standard-form" && topic.version !== "1.0.0";
+export function igcsePaperFilter(topic: QuadraticTopic) {
+  return (topic.packageKey === "0580-number-standard-form" || topic.packageKey === "0580-number-estimation") && topic.version !== "1.0.0";
 }
 export const standardFormConversionLesson = "igcse-0580-standard-form-large-numbers";
 export function standardFormCalculation(topic: QuadraticTopic) {
-  return topic.lessonId.endsWith("-multiply-divide") || topic.lessonId.endsWith("-add-subtract");
+  return topic.packageKey === "0580-number-standard-form" &&
+    (topic.lessonId.endsWith("-multiply-divide") || topic.lessonId.endsWith("-add-subtract"));
 }
 export type CheckEvent = { eventKey: string; uid: string; answers: Record<string, string>; helpUsed: boolean; at: number };
 export type CheckResult = { valid: boolean; correct: boolean; fields: Record<string, { correct: boolean; message: string; formatError?: true }>; error?: string };

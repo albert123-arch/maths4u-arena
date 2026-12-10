@@ -12,7 +12,7 @@ import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } fr
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
 import { firstStoredValue } from "@/lib/square-device-progress";
 import { questionTitle } from "@/lib/square-presentation";
-import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, standardFormPaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
+import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, igcsePaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
 
 import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
@@ -190,7 +190,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
       {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
     </header>
-    {!lesson.draft && standardFormPaperFilter(topic) && <nav className="row" aria-label="Standard form paper practice" style={{ flexWrap: "wrap" }}>
+    {!lesson.draft && igcsePaperFilter(topic) && <nav className="row" aria-label={topic.packageKey === "0580-number-estimation" ? "Estimation paper practice" : "Standard form paper practice"} style={{ flexWrap: "wrap" }}>
       <a href={topic.path + "#practice"} aria-current={!lesson.practicePaper ? "page" : undefined}>All practice</a>
       {igcsePaperNumbers.map(paper => {
         const path = paper === 1 && standardFormCalculation(topic)

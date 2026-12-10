@@ -55,4 +55,6 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 6 | `0580_Chapter06_The_Four_Operations.zip` | `0580-number-four-operations` | [Complete locally](arena-stage12g-four-operations.md) |
 | 7 | `0580_Chapter07_Indices_I.zip` | `0580-number-indices` | [Complete locally](arena-stage12g-indices-i.md) |
 | 8 | `0580_Chapter08_Standard_Form.zip` | `0580-number-standard-form` | [Complete locally](arena-stage12g-standard-form.md) |
-| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | Next |
+| 9 | `0580_Chapter09_Estimation.zip` | `0580-number-estimation` | [Complete locally](arena-stage12g-estimation.md) |
+
+All nine 0580 chapters are complete across 38 lessons. The isolated database contains 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The combined native suite passed 56 tests. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings. The authorized queue ends with Estimation.

@@ -8,7 +8,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("standard-form") }).strict(),
   z.object({ kind: z.literal("ordinary-decimal") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
-  z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(1).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
+  z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(0).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
   z.object({ kind: z.literal("percent") }).strict(),
   z.object({ kind: z.literal("mixed-number") }).strict(),
@@ -47,13 +47,17 @@ function decimalNotation(value: string) {
   return { expanded: sign + expanded, figures, ambiguous: !explicit && /0$/.test(digits) };
 }
 
-export function standardFormValue(input: string) {
-  if (input.length > 200) return;
+function scientificInput(input: string) {
   const superscript = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-  const raw = input.trim().replace(/[−–]/g, "-").replace(/\\times|[xX]/g, "×")
+  return input.trim().replace(/[−–]/g, "-").replace(/\\times|[xX]/g, "×")
     .replace(/\^\{([+-]?\d+)\}/g, "^$1")
     .replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, part => "^" + Array.from(part, c =>
       c === "⁻" ? "-" : c === "⁺" ? "+" : superscript.indexOf(c)).join(""));
+}
+
+export function standardFormValue(input: string) {
+  if (input.length > 200) return;
+  const raw = scientificInput(input);
   const match = /^(\d+(?:\.\d+)?)\s*(?:e\s*|[×*]\s*10\s*\^\s*)([+-]?\d{1,2})$/i.exec(raw);
   if (!match || compareRationalValues(match[1], "1") === -1 || compareRationalValues(match[1], "10") !== -1) return;
   const value = decimalNotation(match[1] + "e" + match[2])!;
@@ -185,7 +189,8 @@ export function checkIgcseFormat(
       return !!value && equivalent(value.numerator + "/" + value.denominator, expected);
     }
     case "significant-figures": {
-      const value = decimalNotation(raw);
+      if (raw.length > 200) return false;
+      const value = decimalNotation(ordinaryDecimal(raw) ?? scientificInput(raw));
       return !!value && equivalent(value.expanded, expected)
         && (value.figures === format.figures || value.ambiguous && /^\d+0$/.test(expected.replace(/^-/, "")));
     }
@@ -221,6 +226,10 @@ export function checkIgcseFormat(
         && equivalent(raw, expected);
     }
     case "decimal-form": {
+      if (format.places === 0) {
+        const value = ordinaryDecimal(raw);
+        return value !== undefined && /^[+-]?\d+$/.test(value) && compareRationalValues(value, expected) === 0;
+      }
       if (format.allowInteger && format.places === undefined && /^[+-]?\d+$/.test(raw)) return equivalent(raw, expected);
       const match = /^[+-]?\d*\.(\d+)$/.exec(raw);
       return !!match && (format.places === undefined || match[1].length === format.places) && equivalent(raw, expected);

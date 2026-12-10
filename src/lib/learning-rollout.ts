@@ -4,7 +4,7 @@ const readerCourses = new Set([mechanicsReaderSlug, "maths4u-9231-fp2", "maths4u
 const numberReaderPackages = new Set([
   "0580-number-types", "0580-number-sets", "0580-number-powers", "0580-number-equivalent-forms", "0580-number-ordering",
   "0580-number-four-operations", "0580-number-indices",
-  "0580-number-standard-form",
+  "0580-number-standard-form", "0580-number-estimation",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);
