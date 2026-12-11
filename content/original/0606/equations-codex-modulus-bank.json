@@ -1,0 +1,264 @@
+{
+  "version": "1.2.0",
+  "questions": [
+    {
+      "id": "M4U-0606-EIG-A02-01",
+      "family_uid": "m4u-0606-eig-a02",
+      "lesson": "linear-modulus-equations",
+      "title": "Isolate a modulus before solving",
+      "collection": "exam",
+      "prompt_html": "<p>Rewrite \\(2|3x+2|+3=11\\) in the form \\(|3x+2|=k\\). Then find every exact solution of the original equation.</p>",
+      "answer_html": "<p>\\(k=4\\). The solutions are \\(x=-2\\) and \\(x=2/3\\).</p>",
+      "solution_html": "<p>Subtract 3 and divide by 2 to find \\(|3x+2|=4\\).</p><p>Solve \\(3x+2=4\\) and \\(3x+2=-4\\) to get \\(x=2/3\\) and \\(x=-2\\).</p>",
+      "hint_html": "<p>Undo the addition and multiplication outside the modulus first.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Isolates the modulus and obtains \\(k=4\\).</p>"
+            },
+            {
+              "code": "M2",
+              "marks": 1,
+              "description_html": "<p>Uses both signed equations or an equivalent correct method.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both exact solutions and no extras.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A02-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A03-01",
+      "family_uid": "m4u-0606-eig-a03",
+      "lesson": "linear-modulus-equations",
+      "title": "Explain why a modulus equation has one root",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(|3x-6|=0\\). Explain why there is only one distinct solution.</p>",
+      "answer_html": "<p>\\(x=2\\). A modulus is zero only when its argument is zero.</p>",
+      "solution_html": "<p>For any real number \\(u\\), \\(|u|=0\\) exactly when \\(u=0\\).</p><p>Here this gives one linear equation, \\(3x-6=0\\), so \\(x=2\\) is the only solution.</p>",
+      "hint_html": "<p>What value can the expression inside a modulus have if the result is zero?</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Sets \\(3x-6=0\\) or uses equivalent correct branch equations.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact solution \\(x=2\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Explains why zero yields just one distinct equation or why both branches meet at the same solution.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A03-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A05-01",
+      "family_uid": "m4u-0606-eig-a05",
+      "lesson": "linear-modulus-equations",
+      "title": "Reject an extraneous root in a modulus equation",
+      "collection": "exam",
+      "prompt_html": "<p>Find the complete real solution set of \\(|x-1|=x-3\\). Explain how you ruled out any values that fail the original equation.</p>",
+      "answer_html": "<p>\\(\\emptyset\\).</p>",
+      "solution_html": "<p>The left side is nonnegative, so a solution must satisfy \\(x\\ge3\\).</p><p>For \\(x\\ge3\\), the left side is \\(x-1\\). The equation would require \\(x-1=x-3\\), which is impossible.</p><p>Alternatively, the other branch gives \\(x=2\\), which fails the original equation because its right side is negative.</p>",
+      "hint_html": "<p>A nonnegative expression cannot equal a negative expression. Where is the right side nonnegative?</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Requires \\(x\\ge3\\) or uses the correct two branch restrictions.</p>"
+            },
+            {
+              "code": "M2",
+              "marks": 1,
+              "description_html": "<p>Shows a contradiction on the valid branch or correctly checks and rejects the extraneous candidate.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Concludes that the solution set is empty.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A05-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A07-01",
+      "family_uid": "m4u-0606-eig-a07",
+      "lesson": "linear-modulus-equations",
+      "title": "Compare two distances from different centres",
+      "collection": "exam",
+      "prompt_html": "<p>Find every exact solution of \\(|2x-2|=|2x+4|\\). Explain why the equation has only one solution.</p>",
+      "answer_html": "<p>\\(x=-1/2\\).</p>",
+      "solution_html": "<p>Divide by 2 to get \\(|x-1|=|x+2|\\). This asks for the number at equal distance from 1 and \\(-2\\).</p><p>Their midpoint is \\(-1/2\\). It is the only point on a number line equidistant from two distinct fixed points.</p><p>Algebraically, the same-sign equation is impossible and the opposite-sign equation is \\(2x-2=-2x-4\\).</p>",
+      "hint_html": "<p>Both coefficients of \\(x\\) have magnitude 2. Can you interpret the moduli as distances?</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses equal distances, both signed equations or an equivalent difference-of-squares method.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact solution \\(x=-1/2\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Justifies uniqueness, for example by rejecting the same-sign case.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A07-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A08-01",
+      "family_uid": "m4u-0606-eig-a08",
+      "lesson": "linear-modulus-equations",
+      "title": "Identify a whole interval of coincident points",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(|x-1|=x-1\\) over the reals. State where the graphs of \\(y=|x-1|\\) and \\(y=x-1\\) coincide. Explain whether that interval includes its finite endpoint.</p>",
+      "answer_html": "<p>\\(x\\ge1\\). The graphs coincide on the right-hand branch including the vertex \\((1,0)\\).</p>",
+      "solution_html": "<p>For \\(x\\ge1\\), the modulus removes no negative sign and both expressions equal \\(x-1\\).</p><p>For \\(x<1\\), the modulus gives \\(1-x\\), which is positive, while \\(x-1\\) is negative.</p><p>At \\(x=1\\) both expressions are zero, so the endpoint is included.</p>",
+      "hint_html": "<p>Find where the expression inside the modulus is nonnegative. Check the zero separately.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Identifies the branch on which the inside expression is nonnegative.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the full interval \\(x\\ge1\\) or \\([1,\\infty)\\).</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Explains that the vertex belongs because both expressions equal zero there.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A08-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A09-01",
+      "family_uid": "m4u-0606-eig-a09",
+      "lesson": "linear-modulus-equations",
+      "title": "Recover a modulus centre and distance from the roots",
+      "collection": "exam",
+      "prompt_html": "<p>The two roots of \\(|x-h|=d\\), where \\(d>0\\), are \\(-5\\) and 3. Find \\(h\\) and \\(d\\) and show how the roots determine them.</p>",
+      "answer_html": "<p>\\(h=-1\\) and \\(d=4\\).</p>",
+      "solution_html": "<p>The two roots are at equal distance \\(d\\) on opposite sides of \\(h\\).</p><p>The midpoint is \\(h=(-5+3)/2=-1\\). The distance from \\(-1\\) to 3 is 4, so \\(d=4\\).</p>",
+      "hint_html": "<p>Mark the roots on a number line with the unknown centre halfway between them.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses the midpoint and half separation or solves the two endpoint equations.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains \\(h=-1\\).</p>"
+            },
+            {
+              "code": "A2",
+              "marks": 1,
+              "description_html": "<p>Obtains \\(d=4\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A09-01; exact solution, graph features and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-EIG-A10-01",
+      "family_uid": "m4u-0606-eig-a10",
+      "lesson": "linear-modulus-equations",
+      "title": "Sketch two modulus graphs and verify their intersections",
+      "collection": "exam",
+      "prompt_html": "<p>Draw accurate graphs of \\(y=|2x-4|\\) and \\(y=|x+1|\\) on the same labelled axes. Choose a scale that shows both vertices and both intersections. Read the coordinates of the intersections, then solve \\(|2x-4|=|x+1|\\) exactly.</p>",
+      "answer_html": "<p>\\((1,2)\\) and \\((5,6)\\). The exact solutions are \\(x=1\\) and \\(x=5\\).</p>",
+      "solution_html": "<p>Draw two V-shaped graphs with vertices \\((2,0)\\) and \\((-1,0)\\). Their intersections are \\((1,2)\\) and \\((5,6)\\).</p><p>Both sides of the equation are nonnegative. Squaring and subtracting gives \\(3x^2-18x+15=0\\), or \\(3(x-1)(x-5)=0\\).</p><p>Both values satisfy the original equation.</p>",
+      "hint_html": "<p>Mark the two vertices first at the zeros of the inside expressions, then find points on each side.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Draws both labelled V-shapes with correct vertices, the first twice as steep in magnitude as the second.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Marks both intersection points at \\((1,2)\\) and \\((5,6)\\) within the accuracy of the chosen sensible scale.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both exact roots using a correct algebraic method.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 04, M4U-0606-EIG-A10-01; exact solution, graph features and written criteria reviewed."
+    }
+  ]
+}
