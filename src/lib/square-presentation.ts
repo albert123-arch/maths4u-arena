@@ -23,6 +23,11 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.exponentialSequence) return {
+    en:"Enter an exact rule in n. Use ^ for powers and brackets around the full exponent or a negative base.",
+    ru:"Запишите точную формулу через n. Используйте ^ для степени и скобки вокруг показателя или отрицательного основания.",
+    placeholder:"6*(-2)^(n-1)",
+  };
   if (f.indexMonomial) return {
     en:"Give one monomial or an equivalent fraction. Use ^ for powers and brackets around a fractional index or whole denominator.",
     ru:"Запишите одночлен или равносильную дробь. Для степеней используйте ^, дробный показатель и весь знаменатель заключайте в скобки.",

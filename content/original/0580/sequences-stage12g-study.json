@@ -1,0 +1,1320 @@
+{
+  "igcse-0580-sequences-patterns": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-patterns-owner",
+        "title": "Patterns and term-to-term rules",
+        "label": "Patterns and term-to-term rules",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Recognise and continue patterns; distinguish constant difference, multiplier and changing differences.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A term-to-term rule uses the previous term. A position-to-term rule uses n. A short list does not mathematically determine a unique infinite sequence; use the stated or intended pattern.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-sequences-patterns-owner-check",
+            "title": "Your turn",
+            "prompt": "<p>In the sequence \\(5\\), \\(3\\), \\(1\\), \\(-1\\), a term-to-term rule adds a constant. Find the seventh term.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "-7",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>The first term has position 1, not 0. Check the pattern across all given terms.</p>",
+            "solution": "<ol><li><p>Common difference = \\(-2\\).</p></li><li><p>Six changes from term 1 give \\(-7\\).</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-patterns-lab",
+            "lab": "pattern",
+            "title": "Pattern builder"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not add the same difference when differences themselves change.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>The first term has position 1, not 0. Check the pattern across all given terms.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Continue the arithmetic sequence \\(15\\), \\(13\\), \\(11\\), \\(9\\). Write the next two terms.</p>",
+        "solution": [
+          "<p>The common difference is \\(-2\\).</p>",
+          "<p>Add \\(-2\\) twice to obtain \\(7\\), \\(5\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A sequence is \\(10\\), \\(15\\), \\(21\\), \\(28\\). Its successive differences increase by 1 each time. Find the next two terms.</p>",
+        "solution": [
+          "<p>First differences are \\(5\\), \\(6\\), \\(7\\).</p>",
+          "<p>The next differences are \\(8\\) and \\(9\\).</p>",
+          "<p>The next terms are \\(36\\), \\(45\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How do I count the part that grows?</h2><p>A drawing can change in one place and stay the same somewhere else. Count those two parts separately.</p><p>In the lights diagram each stage adds one panel containing three lights. The two end lights stay in every stage. The first three totals are 5, 8 and 11.</p><h2>What operation takes me to the next term?</h2><p>A term-to-term rule tells you what to do to one value to get the next. It needs a starting value before you can use it.</p><p>For a constant-step pattern, subtract the earlier term from the later one. Keep the sign. For alternating rules, identify which of the two actions comes next.</p><h2>What if the gaps change or I need two terms?</h2><p>Some patterns have their own rule for the gaps. For other patterns, add the two terms immediately before the gap.</p><p>If the gaps increase by the same amount, extend the row of gaps first. If the rule says to add the two previous terms, use their values directly.</p><h2>How can I compare two patterns?</h2><p>Place the position numbers above the terms before you compare. A relationship between two patterns usually refers to matching positions.</p><p>If pattern B has twice as many pieces as A plus three more, find A at the required stage first. Double its count and add three.</p><h2>Quick worked example</h2><p>A row of signs has 8 end lights altogether. At stage \\(n\\) it also has 2 lights in each of \\(n\\) repeated panels. The first three totals are \\(10,\\;12,\\;14\\). How many lights are there at stage 13?</p><p>The panels give \\(2n\\) lights at stage \\(n\\). The end lights do not change.</p><p>Use \\(2n+8\\). For stage 13, the total is \\(34\\).</p><p><img src=\"/assets/study/0580/sequences/growing-light-pattern.svg\" width=\"295\" alt=\"Stages 1, 2 and 3 use one, two and three panels respectively. Each panel has three lights. Each stage has two gold end lights.\"></p><h3>Quick check</h3><p>The first five terms are \\(12\\), \\(-24\\), \\(48\\), \\(-96\\), \\(192\\). The intended term-to-term rule is multiplication by a constant. Find the multiplier.</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(-2\\)</p>",
+      "examTip": "<p>Label the stage and separate the fixed pieces from the repeating ones. When a pattern is drawn, check your rule against two stages.</p>"
+    }
+  },
+  "igcse-0580-sequences-linear-nth": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-linear-nth-owner",
+        "title": "Linear nth terms",
+        "label": "Linear nth terms",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Derive, use and reverse a linear position rule.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a constant difference d and first term a, \\(T_{n}\\) = dn + (a − d). To find a position, solve \\(T_{n}\\) = value and check that n is a positive integer.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>The rule is \\(7 - 5 n\\). Is \\(-57\\) a term? Justify your answer.</p><ol><li><p>Solve \\(7 - 5 n = -57\\).</p></li><li><p>This gives n = \\(\\frac{64}{5}\\).</p></li><li><p>The position is not a positive integer, so it is not a term.</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-linear-nth-lab",
+            "lab": "linear",
+            "title": "Nth-term explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The nth term is not the common difference; n starts at 1.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a negative d for decreasing sequences. Substitution at \\(n = 1\\) and \\(n = 2\\) is a useful check.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-sequences-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Non-calculator. Allow 40 minutes for 27 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-sequences-test-A",
+            "questions": [
+              {
+                "id": "M4U-0580-PKG25-01-T001",
+                "title": "Question 1",
+                "marks": 2,
+                "question": "<p>Continue the arithmetic sequence \\(6\\), \\(12\\), \\(18\\), \\(24\\). Write the next two terms.</p>",
+                "solution": "<p>\\(30, 36\\)</p><ol><li><p>The common difference is \\(6\\).</p></li><li><p>Add \\(6\\) twice to obtain \\(30\\), \\(36\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies constant difference</p></li><li>A1 <p>both next terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-T002",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>The first five terms are \\(3\\), \\(-6\\), \\(12\\), \\(-24\\), \\(48\\). The intended term-to-term rule is multiplication by a constant. Find the multiplier.</p>",
+                "solution": "<p>\\(-2\\)</p><ol><li><p>Divide the second term by the first: \\(-6/3\\) = \\(-2\\).</p></li><li><p>The same ratio works for consecutive terms.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>consecutive ratio</p></li><li>A1 <p>multiplier</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-T003",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A sequence is \\(12\\), \\(17\\), \\(23\\), \\(30\\). Its successive differences increase by 1 each time. Find the next two terms.</p>",
+                "solution": "<p>\\(38, 47\\)</p><ol><li><p>First differences are \\(5\\), \\(6\\), \\(7\\).</p></li><li><p>The next differences are \\(8\\) and \\(9\\).</p></li><li><p>The next terms are \\(38\\), \\(47\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>finds increasing differences</p></li><li>M1 <p>correct next differences</p></li><li>A1 <p>two terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-T004",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>In the sequence \\(10\\), \\(12\\), \\(14\\), \\(16\\), a term-to-term rule adds a constant. Find the seventh term.</p>",
+                "solution": "<p>\\(22\\)</p><ol><li><p>Common difference = \\(2\\).</p></li><li><p>Six changes from term 1 give \\(22\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>finds difference</p></li><li>A1 <p>seventh term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T001",
+                "title": "Question 5",
+                "marks": 2,
+                "question": "<p>Find the nth term of the linear sequence \\(2\\), \\(7\\), \\(12\\), \\(17\\), \\(22\\).</p>",
+                "solution": "<p>\\(5 n - 3\\)</p><ol><li><p>Difference = \\(5\\) so start with \\(5 n\\).</p></li><li><p>At \\(n = 1\\), the correction is \\(-3\\).</p></li><li><p>The rule is \\(5 n - 3\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>coefficient from difference</p></li><li>A1 <p>correct nth term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T002",
+                "title": "Question 6",
+                "marks": 2,
+                "question": "<p>A sequence has nth term \\(5 n - 8\\). Find term 8.</p>",
+                "solution": "<p>\\(32\\)</p><ol><li><p>Substitute \\(8\\) for n.</p></li><li><p>The result is \\(32\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>substitution</p></li><li>A1 <p>term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T003",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>The nth term is \\(3 n + 7\\). Which position contains \\(34\\)?</p>",
+                "solution": "<p>\\(9\\)</p><ol><li><p>Solve \\(3 n + 7 = 34\\).</p></li><li><p>\\(3 n\\) = \\(27\\) gives n = \\(9\\).</p></li><li><p>This is a positive integer position.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>equation</p></li><li>M1 <p>isolate n</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T004",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>The rule is \\(6 n - 6\\). Is \\(67\\) a term? Justify your answer.</p>",
+                "solution": "<p>No; solving gives \\(n = 73/6\\), which is not an integer.</p><ol><li><p>Solve \\(6 n - 6 = 67\\).</p></li><li><p>This gives n = \\(\\frac{73}{6}\\).</p></li><li><p>The position is not a positive integer, so it is not a term.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>sets up equation</p></li><li>A1 <p>non-integer position</p></li><li>R1 <p>concludes no</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T001",
+                "title": "Question 9",
+                "marks": 2,
+                "question": "<p>This sequence is a constant multiple of \\(n^3\\), plus a constant: \\(-3\\), \\(4\\), \\(23\\), \\(60\\). Find its nth term.</p>",
+                "solution": "<p>\\(n^{3} - 4\\)</p><ol><li><p>Compare with the \\(3th\\) powers \\(1\\), \\(8\\), \\(27\\), \\(64\\).</p></li><li><p>The scale factor is \\(1\\), and the shift is \\(-4\\).</p></li><li><p>Check at \\(n = 4\\): \\(60\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies power scale</p></li><li>A1 <p>correct rule</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T002",
+                "title": "Question 10",
+                "marks": 2,
+                "question": "<p>Find term 18 of the sequence with nth term \\(n^{3} - 9\\).</p>",
+                "solution": "<p>\\(5823\\)</p><ol><li><p>Substitute n = \\(18\\) before taking the power.</p></li><li><p>Result = \\(5823\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>substitution</p></li><li>A1 <p>value</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T003",
+                "title": "Question 11",
+                "marks": 2,
+                "question": "<p>The rule is \\(n^{3} - 1\\). Find the position of \\(63\\).</p>",
+                "solution": "<p>\\(4\\)</p><ol><li><p>Isolate \\(n^3\\): \\(64\\).</p></li><li><p>Take the positive \\(3th\\) root to obtain \\(4\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>isolate power</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T004",
+                "title": "Question 12",
+                "marks": 2,
+                "question": "<p>Write the first four terms of the sequence \\(n^{3} - 4\\).</p>",
+                "solution": "<p>\\(-3, 4, 23, 60\\)</p><ol><li><p>Substitute \\(n = 1\\), 2, 3 and 4.</p></li><li><p>The terms are \\(-3\\), \\(4\\), \\(23\\), \\(60\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>uses correct positions</p></li><li>A1 <p>all four terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-sequences-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Non-calculator. Allow 40 minutes for 29 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-sequences-test-B",
+            "questions": [
+              {
+                "id": "M4U-0580-PKG25-01-T005",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A row of connected tile patterns has \\(7\\), \\(11\\), \\(15\\), \\(19\\) tiles in figures 1–4. Each new figure adds the same number. How many tiles are in figure 10?</p>",
+                "solution": "<p>\\(43\\)</p><ol><li><p>Each figure adds \\(4\\) tiles.</p></li><li><p>Figure 10 has \\(7+9\\times 4\\) = \\(43\\) tiles.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>constant increase</p></li><li>M1 <p>number of increases</p></li><li>A1 <p>correct count</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-T006",
+                "title": "Question 2",
+                "marks": 2,
+                "question": "<p>Continue the arithmetic sequence \\(3\\), \\(-2\\), \\(-7\\), \\(-12\\). Write the next two terms.</p>",
+                "solution": "<p>\\(-17, -22\\)</p><ol><li><p>The common difference is \\(-5\\).</p></li><li><p>Add \\(-5\\) twice to obtain \\(-17\\), \\(-22\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies constant difference</p></li><li>A1 <p>both next terms</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T005",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Term 6 of a linear sequence is \\(-32\\); term 8 is \\(-42\\). Find its nth term.</p>",
+                "solution": "<p>\\(- 5 n - 2\\)</p><ol><li><p>Divide the change in value by \\(2\\) to find d = \\(-5\\).</p></li><li><p>Substitute position 6 in dn + c to obtain c = \\(-2\\).</p></li><li><p>The rule is \\(- 5 n - 2\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>divide changes</p></li><li>M1 <p>constant term</p></li><li>A1 <p>nth term</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-T006",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>Find the nth term of the linear sequence \\(12\\), \\(16\\), \\(20\\), \\(24\\), \\(28\\).</p>",
+                "solution": "<p>\\(4 n + 8\\)</p><ol><li><p>Difference = \\(4\\) so start with \\(4 n\\).</p></li><li><p>At \\(n = 1\\), the correction is \\(8\\).</p></li><li><p>The rule is \\(4 n + 8\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>coefficient from difference</p></li><li>A1 <p>correct nth term</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T005",
+                "title": "Question 5",
+                "marks": 2,
+                "question": "<p>A sequence U has nth term \\(n^{3}\\). Sequence V has every term 10 more than the matching term of U. Find the nth term of V.</p>",
+                "solution": "<p>\\(n^{3} + 10\\)</p><ol><li><p>Add \\(10\\) to the entire formula.</p></li><li><p>V has rule \\(n^{3} + 10\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>combines matching terms</p></li><li>A1 <p>expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-T006",
+                "title": "Question 6",
+                "marks": 2,
+                "question": "<p>This sequence is a constant multiple of \\(n^2\\), plus a constant: \\(7\\), \\(16\\), \\(31\\), \\(52\\). Find its nth term.</p>",
+                "solution": "<p>\\(3 n^{2} + 4\\)</p><ol><li><p>Compare with the \\(2th\\) powers \\(1\\), \\(4\\), \\(9\\), \\(16\\).</p></li><li><p>The scale factor is \\(3\\), and the shift is \\(4\\).</p></li><li><p>Check at \\(n = 4\\): \\(52\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies power scale</p></li><li>A1 <p>correct rule</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-T001",
+                "title": "Question 7",
+                "marks": 4,
+                "question": "<p>Find the nth term of this quadratic sequence: \\(1\\), \\(11\\), \\(29\\), \\(55\\), \\(89\\), \\(131\\).</p>",
+                "solution": "<p>\\(4 n^{2} - 2 n - 1\\)</p><ol><li><p>Constant second difference is \\(8\\), hence leading coefficient is \\(4\\).</p></li><li><p>Subtract \\(4 n^{2}\\) from the terms to give \\(-3\\), \\(-5\\), \\(-7\\), \\(-9\\).</p></li><li><p>The remaining sequence is linear with rule \\(- 2 n - 1\\).</p></li><li><p>Combine to get \\(4 n^{2} - 2 n - 1\\); check at position 5: \\(89\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>leading difference</p></li><li>M1 <p>leading coefficient</p></li><li>M1 <p>subtract and recover remainder</p></li><li>A1 <p>full expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-T002",
+                "title": "Question 8",
+                "marks": 2,
+                "question": "<p>For the quadratic sequence \\(11\\), \\(25\\), \\(47\\), \\(77\\), \\(115\\), find the coefficient of \\(n^{2}\\).</p>",
+                "solution": "<p>\\(4\\)</p><ol><li><p>Second differences: \\(8\\), \\(8\\), \\(8\\).</p></li><li><p>The coefficient is \\(8\\) ÷ 2 = \\(4\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>second difference</p></li><li>A1 <p>coefficient</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-T001",
+                "title": "Question 9",
+                "marks": 2,
+                "question": "<p>The terms \\(3\\), \\(9\\), \\(27\\), \\(81\\) follow a constant-ratio rule. Find the nth term.</p>",
+                "solution": "<p>\\(3^{n}\\)</p><ol><li><p>First term = \\(3\\), multiplier = \\(3\\).</p></li><li><p>Use first term × multiplier to power \\(n-1\\): \\(3 \\cdot 3^{n - 1}\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>ratio and first term</p></li><li>A1 <p>nth term</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-T002",
+                "title": "Question 10",
+                "marks": 2,
+                "question": "<p>A sequence has first term \\(7\\) and multiplier \\(4\\). Find its sixth term.</p>",
+                "solution": "<p>\\(7168\\)</p><ol><li><p>There are five multiplications after the first term.</p></li><li><p>\\(7168\\) is the sixth term.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>exponent 5</p></li><li>A1 <p>value</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-T001",
+                "title": "Question 11",
+                "marks": 2,
+                "question": "<p>U has nth term \\(4 n - 6\\), and V has nth term \\(4 n^{2} - 5\\). Find the nth term of U + V.</p>",
+                "solution": "<p>\\(4 n^{2} + 4 n - 11\\)</p><ol><li><p>Add the expressions at the same position.</p></li><li><p>Collect like terms: \\(4 n^{2} + 4 n - 11\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>adds rules</p></li><li>A1 <p>simplified expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-T002",
+                "title": "Question 12",
+                "marks": 3,
+                "question": "<p>The nth term of U is \\(3 n^{2} + 4\\). Define \\(V_{n}\\) = \\(U_{n+1}\\) − \\(U_{n}\\). Find a formula for \\(V_{n}\\).</p>",
+                "solution": "<p>\\(6 n + 3\\)</p><ol><li><p>\\(U_{n+1}\\) = \\(3 \\left(n + 1\\right)^{2} + 4\\).</p></li><li><p>Subtract \\(3 n^{2} + 4\\) and expand to get \\(6 n + 3\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>correct shifted substitution</p></li><li>M1 <p>subtracts rules</p></li><li>A1 <p>expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-sequences-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-sequences-mixed",
+            "questions": [
+              {
+                "id": "M4U-0580-PKG25-06-Q012",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>The nth term of U is \\(3 n^{2} + 2\\). Define \\(V_{n}\\) = \\(U_{n+1}\\) − \\(U_{n}\\). Find a formula for \\(V_{n}\\).</p>",
+                "solution": "<p>\\(6 n + 3\\)</p><ol><li><p>\\(U_{n+1}\\) = \\(3 \\left(n + 1\\right)^{2} + 2\\).</p></li><li><p>Subtract \\(3 n^{2} + 2\\) and expand to get \\(6 n + 3\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>correct shifted substitution</p></li><li>M1 <p>subtracts rules</p></li><li>A1 <p>expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-Q018",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A sequence is \\(5\\), \\(7\\), \\(10\\), \\(14\\). Its successive differences increase by 1 each time. Find the next two terms.</p>",
+                "solution": "<p>\\(19, 25\\)</p><ol><li><p>First differences are \\(2\\), \\(3\\), \\(4\\).</p></li><li><p>The next differences are \\(5\\) and \\(6\\).</p></li><li><p>The next terms are \\(19\\), \\(25\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>finds increasing differences</p></li><li>M1 <p>correct next differences</p></li><li>A1 <p>two terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-Q012",
+                "title": "Question 3",
+                "marks": 2,
+                "question": "<p>A sequence has first term \\(2\\) and multiplier \\(3\\). Find its sixth term.</p>",
+                "solution": "<p>\\(486\\)</p><ol><li><p>There are five multiplications after the first term.</p></li><li><p>\\(486\\) is the sixth term.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>exponent 5</p></li><li>A1 <p>value</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-Q018",
+                "title": "Question 4",
+                "marks": 2,
+                "question": "<p>\\(U_{n}\\) = \\(12 n + 2\\) and \\(V_{n}\\) = \\(3 \\cdot 2^{n - 1}\\). Find \\(U_{4}\\) + \\(V_{4}\\).</p>",
+                "solution": "<p>\\(74\\)</p><ol><li><p>Evaluate each at n = \\(4\\): \\(50\\) and \\(24\\).</p></li><li><p>Sum = \\(74\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>evaluates both terms</p></li><li>A1 <p>sum</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-Q009",
+                "title": "Question 5",
+                "marks": 2,
+                "question": "<p>The nth term of a quadratic sequence is \\(4 n^{2} + 2 n\\). Find the constant second difference.</p>",
+                "solution": "<p>\\(8\\)</p><ol><li><p>The \\(n^{2}\\) coefficient is \\(4\\).</p></li><li><p>The second difference is twice that, \\(8\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>uses second-difference rule</p></li><li>A1 <p>result</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-Q020",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A row of connected tile patterns has \\(9\\), \\(15\\), \\(21\\), \\(27\\) tiles in figures 1–4. Each new figure adds the same number. How many tiles are in figure 18?</p>",
+                "solution": "<p>\\(111\\)</p><ol><li><p>Each figure adds \\(6\\) tiles.</p></li><li><p>Figure 18 has \\(9+17\\times 6\\) = \\(111\\) tiles.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>constant increase</p></li><li>M1 <p>number of increases</p></li><li>A1 <p>correct count</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-Q006",
+                "title": "Question 7",
+                "marks": 4,
+                "question": "<p>Find the nth term of this quadratic sequence: \\(-2\\), \\(4\\), \\(12\\), \\(22\\), \\(34\\), \\(48\\).</p>",
+                "solution": "<p>\\(n^{2} + 3 n - 6\\)</p><ol><li><p>Constant second difference is \\(2\\), hence leading coefficient is \\(1\\).</p></li><li><p>Subtract \\(n^{2}\\) from the terms to give \\(-3\\), \\(0\\), \\(3\\), \\(6\\).</p></li><li><p>The remaining sequence is linear with rule \\(3 n - 6\\).</p></li><li><p>Combine to get \\(n^{2} + 3 n - 6\\); check at position 5: \\(34\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>leading difference</p></li><li>M1 <p>leading coefficient</p></li><li>M1 <p>subtract and recover remainder</p></li><li>A1 <p>full expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-Q009",
+                "title": "Question 8",
+                "marks": 2,
+                "question": "<p>Write the first four terms of the sequence \\(3 n^{3} + 7\\).</p>",
+                "solution": "<p>\\(10, 31, 88, 199\\)</p><ol><li><p>Substitute \\(n = 1\\), 2, 3 and 4.</p></li><li><p>The terms are \\(10\\), \\(31\\), \\(88\\), \\(199\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>uses correct positions</p></li><li>A1 <p>all four terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-Q006",
+                "title": "Question 9",
+                "marks": 2,
+                "question": "<p>Find the nth term of the linear sequence \\(3\\), \\(8\\), \\(13\\), \\(18\\), \\(23\\).</p>",
+                "solution": "<p>\\(5 n - 2\\)</p><ol><li><p>Difference = \\(5\\) so start with \\(5 n\\).</p></li><li><p>At \\(n = 1\\), the correction is \\(-2\\).</p></li><li><p>The rule is \\(5 n - 2\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>coefficient from difference</p></li><li>A1 <p>correct nth term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-Q020",
+                "title": "Question 10",
+                "marks": 2,
+                "question": "<p>A sequence U has nth term \\(2 n^{3}\\). Sequence V has every term 9 more than the matching term of U. Find the nth term of V.</p>",
+                "solution": "<p>\\(2 n^{3} + 9\\)</p><ol><li><p>Add \\(9\\) to the entire formula.</p></li><li><p>V has rule \\(2 n^{3} + 9\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>combines matching terms</p></li><li>A1 <p>expression</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-Q009",
+                "title": "Question 11",
+                "marks": 2,
+                "question": "<p>In the sequence \\(4\\), \\(-1\\), \\(-6\\), \\(-11\\), a term-to-term rule adds a constant. Find the seventh term.</p>",
+                "solution": "<p>\\(-26\\)</p><ol><li><p>Common difference = \\(-5\\).</p></li><li><p>Six changes from term 1 give \\(-26\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>finds difference</p></li><li>A1 <p>seventh term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-Q006",
+                "title": "Question 12",
+                "marks": 2,
+                "question": "<p>The terms \\(8\\), \\(24\\), \\(72\\), \\(216\\) follow a constant-ratio rule. Find the nth term.</p>",
+                "solution": "<p>\\(8 \\cdot 3^{n - 1}\\)</p><ol><li><p>First term = \\(8\\), multiplier = \\(3\\).</p></li><li><p>Use first term × multiplier to power \\(n-1\\): \\(8 \\cdot 3^{n - 1}\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>ratio and first term</p></li><li>A1 <p>nth term</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-Q009",
+                "title": "Question 13",
+                "marks": 3,
+                "question": "<p>Two linear sequences have rules \\(5 n + 4\\) and \\(14\\). Find the position where the two terms are equal.</p>",
+                "solution": "<p>\\(2\\)</p><ol><li><p>Equate the rules: \\(5 n + 4 = 14\\).</p></li><li><p>Rearrange to get \\(- 5 n\\) = \\(-10\\).</p></li><li><p>n = \\(2\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>equates rules</p></li><li>M1 <p>rearranges</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-Q009",
+                "title": "Question 14",
+                "marks": 3,
+                "question": "<p>The sequence \\(11\\), \\(14\\), \\(20\\), \\(32\\) is obtained by adding \\(8\\) to each term of a constant-ratio sequence. Find its nth term.</p>",
+                "solution": "<p>\\(3 \\cdot 2^{n - 1} + 8\\)</p><ol><li><p>Subtract \\(8\\) to get \\(3\\), \\(6\\), \\(12\\), \\(24\\).</p></li><li><p>The unshifted rule is \\(3 \\cdot 2^{n - 1}\\).</p></li><li><p>Add the shift back: \\(3 \\cdot 2^{n - 1} + 8\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>undo shift</p></li><li>M1 <p>exponential rule</p></li><li>A1 <p>full rule</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-Q018",
+                "title": "Question 15",
+                "marks": 2,
+                "question": "<p>The nth term is \\(8 \\cdot 2^{n - 1}\\). Find the position of \\(64\\).</p>",
+                "solution": "<p>\\(4\\)</p><ol><li><p>Divide by the initial value \\(8\\) to get \\(8\\).</p></li><li><p>This is multiplier \\(2\\) to power \\(3\\).</p></li><li><p>n = \\(4\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>isolates power</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-Q006",
+                "title": "Question 16",
+                "marks": 2,
+                "question": "<p>This sequence is a constant multiple of \\(n^3\\), plus a constant: \\(6\\), \\(27\\), \\(84\\), \\(195\\). Find its nth term.</p>",
+                "solution": "<p>\\(3 n^{3} + 3\\)</p><ol><li><p>Compare with the \\(3th\\) powers \\(1\\), \\(8\\), \\(27\\), \\(64\\).</p></li><li><p>The scale factor is \\(3\\), and the shift is \\(3\\).</p></li><li><p>Check at \\(n = 4\\): \\(195\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies power scale</p></li><li>A1 <p>correct rule</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-Q020",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>Term 4 of a linear sequence is \\(-6\\); term 8 is \\(-18\\). Find its nth term.</p>",
+                "solution": "<p>\\(6 - 3 n\\)</p><ol><li><p>Divide the change in value by \\(4\\) to find d = \\(-3\\).</p></li><li><p>Substitute position 4 in dn + c to obtain c = \\(6\\).</p></li><li><p>The rule is \\(6 - 3 n\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>divide changes</p></li><li>M1 <p>constant term</p></li><li>A1 <p>nth term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-Q020",
+                "title": "Question 18",
+                "marks": 3,
+                "question": "<p>A sequence is the sum of the square numbers and a linear sequence. Its first four terms are \\(11\\), \\(25\\), \\(41\\), \\(59\\). Find its nth term.</p>",
+                "solution": "<p>\\(n^{2} + 11 n - 1\\)</p><ol><li><p>Subtract square numbers to obtain \\(10\\), \\(21\\), \\(32\\), \\(43\\).</p></li><li><p>The remaining rule is \\(11 n - 1\\).</p></li><li><p>Add \\(n^{2}\\): \\(n^{2} + 11 n - 1\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>subtracts squares</p></li><li>M1 <p>linear remainder</p></li><li>A1 <p>complete rule</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-Q006",
+                "title": "Question 19",
+                "marks": 2,
+                "question": "<p>Continue the arithmetic sequence \\(8\\), \\(10\\), \\(12\\), \\(14\\). Write the next two terms.</p>",
+                "solution": "<p>\\(16, 18\\)</p><ol><li><p>The common difference is \\(2\\).</p></li><li><p>Add \\(2\\) twice to obtain \\(16\\), \\(18\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>identifies constant difference</p></li><li>A1 <p>both next terms</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-Q009",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>The rule is \\(2 n + 2\\). Is \\(21\\) a term? Justify your answer.</p>",
+                "solution": "<p>No; solving gives \\(n = 19/2\\), which is not an integer.</p><ol><li><p>Solve \\(2 n + 2 = 21\\).</p></li><li><p>This gives n = \\(\\frac{19}{2}\\).</p></li><li><p>The position is not a positive integer, so it is not a term.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>sets up equation</p></li><li>A1 <p>non-integer position</p></li><li>R1 <p>concludes no</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-01-Q012",
+                "title": "Question 21",
+                "marks": 2,
+                "question": "<p>The first five terms are \\(15\\), \\(-30\\), \\(60\\), \\(-120\\), \\(240\\). The intended term-to-term rule is multiplication by a constant. Find the multiplier.</p>",
+                "solution": "<p>\\(-2\\)</p><ol><li><p>Divide the second term by the first: \\(-30/15\\) = \\(-2\\).</p></li><li><p>The same ratio works for consecutive terms.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>consecutive ratio</p></li><li>A1 <p>multiplier</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-Q018",
+                "title": "Question 22",
+                "marks": 4,
+                "question": "<p>Find the nth term of this cubic sequence: \\(8\\), \\(40\\), \\(122\\), \\(278\\), \\(532\\), \\(908\\).</p>",
+                "solution": "<p>\\(4 n^{3} + n^{2} + n + 2\\)</p><ol><li><p>Constant third difference is \\(24\\), hence leading coefficient is \\(4\\).</p></li><li><p>Subtract \\(4 n^{3}\\) from the terms to give \\(4\\), \\(8\\), \\(14\\), \\(22\\).</p></li><li><p>The remainder has second difference \\(2\\), so subtract \\(n^{2}\\); remaining terms have rule \\(n + 2\\).</p></li><li><p>Combine to get \\(4 n^{3} + n^{2} + n + 2\\); check at position 5: \\(532\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>leading difference</p></li><li>M1 <p>leading coefficient</p></li><li>M1 <p>subtract and recover remainder</p></li><li>A1 <p>full expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-Q018",
+                "title": "Question 23",
+                "marks": 3,
+                "question": "<p>The nth term is \\(6 - 2 n\\). Which position contains \\(-24\\)?</p>",
+                "solution": "<p>\\(15\\)</p><ol><li><p>Solve \\(6 - 2 n = -24\\).</p></li><li><p>\\(- 2 n\\) = \\(-30\\) gives n = \\(15\\).</p></li><li><p>This is a positive integer position.</p></li></ol>",
+                "marking": "<ul><li>M1 <p>equation</p></li><li>M1 <p>isolate n</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-Q018",
+                "title": "Question 24",
+                "marks": 2,
+                "question": "<p>The rule is \\(n^{2} + 6\\). Find the position of \\(15\\).</p>",
+                "solution": "<p>\\(3\\)</p><ol><li><p>Isolate \\(n^2\\): \\(9\\).</p></li><li><p>Take the positive \\(2th\\) root to obtain \\(3\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>isolate power</p></li><li>A1 <p>position</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-06-Q006",
+                "title": "Question 25",
+                "marks": 2,
+                "question": "<p>U has nth term \\(7 n + 7\\), and V has nth term \\(2 n^{2} - 2\\). Find the nth term of U + V.</p>",
+                "solution": "<p>\\(2 n^{2} + 7 n + 5\\)</p><ol><li><p>Add the expressions at the same position.</p></li><li><p>Collect like terms: \\(2 n^{2} + 7 n + 5\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>adds rules</p></li><li>A1 <p>simplified expression</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-05-Q020",
+                "title": "Question 26",
+                "marks": 2,
+                "question": "<p>A sequence starts \\(4\\). Each term is multiplied by \\(2\\) to get the next. Give terms 3, 4 and 5.</p>",
+                "solution": "<p>\\(16, 32, 64\\)</p><ol><li><p>Multiply successively by \\(2\\).</p></li><li><p>Terms 3–5: \\(16\\), \\(32\\), \\(64\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>applies repeated multiplication</p></li><li>A1 <p>three terms</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-Q012",
+                "title": "Question 27",
+                "marks": 2,
+                "question": "<p>For the quadratic sequence \\(-7\\), \\(-4\\), \\(3\\), \\(14\\), \\(29\\), find the coefficient of \\(n^{2}\\).</p>",
+                "solution": "<p>\\(2\\)</p><ol><li><p>Second differences: \\(4\\), \\(4\\), \\(4\\).</p></li><li><p>The coefficient is \\(4\\) ÷ 2 = \\(2\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>second difference</p></li><li>A1 <p>coefficient</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-03-Q012",
+                "title": "Question 28",
+                "marks": 2,
+                "question": "<p>Find term 20 of the sequence with nth term \\(3 n^{3} - 7\\).</p>",
+                "solution": "<p>\\(23993\\)</p><ol><li><p>Substitute n = \\(20\\) before taking the power.</p></li><li><p>Result = \\(23993\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>substitution</p></li><li>A1 <p>value</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-04-Q020",
+                "title": "Question 29",
+                "marks": 3,
+                "question": "<p>A cubic sequence starts \\(2\\), \\(16\\), \\(48\\), \\(104\\), \\(190\\), \\(312\\). Find the coefficient of \\(n^{3}\\).</p>",
+                "solution": "<p>\\(1\\)</p><ol><li><p>First differences: \\(14\\), \\(32\\), \\(56\\), \\(86\\), \\(122\\).</p></li><li><p>Second differences: \\(18\\), \\(24\\), \\(30\\), \\(36\\); third differences: \\(6\\), \\(6\\), \\(6\\).</p></li><li><p>Divide \\(6\\) by 6 to get \\(1\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>successive differences</p></li><li>M1 <p>divide third difference by 6</p></li><li>A1 <p>coefficient</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "M4U-0580-PKG25-02-Q012",
+                "title": "Question 30",
+                "marks": 2,
+                "question": "<p>A sequence has nth term \\(6 n + 4\\). Find term 20.</p>",
+                "solution": "<p>\\(124\\)</p><ol><li><p>Substitute \\(20\\) for n.</p></li><li><p>The result is \\(124\\).</p></li></ol>",
+                "marking": "<ul><li>M1 <p>substitution</p></li><li>A1 <p>term</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Find the nth term of the linear sequence \\(-2\\), \\(4\\), \\(10\\), \\(16\\), \\(22\\).</p>",
+        "solution": [
+          "<p>Difference = \\(6\\) so start with \\(6 n\\).</p>",
+          "<p>At \\(n = 1\\), the correction is \\(-8\\).</p>",
+          "<p>The rule is \\(6 n - 8\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The nth term is \\(2 n - 5\\). Which position contains \\(23\\)?</p>",
+        "solution": [
+          "<p>Solve \\(2 n - 5 = 23\\).</p>",
+          "<p>\\(2 n\\) = \\(28\\) gives n = \\(14\\).</p>",
+          "<p>This is a positive integer position.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How can I write one rule for every position?</h2><p>A linear sequence has a constant difference \\(d\\). Its position-to-term formula has the form \\(dn+c\\).</p><p>Find the common difference first. At position 1, \\(dn\\) already gives \\(d\\). Use the gap between that value and the actual first term to find \\(c\\).</p><h2>How do I find a term far down the sequence?</h2><p>The subscript in \\(T_n\\) labels the position. It tells you which number to substitute.</p><p>Use the nth-term rule directly. For example, if \\(T_n=37-4n\\), substitute \\(n=9\\) to give \\(T_9=1\\).</p><h2>How can I tell whether a value occurs?</h2><p>Set the formula equal to the stated value and solve for the position. A valid position is a positive whole number.</p><p>If solving gives a fractional or non-positive position, explain what this means for the sequence. Substitute a possible position back into the rule to check it.</p><h2>Quick worked example</h2><p>Find the \\(n\\)-th term of the linear sequence \\(19,\\;28,\\;37,\\;46\\). Give an expression in \\(n\\).</p><p>The difference is \\(9\\). Start with \\(9n\\).</p><p>When \\(n=1\\), the formula must give \\(19\\). The adjustment is \\(10\\), so the rule is \\(9n+10\\).</p><p><img src=\"/assets/study/0580/sequences/linear-rule.svg\" width=\"295\" alt=\"Find the common step. Check position 1. Write the rule.\"></p><h3>Quick check</h3><p>A sequence has nth term \\(5 n - 3\\). Find term 17.</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(82\\)</p>",
+      "examTip": "<p>Check your formula at positions 1 and 2. When you solve for the position, check that it is a positive integer.</p>"
+    }
+  },
+  "igcse-0580-sequences-simple-powers": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-simple-powers-owner",
+        "title": "Simple quadratic and cubic sequences",
+        "label": "Simple quadratic and cubic sequences",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Identify simple squares, cubes, and shifts or multiples; find a term and a position.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Compare the list with 1,4,9,16,… and 1,8,27,64,… . Check whether a constant multiplier or addition converts these into the given sequence.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-sequences-simple-powers-owner-check",
+            "title": "Your turn",
+            "prompt": "<p>Write the first four terms of the sequence \\(n^{3} + 6\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Terms in order",
+                "expected": "[\"7\", \"14\", \"33\", \"70\"]",
+                "igcse_format": {
+                  "kind": "ordered-values"
+                }
+              }
+            ],
+            "hint": "<p>A proposed rule must produce every provided term. Check that positions are whole and positive.</p>",
+            "solution": "<ol><li><p>Substitute \\(n = 1\\), 2, 3 and 4.</p></li><li><p>The terms are \\(7\\), \\(14\\), \\(33\\), \\(70\\).</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-simple-powers-lab",
+            "lab": "simple",
+            "title": "Square / cube visualiser"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A sequence with increasing differences is not automatically \\(n^{2}\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A proposed rule must produce every provided term. Check that positions are whole and positive.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>This sequence is a constant multiple of \\(n^3\\), plus a constant: \\(-2\\), \\(5\\), \\(24\\), \\(61\\). Find its nth term.</p>",
+        "solution": [
+          "<p>Compare with the \\(3th\\) powers \\(1\\), \\(8\\), \\(27\\), \\(64\\).</p>",
+          "<p>The scale factor is \\(1\\), and the shift is \\(-3\\).</p>",
+          "<p>Check at \\(n = 4\\): \\(61\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The rule is \\(2 n^{3} - 7\\). Find the position of \\(121\\).</p>",
+        "solution": [
+          "<p>Isolate \\(n^3\\): \\(64\\).</p>",
+          "<p>Take the positive \\(3th\\) root to obtain \\(4\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How can square numbers help me find the rule?</h2><p>Write the square numbers \\(1,\\;4,\\;9,\\;16,\\;25\\) underneath the given values at positions 1 to 5.</p><p>For a rule of the form \\(an^2+b\\), the second difference equals \\(2a\\). Divide by 2 to find the scale. Subtract the scaled squares to find the same leftover in each position.</p><h2>How can cube numbers help me find the rule?</h2><p>The first cubes are \\(1,\\;8,\\;27,\\;64,\\;125\\). Compare them with the given terms at the same positions.</p><p>For \\(an^3+b\\), the third difference equals \\(6a\\). Subtract the scaled cubes. If the same value remains each time, that value is the constant adjustment.</p><h2>What if the starting power is not the first square or cube?</h2><p>A shifted power sequence can start at a later square or cube. The first position still has \\(n=1\\).</p><p>If the first two values are \\(4^2\\) and \\(5^2\\), the base at position 1 is 4 and the base at position 2 is 5. The rule is \\((n+3)^2\\).</p><h2>Quick worked example</h2><p>The sequence \\(13,\\;19,\\;29,\\;43\\) is obtained by scaling the squares and then adding a fixed number. Find its \\(n\\)-th term.</p><p>The squares at the same positions are \\(1,\\;4,\\;9,\\;16\\). The second difference is \\(4\\), so the scale is \\(2\\).</p><p>Subtract the scaled squares from the given values. The leftover is always \\(11\\). The rule is \\(2n^2+11\\).</p><p><img src=\"/assets/study/0580/sequences/square-arrays.svg\" width=\"295\" alt=\"At positions 1, 2 and 3 the tiles make square arrays with side lengths 1, 2 and 3.\"></p><h3>Quick check</h3><p>Find term 12 of the sequence with nth term \\(n^{2} - 9\\).</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(135\\)</p>",
+      "examTip": "<p>Put position numbers above the rows, include the scale and adjustment, then check at least two terms from your proposed formula.</p>"
+    }
+  },
+  "igcse-0580-sequences-higher-differences": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-higher-differences-owner",
+        "title": "Quadratic and cubic rules using differences",
+        "label": "Quadratic and cubic rules using differences",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Recover general polynomial rules from finite differences.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For \\(T_{n}\\) = \\(an^{2}\\) + bn + c, the constant second difference is \\(2a\\). For \\(T_{n}\\) = \\(an^{3}\\) + \\(bn^{2}\\) + cn + d, the constant third difference is \\(6a\\). Subtract the leading term sequence and repeat for the remainder.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-sequences-higher-differences-owner-check",
+            "title": "Your turn",
+            "prompt": "<p>The nth term of a quadratic sequence is \\(n^{2} - 2 n + 6\\). Find the constant second difference.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "2",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use equally spaced integer positions. Check the final rule at a term not used in the derivation.</p>",
+            "solution": "<ol><li><p>The \\(n^{2}\\) coefficient is \\(1\\).</p></li><li><p>The second difference is twice that, \\(2\\).</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-higher-differences-lab",
+            "lab": "differences",
+            "title": "Difference-table explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>The second difference is not the coefficient a; divide it by 2.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use equally spaced integer positions. Check the final rule at a term not used in the derivation.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Find the nth term of this quadratic sequence: \\(1\\), \\(10\\), \\(23\\), \\(40\\), \\(61\\), \\(86\\).</p>",
+        "solution": [
+          "<p>Constant second difference is \\(4\\), hence leading coefficient is \\(2\\).</p>",
+          "<p>Subtract \\(2 n^{2}\\) from the terms to give \\(-1\\), \\(2\\), \\(5\\), \\(8\\).</p>",
+          "<p>The remaining sequence is linear with rule \\(3 n - 4\\).</p>",
+          "<p>Combine to get \\(2 n^{2} + 3 n - 4\\); check at position 5: \\(61\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Find the nth term of this cubic sequence: \\(3\\), \\(34\\), \\(115\\), \\(270\\), \\(523\\), \\(898\\).</p>",
+        "solution": [
+          "<p>Constant third difference is \\(24\\), hence leading coefficient is \\(4\\).</p>",
+          "<p>Subtract \\(4 n^{3}\\) from the terms to give \\(-1\\), \\(2\\), \\(7\\), \\(14\\).</p>",
+          "<p>The remainder has second difference \\(2\\), so subtract \\(n^{2}\\); remaining terms have rule \\(-2\\).</p>",
+          "<p>Combine to get \\(4 n^{3} + n^{2} - 2\\); check at position 5: \\(523\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How do I find more than the quadratic part?</h2><p>For \\(an^2+bn+c\\), the constant second difference is \\(2a\\). It gives only the leading coefficient.</p><p>Remove \\(an^2\\) from the given terms at the same positions. Find the remaining linear rule from its difference and first value. Add the two expressions together.</p><h2>How do I handle a cubic rule with several parts?</h2><p>For \\(an^3+bn^2+cn+d\\), the constant third difference equals \\(6a\\).</p><p>Subtract \\(an^3\\) from the original values. Use the second differences of the remaining row to find the quadratic part. Repeat for the linear part and constant.</p><h2>How do I check the complete rule?</h2><p>The completed formula has a contribution from each lower power that was found. Substitute the same position into every part.</p><p>Check the first term and another term from the list. If your model misses at a later position, trace which part of the residual row was not accounted for.</p><h2>Quick worked example</h2><p>The sequence \\(14,\\;21,\\;34,\\;53\\) follows a quadratic rule. Find its \\(n\\)-th term.</p><p>The first differences are \\(7,\\;13,\\;19\\). The second differences are \\(6,\\;6\\). Divide the constant difference by 2 to get \\(3\\).</p><p>Subtract \\(3n^2\\) at the same positions. The remaining values are \\(11,\\;9,\\;7,\\;5\\).</p><p>The remaining linear rule has difference \\(-2\\). Fit its constant using position 1.</p><p>Add back the leading power. The full rule is \\(3n^2-2n+13\\).</p><p><img src=\"/assets/study/0580/sequences/difference-layers.svg\" width=\"295\" alt=\"The difference rows are formed from adjacent cells in the row above. The third row after the terms is the third differences.\"></p><h3>Quick check</h3><p>For the quadratic sequence \\(2\\), \\(12\\), \\(30\\), \\(56\\), \\(90\\), find the coefficient of \\(n^{2}\\).</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(4\\)</p>",
+      "examTip": "<p>Show the constant difference and how you removed the leading power. Use a second check at an original position.</p>"
+    }
+  },
+  "igcse-0580-sequences-exponential": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-exponential-owner",
+        "title": "Exponential sequences",
+        "label": "Exponential sequences",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Find ratios and exponential position rules, including alternating signs and simple offsets.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>If the first term is a and consecutive terms multiply by r, \\(T_{n}\\) = \\(ar^{n-1}\\). For a shifted exponential sequence, subtract the stated offset before testing ratios.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-sequences-exponential-owner-check",
+            "title": "Your turn",
+            "prompt": "<p>The sequence \\(10\\), \\(25\\), \\(85\\), \\(325\\) is obtained by adding \\(5\\) to each term of a constant-ratio sequence. Find its nth term.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Nth term in n",
+                "expected": "5*2^(2*n - 2) + 5",
+                "igcse_format": {
+                  "kind": "sequence-exponential"
+                }
+              }
+            ],
+            "hint": "<p>Avoid logarithms: reverse using known integer powers or comparison. If r is negative, signs alternate.</p>",
+            "solution": "<ol><li><p>Subtract \\(5\\) to get \\(5\\), \\(20\\), \\(80\\), \\(320\\).</p></li><li><p>The unshifted rule is \\(5 \\cdot 4^{n - 1}\\).</p></li><li><p>Add the shift back: \\(5 \\cdot 4^{n - 1} + 5\\).</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-exponential-lab",
+            "lab": "exponential",
+            "title": "Constant-ratio explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not mistake a constant ratio for a constant difference.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Avoid logarithms: reverse using known integer powers or comparison. If r is negative, signs alternate.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>The terms \\(6\\), \\(12\\), \\(24\\), \\(48\\) follow a constant-ratio rule. Find the nth term.</p>",
+        "solution": [
+          "<p>First term = \\(6\\), multiplier = \\(2\\).</p>",
+          "<p>Use first term × multiplier to power \\(n-1\\): \\(6 \\cdot 2^{n - 1}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The nth term is \\(4 \\cdot 2^{n - 1}\\). Find the position of \\(32\\).</p>",
+        "solution": [
+          "<p>Divide by the initial value \\(4\\) to get \\(8\\).</p>",
+          "<p>This is multiplier \\(2\\) to power \\(3\\).</p>",
+          "<p>n = \\(4\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What operation gives the same multiplier?</h2><p>An exponential sequence multiplies each term by the same factor. Divide one term by the previous one to find the common ratio.</p><p>Compare at least two ratios. Equal differences suggest a linear rule. Equal non-zero ratios in a nonconstant sequence suggest repeated multiplication.</p><h2>Why does the exponent start at zero?</h2><p>There are no steps before the first term. With first term \\(a\\) and ratio \\(r\\), write \\(T_n=ar^{n-1}\\).</p><p>Substitute \\(n=1\\) to check that the factor is \\(r^0=1\\). Substitute \\(n=2\\) to check that the multiplier is used once.</p><h2>How do I find where a power occurs?</h2><p>Divide the target term by the starting term. Find how many repeated factors the result contains.</p><p>The exponent gives the number of steps from position 1. Add one to reach the position number. For the small integer powers here, a list of powers is enough.</p><h2>Can the repeated multiplier make the terms smaller?</h2><p>A positive multiplier below 1 makes positive terms smaller. Halving uses the multiplier \\(\\frac12\\).</p><p>In \\(a(\\frac12)^{n-1}\\), substitute the position before evaluating the power. Multiplying by one half is the same as dividing by two.</p><h2>Quick worked example</h2><p>The terms \\(15,\\;60,\\;\\square,\\;960,\\;3840\\) are consecutive in an exponential sequence. Find the missing term.</p><p>The first two values give the multiplier \\(4\\). Apply it once to \\(60\\).</p><p>The missing value is \\(240\\). Multiplying this by \\(4\\) gives the fourth term.</p><p><img src=\"/assets/study/0580/sequences/multiplier-steps.svg\" width=\"295\" alt=\"First term zero moves. Second term one move. Third term two moves.\"></p><h3>Quick check</h3><p>A sequence has first term \\(4\\) and multiplier \\(2\\). Find its sixth term.</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(128\\)</p>",
+      "examTip": "<p>Write the first term and multiplier separately. Use positions 1 and 2 as a quick check of the exponent.</p>"
+    }
+  },
+  "igcse-0580-sequences-combined-sequences": {
+    "sections": [
+      {
+        "id": "igcse-0580-sequences-combined-sequences-owner",
+        "title": "Combining and comparing sequences",
+        "label": "Combining and comparing sequences",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Combine rules at matching or shifted positions and identify simple mixed patterns.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Write each sequence using the same index. For a sum or difference, combine expressions; for \\(T_{n+1}\\), replace n with \\(n+1\\) throughout the formula.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-sequences-combined-sequences-owner-check",
+            "title": "Your turn",
+            "prompt": "<p>Two linear sequences have rules \\(13 n - 1\\) and \\(16 n - 10\\). Find the position where the two terms are equal.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "type": "number",
+                "label": "Exact answer",
+                "expected": "3",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>For equality of terms, solve the resulting equation and check the positive integer position.</p>",
+            "solution": "<ol><li><p>Equate the rules: \\(13 n - 1 = 16 n - 10\\).</p></li><li><p>Rearrange to get \\(3 n\\) = \\(9\\).</p></li><li><p>n = \\(3\\).</p></li></ol>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "igcse-0580-sequences-combined-sequences-lab",
+            "lab": "combined",
+            "title": "Sequence combination explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not confuse \\(T_{n+1}\\) with \\(T_{n}\\) + 1.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>For equality of terms, solve the resulting equation and check the positive integer position.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>U has nth term \\(10 n + 2\\), and V has nth term \\(5 n^{2} - 3\\). Find the nth term of U + V.</p>",
+        "solution": [
+          "<p>Add the expressions at the same position.</p>",
+          "<p>Collect like terms: \\(5 n^{2} + 10 n - 1\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>\\(U_{n}\\) = \\(3 n + 4\\) and \\(V_{n}\\) = \\(3 \\cdot 2^{n - 1}\\). Find \\(U_{5}\\) + \\(V_{5}\\).</p>",
+        "solution": [
+          "<p>Evaluate each at n = \\(5\\): \\(19\\) and \\(48\\).</p>",
+          "<p>Sum = \\(67\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Which values do I combine?</h2><p>If \\(C_n=A_n-2B_n\\), use the same position \\(n\\) in both component sequences. Then take twice the B term away from the A term.</p><p>Work out the two values first when asked for one position. For a polynomial expression, substitute the two formulas and collect like terms.</p><h2>What does a change of subscript do?</h2><p>The rule \\(B_n=A_{n+2}\\) uses a later term of A. Position 1 of B takes position 3 of A.</p><p>Work out the new position before using the first sequence's formula. Write both positions explicitly so you can keep track of them.</p><h2>How do I find a rule for a sequence of fractions?</h2><p>Read all the given numerators as one sequence and all the denominators as another. Use the fractions as displayed so that you can see both patterns.</p><p>Find a rule for each row at the same position, then put the numerator rule over the denominator rule. Use brackets around any whole expression you type into an answer field.</p><h2>Quick worked example</h2><p>Let \\(A_n=16\\times 5^{n-1}\\) and \\(B_n=5n+14\\). If \\(C_n=A_n-2B_n\\), find \\(C_{9}\\).</p><p>At position 9, the values are \\(A_{9}=6250000\\) and \\(B_{9}=59\\).</p><p>Subtract twice the value of B from the value of A. This gives \\(6249882\\).</p><p><img src=\"/assets/study/0580/sequences/match-positions.svg\" width=\"295\" alt=\"Choose the position. Find both term values. Combine in order.\"></p><h3>Quick check</h3><p>The nth term of U is \\(2 n^{2} - 3\\). Define \\(V_{n}\\) = \\(U_{n+1}\\) − \\(U_{n}\\). Find a formula for \\(V_{n}\\).</p>",
+      "checks": "<ul><li>Keep the position and the term value separate.</li><li>Check your rule at two positions.</li><li>Use the correct starting position.</li></ul><p>\\(4 n + 2\\)</p>",
+      "examTip": "<p>Set out the component values at the same position in separate rows. Show how you combined them and check any shifted index.</p>"
+    }
+  }
+}

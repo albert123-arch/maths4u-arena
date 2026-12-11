@@ -4,7 +4,7 @@ import { hasStatedAnswerPrecision, permitsThreeSignificantFigures, s1FourDecimal
 import { requestedMixedNumber, type MixedNumberFormat } from "./mixed-number";
 
 export type LessonPrecision = "statistics-1" | "mechanics" | "further-statistics" | "igcse" | "lower-secondary" | "additional-maths";
-type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true; indexMonomial?: true; algebraicForm?: AlgebraicAnswerForm };
+type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true; indexMonomial?: true; exponentialSequence?: true; algebraicForm?: AlgebraicAnswerForm };
 
 export function studyPrecisionPolicy(lessonId: string): LessonPrecision | undefined {
   if (s1StudyRounding(lessonId)) return "statistics-1";
@@ -53,6 +53,7 @@ export function lessonAnswerPrecision(policy: LessonPrecision | undefined, id: s
   if (isAlgebraicAnswerForm(field.form)) return { algebraicForm:field.form };
   if (field.igcse_format?.kind === "simplified-surd") return { simplifiedSurd: true };
   if (field.igcse_format?.kind === "index-monomial") return { indexMonomial: true };
+  if (field.igcse_format?.kind === "sequence-exponential") return { exponentialSequence: true };
   if (field.mechanics || field.igcse_format) return {};
   if (policy === "additional-maths" && isOrderedVectorField(field)) return { vectorComponents: true };
   if (policy === "igcse" || policy === "lower-secondary" || policy === "additional-maths") {

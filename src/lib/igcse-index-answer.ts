@@ -20,7 +20,7 @@ const add = (a: Fraction, b: Fraction) => fraction(
   a.numerator * b.denominator + b.numerator * a.denominator, a.denominator * b.denominator,
 );
 
-function exactRoot(n: bigint, degree: bigint): bigint {
+export function exactRoot(n: bigint, degree: bigint): bigint {
   if (degree === BigInt(1)) return n;
   if (n < BigInt(0)) {
     if (degree % BigInt(2) === BigInt(0)) return invalid();

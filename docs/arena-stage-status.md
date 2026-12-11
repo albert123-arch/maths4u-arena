@@ -22,7 +22,7 @@
 | 12B · Mechanics | COMPLETE LOCALLY | The last Mechanics chapter was committed in `f28de806`. See the [progress log](arena-ux-progress.md#stage-12b--power--10-december-2026). |
 | 12C · Statistics 1 | COMPLETE LOCALLY | All eight chapters are published in the isolated preview. The [authorized queue](arena-chapter-integration-queue.md#12c--9709-probability--statistics-1) links the edition records. |
 | 12D · Pure 3 | COMPLETE LOCALLY | All eleven source chapters are integrated across ten packages with 902 mapped tasks. The focused Pure 3 suite passed 85 tests. [Queue and reports](arena-chapter-integration-queue.md#12d--9709-pure-mathematics-3) |
-| 12G · IGCSE 0580 | COMPLETE LOCALLY THROUGH CHAPTER 24 | Twenty-four [integrated chapters](arena-chapter-integration-queue.md#12g--igcse-mathematics-0580). [Chapter 24](arena-stage12g-inequalities.md) upgrades six lessons and adds 89 tasks. |
+| 12G · IGCSE 0580 | COMPLETE LOCALLY THROUGH CHAPTER 25 | Twenty-five [integrated chapters](arena-chapter-integration-queue.md#12g--igcse-mathematics-0580). [Chapter 25](arena-stage12g-sequences.md) upgrades six lessons and adds 120 tasks. |
 
 ## Verified local preview
 

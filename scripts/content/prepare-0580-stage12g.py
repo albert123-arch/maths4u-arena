@@ -3832,6 +3832,151 @@ def generate_inequalities(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def sequence_text(text):
+    notation = re.compile(r'\b([TUV])_(?:\((n[+−-]\d+)\)|(\d+|n))(?!\w)')
+
+    def indexed(match):
+        name,shift,index = match.groups()
+        return r'\('+name+'_{'+(shift or index).replace('−','-')+'}'+r'\)'
+
+    return equations_text(''.join(part if i%2 else notation.sub(indexed,part)
+        for i,part in enumerate(re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S))))
+
+
+def generate_sequences(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'bf6cfe109a9e2cd5f3aca07c547e9a5579849e4616473139d60342b293510bc1'
+    slug = 'sequences'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in bank['lessons']}
+    markup = sequence_text
+    all_papers,extended = [1,2,3,4],[2,4]
+
+    def papers(row):
+        assert row['tier'] in ('Core','Extended') and not row['calculator']
+        return all_papers if row['tier']=='Core' else extended
+
+    def fields(row):
+        spec = row['answer']
+        kind = spec['kind']
+        if kind=='teacher_review':
+            return []
+        key = dict(key='answer',type='number')
+        if kind=='ordered_list':
+            return [dict(key,label='Terms in order',expected=json.dumps(spec['exact']),igcse_format={'kind':'ordered-values'})]
+        if kind=='numeric':
+            return [dict(key,label='Exact answer',expected=spec['exact'],igcse_format={'kind':'exact-rational'})]
+        assert kind=='expression' and spec['variable']=='n' and spec['domain']=='positive integers'
+        value = spec['exact'].replace('**','^')
+        if re.search(r'\^\s*(?:n\b|\([^)]*\bn\b)',value):
+            return [dict(key,label='Nth term in n',expected=value,igcse_format={'kind':'sequence-exponential'})]
+        return [dict(key,label='Nth term in n',expected=value,type='polynomial',variables=['n'])]
+
+    def marks(row):
+        values = []
+        for criterion in row['mark_scheme']:
+            code,points,text = re.fullmatch(r'([MABR](\d+)):\s*(.+)',criterion).groups()
+            values.append(dict(code=code,marks=int(points),description_html=markup(text)))
+        assert sum(value['marks'] for value in values)==row['marks'],row['uid']
+        return values
+
+    def answer(row):
+        spec = row['answer']
+        return markup(spec['expected'] if spec['kind']=='teacher_review' else r'\('+spec['latex']+r'\)')
+
+    def solution(row):
+        return '<ol>'+''.join('<li>'+markup(step)+'</li>' for step in row['solution'])+'</ol>'
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter25_Sequences/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = load('question_bank/questions.json')
+        source = load('lessons.json')
+        tests = load('assessments/heldout_tests.json')
+        assert [row['topic_slug'] for row in source]==list(active)
+        assert len(rows)==len({row['uid'] for row in rows})==120
+        assert all(row['source']=='original author-created' and not row.get('diagram') and not row.get('answer_diagram') for row in rows)
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions,skipped = {},{}
+        for row in rows:
+            uid = row['uid']
+            prompt = markup(row['prompt'])
+            fingerprint = normal(prompt)
+            if kept := seen.get(fingerprint):
+                skipped[uid] = kept
+                continue
+            seen[fingerprint] = uid
+            checks = fields(row)
+            assert bool(checks)==(row['grading']=='structured')
+            questions[uid] = dict(id=uid,family_uid=uid,lesson=active[row['topic_slug']],
+                title='Short answer' if checks else 'Written reasoning', collection='short' if checks else 'exam',
+                fields=checks,marks=row['marks'],difficulty={'foundation':1,'application':2,'reasoning':3}[row['difficulty']],
+                prompt_html=prompt,answer_html=answer(row),solution_html=solution(row),
+                hint_html=markup(next(l['study_notes']['exam_tip'] for l in source if l['topic_slug']==row['topic_slug'])),
+                parts=[dict(label='a',marking_criteria=marks(row))],paper_numbers=papers(row),
+                verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}. Non-calculator.')
+
+        lessons = {}
+        for row in source:
+            uid = row['topic_slug']
+            model = row['model']
+            note = row['study_notes']
+            eligible = [q['uid'] for q in rows if q['topic_slug']==uid]
+            assert eligible==row['practice_question_ids'] and len(eligible)==20
+            examples,blocks = [],[dict(kind='key',html=markup(note['key_idea']))]
+            for item in row['worked_examples']:
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
+                examples.append(dict(title=f'Worked example {len(examples)+1}',question=markup(item['prompt']),
+                                     solution=[markup(step) for step in item['solution']]))
+            check = row['stop_and_think']
+            section_id = uid+'-owner'
+            if checks := fields(check):
+                blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=markup(check['prompt']),
+                    fields=checks,hint=markup(note['exam_tip']),solution=solution(check)))
+            else:
+                blocks.append(dict(kind='further',title='Stop and think',html=markup(check['prompt'])+solution(check)))
+            blocks.extend([dict(kind='sequencesLab',id=uid+'-lab',lab=model['id'],title=model['title']),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),
+                           dict(kind='tip',html=markup(note['exam_tip']))])
+            section = dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier=row['tier'].lower(),paperNumbers=all_papers if row['tier']=='Core' else extended,
+                intro=markup(row['objective']),blocks=blocks)
+            retrieval = next(q for q in rows if q['uid']==eligible[1])
+            # The bundled sheet adds one retrieval question to the existing revision.
+            previous = baseline[uid]['revision']
+            revision = dict(body=previous['body']+'<h3>Quick check</h3>'+markup(retrieval['prompt']),
+                            checks=previous['checks']+answer(retrieval),examTip=previous['examTip'])
+            lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],revision=revision)
+
+        def assessment(ident,title,minutes,items,intro,paper_numbers=all_papers,gated=False):
+            questions = []
+            for i,row in enumerate(items,1):
+                marking = '<ul>'+''.join('<li>'+item['code']+' '+item['description_html']+'</li>' for item in marks(row))+'</ul>'
+                questions.append(dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                                      solution=answer(row)+solution(row),marking=marking,paperNumbers=paper_numbers if gated else papers(row)))
+            return dict(id='0580-sequences-'+ident,title=title,label=title,minutes=minutes,level='further',
+                syllabusTier='extended' if paper_numbers==extended else 'core',paperNumbers=paper_numbers,intro=markup(intro),
+                blocks=[dict(kind='paperTest',id='0580-sequences-'+ident,questions=questions,**({'gated':True} if gated else {}))])
+
+        final = lessons['igcse-0580-sequences-linear-nth']['sections']
+        assert [test['id'] for test in tests]==['A','B']
+        for test,test_papers,total in zip(tests,[all_papers,extended],[27,29],strict=True):
+            name,items = test['id'],test['questions']
+            assert len(items)==12 and sum(row['marks'] for row in items)==test['marks']==total
+            assert all(not row['calculator'] for row in items) and (name=='B' or all(row['tier']=='Core' for row in items))
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,items,
+                f'Non-calculator. Allow 40 minutes for {total} marks. Show your working.',test_papers,True))
+        mixed = [row for row in rows if row['uid'] in questions and row['uid'][-4:] in {'Q006','Q009','Q012','Q018','Q020'}]
+        mixed.sort(key=lambda row:sha256(row['uid'].encode()).hexdigest())
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -3842,6 +3987,6 @@ if __name__ == '__main__':
                  '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
                  '--algebraic-manipulation': generate_algebraic_manipulation,
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
-                 '--equations': generate_equations, '--inequalities': generate_inequalities}.get(
+                 '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

@@ -433,3 +433,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Inequalities · 11 December 2026
 
 [Chapter 24](arena-stage12g-inequalities.md) is complete locally. Six lessons add seven models, exact checks for intervals and integer sets, and separate diagrams for written graphing prompts and solutions. Test A is available on all four Papers and Test B on Papers 2 and 4. The isolated edition adds 89 tasks and retains 180. Source QA, 157 native tests, 11 chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Sequences · 11 December 2026
+
+[Chapter 25](arena-stage12g-sequences.md) is complete locally. Six lessons add six models and exact checks for ordered terms, polynomial rules and exponential rules, including negative multipliers. The isolated edition adds 120 tasks and retains 180. The 27-mark and 29-mark tests each have 12 questions. Source QA, 161 native tests, ten chapter Chromium cases and three browser regressions passed.

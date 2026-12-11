@@ -79,6 +79,7 @@ const igcseEditions = {
   "algebra-indices-ii": { baseline: "1.0.0", version: "1.1.0", keep: 150, add: 88 },
   "algebra-equations": { baseline: "1.0.0", version: "1.1.0", keep: 240, add: 88 },
   "algebra-inequalities": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 89 },
+  "sequences": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 120 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

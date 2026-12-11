@@ -8,6 +8,7 @@ import {checkMechanicsAnswer} from "./mechanics-answer";
 import type {MechanicsAnswer} from "./mechanics-answer-spec";
 import {checkIgcseFormat, type IgcseAnswerFormat} from "./igcse-answer-format";
 import { sameIndexMonomial } from "./igcse-index-answer";
+import { sameExponentialSequence } from "./igcse-exponential-sequence-answer";
 
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
@@ -907,6 +908,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     if(field.type!=="number"||typeof field.expected!=="string")return fail();
     const format = field.igcse_format;
     const equivalent = format.kind==="index-monomial" ? (a: string,b: string)=>sameIndexMonomial(a,b,format.variables)
+      : format.kind==="sequence-exponential" ? sameExponentialSequence
       : format.kind==="simplified-surd" ? sameSimplifiedSurd : (a: string,b: string)=>same(poly(a),poly(b));
     return checkIgcseFormat(format,input,field.expected,equivalent);
   }

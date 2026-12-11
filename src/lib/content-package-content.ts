@@ -177,6 +177,7 @@ import igcseSketching from "../../content/original/0580/sketching-curves-v1.json
 import igcsePracticalGraphs from "../../content/original/0580/practical-graphs-v1.json";
 import igcseDirectInverse from "../../content/original/0580/algebra-proportion-v1.json";
 import igcseSequences from "../../content/original/0580/sequences-v1.json";
+import igcseSequencesStage12G from "../../content/original/0580/sequences-stage12g-bank.json";
 import igcseInequalities from "../../content/original/0580/inequalities-v1.json";
 import igcseInequalitiesStage12G from "../../content/original/0580/inequalities-stage12g-bank.json";
 import igcseEquations from "../../content/original/0580/equations-v1.json";
@@ -409,6 +410,7 @@ for (const [base, edition] of [
   [igcseIndicesII, igcseIndicesIIStage12G],
   [igcseEquations, igcseEquationsStage12G],
   [igcseInequalities, igcseInequalitiesStage12G],
+  [igcseSequences, igcseSequencesStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
