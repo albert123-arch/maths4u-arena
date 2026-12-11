@@ -449,6 +449,75 @@
             "html": "<p>A negative gradient cannot be a negative length.</p>"
           }
         ]
+      },
+      {
+        "id": "line-segment-studio",
+        "title": "Coordinate segment studio",
+        "label": "Coordinate segment studio",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "0606-line-distance-explore",
+            "lab": "midpoint-length",
+            "title": "Move two endpoints and predict the midpoint"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-endpoint",
+            "title": "Recover an endpoint and check the distance",
+            "prompt": "<p>The midpoint of the segment \\(AB\\) is \\((1,4)\\) and \\(A=(-3,1)\\).</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-distance-endpoint",
+                "title": "Find the missing endpoint",
+                "prompt": "<p>Find the exact coordinates of \\(B\\).</p>",
+                "fields": [
+                  {
+                    "key": "coordinates",
+                    "type": "pairs",
+                    "label": "Coordinates of B",
+                    "expected": "{(5,7)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>Double each midpoint coordinate and subtract the corresponding coordinate of A.</p>",
+                "solution": "<p>\\(B=(2(1)-(-3),2(4)-1)=(5,7)\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-distance-length",
+                "title": "Check the horizontal and vertical differences",
+                "prompt": "<p>Give the signed changes from A to B and the exact distance.</p>",
+                "fields": [
+                  {
+                    "key": "run",
+                    "type": "number",
+                    "label": "Change in x",
+                    "expected": "8"
+                  },
+                  {
+                    "key": "rise",
+                    "type": "number",
+                    "label": "Change in y",
+                    "expected": "6"
+                  },
+                  {
+                    "key": "distance",
+                    "type": "number",
+                    "label": "Exact segment length",
+                    "expected": "10"
+                  }
+                ],
+                "hint": "<p>Apply Pythagoras to the horizontal and vertical distances.</p>",
+                "solution": "<p>The changes are 8 and 6. Then \\(AB=\\sqrt{8^2+6^2}=10\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -1003,6 +1072,83 @@
         "objectiveCodes": [
           "7.3"
         ]
+      },
+      {
+        "id": "line-bisector-studio",
+        "title": "Bisectors, feet and equidistance",
+        "label": "Bisectors, feet and equidistance",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "0606-line-bisector-explore",
+            "lab": "perpendicular-bisectors",
+            "title": "Move a segment and predict its bisector"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-bisectors",
+            "title": "Find a point equidistant from three places",
+            "prompt": "<p>Places \\(A(2,0)\\), \\(B(6,0)\\) and \\(C(2,4)\\) are on a map.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-bisector-axes",
+                "title": "Build two bisectors",
+                "prompt": "<p>Find the equations of the perpendicular bisectors of \\(AB\\) and \\(AC\\).</p>",
+                "fields": [
+                  {
+                    "key": "ab",
+                    "type": "equation",
+                    "label": "Perpendicular bisector of AB",
+                    "expected": "x=4",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  {
+                    "key": "ac",
+                    "type": "equation",
+                    "label": "Perpendicular bisector of AC",
+                    "expected": "y=2",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                ],
+                "hint": "<p>The first segment is horizontal and the second is vertical. Use their midpoints.</p>",
+                "solution": "<p>The midpoint of AB is \\((4,0)\\), so its bisector is \\(x=4\\). The midpoint of AC is \\((2,2)\\), so its bisector is \\(y=2\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-bisector-centre",
+                "title": "Check the centre is equally far from every place",
+                "prompt": "<p>Find the centre and its exact distance from A.</p>",
+                "fields": [
+                  {
+                    "key": "point",
+                    "type": "pairs",
+                    "label": "Equidistant point",
+                    "expected": "{(4,2)}",
+                    "dimension": 2
+                  },
+                  {
+                    "key": "distance",
+                    "type": "number",
+                    "label": "Distance to A",
+                    "expected": "2sqrt(2)"
+                  }
+                ],
+                "hint": "<p>Intersect the two bisectors, then use Pythagoras.</p>",
+                "solution": "<p>The centre is \\((4,2)\\). Its distance from A is \\(\\sqrt{2^2+2^2}=2\\sqrt2\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -1539,6 +1685,87 @@
           {
             "kind": "tip",
             "html": "<p>Use exact fractions or clear denominators across the whole equation.</p>"
+          }
+        ]
+      },
+      {
+        "id": "line-construction-studio",
+        "title": "Line construction and relationships",
+        "label": "Line construction and relationships",
+        "minutes": 13,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "0606-line-from-slope",
+            "lab": "drawing-lines",
+            "title": "Test the graph and the equation of a line"
+          },
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "0606-line-from-coefficients",
+            "lab": "general-form-lines",
+            "title": "Test horizontal and vertical general-form lines"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-lines",
+            "title": "Construct lines with the required relationship",
+            "prompt": "<p>The reference line is \\(2x+3y=6\\) and \\(P=(1,2)\\).</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-line-relations",
+                "title": "Write the parallel and perpendicular equations",
+                "prompt": "<p>Write the equation of the parallel through P and the equation of the perpendicular through P. Equivalent equations are accepted.</p>",
+                "fields": [
+                  {
+                    "key": "parallel",
+                    "type": "equation",
+                    "label": "Parallel through P",
+                    "expected": "2x+3y=8",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  {
+                    "key": "perp",
+                    "type": "equation",
+                    "label": "Perpendicular through P",
+                    "expected": "3x-2y=-1",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                ],
+                "hint": "<p>The reference gradient is -2/3, so the perpendicular gradient is 3/2.</p>",
+                "solution": "<p>The parallel shares the coefficients 2 and 3, giving \\(2x+3y=8\\). The perpendicular through P is \\(3x-2y=-1\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-line-coincident",
+                "title": "Distinguish parallel from coincident",
+                "prompt": "<p>What is the relationship between \\(2x+3y=6\\) and \\(-4x-6y=-12\\)?</p>",
+                "fields": [
+                  {
+                    "key": "relation",
+                    "type": "choice",
+                    "label": "Relationship",
+                    "expected": "coincident",
+                    "options": {
+                      "coincident": "Coincident",
+                      "parallel": "Parallel and distinct",
+                      "perpendicular": "Perpendicular"
+                    }
+                  }
+                ],
+                "hint": "<p>Compare all three coefficients, including the constant.</p>",
+                "solution": "<p>The second equation is \\(-2\\) times the first, so they describe the same line.</p>"
+              }
+            ]
           }
         ]
       }
@@ -2080,6 +2307,69 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "coordinate-area-studio",
+        "title": "Coordinate area and shape",
+        "label": "Coordinate area and shape",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-area",
+            "title": "Use a perpendicular height and allow either side of a base",
+            "prompt": "<p>A triangle has base from \\(A(0,0)\\) to \\(B(6,0)\\), and its third vertex is \\(C(2,t)\\). Its area is 12 square units.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-area-height",
+                "title": "Separate height from the sign of a coordinate",
+                "prompt": "<p>Give the perpendicular height and all possible values of \\(t\\).</p>",
+                "fields": [
+                  {
+                    "key": "height",
+                    "type": "number",
+                    "label": "Perpendicular height",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "values",
+                    "type": "set",
+                    "label": "All values of t",
+                    "expected": "{-4,4}"
+                  }
+                ],
+                "hint": "<p>The base is horizontal, so the height is the distance from C to the line y=0.</p>",
+                "solution": "<p>\\(12=6|t|/2\\) gives \\(|t|=4\\), so both \\(t=-4\\) and \\(t=4\\) work.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-area-shape",
+                "title": "Recover the top vertex and calculate a trapezium area",
+                "prompt": "<p>For trapezium \\(ABCD\\), take \\(A=(0,0)\\), \\(B=(6,0)\\) and \\(D=(1,4)\\). Side \\(CD\\) is horizontal and 3 units long, with \\(C\\) to the right of \\(D\\). Find \\(C\\) and the area.</p>",
+                "fields": [
+                  {
+                    "key": "vertex",
+                    "type": "pairs",
+                    "label": "Coordinates of C",
+                    "expected": "{(4,4)}",
+                    "dimension": 2
+                  },
+                  {
+                    "key": "area",
+                    "type": "number",
+                    "label": "Area in square units",
+                    "expected": "18"
+                  }
+                ],
+                "hint": "<p>Change only the horizontal coordinate of D. The perpendicular height is the difference in vertical coordinates.</p>",
+                "solution": "<p>\\(C=(4,4)\\). The parallel sides have lengths 6 and 3, and their separation is 4, so the area is \\((6+3)\\times4/2=18\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -2606,6 +2896,151 @@
         "requirementStatus": "required",
         "objectiveCodes": [
           "7.4"
+        ]
+      },
+      {
+        "id": "algebraic-linearisations-studio",
+        "title": "Algebraic linearisation",
+        "label": "Algebraic linearisation",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-linearise",
+            "title": "Compare multiplication and division as two transformations",
+            "prompt": "<p>The given relation is \\(y=ax+4/x\\). The graph axes must use known expressions in \\(x\\) and \\(y\\).</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-multiply",
+                "title": "Choose axes after multiplying by x",
+                "prompt": "<p>Multiply by \\(x\\). Choose the vertical axis when the horizontal axis is \\(X=x^2\\). Give the vertical intercept of the transformed line.</p>",
+                "fields": [
+                  {
+                    "key": "axis",
+                    "type": "choice",
+                    "label": "Vertical variable Y",
+                    "expected": "xy",
+                    "options": {
+                      "xy": "\\(xy\\)",
+                      "yx": "\\(y/x\\)",
+                      "y": "\\(y\\)"
+                    }
+                  },
+                  {
+                    "key": "intercept",
+                    "type": "number",
+                    "label": "Vertical intercept",
+                    "expected": "4"
+                  }
+                ],
+                "hint": "<p>Multiplying gives \\(xy=ax^2+4\\).</p>",
+                "solution": "<p>Use \\(Y=xy\\) with \\(X=x^2\\). Then \\(Y=aX+4\\), so the intercept is 4.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-divide",
+                "title": "Choose axes after dividing by x",
+                "prompt": "<p>Divide by \\(x\\). For horizontal axis \\(X=1/x^2\\), choose \\(Y\\) and give the gradient. State the excluded value of the original variable \\(x\\).</p>",
+                "fields": [
+                  {
+                    "key": "axis",
+                    "type": "choice",
+                    "label": "Vertical variable Y",
+                    "expected": "ratio",
+                    "options": {
+                      "ratio": "\\(y/x\\)",
+                      "product": "\\(xy\\)",
+                      "inverse": "\\(1/y\\)"
+                    }
+                  },
+                  {
+                    "key": "slope",
+                    "type": "number",
+                    "label": "Gradient of this transformed line",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "excluded",
+                    "type": "number",
+                    "label": "Excluded x-value",
+                    "expected": "0"
+                  }
+                ],
+                "hint": "<p>Dividing gives \\(y/x=a+4/x^2\\).</p>",
+                "solution": "<p>Now \\(Y=y/x\\) gives \\(Y=a+4X\\). The gradient is 4. Both forms require \\(x\\ne0\\).</p>"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "logarithmic-axis-studio",
+        "title": "Log–log and semi-log models",
+        "label": "Log–log and semi-log models",
+        "minutes": 11,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "logarithmLab",
+            "id": "0606-lines-log-log-explore",
+            "lab": "linearisation"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-log-axis",
+            "title": "Recover different models from transformed axes",
+            "prompt": "<p>Identify which graph is log–log and which is semi-log before undoing its axes.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-log-log",
+                "title": "Recover the scale and power",
+                "prompt": "<p>A plot of \\(\\ln y\\) against \\(\\ln x\\) gives \\(Y=2X+\\ln3\\). For \\(y=Ax^n\\), enter exact values of \\(A\\) and \\(n\\).</p>",
+                "fields": [
+                  {
+                    "key": "scale",
+                    "type": "number",
+                    "label": "A in the power model",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "power",
+                    "type": "number",
+                    "label": "Power n",
+                    "expected": "2"
+                  }
+                ],
+                "hint": "<p>The gradient gives the exponent. Undo the log of the scale with an exponential.</p>",
+                "solution": "<p>\\(\\ln y=2\\ln x+\\ln3\\) gives \\(y=3x^2\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-semi-log",
+                "title": "Recover the multiplier from a common-log line",
+                "prompt": "<p>A plot of \\(\\lg y\\) against \\(x\\) gives \\(Y=3-X\\). For \\(y=AB^x\\), give \\(A\\) and \\(B\\) exactly.</p>",
+                "fields": [
+                  {
+                    "key": "scale",
+                    "type": "number",
+                    "label": "A in the exponential model",
+                    "expected": "1000"
+                  },
+                  {
+                    "key": "multiplier",
+                    "type": "number",
+                    "label": "Multiplier B",
+                    "expected": "1/10"
+                  }
+                ],
+                "hint": "<p>The intercept is \\(\\lg A\\) and the slope is \\(\\lg B\\).</p>",
+                "solution": "<p>\\(A=10^3=1000\\) and \\(B=10^{-1}=1/10\\).</p>"
+              }
+            ]
+          }
         ]
       }
     ],
@@ -3176,6 +3611,72 @@
         "requirementStatus": "required",
         "objectiveCodes": [
           "7.4"
+        ]
+      },
+      {
+        "id": "reverse-axis-studio",
+        "title": "Recover both branches of an original relation",
+        "label": "Recover both branches of an original relation",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-slg-guided-branches",
+            "title": "Return from transformed coordinates to the original variables",
+            "prompt": "<p>The curve in the original variables can have more than one branch.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-square",
+                "title": "Restore both square-root branches",
+                "prompt": "<p>A plot with \\(Y=y^2\\) and \\(X=x^3\\) gives \\(Y=4X+4\\). State the domain of \\(x\\) and every \\(y\\) value when \\(x=0\\).</p>",
+                "fields": [
+                  {
+                    "key": "domain",
+                    "type": "set",
+                    "label": "Domain of x",
+                    "expected": "[-1,inf)"
+                  },
+                  {
+                    "key": "roots",
+                    "type": "set",
+                    "label": "All y-values when x = 0",
+                    "expected": "{-2,2}"
+                  }
+                ],
+                "hint": "<p>Require the expression for \\(y^2\\) to be nonnegative.</p>",
+                "solution": "<p>\\(y^2=4x^3+4\\ge0\\) gives \\(x\\ge-1\\). At \\(x=0\\), \\(y^2=4\\) gives both signs.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-slg-lab-model-log-back",
+                "title": "Keep the strict domain when undoing an exponential",
+                "prompt": "<p>A plot with \\(Y=e^{2y}\\) and \\(X=x^2\\) gives \\(Y=9-X\\). Give the real domain and the exact value of \\(y\\) when \\(x=0\\).</p>",
+                "fields": [
+                  {
+                    "key": "domain",
+                    "type": "set",
+                    "label": "Domain of x",
+                    "expected": "(-3,3)"
+                  },
+                  {
+                    "key": "height",
+                    "type": "number",
+                    "label": "Exact value of y at x = 0",
+                    "expected": "ln(3)",
+                    "constant": {
+                      "kind": "log",
+                      "argument": "3"
+                    }
+                  }
+                ],
+                "hint": "<p>The right side must be strictly positive before taking logs.</p>",
+                "solution": "<p>\\(9-x^2>0\\) gives \\(-3<x<3\\). At zero, \\(e^{2y}=9\\), so \\(y=\\tfrac12\\ln9=\\ln3\\).</p>"
+              }
+            ]
+          }
         ]
       }
     ],
@@ -3752,6 +4253,90 @@
           {
             "title": "Review first-period thresholds in growth models",
             "href": "/courses/maths4u-0606/topics/addmaths-0606-logs-growth-decay#log-growth-threshold-lab"
+          }
+        ]
+      },
+      {
+        "id": "transformed-data-studio",
+        "title": "Data-to-model graph studio",
+        "label": "Data-to-model studio",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Choose the transformations, plot the points and recover the original constants. Use the reference to compare where you put the line and gradient triangle.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "0606-transformed-data-sketch",
+            "lessonId": "addmaths-0606-lines-data-and-predictions",
+            "title": "Plot a transformed line",
+            "variants": [
+              {
+                "id": "0606-transformed-data-01",
+                "axes": "/assets/study/0606/straight-line-graphs/lab-transformed-grid.svg",
+                "reference": "/assets/study/0606/straight-line-graphs/lab-transformed-line.svg",
+                "requiredStrokes": 1,
+                "check": {
+                  "kind": "check",
+                  "id": "0606-slg-data-plot-features",
+                  "title": "Transform and plot the observations",
+                  "prompt": "<p>The relation is \\(y=Ax+B/x\\) with \\(x>0\\). Plot the transformed points on the grid, draw a straight line, then draw a gradient triangle. Enter the transformed coordinates for \\(x=2\\) and \\(x=4\\), plus the gradient, intercept, \\(A\\) and \\(B\\).</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Original x</th><th scope=\"col\">Original y</th></tr></thead><tbody><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>9/2</td></tr><tr><td>3</td><td>19/3</td></tr><tr><td>4</td><td>33/4</td></tr></tbody></table></div>",
+                  "fields": [
+                    {
+                      "key": "axis",
+                      "type": "choice",
+                      "label": "Choose the two transformed axes",
+                      "expected": "squared",
+                      "options": {
+                        "squared": "\\(X=x^2,\\quad Y=xy\\)",
+                        "reciprocal": "\\(X=1/x,\\quad Y=y\\)",
+                        "unchanged": "\\(X=x,\\quad Y=y\\)"
+                      }
+                    },
+                    {
+                      "key": "p2",
+                      "type": "pairs",
+                      "dimension": 2,
+                      "label": "Transformed point when original x = 2",
+                      "expected": "{(4,9)}"
+                    },
+                    {
+                      "key": "p4",
+                      "type": "pairs",
+                      "dimension": 2,
+                      "label": "Transformed point when original x = 4",
+                      "expected": "{(16,33)}"
+                    },
+                    {
+                      "key": "slope",
+                      "type": "number",
+                      "label": "Transformed gradient",
+                      "expected": "2"
+                    },
+                    {
+                      "key": "intercept",
+                      "type": "number",
+                      "label": "Transformed vertical intercept",
+                      "expected": "1"
+                    },
+                    {
+                      "key": "a",
+                      "type": "number",
+                      "label": "Original parameter A",
+                      "expected": "2"
+                    },
+                    {
+                      "key": "b",
+                      "type": "number",
+                      "label": "Original parameter B",
+                      "expected": "1"
+                    }
+                  ],
+                  "hint": "<p>Multiplying the original equation by \\(x\\) gives \\(xy=Ax^2+B\\). The transformed table can use these two expressions as its columns.</p>",
+                  "solution": "<p>From \\((4,9)\\) to \\((16,33)\\) the run is 12 and rise 24. The gradient is 2. Substitution into \\(Y=2X+c\\) gives \\(c=1\\), so \\(A=2\\) and \\(B=1\\).</p>"
+                }
+              }
+            ]
           }
         ]
       }
