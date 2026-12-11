@@ -4,6 +4,213 @@
     "description": "Move between coordinates, lengths, midpoints and gradients without reversing one difference.",
     "sections": [
       {
+        "id": "coordinate-readiness",
+        "title": "Check the algebra for straight lines and transformed graphs",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-01",
+            "title": "Subtract a negative number",
+            "prompt": "<p>Evaluate \\(-3-(-8)\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>Subtracting a negative number is addition, so \\(-3+8=5\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Value",
+              "type": "number",
+              "expected": "5"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-02",
+            "title": "Use Pythagoras for an exact length",
+            "prompt": "<p>A right-angled triangle has shorter sides of length 7 and 4. Find the exact length of the hypotenuse.</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>The squared length is \\(7^2+4^2=65\\), so the length is \\(\\sqrt{65}\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact hypotenuse",
+              "type": "number",
+              "expected": "sqrt(65)"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-03",
+            "title": "Average the coordinates",
+            "prompt": "<p>Find the midpoint of \\((-6,3)\\) and \\((4,-1)\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>The mean of the horizontal coordinates is \\(-1\\) and the mean of the vertical coordinates is 1.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Midpoint coordinates",
+              "type": "pairs",
+              "expected": "{(-1,1)}",
+              "dimension": 2
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-04",
+            "title": "Recover an unknown endpoint",
+            "prompt": "<p>\\(M(4,1)\\) is the midpoint of \\(A(2,-5)\\) and \\(B\\). Find the coordinates of \\(B\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>Use twice the midpoint coordinates minus the coordinates of A, giving \\((8-2,2-(-5))=(6,7)\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Coordinates of B",
+              "type": "pairs",
+              "expected": "{(6,7)}",
+              "dimension": 2
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-05",
+            "title": "Find a signed gradient",
+            "prompt": "<p>Find the gradient of the line through \\((-1,4)\\) and \\((5,-2)\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>The vertical change is \\(-6\\) and the horizontal change is 6, giving \\(-1\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Signed gradient",
+              "type": "number",
+              "expected": "-1"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-06",
+            "title": "Write a vertical line equation",
+            "prompt": "<p>Write the equation of the vertical line that contains \\((-4,2)\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>Every point on the line has the same horizontal coordinate, so \\(x=-4\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Vertical line equation",
+              "type": "equation",
+              "expected": "x=-4",
+              "variables": [
+                "x",
+                "y"
+              ],
+              "form": "line-vertical"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-07",
+            "title": "Read a gradient from the equation",
+            "prompt": "<p>Rearrange \\(3x+2y=8\\) into the form \\(y=mx+c\\). Give the rearranged equation and its gradient.</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>Subtract \\(3x\\) and divide both sides by 2. The equation is \\(y=-\\tfrac32x+4\\), and the gradient is \\(-3/2\\).</p>",
+            "fields": [
+              {
+                "key": "equation",
+                "label": "Equation in slope-intercept form",
+                "type": "equation",
+                "expected": "y=-3/2*x+4",
+                "variables": [
+                  "x",
+                  "y"
+                ],
+                "form": "line-slope"
+              },
+              {
+                "key": "slope",
+                "label": "Gradient m",
+                "type": "number",
+                "expected": "-3/2"
+              }
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-08",
+            "title": "Solve two simultaneous equations",
+            "prompt": "<p>Solve \\(x+y=7\\) and \\(x-y=1\\). Write the answer as an ordered pair \\((x,y)\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>Adding gives \\(2x=8\\), so \\(x=4\\). Then \\(y=7-4=3\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Ordered pair (x, y)",
+              "type": "pairs",
+              "expected": "{(4,3)}",
+              "dimension": 2
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-09",
+            "title": "Evaluate a sum of logarithms",
+            "prompt": "<p>Calculate \\(\\log_2 8+\\log_2 4\\) exactly.</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>\\(\\log_2 8=3\\) and \\(\\log_2 4=2\\), giving 5.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact value",
+              "type": "number",
+              "expected": "5"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-10",
+            "title": "Find the coefficient from the power law",
+            "prompt": "<p>Let \\(x>0\\). Find \\(k\\) in the identity \\(\\ln(x^3)=k\\ln x\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>The power law gives \\(\\ln(x^3)=3\\ln x\\), valid for positive x.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Coefficient k",
+              "type": "number",
+              "expected": "3"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-11",
+            "title": "Solve a same-base exponential equation",
+            "prompt": "<p>Solve \\(3^x=81\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>\\(81=3^4\\), so \\(x=4\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Value of x",
+              "type": "number",
+              "expected": "4"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-slg-diag-12",
+            "title": "Recover all original coordinates from a transformed point",
+            "prompt": "<p>On a graph with horizontal axis \\(x^3\\) and vertical axis \\(y^2\\), a point has coordinates \\((8,9)\\). Find the original \\(x\\) and every possible \\(y\\).</p>",
+            "hint": "<p>Use coordinate differences, not their sums.</p>",
+            "solution": "<p>\\(x^3=8\\) has the single real solution \\(x=2\\). Both signs solve \\(y^2=9\\), so \\(y=\\pm3\\).</p>",
+            "fields": [
+              {
+                "key": "x",
+                "label": "Original x",
+                "type": "number",
+                "expected": "2"
+              },
+              {
+                "key": "y",
+                "label": "All original values of y",
+                "type": "set",
+                "expected": "{-3,3}"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "length",
         "title": "How far apart are the two points?",
         "label": "Length",
@@ -90,6 +297,16 @@
           {
             "kind": "tip",
             "html": "<p>Leave a surd in exact form unless the question asks for a rounded distance.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -288,6 +505,24 @@
           "<p>Moving from \\(A\\) to \\(B\\) gives a horizontal displacement of \\(6\\). Write \\(\\frac{t-5}{6}=-\\frac23\\).</p>",
           "<p>The vertical displacement is \\(-4\\). Therefore \\(t=5-4=1\\).</p>",
           "<p>A negative gradient means the point farther right is lower. That agrees with \\(1<5\\).</p>"
+        ]
+      },
+      {
+        "title": "Use Pythagoras for the length of a segment",
+        "question": "<p>Find the exact distance between A\\((0,-1)\\) and B\\((6,6)\\).</p>",
+        "solution": [
+          "<p>Horizontal change = 6, vertical change = 7.</p>",
+          "<p>By Pythagoras, length squared is 85. Length = \\(\\sqrt{85}\\).</p>",
+          "<p>The distance is \\(\\sqrt{85}\\) units.</p>"
+        ]
+      },
+      {
+        "title": "Find both possible horizontal offsets",
+        "question": "<p>A\\((0,5)\\) and B\\((t,11)\\) are 12 units apart. Find every real value of t.</p>",
+        "solution": [
+          "<p>\\((t-(0))^2+6^2=12^2\\). Thus \\((t-(0))^2=108\\).</p>",
+          "<p>Take both square-root branches: \\(- 6 \\sqrt{3}\\), \\(6 \\sqrt{3}\\).</p>",
+          "<p>The two values are \\(t=-6\\sqrt3\\) and \\(t=6\\sqrt3\\).</p>"
         ]
       }
     ],
@@ -658,6 +893,11 @@
           {
             "kind": "tip",
             "html": "<p>Test a horizontal or vertical line separately before using a reciprocal.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -747,6 +987,16 @@
           {
             "kind": "tip",
             "html": "<p>Find the midpoint and gradient in separate lines of working.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ],
         "requirementStatus": "required",
@@ -808,6 +1058,33 @@
           "<p>The midpoint has x-coordinate \\(\\frac{-4+6}{2}=1\\), and its y-coordinate is \\(2\\).</p>",
           "<p>The segment is horizontal. Its perpendicular bisector must be vertical through \\((1,2)\\).</p>",
           "<p>A vertical line has a fixed x-coordinate. Its equation is \\(x=1\\).</p>"
+        ]
+      },
+      {
+        "title": "Find a perpendicular through a point",
+        "question": "<p>Construct the line through P\\((4,-5)\\) perpendicular to \\(9 x - 7 y=23\\). Give its equation.</p>",
+        "solution": [
+          "<p>Use the perpendicular direction and substitute P into the line equation.</p>",
+          "<p>Required line: \\(7 x + 9 y=-17\\).</p>",
+          "<p>The perpendicular line is \\(7x+9y=-17\\).</p>"
+        ]
+      },
+      {
+        "title": "Use a midpoint to construct a perpendicular bisector",
+        "question": "<p>Find the midpoint and perpendicular bisector of A\\((0,-1)\\) and B\\((6,6)\\). Construct both.</p>",
+        "solution": [
+          "<p>Midpoint = \\((3,\\frac{5}{2})\\). AB has slope \\(\\frac{7}{6}\\).</p>",
+          "<p>Use its negative reciprocal through M: \\(12 x + 14 y=71\\).</p>",
+          "<p>The midpoint is \\((3,5/2)\\) and the bisector is \\(12x+14y=71\\).</p>"
+        ]
+      },
+      {
+        "title": "Find where a bisector meets a horizontal line",
+        "question": "<p>Find where the perpendicular bisector of A\\((1,-2)\\), B\\((8,7)\\) meets \\(y=4\\).</p>",
+        "solution": [
+          "<p>Bisector \\(7 x + 9 y=54\\); substitute y=4.</p>",
+          "<p>Intersection \\((\\frac{18}{7},4)\\).</p>",
+          "<p>At \\(y=4\\), the line \\(7x+9y=54\\) gives \\(x=18/7\\).</p>"
         ]
       }
     ],
@@ -1116,6 +1393,11 @@
           {
             "kind": "tip",
             "html": "<p>Check the final equation with both given points when possible.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1314,6 +1596,14 @@
           "<p>Add the equations. The y-terms cancel, leaving \\(8x=16\\), so \\(x=2\\).</p>",
           "<p>Substitute into \\(3x+2y=5\\). Then \\(6+2y=5\\), which gives \\(y=-\\frac12\\).</p>",
           "<p>The intersection is \\(\\left(2,-\\frac12\\right)\\). The second line gives \\(5(2)-2\\left(-\\frac12\\right)=11\\).</p>"
+        ]
+      },
+      {
+        "title": "Construct a line from its intercept and slope",
+        "question": "<p>Find the line through \\((0,-1)\\) with gradient \\(\\frac{5}{4}\\). Construct it on the grid.</p>",
+        "solution": [
+          "<p>Use \\(y-y_1=m(x-x_1)\\). The line is \\(5 x - 4 y=4\\).</p>",
+          "<p>\\(y=5x/4-1\\), or equivalently \\(5x-4y=4\\).</p>"
         ]
       }
     ],
@@ -1707,6 +1997,11 @@
           {
             "kind": "tip",
             "html": "<p>Sketch the base and draw a small perpendicular mark beside the height.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1778,6 +2073,11 @@
           {
             "kind": "tip",
             "html": "<p>State which base and height you used for each contribution.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -1835,6 +2135,25 @@
           "<p>The diagonal \\(AB\\) has length \\(4\\). The triangles on either side have perpendicular heights \\(6\\) and \\(-d\\).</p>",
           "<p>Add the two areas to obtain \\(22=\\frac12(4)(6-d)=2(6-d)\\).</p>",
           "<p>This gives \\(d=-5\\). The heights are then \\(6\\) and \\(5\\), giving areas \\(12\\) and \\(10\\).</p>"
+        ]
+      },
+      {
+        "title": "Use a perpendicular projection to find a triangle area",
+        "question": "<p>Find the perpendicular foot H from C\\((7,-3)\\) to AB, where A\\((0,0)\\), B\\((3,4)\\). Hence find the triangle area.</p>",
+        "solution": [
+          "<p>AB: \\(4 x - 3 y=0\\); perpendicular through C: \\(3 x + 4 y=9\\).</p>",
+          "<p>H=\\((\\frac{27}{25},\\frac{36}{25})\\). Lengths \\(AB=5\\), \\(CH=\\frac{37}{5}\\).</p>",
+          "<p>Half their product = \\(\\frac{37}{2}\\).</p>",
+          "<p>The foot is \\((27/25,36/25)\\) and the area is \\(37/2\\) square units.</p>"
+        ]
+      },
+      {
+        "title": "Recover a missing trapezium vertex and its area",
+        "question": "<p>ABCD is a trapezium with A\\((0,0)\\), B\\((9,0)\\), D\\((1,3)\\). CD is parallel to AB and has length 7, with C to the right of D. Find C and the area.</p>",
+        "solution": [
+          "<p>C shares DвЂ™s y-coordinate and is 7 units to the right.</p>",
+          "<p>Area \\(=(9+7)\\times3/2=24\\).</p>",
+          "<p>The remaining vertex is \\((8,3)\\) and the area is 24 square units.</p>"
         ]
       }
     ],
@@ -2105,6 +2424,11 @@
           {
             "kind": "tip",
             "html": "<p>Write the two axis definitions before giving the gradient or intercept.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2209,6 +2533,11 @@
           {
             "kind": "tip",
             "html": "<p>Use the same base for the logarithms on both axes.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -2333,6 +2662,22 @@
           "<p>Use the product law of logarithms. \\(\\ln y=\\ln12+\\ln\\left[\\left(\\frac12\\right)^x\\right]\\).</p>",
           "<p>Bring the exponent in front of the logarithm. \\(Y=\\ln12+x\\ln\\left(\\frac12\\right)\\).</p>",
           "<p>The gradient is \\(\\ln\\left(\\frac12\\right)=-\\ln 2\\), and the vertical intercept is \\(\\ln12\\). The negative gradient agrees with decay.</p>"
+        ]
+      },
+      {
+        "title": "Use the fourth power as a transformed coordinate",
+        "question": "<p>Linearise \\(y=5x^4+B\\); identify the transformed gradient and intercept.</p>",
+        "solution": [
+          "<p>Use \\(X=x^4, Y=y\\). Then \\(Y=5X+B\\).</p>",
+          "<p>\\(X=x^4\\) and \\(Y=y\\) give gradient 5 and intercept \\(B\\).</p>"
+        ]
+      },
+      {
+        "title": "Clear a squared denominator to obtain a line",
+        "question": "<p>For \\(y=(7+Bx)/x^2\\), xв‰ 0, use multiplication to obtain a straight line.</p>",
+        "solution": [
+          "<p>Multiply by \\(x^2\\): \\(x^2y=Bx+7\\).</p>",
+          "<p>Multiply by \\(x^2\\) where \\(x\\ne0\\). Then \\(X=x\\), \\(Y=x^2y\\), gradient \\(B\\), intercept 7.</p>"
         ]
       }
     ],
@@ -2650,6 +2995,16 @@
           {
             "kind": "tip",
             "html": "<p>If the question gives y positive, explain the branch you use.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
         ]
       },
@@ -2720,6 +3075,16 @@
           {
             "kind": "tip",
             "html": "<p>The argument of any logarithm must be positive.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2867,6 +3232,42 @@
           "<p>Substitute \\(X=\\ln x\\) and \\(Y=y^3\\) to get \\(y=\\sqrt[3]{2\\ln x-4}\\).</p>",
           "<p>A positive cube root requires \\(2\\ln x-4>0\\), so \\(\\ln x>2\\).</p>",
           "<p>The natural logarithm increases with \\(x\\), so the model with \\(y>0\\) requires \\(x>e^2\\). At equality, the model gives \\(y=0\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover the scale and power from a natural log plot",
+        "question": "<p>A plot of \\(\\ln y\\) against \\(\\ln x\\) passes through \\((1,1)\\) and \\((3,-7)\\). Given \\(y=Ax^n\\) with x,y>0, find A and n.</p>",
+        "solution": [
+          "<p>Gradient = -4; intercept = 5.</p>",
+          "<p>\\(\\ln y=-4\\ln x+5\\). Hence \\(n=-4\\) and \\(A=e^{5}\\).</p>",
+          "<p>The transformed gradient is \\(n=-4\\) and the intercept is \\(\\ln A=5\\), so \\(A=e^5\\).</p>"
+        ]
+      },
+      {
+        "title": "Read a decay multiplier from a common logarithm",
+        "question": "<p>The graph of \\(\\lg y\\) against x has gradient -4 and intercept 5. Given \\(y=AB^x\\), find A and B.</p>",
+        "solution": [
+          "<p>\\(\\lg y=-4x+5\\). Compare with \\(\\lg A+x\\lg B\\).</p>",
+          "<p>\\(A=10^{5}\\), \\(B=10^{-4}\\).</p>",
+          "<p>\\(A=10^5=100000\\) and \\(B=10^{-4}=1/10000\\).</p>"
+        ]
+      },
+      {
+        "title": "Return from a straight plot to a quadratic relation",
+        "question": "<p>A graph of y against xВІ passes through \\((1,11)\\) and \\((3,19)\\). Find y in terms of x.</p>",
+        "solution": [
+          "<p>In transformed coordinates \\(Y=4X+7\\).</p>",
+          "<p>Substitute the named X: \\(y=4x^2+7\\).</p>",
+          "<p>The straight-line form \\(Y=4X+7\\) gives \\(y=4x^2+7\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover a logarithm's domain from an exponential plot",
+        "question": "<p>A graph of \\(e^{2y}\\) against \\(x^2\\) has gradient -4 and intercept 16. Find y and its domain.</p>",
+        "solution": [
+          "<p>\\(e^{2y}=16-4x^2\\). Right-hand side must be strictly positive.</p>",
+          "<p>\\(y=\\frac12\\ln(16-4x^2)\\); \\(-2<x<2\\).</p>",
+          "<p>\\(y=\\tfrac12\\ln(16-4x^2)\\) and \\(-2<x<2\\).</p>"
         ]
       }
     ],
@@ -3175,6 +3576,11 @@
           {
             "kind": "tip",
             "html": "<p>Label your working columns X and Y before fitting the line.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -3335,6 +3741,17 @@
           {
             "kind": "tip",
             "html": "<p>Check whether the requested value is within the model domain before evaluating.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Review first-period thresholds in growth models",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-logs-growth-decay#log-growth-threshold-lab"
           }
         ]
       }
@@ -3394,6 +3811,29 @@
           "<p>The target \\(y=e^{21}\\) gives \\(Y=21\\). Solve \\(21=2X+3\\) to get \\(X=9\\).</p>",
           "<p>Because \\(X=x^2\\) and \\(x>0\\), the original input is \\(\\sqrt9=3\\).</p>",
           "<p>Substitution gives \\(\\ln y=2(3^2)+3=21\\), as required.</p>"
+        ]
+      },
+      {
+        "title": "Read a gradient from a line in transformed axes",
+        "question": "<p>The given straight-line graph of y against xВІ comes from the listed data. Read two points from the graph and recover y=A xВІ+B. Give the gradient, intercept and original parameters.</p><img src=\"/assets/study/0606/straight-line-graphs/m4u-0606-slg-ex-15-grid.svg\" width=\"650\" height=\"350\" alt=\"Straight-line plot with y on the vertical axis and x squared on the horizontal axis.\">",
+        "solution": [
+          "<p>Transformed data: (1, 1); (4, 13); (9, 33); (16, 61); (25, 97).</p>",
+          "<p>Gradient = 4; intercept = -3.</p>",
+          "<p>Recover the original constants from the transformed coefficients: A = 4, B = -3.</p>",
+          "<p>Use two well-separated points on your drawn line; for rounded data other sensible lines may yield slightly different estimates.</p>",
+          "<p>The gradient is 4 and the intercept is \\(-3\\), so \\(y=4x^2-3\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover a power fit from rounded measurements",
+        "question": "<p>The relation is y=A x^n (positive x,y; rounded experimental data). The data table is supplied below. Use X = ln x, Y = ln y. Complete the transformed table, plot all points, draw a suitable straight line and gradient triangle, estimate or calculate m and c, and recover the two original constants. Finally, estimate y when x=7 using your recovered model. Explain why this is an extrapolation.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">x</th><th scope=\"col\">y</th></tr></thead><tbody><tr><td>1</td><td>7.105</td></tr><tr><td>2</td><td>2.4427</td></tr><tr><td>3</td><td>1.3633</td></tr><tr><td>4</td><td>0.8575</td></tr><tr><td>5</td><td>0.633</td></tr><tr><td>6</td><td>0.4734</td></tr></tbody></table></div>",
+        "solution": [
+          "<p>Transformed data: (0, 1.961); (0.6931, 0.8931); (1.099, 0.3099); (1.386, -0.1537); (1.609, -0.4573); (1.792, -0.7478).</p>",
+          "<p>Gradient = -1.50705; intercept = 1.95338.</p>",
+          "<p>Recover the original constants from the transformed coefficients: A = 7.05246, n = -1.50705.</p>",
+          "<p>Use two well-separated points on your drawn line; for rounded data other sensible lines may yield slightly different estimates.</p>",
+          "<p>Use the recovered power model at x=7: predicted y в‰€ 0.3756. This lies outside the observed x-range, so it is an extrapolation, not an observed value.</p>",
+          "<p>One fit gives \\(A\\approx7.05\\) and \\(n\\approx-1.507\\). Its prediction at \\(x=7\\) is about 0.376. This is an extrapolation beyond the measured range.</p>"
         ]
       }
     ],

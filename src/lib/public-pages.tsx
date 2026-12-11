@@ -153,7 +153,8 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       ? "Work without a calculator." : "You may use a calculator.");
     return <StudyPaperPrint paper={{ paperNumber: assessment.id === "A" ? 1 : 2, questions }}
       path={path} title={assessment.title} handout={{ course: "Cambridge IGCSE Additional Mathematics 0606",
-        calculator, questionsPerPage: chapter.questionsPerPage ?? 3, returnAnchor: chapter.panelId }} />;
+        calculator, questionsPerPage: chapter.questionsPerPage ?? 3, pageSizes: chapter.pageSizes,
+        returnAnchor: chapter.panelId }} />;
   }
   const englishCourse = locale === "en" && parts[0] === "courses" && parts[1];
   const readerLesson = englishCourse && usesSharedCourseReader(englishCourse, packaged?.packageKey, packaged?.lessonId);

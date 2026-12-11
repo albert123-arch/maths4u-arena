@@ -14,16 +14,17 @@ export function StudyPaperPrint({ paper, path, title, handout }: {
   };
   path: string;
   title: string;
-  handout?: { course: string; calculator: string; questionsPerPage: number; returnAnchor: string };
+  handout?: { course: string; calculator: string; questionsPerPage: number; pageSizes?: number[]; returnAnchor: string };
 }) {
   const marks = paper.questions.reduce((total, question) => total + question.marks, 0);
   const calculator = handout?.calculator ?? (paper.paperNumber === 1 ? "Work without a calculator." : "You may use a calculator.");
-  const pages = handout
-    ? Array.from({ length: Math.ceil(paper.questions.length / handout.questionsPerPage) }, (_, index) => {
-      const start = index * handout.questionsPerPage;
-      return paper.questions.slice(start, start + handout.questionsPerPage);
-    })
-    : [paper.questions.slice(0, 2), paper.questions.slice(2)].filter(page => page.length);
+  const sizes = handout?.pageSizes ?? (handout
+    ? Array.from({ length: Math.ceil(paper.questions.length / handout.questionsPerPage) }, () => handout.questionsPerPage)
+    : [2, Math.max(0, paper.questions.length - 2)]);
+  const pages = sizes.map((size, index) => {
+    const offset = sizes.slice(0, index).reduce((total, count) => total + count, 0);
+    return paper.questions.slice(offset, offset + size);
+  }).filter(page => page.length);
   const paperLabel = handout ? title : "Paper " + paper.paperNumber;
   return <main className={styles.revisionPage}>
     <div className={styles.toolbar}>

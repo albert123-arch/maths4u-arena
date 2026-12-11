@@ -237,6 +237,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-logs-bases-and-powers" && topic.version === "1.3.0" &&
       <StaffStudyAssessments key="addmaths-logarithms" chapter="addmaths-logarithms"
         handoutPath="?view=assessment-handout&form=" panelId="logarithms-assessments" />}
+    {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-lines-distance-midpoint-gradient" && topic.version === "1.2.0" &&
+      <StaffStudyAssessments key="addmaths-lines" chapter="addmaths-lines"
+        handoutPath="?view=assessment-handout&form=" panelId="lines-assessments" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="functions" chapter="functions" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-coordinate-coordinates" && topic.version === "1.2.0" &&

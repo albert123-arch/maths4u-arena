@@ -6,6 +6,7 @@ type AddmathsAssessmentChapter = {
   version: string;
   panelId: string;
   questionsPerPage?: number;
+  pageSizes?: number[];
   calculatorInstruction?: string;
   load: () => Promise<{ default: StaffStudyAssessment[] }>;
 };
@@ -41,5 +42,14 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     questionsPerPage: 2,
     calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–8.",
     load: () => import("../../content/original/0606/logarithms-codex-assessments.json"),
+  }],
+  ["learning/addmaths-lines-assessments", {
+    anchor: "addmaths-0606-lines-distance-midpoint-gradient",
+    packageKey: "0606-straight-line-graphs",
+    version: "1.2.0",
+    panelId: "lines-assessments",
+    pageSizes: [2, 2, 1, 2],
+    calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7.",
+    load: () => import("../../content/original/0606/lines-codex-assessments.json"),
   }],
 ]);
