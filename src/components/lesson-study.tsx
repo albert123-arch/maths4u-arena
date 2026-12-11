@@ -254,6 +254,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "igcseCoordinatesLab":
     case "igcseGeometryLab":
     case "igcseMensurationLab":
+    case "igcseTrigonometryLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -316,7 +317,7 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration" };
+const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry" };
 export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof assessmentTitles }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);

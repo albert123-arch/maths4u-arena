@@ -44,7 +44,10 @@ export default function IgcseGeometryExplorer({lessonId,title,description,varian
   lessonId: string; title: string; description: string; variants: GeometryLabVariant[];
 }) {
   const heading=useId(), [index,setIndex]=useState(0), variant=variants[index];
-  return <section className={"card "+styles.explorer} aria-labelledby={heading} data-geometry-lab={lessonId.replace("igcse-0580-geometry-","")}>
+  const guided = lessonId.startsWith("igcse-0580-trigonometry-");
+  return <section className={"card "+styles.explorer} aria-labelledby={heading}
+    {...(guided ? {"data-trigonometry-guided":lessonId.replace("igcse-0580-trigonometry-","")}
+      : {"data-geometry-lab":lessonId.replace("igcse-0580-geometry-","")})}>
     <h3 id={heading}>{title}</h3>
     <p>{description}</p>
     <div className={styles.controls}>

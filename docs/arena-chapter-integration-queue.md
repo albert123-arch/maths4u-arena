@@ -81,6 +81,7 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 32 | `0580_Chapter32_Coordinate_geometry_Codex.zip` | `0580-coordinate-geometry` | [Complete locally](arena-stage12g-coordinate-geometry.md) |
 | 33 | `0580_Chapter33_Geometry_Codex.zip` | `0580-geometry` | [Complete locally](arena-stage12g-geometry.md) |
 | 34 | `0580_Chapter34_Mensuration_Codex.zip` | `0580-mensuration` | [Complete locally](arena-stage12g-mensuration.md) |
+| 35 | `0580_Chapter35_Trigonometry_Codex.zip` | `0580-trigonometry` | [Complete locally](arena-stage12g-trigonometry.md) |
 
 The first nine chapters cover 38 lessons and 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings.
 
@@ -133,3 +134,5 @@ Chapter 32 adds 168 tasks and retains 300 across ten lessons. The chapter includ
 Chapter 33 adds 198 tasks and retains 450 across fifteen lessons. The chapter includes 138 visual model cases, fifteen A4 revision sheets, eight ruler-and-compass worksheets and two teacher-only assessments.
 
 Chapter 34 adds 284 tasks and retains 394 across thirteen lessons. It adds 26 worked examples, thirteen interactive models and two teacher-only assessments. The lessons have thirteen A4 revision sheets.
+
+Chapter 35 adds 249 tasks and retains 300 across ten lessons. It has ten live models, 67 guided predictions, ten A4 revision sheets and two teacher-only assessments.

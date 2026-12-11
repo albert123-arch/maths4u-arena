@@ -150,6 +150,7 @@ import igcseMensuration from "../../content/original/0580/mensuration-v1.json";
 import igcseMensurationStage12G from "../../content/original/0580/mensuration-stage12g-bank.json";
 import igcseMensurationDiagrams from "../../content/original/0580/mensuration-stage12g-diagrams.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-v1.json";
+import igcseTrigonometryStage12G from "../../content/original/0580/trigonometry-stage12g-bank.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-v1.json";
 import igcseProbability from "../../content/original/0580/probability-v1.json";
 import igcseStatistics from "../../content/original/0580/statistics-v1.json";
@@ -387,6 +388,7 @@ const p3IntegrationRevision = bankRevisions.get(p3Integration.key)!;
 const p3DifferentialEquationsRevision = bankRevisions.get(p3DifferentialEquations.key)!;
 const percentagesRevision = bankRevisions.get(igcsePercentages.key)!;
 const geometryRevision = bankRevisions.get(igcseGeometry.key)!;
+const trigonometryRevision = bankRevisions.get(igcseTrigonometry.key)!;
 bankRevisions.set(p3Differentiation.key, reviseLearningChapter(p3DifferentiationRevision.current, {
   ...p3FurtherCalculusDifferentiation, lessons: p3Differentiation.lessons,
 }));
@@ -431,9 +433,14 @@ for (const [base, edition] of [
   [igcseCoordinate, igcseCoordinateStage12G],
   [geometryRevision.current, igcseGeometryStage12G],
   [igcseMensuration, igcseMensurationStage12G],
+  [trigonometryRevision.current, igcseTrigonometryStage12G],
 ] as const) {
+  const lessons = base.key === igcseTrigonometry.key ? base.lessons.map(lesson =>
+    lesson.key === "sine-rule" ? { ...lesson, examples: lesson.examples.map(example => ({
+      ...example, solution: example.solution.replace(String.raw`\(20\,\mathrm{cm}\) to 3 significant figures`,String.raw`\(20.0\,\mathrm{cm}\) to 3 significant figures`),
+    })) } : lesson) : base.lessons;
   bankRevisions.set(base.key, reviseLearningChapter(base, {
-    ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
+    ...edition, lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
   }));
 }
 const mensurationEdition = bankRevisions.get(igcseMensuration.key)!;
@@ -451,7 +458,7 @@ bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.cu
 }));
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
-  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision];
+  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

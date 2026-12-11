@@ -99,6 +99,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return topic.version === "1.1.0" ? "Geometry paper practice" : undefined;
     case "0580-mensuration":
       return /^1\.3\.[01]$/.test(topic.version) ? "Mensuration paper practice" : undefined;
+    case "0580-trigonometry":
+      return topic.version === "1.1.0" ? "Trigonometry paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
@@ -150,6 +152,11 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
       return { papers: igcseExtendedPapers, fallback: "igcse-0580-mensuration-circles" };
     if (topic.lessonId === "igcse-0580-mensuration-frustum")
       return { papers: igcseExtendedPapers, fallback: "igcse-0580-mensuration-solids" };
+  }
+  if (topic.packageKey === "0580-trigonometry" && topic.version === "1.1.0"
+    && !/-(?:pythagoras|right-triangle-ratios|bearings-and-two-dimensions)$/.test(topic.lessonId)) {
+    return { papers:igcseExtendedPapers, fallback:"igcse-0580-trigonometry-"+
+      (topic.lessonId.endsWith("-three-dimensional-trigonometry") ? "pythagoras" : "right-triangle-ratios") };
   }
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))

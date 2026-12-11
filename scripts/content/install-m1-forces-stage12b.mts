@@ -89,9 +89,11 @@ const igcseEditions = {
   "coordinate-geometry": { baseline: "1.1.0", version: "1.2.0", keep: 300, add: 168 },
   "geometry": { baseline: "1.0.2", version: "1.1.0", keep: 450, add: 198 },
   "mensuration": { baseline: "1.2.0", version: "1.3.0", keep: 394, add: 284 },
+  "trigonometry": { baseline: "1.0.1", version: "1.1.0", keep: 300, add: 249 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];
+const revisedLesson = igcseEdition?.[0] === "trigonometry" ? "igcse-0580-trigonometry-sine-rule" : undefined;
 const mensurationDiagrams = process.argv.includes("--mensuration-diagrams");
 assert(!mensurationDiagrams || igcseEdition?.[0] === "mensuration");
 const revisedDiagrams: string[] = mensurationDiagrams
@@ -138,12 +140,16 @@ async function digest(query: string, args: unknown[] = []) {
   return { count: rows.length, sha256: hash(rows.map(hash).sort()) };
 }
 
-async function snapshot(taskIds: string[]) {
+async function snapshot(taskIds: string[], acceptedLessonVersions: string[] = []) {
   const fullTables = ["Lesson", "LessonVersion", "LessonText", "LearningProgress", "IndependentCheck", "StudyCheckEvidence",
     "Attempt", "Answer", "AnswerFile", "Review", "PracticeStudy", "TaskBookmark", "Work", "WorkVersion", "WorkItem",
     "ArchiveChapterLink", "ArchiveLessonLink", "ArchiveTaskPlacement"];
   const results: Record<string, Awaited<ReturnType<typeof digest>>> = Object.fromEntries(
-    await Promise.all(fullTables.map(async table => [table, await digest("SELECT * FROM `" + table + "`")])));
+    await Promise.all(fullTables.map(async table => {
+      const lessonVersionColumn = table==="LessonVersion" ? "id" : table==="LessonText" ? "versionId" : undefined;
+      const where = lessonVersionColumn && acceptedLessonVersions.length ? " WHERE " + lessonVersionColumn + " IN (?)" : "";
+      return [table,await digest("SELECT * FROM `" + table + "`" + where,where ? [acceptedLessonVersions] : [])];
+    })));
   for (const [name, query] of [
     ["Task", "SELECT * FROM Task WHERE id IN (?)"],
     ["TaskVersion", "SELECT * FROM TaskVersion WHERE taskId IN (?)"],
@@ -170,7 +176,7 @@ try {
   const plans = await Promise.all(editions.map(async ({ key, baseline, keep, add }) => {
     const plan = await planContentPackage(admin, key, version);
     assert.deepEqual([plan.installed?.version, plan.state, plan.create, plan.update, plan.skip, plan.retire,
-      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, revisedDiagrams.length, keep-revisedDiagrams.length, 0, 0, 0], key);
+      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, revisedDiagrams.length, keep-revisedDiagrams.length, 0, 0, revisedLesson ? 1 : 0], key);
     return plan;
   }));
   if (!process.argv.includes("--apply")) {
@@ -195,7 +201,9 @@ try {
       digest("SELECT legacyId,taskId FROM ImportRecord WHERE taskId IN (?)",[revisedIds]),
     ]) : [];
     const historyBefore = await diagramHistory();
-    const before = await snapshot(ids);
+    const [lessonVersions] = revisedLesson ? await sql.query<RowDataPacket[]>("SELECT id FROM LessonVersion") : [[]];
+    const lessonVersionIds = lessonVersions.map(row=>String(row.id));
+    const before = await snapshot(ids,lessonVersionIds);
     assert.equal(before.PreviousReleases.count, editions.length);
     writeFileSync(evidencePath + "-db-before.json", JSON.stringify(before, null, 2));
     for (const { key, token } of plans) {
@@ -204,7 +212,11 @@ try {
       const installed = await db().contentPackage.findUniqueOrThrow({ where: { key } });
       assert.deepEqual([installed.state, installed.version], ["PUBLISHED", version], key);
     }
-    const after = await snapshot(ids);
+    const after = await snapshot(ids,lessonVersionIds);
+    if (revisedLesson) {
+      const [addedLessons] = await sql.query<RowDataPacket[]>("SELECT lessonId FROM LessonVersion WHERE id NOT IN (?)",[lessonVersionIds]);
+      assert.deepEqual(addedLessons.map(row=>row.lessonId),[revisedLesson]);
+    }
     writeFileSync(evidencePath + "-db-after.json", JSON.stringify(after, null, 2));
     assert.deepEqual(after, before);
     assert.deepEqual(await diagramHistory(),historyBefore);

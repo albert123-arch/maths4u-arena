@@ -9,6 +9,8 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("exact-rational") }).strict(),
   z.object({ kind: z.literal("exact-feature"), axis: z.enum(["x","y"]).optional() }).strict(),
   z.object({ kind: z.literal("exact-root-set") }).strict(),
+  z.object({ kind: z.literal("trig-angles") }).strict(),
+  z.object({ kind: z.literal("trig-exact"), unit: z.literal("cm").optional() }).strict(),
   z.object({ kind: z.literal("exact-coordinate-pair") }).strict(),
   z.object({ kind: z.literal("undefined-gradient") }).strict(),
   z.object({ kind: z.literal("geometry-term"), aliases: z.array(z.string().min(1).max(80)).max(8).optional() }).strict(),
@@ -235,6 +237,15 @@ export function checkIgcseFormat(
     }
     case "exact-root-set":
       return checkExactRootSet(raw,expected,equivalent);
+    case "trig-angles": {
+      if (raw.includes("%")) return false;
+      const angles = raw.replace(/^(?:no triangle(?: exists)?|impossible)\.?$/i,"none")
+        .replace(/(?:\b[xBC]|\btheta|θ)\s*=\s*/g,"")
+        .replace(/(\d)\s*(?:\^\{\\circ\}|\^\\circ|°|degrees?)\s*(?=[,;}]|\b(?:and|or)\b|$)/gi,"$1");
+      return checkExactRootSet(angles,expected,()=>false);
+    }
+    case "trig-exact":
+      return !raw.includes("%") && equivalent(format.unit ? raw.replace(/\s*cm$/i,"") : raw,expected);
     case "exact-coordinate-pair":
       return checkExactCoordinate(raw,expected,equivalent);
     case "undefined-gradient":
