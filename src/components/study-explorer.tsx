@@ -14,6 +14,7 @@ const CompletingSquareExplorer = dynamic(() => import("./completing-square-explo
 const QuadraticDecisionExplorer = dynamic(() => import("./quadratic-decision-explorer"));
 const LineParabolaExplorer = dynamic(() => import("./line-parabola-explorer"));
 const PolynomialDivisionWorkspace = dynamic(() => import("./polynomial-division-workspace"));
+const PolynomialRemainderExplorer = dynamic(() => import("./polynomial-remainder-explorer"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
@@ -225,6 +226,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <LineParabolaExplorer aim={block.aim} />;
     case "polynomialDivision":
       return <PolynomialDivisionWorkspace />;
+    case "polynomialRemainder":
+      return <PolynomialRemainderExplorer />;
     case "inverseReflection":
       return <InverseReflectionExplorer />;
     case "lineCircle":

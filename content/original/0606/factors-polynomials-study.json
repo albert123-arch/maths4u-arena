@@ -2443,6 +2443,34 @@
         ]
       },
       {
+        "id": "polynomial-remainder-lab",
+        "title": "Explore factors and remainders",
+        "label": "Remainder lab",
+        "minutes": 8,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "polynomialRemainder",
+            "id": "0606-polynomial-remainder-explorer"
+          },
+          {
+            "kind": "check",
+            "id": "0606-polynomial-remainder-new-curve",
+            "title": "Apply the result to a new cubic",
+            "prompt": "<p>Let \\(G(x)=2x^3-x+4\\). Find the exact remainder when \\(G(x)\\) is divided by \\(6x-2\\). Give your answer as a fraction.</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Exact remainder",
+              "expected": "101/27"
+            },
+            "hint": "<p>Find the value of \\(x\\) that makes the entire divisor zero.</p>",
+            "solution": "<p>The divisor is zero when \\(x=1/3\\). The remainder is \\(G(1/3)=2/27-1/3+4=101/27\\).</p>"
+          }
+        ]
+      },
+      {
         "id": "eliminate",
         "title": "How can two remainders identify two constants?",
         "label": "Eliminate",

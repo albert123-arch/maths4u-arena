@@ -5,7 +5,10 @@ import type { FunctionModel, FunctionPlot } from "@/lib/function-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title }: FunctionPlot & { title: string }) {
+export function FunctionGraph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title, marker }: FunctionPlot & {
+  title: string;
+  marker?: [number, number];
+}) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
   const y = (value: number) => 255 - 240 * (value - low) / (high - low);
@@ -35,6 +38,8 @@ function Graph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], ve
       })}
       {trail && <polyline points={trail.map(([u, v]) => `${x(u)},${y(v)}`).join(" ")}
         fill="none" stroke="currentColor" strokeWidth="1.5" />}
+      {marker && <circle cx={x(marker[0])} cy={y(marker[1])} r="4" fill="var(--c-primary)"
+        stroke="var(--c-surface)" strokeWidth="1.5" />}
     </g>
     <text x="268" y={axisY + 4} fill="currentColor" fontSize="12">{axes[0]}</text>
     <text x={axisX + 4} y="12" fill="currentColor" fontSize="12">{axes[1]}</text>
@@ -49,7 +54,7 @@ export default function FunctionExplorer({ model, modelId }: { model: FunctionMo
   return <InteractiveExplorer model={modelId} title={model.title} introduction={<p>{model.context}</p>}
     controls={<ExplorerRange id={id} parameter="value" label={model.parameter} value={entry} min={model.min}
       max={model.max} step={1} onChange={(_, next) => setEntry(next)} />}
-    onReset={() => setEntry(String(model.initial))} diagram={result && <Graph {...result.plot} title={model.title} />}
+    onReset={() => setEntry(String(model.initial))} diagram={result && <FunctionGraph {...result.plot} title={model.title} />}
     results={<div role="status">{result ? <dl>{result.readings.map(([label, reading]) => <div key={label}>
       <dt>{label}</dt><dd>{typeof reading === "number" ? Number(reading.toPrecision(6)) : reading}</dd>
     </div>)}</dl> : <p>Enter a whole number from {model.min} to {model.max}.</p>}</div>} />;
