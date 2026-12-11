@@ -301,6 +301,69 @@
             "html": "<p>Name the quantity before choosing its multiplier. State length or area units with the answer.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-valid-claim-activity",
+        "title": "Test whether the order of two moves matters",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict whether translating left and reflecting in the y-axis gives the same image in both orders.</p>"
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "s9-move-order",
+            "title": "Change the order of two moves",
+            "model": "combined-transformations"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-valid-claim-activity-checks",
+            "title": "Test whether the order of two moves matters · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-move-order",
+                "title": "Produce a counterexample",
+                "prompt": "<p>Point A is (2, 1). Find its x-coordinate if you move it 3 units right, then reflect it in the y-axis. Find its x-coordinate if you reflect it first, then move it 3 units right.</p>",
+                "fields": [
+                  {
+                    "key": "moveFirst",
+                    "label": "Final x-coordinate with the move first",
+                    "type": "number",
+                    "expected": "-5"
+                  },
+                  {
+                    "key": "mirrorFirst",
+                    "label": "Final x-coordinate with the reflection first",
+                    "type": "number",
+                    "expected": "1"
+                  }
+                ],
+                "hint": "<p>Use the result of the first operation as the input to the second.</p>",
+                "solution": "<p>The move-first path sends 2 to 5 and then −5. The reflection-first path sends 2 to −2 and then 1.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-explain-with-models#s7-test-claim-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Use one point to disprove a claim about transformations",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-test-a-claim?exam=s9-reflection-order-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [

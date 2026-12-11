@@ -249,6 +249,7 @@ import stage7NumberCalculation from "../../content/original/0862/stage-7-number-
 import stage7NumberClarity from "../../content/original/0862/stage-7-number-clarity-bank.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
+import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
@@ -681,7 +682,7 @@ const lowerSecondaryPackages = [
   stage9CheckpointReview,
   stage9MathematicalThinking,
 ];
-for (const [key, edition] of Object.entries({ ...stage7SpiralEditions, ...stage8SpiralEditions })) {
+for (const [key, edition] of Object.entries({ ...stage7SpiralEditions, ...stage8SpiralEditions, ...stage9SpiralEditions })) {
   const previous = bankRevisions.get(key)?.current
     ?? lowerSecondaryPackages.find(pkg => pkg.key === key);
   if (!previous || previous.version !== edition.previousVersion) {

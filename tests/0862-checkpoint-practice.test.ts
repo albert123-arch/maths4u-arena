@@ -8,6 +8,7 @@ const key = "0862-s9-checkpoint-review";
 const root = "lower-0862-s9-checkpoint-";
 const before = contentPackage(key, "1.0.0");
 const current = contentPackage(key, "1.1.0");
+const spiral = contentPackage(key, "1.2.0");
 
 test("both Checkpoint lessons retain their topics, earlier sections and immutable question records", () => {
   assert.equal(before.questions.length, 96);
@@ -20,7 +21,8 @@ test("both Checkpoint lessons retain their topics, earlier sections and immutabl
     assert.deepEqual(next.sections.slice(0, -1), previous.sections);
     assert.equal(next.sections.at(-1)?.id, "checkpoint-written-practice");
     assert.equal(next.sections.at(-1)?.requirementStatus, "optional");
-    assert.equal(packageTopic(id)!.version, current.version);
+    assert.equal(packageTopic(id)!.version, spiral.version);
+    assert.deepEqual(studyPaperForPrint(id, spiral.version), studyPaperForPrint(id, current.version));
     assert.equal(studyPaperForPrint(id, before.version), undefined);
   }
   for (const question of current.questions.slice(before.questions.length)) {

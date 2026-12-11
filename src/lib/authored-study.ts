@@ -166,6 +166,7 @@ import stage8StraightLines from "../../content/original/0862/stage-8-straight-li
 import stage8StraightLinesBank from "../../content/original/0862/stage-8-straight-lines-bank.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
 import stage9Study from "../../content/original/0862/stage-9-study.json";
+import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import stage9RatioModels from "../../content/original/0862/stage-9-ratio-models-study.json";
 import stage9RatioModelsBank from "../../content/original/0862/stage-9-ratio-models-bank.json";
 import stage9Thinking from "../../content/original/0862/stage-9-thinking-study.json";
@@ -373,6 +374,9 @@ const lowerSecondaryPilotEditions: Record<string, { previousVersion: string; cla
   "lower-0862-s7-ratio-proportion": stage7SpiralEditions["0862-s7-fractions-ratio"],
   "lower-0862-s8-ratio-proportion": stage8SpiralEditions["0862-s8-fractions-ratio"],
   "lower-0862-s8-straight-lines": stage8SpiralEditions["0862-s8-sequences-graphs"],
+  "lower-0862-s9-ratio-models": stage9SpiralEditions["0862-s9-fractions-ratio-proportion"],
+  "lower-0862-s9-checkpoint-no-calculator": stage9SpiralEditions["0862-s9-checkpoint-review"],
+  "lower-0862-s9-checkpoint-calculator": stage9SpiralEditions["0862-s9-checkpoint-review"],
 };
 
 function studyPilotVersion(id: string, version?: string) {

@@ -629,6 +629,82 @@
             "html": "<p>Show the step that explains your answer.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-magnitude-activity",
+        "title": "Read a small measurement in standard form",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict the sign of the exponent for a positive number less than one. Compare several values with the same coefficient.</p>"
+          },
+          {
+            "kind": "standardFormLab",
+            "id": "s9-standard-normalise",
+            "lab": "convert",
+            "cases": [
+              [
+                "6.4",
+                -4
+              ],
+              [
+                "6.4",
+                -3
+              ],
+              [
+                "6.4",
+                4
+              ]
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-magnitude-activity-checks",
+            "title": "Read a small measurement in standard form · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-magnitude-order",
+                "title": "Give a coefficient and a power separately",
+                "prompt": "<p>A thickness is 0.000072 m. Write the number in standard form. Give the coefficient and exponent separately.</p>",
+                "fields": [
+                  {
+                    "key": "coefficient",
+                    "label": "Coefficient",
+                    "type": "number",
+                    "expected": "7.2"
+                  },
+                  {
+                    "key": "exponent",
+                    "label": "Exponent of 10",
+                    "type": "number",
+                    "expected": "-5"
+                  }
+                ],
+                "hint": "<p>The coefficient is at least 1 and less than 10.</p>",
+                "solution": "<p>The coefficient is 7.2. Multiplying it by 10 to the power −5 gives the stated thickness.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-place-value-rounding#tenths"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Preserve a measurement when changing units",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-standard-form?exam=s9-sensor-thickness-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -3143,6 +3219,69 @@
             "html": "<p>Put your answer back into the story, naming which number goes with each item.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-meeting-rates-activity",
+        "title": "Use an intersection to satisfy two conditions",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict where the lines meet. Set the rates equal and compare what happens when their starting values differ.</p>"
+          },
+          {
+            "kind": "practicalGraphsLab",
+            "id": "s9-simultaneous-graph",
+            "title": "Compare two rates and their intersection",
+            "lab": "rates"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-meeting-rates-activity-checks",
+            "title": "Use an intersection to satisfy two conditions · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-crossing-price",
+                "title": "Locate an intersection algebraically",
+                "prompt": "<p>A stall charges £2 per badge and a £6 delivery fee. Another charges £3 per badge and a £2 delivery fee. Both delivery fees are paid once. How many badges make the costs equal? Give the shared cost.</p>",
+                "fields": [
+                  {
+                    "key": "x",
+                    "label": "Number of badges",
+                    "type": "number",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "y",
+                    "label": "Shared cost in pounds",
+                    "type": "number",
+                    "expected": "14"
+                  }
+                ],
+                "hint": "<p>Set both full costs equal for the same number of badges.</p>",
+                "solution": "<p>\\(2x+6=3x+2\\) gives \\(x=4\\). Either formula then gives £14.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-equations-intervals#s8-compare-plans-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Find and interpret a break-even point",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-linear-systems?exam=s9-rates-beyond-crossing-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -3579,6 +3718,70 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s9-circle-comparison-activity",
+        "title": "Distinguish area from curved length",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict what happens to circumference and area when the radius doubles. Move the radius to test your prediction.</p>"
+          },
+          {
+            "kind": "igcseMensurationLab",
+            "id": "s9-circle-scale",
+            "title": "Change the radius and compare measures",
+            "model": "circles",
+            "core": true
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-circle-comparison-activity-checks",
+            "title": "Distinguish area from curved length · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-semicircle-reverse",
+                "title": "Recover a radius from an area",
+                "prompt": "<p>A semicircle has area 18π cm². Find its radius and the coefficient k in the curved length kπ cm. Exclude the straight edge.</p>",
+                "fields": [
+                  {
+                    "key": "radius",
+                    "label": "Radius in centimetres",
+                    "type": "number",
+                    "expected": "6"
+                  },
+                  {
+                    "key": "coefficient",
+                    "label": "Coefficient k",
+                    "type": "number",
+                    "expected": "6"
+                  }
+                ],
+                "hint": "<p>A semicircle has half the area and half the curved boundary of the complete circle.</p>",
+                "solution": "<p>The whole circle has area 36π cm² and radius 6 cm. Half its circumference is 6π cm.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-polygons-circles#circumference"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Separate area from boundary length",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-circles-compound?exam=s9-pond-boundaries-0#challenge"
           }
         ]
       }
@@ -6878,6 +7081,87 @@
             "html": "<p>Give the percentage and say whether it is an increase or decrease when the question asks for an overall change.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-restoring-change-activity",
+        "title": "Find the change that restores the original value",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Set an increase. Predict which decrease brings the final amount back to its starting value.</p>"
+          },
+          {
+            "kind": "percentagesLab",
+            "id": "s9-percent-recover",
+            "title": "Find a pair of changes with zero net change",
+            "lab": "repeated",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First change (%)",
+                "min": -50,
+                "max": 80,
+                "step": 1,
+                "value": 25
+              },
+              {
+                "key": "b",
+                "label": "Second change (%)",
+                "min": -50,
+                "max": 80,
+                "step": 1,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-restoring-change-activity-checks",
+            "title": "Find the change that restores the original value · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-restore-price",
+                "title": "Find a reverse percentage",
+                "prompt": "<p>A ticket price is reduced by 20% from £50. Find the reduced price and the percentage increase needed to return to £50.</p>",
+                "fields": [
+                  {
+                    "key": "reduced",
+                    "label": "Reduced price in pounds",
+                    "type": "number",
+                    "expected": "40"
+                  },
+                  {
+                    "key": "increase",
+                    "label": "Required increase as a percentage",
+                    "type": "number",
+                    "expected": "25"
+                  }
+                ],
+                "hint": "<p>Calculate the increase from the reduced price.</p>",
+                "solution": "<p>The reduced price is £40. The required increase is £10, which is 25% of £40.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-decimals-percentages#s8-changing-base-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Find a price before a discount and the increase that reverses it",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-compound-percentages?exam=s9-reverse-discount-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -7817,6 +8101,69 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s9-draw-paths-activity",
+        "title": "Count both orders when taking two counters",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict which probabilities on the second draw depend on the result of the first draw.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s9-draw-without-replacement",
+            "title": "Compare branches of a two-draw tree",
+            "model": "trees-without-replacement"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-draw-paths-activity-checks",
+            "title": "Count both orders when taking two counters · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-two-colours",
+                "title": "Account for both possible orders",
+                "prompt": "<p>A bag contains 4 red and 3 white counters. Two are drawn at random without replacement. Find the probability of red then white and the probability of one of each colour in either order.</p>",
+                "fields": [
+                  {
+                    "key": "path",
+                    "label": "Probability of red then white",
+                    "type": "number",
+                    "expected": "2/7"
+                  },
+                  {
+                    "key": "either",
+                    "label": "Probability of one of each colour",
+                    "type": "number",
+                    "expected": "4/7"
+                  }
+                ],
+                "hint": "<p>After the first draw, six counters remain.</p>",
+                "solution": "<p>Red then white has probability \\((4/7)(3/6)=2/7\\). White then red also has probability \\(2/7\\). Together they give \\(4/7\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-probability-models#s8-sum-space-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare two draw rules for the same event",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-outcomes?exam=s9-colour-replacement-0#challenge"
           }
         ]
       }
@@ -9253,6 +9600,63 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s9-reverse-bearing-activity",
+        "title": "Keep north as the reference when reversing direction",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict how the reverse bearing will change as the forward bearing turns through north.</p>"
+          },
+          {
+            "kind": "igcseTrigonometryLab",
+            "id": "s9-bearing-rose",
+            "title": "Change the bearing on a compass diagram",
+            "model": "bearings-and-two-dimensions"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-reverse-bearing-activity-checks",
+            "title": "Keep north as the reference when reversing direction · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-bearing-wrap",
+                "title": "Reverse direction on a compass",
+                "prompt": "<p>The bearing of B from A is 230°. Find the bearing of A from B in degrees.</p>",
+                "fields": [
+                  {
+                    "key": "reverse",
+                    "label": "Reverse bearing in degrees",
+                    "type": "number",
+                    "expected": "50"
+                  }
+                ],
+                "hint": "<p>Turn through 180° and use the correct full turn.</p>",
+                "solution": "<p>Subtract 180° from 230°. The three-figure bearing is 050°.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-angles-bearings#bearing"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Reverse a bearing and convert a map scale",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-bearings-construction?exam=s9-reverse-route-0#challenge"
           }
         ]
       }
@@ -10752,6 +11156,69 @@
         "requirementStatus": "required",
         "objectiveCodes": [
           "9As.06"
+        ]
+      },
+      {
+        "id": "s9-parabola-activity",
+        "title": "Check which points on a parabola share a height",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict which input values will share a height. Change the vertical shift and test whether those pairs stay the same.</p>"
+          },
+          {
+            "kind": "functionGraphsLab",
+            "id": "s9-plot-parabola",
+            "title": "Change a quadratic and compare its points",
+            "lab": "quadratic-plots"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-parabola-activity-checks",
+            "title": "Check which points on a parabola share a height · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-symmetric-inputs",
+                "title": "Find both inputs at a fixed height",
+                "prompt": "<p>A graph has equation \\(y=x^2+4\\). Find both x-coordinates at y = 13. Give the smaller one first.</p>",
+                "fields": [
+                  {
+                    "key": "first",
+                    "label": "Smaller x-coordinate",
+                    "type": "number",
+                    "expected": "-3"
+                  },
+                  {
+                    "key": "second",
+                    "label": "Larger x-coordinate",
+                    "type": "number",
+                    "expected": "3"
+                  }
+                ],
+                "hint": "<p>Find the square before taking roots.</p>",
+                "solution": "<p>\\(x^2=9\\) gives −3 and 3. Both points have height 13.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-linear-functions#s8-intercept-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Find a minimum and both points at a given height",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-draw-and-read-lines?exam=s9-height-on-parabola-0#challenge"
+          }
         ]
       }
     ],
@@ -12350,6 +12817,69 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s9-area-factor-activity",
+        "title": "Compare length scale and area scale",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict how many copies of the original would cover a rectangle with twice the length and twice the width.</p>"
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "s9-area-enlargement",
+            "title": "Change the size of an image",
+            "model": "positive-enlargements"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-area-factor-activity-checks",
+            "title": "Compare length scale and area scale · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-area-length-back",
+                "title": "Recover a length factor from an area factor",
+                "prompt": "<p>A badge is enlarged from 18 cm² to 72 cm². Find the area scale factor and the positive length scale factor.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Area scale factor",
+                    "type": "number",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "length",
+                    "label": "Length scale factor",
+                    "type": "number",
+                    "expected": "2"
+                  }
+                ],
+                "hint": "<p>The length factor applies in two directions.</p>",
+                "solution": "<p>The area multiplier is \\(72/18=4\\). The positive length factor is 2 because \\(2^2=4\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-rotations-enlargements#s8-centre-factor-activity"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Distinguish length and area scale factors",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-scale-and-area?exam=s9-area-factor-sign-0#challenge"
           }
         ]
       }
@@ -14740,6 +15270,62 @@
             "html": "<p>Show the step that explains your answer.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-weighted-mean-activity",
+        "title": "Compare a pooled mean with its group means",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Keep both means fixed and increase one group’s size. Predict which group’s mean the combined result moves towards.</p>"
+          },
+          {
+            "kind": "centreLab",
+            "id": "s9-combined-data",
+            "lab": "weighted"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-weighted-mean-activity-checks",
+            "title": "Compare a pooled mean with its group means · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-weighted-size",
+                "title": "Find a combined mean from unequal groups",
+                "prompt": "<p>A reading club of 8 members has a mean of 5 books per member. Another club of 12 members has a mean of 10 books per member. Find the combined mean number of books per member.</p>",
+                "fields": [
+                  {
+                    "key": "mean",
+                    "label": "Combined mean",
+                    "type": "number",
+                    "expected": "8"
+                  }
+                ],
+                "hint": "<p>Convert each mean to a number of books first.</p>",
+                "solution": "<p>The clubs read \\(8(5)+12(10)=160\\) books. There are 20 members, so the combined mean is 8.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-compare-data#mean"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Explain why two means may have different weights",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-compare-and-question?exam=s9-pooled-library-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -15227,6 +15813,63 @@
             "html": "<p>Show the step that explains your answer.</p>"
           }
         ]
+      },
+      {
+        "id": "s9-checkpoint-exact-activity",
+        "title": "Use exact probability without a calculator",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Decide what is in the whole group before changing the red share. Then work the new question without a calculator.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s9-checkpoint-exact-share",
+            "title": "Compare a fraction and its complement",
+            "model": "single-events"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-checkpoint-exact-activity-checks",
+            "title": "Use exact probability without a calculator · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-exact-complement",
+                "title": "Find a missing count from a fraction",
+                "prompt": "<p>A bag holds 24 red or blue counters. The probability of picking a red counter at random is 3/8. How many counters are blue?</p>",
+                "fields": [
+                  {
+                    "key": "blue",
+                    "label": "Number of blue counters",
+                    "type": "number",
+                    "expected": "15"
+                  }
+                ],
+                "hint": "<p>First find three eighths of 24.</p>",
+                "solution": "<p>There are 9 red counters and the remaining 15 are blue.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-calculator#checkpoint-written-practice"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Checkpoint practice · work with exact fractions",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-no-calculator?exam=s9-exact-colour-transfer-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -15665,6 +16308,64 @@
           {
             "kind": "tip",
             "html": "<p>Show the step that explains your answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s9-checkpoint-measure-activity",
+        "title": "Round after comparing exact areas",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Change the radius and keep track of area units. Use a calculator for the final approximation in the new question.</p>"
+          },
+          {
+            "kind": "igcseMensurationLab",
+            "id": "s9-checkpoint-circle",
+            "title": "Compare circular areas",
+            "model": "circles",
+            "core": true
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s9-checkpoint-measure-activity-checks",
+            "title": "Round after comparing exact areas · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s9-spiral-circle-round",
+                "title": "Round a difference once",
+                "prompt": "<p>A circular mat of radius 2 m lies inside a circular floor of radius 3 m. Find the area outside the mat to 2 decimal places.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Area in square metres to 2 decimal places",
+                    "type": "number",
+                    "expected": "15.71"
+                  }
+                ],
+                "hint": "<p>Subtract the areas before rounding.</p>",
+                "solution": "<p>The difference is 5π m², which rounds to 15.71 m².</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Continue with a related lesson",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-no-calculator#checkpoint-written-practice"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Checkpoint practice · round a measured quantity once",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-calculator?exam=s9-gravel-rounding-0#challenge"
           }
         ]
       }
