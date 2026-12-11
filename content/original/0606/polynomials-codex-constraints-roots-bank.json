@@ -1,0 +1,960 @@
+{
+  "version": "1.3.0",
+  "questions": [
+    {
+      "id": "M4U-0606-FP-F05-01",
+      "family_uid": "m4u-0606-fp-f05",
+      "lesson": "known-factors",
+      "title": "Express one coefficient in terms of another",
+      "collection": "exam",
+      "prompt_html": "<p>Given that \\(x + 3\\) is a factor of \\(a x^{2} + b x + x^{3} - 6\\), express b in terms of a.</p>",
+      "answer_html": "<p>\\(b=3a-11\\).</p>",
+      "solution_html": "<p>Substitute \\(-3\\): \\(9 a - 3 b - 33=0\\).</p><p>Isolate b: \\(b=3 a - 11\\).</p>",
+      "hint_html": "<p>Translate each factor into a zero of the polynomial.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Form the relation by evaluating at x = −3.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Isolate b correctly.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-F05-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-F07-01",
+      "family_uid": "m4u-0606-fp-f07",
+      "lesson": "known-factors",
+      "title": "Use a quadratic factor to obtain two conditions",
+      "collection": "exam",
+      "prompt_html": "<p>For \\(a x^{2} + b x + x^{3} - 6\\), \\(x^{2} - x - 12\\) is a factor. Find a and b.</p>",
+      "answer_html": "<p>\\(a=-\\frac12,\\quad b=-\\frac{25}{2}\\).</p>",
+      "solution_html": "<p>Factor the quadratic divisor into \\(x + 3\\) and \\(x - 4\\).</p><p>Set \\(9 a - 3 b - 33=0\\) and \\(16 a + 4 b + 58=0\\).</p><p>Collect terms: \\(9 a - 3 b=33\\) (1), \\(16 a + 4 b=-58\\) (2).</p><p>Eliminate a using \\(9\\) × (2) − \\(16\\) × (1): \\(84 b=-1050\\).</p><p>Hence \\(b=- \\frac{25}{2}\\). Substitute into (1): \\(9 a + \\frac{75}{2}=33\\).</p><p>Therefore \\(a=- \\frac{1}{2}\\).</p><p>Check both substitutions in the original polynomial.</p>",
+      "hint_html": "<p>Translate each factor into a zero of the polynomial.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factor the quadratic divisor to obtain both roots.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Write two independent equations from the roots.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solve the system by elimination or substitution.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both coefficients.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-F07-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-F08-01",
+      "family_uid": "m4u-0606-fp-f08",
+      "lesson": "known-factors",
+      "title": "Find parameters for a common linear factor",
+      "collection": "exam",
+      "prompt_html": "<p>Find all values of k such that \\(x^{2} - x - 20\\) and \\(k + x^{3}\\) have a common linear factor.</p>",
+      "answer_html": "<p>\\(k=64\\) or \\(k=-125\\).</p>",
+      "solution_html": "<p>The quadratic roots are \\(-4\\) and \\(5\\).</p><p>At least one must make the cubic zero. \\(k=64\\) or \\(k=-125\\).</p>",
+      "hint_html": "<p>Translate each factor into a zero of the polynomial.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds both zeros of the quadratic.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitutes the two candidate zeros into the cubic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both parameter values.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-F08-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-F09-01",
+      "family_uid": "m4u-0606-fp-f09",
+      "lesson": "known-factors",
+      "title": "Relate the sign of a parameter to the factor zero",
+      "collection": "exam",
+      "prompt_html": "<p>Find all real k for which \\(k + x\\) is a factor of \\(x^{2} - 2 x - 8\\).</p>",
+      "answer_html": "<p>\\(k=-4\\) or \\(k=2\\).</p>",
+      "solution_html": "<p>Substitute x=-k, not k: \\(k^{2} + 2 k - 8=0\\).</p><p>The roots of the original quadratic are \\(4\\) and \\(-2\\), so k is their negative.</p>",
+      "hint_html": "<p>Translate each factor into a zero of the polynomial.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses x = −k or matches x + k to each factor.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both values of k.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-F09-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-F10-01",
+      "family_uid": "m4u-0606-fp-f10",
+      "lesson": "remainders",
+      "title": "Decide whether two remainder conditions are independent",
+      "collection": "exam",
+      "prompt_html": "<p>The remainders of \\(a x^{2} + b + x^{3}\\) on division by \\(x - 3\\) and \\(x + 3\\) are \\(32\\) and \\(-22\\). Is there enough information to determine a and b uniquely?</p>",
+      "answer_html": "<p>No. Both conditions give \\(9a+b=5\\).</p>",
+      "solution_html": "<p>Substitute \\(3\\) and \\(-3\\).</p><p>Both simplify to \\(9 a + b=5\\).</p><p>The equations are dependent, so they cannot determine two unknowns uniquely.</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms both conditions using the two divisor zeros.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains the same relation from both conditions.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Explains why infinitely many pairs satisfy that relation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-F10-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C02-01",
+      "family_uid": "m4u-0606-fp-c02",
+      "lesson": "cubic-roots",
+      "title": "Find a noninteger rational root and factorise",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(6 x^{3} + 23 x^{2} - 5 x - 4=0\\) over the reals. Find a rational root that is not an integer, then solve. Also factorise into three linear factors.</p>",
+      "answer_html": "<p>\\((2x-1)(3x+1)(x+4)=0\\). The roots are \\(\\frac12,-\\frac13,-4\\).</p>",
+      "solution_html": "<p>Move all terms to the left: \\(6 x^{3} + 23 x^{2} - 5 x - 4=0\\).</p><p>With integer coefficients, rational-root candidates have a numerator dividing the constant and denominator dividing the leading coefficient. Examples of candidates: \\(- \\frac{1}{6}, \\frac{1}{6}, - \\frac{1}{3}, \\frac{1}{3}, - \\frac{1}{2}, \\frac{1}{2}, - \\frac{2}{3}, \\frac{2}{3}, -1, 1\\). The list is longer. Test a candidate exactly; \\(\\frac{1}{2}\\) works.</p><p>Check \\(0=0\\), hence \\(2 x - 1\\) is a factor.</p><p>Divide by \\(2 x - 1\\) to obtain \\(3 x^{2} + 13 x + 4\\).</p><p>The quadratic discriminant is \\(121\\). Using the quadratic formula, \\(x=\\frac{-13\\pm\\sqrt{121}}{6}\\); the quadratic roots are \\(\\left\\{-4,- \\frac{1}{3}\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{-4,- \\frac{1}{3},\\frac{1}{2}\\right\\}\\).</p><p>The quadratic quotient factors as \\((3x+1)(x+4)\\), so the original cubic is \\((2x-1)(3x+1)(x+4)\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Verifies the noninteger root or corresponding non-monic factor.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtains the correct quadratic quotient.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the factorised cubic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives all three exact roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C02-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C03-01",
+      "family_uid": "m4u-0606-fp-c03",
+      "lesson": "cubic-roots",
+      "title": "Preserve zero when solving a cubic",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} - x^{2} - 12 x=0\\) over the reals. Do not lose any solution.</p>",
+      "answer_html": "<p>\\(x=-3,0,4\\).</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} - x^{2} - 12 x=0\\).</p><p>Take x out as a common factor. Do not divide the equation by x, since x=0 is a solution.</p><p>Check \\(0=0\\), hence \\(x\\) is a factor.</p><p>Divide by \\(x\\) to obtain \\(x^{2} - x - 12\\).</p><p>The quadratic discriminant is \\(49\\). Using the quadratic formula, \\(x=\\frac{1\\pm\\sqrt{49}}{2}\\); the quadratic roots are \\(\\left\\{-3,4\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{-3,0,4\\right\\}\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Takes out x as a common factor.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solves the remaining quadratic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the complete set including zero.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C03-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C04-01",
+      "family_uid": "m4u-0606-fp-c04",
+      "lesson": "cubic-roots",
+      "title": "Factor a cubic by grouping",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} + 3 x^{2} - 16 x - 48=0\\) over the reals. Look for grouping or a difference of squares before trial roots. Also factorise into three linear factors.</p>",
+      "answer_html": "<p>\\((x+3)(x-4)(x+4)=0\\). The roots are \\(-4,-3,4\\).</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} + 3 x^{2} - 16 x - 48=0\\).</p><p>Group the first two terms and the last two terms to obtain \\(\\left(x + 3\\right) \\left(x^{2} - 16\\right)\\). Factor the difference of squares.</p><p>Check \\(0=0\\), hence \\(x + 3\\) is a factor.</p><p>Divide by \\(x + 3\\) to obtain \\(x^{2} - 16\\).</p><p>The quadratic discriminant is \\(64\\). Using the quadratic formula, \\(x=\\frac{0\\pm\\sqrt{64}}{2}\\); the quadratic roots are \\(\\left\\{-4,4\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{-4,-3,4\\right\\}\\).</p><p>The full product is \\((x+3)(x-4)(x+4)\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Groups the terms to obtain a common linear factor.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factors the difference of squares.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the fully factored expression.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives all three roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C04-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C06-01",
+      "family_uid": "m4u-0606-fp-c06",
+      "lesson": "cubic-roots",
+      "title": "Identify a repeated root after division",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} + 2 x^{2} - 15 x - 36=0\\) over the reals. You are given the factor \\(x - 4\\). State the repeated root. Also factorise into three linear factors.</p>",
+      "answer_html": "<p>\\((x-4)(x+3)^2=0\\). The roots are \\(4\\) and \\(-3\\), with \\(-3\\) repeated.</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} + 2 x^{2} - 15 x - 36=0\\).</p><p>Check \\(0=0\\), hence \\(x - 4\\) is a factor.</p><p>Divide by \\(x - 4\\) to obtain \\(x^{2} + 6 x + 9\\).</p><p>The quadratic discriminant is \\(0\\). Using the quadratic formula, \\(x=\\frac{-6\\pm\\sqrt{0}}{2}\\); the quadratic roots are \\(\\left\\{-3\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{-3,4\\right\\}\\).</p><p>The quotient is \\((x+3)^2\\), so \\(-3\\) is the repeated root. The full product is \\((x-4)(x+3)^2\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divides by the given linear factor.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the complete factorisation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both distinct roots and identifies the repeated root.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C06-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C07-01",
+      "family_uid": "m4u-0606-fp-c07",
+      "lesson": "cubic-roots",
+      "title": "Determine the multiplicity of a triple root",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} - 12 x^{2} + 48 x - 64=0\\) over the reals. Give the distinct root set and the multiplicity of the root. Also factorise into three linear factors.</p>",
+      "answer_html": "<p>\\((x-4)^3=0\\). The only root is 4, of multiplicity 3.</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} - 12 x^{2} + 48 x - 64=0\\).</p><p>Check \\(0=0\\), hence \\(x - 4\\) is a factor.</p><p>Divide by \\(x - 4\\) to obtain \\(x^{2} - 8 x + 16\\).</p><p>The quadratic discriminant is \\(0\\). Using the quadratic formula, \\(x=\\frac{8\\pm\\sqrt{0}}{2}\\); the quadratic roots are \\(\\left\\{4\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{4\\right\\}\\).</p><p>The full product is \\((x-4)^3\\), so 4 has multiplicity three.</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds x − 4 and divides, or recognises the cube directly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the complete factorisation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the distinct root and its multiplicity.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C07-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C08-01",
+      "family_uid": "m4u-0606-fp-c08",
+      "lesson": "cubic-roots",
+      "title": "Keep the stated factor and both irrational roots",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} - 17 x + 4=0\\) over the reals. You are given the factor \\(x - 4\\). Give all roots exactly, using surds if needed.</p>",
+      "answer_html": "<p>\\(x=4\\) or \\(x=-2\\pm\\sqrt5\\).</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} - 17 x + 4=0\\).</p><p>Check \\(0=0\\), hence \\(x - 4\\) is a factor.</p><p>Divide by \\(x - 4\\) to obtain \\(x^{2} + 4 x - 1\\).</p><p>The quadratic discriminant is \\(20\\). Using the quadratic formula, \\(x=\\frac{-4\\pm\\sqrt{20}}{2}\\); the quadratic roots are \\(\\left\\{- \\sqrt{5} - 2,-2 + \\sqrt{5}\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{- \\sqrt{5} - 2,-2 + \\sqrt{5},4\\right\\}\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds the quadratic quotient after dividing by x − 4.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses an exact method for the quadratic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both surds and 4.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C08-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C09-01",
+      "family_uid": "m4u-0606-fp-c09",
+      "lesson": "cubic-roots",
+      "title": "Prove that a cubic has only one real solution",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} - 4 x^{2} + 3 x - 12=0\\) over the reals. Show that there is exactly one real solution.</p>",
+      "answer_html": "<p>\\(x=4\\) is the only real root.</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} - 4 x^{2} + 3 x - 12=0\\).</p><p>Check \\(0=0\\), hence \\(x - 4\\) is a factor.</p><p>Divide by \\(x - 4\\) to obtain \\(x^{2} + 3\\).</p><p>The quadratic discriminant is \\(-12\\). It has no real zeros.</p><p>Complete distinct real root set: \\(\\left\\{4\\right\\}\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factors the cubic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives x = 4.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Explains why the remaining factor cannot vanish for real x.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C09-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-C10-01",
+      "family_uid": "m4u-0606-fp-c10",
+      "lesson": "cubic-roots",
+      "title": "Rearrange a cubic equation before factorising",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x^{3} - 2 x^{2} - 11 x + 20=8\\) over the reals. Rearrange before finding a first factor. Also factorise into three linear factors.</p>",
+      "answer_html": "<p>\\((x-4)(x+3)(x-1)=0\\). The roots are \\(-3,1,4\\).</p>",
+      "solution_html": "<p>Move all terms to the left: \\(x^{3} - 2 x^{2} - 11 x + 12=0\\).</p><p>Check \\(0=0\\), hence \\(x - 4\\) is a factor.</p><p>Divide by \\(x - 4\\) to obtain \\(x^{2} + 2 x - 3\\).</p><p>The quadratic discriminant is \\(16\\). Using the quadratic formula, \\(x=\\frac{-2\\pm\\sqrt{16}}{2}\\); the quadratic roots are \\(\\left\\{-3,1\\right\\}\\). Include the first root.</p><p>Complete distinct real root set: \\(\\left\\{-3,1,4\\right\\}\\).</p><p>The rearranged cubic factors as \\((x-4)(x+3)(x-1)\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Moves 8 to the left before finding factors.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds a valid factor and reduces to a quadratic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the full linear factorisation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives all three roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-C10-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R04-01",
+      "family_uid": "m4u-0606-fp-r04",
+      "lesson": "remainders",
+      "title": "Recover two coefficients from two remainders",
+      "collection": "exam",
+      "prompt_html": "<p>\\(a x^{2} + b x + x^{3} - 3\\) leaves remainder \\(54\\) on division by \\(x - 3\\) and remainder \\(5\\) on division by \\(x + 4\\). Find a and b.</p>",
+      "answer_html": "<p>\\(a=4,\\quad b=-2\\).</p>",
+      "solution_html": "<p>Translate each condition into a function value: \\(9 a + 3 b + 24=54\\), \\(16 a - 4 b - 67=5\\).</p><p>Collect terms: \\(9 a + 3 b=30\\) (1), \\(16 a - 4 b=72\\) (2).</p><p>Eliminate a using \\(9\\) × (2) − \\(16\\) × (1): \\(- 84 b=168\\).</p><p>Hence \\(b=-2\\). Substitute into (1): \\(9 a - 6=30\\).</p><p>Therefore \\(a=4\\).</p><p>Verify each original condition.</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms both correct equations by substitution.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Eliminates one of the unknowns.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both coefficients.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R04-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R05-01",
+      "family_uid": "m4u-0606-fp-r05",
+      "lesson": "remainders",
+      "title": "Use a zero remainder and a nonzero remainder together",
+      "collection": "exam",
+      "prompt_html": "<p>\\(a x^{2} + b x + x^{3} - 6\\) has factor \\(x - 3\\) and leaves remainder \\(-14\\) on division by \\(x + 4\\). Find a and b.</p>",
+      "answer_html": "<p>\\(a=1,\\quad b=-10\\).</p>",
+      "solution_html": "<p>Translate each condition into a function value: \\(9 a + 3 b + 21=0\\), \\(16 a - 4 b - 70=-14\\).</p><p>Collect terms: \\(9 a + 3 b=-21\\) (1), \\(16 a - 4 b=56\\) (2).</p><p>Eliminate a using \\(9\\) × (2) − \\(16\\) × (1): \\(- 84 b=840\\).</p><p>Hence \\(b=-10\\). Substitute into (1): \\(9 a - 30=-21\\).</p><p>Therefore \\(a=1\\).</p><p>Verify each original condition.</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Converts the factor and remainder conditions to function values.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms and solves the corresponding system.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both coefficients.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R05-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R06-01",
+      "family_uid": "m4u-0606-fp-r06",
+      "lesson": "remainders",
+      "title": "Set two remainders equal",
+      "collection": "exam",
+      "prompt_html": "<p>For \\(k x + x^{3} + 5\\), the remainder on division by \\(x - 3\\) is equal to the remainder on division by \\(x + 1\\). Find k.</p>",
+      "answer_html": "<p>\\(k=-7\\).</p>",
+      "solution_html": "<p>The two remainders are \\(3 k + 32\\) and \\(4 - k\\).</p><p>Use \\(3 k + 32=4 - k\\).</p><p>Solve: \\(k=-7\\).</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluates the polynomial at both divisor zeros.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Equates the two remainder expressions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains k = −7.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R06-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R07-01",
+      "family_uid": "m4u-0606-fp-r07",
+      "lesson": "remainders",
+      "title": "Find a parameter when remainders have opposite signs",
+      "collection": "exam",
+      "prompt_html": "<p>For \\(k x + x^{3} + 5\\), the remainder on division by \\(x - 3\\) is the negative of the remainder on division by \\(x + 1\\). Find k.</p>",
+      "answer_html": "<p>\\(k=-18\\).</p>",
+      "solution_html": "<p>The two remainders are \\(3 k + 32\\) and \\(4 - k\\).</p><p>Use \\(3 k + 32=k - 4\\).</p><p>Solve: \\(k=-18\\).</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluates the polynomial at both divisor zeros.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Sets one remainder equal to the negative of the other.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains k = −18.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R07-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R08-01",
+      "family_uid": "m4u-0606-fp-r08",
+      "lesson": "remainders",
+      "title": "Apply a multiplier to a remainder condition",
+      "collection": "exam",
+      "prompt_html": "<p>For \\(k x + x^{3} + 5\\), the remainder on division by \\(x - 3\\) is three times the remainder on division by \\(x + 1\\). Find k.</p>",
+      "answer_html": "<p>\\(k=-\\frac{10}{3}\\).</p>",
+      "solution_html": "<p>The two remainders are \\(3 k + 32\\) and \\(4 - k\\).</p><p>Use \\(3 k + 32=12 - 3 k\\).</p><p>Solve: \\(k=- \\frac{10}{3}\\).</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Evaluates the polynomial at both divisor zeros.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Sets the first remainder equal to three times the second.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains the correct exact value.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R08-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-R10-01",
+      "family_uid": "m4u-0606-fp-r10",
+      "lesson": "remainders",
+      "title": "Use a remainder without expanding a product",
+      "collection": "exam",
+      "prompt_html": "<p>The polynomial \\(\\left(- k + x\\right) \\left(x - 3\\right) \\left(x + 2\\right)\\) leaves remainder \\(9\\) when divided by \\(x - 1\\). Find k.</p>",
+      "answer_html": "<p>\\(k=\\frac52\\).</p>",
+      "solution_html": "<p>Substitute x=1 into the given factored expression: \\(6 k - 6=9\\).</p><p>Solve to obtain \\(k=\\frac{5}{2}\\).</p>",
+      "hint_html": "<p>Evaluate at the zero of each stated divisor.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitutes x = 1 into the original product.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Solves the resulting equation for k.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-R10-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X01-01",
+      "family_uid": "m4u-0606-fp-x01",
+      "lesson": "cubic-roots",
+      "title": "Construct a cubic from its roots and leading coefficient",
+      "collection": "exam",
+      "prompt_html": "<p>Construct the cubic with leading coefficient 2 and roots \\(-3\\), \\(\\frac{1}{2}\\), \\(5\\). Give its expanded form.</p>",
+      "answer_html": "<p>\\(2x^3-5x^2-28x+15\\).</p>",
+      "solution_html": "<p>Form the product \\(2 \\left(x - 5\\right) \\left(x - \\frac{1}{2}\\right) \\left(x + 3\\right)\\).</p><p>Expand: \\(2 x^{3} - 5 x^{2} - 28 x + 15\\).</p>",
+      "hint_html": "<p>Connect the zeros to the linear factors and keep track of the leading multiplier.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Writes the three correct linear factors.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses the leading coefficient 2.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Expands correctly.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X01-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X02-01",
+      "family_uid": "m4u-0606-fp-x02",
+      "lesson": "cubic-roots",
+      "title": "Use conjugate roots to construct a cubic",
+      "collection": "exam",
+      "prompt_html": "<p>Construct the cubic with leading coefficient 3 and roots \\(-2\\), \\(3 - \\sqrt{5}\\), \\(\\sqrt{5} + 3\\). Give integer coefficients.</p>",
+      "answer_html": "<p>\\(3x^3-12x^2-24x+24\\).</p>",
+      "solution_html": "<p>Multiply the conjugate factors using difference of squares: \\(\\left(x - 3\\right)^{2} - 5\\).</p><p>Multiply by \\(3 x + 6\\) and expand: \\(3 x^{3} - 12 x^{2} - 24 x + 24\\).</p>",
+      "hint_html": "<p>Connect the zeros to the linear factors and keep track of the leading multiplier.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Pairs the conjugate factors using a difference of squares.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Includes x + 2 and the leading coefficient 3.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Calculates all expanded coefficients correctly.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X02-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X03-01",
+      "family_uid": "m4u-0606-fp-x03",
+      "lesson": "cubic-roots",
+      "title": "Extension: factor a quartic with a repeated factor",
+      "collection": "exam",
+      "prompt_html": "<p>Given that \\(x - 3\\) is a factor of \\(2 x^{4} - 9 x^{3} - 2 x^{2} + 39 x - 18\\), factorise this quartic completely into linear factors.</p>",
+      "answer_html": "<p>\\((x-3)^2(x+2)(2x-1)\\).</p>",
+      "solution_html": "<p>Divide by the known factor. \\(2 x^{4} - 9 x^{3} - 2 x^{2} + 39 x - 18=\\left(x - 3\\right) \\left(2 x^{3} - 3 x^{2} - 11 x + 6\\right)\\).</p><p>The cubic quotient contains the same factor again. Divide and factor the quadratic.</p><p>Complete product: \\(\\left(x - 3\\right)^{2} \\left(x + 2\\right) \\left(2 x - 1\\right)\\).</p>",
+      "hint_html": "<p>Use a stated factor or a known root to reduce the degree.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Divides by the given linear factor.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds the repeated linear factor in the quotient.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factors the remaining quadratic.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the complete product with multiplicity.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X03-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X04-01",
+      "family_uid": "m4u-0606-fp-x04",
+      "lesson": "known-factors",
+      "title": "Use coefficient constraints to prove the number of real roots",
+      "collection": "exam",
+      "prompt_html": "<p>The cubic \\(a x^{2} + b x + x^{3} - 6\\) is divisible by \\(x - 3\\) and has remainder \\(-30\\) when divided by \\(x + 2\\). Find a and b; hence justify the number of real roots.</p>",
+      "answer_html": "<p>\\(a=-3,\\ b=2\\). Only \\(x=3\\) is real.</p>",
+      "solution_html": "<p>Use \\(9 a + 3 b + 21=0\\) and \\(4 a - 2 b - 14=-30\\).</p><p>Collect terms: \\(9 a + 3 b=-21\\) (1), \\(4 a - 2 b=-16\\) (2).</p><p>Eliminate a using \\(9\\) × (2) − \\(4\\) × (1): \\(- 30 b=-60\\).</p><p>Hence \\(b=2\\). Substitute into (1): \\(9 a + 6=-21\\).</p><p>Therefore \\(a=-3\\).</p><p>Factorise as \\(\\left(x - 3\\right) \\left(x^{2} + 2\\right)\\). Since the quadratic is positive everywhere, the only real root is \\(3\\).</p>",
+      "hint_html": "<p>Translate each factor into a zero of the polynomial.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 5,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms both equations by evaluating at 3 and −2.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Solves the simultaneous conditions.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct a and b.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Factors the resulting cubic.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Justifies the count of real roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X04-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X05-01",
+      "family_uid": "m4u-0606-fp-x05",
+      "lesson": "cubic-roots",
+      "title": "Sketch a cubic and label all intercepts",
+      "collection": "exam",
+      "prompt_html": "<p>Sketch \\(y=2x^3-6x^2-26x+30\\). Label every intercept and write the polynomial as a product of linear factors, including its leading multiplier.</p>",
+      "answer_html": "<p>\\(2(x-5)(x-1)(x+3)\\). The horizontal intercepts are \\((-3,0),(1,0),(5,0)\\) and the vertical intercept is \\((0,30)\\).</p>",
+      "solution_html": "<p>Find the three zeros by factorising. \\(2 \\left(x - 5\\right) \\left(x - 1\\right) \\left(x + 3\\right)\\).</p><p>At x=0, y=\\(30\\).</p><p>The leading coefficient is positive and all roots are simple, so each is crossed.</p>",
+      "hint_html": "<p>Connect the zeros to the linear factors and keep track of the leading multiplier.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Labels all three horizontal intercepts.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Labels the vertical intercept.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Sketches the curve crossing at each root, with the left tail down and right tail up.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct factored equation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X05-01; exact content and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-FP-X06-01",
+      "family_uid": "m4u-0606-fp-x06",
+      "lesson": "cubic-roots",
+      "title": "Recover two cubics from a single modulus graph",
+      "collection": "exam",
+      "prompt_html": "<p>The graph of \\(y=|P(x)|\\) has zeros \\(-3,\\frac12,5\\) and meets the vertical axis at \\((0,15)\\). The function \\(P\\) is a cubic polynomial. Find both possible expressions for \\(P(x)\\) and explain why the graph alone cannot distinguish them.</p>",
+      "answer_html": "<p>\\(P(x)=\\pm2(x+3)(x-\\frac12)(x-5)\\).</p>",
+      "solution_html": "<p>Use the three zeros to write a scalar times the three linear factors.</p><p>The product at zero is \\((-5)(-\\frac12)(3)=\\frac{15}{2}\\). Hence the absolute value of the leading multiplier is 2.</p><p>Both \\(2 \\left(x - 5\\right) \\left(x - \\frac{1}{2}\\right) \\left(x + 3\\right)\\) and \\(- 2 \\left(x - 5\\right) \\left(x - \\frac{1}{2}\\right) \\left(x + 3\\right)\\) give the same modulus graph.</p>",
+      "hint_html": "<p>Connect the zeros to the linear factors and keep track of the leading multiplier.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 4,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Constructs the product with an unknown leading multiplier.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses the given intercept of the modulus to find its magnitude.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both cubic expressions.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Explains why the modulus cannot distinguish the signs.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 03, M4U-0606-FP-X06-01; exact content and written criteria reviewed."
+    }
+  ]
+}
