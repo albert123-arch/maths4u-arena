@@ -557,3 +557,19 @@ The three new tasks add fraction reasoning, a blank unit coordinate grid for the
 The isolated `0862-s9-checkpoint-review@1.1.0` import retained all 96 prior tasks, versions and mappings, both lessons and ten checked groups of assessment and progress rows. Replay returned `ALREADY_APPLIED` with 99 skips. Independent calculations verified all seven keys and both totals. Twenty-six focused tests, TypeScript and ESLint passed.
 
 Chromium checked both lesson routes at 375 px and 1280 px, release after completion, rejection of wrong lesson and paper IDs, and solution access in View as student. Both files printed on two A4 pages with lettered subparts, working space and the Paper 1 grid. The local dev log also showed a concurrent duplicate request failing on the existing lesson-open counter while its companion request and the paper routes succeeded.
+
+## Cambridge 0862 Stage 9 · Checkpoint editorial acceptance · 11 December 2026
+
+| Item | Given and requested | Mathematical choice and verified answer |
+| --- | --- | --- |
+| 1.1 | Divide a mixed number by seven twelfths and assess Lea’s claim | Count equal groups or use the reciprocal. The quotient is 3 because three groups fit. Division by a positive fraction below 1 increases this positive amount. |
+| 1.2 | Find the third side, one section and the area from perpendicular sides of 9 m and 12 m | Choose Pythagoras or a scaled triple, then distinguish length from area. Answers are 15 m, 5 m and 54 m². The paper now says “third side”. |
+| 1.3 | Summarise 13, 8 and 6 wins and assess a trend | Mean 9, median 8, range 7. Three days alone give insufficient evidence for a long-term decline. “Give a reason” now makes the last mark explicit. |
+| 1.4 | Use three x-values to draw a line and describe the change in y | Substitute or rearrange. Plot (−2, 3), (0, 2), (4, 0). A horizontal step of +2 gives a vertical change of −1. |
+| 2.1 | Find the area of an 8.4 m diameter bed and the number of packs needed | Use the radius, round area to 55.42 m² and round coverage up to 19 whole packs. The paper explicitly gives the coverage of one pack. |
+| 2.2 | Find density from 187.2 g and 156 cm³, then the mass for 312 cm³ | Divide to obtain 1.2 g/cm³. Scale the mass by the same factor as volume to obtain 374.4 g. The alternative solution names the quantity doubled. |
+| 2.3 | Compare mixed pairs from a single box and from two full boxes | Count both orders. The probabilities are 15/28 and 15/32. The second is smaller. The prompt states the accepted decimal precision. |
+
+Both areas test deliberate transfer between distinct shapes and units. The two envelope draws form one comparison within one family. Four questions were curated from the existing original bank. The three additions are independent written families with one question each. No new MC or short families or alternate variants. The three new stems have no matching sequence of twelve English words against the extracted text of the four supplied April 2025 and October 2024 question papers. This comparison supplements the editorial review of the scenarios and mathematical choices.
+
+All seven keys were recomputed and the mark totals remained 17 and 13. Twenty-six native tests passed. Chromium covered both papers, return links, keyboard navigation, a wrong practice response followed by a correct fresh variant, both Classroom Mode entries, View as student, and the completed-paper gate. The four printed A4 pages have room for working and the graph. The isolated replay skipped all 99 items, preserving the 96 legacy mappings and the ten progress and assessment snapshots. Readability and timing are editorial judgements pending classroom observation.
