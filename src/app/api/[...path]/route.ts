@@ -46,6 +46,7 @@ import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
 import { previewMaterial, checkPreview } from "@/lib/view-preview";
 import { studentDashboard, teacherDashboard, teacherDashboardCounts, adminDashboard } from "@/lib/dashboards";
+import { addmathsStaffAssessments } from "@/lib/addmaths-staff-assessments";
 
 import {adminOverview} from "@/lib/admin-overview";
 import {createTaskReport,listTaskReports,getTaskReport,changeTaskReport} from "@/lib/task-reports";
@@ -76,11 +77,6 @@ function csvCell(value: unknown) {
   return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"';
 }
 const staffStudyPapers = new Map([
-  ["learning/addmaths-quadratics-assessments", {
-    anchor: "addmaths-0606-quadratics-simultaneous-quadratic-roots",
-    packageKey: "0606-quadratics-simultaneous", version: "1.6.0",
-    load: () => import("../../../../content/original/0606/quadratics-codex-assessments.json"),
-  }],
   ["learning/differentiation-assessments", {
     anchor: "igcse-0580-diff-tangent-estimates", packageKey: "0580-differentiation", version: "1.1.0",
     load: () => import("../../../../content/original/0580/differentiation-stage12g-assessments.json"),
@@ -170,7 +166,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
-    const staffPaper = method === "GET" ? staffStudyPapers.get(route) : undefined;
+    const staffPaper = method === "GET" ? staffStudyPapers.get(route) ?? addmathsStaffAssessments.get(route) : undefined;
     if (staffPaper) {
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
       teacher(await requireActor(request));

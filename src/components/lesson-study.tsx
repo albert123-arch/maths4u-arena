@@ -343,11 +343,13 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-const assessmentTitles = { "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
-export function StaffStudyAssessments({ chapter, handoutPath }: { chapter: keyof typeof assessmentTitles; handoutPath?: string }) {
+const assessmentTitles = { "addmaths-polynomials": "Additional Mathematics polynomials", "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
+export function StaffStudyAssessments({ chapter, handoutPath, panelId }: {
+  chapter: keyof typeof assessmentTitles; handoutPath?: string; panelId?: string;
+}) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
-  return <section className="card" id={handoutPath ? "quadratics-assessments" : undefined}>
+  return <section className="card" id={panelId}>
     <h2>{assessmentTitles[chapter]} assessments</h2>
     {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);

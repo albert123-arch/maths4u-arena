@@ -8,7 +8,7 @@ export function StudyPaperPrint({ paper, path, title, handout }: {
   paper: Omit<NonNullable<ReturnType<typeof studyPaperForPrint>>, "minutes"> & { minutes?: number };
   path: string;
   title: string;
-  handout?: { course: string; calculator: string; questionsPerPage: number };
+  handout?: { course: string; calculator: string; questionsPerPage: number; returnAnchor: string };
 }) {
   const marks = paper.questions.reduce((total, question) => total + question.marks, 0);
   const calculator = handout?.calculator ?? (paper.paperNumber === 1 ? "Work without a calculator." : "You may use a calculator.");
@@ -21,7 +21,7 @@ export function StudyPaperPrint({ paper, path, title, handout }: {
   const paperLabel = handout ? title : "Paper " + paper.paperNumber;
   return <main className={styles.revisionPage}>
     <div className={styles.toolbar}>
-      <ButtonLink href={path + (handout ? "#quadratics-assessments" : "#checkpoint-written-practice")}>← Back to the lesson</ButtonLink>
+      <ButtonLink href={path + "#" + (handout?.returnAnchor ?? "checkpoint-written-practice")}>← Back to the lesson</ButtonLink>
       <PrintRevision />
     </div>
     {pages.map((questions, page) => <article key={page} className={`${styles.sheet} ${styles.practiceSheet}`}>
