@@ -23,6 +23,18 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.algebraicForm==="collected") return {
+    en:"Expand every bracket and collect like terms. Use ^ for powers and / for fractions.",
+    ru:"Раскройте скобки и приведите подобные слагаемые. Для степеней используйте ^, для дробей /.",placeholder:"Expanded and collected expression",
+  };
+  if (f.algebraicForm==="factorised") return {
+    en:"Write the full product, including any common factor. Use brackets for factors containing sums or differences.",
+    ru:"Запишите произведение всех множителей, включая общий множитель. Суммы и разности заключайте в скобки.",placeholder:"Fully factorised expression",
+  };
+  if (f.algebraicForm==="completed-square") return {
+    en:"Write the completed square in the form a(x-h)^2+k. Use exact fractions where needed.",
+    ru:"Выделите полный квадрат и запишите ответ в виде a(x-h)^2+k. При необходимости используйте точные дроби.",placeholder:"a(x-h)^2+k",
+  };
   if (f.simplifiedSurd) return {
     en: "Give an exact answer with square-free radicands and rational denominators. Use √ or sqrt(...), for example 3sqrt(2)/2.",
     ru: "Запишите точный ответ. Вынесите квадратные множители из-под корней и рационализируйте знаменатели. Например, 3sqrt(2)/2.",

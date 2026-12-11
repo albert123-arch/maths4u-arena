@@ -182,6 +182,7 @@ import igcseEquations from "../../content/original/0580/equations-v1.json";
 import igcseIndicesII from "../../content/original/0580/indices-ii-v1.json";
 import igcseAlgebraicFractions from "../../content/original/0580/algebraic-fractions-v1.json";
 import igcseManipulation from "../../content/original/0580/algebraic-manipulation-v1.json";
+import igcseManipulationStage12G from "../../content/original/0580/algebraic-manipulation-stage12g-bank.json";
 import igcseIntroAlgebra from "../../content/original/0580/introduction-to-algebra-v1.json";
 import igcseIntroAlgebraStage12G from "../../content/original/0580/introduction-to-algebra-stage12g-bank.json";
 import igcseSurds from "../../content/original/0580/surds-v1.json";
@@ -399,6 +400,7 @@ for (const [base, edition] of [
   [igcseGrowthDecay, igcseGrowthDecayStage12G],
   [igcseSurds, igcseSurdsStage12G],
   [igcseIntroAlgebra, igcseIntroAlgebraStage12G],
+  [igcseManipulation, igcseManipulationStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],

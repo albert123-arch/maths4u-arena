@@ -8,7 +8,7 @@ const igcseReaderPackages = new Set([
   "0580-number-limits-of-accuracy", "0580-number-ratio-proportion", "0580-number-rates",
   "0580-number-percentages", "0580-number-calculator", "0580-number-time",
   "0580-number-exponential-growth-decay", "0580-number-surds",
-  "0580-algebra-introduction",
+  "0580-algebra-introduction", "0580-algebraic-manipulation",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);

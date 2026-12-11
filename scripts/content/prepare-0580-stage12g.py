@@ -2947,6 +2947,128 @@ def generate_intro_algebra(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def generate_algebraic_manipulation(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '36aeeff9244b1b0034ceae3bccfe8decf66014f721070b71ca12baff52488c3f'
+    slug = 'algebraic-manipulation'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    destinations = ['collect-like-terms','single-brackets','double-brackets','common-factors',
+                    'grouping-identities','quadratic-cubic-factors','extended-products','complete-square']
+    assert set(active)==set(destinations)
+    markup = intro_algebra_text
+
+    def short_fields(row):
+        spec = row['accepted_answer_formats']
+        form,label = {'expanded':('collected','Expanded and collected expression'),
+                      'factorised':('factorised','Fully factorised expression'),
+                      'completed-square':('completed-square','Completed square')}[spec['kind']]
+        variables = sorted(set(re.findall(r'[a-z]',spec['canonical'])))
+        assert 1<=len(variables)<=4
+        return [dict(key='answer',label=label,type='polynomial',expected=spec['canonical'],variables=variables,form=form)]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter20_Algebraic_Manipulation/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(paper_numbers(row)==([2,4] if row['tier']=='Extended only' else [1,2,3,4]) for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = dict(zip((row['topic_key'] for row in source),destinations,strict=True))
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = {}, {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            fingerprint = normal(markup(row['question']))
+            if kept := seen.get(fingerprint):
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            number = int(row['id'][-3:])
+            question = operations_question(row,mapping[row['topic_key']],short_fields=short_fields,markup=markup)
+            if row.get('parts'):
+                question['prompt_html'] = '<ol class="parts" type="a">' + ''.join(
+                    f'<li>{markup(part["question"])}<span class="marks">[{part["marks"]}]</span></li>'
+                    for part in row['parts']) + '</ol>'
+            if row.get('answer_display'):
+                question['answer_html'] = markup(row['answer_display'])
+            questions[number] = dict(question,paper_numbers=paper_numbers(row))
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        assert len(revision)==len(active)
+        catalogue = load('interactive/catalogue.json')
+        assert {m['id'] for m in catalogue}=={'like','distribute','double','hcf','diffsquare','group','ac','three','square-area','vertex'}
+        lessons = {}
+        for index,(row,key,summary,check_number) in enumerate(zip(source,destinations,revision,[35,41,47,52,57,62,67,74],strict=True)):
+            uid = active[key]
+            heading,body,checks,tip = summary.strip().split('\n\n')
+            assert heading.startswith('## ') and checks.startswith('**Avoid:** ') and tip.startswith('**Exam tip:** ')
+            previous = baseline[uid]['revision']
+            layout = dict(sections=[],examples=[],extraPractice=[],revision=dict(
+                body=previous['body']+markup(body),checks=previous['checks']+markup(checks.removeprefix('**Avoid:** ')),
+                examTip=previous['examTip']+markup(tip.removeprefix('**Exam tip:** '))))
+            lessons[uid] = layout
+            models = [model for model in catalogue if model['lesson']==index]
+            section_id = uid+'-'+models[0]['id']
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=markup(row['prerequisites'])),
+                      dict(kind='key',html=markup('\n\n'.join(row['key_ideas'])))]
+            for model in models:
+                figure = public_diagram(archive,prefix,model['id']+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for offset,item in enumerate(row['worked_examples']):
+                layout['examples'].append(dict(title=f'Worked example {offset+1}',question=markup(item['question']),
+                                               solution=[markup(item['solution'])]))
+                blocks.append(dict(kind='example',index=offset,tryFirst=True))
+            check = questions[check_number]
+            assert check['lesson']==key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            stop = row['stop_think']
+            blocks.append(dict(kind='further',title='Stop and think',html=markup(stop['question']+'\n\n'+stop['answer'])))
+            for model in models:
+                blocks.append(dict(kind='manipulationLab',id=uid+'-'+model['id'],lab=model['id'],
+                                   title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=markup(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=markup(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=markup(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=markup(row['summary'])))
+            tier = 'extended' if row['extended'] else 'core'
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier=tier,paperNumbers=check['paper_numbers'],
+                intro=markup('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,papers,gated=False):
+            tier = 'extended' if papers==[2,4] else 'core'
+            section = lesson_paper(archive,prefix,'0580-manipulation-'+ident,title,minutes,items,intro,
+                                   tier,markup,gated,mark=operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],items,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+            return dict(section,paperNumbers=papers)
+
+        lessons[active['collect-like-terms']]['sections'].append(assessment('diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.',[1,2,3,4]))
+        final = lessons[active['common-factors']]['sections']
+        for name,papers in [('A',[1,2,3,4]),('B',[2,4])]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30
+            assert all(row['calculator']=='non-calculator' and set(papers)<=set(paper_numbers(row)) for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                'Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.',papers,True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids']) - skipped.keys()
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.',[1,2,3,4]))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -2954,6 +3076,7 @@ if __name__ == '__main__':
                  '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
                  '--percentages': generate_percentages, '--calculator': generate_calculator,
                  '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay,
-                 '--surds': generate_surds, '--intro-algebra': generate_intro_algebra}.get(
+                 '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
+                 '--algebraic-manipulation': generate_algebraic_manipulation}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

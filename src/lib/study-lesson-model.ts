@@ -73,6 +73,7 @@ export type StudyBlock =
   | { kind: "growthDecayLab"; id: string; lab: import("./igcse-growth-decay-model").GrowthDecayLab; title: string; controls: import("./igcse-growth-decay-model").GrowthDecayControl[] }
   | { kind: "surdsLab"; id: string; lab: import("./igcse-surds-model").SurdsLab; title: string; controls: import("./igcse-surds-model").SurdsControl[] }
   | { kind: "introAlgebraLab"; id: string; lab: import("./igcse-intro-algebra-model").IntroAlgebraLab; title: string; controls: import("./igcse-intro-algebra-model").IntroAlgebraControl[] }
+  | { kind: "manipulationLab"; id: string; lab: import("./igcse-manipulation-model").ManipulationLab; title: string; controls: import("./igcse-manipulation-model").ManipulationControl[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

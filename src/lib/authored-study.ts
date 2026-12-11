@@ -162,6 +162,7 @@ import igcseEquations from "../../content/original/0580/equations-study.json";
 import igcseIndicesII from "../../content/original/0580/indices-ii-study.json";
 import igcseAlgebraicFractions from "../../content/original/0580/algebraic-fractions-study.json";
 import igcseManipulation from "../../content/original/0580/algebraic-manipulation-study.json";
+import igcseManipulationStage12GStudy from "../../content/original/0580/algebraic-manipulation-stage12g-study.json";
 import igcseIntroAlgebra from "../../content/original/0580/introduction-to-algebra-study.json";
 import igcseIntroAlgebraStage12GStudy from "../../content/original/0580/introduction-to-algebra-stage12g-study.json";
 import igcseSurds from "../../content/original/0580/surds-study.json";
@@ -318,7 +319,7 @@ const numberStudyEditions = {
     ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy,
     ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy, ...igcsePercentagesStage12GStudy,
     ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy,
-    ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy },
+    ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -680,6 +681,7 @@ function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, p
       return { status: "retry", feedback: renderContent("<p>" + feedback + "</p>") };
     }
     if (correct) return undefined;
+    if (format.algebraicForm) return { status: "retry", feedback: renderContent("<p>"+answerFormat(format).en+"</p>") };
     if (format.simplifiedSurd) return { status: "retry", feedback: renderContent("<p>"+answerFormat(format).en+"</p>") };
     const monicHint = monicEquationFeedback(field, answer);
     if (monicHint) return { status: "retry", feedback: renderContent("<p>" + monicHint + "</p>") };

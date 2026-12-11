@@ -58,10 +58,13 @@ const IgcseMoneyExplorer = dynamic(() => import("./igcse-money-explorer"));
 const IgcseGrowthDecayExplorer = dynamic(() => import("./igcse-growth-decay-explorer"));
 const IgcseSurdsExplorer = dynamic(() => import("./igcse-surds-explorer"));
 const IgcseIntroAlgebraExplorer = dynamic(() => import("./igcse-intro-algebra-explorer"));
+const IgcseManipulationExplorer = dynamic(() => import("./igcse-manipulation-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "manipulationLab":
+      return <IgcseManipulationExplorer key={block.id} {...block} />;
     case "introAlgebraLab":
       return <IgcseIntroAlgebraExplorer key={block.id} {...block} />;
     case "surdsLab":

@@ -10,7 +10,8 @@ import {checkIgcseFormat, type IgcseAnswerFormat} from "./igcse-answer-format";
 
 type Rat = [bigint, bigint];
 type Scalar = Map<number, Rat>; // square-free radical -> rational coefficient
-type Poly = Map<number, Scalar>; // base-7 exponents: first two variables, exact pi, then a third declared variable
+type Poly = Map<number, Scalar>; // base-7 exponents: first two variables, exact pi, then the third and fourth variables
+const variablePowers = [1,7,343,2401];
 const fail = (): never => { throw new Error("Use numbers, fractions, sqrt(...), brackets and powers up to 6. Check the answer format."); };
 const gcd = (a: bigint, b: bigint): bigint => b ? gcd(b, a % b) : a < BigInt(0) ? -a : a;
 function rat(a: bigint, b = BigInt(1)): Rat {
@@ -46,7 +47,16 @@ function inv(s: Scalar, depth = 0): Scalar {
 }
 const constant = (s: Scalar): Poly => s.size ? new Map([[0, s]]) : new Map();
 function padd(a: Poly, b: Poly, sign = BigInt(1)): Poly { const p = new Map(a); for (const [k, s] of b) { const n = add(p.get(k) ?? new Map(), s, sign); if (n.size) p.set(k, n); else p.delete(k); } return p; }
-function pmul(a: Poly, b: Poly): Poly { let p: Poly = new Map(); for (const [i, x] of a) for (const [j, y] of b) { const first = i % 7 + j % 7, second = Math.floor(i / 7) % 7 + Math.floor(j / 7) % 7, pi = Math.floor(i / 49) % 7 + Math.floor(j / 49) % 7, third = Math.floor(i / 343) + Math.floor(j / 343); if (first + second + pi + third > 6) fail(); p = padd(p, new Map([[first + 7 * second + 49 * pi + 343 * third, mul(x, y)]])); if (p.size > 28) fail(); } return p; }
+function pmul(a: Poly, b: Poly): Poly {
+  let p: Poly = new Map();
+  for (const [i,x] of a) for (const [j,y] of b) {
+    const degree = [1,7,49,343,2401].reduce((sum,place)=>sum+Math.floor(i/place)%7+Math.floor(j/place)%7,0);
+    if (degree>6) fail();
+    p = padd(p,new Map([[i+j,mul(x,y)]]));
+    if (p.size>28) fail();
+  }
+  return p;
+}
 function pscalar(p: Poly) { if ([...p.keys()].some(k => k !== 0)) fail(); return p.get(0) ?? new Map<number, Rat>(); }
 function normalize(raw: string) {
   if (raw.length > 400) fail();
@@ -54,59 +64,174 @@ function normalize(raw: string) {
   for (let i = 0; i < 4; i++) s = s.replace(/\\(?:[dt]?frac)\{([^{}]+)\}\{([^{}]+)\}/g, "(($1)/($2))").replace(/\\sqrt\{([^{}]+)\}/g, "sqrt($1)");
   return s.replace(/√\(([^()]*)\)/g, "sqrt($1)").replace(/√(\d+)/g, "sqrt($1)").replace(/\*\*/g, "^").replace(/\s+/g, "");
 }
-export function polynomialKey(raw: string, variables: string[] = [], simplifiedSurd = false): [number, [number, string, string][]][] {
+type PolynomialNode = { value: Poly } & (
+  { kind: "atom" } | { kind: "negate"; operand: PolynomialNode } | { kind: "power"; base: PolynomialNode; exponent: number }
+  | { kind: "sum" | "product" | "quotient"; left: PolynomialNode; right: PolynomialNode }
+);
+
+function parsePolynomial(raw: string, variables: string[], simplifiedSurd = false): PolynomialNode {
   const s = normalize(raw), tokens = s.match(/sqrt|pi|\d+(?:\.\d*)?|\.\d+|[a-z]|[()+*/^\-]/g) ?? [];
-  if (!s || tokens.join("") !== s || tokens.length > 120 || variables.length > 3 || new Set(variables).size !== variables.length || variables.some(v=>!/^\w$/.test(v))) fail();
+  if (!s || tokens.join("") !== s || tokens.length > 120 || variables.length > variablePowers.length || new Set(variables).size !== variables.length || variables.some(v=>!/^\w$/.test(v))) fail();
   let at = 0, depth = 0;
   const take = (t: string) => tokens[at] === t ? (at++, true) : false;
-  function expr(): Poly { let p = term(); while (tokens[at] === "+" || tokens[at] === "-") { const sign = tokens[at++] === "+" ? BigInt(1) : -BigInt(1); p = padd(p, term(), sign); } return p; }
-  function term(): Poly {
+  const negative = (operand: PolynomialNode): PolynomialNode => ({
+    kind:"negate",operand,value:pmul(constant(scalar(-BigInt(1))),operand.value),
+  });
+  function expr(): PolynomialNode {
+    let p = term();
+    while (tokens[at] === "+" || tokens[at] === "-") {
+      const sign = tokens[at++] === "+" ? BigInt(1) : -BigInt(1), right = term();
+      p = {kind:"sum",left:p,right,value:padd(p.value,right.value,sign)};
+    }
+    return p;
+  }
+  function term(): PolynomialNode {
     let p = unary();
     while (at < tokens.length) {
       if (take("/")) {
-        const divisor = pscalar(unary());
+        const right = unary(), divisor = pscalar(right.value);
         if (simplifiedSurd && [...divisor.keys()].some(key=>key!==1)) fail();
-        p = pmul(p, constant(inv(divisor)));
+        p = {kind:"quotient",left:p,right,value:pmul(p.value,constant(inv(divisor)))};
       } else if (take("*") || /^(?:\d|\.|[a-z]|\()/.test(tokens[at])) {
-        const next = unary();
-        if (simplifiedSurd && [...pscalar(p).keys()].some(key=>key!==1) && [...pscalar(next).keys()].some(key=>key!==1)) fail();
-        p = pmul(p, next);
+        const right = unary();
+        if (simplifiedSurd && [...pscalar(p.value).keys()].some(key=>key!==1) && [...pscalar(right.value).keys()].some(key=>key!==1)) fail();
+        p = {kind:"product",left:p,right,value:pmul(p.value,right.value)};
       } else break;
     } return p;
   }
-  function unary(): Poly { if (take("+")) return unary(); if (take("-")) return pmul(constant(scalar(-BigInt(1))), unary()); return power(); }
-  function power(): Poly {
-    let p = atom();
-    if (take("^")) { const n = tokens[at++]; if (simplifiedSurd || !/^[0-6]$/.test(n ?? "")) fail(); const base = p; p = constant(scalar(BigInt(1))); for (let i = 0; i < Number(n); i++) p = pmul(p, base); }
-    return p;
+  function unary(): PolynomialNode { if (take("+")) return unary(); if (take("-")) return negative(unary()); return power(); }
+  function power(): PolynomialNode {
+    const base = atom();
+    if (!take("^")) return base;
+    const n = tokens[at++];
+    if (simplifiedSurd || !/^[0-6]$/.test(n ?? "")) fail();
+    const exponent = Number(n);
+    let value = constant(scalar(BigInt(1)));
+    for (let i=0;i<exponent;i++) value = pmul(value,base.value);
+    return {kind:"power",base,exponent,value};
   }
-  function atom(): Poly {
+  function atom(): PolynomialNode {
     if (++depth > 24) fail();
     try {
       if (take("(")) { const p = expr(); if (!take(")")) fail(); return p; }
       if (take("pi")) {
         if (simplifiedSurd) fail();
-        return new Map([[49,scalar(BigInt(1))]]);
+        return {kind:"atom",value:new Map([[49,scalar(BigInt(1))]])};
       }
       if (take("sqrt")) {
         if (!take("(")) fail();
         if (simplifiedSurd && (!/^\d+$/.test(tokens[at] ?? "") || tokens[at+1]!==")")) fail();
-        const v = pscalar(expr()); if (!take(")") || [...v.keys()].some(k => k !== 1)) fail();
+        const v = pscalar(expr().value); if (!take(")") || [...v.keys()].some(k => k !== 1)) fail();
         const [n, d] = v.get(1) ?? [BigInt(0), BigInt(1)]; if (n < 0 || n * d > BigInt(1000000)) fail();
         if (simplifiedSurd && n < BigInt(2)) fail();
-        if (!n) return new Map();
+        if (!n) return {kind:"atom",value:new Map()};
         const [a, b] = rootParts(Number(n * d));
         if (simplifiedSurd && a!==1) fail();
-        return constant(new Map([[b, rat(BigInt(a), d)]]));
+        return {kind:"atom",value:constant(new Map([[b,rat(BigInt(a),d)]]))};
       }
       const t = tokens[at++];
-      if (variables.includes(t)) return new Map([[7 ** (variables.indexOf(t) < 2 ? variables.indexOf(t) : variables.indexOf(t) + 1), scalar(BigInt(1))]]);
+      const index = variables.indexOf(t);
+      if (index!==-1) return {kind:"atom",value:new Map([[variablePowers[index],scalar(BigInt(1))]])};
       if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t ?? "")) fail();
-      const parts = t.split("."), digits = parts[1]?.length ?? 0; return constant(scalar(BigInt(parts.join("")), BigInt(10) ** BigInt(digits)));
+      const parts = t.split("."), digits = parts[1]?.length ?? 0;
+      return {kind:"atom",value:constant(scalar(BigInt(parts.join("")),BigInt(10)**BigInt(digits)))};
     } finally { depth--; }
   }
-  const p = expr(); if (at !== tokens.length) fail();
+  const p = expr(); if (at !== tokens.length) fail(); return p;
+}
+
+export function polynomialKey(raw: string, variables: string[] = [], simplifiedSurd = false): [number, [number, string, string][]][] {
+  const p = parsePolynomial(raw,variables,simplifiedSurd).value;
   return [...p].sort(([a], [b]) => a - b).map(([k, v]) => [k, [...v].sort(([a], [b]) => a - b).map(([d, r]) => [d, r[0].toString(), r[1].toString()])]);
+}
+
+export type AlgebraicAnswerForm = "collected" | "factorised" | "completed-square";
+export function isAlgebraicAnswerForm(form: string | undefined): form is AlgebraicAnswerForm {
+  return form === "collected" || form === "factorised" || form === "completed-square";
+}
+
+const isConstantPolynomial = (node: PolynomialNode) => !node.value.size || node.value.size===1 && node.value.has(0);
+
+function additiveTerms(node: PolynomialNode): PolynomialNode[] {
+  if (node.kind==="negate") return additiveTerms(node.operand);
+  if (node.kind==="sum") return [...additiveTerms(node.left),...additiveTerms(node.right)];
+  return [node];
+}
+
+function isMonomial(node: PolynomialNode): boolean {
+  switch (node.kind) {
+    case "atom": return true;
+    case "negate": return isMonomial(node.operand);
+    case "power": return isMonomial(node.base);
+    case "product": return isMonomial(node.left) && isMonomial(node.right);
+    case "quotient": return isMonomial(node.left) && isConstantPolynomial(node.right);
+    case "sum": return false;
+  }
+}
+
+function isCollected(node: PolynomialNode) {
+  const terms = additiveTerms(node);
+  const seen = new Set<number>();
+  return terms.every(term=>{
+    if (!isMonomial(term) || term.value.size>1) return false;
+    if (!term.value.size) return terms.length===1;
+    const [power] = term.value.keys();
+    if (seen.has(power)) return false;
+    seen.add(power);
+    return true;
+  });
+}
+
+function primitiveFactors(node: PolynomialNode): string[] | undefined {
+  if (isConstantPolynomial(node)) return [];
+  if (node.kind==="negate") return primitiveFactors(node.operand);
+  if (node.kind==="product") {
+    const left = primitiveFactors(node.left), right = primitiveFactors(node.right);
+    return left && right && [...left,...right];
+  }
+  if (node.kind==="power") {
+    const factors = primitiveFactors(node.base);
+    return factors && Array.from({length:node.exponent},()=>factors).flat();
+  }
+  if (!isCollected(node)) return;
+  const coefficients = [...node.value].sort(([a],[b])=>a-b);
+  let content = BigInt(0);
+  const entries: [number,bigint][] = [];
+  for (const [power,value] of coefficients) {
+    const rational = value.get(1);
+    if (value.size!==1 || !rational || rational[1]!==BigInt(1)) return;
+    content = gcd(content,rational[0]);
+    entries.push([power,rational[0]]);
+  }
+  if (content!==BigInt(1)) return;
+  const sign = entries[0][1]<BigInt(0) ? -BigInt(1) : BigInt(1);
+  return [entries.map(([power,coefficient])=>`${power}:${sign*coefficient}`).join(",")];
+}
+
+function isCompletedSquareTerm(node: PolynomialNode): boolean {
+  if (node.kind==="negate") return isCompletedSquareTerm(node.operand);
+  if (node.kind==="product") return isConstantPolynomial(node.left) && isCompletedSquareTerm(node.right)
+    || isConstantPolynomial(node.right) && isCompletedSquareTerm(node.left);
+  if (node.kind==="quotient") return isConstantPolynomial(node.right) && isCompletedSquareTerm(node.left);
+  if (node.kind!=="power" || node.exponent!==2) return false;
+  const linear = node.base.value.get(1), coefficient = linear?.get(1);
+  return !!coefficient && linear?.size===1 && coefficient[1]===BigInt(1)
+    && (coefficient[0]===BigInt(1) || coefficient[0]===-BigInt(1))
+    && [...node.base.value.keys()].every(power=>power===0 || power===1);
+}
+
+function matchesAlgebraicForm(input: string, expected: string, variables: string[], form: AlgebraicAnswerForm) {
+  if (/sqrt|√|pi|π/.test(input)) return false;
+  const actual = parsePolynomial(input.replace(/\^\{([0-6])\}/g,"^$1"),variables);
+  const target = parsePolynomial(expected,variables);
+  if (!same(actual.value,target.value)) return false;
+  if (form==="collected") return isCollected(actual);
+  if (form==="factorised") {
+    const factors = primitiveFactors(actual), expectedFactors = primitiveFactors(target);
+    return !!factors && !!expectedFactors && factors.sort().join(";")===expectedFactors.sort().join(";");
+  }
+  const terms = additiveTerms(actual), nonConstant = terms.filter(term=>!isConstantPolynomial(term));
+  return variables.length===1 && terms.length<=2 && nonConstant.length===1 && isCompletedSquareTerm(nonConstant[0]);
 }
 const numberKey = (s: string) => JSON.stringify(polynomialKey(s));
 
@@ -414,7 +539,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic"; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -719,6 +844,10 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     return checkIgcseFormat(field.igcse_format,input,field.expected,equivalent);
   }
   input = scalarAnswerValue(field, input);
+  if (isAlgebraicAnswerForm(field.form)) {
+    if (field.type!=="polynomial" || typeof field.expected!=="string" || !field.variables?.length) return fail();
+    return matchesAlgebraicForm(input,field.expected,field.variables,field.form);
+  }
   if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();
   if(field.pgf&&(field.type!=="expression"||field.variables?.length!==1||field.constant||field.form))return fail();
   if(field.constant){if(field.type!=="number"||typeof field.expected!=="string"||field.variables?.length||field.form)return fail();return sameExactConstant(input,field.expected,field.constant);}

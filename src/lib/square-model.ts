@@ -12,7 +12,7 @@ export const quadraticTopics: QuadraticTopic[] = [
   { key: "simultaneous", code: "SY", lessonId: "orig_quadratics_simultaneous", title: "Linear and quadratic simultaneous equations", summary: "Find every matched pair and connect algebra with intersections and tangency." },
 ].map(t => ({ ...t, path: "/courses/maths4u-9709-p1/topics/" + t.lessonId, version: t.code === "CS" ? squareVersion : "2026-11-05.quadratics.1", sourceProject: t.code === "CS" ? "arena-original-square" : "arena-original-quadratics-20261105", storage: t.code === "CS" ? "maths4u.square" : "maths4u.quadratics." + t.key, api: t.code === "CS" ? "learning/square" : "learning/quadratics/" + t.key }));
 export function quadraticTopic(key = "completing-square") { const t = quadraticTopics.find(t => t.key === key); if (!t) throw Error("UNKNOWN_QUADRATICS_TOPIC"); return t; }
-export type SquareField = { mechanicsInput?:import("./mechanics-answer-spec").MechanicsInput; key: string; label: string; type: string; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?: true; rows?: number; columns?: number; vectorMode?: "direction"|"unit"; geometry?: "line"|"plane"; constantKind?: "pi"|"log"|"exp"; factor_variable?: string; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; classroom?: import("./igcse-number-input").ClassroomAnswerKind; vectorComponents?: true; simplifiedSurd?: true; mixedNumber?: import("./mixed-number").MixedNumberFormat };
+export type SquareField = { mechanicsInput?:import("./mechanics-answer-spec").MechanicsInput; key: string; label: string; type: string; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?: true; rows?: number; columns?: number; vectorMode?: "direction"|"unit"; geometry?: "line"|"plane"; constantKind?: "pi"|"log"|"exp"; factor_variable?: string; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; classroom?: import("./igcse-number-input").ClassroomAnswerKind; vectorComponents?: true; simplifiedSurd?: true; algebraicForm?: import("./exact-answer").AlgebraicAnswerForm; mixedNumber?: import("./mixed-number").MixedNumberFormat };
 export type SquareQuestionSummary = { uid: string; family: string; title: string; collection: string; variantIndex?: number; marks: number; manual: boolean };
 export type SquareQuestion = SquareQuestionSummary & { prompt: string; fields: SquareField[]; partMarks?: { label: string; marks: number }[] };
 export type SquareExample = { title: string; question: string; solution: string; steps?: string[] };
@@ -56,11 +56,16 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return extendedNumberPaperPractice(topic) ? "Surds paper practice" : undefined;
     case "0580-algebra-introduction":
       return topic.version === "1.1.0" ? "Introduction to algebra paper practice" : undefined;
+    case "0580-algebraic-manipulation":
+      return topic.version === "1.1.0" ? "Algebraic manipulation paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
   if (calculatorChapterPaperPractice(topic)) return { papers: igcseCalculatorPapers };
   if (extendedNumberPaperPractice(topic)) return { papers: igcseExtendedPapers };
+  if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
+    && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))
+    return { papers: igcseExtendedPapers, fallback: "igcse-0580-manipulation-common-factors" };
   if (topic.packageKey === "0580-number-standard-form" && /-(?:multiply-divide|add-subtract)$/.test(topic.lessonId))
     return { papers: [2, 3, 4], fallback: "igcse-0580-standard-form-large-numbers" };
   if (topic.packageKey === "0580-number-limits-of-accuracy" && /-(?:sums-products|quotients-decisions)$/.test(topic.lessonId))

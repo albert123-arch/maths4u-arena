@@ -1,10 +1,10 @@
-import { canRoundScalar, type ExactField } from "./exact-answer";
+import { canRoundScalar, isAlgebraicAnswerForm, type AlgebraicAnswerForm, type ExactField } from "./exact-answer";
 import { additionalMathsInput, classroomAnswerKind, igcseNumberInput, isOrderedVectorField, type ClassroomAnswerKind } from "./igcse-number-input";
 import { hasStatedAnswerPrecision, permitsThreeSignificantFigures, s1FourDecimalPlaces, s1PracticeRounding, s1StudyRounding } from "./s1-answer-precision";
 import { requestedMixedNumber, type MixedNumberFormat } from "./mixed-number";
 
 export type LessonPrecision = "statistics-1" | "mechanics" | "further-statistics" | "igcse" | "lower-secondary" | "additional-maths";
-type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true };
+type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true; algebraicForm?: AlgebraicAnswerForm };
 
 export function studyPrecisionPolicy(lessonId: string): LessonPrecision | undefined {
   if (s1StudyRounding(lessonId)) return "statistics-1";
@@ -50,6 +50,7 @@ function mechanicsAllowsRounding(id: string, field: ExactField, prompt: string) 
 }
 
 export function lessonAnswerPrecision(policy: LessonPrecision | undefined, id: string, field: ExactField & { schoolDecimalPlaces?: 0 | 1 | 2 }, prompt: string): AnswerPrecision {
+  if (isAlgebraicAnswerForm(field.form)) return { algebraicForm:field.form };
   if (field.igcse_format?.kind === "simplified-surd") return { simplifiedSurd: true };
   if (field.mechanics || field.igcse_format) return {};
   if (policy === "additional-maths" && isOrderedVectorField(field)) return { vectorComponents: true };
