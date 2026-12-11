@@ -2529,6 +2529,196 @@
         ]
       },
       {
+        "id": "polynomial-constraint-lab",
+        "title": "Turn polynomial conditions into equations",
+        "label": "Constraint lab",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-polynomial-constraints-independent",
+            "title": "Use two different divisor roots",
+            "prompt": "<p>Use \\(P(x)=x^3+ax^2+bx-6\\). \\(x-2\\) is a factor. The remainder when \\(P(x)\\) is divided by \\(x+1\\) is 3.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-independent-translate",
+                "title": "Translate both conditions",
+                "prompt": "<p>Enter one equation in \\(a\\) and \\(b\\) for each given condition. Include an equals sign.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "factor",
+                    "label": "Equation from the factor x − 2",
+                    "expected": "4a+2b=-2",
+                    "variables": [
+                      "a",
+                      "b"
+                    ]
+                  },
+                  {
+                    "type": "equation",
+                    "key": "remainder",
+                    "label": "Equation from the remainder 3",
+                    "expected": "a-b=10",
+                    "variables": [
+                      "a",
+                      "b"
+                    ]
+                  }
+                ],
+                "hint": "<p>Use \\(P(2)=0\\) for the factor and \\(P(-1)=3\\) for the remainder.</p>",
+                "solution": "<p>The two equations can be written as \\(4a+2b=-2\\) and \\(a-b=10\\). A nonzero multiple of either full equation describes the same condition.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-independent-solve",
+                "title": "Choose a method and solve",
+                "prompt": "<p>Solve your two equations. You may use elimination or substitution. Enter the exact values of both coefficients.</p>",
+                "fields": [
+                  {
+                    "type": "number",
+                    "key": "a",
+                    "label": "Value of a",
+                    "expected": "3"
+                  },
+                  {
+                    "type": "number",
+                    "key": "b",
+                    "label": "Value of b",
+                    "expected": "-7"
+                  }
+                ],
+                "hint": "<p>From the second equation you can express \\(b\\) in terms of \\(a\\). You can also eliminate \\(b\\) by adding suitable multiples.</p>",
+                "solution": "<p>Substitute \\(b=a-10\\) into the first equation to obtain \\(6a-20=-2\\). Then \\(a=3\\) and \\(b=-7\\). Alternatively, add twice the second equation to the first.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-independent-verify",
+                "title": "Verify against the original polynomial",
+                "prompt": "<p>Use \\(a=3\\) and \\(b=-7\\). Evaluate the original cubic at the two divisor roots. Then find the remainder for division by \\(2x-6\\).</p>",
+                "fields": [
+                  {
+                    "type": "number",
+                    "key": "factor-value",
+                    "label": "Value of P(2)",
+                    "expected": "0"
+                  },
+                  {
+                    "type": "number",
+                    "key": "remainder-value",
+                    "label": "Value of P(−1)",
+                    "expected": "3"
+                  },
+                  {
+                    "type": "number",
+                    "key": "new-remainder",
+                    "label": "Remainder for divisor 2x − 6",
+                    "expected": "27"
+                  }
+                ],
+                "hint": "<p>Substitute directly into the original cubic for each value. The third divisor is zero at \\(x=3\\).</p>",
+                "solution": "<p>The values are \\(P(2)=8+12-14-6=0\\), \\(P(-1)=-1+3+7-6=3\\) and \\(P(3)=27+27-21-6=27\\).</p>"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-polynomial-constraints-dependent",
+            "title": "Distinguish repeated and conflicting conditions",
+            "prompt": "<p>Use \\(P(x)=x^3+ax^2+bx-6\\). The divisors \\(x-2\\) and \\(3x-6\\) are tested in two separate situations.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-dependent-predict",
+                "title": "Both divisors are factors",
+                "prompt": "<p>In the first situation, both divisors are factors. Enter the equation in \\(a\\) and \\(b\\) from \\(3x-6\\), then decide how many pairs of coefficients are possible.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "equation",
+                    "label": "Equation from the factor 3x − 6",
+                    "expected": "4a+2b=-2",
+                    "variables": [
+                      "a",
+                      "b"
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "key": "count",
+                    "label": "How many pairs are possible?",
+                    "expected": "many",
+                    "options": {
+                      "one": "Exactly one pair of values",
+                      "many": "Infinitely many pairs of values",
+                      "none": "No pair of values"
+                    }
+                  }
+                ],
+                "hint": "<p>Check whether the divisors have different zeros.</p>",
+                "solution": "<p>Both conditions say \\(P(2)=0\\). The repeated equation \\(4a+2b=-2\\) allows infinitely many pairs.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-dependent-example",
+                "title": "Build a family from the repeated equation",
+                "prompt": "<p>In the first situation, take \\(a=0\\) and find the corresponding value of \\(b\\). Then find \\(b\\) when \\(a=1\\).</p>",
+                "fields": [
+                  {
+                    "type": "number",
+                    "key": "b-a0",
+                    "label": "b when a = 0",
+                    "expected": "-1"
+                  },
+                  {
+                    "type": "number",
+                    "key": "b-a1",
+                    "label": "b when a = 1",
+                    "expected": "-3"
+                  }
+                ],
+                "hint": "<p>Use \\(4a+2b=-2\\) and substitute each given value of \\(a\\).</p>",
+                "solution": "<p>The first pair is \\((0,-1)\\), the second is \\((1,-3)\\). Both give \\(P(2)=0\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-polynomial-constraints-inconsistent-predict",
+                "title": "One remainder changes",
+                "prompt": "<p>In the second situation, \\(x-2\\) remains a factor. Dividing by \\(3x-6\\) now gives a remainder of 1. Enter the equation from the remainder 1 and decide how many pairs are possible.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "equation",
+                    "label": "Equation from the remainder 1",
+                    "expected": "4a+2b=-1",
+                    "variables": [
+                      "a",
+                      "b"
+                    ]
+                  },
+                  {
+                    "type": "choice",
+                    "key": "count",
+                    "label": "How many pairs are possible now?",
+                    "expected": "none",
+                    "options": {
+                      "one": "Exactly one pair of values",
+                      "many": "Infinitely many pairs of values",
+                      "none": "No pair of values"
+                    }
+                  }
+                ],
+                "hint": "<p>What two values do the conditions require at the same divisor root?</p>",
+                "solution": "<p>The first condition requires \\(P(2)=0\\). The second requires \\(P(2)=1\\). Equivalently, \\(4a+2b\\) would have to equal both −2 and −1, so there is no solution.</p>"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "new-divisor",
         "title": "How do I predict another remainder?",
         "label": "New divisor",
