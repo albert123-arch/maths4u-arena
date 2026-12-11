@@ -11,7 +11,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordinary-decimal") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("decimal-form"), places: z.number().int().min(0).max(20).optional(), allowInteger: z.literal(true).optional() }).strict(),
-  z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12) }).strict(),
+  z.object({ kind: z.literal("significant-figures"), figures: z.number().int().min(1).max(12), ordinary: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("percent") }).strict(),
   z.object({ kind: z.literal("mixed-number") }).strict(),
   z.object({ kind: z.literal("recurring-decimal") }).strict(),
@@ -204,7 +204,9 @@ export function checkIgcseFormat(
     }
     case "significant-figures": {
       if (raw.length > 200) return false;
-      const value = decimalNotation(ordinaryDecimal(raw) ?? scientificInput(raw));
+      const ordinary = ordinaryDecimal(raw);
+      if (format.ordinary && ordinary === undefined) return false;
+      const value = decimalNotation(ordinary ?? scientificInput(raw));
       return !!value && equivalent(value.expanded, expected)
         && (value.figures === format.figures || value.ambiguous && /^\d+0$/.test(expected.replace(/^-/, "")));
     }

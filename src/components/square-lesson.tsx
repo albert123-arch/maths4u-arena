@@ -12,7 +12,7 @@ import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } fr
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
 import { firstStoredValue } from "@/lib/square-device-progress";
 import { questionTitle } from "@/lib/square-presentation";
-import { igcsePaperNumbers, paperPracticePath, igcsePaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
+import { igcsePaperOptions, paperPracticePath, igcsePaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
 
 import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
@@ -193,7 +193,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     </header>
     {!lesson.draft && paperPracticeLabel && <nav className="row" aria-label={paperPracticeLabel} style={{ flexWrap: "wrap" }}>
       <a href={topic.path + "#practice"} aria-current={!lesson.practicePaper ? "page" : undefined}>All practice</a>
-      {igcsePaperNumbers.map(paper => <a key={paper} href={paperPracticePath(topic,paper) + "?paper=" + paper + "#practice"}
+      {igcsePaperOptions(topic).map(paper => <a key={paper} href={paperPracticePath(topic,paper) + "?paper=" + paper + "#practice"}
         aria-current={lesson.practicePaper === paper ? "page" : undefined}>Paper {paper}</a>)}
     </nav>}
     {!inCourseReader && navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {

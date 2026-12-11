@@ -126,7 +126,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const packaged=packageTeaching(topic);
   const layout = topic.packageKey ? studyLayout(topic.lessonId, topic.version) : undefined;
   const paper = igcsePaperFilter(topic) ? defer?.paper : undefined;
-  const allowed = (papers?: number[]) => !paper || !papers || papers.includes(paper);
+  const allowed = (papers?: readonly number[]) => !paper || !papers || papers.includes(paper);
   if (layout && paper) layout.study.sections = layout.study.sections.filter(s => allowed(s.paperNumbers)).map(s => ({
     ...s, blocks: s.blocks.map(b => b.kind === "paperTest" ? { ...b, questions: b.questions.filter(q => allowed(q.paperNumbers)) } : b),
   }));

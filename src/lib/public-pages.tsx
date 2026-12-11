@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { connection } from "next/server";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import { igcsePaperNumbers, paperPracticePath, igcsePaperFilter } from "./square-model";
+import { igcsePaperNumbers, igcsePaperPracticeNumber, paperPracticePath, igcsePaperFilter } from "./square-model";
 import { cookies } from 'next/headers';
 import { COOKIE } from './security';
 import { resolveRequestView } from './view-lens';
@@ -161,8 +161,9 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     await assertLessonVisible(null, topic.lessonId);
     const paper = igcsePaperFilter(topic) ? igcsePaperNumbers.find(n => String(n) === search.paper) : undefined;
     if (paper) {
-      const destination = paperPracticePath(topic,paper);
-      if (destination !== topic.path) redirect(destination + "?paper=" + paper + "#practice");
+      const practicePaper = igcsePaperPracticeNumber(topic,paper);
+      const destination = paperPracticePath(topic,practicePaper);
+      if (destination !== topic.path || practicePaper !== paper) redirect(destination + "?paper=" + practicePaper + "#practice");
     }
     const visible = await visibleSquareMappings(null, topic);
     const lesson = squarePublicLesson(topic, visible, { item: search.item, exam: search.exam, paper });

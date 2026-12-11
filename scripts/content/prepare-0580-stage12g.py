@@ -1964,7 +1964,7 @@ def generate_rates(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
-def percentage_record(row):
+def number_assessment_record(row):
     record = estimation_record(row)
     if not row.get('parts'):
         return record
@@ -2009,7 +2009,7 @@ def generate_percentages(path):
     with ZipFile(path) as archive:
         prefix = '0580_Chapter13_Percentages/'
         load = lambda name: json.loads(archive.read(prefix+name))
-        rows = [percentage_record(row) for row in load('questions/question_bank.json')]
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
         assert len(rows) == len({row['id'] for row in rows}) == 120
         by_number = {int(row['id'][-3:]):row for row in rows}
         source = load('theory/lessons.json')
@@ -2116,11 +2116,123 @@ def generate_percentages(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def calculator_fields(row):
+    fields = estimation_fields(row)
+    if 'as an ordinary number' in row['question']:
+        assert fields[0]['igcse_format']['kind'] == 'significant-figures'
+        fields[0]['igcse_format']['ordinary'] = True
+        fields[0]['label'] += ' (ordinary number)'
+    return fields
+
+
+def generate_calculator(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '26bb90723032ba79bf53ef9408398ce80e7cbb403d1eebc8a78b6f2e0945953e'
+    slug = 'using-a-calculator'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['enter-expressions','read-display','precision-and-checking','money-and-time-display']
+    duplicates = {76:74,85:97}
+    papers = [3,4]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter14_Using_a_Calculator/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(paper_numbers(row)==papers and row['tier']=='Core and Extended' for row in rows)
+        by_number = {int(row['id'][-3:]):row for row in rows}
+        for duplicate,kept in duplicates.items():
+            assert by_number[duplicate]['topic_key'] == by_number[kept]['topic_key']
+            assert by_number[duplicate]['correct_answer'] == by_number[kept]['correct_answer']
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = {row['topic_key']:key for row,key in zip(source,active,strict=True)}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        for number,row in by_number.items():
+            if row['type'] in ('diagnostic','test'):
+                continue
+            fingerprint = normal(operations_text(row['question']))
+            kept = by_number[duplicates[number]]['id'] if number in duplicates else seen.get(fingerprint)
+            if kept:
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            question = operations_question(row,mapping[row['topic_key']],short_fields=calculator_fields)
+            question['paper_numbers'] = papers
+            questions.append(question)
+        assert all(kept in seen.values() for kept in skipped.values())
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        catalogue = load('interactive/catalogue.json')
+        assert {model['id'] for model in catalogue} == {'grouping','signroot','exp','precision','decimalhours','interpret'}
+        by_id = {question['id']:question for question in questions}
+        lessons = {}
+        for index,(row,summary,check_number) in enumerate(zip(source,revision,[35,47,59,65],strict=True)):
+            key = mapping[row['topic_key']]
+            uid = active[key]
+            section_id = uid+'-calculator'
+            models = [model for model in catalogue if model['lesson']==index]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=operations_text(row['prerequisites'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            illustrations = [dict(kind='figure',figure=dict(**public_diagram(archive,prefix,model['id']+'.svg',slug),
+                alt=model['name'],caption=render(model['name']))) for model in models]
+            blocks.append(illustrations[0])
+            examples = []
+            for offset,item in enumerate(row['worked_examples']):
+                examples.append(dict(title=f'Worked example {offset+1}',question=operations_text(item['question']),
+                                     solution=[operations_text(item['solution'])]))
+                blocks.append(dict(kind='example',index=offset,tryFirst=True))
+            check = by_id[by_number[check_number]['id']]
+            assert check['lesson'] == key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            stop = row['stop_think']
+            blocks.append(dict(kind='further',title='Stop and think',html=operations_text(stop['question']+'\n\n'+stop['answer'])))
+            for offset,model in enumerate(models):
+                if offset:
+                    blocks.append(illustrations[offset])
+                blocks.append(dict(kind='calculatorLab',id=uid+'-'+model['id'],lab=model['id'],title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=operations_text(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=operations_text(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            section = dict(id=section_id,title=row['title'],label=row['title'],minutes=16,level='core',syllabusTier='core',
+                intro=operations_text('\n\n'.join(row['objectives'])),blocks=blocks,paperNumbers=papers)
+            lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],
+                                revision=dict(baseline[uid]['revision'],body=operations_text(summary)))
+
+        diagnostic = lesson_paper(archive,prefix,'0580-calculator-diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.',
+            'core',operations_text,mark=operations_marks)
+        lessons[active['enter-expressions']]['sections'].append(dict(diagnostic,paperNumbers=papers))
+        final_sections = lessons[active['money-and-time-display']]['sections']
+        for name in ('A','B'):
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30
+            section = lesson_paper(archive,prefix,'0580-calculator-test-'+name,'Chapter Test '+name,40,test,
+                'Calculator permitted. Allow 40 minutes for 30 marks. Show your working.','core',
+                operations_text,True,mark=operations_marks)
+            final_sections.append(dict(section,paperNumbers=papers))
+        mixed_ids = {skipped.get(uid,uid) for uid in load('questions/Mixed_Practice.json')['question_ids']}
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        section = lesson_paper(archive,prefix,'0580-calculator-mixed','Mixed practice',25,mixed,
+            'Choose a method before opening the worked solution.','core',operations_text,mark=operations_marks)
+        final_sections.append(dict(section,paperNumbers=papers))
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
                  '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
-                 '--percentages': generate_percentages}.get(
+                 '--percentages': generate_percentages, '--calculator': generate_calculator}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))
