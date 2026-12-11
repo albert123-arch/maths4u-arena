@@ -1,0 +1,502 @@
+{
+  "version": "1.6.0",
+  "questions": [
+    {
+      "id": "M4U-0606-QS-081",
+      "family_uid": "m4u-0606-qs-081",
+      "lesson": "nonlinear-systems",
+      "title": "Find all four sign combinations",
+      "collection": "exam",
+      "prompt_html": "<p>Find every real ordered pair \\((x,y)\\) satisfying \\(x^2+y^2=13\\) and \\(x^2-y^2=-5\\). Show why your list is complete.</p>",
+      "answer_html": "<p>\\((2,3),(2,-3),(-2,3),(-2,-3)\\)</p>",
+      "solution_html": "<p>Adding gives \\(2x^2=8\\) and subtracting gives \\(2y^2=18\\). The original equations constrain only the squares, so the signs can be chosen independently and each combination satisfies both equations.</p>",
+      "hint_html": "<p>Add and subtract the original equations before taking square roots.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Eliminates one squared term by addition or subtraction.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains x² = 4.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains y² = 9.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Recognises that the two signs can be chosen independently.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Lists exactly the four ordered pairs.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-081; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-085",
+      "family_uid": "m4u-0606-qs-085",
+      "lesson": "nonlinear-systems",
+      "title": "Preserve the zero-product branches",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(xy=0\\) and \\(x-y=3\\) simultaneously. Give all ordered pairs and explain which solution would be lost by dividing the first equation by \\(x\\).</p>",
+      "answer_html": "<p>\\((0,-3),(3,0)\\)</p>",
+      "solution_html": "<p>Either \\(x=0\\) or \\(y=0\\). Substitution into the second equation gives \\((0,-3)\\) and \\((3,0)\\). Division by \\(x\\) assumes it is nonzero, losing \\((0,-3)\\).</p>",
+      "hint_html": "<p>Consider the two ways a product can be zero.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Splits the product equation into both zero-factor cases.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds (0, −3).</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds (3, 0).</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Identifies the lost solution and the nonzero assumption.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-085; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-087",
+      "family_uid": "m4u-0606-qs-087",
+      "lesson": "nonlinear-systems",
+      "title": "State the restrictions in a rational system",
+      "collection": "exam",
+      "prompt_html": "<p>Find all real ordered pairs \\((x,y)\\) satisfying \\(\\frac{x}{y}+\\frac{y}{x}=\\frac52\\) and \\(x+y=9\\). State the restrictions from the denominators before solving.</p>",
+      "answer_html": "<p>\\((3,6),(6,3)\\)</p>",
+      "solution_html": "<p>Both variables must be nonzero. Multiplying by \\(2xy\\) gives \\(2(x^2+y^2)=5xy\\). Since \\(x^2+y^2=81-2xy\\), this gives \\(xy=18\\). The two values are the roots of \\(t^2-9t+18=0\\), namely 3 and 6. Both orders satisfy the restrictions and the original equations.</p>",
+      "hint_html": "<p>Use the square of the given sum after clearing denominators.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States x ≠ 0 and y ≠ 0.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Clears the denominators correctly.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtains xy = 18 using the sum.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both permitted ordered pairs.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-087; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-089",
+      "family_uid": "m4u-0606-qs-089",
+      "lesson": "line-curve",
+      "title": "Find both intersections of a line and a circle",
+      "collection": "exam",
+      "prompt_html": "<p>Find the coordinates of both points where \\(y=x\\) meets the circle \\(x^2+y^2=18\\).</p>",
+      "answer_html": "<p>\\((-3,-3),(3,3)\\)</p>",
+      "solution_html": "<p>Substituting \\(y=x\\) gives \\(2x^2=18\\), hence \\(x=\\pm3\\). The coordinates agree at each point because \\(y=x\\).</p>",
+      "hint_html": "<p>Use the line to express both terms of the circle equation in x.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitutes the line into the circle.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains x² = 9.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Includes both signs for x.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Pairs each x-coordinate with the correct y-coordinate.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-089; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-091",
+      "family_uid": "m4u-0606-qs-091",
+      "lesson": "nonlinear-systems",
+      "title": "Explain a unique real solution",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(x+y=4\\) and \\(x^2+y^2=8\\) simultaneously. Explain why the solution is unique over the real numbers.</p>",
+      "answer_html": "<p>\\((2,2)\\)</p>",
+      "solution_html": "<p>Substitution of \\(y=4-x\\) gives \\(x^2+(4-x)^2=8\\), so \\(2(x-2)^2=0\\). Only \\(x=2\\) makes the square zero. The line then fixes \\(y=2\\).</p>",
+      "hint_html": "<p>Substitute into the circle equation and examine the resulting quadratic.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Substitutes for a variable or uses another valid elimination method.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains a perfect square equal to zero or a quadratic with discriminant zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds (2, 2).</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Explains that the repeated root gives exactly one ordered pair.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-091; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-093",
+      "family_uid": "m4u-0606-qs-093",
+      "lesson": "nonlinear-systems",
+      "title": "Show that a system has no real solution",
+      "collection": "exam",
+      "prompt_html": "<p>Decide whether \\(x+y=7\\) and \\(x^2+y^2=1\\) have any real solution. Justify your decision.</p>",
+      "answer_html": "<p>There are no real solutions.</p>",
+      "solution_html": "<p>For real \\(x,y\\), \\((x-y)^2\\ge0\\), so \\((x+y)^2\\le2(x^2+y^2)\\). The equations would imply \\(49\\le2\\), a contradiction. Equivalently, substitution gives \\(2x^2-14x+48=0\\) with discriminant \\(-188\\).</p>",
+      "hint_html": "<p>Compare the square of the sum with twice the sum of the squares.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses a valid elimination or sum-of-squares argument.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains the correct resulting quadratic or necessary inequality.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Shows that the discriminant is negative or the necessary inequality is impossible.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Concludes there are no real ordered pairs.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-093; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-097",
+      "family_uid": "m4u-0606-qs-097",
+      "lesson": "tangency",
+      "title": "Find both tangent gradients through a fixed point",
+      "collection": "exam",
+      "prompt_html": "<p>Find both values of \\(m\\) for which the line \\(y=mx+3\\) is tangent to \\(y=x^2-4x+7\\). Give the contact point for each gradient.</p>",
+      "answer_html": "<p>\\(m=-8\\) at \\((-2,19)\\). \\(m=0\\) at \\((2,3)\\).</p>",
+      "solution_html": "<p>Equating the expressions for \\(y\\) gives \\(x^2-(m+4)x+4=0\\). A repeated root requires \\((m+4)^2-16=0\\), giving \\(m=-8\\) and \\(m=0\\). The repeated root is \\(x=(m+4)/2\\). Substitution into the two lines gives the stated contact points.</p>",
+      "hint_html": "<p>Use the condition that a tangent gives a repeated intersection root.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms the intersection equation.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Sets its discriminant to zero.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both gradients.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct contact point for m = −8.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct contact point for m = 0.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-097; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-099",
+      "family_uid": "m4u-0606-qs-099",
+      "lesson": "tangency",
+      "title": "Find the slopes with no real intersection",
+      "collection": "exam",
+      "prompt_html": "<p>Find all real values of \\(k\\) for which the line \\(y=kx-2\\) has no point in common with \\(y=x^2-4x+7\\). Show why the endpoints of your interval are excluded.</p>",
+      "answer_html": "<p>\\(-10<k<2\\)</p>",
+      "solution_html": "<p>The intersection equation is \\(x^2-(k+4)x+9=0\\). No real roots require \\((k+4)^2-36<0\\), so \\(-6<k+4<6\\). At each endpoint the discriminant is zero and the line touches the curve.</p>",
+      "hint_html": "<p>Form the intersection equation and classify its real roots.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms the correct intersection quadratic.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses a strictly negative discriminant.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Obtains the exact slope interval.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Explains that each boundary value gives a real repeated root.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-099; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-101",
+      "family_uid": "m4u-0606-qs-101",
+      "lesson": "tangency",
+      "title": "Track the parameter that changes the degree",
+      "collection": "exam",
+      "prompt_html": "<p>Find all real \\(k\\) for which \\(y=(k-2)x^2+2\\) and \\(y=x+3\\) meet at two distinct points. Treat the case \\(k=2\\) explicitly.</p>",
+      "answer_html": "<p>\\(\\frac74<k<2\\ \\text{or}\\ k>2\\)</p>",
+      "solution_html": "<p>If \\(k=2\\), the first graph is the horizontal line \\(y=2\\). The lines meet once. Otherwise \\((k-2)x^2-x-1=0\\) is quadratic, with discriminant \\(4k-7\\). Two intersections require \\(k>\\frac74\\) and \\(k\\ne2\\).</p>",
+      "hint_html": "<p>Identify the parameter for which the intersection equation becomes linear.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms the intersection equation.</p>"
+            },
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Checks the linear case k = 2 and obtains one intersection.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Computes discriminant 4k − 7.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Requires strictly positive discriminant in the quadratic case.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct set with k = 2 excluded.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-101; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-103",
+      "family_uid": "m4u-0606-qs-103",
+      "lesson": "line-curve",
+      "title": "Find a chord and its perpendicular bisector",
+      "collection": "exam",
+      "prompt_html": "<p>The graphs \\(y=x^2-3x-4\\) and \\(y=x+1\\) meet at points \\(A\\) and \\(B\\). Find their coordinates, the midpoint and exact length of \\(AB\\), and the equation of the perpendicular bisector of \\(AB\\).</p>",
+      "answer_html": "<p>\\(A=(-1,0),\\ B=(5,6)\\), in either order. Midpoint \\((2,3)\\), length \\(6\\sqrt2\\), perpendicular bisector \\(y=5-x\\).</p>",
+      "solution_html": "<p>Equating the expressions gives \\(x^2-4x-5=(x+1)(x-5)=0\\). Substituting into the line gives the two points. The midpoint is obtained by averaging coordinates and the length is \\(\\sqrt{6^2+6^2}=6\\sqrt2\\). Since \\(AB\\) has slope 1, the perpendicular slope is −1. The line through \\((2,3)\\) is \\(y-3=-(x-2)\\).</p>",
+      "hint_html": "<p>Find the two intersections first. Use their coordinates for the remaining parts.</p>",
+      "marks": 7,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms the correct intersection equation.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds both intersection points.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds the correct midpoint.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses the distance formula or Pythagoras correctly.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact length.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Finds the perpendicular slope.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct equation through the midpoint.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-103; systems, domains and written criteria reviewed."
+    },
+    {
+      "id": "M4U-0606-QS-105",
+      "family_uid": "m4u-0606-qs-105",
+      "lesson": "tangency",
+      "title": "Find tangents to a reciprocal curve",
+      "collection": "exam",
+      "prompt_html": "<p>Find all values of \\(c\\) for which \\(y=c-x\\) is tangent to \\(y=9/x\\). State the domain restriction and check it at each candidate contact.</p>",
+      "answer_html": "<p>\\(c=-6\\ \\text{or}\\ c=6\\)</p>",
+      "solution_html": "<p>The curve requires \\(x\\ne0\\). Equating and multiplying by \\(x\\) gives \\(x^2-cx+9=0\\). A tangent gives a repeated root, so \\(c^2-36=0\\). The contact inputs are \\(x=c/2=\\pm3\\), both within the domain.</p>",
+      "hint_html": "<p>Write the intersection equation without fractions and keep track of the permitted inputs.</p>",
+      "marks": 5,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States x ≠ 0.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtains the intersection quadratic correctly.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Applies the zero-discriminant condition.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both values of c.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Checks both repeated roots are nonzero.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-105; systems, domains and written criteria reviewed."
+    }
+  ]
+}

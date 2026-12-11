@@ -164,6 +164,7 @@ import addmathsQuadraticsCodexRootsExtension from "../../content/original/0606/q
 import addmathsQuadraticsCodexTurningPoint from "../../content/original/0606/quadratics-codex-turning-point-bank.json";
 import addmathsQuadraticsCodexSketchRange from "../../content/original/0606/quadratics-codex-sketch-range-bank.json";
 import addmathsQuadraticsCodexSignDiscriminant from "../../content/original/0606/quadratics-codex-sign-discriminant-bank.json";
+import addmathsQuadraticsCodexSystemsTangency from "../../content/original/0606/quadratics-codex-systems-tangency-bank.json";
 import addmathsPolynomials from "../../content/original/0606/factors-polynomials-v1.json";
 import addmathsEquations from "../../content/original/0606/equations-inequalities-graphs-v1.json";
 import addmathsLogarithms from "../../content/original/0606/logarithms-exponentials-v1.json";
@@ -412,8 +413,12 @@ const addmathsSketchRangeRevision = reviseLearningChapter(addmathsTurningPointRe
   ...addmathsQuadraticsCodexSketchRange, lessons: addmathsQuadratics.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 });
-bankRevisions.set(addmathsQuadratics.key, reviseLearningChapter(addmathsSketchRangeRevision.current, {
+const addmathsSignDiscriminantRevision = reviseLearningChapter(addmathsSketchRangeRevision.current, {
   ...addmathsQuadraticsCodexSignDiscriminant, lessons: addmathsQuadratics.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+});
+bankRevisions.set(addmathsQuadratics.key, reviseLearningChapter(addmathsSignDiscriminantRevision.current, {
+  ...addmathsQuadraticsCodexSystemsTangency, lessons: addmathsQuadratics.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 }));
 const ratioPilotRevision = bankRevisions.get(stage7FractionsRatio.key)!;
@@ -519,7 +524,8 @@ bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.cu
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
-  ratioPilotRevision, addmathsRootsRevision, addmathsRootsExtensionRevision, addmathsTurningPointRevision, addmathsSketchRangeRevision];
+  ratioPilotRevision, addmathsRootsRevision, addmathsRootsExtensionRevision, addmathsTurningPointRevision, addmathsSketchRangeRevision,
+  addmathsSignDiscriminantRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
