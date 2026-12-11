@@ -126,6 +126,7 @@ import igcseCoordinateStage12GStudy from "../../content/original/0580/coordinate
 import igcseGeometry from "../../content/original/0580/geometry-study.json";
 import igcseGeometryStage12GStudy from "../../content/original/0580/geometry-stage12g-study.json";
 import igcseMensuration from "../../content/original/0580/mensuration-study.json";
+import igcseMensurationStage12GStudy from "../../content/original/0580/mensuration-stage12g-study.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-study.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-study.json";
 import igcseProbability from "../../content/original/0580/probability-study.json";
@@ -344,6 +345,8 @@ const numberStudyEditions = {
     ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy,
     ...igcseFunctionsStage12GStudy, ...igcseGeometryStage12GStudy },
   "1.2.0": { ...igcseNumberTypesStage12GStudy, ...igcseCoordinateStage12GStudy },
+  "1.3.0": igcseMensurationStage12GStudy,
+  "1.3.1": igcseMensurationStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {

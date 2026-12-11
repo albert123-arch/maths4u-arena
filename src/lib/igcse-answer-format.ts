@@ -15,6 +15,8 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("three-figure-bearing") }).strict(),
   z.object({ kind: z.literal("geometry-number"), unit: z.enum(["degrees","cm","km","cm²","cm³"]).optional(),
     tolerance: z.number().positive().max(2).optional() }).strict(),
+  z.object({ kind: z.literal("mensuration-value"), notation: z.enum(["number","pi","rounded"]),
+    unit: z.enum(["mm","cm","m","km","g","kg","cm²","m²","km²","mm³","cm³","m³","L","mL","°","$"]).optional() }).strict(),
   z.object({ kind: z.literal("graph-reading"), tolerance: z.number().finite().positive().max(50),
     interval: z.tuple([z.number().finite(),z.number().finite()]).refine(([lo,hi])=>lo<hi).optional(),
     roots: z.literal(true).optional() }).strict(),
@@ -244,6 +246,22 @@ export function checkIgcseFormat(
     case "three-figure-bearing": {
       const digits = /^(\d{3})\s*°?$/.exec(raw)?.[1];
       return digits === expected && Number(digits) < 360;
+    }
+    case "mensuration-value": {
+      const unit = format.unit;
+      const lengthPower = unit?.match(/^([a-z]+)([²³])$/);
+      const suffix = lengthPower ? new RegExp(
+        "\\s*" + lengthPower[1] + "\\s*(?:[" + lengthPower[2] + "]|\\^?" + (lengthPower[2] === "²" ? 2 : 3) + ")$", "i")
+        : unit === "L" ? /\s*(?:l|litres?|liters?)$/i
+        : unit === "mL" ? /\s*(?:ml|millilitres?|milliliters?)$/i
+        : unit === "°" ? /\s*(?:°|degrees?)$/i
+        : unit && unit !== "$" ? new RegExp("\\s*" + unit + "$", "i") : undefined;
+      const value = (unit === "$" ? raw.replace(/^\$\s*|\s*\$$/, "") : suffix ? raw.replace(suffix, "") : raw).trim();
+      if (value.includes("%")) return false;
+      if (format.notation === "pi") return equivalent(value, expected);
+      const decimal = ordinaryDecimal(value) ?? decimalNotation(scientificInput(value))?.expanded;
+      if (format.notation === "rounded" && !decimal) return false;
+      return compareRationalValues(decimal ?? value, expected) === 0;
     }
     case "geometry-number": {
       const units = {degrees:/\s*(?:°|degrees?)$/i,cm:/\s*cm$/i,km:/\s*km$/i,"cm²":/\s*cm(?:²|\^2|2)$/i,"cm³":/\s*cm(?:³|\^3|3)$/i};

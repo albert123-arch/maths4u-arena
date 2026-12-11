@@ -31,7 +31,7 @@ import { checkSquare, helpSquare, squareProgress, importSquareProgress, squareMa
 import { courseChoices, learningHome, openSquareLesson } from "@/lib/learning-home";
 
 import { archiveOverview, changeContentAccess, classifyImportBatch } from "@/lib/content-archive";
-import { quadraticTopics } from "@/lib/square-model";
+import { igcsePaperFilter, igcsePaperNumbers, quadraticTopics } from "@/lib/square-model";
 import { contentPackage, packageTopic } from "@/lib/content-package-content";
 import { contentPackageStatus, planContentPackage, applyContentPackage, changeContentPackage } from "@/lib/content-packages";
 import { adminArchiveContext, planCourseTree, applyCourseTree, disableCourseTree, archivePresentationLessons } from '@/lib/course-tree';
@@ -90,6 +90,10 @@ const staffStudyPapers = new Map([
   ["learning/geometry-assessments", {
     anchor: "igcse-0580-geometry-plane-figures", packageKey: "0580-geometry", version: "1.1.0",
     load: () => import("../../../../content/original/0580/geometry-stage12g-assessments.json"),
+  }],
+  ["learning/mensuration-assessments", {
+    anchor: "igcse-0580-mensuration-metric", packageKey: "0580-mensuration", version: "1.3.1",
+    load: () => import("../../../../content/original/0580/mensuration-stage12g-assessments.json"),
   }],
 ]);
 async function dispatch(request: Request, context: { params: Promise<{ path: string[] }> }) {
@@ -197,18 +201,20 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const published = await publicLearningTopic(parts[2]);
       ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
       await assertLessonVisible(null, published.lessonId);
+      const paper = published.packageKey === "0580-mensuration" && igcsePaperFilter(published)
+        ? igcsePaperNumbers.find(n => String(n) === url.searchParams.get("paper")) : undefined;
       if (url.searchParams.get("batch") === "1") {
         ensure(usesExamQuestionViewer(published), 404, "NOT_FOUND");
         const uids = [...new Set(z.array(z.string().min(1).max(80)).min(1).max(questionBatchSize).parse(url.searchParams.getAll("uid")))];
         const visible = await visibleSquareMappings(null, published, uids);
         return json(uids.flatMap(uid => {
-          const question = visible.has(uid) && squarePublicQuestion(published, uid);
+          const question = visible.has(uid) && squarePublicQuestion(published, uid, paper);
           return question ? [question] : [];
         }));
       }
       const uid = z.string().min(1).max(80).parse(url.searchParams.get("uid"));
       const visible = await visibleSquareMappings(null, published, uid);
-      const question = visible.has(uid) && squarePublicQuestion(published, uid);
+      const question = visible.has(uid) && squarePublicQuestion(published, uid, paper);
       ensure(question, 404, "NOT_FOUND");
       return json(question, 200, { "Cache-Control": "private, no-store" });
     }

@@ -150,6 +150,11 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     return <GeometryConstructionSheet sides={sides} path={path} />;
   }
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
+    if (packaged.packageKey === "0580-mensuration" && igcsePaperFilter(packaged)) {
+      const paper = igcsePaperNumbers.find(n => String(n) === search.paper);
+      const destination = paper ? paperPracticePath(packaged,paper) : path;
+      if (destination !== path) redirect(destination + "?view=revision&paper=" + paper);
+    }
     const revision = studyRevision(packaged.lessonId, packaged.version);
     if (revision) {
       await assertLessonVisible(null, packaged.lessonId);

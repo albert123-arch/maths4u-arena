@@ -147,6 +147,8 @@ import igcseCoordinateStage12G from "../../content/original/0580/coordinate-geom
 import igcseGeometry from "../../content/original/0580/geometry-v1.json";
 import igcseGeometryStage12G from "../../content/original/0580/geometry-stage12g-bank.json";
 import igcseMensuration from "../../content/original/0580/mensuration-v1.json";
+import igcseMensurationStage12G from "../../content/original/0580/mensuration-stage12g-bank.json";
+import igcseMensurationDiagrams from "../../content/original/0580/mensuration-stage12g-diagrams.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-v1.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-v1.json";
 import igcseProbability from "../../content/original/0580/probability-v1.json";
@@ -428,12 +430,26 @@ for (const [base, edition] of [
   [igcseFunctions, igcseFunctionsStage12G],
   [igcseCoordinate, igcseCoordinateStage12G],
   [geometryRevision.current, igcseGeometryStage12G],
+  [igcseMensuration, igcseMensurationStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
   }));
 }
-const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
+const mensurationEdition = bankRevisions.get(igcseMensuration.key)!;
+const mensurationDiagramPatches = new Map(igcseMensurationDiagrams.map(patch=>[patch.asset.question_uid,patch]));
+bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.current, {
+  version: "1.3.1",
+  questions: mensurationEdition.current.questions.flatMap(question=>{
+    const patch = mensurationDiagramPatches.get(question.id);
+    if (!patch) return [];
+    const original = "/api/files/"+patch.originalFileId;
+    if (!question.prompt_html.includes(original)) throw Error("MENSURATION_DIAGRAM_REFERENCE_CHANGED");
+    return [{ ...question, prompt_html: question.prompt_html.replace(original,"/api/files/"+patch.asset.file_id) }];
+  }),
+  assets: mensurationEdition.current.assets!.map(asset=>mensurationDiagramPatches.get(asset.question_uid)?.asset ?? asset),
+}));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}

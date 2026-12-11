@@ -97,6 +97,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return topic.version === "1.2.0" ? "Coordinate geometry paper practice" : undefined;
     case "0580-geometry":
       return topic.version === "1.1.0" ? "Geometry paper practice" : undefined;
+    case "0580-mensuration":
+      return /^1\.3\.[01]$/.test(topic.version) ? "Mensuration paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
@@ -142,6 +144,12 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
   if (topic.packageKey === "0580-geometry" && topic.version === "1.1.0") {
     const coreLesson = geometryCoreLessons[topic.lessonId.replace("igcse-0580-geometry-","")];
     if (coreLesson) return { papers: igcseExtendedPapers, fallback: "igcse-0580-geometry-"+coreLesson };
+  }
+  if (topic.packageKey === "0580-mensuration" && /^1\.3\.[01]$/.test(topic.version)) {
+    if (topic.lessonId === "igcse-0580-mensuration-sectors")
+      return { papers: igcseExtendedPapers, fallback: "igcse-0580-mensuration-circles" };
+    if (topic.lessonId === "igcse-0580-mensuration-frustum")
+      return { papers: igcseExtendedPapers, fallback: "igcse-0580-mensuration-solids" };
   }
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))

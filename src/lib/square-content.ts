@@ -170,8 +170,10 @@ function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQ
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(question) : question;
 }
 
-export function squarePublicQuestion(topic: QuadraticTopic, uid: string) {
+export function squarePublicQuestion(topic: QuadraticTopic, uid: string, paper?: number) {
   const question = questionsForTopic(topic.key, topic.version).find(q => q.id === uid);
+  const papers = question?.paperNumbers ?? restrictedPaperPractice(topic)?.papers;
+  if (paper && papers && !papers.includes(paper)) return undefined;
   return question && renderSquareQuestion(question, topic);
 }
 

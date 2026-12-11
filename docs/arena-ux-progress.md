@@ -469,3 +469,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Geometry · 11 December 2026
 
 [Chapter 33](arena-stage12g-geometry.md) is complete locally. Fifteen lessons add 138 visual model cases, thirty worked examples, fifteen A4 revision sheets, eight calibrated compass worksheets and two teacher-only assessments. The isolated edition adds 198 tasks and retains 450. Source QA, 193 native tests, nineteen chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Mensuration · 11 December 2026
+
+[Chapter 34](arena-stage12g-mensuration.md) is complete locally. Thirteen existing lessons now have thirteen live models, 26 additional worked examples, A4 revision sheets and two protected teacher tests. The isolated import adds 284 tasks and retains 394.

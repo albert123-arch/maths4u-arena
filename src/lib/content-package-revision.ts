@@ -1,7 +1,7 @@
 import { contentPackageSchema } from "./content-package-schema";
 
 /** A revision may correct teaching data within existing lesson and question identities. */
-export function reviseQuestionBank(source: unknown, revision: { version: string; questions: { id: string }[]; lessons?: { id: string }[] }) {
+export function reviseQuestionBank(source: unknown, revision: { version: string; questions: { id: string }[]; lessons?: { id: string }[]; assets?: unknown[] }) {
   const previous = contentPackageSchema.parse(source);
   const changed = new Map(revision.questions.map(question => [question.id, question]));
   const lessons = new Map(revision.lessons?.map(lesson => [lesson.id, lesson]));
@@ -14,6 +14,7 @@ export function reviseQuestionBank(source: unknown, revision: { version: string;
     version: revision.version,
     lessons: previous.lessons.map(lesson => lessons.get(lesson.id) ?? lesson),
     questions: previous.questions.map(q => changed.get(q.id) ?? q),
+    ...(revision.assets && { assets: revision.assets }),
   });
   for (const [index, before] of previous.lessons.entries()) {
     if (!lessons.has(before.id)) continue;

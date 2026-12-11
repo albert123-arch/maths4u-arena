@@ -5422,6 +5422,226 @@ def generate_geometry(path):
     print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets),duplicates=len(duplicates))))
 
 
+def generate_mensuration(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'c7dbf308a8b90301444b8bd87f21d610048e9cdfea6c6e9a729d6795c9154169'
+    slug, prefix = 'mensuration', '0580_Chapter34_Mensuration/'
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    lesson_prefix = 'igcse-0580-mensuration-'
+    sector_id, circle_id = (lesson_prefix+key for key in ('sectors','circles'))
+    titles = {
+        'metric':('Convert to a smaller unit','Convert to a larger unit','Combine masses','Subtract lengths','Convert grams to kilograms'),
+        'units':('Convert square units','Convert cubic units','Convert volume to capacity','Convert cubic centimetres to litres','Convert square kilometres'),
+        'flat':('Find rectangle area','Find triangle area','Find parallelogram area','Find trapezium area','Find perpendicular height'),
+        'edges':('Find rectangle perimeter','Find the width','Find parallelogram perimeter','Find the missing edge','Find the equal sides'),
+        'notch':('Find the area after a cut','Trace the notch','Find the area of a ring','Add a semicircular region','Trace a curved boundary'),
+        'circles':('Find circumference','Find circle area','Find the diameter','Round a circumference','Find area from circumference'),
+        'sectors':('Find arc length','Find sector area','Find sector perimeter','Find sector area and arc length','Find the sector angle'),
+        'prisms':('Find triangular prism volume','Find cylinder volume','Find prism length','Find tank capacity','Use a sector cross-section'),
+        'prism-surface':('Find cuboid surface area','Find an open cylinder surface','Find curved cylinder area','Find a closed cylinder surface','Find the prism surface'),
+        'cones':('Find cone volume','Find a cone surface','Find pyramid volume','Find a pyramid surface','Use the slant height'),
+        'spheres':('Find sphere volume','Find closed hemisphere area','Find hemisphere volume','Find the sphere radius','Compare sphere volumes'),
+        'solids':('Add the volumes','Find the exposed surface','Remove a cylindrical hole','Find the surface of a hollow cylinder','Find the material left over'),
+        'frustum':('Recover the full and removed heights','Subtract two cone volumes','Find the frustum surfaces','Find a pyramid-frustum volume','Find a pyramid-frustum surface'),
+    }
+
+    def markup(value):
+        # Keep dimensions and the source's exact pi coefficients in KaTeX.
+        tokens = re.compile(r'(?:(?:\d+(?:\.\d+)?)?π(?:/\d+)?|\d+(?:\.\d+)?°|(?:mm|cm|km|m)[²³]|√\([^()]+\)|√\d+|θ(?:/360)?|×|÷|≈)(?![A-Za-z])')
+        def tex(match):
+            v = match[0].replace('π',r'\pi').replace('°',r'^\circ').replace('θ',r'\theta')
+            v = v.replace('×',r'\times').replace('÷',r'\div').replace('≈',r'\approx')
+            if v.endswith(('²','³')):
+                v = r'\mathrm{'+v[:-1]+'}^'+('2' if v.endswith('²') else '3')
+            if v.startswith('√'):
+                v = r'\sqrt{'+v[1:].strip('()')+'}'
+            if '/' in v:
+                v = r'\frac{'+v.replace('/','}{')+'}'
+            return r'\('+v+r'\)'
+        value = re.sub(r'(?<=\d) (?=\d{3}\b)','',value)
+        rendered = equations_text(tokens.sub(tex,value))
+        symbols = str.maketrans({'²':'^2','³':'^3','−':'-','π':r'\pi ','½':r'\frac{1}{2}','⅓':r'\frac{1}{3}'})
+        return re.sub(r'\\\((.*?)\\\)',lambda m:r'\('+m[1].translate(symbols)+r'\)',rendered)
+
+    def list_html(items, tag):
+        return '<'+tag+'>'+''.join('<li>'+item.removeprefix('<p>').removesuffix('</p>')+'</li>' for item in items)+'</'+tag+'>'
+
+    def core(row):
+        assert row['tier'] in ('Core & Extended','Extended')
+        return row['tier']=='Core & Extended'
+
+    def papers(row, assessment=False):
+        return ([3,4] if core(row) else [4]) if assessment or row['calculator'] else ([1,2,3,4] if core(row) else [2,4])
+
+    def criteria(row):
+        marks = []
+        for mark in row['mark_scheme']:
+            code, points, description = re.fullmatch(r'([MAB](\d+)):\s*(.+)',mark).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(mark['marks'] for mark in marks)==row['marks'], row['uid']
+        return marks
+
+    def rubric(marks):
+        return list_html([mark['code']+' '+mark['description_html'] for mark in marks],'ul')
+
+    def fields(row):
+        result = []
+        for f in row['answer']['fields']:
+            suffix = re.search(r'\(([^()]+)\)$',f['label'])
+            unit = {'litres':'L','ml':'mL'}.get(suffix[1],suffix[1]) if suffix else None
+            assert unit in (None,'mm','cm','m','km','g','kg','cm²','m²','km²','mm³','cm³','m³','L','mL','°','$'), f
+            assert f['kind'] in ('number','pi') and f.get('precision') in (None,'3sf'), f
+            mode = 'pi' if f['kind']=='pi' else 'rounded' if f.get('precision') or 'nearest dollar' in row['prompt'] else 'number'
+            fmt = dict(kind='mensuration-value',notation=mode,**({'unit':unit} if unit else {}))
+            label = f['label'] + (' · 3 s.f.' if f.get('precision') else ' · nearest dollar' if mode=='rounded' else ' · exact π' if mode=='pi' else '')
+            result.append(dict(key='answer'+str(len(result)+1),label=label,type='number',expected=f['exact'],igcse_format=fmt))
+        return result
+
+    def summary(row):
+        return list_html([markup(f['label']+' · '+f['exact']) for f in row['answer']['fields']],'ul')
+
+    def steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def fix_open_cylinder(data):
+        if b'<title>Open top; circular base only</title>' not in data:
+            return data
+        radius = re.search(rb'<line\b[^>]*/><text\b[^>]*>r = [\d.]+</text>',data)
+        aperture = re.search(rb'<ellipse\b[^>]* fill="white"[^>]*/>',data)
+        assert radius and aperture and radius.end()<aperture.start()
+        return data[:radius.start()]+aperture[0]+data[radius.start():aperture.start()]+data[aperture.end():]
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,sources,tests,models = (load(name) for name in ('question_bank/questions.json','lessons.json',
+                                                              'assessments/heldout_tests.json','assets/models.json'))
+        examples = [row for lesson in sources for row in lesson['worked_examples']]
+        held = [row for test in tests for row in test['questions']]
+        source_records = {r['uid']:r for r in records}
+        assert (len(records),len(examples),len(held),len(models))==(284,26,28,13)
+        assert len({r['uid'] for r in records+examples+held})==338
+        assert {r['topic_slug'] for r in sources}=={r['topic_slug'] for r in models}==active.keys()
+        states = [state for model in models for state in model['states']]
+        assert len(states)==len({c['question_uid'] for c in states})==96
+        assert all(c['prediction']==source_records[c['question_uid']]['prompt'] for c in states)
+        owner_notes = {r['topic_slug']:r['study_notes'] for r in sources}
+        model_by_lesson = {r['topic_slug']:r for r in models}
+        existing = {normal(q['prompt_html']) for q in legacy['questions']}
+        kept_prompt = {normal(r['prompt']) for r in examples+held}
+        assert len(kept_prompt)==len(examples+held)
+        question_bank, assets, skipped, diagram_repairs = [], [], [], []
+        public = Path('public/assets/study/0580')/slug
+
+        def example_image(row):
+            if not (asset := row['diagram_asset']):
+                return ''
+            data,w,h = source_figure(archive,prefix+asset)
+            target = public/('edition-'+Path(asset).name.lower())
+            target.write_bytes(data)
+            return f'<figure><img src="/{target.relative_to("public").as_posix()}" alt="Schematic for this worked example" width="{w}" height="{h}"></figure>'
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            assert row['source']=='original author-created' and not row['answer_diagram_asset']
+            prompt = normal(row['prompt'])
+            if prompt in existing or prompt in kept_prompt:
+                skipped.append(uid)
+                continue
+            kept_prompt.add(prompt)
+            lesson = circle_id if topic==sector_id and core(row) else topic
+            statement = markup(row['prompt'])
+            if asset := row['diagram_asset']:
+                statement += bank_diagram(archive,prefix,asset,uid,'STATEMENT',assets,slug,'Question schematic with the stated measurements')
+                original = assets[-1]
+                source_svg = Path(original['path']).read_bytes()
+                repaired = fix_open_cylinder(source_svg)
+                if repaired != source_svg:
+                    checksum = sha256(repaired).hexdigest()
+                    corrected = content/slug/(checksum+'.svg')
+                    corrected.write_bytes(repaired)
+                    diagram_repairs.append(dict(originalFileId=original['file_id'],asset=dict(original,
+                        file_id='pkg_0580_'+checksum,path=corrected.as_posix(),sha256=checksum,size=len(repaired))))
+            source_marks = criteria(row)
+            written = row['difficulty']=='exam-style'
+            check_fields = fields(row)
+            support = list_html(steps(row),'ol')
+            if not written:
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(source_marks)+'</details>'
+            parts = [dict(label='a',marking_criteria=source_marks)] if written else [
+                dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(field['label']))])
+                for i,field in enumerate(check_fields)
+            ]
+            skill_type = re.search(r'-type-([1-5])$',row['skill'])
+            title = titles[active[topic]][int(skill_type[1])-1] if skill_type else 'Apply mensuration in context'
+            question_bank.append(dict(id=uid,family_uid=uid,lesson=active[lesson],title=title,collection='exam' if written else 'short',
+                fields=[] if written else check_fields,marks=row['marks'] if written else len(check_fields),
+                difficulty={'foundation':1,'developing':2,'exam-style':3}[row['difficulty']],prompt_html=statement,answer_html=summary(row),
+                solution_html=support,hint_html=markup(owner_notes[topic]['exam_tip']),parts=parts,paper_numbers=papers(row),
+                verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}.'))
+
+        lessons = {uid:dict(sections=[],examples=[],revision=baseline[uid]['revision']) for uid in active}
+        for source in sources:
+            topic = source['topic_slug']
+            model = model_by_lesson[topic]
+            notes = owner_notes[topic]
+            for uid in ([circle_id,sector_id] if topic==sector_id else [topic]):
+                shared = core(source) and uid!=sector_id
+                core_sector = topic==sector_id and uid==circle_id
+                key = model['id']
+                title = ('Familiar arcs and sectors' if core_sector else 'Major and minor arcs and sectors' if uid==sector_id else source['title'])
+                blocks = [dict(kind='key',html=markup(notes['key_idea'])),
+                          dict(kind='text',html=r'<p>\['+notes['formula_latex']+r'\]</p>')]
+                for section in notes['sections']:
+                    if core_sector and section['title']=='Core and Extended':
+                        continue
+                    body = section['body'].split(' A major sector')[0] if core_sector else section['body'].replace(
+                        'Use the intended angle, not its complement unless asked.',
+                        'Subtract the minor angle from the full turn to find the corresponding major angle.')
+                    blocks.append(dict(kind='text',title=section['title'],html=markup(body)))
+                for row in source['worked_examples']:
+                    if (topic==sector_id and core(row)!=shared):
+                        continue
+                    items = lessons[uid]['examples']
+                    blocks.append(dict(kind='example',index=len(items),tryFirst=True))
+                    items.append(dict(title=title+' · Worked example '+str(len(items)+1),
+                                      question=markup(row['prompt'])+example_image(row),solution=steps(row)))
+                blocks.append(dict(kind='igcseMensurationLab',id=uid+'-'+key+'-lab',model=key,core=core_sector,
+                                   title=title+' explorer'))
+                mistake = notes['common_mistake'].split(';')[0]+'.' if core_sector else notes['common_mistake']
+                blocks.extend([dict(kind='mistake',html=markup(mistake)),dict(kind='tip',html=markup(notes['exam_tip']))])
+                lessons[uid]['sections'].append(dict(id=uid+'-'+key+'-owner',title=title,label=title,minutes=25,level='core',
+                    requirementStatus='required',syllabusTier='core' if shared else 'extended',
+                    paperNumbers=[1,2,3,4] if shared else [2,4],intro=markup(source['objective']),blocks=blocks))
+                if not core_sector:
+                    lessons[uid]['revision'] = dict(baseline[uid]['revision'],examTip=markup(notes['exam_tip']))
+
+        staff_papers = []
+        for test in tests:
+            assert len(test['questions'])==14 and sum(r['marks'] for r in test['questions'])==test['total_marks']==35
+            assert sum(r['marks'] for r in test['questions'] if core(r))==test['core_marks']==28
+            items = []
+            for i,row in enumerate(test['questions'],1):
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                            solution=summary(row)+list_html(steps(row),'ol'),marking=rubric(criteria(row)),paperNumbers=papers(row,True))
+                if asset := row['diagram_asset']:
+                    data,w,h = source_figure(archive,prefix+asset)
+                    item['statementGraphic'] = dict(svgBase64=b64encode(fix_open_cylinder(data)).decode('ascii'),
+                                                     alt='Question schematic with the stated measurements',width=w,height=h)
+                items.append(item)
+            staff_papers.append(dict(id=test['id'],title='Chapter Test '+test['id'],calculatorPolicy=test['calculator_policy'].rstrip('.'),
+                                     marks=35,coreMarks=28,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.3.0',questions=question_bank,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff_papers)
+    assert len(diagram_repairs)==4
+    emit(content/(slug+'-stage12g-diagrams.json'),diagram_repairs)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in question_bank),
+                          assets=len(assets),skipped=skipped,duplicate_guided_states=len(states))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -5436,6 +5656,7 @@ if __name__ == '__main__':
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
                  '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
                  '--differentiation': generate_differentiation, '--functions': generate_functions,
-                 '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry}.get(
+                 '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry,
+                 '--mensuration': generate_mensuration}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

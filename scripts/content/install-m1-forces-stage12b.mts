@@ -88,12 +88,21 @@ const igcseEditions = {
   "functions": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 120 },
   "coordinate-geometry": { baseline: "1.1.0", version: "1.2.0", keep: 300, add: 168 },
   "geometry": { baseline: "1.0.2", version: "1.1.0", keep: 450, add: 198 },
+  "mensuration": { baseline: "1.2.0", version: "1.3.0", keep: 394, add: 284 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];
+const mensurationDiagrams = process.argv.includes("--mensuration-diagrams");
+assert(!mensurationDiagrams || igcseEdition?.[0] === "mensuration");
+const revisedDiagrams: string[] = mensurationDiagrams
+  ? JSON.parse(readFileSync("content/original/0580/mensuration-stage12g-diagrams.json","utf8"))
+    .map((patch:{asset:{question_uid:string}})=>patch.asset.question_uid)
+  : [];
+assert(!mensurationDiagrams || new Set(revisedDiagrams).size===4);
 assert([friction, connected, generalMotion, momentum, workEnergy, power, furtherCalculus].filter(Boolean).length
   + statisticsFlags.length + pure3Flags.length + igcseFlags.length <= 1);
-const editions = igcseEdition ? [{ key: "0580-" + igcseEdition[0], ...igcseEdition[1] }] : furtherCalculus ? [
+const editions = mensurationDiagrams ? [{ key:"0580-mensuration",baseline:"1.3.0",keep:678,add:0 }]
+  : igcseEdition ? [{ key: "0580-" + igcseEdition[0], ...igcseEdition[1] }] : furtherCalculus ? [
   { key: "9709-p3-differentiation", baseline: "1.1.0", keep: 90, add: 8 },
   { key: "9709-p3-integration", baseline: "1.1.0", keep: 90, add: 27 },
 ] : pure3Edition ? [{ key: "9709-p3-" + pure3Edition[0], ...pure3Edition[1] }]
@@ -115,8 +124,9 @@ const editions = igcseEdition ? [{ key: "0580-" + igcseEdition[0], ...igcseEditi
   { key: "9709-m1-forces-and-equilibrium", baseline: "1.0.2", keep: 55, add: 56 },
   { key: "9709-m1-newtons-laws", baseline: "1.0.1", keep: 55, add: 42 },
 ];
-const version = igcseEdition?.[1].version ?? (connected ? "1.3.0" : friction || generalMotion || power || furtherCalculus ? "1.2.0" : "1.1.0");
-const evidencePath = igcseEdition ? ".local/stage12g-" + igcseEdition[0] : furtherCalculus ? ".local/stage12d-further-calculus" : pure3Edition ? ".local/stage12d-" + pure3Edition[0]
+const version = mensurationDiagrams ? "1.3.1" : igcseEdition?.[1].version ?? (connected ? "1.3.0" : friction || generalMotion || power || furtherCalculus ? "1.2.0" : "1.1.0");
+const evidencePath = mensurationDiagrams ? ".local/stage12g-mensuration-diagrams"
+  : igcseEdition ? ".local/stage12g-" + igcseEdition[0] : furtherCalculus ? ".local/stage12d-further-calculus" : pure3Edition ? ".local/stage12d-" + pure3Edition[0]
   : statsEdition ? ".local/stage12c-" + statsEdition[0] : ".local/stage12b-" +
   (power ? "power" : workEnergy ? "work-energy" : momentum ? "momentum" : generalMotion ? "general-motion" :
     connected ? "connected" : friction ? "friction" : "forces");
@@ -160,7 +170,7 @@ try {
   const plans = await Promise.all(editions.map(async ({ key, baseline, keep, add }) => {
     const plan = await planContentPackage(admin, key, version);
     assert.deepEqual([plan.installed?.version, plan.state, plan.create, plan.update, plan.skip, plan.retire,
-      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, 0, keep, 0, 0, 0], key);
+      plan.retiredProgress, plan.lessonChanges], [baseline, "DRY_RUN", add, revisedDiagrams.length, keep-revisedDiagrams.length, 0, 0, 0], key);
     return plan;
   }));
   if (!process.argv.includes("--apply")) {
@@ -168,10 +178,23 @@ try {
     console.log(JSON.stringify(plans, (key, value) => key === "token" ? undefined : value));
   } else {
     assert.deepEqual(plans, JSON.parse(readFileSync(planFile, "utf8")));
-    const [old] = await sql.query<RowDataPacket[]>("SELECT taskId FROM ImportRecord WHERE sourceProject IN (?)",
+    const [old] = await sql.query<RowDataPacket[]>("SELECT taskId,legacyId FROM ImportRecord WHERE sourceProject IN (?)",
       [editions.map(e => "arena-package-" + e.key)]);
-    const ids = old.map(row => String(row.taskId));
-    assert.equal(ids.length, editions.reduce((sum, edition) => sum + edition.keep, 0));
+    assert.equal(old.length, editions.reduce((sum, edition) => sum + edition.keep, 0));
+    const ids = old.filter(row=>!revisedDiagrams.includes(String(row.legacyId))).map(row=>String(row.taskId));
+    const revisedIds = old.filter(row=>revisedDiagrams.includes(String(row.legacyId))).map(row=>String(row.taskId));
+    assert.equal(revisedIds.length,revisedDiagrams.length);
+    const [versions] = revisedIds.length ? await sql.query<RowDataPacket[]>(
+      "SELECT id FROM TaskVersion WHERE taskId IN (?)",[revisedIds]) : [[]];
+    const originalVersionIds = versions.map(row=>String(row.id));
+    const diagramHistory = async ()=>originalVersionIds.length ? Promise.all([
+      digest("SELECT * FROM TaskVersion WHERE id IN (?)",[originalVersionIds]),
+      digest("SELECT * FROM TaskText WHERE versionId IN (?)",[originalVersionIds]),
+      digest("SELECT * FROM TaskAsset WHERE versionId IN (?)",[originalVersionIds]),
+      digest("SELECT * FROM TaskPart WHERE versionId IN (?)",[originalVersionIds]),
+      digest("SELECT legacyId,taskId FROM ImportRecord WHERE taskId IN (?)",[revisedIds]),
+    ]) : [];
+    const historyBefore = await diagramHistory();
     const before = await snapshot(ids);
     assert.equal(before.PreviousReleases.count, editions.length);
     writeFileSync(evidencePath + "-db-before.json", JSON.stringify(before, null, 2));
@@ -184,11 +207,13 @@ try {
     const after = await snapshot(ids);
     writeFileSync(evidencePath + "-db-after.json", JSON.stringify(after, null, 2));
     assert.deepEqual(after, before);
+    assert.deepEqual(await diagramHistory(),historyBefore);
     for (const { key, keep, add } of editions) {
       const repeat = await planContentPackage(admin, key, version);
       assert.deepEqual([repeat.state, repeat.create, repeat.update, repeat.skip, repeat.retire], ["ALREADY_APPLIED", 0, 0, keep + add, 0]);
     }
-    console.log(JSON.stringify({ published: editions.map(e => e.key), added: editions.reduce((sum, edition) => sum + edition.add, 0), retained: ids.length,
+    console.log(JSON.stringify({ published: editions.map(e => e.key), added: editions.reduce((sum, edition) => sum + edition.add, 0), retained: old.length,
+      ...(revisedIds.length && {revised:revisedIds.length,immutableDiagramSnapshots:historyBefore.length}),
       checks: Object.keys(before).length, checkedRows: Object.values(before).reduce((sum, entry) => sum + entry.count, 0) }));
   }
 } finally {
