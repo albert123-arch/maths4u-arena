@@ -2317,6 +2317,28 @@
             },
             "solution": "<p>Substitute each root in the linear equation.</p><p>The two y-values are \\(14\\) and \\(-22\\). Check either original equation.</p><p>Final answer: \\((-4,14),\\quad (5,-22)\\).</p>",
             "hint": "<p>Substitute each root in the linear equation.</p>"
+          },
+          {
+            "kind": "lineParabola",
+            "id": "0606-line-parabola-intersections",
+            "aim": "intersect"
+          },
+          {
+            "kind": "check",
+            "id": "0606-line-parabola-transfer",
+            "title": "Find both intersections exactly",
+            "prompt": "<p>Find the exact coordinates of all intersections of \\(y=x^2+1\\) and \\(y=3x-1\\). Enter the points as ordered pairs.</p>",
+            "fields": [
+              {
+                "type": "pairs",
+                "key": "points",
+                "label": "All ordered pairs",
+                "expected": "{(1,2),(2,5)}",
+                "dimension": 2
+              }
+            ],
+            "hint": "<p>Equate the two expressions for y. Substitute each root into the line equation.</p>",
+            "solution": "<p>Equating gives \\(x^2-3x+2=(x-1)(x-2)=0\\). So \\(x=1\\) or \\(x=2\\). The line gives heights 2 and 5 respectively.</p>"
           }
         ]
       },
@@ -2594,6 +2616,23 @@
             },
             "solution": "<p>Use each result to find its corresponding y-value, then check both original equations.</p><p>The admissible pairs are \\((6,9),\\quad (9,6)\\). Any forbidden zero in a denominator is excluded.</p><p>Final answer: \\((6,9),\\quad (9,6)\\).</p>",
             "hint": "<p>Use each result to find its corresponding y-value, then check both original equations.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-system-signs-transfer",
+            "title": "Check every possible sign pair",
+            "prompt": "<p>Find every real ordered pair \\((x,y)\\) such that \\(x^2+y^2=8\\) and \\(x^2-y^2=0\\).</p>",
+            "fields": [
+              {
+                "type": "pairs",
+                "key": "points",
+                "label": "All ordered pairs",
+                "expected": "{(2,2),(2,-2),(-2,2),(-2,-2)}",
+                "dimension": 2
+              }
+            ],
+            "hint": "<p>Add and subtract the equations to find both squares. Consider the signs independently.</p>",
+            "solution": "<p>Adding and subtracting gives \\(x^2=y^2=4\\). Either sign is possible for each square root, so all four pairs \\((2,2),(2,-2),(-2,2),(-2,-2)\\) work.</p>"
           }
         ]
       },
@@ -2984,6 +3023,39 @@
             },
             "solution": "<p>The repeated root gives the x-coordinate. Substitute it into either equation.</p><p>At \\(10\\), the curve has output \\(-52\\).</p><p>Final answer: \\((10,-52)\\).</p>",
             "hint": "<p>The repeated root gives the x-coordinate. Substitute it into either equation.</p>"
+          },
+          {
+            "kind": "lineParabola",
+            "id": "0606-line-parabola-tangent",
+            "aim": "tangent"
+          },
+          {
+            "kind": "check",
+            "id": "0606-tangent-intercept-transfer",
+            "title": "Find the tangent with gradient −3",
+            "prompt": "<p>The line \\(y=-3x+c\\) touches \\(y=x^2+1\\). Find the exact intercept \\(c\\) and the coordinates of the point of contact.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "c",
+                "label": "Intercept c",
+                "expected": "-5/4"
+              },
+              {
+                "type": "number",
+                "key": "x",
+                "label": "Contact x-coordinate",
+                "expected": "-3/2"
+              },
+              {
+                "type": "number",
+                "key": "y",
+                "label": "Contact y-coordinate",
+                "expected": "13/4"
+              }
+            ],
+            "hint": "<p>Set the discriminant of the intersection equation equal to zero. Then use its repeated root.</p>",
+            "solution": "<p>The intersection equation is \\(x^2+3x+1-c=0\\). The discriminant is \\(9-4(1-c)=5+4c\\), so \\(c=-\\frac54\\). The repeated root is \\(x=-\\frac32\\), and the curve gives \\(y=\\frac{13}{4}\\).</p>"
           }
         ]
       },

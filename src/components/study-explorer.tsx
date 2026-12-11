@@ -12,6 +12,7 @@ const HookeExplorer = dynamic(() => import("./hooke-explorer"));
 const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
 const CompletingSquareExplorer = dynamic(() => import("./completing-square-explorer"));
 const QuadraticDecisionExplorer = dynamic(() => import("./quadratic-decision-explorer"));
+const LineParabolaExplorer = dynamic(() => import("./line-parabola-explorer"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
@@ -219,6 +220,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <CompletingSquareExplorer />;
     case "quadraticDecision":
       return <QuadraticDecisionExplorer mode={block.mode} />;
+    case "lineParabola":
+      return <LineParabolaExplorer aim={block.aim} />;
     case "inverseReflection":
       return <InverseReflectionExplorer />;
     case "lineCircle":

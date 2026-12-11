@@ -29,6 +29,7 @@ export type StudyBlock =
   | { kind: "parabola"; id: string }
   | { kind: "completingSquare"; id: string }
   | { kind: "quadraticDecision"; id: string; mode: "signs" | "discriminant" }
+  | { kind: "lineParabola"; id: string; aim: "intersect" | "tangent" }
   | { kind: "inverseReflection"; id: string }
   | { kind: "lineCircle"; id: string }
   | { kind: "arcChord"; id: string }

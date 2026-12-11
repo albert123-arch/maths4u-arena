@@ -203,6 +203,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "parabola":
     case "completingSquare":
     case "quadraticDecision":
+    case "lineParabola":
     case "inverseReflection":
     case "lineCircle":
     case "arcChord":
