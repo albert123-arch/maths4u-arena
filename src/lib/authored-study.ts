@@ -152,6 +152,8 @@ import addmathsDifferentiation2 from "../../content/original/0606/differentiatio
 import addmathsIntegration from "../../content/original/0606/integration-study.json";
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
+import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
+import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
@@ -355,6 +357,23 @@ const numberStudyEditions = {
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  if (id === "lower-0862-s7-ratio-proportion" && version === stage7RatioPilotBank.version) {
+    const lesson = lessons[id];
+    const practiceLinks = stage7RatioPilotBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
+      title: question.title,
+      href: "/courses/maths4u-0862-stage-7/topics/" + id + "?item=" + question.id + "#practice",
+    }));
+    return {
+      ...lesson,
+      updatedOn: stage7RatioPilot.updatedOn,
+      sections: lesson.sections.map(section => section.id === "share" ? {
+        ...section,
+        blocks: [...section.blocks, ...stage7RatioPilot.blocks as AuthoredBlock[]],
+        practiceLinks,
+      } : section),
+      revision: stage7RatioPilot.revision,
+    };
+  }
   const forces = version === "1.1.0" || version === "1.2.0" || version === "1.3.0" ? forcesStage12BStudy[id as keyof typeof forcesStage12BStudy] : undefined;
   const friction = version === "1.2.0" || version === "1.3.0" ? frictionStage12BStudy[id as keyof typeof frictionStage12BStudy] : undefined;
   const connected = version === "1.3.0" ? connectedStage12BStudy[id as keyof typeof connectedStage12BStudy] : undefined;

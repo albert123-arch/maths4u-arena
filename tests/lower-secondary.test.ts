@@ -8,6 +8,9 @@ import { igcseNumberInput } from "../src/lib/igcse-number-input";
 import { gradeSquare, squareQuestion } from "../src/lib/square-content";
 import { answerFormat } from "../src/lib/square-presentation";
 import { automaticPoints } from "../src/lib/works";
+import { splitWholeItems } from "../src/lib/ratio-proportion-model";
+import { studyLayout, studyRevision } from "../src/lib/authored-study";
+import { classroomLessonSlides } from "../src/lib/classroom-presentation";
 
 test("0862 stages use separate school routes and can import twelve practice pairs per lesson", () => {
   for (const stage of [7, 8, 9]) {
@@ -52,4 +55,31 @@ test("classroom ratio fields give colon guidance and preserve part order", () =>
   assert.equal(answerFormat(field).placeholder, "2:3");
   assert(checkExact(field, igcseNumberInput(field, "2 : 3")));
   assert(!checkExact(field, igcseNumberInput(field, "3 : 2")));
+});
+
+test("the two-part lab preserves order and rejects indivisible totals", () => {
+  assert.deepEqual(splitWholeItems(35, 2, 3), { perPart: 7, first: 14, second: 21, firstFraction: "2/5" });
+  assert.deepEqual(splitWholeItems(35, 3, 2), { perPart: 7, first: 21, second: 14, firstFraction: "3/5" });
+  for (const total of [-5, 0, 31, 35.5]) assert.equal(splitWholeItems(total, 2, 3), undefined);
+});
+
+test("the ratio pilot preserves the old bank and puts the lab only in the new lesson and deck", () => {
+  const key = "0862-s7-fractions-ratio", lessonId = "lower-0862-s7-ratio-proportion";
+  const old = contentPackage(key, "1.0.0"), current = contentPackage(key, "1.1.0");
+  assert.deepEqual(current.lessons, old.lessons);
+  assert.deepEqual(current.questions.slice(0, old.questions.length), old.questions);
+  assert.equal(current.questions.length - old.questions.length, 11);
+  assert(!studyLayout(lessonId, old.version)?.study.sections.some(s => s.blocks.some(b => b.kind === "twoPartRatioLab")));
+  const layout = studyLayout(lessonId, current.version, false)!;
+  const share = layout.study.sections.find(s => s.id === "share")!;
+  assert.equal(share.practiceLinks?.length, 6);
+  assert.equal(share.blocks.filter(b => b.kind === "twoPartRatioLab").length, 1);
+  assert(classroomLessonSlides("Ratio", layout, undefined, "#practice")
+    .some(slide => slide.kind === "explorer" && slide.block.kind === "twoPartRatioLab"));
+  assert.match(studyRevision(lessonId, current.version)!.body, /ratio-garden-strip\.svg/);
+  for (const [suffix, correct, unsimplified] of [["0", "3 : 2", "12:8"], ["1", "2 : 3", "14:21"]]) {
+    const question = squareQuestion(lessonId + "-wall-" + suffix, lessonId, current.version);
+    assert(gradeSquare(question, { answer: correct }).correct);
+    assert(!gradeSquare(question, { answer: unsimplified }).correct);
+  }
 });

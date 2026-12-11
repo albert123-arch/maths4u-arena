@@ -7,6 +7,21 @@ export type RatioControl = { key: string; label: string } & (
   { options: [string, string][]; value: string } | { min: number; max: number; step: number; value: number }
 );
 export type RatioMethod = [question: string, answer: string, explanation: string];
+
+export function splitWholeItems(total: number, firstParts: number, secondParts: number) {
+  const parts = firstParts + secondParts;
+  if (![total, firstParts, secondParts, parts].every(Number.isSafeInteger)
+    || total <= 0 || firstParts <= 0 || secondParts <= 0 || total % parts !== 0) return;
+  const perPart = total / parts;
+  const divisor = commonDivisor(BigInt(firstParts), BigInt(parts));
+  return {
+    perPart,
+    first: firstParts * perPart,
+    second: secondParts * perPart,
+    firstFraction: rationalText({ n: BigInt(firstParts) / divisor, d: BigInt(parts) / divisor }),
+  };
+}
+
 export type RatioFigure =
   | { kind: "strip"; parts: number[]; shares?: number[] }
   | { kind: "table"; headings: string[]; values: string[] }

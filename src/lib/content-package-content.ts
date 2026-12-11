@@ -226,6 +226,7 @@ import stage7NumberCalculation from "../../content/original/0862/stage-7-number-
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
+import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
 import stage7Probability from "../../content/original/0862/stage-7-probability-v1.json";
 import stage7SequencesGraphs from "../../content/original/0862/stage-7-sequences-graphs-v1.json";
 import stage7PositionTransform from "../../content/original/0862/stage-7-position-transform-v1.json";
@@ -364,6 +365,9 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseQuestionBank(igcsePercentages, percentagesCurriculum),
   reviseQuestionBank(igcseTrigonometry, trigonometryCurriculum),
   reviseQuestionBank(stage9NumberAndCalculation, stage9CalculationCurriculum),
+  reviseLearningChapter(stage7FractionsRatio, {
+    ...stage7RatioPilotBank, lessons: stage7FractionsRatio.lessons, retiredQuestions: [], preserveAllQuestions: true, practicePool: true,
+  }),
   reviseQuestionBank(addmathsLogarithms, logarithmsRevision),
   reviseQuestionBank(addmathsStraightLine, straightLineRevision),
   reviseQuestionBank(addmathsDifferentiation1, differentiation1Revision),

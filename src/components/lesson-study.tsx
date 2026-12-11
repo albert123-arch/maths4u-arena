@@ -110,6 +110,12 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
           {section.blocks.map((block, i) => (
             <LessonBlock key={block.kind === "check" ? block.id : i} block={block} lesson={lesson} onCheckpoint={onCheckpoint} session={session} />
           ))}
+          {section.practiceLinks?.length ? (
+            <nav aria-label="Independent practice" className={styles.related}>
+              <strong>Try on your own</strong>
+              {section.practiceLinks.map(link => <a key={link.href} href={link.href}>{link.title}</a>)}
+            </nav>
+          ) : null}
           {index === sections.length - 1 && children}
           {index === sections.length - 1 && related?.length ? (
             <nav data-reading-extra aria-label="Related topics" className={styles.related}>
@@ -232,6 +238,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "estimationLab":
     case "limitsLab":
     case "ratioLab":
+    case "twoPartRatioLab":
     case "ratesLab":
     case "percentagesLab":
     case "calculatorLab":

@@ -489,3 +489,12 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Statistics · 11 December 2026
 
 [Chapter 38](arena-stage12g-statistics.md) upgrades twelve lessons with 24 worked examples, twelve interactive models, twelve A4 revision sheets and two protected teacher tests. The isolated edition adds 212 tasks, including 72 chart constructions, and retains the 360 earlier tasks. Four box-plot exercises sit outside required practice.
+
+
+## Cambridge 0862 Stage 7 · Ratio pilot · 11 December 2026
+
+`0862-s7-fractions-ratio@1.1.0` adds a two-part tile lab to [Ratio and direct proportion](http://127.0.0.1:3197/courses/maths4u-0862-stage-7/topics/lower-0862-s7-ratio-proportion#share). Students enter both predictions before seeing the strip or reading the numbers in a table. They can change the total while keeping the ratio fixed. The same lab runs in Classroom Mode. The A4 sheet uses a static strip.
+
+The pilot adds five independent tasks, five fresh variants and a separate written transfer problem. The ratio field requires the simplest form in the stated order. Written explanations use indicative marking criteria. The isolated import kept 176 earlier tasks, their versions, mappings and the four lesson records. Nine groups of progress and related rows matched before and after the import. Reapplying returned `ALREADY_APPLIED` with 187 skips.
+
+Eleven focused tests, TypeScript and ESLint passed. Local Webpack and Chromium checks covered the guest at 375 px, the student at 1280 px, touch and keyboard input, a saved answer after reload, a fresh written variant, Classroom Mode and a worked solution in View as student. The revision sheet printed as one A4 page.

@@ -1,0 +1,34 @@
+{
+  "updatedOn": "2026-12-11",
+  "blocks": [
+    {
+      "kind": "twoPartRatioLab",
+      "id": "garden-tiles"
+    },
+    {
+      "kind": "check",
+      "id": "garden-tiles-change",
+      "title": "After the lab",
+      "prompt": "<p>The sign now uses 45 tiles. The ratio stays the same. How many extra green tiles do you need compared with a sign of 30 tiles?</p><p>Explain why the fraction of green tiles stays the same.</p>",
+      "field": {
+        "key": "answer",
+        "label": "Extra green tiles",
+        "type": "number",
+        "expected": "6"
+      },
+      "hint": "<p>Find the green tiles in each sign, then compare those two amounts.</p>",
+      "retry": [
+        {
+          "answer": "18",
+          "feedback": "18 is the new green total. How many more is that than before?"
+        }
+      ],
+      "solution": "<p>The 30-tile sign uses 12 green tiles. Each part of the 45-tile sign has 45 ÷ 5 = 9 tiles, so the new sign uses 18 green tiles. You need 18 − 12 = 6 extra green tiles.</p><p>The fraction is still 2/5 because two of the five equal parts are green in both signs.</p>"
+    }
+  ],
+  "revision": {
+    "body": "<h2>Compare ratios in the right order</h2><p>Use the same units. Divide both terms by the same factor or scale to match one quantity.</p><h2>Direct proportion</h2><p>Find one unit by dividing the total. Multiply by the new number of units to find the new total.</p><h2>Sharing in a ratio</h2><p>Add the terms to count all the parts. Find one part, then multiply by each group's term.</p><p><strong>30 garden tiles in the ratio 2:3</strong></p><p><img src=\"/assets/study/0862/stage-7/ratio-garden-strip.svg\" width=\"350\" height=\"76\" alt=\"Five equal parts with 6 tiles in each. Two green parts make 12 tiles and three white parts make 18 tiles.\"></p><p>Five equal parts make 30. Each part is 6 tiles. The groups have 12 and 18 tiles.</p>",
+    "checks": "<p>Two groups share 40 pencils in the ratio \\(3:5\\). How many does the first group get?</p><p><strong>Check.</strong> One part is \\(40\\div8=5\\) pencils. The first group gets \\(3\\times5=15\\) pencils.</p>",
+    "examTip": "<p>Check the total and make sure the first amount matches the first term of the ratio.</p>"
+  }
+}
