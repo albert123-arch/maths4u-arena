@@ -20,6 +20,9 @@ export type SquareLesson<Q extends SquareQuestionSummary = SquareQuestion> = { v
 export const igcsePaperNumbers = [1, 2, 3, 4] as const;
 const igcseCalculatorPapers = [3, 4] as const;
 const igcseExtendedPapers = [2, 4] as const;
+const equationsCoreLessons: Record<string,string|undefined> = {
+  fractional:"linear",quadratic:"linear",nonlinear:"linear-simultaneous","advanced-formulae":"formulae",
+};
 function calculatorChapterPaperPractice(topic: QuadraticTopic) {
   return topic.packageKey === "0580-number-calculator" && topic.version === "1.1.0";
 }
@@ -63,6 +66,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return extendedOnlyPaperPractice(topic) ? "Algebraic fractions paper practice" : undefined;
     case "0580-algebra-indices-ii":
       return topic.version === "1.1.0" ? "Indices II paper practice" : undefined;
+    case "0580-algebra-equations":
+      return topic.version === "1.1.0" ? "Equations and formulae paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
@@ -73,6 +78,11 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
       return { papers: igcseExtendedPapers, fallback: "igcse-0580-indices-ii-zero-negative-powers" };
     if (topic.lessonId.endsWith("-common-base-equations"))
       return { papers: igcseExtendedPapers, fallback: "igcse-0580-indices-ii-direct-index-equations" };
+  }
+  if (topic.packageKey === "0580-algebra-equations" && topic.version === "1.1.0") {
+    const lesson = topic.lessonId.replace("igcse-0580-equations-","");
+    const coreLesson = equationsCoreLessons[lesson];
+    if (coreLesson) return { papers: igcseExtendedPapers, fallback: "igcse-0580-equations-"+coreLesson };
   }
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))

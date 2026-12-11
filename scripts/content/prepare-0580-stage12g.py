@@ -3408,6 +3408,201 @@ def generate_indices_ii(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def equations_text(text):
+    # Keep complete equations and ordered pairs together when the source uses plain notation.
+    text = re.sub(r'(?:\\\((-\d+)\\\)|(-?\d+))±(?:sqrt\((\d+)\)|(\d+))',
+        lambda m:r'\('+(m[1] or m[2])+r'\pm '+(r'\sqrt{'+m[3]+'}' if m[3] else m[4])+r'\)',text)
+    compact = re.compile(r'(?<![\w\\])(?:\(-?\d+\s*,\s*-?\d+\)|[\w.()+−±√²*/^-]+(?:\s*[=≠≥≤]\s*[\w.()+−±√²*/^-]+)+)')
+
+    def radicals(value):
+        value = re.sub(r'√\(([^()]+)\)',r'\\sqrt{\1}',value)
+        return re.sub(r'√(\d+)',r'\\sqrt{\1}',value)
+
+    def math(match):
+        value = match[0].rstrip('.')
+        if (value.count('(')!=value.count(')') or any(len(word)>2 for word in re.findall('[A-Za-z]+',value))):
+            return match[0]
+        value = radicals(value)
+        value = value.replace('²','^2').replace('±',r'\pm ').replace('−','-')
+        value = value.replace('≥',r'\ge ').replace('≤',r'\le ').replace('≠',r'\ne ')
+        return r'\('+value+r'\)'+match[0][len(match[0].rstrip('.')):]
+
+    return indices_ii_text(''.join(
+        radicals(part) if i%2 else compact.sub(math,part)
+        for i,part in enumerate(re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S))))
+
+
+def generate_equations(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '3d55bc140901708eec79c757d7dc899eb247c2709ec0c3496f36cc6ab1b64c4d'
+    slug = 'equations'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    markup = equations_text
+    all_papers, extended = [1,2,3,4], [2,4]
+
+    def field(kind,expected,label='Exact answer',key='answer',**options):
+        return dict(key=key,label=label,type=kind,expected=expected,**options)
+
+    def short_fields(row):
+        spec = row['accepted_answer_formats']
+        kind, value = spec['kind'],spec['canonical']
+        if kind=='exact-number':
+            return [field('number',value,igcse_format={'kind':'exact-rational'})]
+        if kind=='root-set':
+            return [field('set',value,'All distinct roots',variables=['x'])]
+        if kind=='pair':
+            return [field('pairs','('+value+')','Ordered pair (x, y)',dimension=2)]
+        assert kind=='expression', row['id']
+        return [field('polynomial',value,'Right-hand side only',variables=sorted(set(re.findall(r'[a-z]',value))))]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter23_Equations_and_Formulae/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows)==len({row['id'] for row in rows})==120
+        assert all(row['calculator']=='non-calculator' and paper_numbers(row) in (all_papers,extended) for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source]==[row['source_key'] for row in load('coverage/topic_map.json')]
+        destinations = ['model','linear','formulae','linear-simultaneous','fractional','quadratic','quadratic','nonlinear']
+        mapping = dict(zip((row['topic_key'] for row in source),destinations,strict=True))
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        # After dividing by the common factor, the same equation uses the same specified method.
+        scaled_duplicates = {57:41,73:65}
+        questions, skipped = {}, {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            number = int(row['id'][-3:])
+            if duplicate := scaled_duplicates.get(number):
+                skipped[row['id']] = questions[duplicate]['id']
+                continue
+            fingerprint = normal(markup(row['question']))
+            if kept := seen.get(fingerprint):
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            key = mapping[row['topic_key']]
+            if key=='nonlinear' and row['question'].lstrip().startswith('Make '):
+                key = 'advanced-formulae'
+            manual_short = row['type']=='short_answer' and not row['auto_check']
+            projected = dict(row,type='exam') if manual_short else row
+            question = operations_question(projected,key,short_fields=short_fields,markup=markup)
+            if manual_short:
+                question['title'] = 'Short answer · written review'
+            if row.get('parts'):
+                question['prompt_html'] = '<ol class="parts" type="a">' + ''.join(
+                    f'<li>{markup(part["question"])}<span class="marks">[{part["marks"]}]</span></li>'
+                    for part in row['parts']) + '</ol>'
+            question['answer_html'] = markup(row['answer_display'])
+            questions[number] = dict(question,paper_numbers=paper_numbers(row))
+
+        revisions = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        lessons = {uid:dict(sections=[],examples=[],extraPractice=[],revision=dict(baseline[uid]['revision']))
+                   for uid in active.values()}
+        for key, row in [*zip(destinations,revisions,strict=True),('advanced-formulae',revisions[7])]:
+            _, body, tip = row.strip().split('\n\n')
+            updated = lessons[active[key]]['revision']
+            updated['body'] += markup(body)
+            updated['examTip'] += markup(tip.removeprefix('**Exam tip:** '))
+
+        models = [
+            ['eq-context'],['eq-balance'],['eq-formula'],['eq-linear-system'],['eq-denom'],
+            ['eq-factor'],['eq-square','eq-discriminant'],['eq-nonlinear'],['eq-repeat'],
+        ]
+        advanced = source[7]
+        sections = [*source[:7],
+            dict(advanced,title='Solve a line and a quadratic simultaneously',objectives=advanced['objectives'][:1],
+                 key_ideas=advanced['key_ideas'][:1],worked_examples=advanced['worked_examples'][:2]),
+            dict(advanced,title='Change the subject with repeated terms or a square',objectives=advanced['objectives'][1:],
+                 key_ideas=advanced['key_ideas'][1:],worked_examples=advanced['worked_examples'][2:],your_turn=[],stop_think=None)]
+        checks = [
+            ('17',[field('number','17',igcse_format={'kind':'exact-rational'})]),
+            (r'\(10x-5=3x+16\), hence \(7x=21\) and \(x=3\).',[field('number','3','x',igcse_format={'kind':'exact-rational'})]),
+            (r'\(p-2t=6s\), so \(s=(p-2t)/6\).',[field('polynomial','(p-2t)/6','Right-hand side only',variables=['p','t'])]),
+            (r'Add the equations to get \(3x=15\). Substitute \(x=5\) to find \(y=6\).',
+                [field('pairs','(5,6)','Ordered pair (x, y)',dimension=2)]),
+            (r'Exclude \(x=1\). Then \(x+2=2x-2\), giving \(x=4\).',
+                [field('set','4','All allowed solutions',key='solutions',variables=['x']),
+                 field('number','1','Excluded value',key='excluded',igcse_format={'kind':'exact-rational'})]),
+            (r'\((2x+1)(x+3)=0\), so \(x=-\frac12\) or \(x=-3\).',
+                [field('set','-3,-1/2','All distinct roots',variables=['x'])]),
+            (r'\((x-3)^2=7\), so \(x=3\pm\sqrt{7}\).',
+                [field('set','3-sqrt(7),3+sqrt(7)','All exact roots',variables=['x'])]),
+            (r'\(x^2-x-2=0\), so \(x=-1\) or \(x=2\). Substitute for \(y\) to get \((-1,1)\) and \((2,4)\).',
+                [field('pairs','(-1,1);(2,4)','All ordered pairs (x, y)',dimension=2)]),
+            (r'\(p-6=(a+b)x\), so \(x=(p-6)/(a+b)\) when \(a+b\ne 0\).',[]),
+        ]
+        for row,key,model_ids,(solution,fields) in zip(sections,[*destinations,'advanced-formulae'],models,checks,strict=True):
+            uid = active[key]
+            section_id = uid+'-'+model_ids[0]
+            layout = lessons[uid]
+            papers = extended if row['extended'] else all_papers
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=markup(row['prerequisites'])),
+                      dict(kind='key',html=markup('\n\n'.join(row['key_ideas'])))]
+            for model_id in model_ids:
+                model = catalogue[model_id]
+                assert model['extended']==row['extended']
+                figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for item in row['worked_examples']:
+                index = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {index+1}',question=markup(item['question']),solution=[markup(item['solution'])]))
+                blocks.append(dict(kind='example',index=index,tryFirst=True))
+            if fields:
+                prompt = row['your_turn'][0]['question']
+                if key=='fractional':
+                    prompt += ' Give the allowed solution and the excluded value separately.'
+                if key=='formulae':
+                    prompt = prompt.replace(r'\(P=',r'\(p=')+' Enter the right-hand side only.'
+                if key=='nonlinear':
+                    prompt += ' Give all ordered pairs.'
+                blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=markup(prompt),
+                                   fields=fields,hint=markup(row['exam_tip']),solution=markup(solution)))
+            else:
+                prompt = r'Make \(x\) the subject of \(p=ax+bx+6\). State the condition on \(a+b\).'
+                blocks.append(dict(kind='further',title='Try it on paper',html=markup(prompt+'\n\n'+solution)))
+            for model_id in model_ids:
+                model = catalogue[model_id]
+                blocks.append(dict(kind='equationsLab',id=section_id+'-'+model_id,lab=model_id,title=model['name'],controls=model['controls']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=markup(stop['question']+'\n\n'+stop['answer'])))
+            blocks.extend([dict(kind='mistake',html=markup(row['common_mistakes'])),
+                           dict(kind='tip',html=markup(row['exam_tip'])),
+                           dict(kind='text',title='Summary',html=markup(row['summary']))])
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier='extended' if papers==extended else 'core',paperNumbers=papers,
+                intro=markup('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,papers=all_papers,gated=False):
+            tier = 'extended' if papers==extended else 'core'
+            section = lesson_paper(archive,prefix,'0580-equations-'+ident,title,minutes,items,intro,tier,markup,gated,operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],items,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+                item['solution'] = markup(row['answer_display']+'\n\n'+row['solution'])
+            return dict(section,paperNumbers=papers)
+
+        lessons[active['model']]['sections'].append(assessment('diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Try the questions for your paper before starting the chapter.'))
+        final = lessons[active['linear-simultaneous']]['sections']
+        for name,papers in [('A',all_papers),('B',extended)]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(paper_numbers(row)==papers for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                'Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.',papers,True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids']) - skipped.keys()
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -3417,6 +3612,7 @@ if __name__ == '__main__':
                  '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay,
                  '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
                  '--algebraic-manipulation': generate_algebraic_manipulation,
-                 '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii}.get(
+                 '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
+                 '--equations': generate_equations}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

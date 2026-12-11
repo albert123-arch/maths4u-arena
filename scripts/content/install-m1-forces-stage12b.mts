@@ -77,6 +77,7 @@ const igcseEditions = {
   "algebraic-manipulation": { baseline: "1.0.0", version: "1.1.0", keep: 240, add: 90 },
   "algebraic-fractions": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 89 },
   "algebra-indices-ii": { baseline: "1.0.0", version: "1.1.0", keep: 150, add: 88 },
+  "algebra-equations": { baseline: "1.0.0", version: "1.1.0", keep: 240, add: 88 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

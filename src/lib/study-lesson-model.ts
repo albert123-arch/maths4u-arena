@@ -76,6 +76,7 @@ export type StudyBlock =
   | { kind: "manipulationLab"; id: string; lab: import("./igcse-manipulation-model").ManipulationLab; title: string; controls: import("./igcse-manipulation-model").ManipulationControl[] }
   | { kind: "algebraicFractionsLab"; id: string; lab: import("./igcse-algebraic-fractions-model").AlgebraicFractionsLab; title: string; controls: import("./igcse-algebraic-fractions-model").AlgebraicFractionsControl[] }
   | { kind: "indicesIILab"; id: string; lab: import("./igcse-indices-ii-model").IndicesIILab; title: string; controls: import("./igcse-indices-ii-model").IndicesIIControl[] }
+  | { kind: "equationsLab"; id: string; lab: import("./igcse-equations-model").EquationsLab; title: string; controls: import("./igcse-equations-model").EquationsControl[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

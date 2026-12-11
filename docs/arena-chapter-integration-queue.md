@@ -69,7 +69,7 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 20 | `0580_Chapters19-21_Codex.zip` | `0580-algebraic-manipulation` | [Complete locally](arena-stage12g-algebraic-manipulation.md) |
 | 21 | `0580_Chapters19-21_Codex.zip` | `0580-algebraic-fractions` | [Complete locally](arena-stage12g-algebraic-fractions.md) |
 | 22 | `0580_Chapters22-24_Codex.zip` | `0580-algebra-indices-ii` | [Complete locally](arena-stage12g-indices-ii.md) |
-| 23 | `0580_Chapters22-24_Codex.zip` | `0580-algebra-equations` | Queued |
+| 23 | `0580_Chapters22-24_Codex.zip` | `0580-algebra-equations` | [Complete locally](arena-stage12g-equations-and-formulae.md) |
 | 24 | `0580_Chapters22-24_Codex.zip` | `0580-algebra-inequalities` | Queued |
 
 The first nine chapters cover 38 lessons and 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings.
@@ -99,3 +99,5 @@ Chapter 20 adds 90 tasks and retains 240 across eight Core and Extended lessons.
 Chapter 21 adds 89 tasks and retains 120 across four Extended lessons. The native suite passed 145 tests, including shared exact-answer regressions.
 
 Chapter 22 adds 88 tasks and retains 150 across five lessons. The native suite passed 149 tests, including shared exact-answer regressions.
+
+Chapter 23 adds 88 tasks and retains 240 across eight lessons. The native suite passed 153 tests, including shared exact-answer regressions.
