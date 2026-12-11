@@ -4,6 +4,194 @@
     "description": "Convert between powers and logarithms. Use positive arguments, including fractional and negative powers.",
     "sections": [
       {
+        "id": "logarithm-readiness",
+        "title": "Check the algebra for logarithms and powers",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-01",
+            "title": "Evaluate a negative power",
+            "prompt": "<p>Evaluate \\(3^{-2}\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Exact value",
+              "expected": "1/9"
+            },
+            "hint": "<p>A negative exponent gives a reciprocal.</p>",
+            "solution": "<p>\\(3^{-2}=1/3^2=1/9\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-02",
+            "title": "Evaluate a fractional power",
+            "prompt": "<p>Evaluate \\(81^{3/4}\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Exact value",
+              "expected": "27"
+            },
+            "hint": "<p>Take the fourth root, then cube it.</p>",
+            "solution": "<p>Take the fourth root of 81, then cube: \\(3^3=27\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-03",
+            "title": "Read the exponent of a reciprocal square root",
+            "prompt": "<p>Find \\(k\\) such that \\(2^k=1/\\sqrt{16}\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Value of k",
+              "expected": "-2"
+            },
+            "hint": "<p>The square root of 16 is 4=2ВІ.</p>",
+            "solution": "<p>\\(\\sqrt{16}=4=2^2\\), so its reciprocal is \\(2^{-2}\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-04",
+            "title": "Rewrite a power with a smaller base",
+            "prompt": "<p>Find \\(k\\) such that \\(27^x=3^{kx}\\) for every real \\(x\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Value of k",
+              "expected": "3"
+            },
+            "hint": "<p>Since 27=3Ві, multiply exponents.</p>",
+            "solution": "<p>Since \\(27=3^3\\), we have \\(27^x=(3^3)^x=3^{3x}\\), so \\(k=3\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-05",
+            "title": "Solve by equating exponents",
+            "prompt": "<p>Solve \\(5^{2x}=125\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "All values of x",
+              "expected": "{3/2}"
+            },
+            "hint": "<p>Write 125=5Ві and equate powers.</p>",
+            "solution": "<p>\\(125=5^3\\), so \\(2x=3\\) and \\(x=3/2\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-06",
+            "title": "Expand a quadratic product",
+            "prompt": "<p>Expand \\((x-4)(x+3)\\).</p>",
+            "field": {
+              "type": "polynomial",
+              "key": "answer",
+              "label": "Expanded polynomial",
+              "expected": "x^2-x-12",
+              "variables": [
+                "x"
+              ],
+              "form": "expanded"
+            },
+            "hint": "<p>Multiply each term, then collect like terms.</p>",
+            "solution": "<p>Multiply the brackets and collect: \\(x^2+3x-4x-12=x^2-x-12\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-07",
+            "title": "Factorise a quadratic",
+            "prompt": "<p>Factorise \\(x^2-7x+10\\) completely.</p>",
+            "field": {
+              "type": "polynomial",
+              "key": "answer",
+              "label": "Factorised polynomial",
+              "expected": "(x-5)(x-2)",
+              "variables": [
+                "x"
+              ],
+              "form": "factorised"
+            },
+            "hint": "<p>Find two numbers with sum в€’7 and product 10.</p>",
+            "solution": "<p>The integers with product 10 and sum \\(-7\\) are \\(-5\\) and \\(-2\\), so the factors are \\((x-5)(x-2)\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-08",
+            "title": "Give both exact square roots",
+            "prompt": "<p>Solve \\(x^2-6=0\\) exactly.</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "All values of x",
+              "expected": "{-sqrt(6),sqrt(6)}"
+            },
+            "hint": "<p>Take both square roots.</p>",
+            "solution": "<p>\\(x^2=6\\) gives \\(x=-\\sqrt6\\) or \\(x=\\sqrt6\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-09",
+            "title": "Write an interval with one open endpoint",
+            "prompt": "<p>Write the solution set \\(x>3\\) and \\(x\\le7\\) in interval notation.</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "Interval for x",
+              "expected": "(3,7]"
+            },
+            "hint": "<p>The first boundary is open; the second is closed.</p>",
+            "solution": "<p>Exclude 3 and include 7, giving \\((3,7]\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-10",
+            "title": "Evaluate a function at a given input",
+            "prompt": "<p>For \\(f(x)=2x-1\\), find \\(f(4)\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Value of f(4)",
+              "expected": "7"
+            },
+            "hint": "<p>Substitute 4 for x.</p>",
+            "solution": "<p>\\(f(4)=2(4)-1=7\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-11",
+            "title": "Reflect a point in the diagonal",
+            "prompt": "<p>Reflect \\((-2,5)\\) in the line \\(y=x\\). Give the coordinates of the reflected point.</p>",
+            "field": {
+              "type": "pairs",
+              "key": "answer",
+              "label": "Reflected coordinates",
+              "expected": "{(5,-2)}",
+              "dimension": 2
+            },
+            "hint": "<p>Exchange the two coordinates.</p>",
+            "solution": "<p>Reflection in \\(y=x\\) swaps the coordinates, giving \\((5,-2)\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-log-diag-12",
+            "title": "Solve two simultaneous linear equations",
+            "prompt": "<p>Solve \\(x+y=9\\) and \\(x-y=3\\). Give your solution as an ordered pair \\((x,y)\\).</p>",
+            "field": {
+              "type": "pairs",
+              "key": "answer",
+              "label": "Ordered pair (x, y)",
+              "expected": "{(6,3)}",
+              "dimension": 2
+            },
+            "hint": "<p>Add the equations, then substitute.</p>",
+            "solution": "<p>Adding gives \\(2x=12\\), so \\(x=6\\). Substitute to find \\(y=3\\).</p>"
+          }
+        ]
+      },
+      {
         "id": "inverse-powers",
         "title": "What does a logarithm return?",
         "label": "Inverse powers",
@@ -76,6 +264,11 @@
           {
             "kind": "tip",
             "html": "<p>Try to rewrite the base and argument as powers of one smaller base.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -220,6 +413,11 @@
           {
             "kind": "tip",
             "html": "<p>Solve the argument inequality before solving the log equation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -277,6 +475,25 @@
           "<p>For the argument to be positive, \\(5-2x&gt;0\\). Adding \\(2x\\) to both sides gives \\(5&gt;2x\\), so \\(x&lt;\\frac52\\).</p>",
           "<p>At log value zero the argument is \\(2^0=1\\). Thus \\(5-2x=1\\), so \\(2x=4\\) and \\(x=2\\).</p>",
           "<p>The boundary \\(x=\\frac52\\) gives argument zero. The root \\(x=2\\) gives argument one, so it is allowed.</p>"
+        ]
+      },
+      {
+        "title": "Use a common base to evaluate a logarithm",
+        "question": "<p>Evaluate \\(\\log_{25}\\left(\\frac{1}{125}\\right)\\) exactly.</p>",
+        "solution": [
+          "<p>Rewrite the argument as a power of \\(5\\).</p>",
+          "<p>\\(25^{- \\frac{3}{2}}=\\frac{1}{125}\\); hence the value is \\(- \\frac{3}{2}\\).</p>",
+          "<p>\\(\\log_{25}(1/125)=-3/2\\) because \\(25=5^2\\) and \\(1/125=5^{-3}\\).</p>"
+        ]
+      },
+      {
+        "title": "Combine argument and variable-base restrictions",
+        "question": "<p>Find the domain of \\(\\log_{x-4}(9-x)\\).</p>",
+        "solution": [
+          "<p>Base: \\(x-4>0\\) and \\(x-4\\ne1\\).</p>",
+          "<p>Argument: \\(9-x>0\\).</p>",
+          "<p>Intersect the restrictions and remove \\(5\\).</p>",
+          "<p>The complete domain is \\((4,5)\\cup(5,9)\\).</p>"
         ]
       }
     ],
@@ -669,6 +886,11 @@
           {
             "kind": "tip",
             "html": "<p>Keep the order of arguments: the subtracted log supplies the denominator.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -750,6 +972,11 @@
           {
             "kind": "tip",
             "html": "<p>For symbolic arguments, write the combined argument clearly before simplifying it.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -876,6 +1103,24 @@
           "<p>Write \\(3=9^{1/2}\\) and \\(27=(3)^3=9^{3/2}\\). The log terms have values \\(\\frac12\\) and \\(\\frac32\\).</p>",
           "<p>\\(D=\\frac12-2\\cdot\\frac32=-\\frac52\\).</p>",
           "<p>\\(9^D=3^{-5}=\\frac{1}{243}\\). The negative exponent gives a reciprocal.</p>"
+        ]
+      },
+      {
+        "title": "Combine natural logarithms into one",
+        "question": "<p>Write \\(\\ln 4+\\ln 5-\\ln 5\\) as a single logarithm.</p>",
+        "solution": [
+          "<p>Addition of logs multiplies their positive arguments; subtraction divides.</p>",
+          "<p>\\(\\ln\\left(\\frac{4\\times5}{5}\\right)\\).</p>",
+          "<p>The single logarithm is \\(\\ln4\\).</p>"
+        ]
+      },
+      {
+        "title": "Expand a squared argument without losing its domain",
+        "question": "<p>Is \\(\\ln((x-4)^2)=2\\ln(x-4)\\) valid for every \\(x\\ne4\\)? Correct it.</p>",
+        "solution": [
+          "<p>The left side is defined on both sides of \\(4\\). The proposed right side requires x > 4.</p>",
+          "<p>Use the absolute value to preserve the original domain.</p>",
+          "<p>On the full domain \\(x\\ne4\\), the correct identity is \\(\\ln((x-4)^2)=2\\ln|x-4|\\).</p>"
         ]
       }
     ],
@@ -1277,6 +1522,11 @@
           {
             "kind": "tip",
             "html": "<p>Choose a common small base if both numbers are powers of it.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1415,6 +1665,11 @@
           {
             "kind": "tip",
             "html": "<p>Check that the original logarithm is nonzero before taking its reciprocal.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -1471,6 +1726,26 @@
           "<p>Change the second log to base \\(2\\): \\(\\log_5 8=\\frac{\\log_2 8}{\\log_2 5}\\).</p>",
           "<p>Now the product is \\(\\log_2 5\\cdot\\frac{\\log_2 8}{\\log_2 5}=\\log_2 8\\), since \\(\\log_2 5\\ne0\\).</p>",
           "<p>\\(8=2^3\\), so the product equals \\(3\\).</p>"
+        ]
+      },
+      {
+        "title": "Change the base before solving an equation",
+        "question": "<p>Solve \\(\\log_{5}x=\\log_{25}(x+12)\\).</p>",
+        "solution": [
+          "<p>Change the right log to base 5. It becomes half the corresponding log.</p>",
+          "<p>Thus \\(x^2=x+12\\); factor \\(x^{2} - x - 12\\).</p>",
+          "<p>The candidates are \\(4\\) and \\(-3\\). Only x > 0 is permitted.</p>",
+          "<p>Solving gives \\(x=4\\) as the only positive candidate.</p>"
+        ]
+      },
+      {
+        "title": "Use reciprocal logarithms before solving a quadratic",
+        "question": "<p>Solve \\(\\log_y 5+\\log_5y=\\frac{17}{4}\\) exactly.</p>",
+        "solution": [
+          "<p>Let \\(u=\\log_{5}y\\); y>0, y≠1, so u≠0.</p>",
+          "<p>Use the reciprocal identity and multiply by u: \\(u^2-\\frac{17}{4}u+1=0\\).</p>",
+          "<p>The two u values are \\(4\\) and \\(\\frac{1}{4}\\). Convert back to powers of 5.</p>",
+          "<p>From \\(u=4\\) or \\(u=1/4\\), the bases are \\(y=625\\) and \\(y=5^{1/4}\\).</p>"
         ]
       }
     ],
@@ -1790,6 +2065,11 @@
           {
             "kind": "tip",
             "html": "<p>Show the original domain even when you expect only one candidate.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1859,6 +2139,11 @@
           {
             "kind": "tip",
             "html": "<p>Write a rejection reason beside any candidate you exclude.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1975,6 +2260,26 @@
           "<p>The original arguments require \\(x&gt;0\\). Let \\(u=\\log_2 x\\). Because \\(\\log_2 4=2\\), the change-of-base formula gives \\(\\log_4(2x)=\\frac{\\log_2 2+\\log_2 x}{2}=\\frac{1+u}{2}\\).</p>",
           "<p>The equation becomes \\(u+\\frac{1+u}{2}=2\\). Multiplying by \\(2\\) gives \\(2u+1+u=4\\), so \\(u=1\\).</p>",
           "<p>Return to \\(x\\): \\(\\log_2 x=1\\) gives \\(x=2\\). The original two terms are \\(1\\) and \\(1\\).</p>"
+        ]
+      },
+      {
+        "title": "Reject the root outside two original log arguments",
+        "question": "<p>Solve \\(\\ln(x-4)+\\ln(x+3)=\\ln18\\). State the common domain and explain why any candidate is rejected.</p>",
+        "solution": [
+          "<p>Both arguments must be positive; x > 4.</p>",
+          "<p>Combine logs only on that domain. Equate arguments: \\(x^{2} - x - 30\\) = 0.</p>",
+          "<p>Factor as \\(\\left(x - 6\\right) \\left(x + 5\\right)\\) = 0. The smaller candidate is outside the original domain.</p>",
+          "<p>Keep \\(x=6\\) because \\(6>4\\). Reject \\(x=-5\\) because it is outside the original domain.</p>"
+        ]
+      },
+      {
+        "title": "Accept both roots of a logarithm of a square",
+        "question": "<p>Solve \\(\\log_{5}(x^2)=2\\).</p>",
+        "solution": [
+          "<p>Only x=0 is excluded; negative x is allowed.</p>",
+          "<p>Convert to \\(x^2=25\\).</p>",
+          "<p>Both roots make the original argument positive.</p>",
+          "<p>The solutions are \\(x=-5\\) and \\(x=5\\). Both are in the domain \\(x\\ne0\\).</p>"
         ]
       }
     ],
@@ -2844,6 +3149,16 @@
           {
             "kind": "tip",
             "html": "<p>Use the product law before finding the final numerical value.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2964,6 +3279,26 @@
           "<p>Put \\(t=\\ln x\\) and equate the two \\(y\\)-values: \\(4t-4=t^2\\).</p>",
           "<p>Rearrange to \\(t^2-4t+4=(t-2)^2=0\\). This gives the single value \\(t=2\\).</p>",
           "<p>\\(x=e^2\\) and \\(y=t^2=4\\), so the curves meet at \\((e^2,4)\\).</p>"
+        ]
+      },
+      {
+        "title": "Multiply by a nonzero exponential substitute",
+        "question": "<p>Solve \\(e^x+4e^{-x}=5\\) exactly.</p>",
+        "solution": [
+          "<p>Let u=e^x>0, so e^(−x)=1/u. Multiply by u.</p>",
+          "<p>\\(u^2-5u+4=0\\) factors as \\((u-1)(u-4)=0\\).</p>",
+          "<p>Both candidates are positive: \\(x=0,\\quad x=\\ln 4\\).</p>",
+          "<p>\\(e^x=1\\) or \\(e^x=4\\), yielding \\(x=0\\) or \\(x=\\ln4\\).</p>"
+        ]
+      },
+      {
+        "title": "Allow a negative value of the natural logarithm",
+        "question": "<p>Solve \\((\\ln(5x))^2+1\\ln(5x)-20=0\\) exactly.</p>",
+        "solution": [
+          "<p>Let u=ln(5x); u may be any real number, while x>0.</p>",
+          "<p>Factor the quadratic: \\((u-4)(u+5)=0\\).</p>",
+          "<p>Exponentiate both valid u values and divide by 5.</p>",
+          "<p>The allowed original values are \\(x=e^{-5}/5\\) and \\(x=e^4/5\\).</p>"
         ]
       }
     ],
@@ -3159,6 +3494,11 @@
           {
             "kind": "tip",
             "html": "<p>Record the elapsed time between observations, not the final time label.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -3259,6 +3599,11 @@
           {
             "kind": "tip",
             "html": "<p>Leave your calculator result unrounded until the final step. Use the model's time unit and check that the target lies in the range for \\(t\\geq0\\).</p><p>In Extra practice, compare a quantity that falls and one that rises by a fixed factor.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -3379,6 +3724,25 @@
           "<p>Over one week the factor is \\(\\frac54=1.25\\), meaning an increase of \\(25\\%\\).</p>",
           "<p>Over two weeks use the factor twice: \\(N(2)=64\\left(\\frac54\\right)^2=64\\cdot\\frac{25}{16}=100\\).</p>",
           "<p>The change from \\(64\\) to \\(100\\) is \\(36\\). The overall factor is \\(\\frac{25}{16}=1.5625\\), an increase of \\(56.25\\%\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover both parameters from observations at nonzero times",
+        "question": "<p>A model \\(N(t)=Ab^t\\) with A,b>0 satisfies \\(N(1)=120,\\quad N(3)=270\\). Find A and b.</p>",
+        "solution": [
+          "<p>Divide N(3) by N(1): \\(b^2=\\frac{9}{4}\\).</p>",
+          "<p>Take the positive square root and substitute into N(1) to recover A.</p>",
+          "<p>The ratio gives \\(b=3/2\\), and \\(120=A(3/2)\\) gives \\(A=80\\).</p>"
+        ]
+      },
+      {
+        "title": "Find a cooling time and justify an unattainable baseline",
+        "question": "<p>The temperature T (°C) of a sample t minutes after the start is modelled by \\(T(t)=14+45e^{-\\frac{1}{14}t}\\), t≥0. Find when T=\\(\\frac{73}{2}\\) exactly. Can T=14 occur at a finite time?</p>",
+        "solution": [
+          "<p>Subtract the baseline and divide by the amplitude: e^(−rate t)=1/2.</p>",
+          "<p>Take ln: \\(t=14 \\ln{\\left(2 \\right)}\\).</p>",
+          "<p>The baseline is approached but never reached.</p>",
+          "<p>The exact time is \\(14\\ln2\\) minutes. Since the exponential term is positive for every finite t, the temperature is always above 14.</p>"
         ]
       }
     ],
@@ -3819,6 +4183,11 @@
           {
             "kind": "tip",
             "html": "<p>Check the side of the asymptote before searching for a crossing.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -3932,6 +4301,17 @@
           "<p>Read \\(a=3\\) from the asymptote. At the crossing, \\(0=ke^{-\\ln2}+3=\\frac{k}{2}+3\\).</p>",
           "<p>Hence \\(k=-6\\). At \\(x=0\\), \\(y=-6(1)+3=-3\\), so the \\(y\\)-intercept is \\((0,-3)\\).</p>",
           "<p>The negative scale puts the whole curve below the asymptote, consistent with both intercepts.</p>"
+        ]
+      },
+      {
+        "title": "Sketch a decreasing exponential below its asymptote",
+        "question": "<p>Sketch \\(y=5 - 4 e^{x}\\), labelling any intercepts and the asymptote. State its domain and range.</p>",
+        "solution": [
+          "<p>The exponential factor is always positive; its horizontal asymptote is \\(y=5\\).</p>",
+          "<p>Set y = 0 for the x-intercept and x = 0 for the y-intercept if it is in the domain.</p>",
+          "<p>Asymptote y = \\(5\\); x-intercept \\(\\ln{\\left(\\frac{5}{4} \\right)}\\); y-intercept \\(1\\); decreasing.</p>",
+          "<p>Domain: \\((-\\infty,\\infty)\\); range: \\((-\\infty,5)\\).</p>",
+          "<p>The curve decreases and stays below \\(y=5\\) and approaches 5 as x decreases. The exact intercepts are \\((\\ln(5/4),0)\\) and \\((0,1)\\).</p>"
         ]
       }
     ],
@@ -4201,6 +4581,11 @@
           {
             "kind": "tip",
             "html": "<p>State the asymptote as an equation of a vertical line.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -4394,6 +4779,17 @@
           "<p>The domain is \\(x&gt;-1\\). The asymptote is \\(x=-1\\), and the curve is on its right.</p>",
           "<p>\\(x+1\\) grows as \\(x\\) grows, so \\(\\ln(x+1)\\) increases. Its negative therefore decreases.</p>",
           "<p>Close to the asymptote, the argument tends to \\(0\\) from above, so \\(\\ln(x+1)\\) tends to negative infinity and \\(y\\) tends to positive infinity.</p>"
+        ]
+      },
+      {
+        "title": "Sketch a logarithmic graph on the correct side",
+        "question": "<p>Sketch \\(y=4 \\ln{\\left(5 - 5 x \\right)}\\), labelling any intercepts and the asymptote. State its domain and range.</p>",
+        "solution": [
+          "<p>Require \\(5 - 5 x\\) to be positive. The boundary is \\(x=1\\).</p>",
+          "<p>Set y = 0 for the x-intercept and x = 0 for the y-intercept if it is in the domain.</p>",
+          "<p>Asymptote x = \\(1\\); x-intercept \\(\\frac{4}{5}\\); y-intercept \\(4 \\ln{\\left(5 \\right)}\\); decreasing.</p>",
+          "<p>Domain: \\((-\\infty,1)\\); range: \\((-\\infty,\\infty)\\).</p>",
+          "<p>The branch exists for \\(x<1\\). It passes through \\((4/5,0)\\) and \\((0,4\\ln5)\\) and decreases to the right.</p>"
         ]
       }
     ],
@@ -4620,6 +5016,11 @@
           {
             "kind": "tip",
             "html": "<p>Recover the inverse domain from the original range.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -4689,6 +5090,11 @@
           {
             "kind": "tip",
             "html": "<p>Check the inverse outputs stay on the valid side of the original asymptote.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -4803,6 +5209,28 @@
           "<p>Solve \\(g(u)=9\\): \\(3+2e^u=9\\), giving \\(e^u=3\\) and \\(u=\\ln3\\).</p>",
           "<p>Thus \\(g^{-1}(9)=\\ln3\\). An original output of \\(3\\) would require \\(e^u=0\\).</p>",
           "<p>The exponential is strictly positive, so \\(3\\) is outside the inverse domain and \\(g^{-1}(3)\\) is undefined.</p>"
+        ]
+      },
+      {
+        "title": "Swap the domain and range of a shifted exponential",
+        "question": "<p>Find the inverse of \\(f(x)=4 e^{2 x} - 5\\) and state its domain and range.</p>",
+        "solution": [
+          "<p>Write y=\\(4 e^{2 x} - 5\\) and interchange x and y.</p>",
+          "<p>Isolate the exponential: \\(e^{2y}=\\frac{x-(-5)}{4}\\). Require the right side to be positive.</p>",
+          "<p>Take ln and divide by 2.</p>",
+          "<p>Inverse: \\(\\frac{\\ln{\\left(\\frac{x}{4} + \\frac{5}{4} \\right)}}{2}\\). Exchange the original domain and range.</p>",
+          "<p>The inverse is \\(\\frac12\\ln((x+5)/4)\\) with domain \\(x>-5\\) and range \\(\\mathbb R\\).</p>"
+        ]
+      },
+      {
+        "title": "Find an inverse with a strict upper range bound",
+        "question": "<p>Find the inverse of \\(f(x)=- 4 \\ln{\\left(5 - 5 x \\right)}\\) and state its domain and range.</p>",
+        "solution": [
+          "<p>Write y=\\(- 4 \\ln{\\left(5 - 5 x \\right)}\\) and interchange x and y.</p>",
+          "<p>Divide by -4, then exponentiate: \\(e^{x/-4}=5 - 5 y\\).</p>",
+          "<p>Rearrange to make y the subject.</p>",
+          "<p>Inverse: \\(1 - \\frac{e^{- \\frac{x}{4}}}{5}\\). Exchange the original domain and range.</p>",
+          "<p>The inverse is \\(1-e^{-x/4}/5\\). The domain is \\(\\mathbb R\\), and the range is \\(y<1\\) because the exponential is always positive.</p>"
         ]
       }
     ],

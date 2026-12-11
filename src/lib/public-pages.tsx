@@ -149,8 +149,8 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     const questions = assessment.questions.map(({ id, title, marks, question, statementGraphic }) => ({
       id, title, marks, question: renderContent(question), statementGraphic,
     }));
-    const calculator = assessment.calculatorPolicy.startsWith("Non-calculator")
-      ? "Work without a calculator." : "You may use a calculator.";
+    const calculator = chapter.calculatorInstruction ?? (assessment.calculatorPolicy.startsWith("Non-calculator")
+      ? "Work without a calculator." : "You may use a calculator.");
     return <StudyPaperPrint paper={{ paperNumber: assessment.id === "A" ? 1 : 2, questions }}
       path={path} title={assessment.title} handout={{ course: "Cambridge IGCSE Additional Mathematics 0606",
         calculator, questionsPerPage: chapter.questionsPerPage ?? 3, returnAnchor: chapter.panelId }} />;

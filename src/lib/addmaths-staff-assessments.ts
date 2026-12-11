@@ -6,6 +6,7 @@ type AddmathsAssessmentChapter = {
   version: string;
   panelId: string;
   questionsPerPage?: number;
+  calculatorInstruction?: string;
   load: () => Promise<{ default: StaffStudyAssessment[] }>;
 };
 
@@ -31,5 +32,14 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     panelId: "equations-assessments",
     questionsPerPage: 2,
     load: () => import("../../content/original/0606/equations-codex-assessments.json"),
+  }],
+  ["learning/addmaths-logarithms-assessments", {
+    anchor: "addmaths-0606-logs-bases-and-powers",
+    packageKey: "0606-logarithms-exponentials",
+    version: "1.3.0",
+    panelId: "logarithms-assessments",
+    questionsPerPage: 2,
+    calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–8.",
+    load: () => import("../../content/original/0606/logarithms-codex-assessments.json"),
   }],
 ]);
