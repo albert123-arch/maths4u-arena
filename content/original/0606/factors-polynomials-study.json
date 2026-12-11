@@ -4,6 +4,201 @@
     "description": "Expand products and collect signed coefficients by their corresponding powers.",
     "sections": [
       {
+        "id": "polynomial-readiness",
+        "title": "Check your starting skills",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Try these questions before you begin. If you need a reminder, use the hint, then check the worked steps after your attempt.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX1-01-D",
+            "title": "Expand two factors",
+            "prompt": "<p>Expand \\((x-3)(x+4)\\). Give the expanded polynomial.</p>",
+            "fields": [
+              {
+                "type": "polynomial",
+                "key": "answer",
+                "label": "Expanded polynomial",
+                "expected": "x^2+x-12",
+                "form": "expanded",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "solution": "<p>\\((x-3)(x+4)=x^2+4x-3x-12=x^2+x-12\\)</p>",
+            "hint": "<p>Multiply both terms in each bracket before collecting like terms.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX2-01-D",
+            "title": "Subtract a polynomial",
+            "prompt": "<p>Simplify \\((3x^2-2x+4)-(x^2+5x-1)\\).</p>",
+            "fields": [
+              {
+                "type": "polynomial",
+                "key": "answer",
+                "label": "Simplified polynomial",
+                "expected": "2x^2-7x+5",
+                "form": "collected",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "solution": "<p>\\(3x^2-2x+4-x^2-5x+1=2x^2-7x+5\\)</p>",
+            "hint": "<p>Change the sign of every term in the second bracket.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX3-01-D",
+            "title": "Find the coefficient of a missing power",
+            "prompt": "<p>What is the coefficient of \\(x^2\\) in \\(3x^3-4x+8\\)?</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Coefficient of x squared",
+                "expected": "0"
+              }
+            ],
+            "solution": "<p>There is no term in \\(x^2\\). Its coefficient is zero.</p>",
+            "hint": "<p>Write the missing power with a coefficient if that helps.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX4-01-D",
+            "title": "Factorise a quadratic into linear factors",
+            "prompt": "<p>Factorise \\(6x^2+x-2\\) completely. Enter the product of the two linear factors.</p>",
+            "fields": [
+              {
+                "type": "polynomial",
+                "key": "answer",
+                "label": "Factored product",
+                "expected": "(3x+2)(2x-1)",
+                "form": "factorised",
+                "variables": [
+                  "x"
+                ]
+              }
+            ],
+            "solution": "<p>\\((3x+2)(2x-1)=6x^2-3x+4x-2=6x^2+x-2\\). The factored product is \\((3x+2)(2x-1)\\).</p>",
+            "hint": "<p>Look for middle terms with sum x when the two brackets are expanded.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX5-01-D",
+            "title": "Solve a quadratic exactly",
+            "prompt": "<p>Solve \\(2x^2-5x+2=0\\). Enter all real roots.</p>",
+            "fields": [
+              {
+                "type": "set",
+                "key": "answer",
+                "label": "Set of exact roots",
+                "expected": "{1/2,2}"
+              }
+            ],
+            "solution": "<p>The equation factors as \\((2x-1)(x-2)=0\\), giving \\(x=\\frac12\\) or \\(x=2\\).</p>",
+            "hint": "<p>The product is zero if either linear factor is zero.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX6-01-D",
+            "title": "Evaluate powers of a negative input",
+            "prompt": "<p>Evaluate \\(3(-2)^3-2(-2)^2+5\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Value",
+                "expected": "-27"
+              }
+            ],
+            "solution": "<p>The two powers are \\((-2)^3=-8\\) and \\((-2)^2=4\\). Substitution gives \\(-24-8+5=-27\\).</p>",
+            "hint": "<p>Evaluate the powers before applying the multipliers.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX7-01-D",
+            "title": "Subtract exact fractions",
+            "prompt": "<p>Work out \\(\\frac34-\\frac56\\). Give an exact fraction.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact difference",
+                "expected": "-1/12"
+              }
+            ],
+            "solution": "<p>\\(\\frac9{12}-\\frac{10}{12}=-\\frac1{12}\\)</p>",
+            "hint": "<p>Rewrite both fractions with denominator 12.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX8-01-D",
+            "title": "Find a discriminant",
+            "prompt": "<p>Find the discriminant of \\(3x^2-2x+4\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Discriminant",
+                "expected": "-44"
+              }
+            ],
+            "solution": "<p>\\(b^2-4ac=(-2)^2-4(3)(4)=4-48=-44\\)</p>",
+            "hint": "<p>Keep the negative sign on b inside brackets when you square it.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX9-01-D",
+            "title": "Solve a simultaneous system",
+            "prompt": "<p>Solve \\(2a+b=7\\) and \\(a-b=2\\) simultaneously. Enter both values.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "a",
+                "label": "Value of a",
+                "expected": "3"
+              },
+              {
+                "type": "number",
+                "key": "b",
+                "label": "Value of b",
+                "expected": "1"
+              }
+            ],
+            "solution": "<p>Adding the equations gives \\(3a=9\\), hence \\(a=3\\). Substitution gives \\(b=1\\).</p>",
+            "hint": "<p>Look for a variable that cancels when you add the equations.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-FP-DX10-01-D",
+            "title": "Find a quotient and remainder",
+            "prompt": "<p>Divide 4387 by 23. Give the integer quotient and the nonnegative remainder.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "quotient",
+                "label": "Quotient",
+                "expected": "190"
+              },
+              {
+                "type": "number",
+                "key": "remainder",
+                "label": "Remainder",
+                "expected": "17"
+              }
+            ],
+            "solution": "<p>\\(4387=23(190)+17\\). The remainder 17 is less than the divisor 23.</p>",
+            "hint": "<p>Find the greatest multiple of 23 that is at most 4387 and subtract it.</p>"
+          }
+        ]
+      },
+      {
         "id": "collect",
         "title": "Which terms do I combine?",
         "label": "Collect",

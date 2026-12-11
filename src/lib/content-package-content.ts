@@ -168,6 +168,7 @@ import addmathsQuadraticsCodexSystemsTangency from "../../content/original/0606/
 import addmathsQuadraticsCodexFunctions from "../../content/original/0606/quadratics-codex-functions-bank.json";
 import addmathsQuadraticsCodexModulusEquations from "../../content/original/0606/quadratics-codex-modulus-equations-bank.json";
 import addmathsPolynomials from "../../content/original/0606/factors-polynomials-v1.json";
+import addmathsPolynomialsCodexOperations from "../../content/original/0606/polynomials-codex-operations-bank.json";
 import addmathsEquations from "../../content/original/0606/equations-inequalities-graphs-v1.json";
 import addmathsLogarithms from "../../content/original/0606/logarithms-exponentials-v1.json";
 import addmathsStraightLine from "../../content/original/0606/straight-line-graphs-v1.json";
@@ -394,6 +395,9 @@ const bankRevisions = new Map<string, BankRevision>([
     ...stage9CheckpointPracticeBank, lessons: stage9CheckpointReview.lessons, retiredQuestions: [], preserveAllQuestions: true,
   }),
   reviseQuestionBank(addmathsLogarithms, logarithmsRevision),
+  reviseLearningChapter(addmathsPolynomials, {
+    ...addmathsPolynomialsCodexOperations, lessons: addmathsPolynomials.lessons, retiredQuestions: [], preserveAllQuestions: true,
+  }),
   reviseLearningChapter(addmathsFunctions, {
     ...addmathsQuadraticsCodexFunctions, lessons: addmathsFunctions.lessons, retiredQuestions: [], preserveAllQuestions: true,
   }),
