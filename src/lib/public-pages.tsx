@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { igcsePaperNumbers, igcsePaperPracticeNumber, paperPracticePath, igcsePaperFilter } from "./square-model";
 import { cookies } from 'next/headers';
-import { COOKIE } from './security';
+import { COOKIE, isTeacher } from './security';
 import { resolveRequestView } from './view-lens';
 import { inRequestView } from './request-view';
 import { archiveAdmin } from './content-access';
@@ -29,6 +29,7 @@ import { mechanicsReaderSlug, usesSharedCourseReader } from "./learning-rollout"
 import { squarePublicLesson, questionsForTopic } from "./square-content";
 import { AppError } from "./errors";
 import { assertLessonVisible } from "./content-access";
+import { renderContent } from "./content";
 import { visibleSquareMappings } from "./square-learning";
 import { publicLanguages } from "./public-language";
 import { hasRussianPage, isPublicLearningPath, isPublicLearningRoute, mayHaveRussianPage } from "./public-presentation";
@@ -62,7 +63,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
   if (!parts.length && locale === "ru") return { robots: { index: false, follow: true } };
   if (!publicPage) return { robots: { index: false, follow: false } };
   if (!isPublicLearningRoute(parts)) notFound();
-  const query=await searchParams;if(query.source||query.taskId||query.legacyLesson)return {robots:{index:false,follow:false}};
+  const query=await searchParams;if(query.source||query.taskId||query.legacyLesson||query.view==="assessment-handout")return {robots:{index:false,follow:false}};
   await connection();
   const translated = mayHaveRussianPage(parts) && hasRussianPage(path, await publicLanguages());
   if (locale === "ru" && !translated) notFound();
@@ -133,6 +134,23 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const raw = await searchParams, search = Object.fromEntries(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === "string"));
   if(search.source||search.taskId||search.legacyLesson||parts[0]==='courses'&&parts[2]==='topics'&&unallocatedChapter(parts[3]??''))return privateArchivePage(parts,search);
   const packaged=parts[0]==="courses"&&parts[2]==="topics"&&parts[3]?await topicAtPath(parts[3],path):undefined;
+  if (search.view === "assessment-handout") {
+    if (locale !== "en" || packaged?.path !== path ||
+      packaged.lessonId !== "addmaths-0606-quadratics-simultaneous-quadratic-roots" ||
+      packaged.packageKey !== "0606-quadratics-simultaneous" || packaged.version !== "1.6.0") notFound();
+    const view = await resolveRequestView((await cookies()).get(COOKIE)?.value);
+    if (!view.actor || view.lens || !isTeacher(view.actor)) notFound();
+    await assertLessonVisible(null, packaged.lessonId);
+    const { default: assessments } = await import("../../content/original/0606/quadratics-codex-assessments.json");
+    const assessment = assessments.find(form => form.id === search.form);
+    if (!assessment) notFound();
+    const questions = assessment.questions.map(({ id, title, marks, question }) => ({
+      id, title, marks, question: renderContent(question),
+    }));
+    return <StudyPaperPrint paper={{ paperNumber: assessment.id === "A" ? 1 : 2, questions }}
+      path={path} title={assessment.title} handout={{ course: "Cambridge IGCSE Additional Mathematics 0606",
+        calculator: "Work without a calculator.", questionsPerPage: 3 }} />;
+  }
   const englishCourse = locale === "en" && parts[0] === "courses" && parts[1];
   const readerLesson = englishCourse && usesSharedCourseReader(englishCourse, packaged?.packageKey, packaged?.lessonId);
   const chapters = englishCourse ? await publicChapters(englishCourse,

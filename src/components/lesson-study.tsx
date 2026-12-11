@@ -341,10 +341,10 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
 const assessmentTitles = { "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
-export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof assessmentTitles }) {
+export function StaffStudyAssessments({ chapter, handoutPath }: { chapter: keyof typeof assessmentTitles; handoutPath?: string }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
-  return <section className="card">
+  return <section className="card" id={handoutPath ? "quadratics-assessments" : undefined}>
     <h2>{assessmentTitles[chapter]} assessments</h2>
     {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);
@@ -356,6 +356,7 @@ export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof asses
     {failed && <p role="alert">The assessments could not be loaded. Try again.</p>}
     {papers.map(paper => <details key={paper.id} {...{ [`data-${chapter}-assessment`]: paper.id }}>
       <summary>{paper.title} · {paper.marks} marks</summary>
+      {handoutPath && <ButtonLink href={handoutPath + encodeURIComponent(paper.id)} prefetch={false}>Print student copy</ButtonLink>}
       <p>{paper.calculatorPolicy}. Use the Maths4U marking guidance to review the written work.</p>
       {paper.coreMarks !== undefined && <p>{paper.coreMarks} shared Core and Extended marks. {paper.marks-paper.coreMarks} additional Extended marks.</p>}
       <StudyWrittenQuestions questions={paper.questions} showTier={paper.coreMarks !== undefined} />

@@ -226,7 +226,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="differentiation" chapter="differentiation" />}
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-quadratics-simultaneous-quadratic-roots" && topic.version === "1.6.0" &&
-      <StaffStudyAssessments key="addmaths-quadratics" chapter="addmaths-quadratics" />}
+      <StaffStudyAssessments key="addmaths-quadratics" chapter="addmaths-quadratics"
+        handoutPath="?view=assessment-handout&form=" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="functions" chapter="functions" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-coordinate-coordinates" && topic.version === "1.2.0" &&
