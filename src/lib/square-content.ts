@@ -147,10 +147,12 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
-  const exam = pilot ? source.filter(isExamQuestion) : [];
+  const explicitLowerSecondaryExam = !!defer?.exam && topic.packageKey?.startsWith("0862-");
+  const exam = pilot || explicitLowerSecondaryExam ? source.filter(isExamQuestion) : [];
   // An older item link already opens its written-work form in Practice.
   const legacyWrittenItem = requested && isExamQuestion(requested) && !defer?.exam;
-  const selectedExam = legacyWrittenItem ? undefined : exam.find(q => q.id === defer?.exam) ?? exam.find(q => !q.variant_index);
+  const selectedExam = legacyWrittenItem ? undefined
+    : exam.find(q => q.id === defer?.exam) ?? (pilot ? exam.find(q => !q.variant_index) : undefined);
   const questions = source.map(q => !defer || (!layout && !pilot) || q === initial || q === selectedExam || q.id === defer.item
     ? renderSquareQuestion(q, topic) : questionSummary(q));
   const dto:SquareLesson<SquareQuestionSummary> = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions };

@@ -159,6 +159,7 @@ import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-ord
 import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
+import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
 import stage8StraightLines from "../../content/original/0862/stage-8-straight-lines-study.json";
@@ -368,10 +369,15 @@ const numberStudyEditions = {
   "1.3.1": igcseMensurationStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
+const lowerSecondaryPilotEditions: Record<string, { previousVersion: string; clarityVersion: string; version: string }> = {
+  "lower-0862-s7-ratio-proportion": stage7SpiralEditions["0862-s7-fractions-ratio"],
+  "lower-0862-s8-ratio-proportion": stage8SpiralEditions["0862-s8-fractions-ratio"],
+  "lower-0862-s8-straight-lines": stage8SpiralEditions["0862-s8-sequences-graphs"],
+};
+
 function studyPilotVersion(id: string, version?: string) {
-  if (id !== "lower-0862-s7-ratio-proportion") return version;
-  const edition = stage7SpiralEditions["0862-s7-fractions-ratio"];
-  return version === edition.version || version === edition.clarityVersion ? edition.previousVersion : version;
+  const edition = lowerSecondaryPilotEditions[id];
+  return edition && (version === edition.version || version === edition.clarityVersion) ? edition.previousVersion : version;
 }
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {

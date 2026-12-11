@@ -230,6 +230,69 @@
             "html": "<p>Use a common decimal length when comparing close readings.</p>"
           }
         ]
+      },
+      {
+        "id": "s8-order-rounding-activity",
+        "title": "Check which digits change the rounded result",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Choose measurements either side of a halfway point. Predict which digit will decide how the measurement rounds.</p>"
+          },
+          {
+            "kind": "estimationLab",
+            "id": "s8-rounding-threshold",
+            "lab": "sf",
+            "sfCases": ["5.149", "5.150", "5.151"]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-order-rounding-activity-checks",
+            "title": "Check which digits change the rounded result · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-round-boundary",
+                "title": "Compare values either side of a halfway point",
+                "prompt": "<p>Round 5.149 cm and 5.150 cm to 2 significant figures.</p>",
+                "fields": [
+                  {
+                    "key": "first",
+                    "label": "5.149 cm to two significant figures",
+                    "type": "number",
+                    "expected": "5.1"
+                  },
+                  {
+                    "key": "second",
+                    "label": "5.150 cm to two significant figures",
+                    "type": "number",
+                    "expected": "5.2"
+                  }
+                ],
+                "hint": "<p>The hundredths digit controls rounding to 2 significant figures for both values.</p>",
+                "solution": "<p>The first value is below 5.15, so it gives 5.1 cm. The second is exactly halfway and rounds up to 5.2 cm.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-equations-limits#rounding"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Evaluate a two-step rounding decision",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-place-value-rounding?exam=s8-caliper-rounding-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2356,6 +2419,69 @@
             "html": "<p>Test each endpoint in the original statement separately. Words such as “at least” and “at most” include equality.</p>"
           }
         ]
+      },
+      {
+        "id": "s8-compare-plans-activity",
+        "title": "Compare two charges that change at different rates",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict which plan starts cheaper and which increases faster. Move the two rates and look for when the plans agree.</p>"
+          },
+          {
+            "kind": "practicalGraphsLab",
+            "id": "s8-fee-graph",
+            "title": "Compare two starting values and rates",
+            "lab": "rates"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-compare-plans-activity-checks",
+            "title": "Compare two charges that change at different rates · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-plan-break",
+                "title": "Find when two fees agree",
+                "prompt": "<p>A locker costs £4 to book and £3 per day. A second locker costs £10 to book and £1 per day. The booking fee is paid once. After how many days do the total fees match? What is the matching fee?</p>",
+                "fields": [
+                  {
+                    "key": "days",
+                    "label": "Number of days",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "fee",
+                    "label": "Matching fee in pounds",
+                    "type": "number",
+                    "expected": "13"
+                  }
+                ],
+                "hint": "<p>Compare the two formulas for the same day count.</p>",
+                "solution": "<p>\\(4+3d=10+d\\) gives \\(d=3\\). Both fees are £13.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-linear-systems#modelling"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare two hourly hire plans",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-equations-intervals?exam=s8-hire-fees-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -3210,6 +3336,64 @@
           {
             "kind": "tip",
             "html": "<p>Check whether the number should grow or shrink.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s8-average-side-activity",
+        "title": "Predict trapezium areas from the mean width",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Keep the sum of the two parallel sides fixed while changing their individual lengths. Predict what happens to the area.</p>"
+          },
+          {
+            "kind": "igcseMensurationLab",
+            "id": "s8-mean-trapezium",
+            "title": "Move both parallel sides and the height",
+            "model": "flat",
+            "core": true
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-average-side-activity-checks",
+            "title": "Predict trapezium areas from the mean width · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-trapezium-side",
+                "title": "Recover one parallel side",
+                "prompt": "<p>A trapezium has area 72 cm² and perpendicular height 6 cm. One parallel side is 10 cm long. Find the length of the other parallel side.</p>",
+                "fields": [
+                  {
+                    "key": "side",
+                    "label": "Length in centimetres",
+                    "type": "number",
+                    "expected": "14"
+                  }
+                ],
+                "hint": "<p>Recover the sum of the parallel sides first.</p>",
+                "solution": "<p>Their mean length is \\(72/6=12\\) cm. Their total is 24 cm, so the other side is 14 cm.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-circles-compound#add"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Construct a same-area parallelogram on paper",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-area-distance?exam=s8-equal-trapezium-0#challenge"
           }
         ]
       }
@@ -4761,6 +4945,87 @@
             "html": "<p>Write the original amount beside \\(100\\%\\) before choosing a multiplier or dividing to find a percentage.</p>"
           }
         ]
+      },
+      {
+        "id": "s8-changing-base-activity",
+        "title": "Use the current amount as the percentage base",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Try an increase and a decrease of the same percentage. Predict whether the final amount returns to its starting value.</p>"
+          },
+          {
+            "kind": "percentagesLab",
+            "id": "s8-two-percentages",
+            "title": "Change the two percentages",
+            "lab": "repeated",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First change (%)",
+                "min": -50,
+                "max": 60,
+                "step": 1,
+                "value": 20
+              },
+              {
+                "key": "b",
+                "label": "Second change (%)",
+                "min": -50,
+                "max": 60,
+                "step": 1,
+                "value": -20
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-changing-base-activity-checks",
+            "title": "Use the current amount as the percentage base · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-second-base",
+                "title": "Track the amount used in the second step",
+                "prompt": "<p>A jacket costs £60. Its price rises by 25%. It is then reduced by 20% of the increased price. Find the increased price and the final price.</p>",
+                "fields": [
+                  {
+                    "key": "increase",
+                    "label": "Increased price in pounds",
+                    "type": "number",
+                    "expected": "75"
+                  },
+                  {
+                    "key": "final",
+                    "label": "Final price in pounds",
+                    "type": "number",
+                    "expected": "60"
+                  }
+                ],
+                "hint": "<p>Use the increased price as the second base.</p>",
+                "solution": "<p>The first price is £75. A decrease of 20% of £75 removes £15, so the price returns to £60.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-compound-percentages#mixed"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare two price changes with the original price",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-decimals-percentages?exam=s8-sale-sequence-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -5672,6 +5937,69 @@
         "objectiveCodes": [
           "8Sp.04"
         ]
+      },
+      {
+        "id": "s8-sum-space-activity",
+        "title": "Count equally likely pairs with a fixed total",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Compare the counts for two consecutive minimum totals. Their difference counts pairs with exactly the lower total.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s8-pairs-space",
+            "title": "Compare ordered pairs in a sample space",
+            "model": "sample-spaces"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-sum-space-activity-checks",
+            "title": "Count equally likely pairs with a fixed total · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-same-sum",
+                "title": "Count matching pairs on two spinners",
+                "prompt": "<p>One fair spinner has equal sectors numbered 1, 2 and 3. A second fair spinner has equal sectors numbered 1, 2, 3 and 4. Spin each once. How many ordered pairs add to 5? What is the probability of this total?</p>",
+                "fields": [
+                  {
+                    "key": "count",
+                    "label": "Number of pairs adding to 5",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "chance",
+                    "label": "Probability of a total of 5",
+                    "type": "number",
+                    "expected": "1/4"
+                  }
+                ],
+                "hint": "<p>Write the first spinner’s result as the first number in each pair.</p>",
+                "solution": "<p>The matching pairs are (1, 4), (2, 3) and (3, 2). There are 12 equally likely pairs, so the probability is \\(3/12=1/4\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-outcomes#with-replacement"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Build a complete list of ordered outcomes",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-probability-models?exam=s8-size-two-spinners-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -6572,6 +6900,69 @@
           "8Gg.12"
         ],
         "requirementStatus": "required"
+      },
+      {
+        "id": "s8-halfway-activity",
+        "title": "Find a midpoint and recover an endpoint",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Move just one endpoint. Predict which coordinates of the midpoint will change and by how much.</p>"
+          },
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "s8-midpoint-coordinates",
+            "title": "Move two endpoints on a grid",
+            "lab": "midpoint-length"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-halfway-activity-checks",
+            "title": "Find a midpoint and recover an endpoint · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-recover-endpoint",
+                "title": "Find a missing endpoint from the midpoint",
+                "prompt": "<p>A has coordinates (−4, 1). The midpoint of AB is (1, 3). Give the coordinates of B.</p>",
+                "fields": [
+                  {
+                    "key": "x",
+                    "label": "x-coordinate of B",
+                    "type": "number",
+                    "expected": "6"
+                  },
+                  {
+                    "key": "y",
+                    "label": "y-coordinate of B",
+                    "type": "number",
+                    "expected": "5"
+                  }
+                ],
+                "hint": "<p>From A to the midpoint the movement is 5 right and 2 up.</p>",
+                "solution": "<p>Repeat the same movement from the midpoint. B is at (6, 5).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-bearings-construction#exact"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Recover a point from its midpoint",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-constructions-midpoints?exam=s8-survey-midpoints-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -7397,6 +7788,69 @@
           {
             "kind": "tip",
             "html": "<p>Two correct points determine a line. Plot a third to check your arithmetic before drawing it.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s8-intercept-activity",
+        "title": "Read the starting value and the rate from a line",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Move the intercept while keeping the gradient fixed. Predict which costs will change and which differences will stay the same.</p>"
+          },
+          {
+            "kind": "igcseCoordinatesLab",
+            "id": "s8-coordinate-fees",
+            "title": "Move the gradient and the vertical intercept",
+            "lab": "drawing-lines"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-intercept-activity-checks",
+            "title": "Read the starting value and the rate from a line · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-fee-rule",
+                "title": "Recover the rate and fixed charge",
+                "prompt": "<p>A climbing centre charges a one-off fee plus a fixed price per visit. A total of 2 visits costs £14 and 5 visits cost £26. Find the cost per visit and the one-off fee.</p>",
+                "fields": [
+                  {
+                    "key": "rate",
+                    "label": "Cost per visit in pounds",
+                    "type": "number",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "fixed",
+                    "label": "One-off fee in pounds",
+                    "type": "number",
+                    "expected": "6"
+                  }
+                ],
+                "hint": "<p>Compare the extra cost for the extra visits.</p>",
+                "solution": "<p>Three extra visits cost £12, or £4 each. Two visits cost £8, leaving £6 for the fixed fee.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-draw-and-read-lines#recover"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Recover a rate and a starting charge",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-linear-functions?exam=s8-workshop-rate-0#challenge"
           }
         ]
       }
@@ -8585,6 +9039,69 @@
             "html": "<p>State the centre as well as the scale factor when identifying an enlargement.</p>"
           }
         ]
+      },
+      {
+        "id": "s8-centre-factor-activity",
+        "title": "Measure distances from a centre of enlargement",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Move the centre with the same scale factor. Predict whether a point’s distance from the centre is still multiplied by the same number.</p>"
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "s8-enlarge-centre",
+            "title": "Change the factor and centre of enlargement",
+            "model": "positive-enlargements"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-centre-factor-activity-checks",
+            "title": "Measure distances from a centre of enlargement · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-enlarge-recover",
+                "title": "Find the factor from a centre and point images",
+                "prompt": "<p>An enlargement with centre (1, −2) takes A(3, 1) to A′(5, 4). Find the scale factor. A second point has original coordinates (1, 0). Give the y-coordinate of its image.</p>",
+                "fields": [
+                  {
+                    "key": "scale",
+                    "label": "Scale factor",
+                    "type": "number",
+                    "expected": "2"
+                  },
+                  {
+                    "key": "y",
+                    "label": "Image y-coordinate of the second point",
+                    "type": "number",
+                    "expected": "2"
+                  }
+                ],
+                "hint": "<p>Measure both displacements from the centre.</p>",
+                "solution": "<p>The displacements \\((2,3)\\) and \\((4,6)\\) give factor 2. The second point is 2 units above the centre, so its image is 4 units above it, at y = 2.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-scale-and-area#area"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Recover the scale factor and apply it to a new point",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-rotations-enlargements?exam=s8-enlarge-transfer-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -9499,6 +10016,69 @@
         "requirementStatus": "required",
         "objectiveCodes": [
           "8Ss.03"
+        ]
+      },
+      {
+        "id": "s8-shared-group-activity",
+        "title": "Count both groups without counting the overlap twice",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Move the number in both groups. Predict which totals include this region and which exclude it.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s8-overlap-venn",
+            "title": "Move the overlap and compare group totals",
+            "model": "two-set-venn"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-shared-group-activity-checks",
+            "title": "Count both groups without counting the overlap twice · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-overlap-recover",
+                "title": "Recover the two separate groups",
+                "prompt": "<p>Of 40 pupils, 19 take art and 17 take music. Seven take both. Find the number taking only art and the number taking neither.</p>",
+                "fields": [
+                  {
+                    "key": "onlyArt",
+                    "label": "Pupils taking only art",
+                    "type": "number",
+                    "expected": "12"
+                  },
+                  {
+                    "key": "neither",
+                    "label": "Pupils taking neither subject",
+                    "type": "number",
+                    "expected": "11"
+                  }
+                ],
+                "hint": "<p>The seven pupils appear in both subject counts.</p>",
+                "solution": "<p>Only art is \\(19-7=12\\). At least one subject is \\(19+17-7=29\\), so \\(40-29=11\\) take neither.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-categorical-displays#venn-carroll"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Build a diagram and interpret the union",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-tables-charts?exam=s8-after-school-groups-0#challenge"
+          }
         ]
       }
     ],

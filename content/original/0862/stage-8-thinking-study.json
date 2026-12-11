@@ -301,6 +301,81 @@
             "html": "<p>Write both multipliers and round only at the end if asked.</p>"
           }
         ]
+      },
+      {
+        "id": "s8-counterexample-activity",
+        "title": "Test a claim about percentage changes",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Try a 10% rise followed by a 10% fall. Predict what happens if the percentages are applied in the opposite order.</p>"
+          },
+          {
+            "kind": "percentagesLab",
+            "id": "s8-proof-percentages",
+            "title": "Test two percentage changes",
+            "lab": "repeated",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First change (%)",
+                "min": -50,
+                "max": 60,
+                "step": 1,
+                "value": 10
+              },
+              {
+                "key": "b",
+                "label": "Second change (%)",
+                "min": -50,
+                "max": 60,
+                "step": 1,
+                "value": -10
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s8-counterexample-activity-checks",
+            "title": "Test a claim about percentage changes · try it yourself",
+            "prompt": "<p>Use the new data shown in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s8-spiral-refute-percentage",
+                "title": "Produce a numerical counterexample",
+                "prompt": "<p>A claim says that any rise of 10% followed by a fall of 10% returns to the original value. Start at 200. Find the final value after these two changes.</p>",
+                "fields": [
+                  {
+                    "key": "final",
+                    "label": "Final value",
+                    "type": "number",
+                    "expected": "198"
+                  }
+                ],
+                "hint": "<p>The fall is 10% of 220.</p>",
+                "solution": "<p>The final value is 198. This one example disproves the claim.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Use the same idea in Stage 9",
+            "href": "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-test-a-claim#test-both-orders"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Test a claim and compare the two orders",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-test-a-pattern?exam=s8-percentage-claim-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
