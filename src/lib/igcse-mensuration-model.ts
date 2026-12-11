@@ -69,6 +69,44 @@ export const mensurationModels = {
       return { shapes, results: [value("Linear factor",factor),value("Conversion factor",factor**power)] };
     },
   },
+  triangle: {
+    controls: [length("b", "Base", 2, 18, 10), length("h", "Perpendicular height", 2, 12, 7)],
+    ask: "Compare the triangle with the rectangle. What happens to both areas when the height doubles?",
+    explain: "A diagonal splits a rectangle into two congruent triangles. One triangle has half the area.",
+    figure: "Right triangle occupying half of a rectangle with the same base and height",
+    evaluate({ b, h }) {
+      const scale = Math.min(250 / b, 135 / h);
+      const width = b * scale, height = h * scale;
+      const x = 210 - width / 2, y = 182 - height;
+      return {
+        shapes: [rectangle(x, y, width, height), polygon([x,y],[x,182],[x + width,182]),
+          label(210,205,b), label(x - 20,y + height / 2,h)],
+        results: [value("Rectangle area", b * h, "cm²"), value("Triangle area", b * h / 2, "cm²")],
+      };
+    },
+  },
+  cuboid: {
+    controls: [length("l", "Length", 2, 10, 5), length("w", "Width", 2, 8, 4), length("h", "Height", 1, 8, 3)],
+    ask: "How many cubes are in the bottom layer? Predict how many more are needed for the next layer.",
+    explain: "Each layer has the same number of one-centimetre cubes. The height gives the number of layers.",
+    figure: "Cuboid showing a grid on the top and a row for each layer on the front",
+    evaluate({ l, w, h }) {
+      const x = 72, y = 98, step = 15, depth = 6;
+      const right = x + step * l, bottom = y + step * h;
+      const dx = depth * w, dy = -depth * w;
+      const front = rectangle(x,y,step*l,step*h);
+      const top = polygon([x,y],[x+dx,y+dy],[right+dx,y+dy],[right,y]);
+      const side = polygon([right,y],[right+dx,y+dy],[right+dx,bottom+dy],[right,bottom]);
+      const within = (n: number) => Array.from({length:n - 1}, (_, index) => index + 1);
+      return {
+        shapes: [top, side, front,
+          ...within(l).flatMap(i => [line(x+i*step,y,x+i*step,bottom), line(x+i*step,y,x+i*step+dx,y+dy)]),
+          ...within(w).map(i => line(x+i*depth,y-i*depth,right+i*depth,y-i*depth)),
+          ...within(h).flatMap(i => [line(x,y+i*step,right,y+i*step), line(right,y+i*step,right+dx,y+i*step+dy)])],
+        results: [value("Cubes per layer", l * w), value("Number of layers", h), value("Volume", l * w * h, "cm³")],
+      };
+    },
+  },
   flat: {
     controls: [length("a","Longer parallel side",6,18,12),length("b","Shorter parallel side",2,6,5),length("h","Perpendicular height",2,12,6)],
     ask: "Predict the area. Which two lengths should you average?",

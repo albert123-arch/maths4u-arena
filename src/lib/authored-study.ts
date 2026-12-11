@@ -152,6 +152,7 @@ import addmathsDifferentiation2 from "../../content/original/0606/differentiatio
 import addmathsIntegration from "../../content/original/0606/integration-study.json";
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
+import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
 import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-orders-bank.json";
@@ -367,7 +368,14 @@ const numberStudyEditions = {
   "1.3.1": igcseMensurationStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
+function studyPilotVersion(id: string, version?: string) {
+  if (id !== "lower-0862-s7-ratio-proportion") return version;
+  const edition = stage7SpiralEditions["0862-s7-fractions-ratio"];
+  return version === edition.version || version === edition.clarityVersion ? edition.previousVersion : version;
+}
+
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  version = studyPilotVersion(id, version);
   if (version === checkpointPracticeVersion && id.startsWith("lower-0862-s9-checkpoint-")) {
     const paper = checkpointPracticeBlock(id);
     if (paper?.print) {
@@ -720,6 +728,7 @@ function lessonById(id: string, version?: string) {
   const raw = rawLessonById(id, version);
   if (!raw) return undefined;
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
+  version = studyPilotVersion(id, version);
   const trail = ratioStudyTrail[id];
   if (!trail || (version !== trail.version
     && !(trail.version === stage7RatioPilotBank.version && version === stage7RatioOrdersBank.version))) return raw;

@@ -4903,6 +4903,80 @@
             "html": "<p>Label any missing dimensions you can deduce before finding areas.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-tile-area-activity",
+        "title": "Compare areas made from the same base",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Keep the base fixed. Before changing the triangle’s height, predict what will happen to its area.</p>"
+          },
+          {
+            "kind": "igcseMensurationLab",
+            "id": "s7-flat-area",
+            "title": "Move the sides and compare the areas",
+            "model": "triangle",
+            "core": true
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-tile-area-activity-checks",
+            "title": "Compare areas made from the same base · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-tile-area",
+                "title": "Reconstruct a height",
+                "prompt": "<p>A triangle has area 36 cm² and base 9 cm. Find its perpendicular height.</p>",
+                "fields": [
+                  {
+                    "key": "height",
+                    "label": "Height in centimetres",
+                    "expected": "8",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Two copies have a combined area of 72 square centimetres.</p>",
+                "solution": "<p>\\(36=9h/2\\), so the height is 8 cm.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "s7-spiral-shape-width",
+                "title": "Compare equal areas",
+                "prompt": "<p>A rectangle is 10 m long and 3 m wide. A triangle has the same area and a perpendicular height of 5 m. Find the base of the triangle.</p>",
+                "fields": [
+                  {
+                    "key": "base",
+                    "label": "Base in metres",
+                    "expected": "12",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Find the rectangle’s area first.</p>",
+                "solution": "<p>Both areas are 30 m². The base of the triangle is \\(2(30)/5=12\\) m.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-area-distance#parallelogram"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare a garden with its triangular pond",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-area?exam=s7-garden-pond-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -5361,6 +5435,58 @@
           {
             "kind": "tip",
             "html": "<p>Label dimensions for each part before multiplying.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s7-layers-activity",
+        "title": "Count cubes by layers",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Keep the length and width fixed. Predict how adding one layer changes the volume.</p>"
+          },
+          {
+            "kind": "igcseMensurationLab",
+            "id": "s7-solid-layers",
+            "title": "Compare lengths, widths and heights",
+            "model": "cuboid",
+            "core": true
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-layers-activity-checks",
+            "title": "Count cubes by layers · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-layer-gap",
+                "title": "Recover the number of layers",
+                "prompt": "<p>A cuboid is filled with 60 one-centimetre cubes. The base is 5 cm by 4 cm. How many layers fill the cuboid?</p>",
+                "fields": [
+                  {
+                    "key": "layers",
+                    "label": "Number of layers",
+                    "expected": "3",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Count the cubes in one layer.</p>",
+                "solution": "<p>One layer needs \\(5×4=20\\) cubes. There are \\(60÷20=3\\) layers.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-solids#prism"
           }
         ]
       }
@@ -6806,6 +6932,69 @@
             "html": "<p>Compare the result with the original amount using the percentage size.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-share-grid-activity",
+        "title": "Name the same amount in different ways",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict what happens to the fraction and the percentage when you split each filled square into four equal parts.</p>"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "s7-fraction-grid",
+            "title": "Explore equivalent shares",
+            "lab": "grid"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-share-grid-activity-checks",
+            "title": "Name the same amount in different ways · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-same-share",
+                "title": "Express a share as a fraction and percentage",
+                "prompt": "<p>An artwork has 25 equal tiles. Nine tiles are blue. Give the blue fraction and the percentage that is blue.</p>",
+                "fields": [
+                  {
+                    "key": "ratio",
+                    "label": "Blue fraction",
+                    "expected": "9/25",
+                    "type": "number"
+                  },
+                  {
+                    "key": "percent",
+                    "label": "Blue percentage as a number",
+                    "expected": "36",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Find an equal fraction with denominator 100.</p>",
+                "solution": "<p>\\(9/25=36/100\\), so 36% of the tiles are blue.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-decimals-percentages#percentage"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Track a fraction while the whole stays fixed",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-fraction-links?exam=s7-mural-squares-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -7814,6 +8003,57 @@
             "html": "<p>Write the product as two terms before crossing out any factors.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-division-units-activity",
+        "title": "Compare division by a half",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict whether one and a half units will contain more than one half-unit. Compare the model with your prediction.</p>"
+          },
+          {
+            "kind": "equivalentFormsLab",
+            "id": "s7-fraction-tape",
+            "title": "Split the bars into equal parts",
+            "lab": "bar"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-division-units-activity-checks",
+            "title": "Compare division by a half · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-portion-count",
+                "title": "Count half-unit portions",
+                "prompt": "<p>A jug holds one and a half litres of juice. A bottle holds half a litre. How many full bottles can you fill from the jug?</p>",
+                "fields": [
+                  {
+                    "key": "bottles",
+                    "label": "Number of full bottles",
+                    "expected": "3",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Mark half-litre steps from 0 to one and a half.</p>",
+                "solution": "<p>Three steps of half a litre make one and a half litres.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-fraction-calculations#multiply-divide"
+          }
+        ]
       }
     ],
     "examples": [
@@ -8801,6 +9041,63 @@
             "html": "<p>Say what one trial means before listing results.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-spinner-outcome-activity",
+        "title": "Predict a colour when drawing a token",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Change the red share. Predict when drawing red and drawing a different colour are equally likely.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s7-one-spin",
+            "title": "Compare possible outcomes",
+            "model": "single-events"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-spinner-outcome-activity-checks",
+            "title": "Predict a colour when drawing a token · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-spin-empty",
+                "title": "Use the event and its complement",
+                "prompt": "<p>A fair spinner has eight equal sectors. Three are stars and five are moons. Give the probability of a star and the probability of neither a star nor a moon.</p>",
+                "fields": [
+                  {
+                    "key": "star",
+                    "label": "Probability of a star",
+                    "expected": "3/8",
+                    "type": "number"
+                  },
+                  {
+                    "key": "neither",
+                    "label": "Probability of neither symbol",
+                    "expected": "0",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Every sector has exactly one of these symbols.</p>",
+                "solution": "<p>A star covers 3 of 8 sectors. There are no sectors with neither symbol.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-probability-models#complement"
+          }
+        ]
       }
     ],
     "examples": [
@@ -9197,6 +9494,63 @@
         "objectiveCodes": [
           "7Sp.05"
         ]
+      },
+      {
+        "id": "s7-spinner-trials-activity",
+        "title": "Compare a short trial with a longer trial",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Run a few trials, then a larger batch. Before adding trials, predict whether the relative frequency must move closer to the theoretical probability.</p>"
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "s7-many-trials",
+            "title": "Simulate trials with a fixed probability",
+            "model": "relative-frequency"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-spinner-trials-activity-checks",
+            "title": "Compare a short trial with a longer trial · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-trial-combine",
+                "title": "Combine trials with different sample sizes",
+                "prompt": "<p>A spinner lands on green 6 times in 10 spins, then 9 times in 20 more spins. Find the relative frequency of green across both trials.</p>",
+                "fields": [
+                  {
+                    "key": "observed",
+                    "label": "Combined relative frequency",
+                    "expected": "1/2",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Combine the counts before dividing.</p>",
+                "solution": "<p>Green occurs \\(6+9=15\\) times in \\(10+20=30\\) spins. The relative frequency is \\(15/30=1/2\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-probability-models#experiment"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare a spinner with two experiments",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-probability-experiments?exam=s7-same-spinner-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
@@ -9586,6 +9940,69 @@
           {
             "kind": "tip",
             "html": "<p>Test a suggested rule using both the first and the second positions.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s7-building-pattern-activity",
+        "title": "Separate the starting value from the change",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict which row changes faster. Change the stage number and compare equal jumps in stage number.</p>"
+          },
+          {
+            "kind": "sequencesLab",
+            "id": "s7-growing-pattern",
+            "title": "Grow a pattern and read the terms",
+            "lab": "pattern"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-building-pattern-activity-checks",
+            "title": "Separate the starting value from the change · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-missing-step",
+                "title": "Recover a change from two stages",
+                "prompt": "<p>A pattern uses 11 tiles at stage 2 and 20 tiles at stage 5. It gains the same number of tiles at each step. Find the number of extra tiles added per step and the number at stage 1.</p>",
+                "fields": [
+                  {
+                    "key": "step",
+                    "label": "Extra tiles per step",
+                    "expected": "3",
+                    "type": "number"
+                  },
+                  {
+                    "key": "first",
+                    "label": "Tiles at stage 1",
+                    "expected": "8",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>There are three equal steps between stages 2 and 5.</p>",
+                "solution": "<p>The pattern gains \\((20-11)/3=3\\) tiles per step. Stage 1 has \\(11-3=8\\) tiles.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-sequences#tiles"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Find the stage from the number of parts",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-sequences?exam=s7-fence-panel-0#challenge"
           }
         ]
       }
@@ -10947,6 +11364,63 @@
             "html": "<p>Keep track of the units, such as centimetres per minute.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-journey-stop-activity",
+        "title": "Read a pause and a change of position",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Change the time spent stopped. Predict which line segment will change and which distances will stay the same.</p>"
+          },
+          {
+            "kind": "practicalGraphsLab",
+            "id": "s7-flat-journey",
+            "title": "Change the timing of a journey",
+            "lab": "journey"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-journey-stop-activity-checks",
+            "title": "Read a pause and a change of position · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-flat-stop",
+                "title": "Read distance from a starting position",
+                "prompt": "<p>A cyclist stops 160 m from a gate at minute 3 and starts moving again at minute 8. By minute 12, the cyclist is 220 m from the gate. How long was the cyclist stopped? How much further from the gate is the cyclist at minute 12 than at minute 8?</p>",
+                "fields": [
+                  {
+                    "key": "mins",
+                    "label": "Minutes stopped",
+                    "expected": "5",
+                    "type": "number"
+                  },
+                  {
+                    "key": "further",
+                    "label": "Change in distance in metres",
+                    "expected": "60",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Compare the times while the position stays fixed.</p>",
+                "solution": "<p>\\(8-3=5\\) minutes are spent stopped. The distance from the gate then rises by \\(220-160=60\\) m.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-straight-lines#journeys"
+          }
+        ]
       }
     ],
     "examples": [
@@ -11326,6 +11800,63 @@
           {
             "kind": "tip",
             "html": "<p>Write the two signed moves before applying them to a point.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s7-translate-activity",
+        "title": "Move every vertex by the same amount",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Choose a displacement and predict which coordinate will change if you move only sideways.</p>"
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "s7-grid-translate",
+            "title": "Translate a triangle",
+            "model": "translations"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-translate-activity-checks",
+            "title": "Move every vertex by the same amount · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-translate-back",
+                "title": "Recover an original point",
+                "prompt": "<p>A shape is translated 4 units to the right and 2 units down. The image of A is (3, 5). Give the original x- and y-coordinates of A.</p>",
+                "fields": [
+                  {
+                    "key": "x",
+                    "label": "Original x-coordinate",
+                    "expected": "-1",
+                    "type": "number"
+                  },
+                  {
+                    "key": "y",
+                    "label": "Original y-coordinate",
+                    "expected": "7",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Undo each part of the move from the image.</p>",
+                "solution": "<p>\\(3-4=-1\\) and \\(5+2=7\\), so A is at \\((-1,7)\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-translations-reflections#recover"
           }
         ]
       }
@@ -11747,6 +12278,75 @@
           {
             "kind": "tip",
             "html": "<p>Describe an enlargement using both its centre and scale factor.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s7-mirror-activity",
+        "title": "Locate an image using a mirror line",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Before moving the mirror line, predict how the gap between a vertex and its image will change.</p>"
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "s7-grid-reflect",
+            "title": "Move a mirror line",
+            "model": "reflections"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-mirror-activity-checks",
+            "title": "Locate an image using a mirror line · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-mirror-invariant",
+                "title": "Find an image across the y-axis",
+                "prompt": "<p>Reflect A(3, −2) and B(0, 4) in the y-axis. Give both coordinates of the image of A and the x-coordinate of the image of B.</p>",
+                "fields": [
+                  {
+                    "key": "x",
+                    "label": "Image x-coordinate of A",
+                    "expected": "-3",
+                    "type": "number"
+                  },
+                  {
+                    "key": "y",
+                    "label": "Image y-coordinate of A",
+                    "expected": "-2",
+                    "type": "number"
+                  },
+                  {
+                    "key": "fixed",
+                    "label": "Image x-coordinate of B",
+                    "expected": "0",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>A point on the mirror line stays in the same place.</p>",
+                "solution": "<p>A moves to \\((-3,-2)\\). B lies on the mirror and its x-coordinate remains 0.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-translations-reflections#reflect"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Track one corner through two transformations",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-transformations?exam=s7-stencil-corner-0#challenge"
           }
         ]
       }
@@ -13008,6 +13608,57 @@
         "objectiveCodes": [
           "7Ss.03"
         ]
+      },
+      {
+        "id": "s7-share-angle-activity",
+        "title": "Connect fractions to sector angles",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Before changing a category, predict what happens to its slice when the total increases but its own count stays the same.</p>"
+          },
+          {
+            "kind": "igcseStatisticsLab",
+            "id": "s7-angle-share",
+            "title": "Build a pie chart from counts",
+            "model": "pie-charts"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-share-angle-activity-checks",
+            "title": "Connect fractions to sector angles · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-angle-back",
+                "title": "Recover a count from a sector angle",
+                "prompt": "<p>A pie chart summarises 48 votes. The sector for drama has an angle of 90°. How many votes were for drama?</p>",
+                "fields": [
+                  {
+                    "key": "count",
+                    "label": "Votes for drama",
+                    "expected": "12",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>A whole turn is 360 degrees.</p>",
+                "solution": "<p>The sector is \\(90/360=1/4\\) of the circle, so drama has \\(48/4=12\\) votes.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-tables-charts#pie"
+          }
+        ]
       }
     ],
     "examples": [
@@ -13875,6 +14526,69 @@
           {
             "kind": "tip",
             "html": "<p>Check that your mean fits between the lowest and highest data values.</p>"
+          }
+        ]
+      },
+      {
+        "id": "s7-centre-activity",
+        "title": "Compare the effect of a high value",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Increase the largest value while keeping all the other values. Predict which of the mean, median and range changes.</p>"
+          },
+          {
+            "kind": "igcseStatisticsLab",
+            "id": "s7-centre-data",
+            "title": "Change values in a data set",
+            "model": "averages-and-range"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-centre-activity-checks",
+            "title": "Compare the effect of a high value · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-centre-update",
+                "title": "Choose a centre after a value changes",
+                "prompt": "<p>The numbers are 2, 4, 4, 6 and 9. Replace 9 with 14. Find the new mean and median.</p>",
+                "fields": [
+                  {
+                    "key": "mean",
+                    "label": "New mean",
+                    "expected": "6",
+                    "type": "number"
+                  },
+                  {
+                    "key": "median",
+                    "label": "New median",
+                    "expected": "4",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>The number of values stays the same.</p>",
+                "solution": "<p>The total becomes 30, so the mean is 6. The middle value is still 4.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-compare-data#compare"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Explain why a correction affects the mean and median differently",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-averages-range?exam=s7-reading-visits-0#challenge"
           }
         ]
       }

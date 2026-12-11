@@ -686,9 +686,14 @@ for (const [key, edition] of Object.entries(stage7SpiralEditions)) {
   if (!previous || previous.version !== edition.previousVersion) {
     throw new Error(`Unexpected base version for the 0862 edition of ${key}`);
   }
+  const questionsById = new Map(previous.questions.map(question => [question.id, question]));
   const clarity = reviseQuestionBank(previous, {
     version: edition.clarityVersion,
-    questions: edition.updatedQuestions,
+    questions: Object.entries(edition.prompts).map(([id, prompt_html]) => {
+      const question = questionsById.get(id);
+      if (!question) throw new Error(`Unknown 0862 question ${id} in ${key}`);
+      return { ...question, prompt_html };
+    }),
   });
   const learning = reviseLearningChapter(clarity.current, {
     version: edition.version,

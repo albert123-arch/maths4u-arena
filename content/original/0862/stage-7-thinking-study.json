@@ -301,6 +301,62 @@
             "html": "<p>A first rule might say that the displays in the table always leave one spare. Zero pairs with one extra still gives one spare. Three extras can make a pair and leave a spare. Four extras make two pairs, so that example breaks a broader claim that every display with extras leaves a spare.</p><p>An improved method is to pair the extra counters separately. An even number of extras makes complete pairs. An odd number leaves one spare. The original pairs are already complete, so their number cannot change this.</p><p>Five extras make two new pairs and one spare. With six original pairs there are 17 counters, which make eight pairs and one spare.</p>"
           }
         ]
+      },
+      {
+        "id": "s7-test-claim-activity",
+        "title": "Test a claim with a number model",
+        "label": "Investigate",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict whether moving right by two steps can still leave someone below zero. Test starts on both sides of zero.</p>"
+          },
+          {
+            "kind": "operationsLab",
+            "id": "s7-claim-moves",
+            "lab": "signed"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "s7-test-claim-activity-checks",
+            "title": "Test a claim with a number model · check your thinking",
+            "prompt": "<p>Use the data given in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-spiral-counterexample",
+                "title": "Find why a claim fails",
+                "prompt": "<p>A learner says that starting at any negative integer and adding 2 gives a positive answer. Start at −4 and add 2. What number do you get?</p>",
+                "fields": [
+                  {
+                    "key": "result",
+                    "label": "Result",
+                    "expected": "-2",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Move two steps to the right from −4.</p>",
+                "solution": "<p>The result is −2, which is negative. This one case disproves the claim.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Build on this in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-test-a-pattern#one-counterexample"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Disprove a claim and find the boundary",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-explain-with-models?exam=s7-game-claim-0#challenge"
+          }
+        ]
       }
     ],
     "examples": [
