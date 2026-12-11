@@ -4974,6 +4974,223 @@ def generate_functions(path):
     print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
 
 
+def generate_coordinate_geometry(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '09fa24698b82b9d06a66a65eee729d75786fbd74b32fd9cf26cf770785cc6da6'
+    slug, prefix = 'coordinate-geometry', '0580_Chapter32_Coordinate_geometry/'
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    all_papers = [1,2,3,4]
+    titles = {
+        'bisector':'Find the perpendicular bisector','bisector_intercept':'Find the bisector and its intercept',
+        'coordinate_gradient':'Find gradient from coordinates','draw_line':'Draw the line on the interval',
+        'general_plot':'Draw the general-form line','general_read_mc':'Read the gradient and intercept',
+        'general_to_slope':'Rearrange into slope–intercept form','graph_equation_prediction':'Read and use the line equation',
+        'grid_gradient':'Measure signed gradient','length_exact':'Find the exact length','length_rounded':'Round the length',
+        'line_from_grid':'Find the equation from the graph','line_point_gradient':'Use a point and gradient',
+        'midpoint':'Find the midpoint','missing_coordinate':'Find the missing coordinate','missing_endpoint':'Find the other endpoint',
+        'parallel_intercept':'Find the parallel line and its intercept','parallel_through_point':'Find the parallel line',
+        'parallel_vertical':'Find the parallel vertical line','perpendicular_from_points':'Use a gradient and its perpendicular',
+        'perpendicular_horizontal':'Find a horizontal perpendicular line','perpendicular_through_point':'Find the perpendicular line',
+        'perpendicular_vertical':'Find a vertical perpendicular line','plot_coordinates':'Plot and label two points',
+        'quadrants':'Identify the quadrant','read_coordinates':'Read the coordinates','read_mc':'Read the gradient and intercept',
+        'slope_to_general':'Write a primitive integer equation','table_plot':'Complete the table and draw the line',
+        'vertical_equation':'Read the vertical line equation',
+    }
+    model_titles = {
+        'coordinates':'Coordinate locator','drawing-lines':'Line constructor','grid-gradients':'Signed gradient triangle',
+        'coordinate-gradients':'Two-point gradient','midpoint-length':'Midpoint and distance','equations':'Gradient and intercept',
+        'general-form-lines':'General form converter','parallel':'Parallel line translator','perpendicular':'90° rotation',
+        'perpendicular-bisectors':'Perpendicular bisector',
+    }
+
+    def markup(text,row=None):
+        if row and row['skill']=='slope_to_general':
+            text = re.sub(r'\b1\.0\s*(?=y\b)','',text)
+            text = re.sub(r'(?<=\d)\.0\b','',text)
+        text = text.replace('−4 ≤ x ≤ 4',r'\(-4\leq x\leq 4\)').replace('−2, 0, 2',r'\(-2,0,2\)')
+        return equations_text(text)
+
+    def papers(row):
+        assert row['tier'] in ('Core & Extended','Extended')
+        if row['tier']=='Core & Extended':
+            return [3,4] if row['calculator'] else all_papers
+        return [4] if row['calculator'] else [2,4]
+
+    def criteria(row):
+        marks = []
+        for entry in row['mark_scheme']:
+            code,points,description = re.fullmatch(r'([MABR](\d+)):\s*(.+)',entry).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(mark['marks'] for mark in marks)==row['marks'],row['uid']
+        return marks
+
+    def list_html(items,tag):
+        return '<'+tag+'>'+''.join('<li>'+item.removeprefix('<p>').removesuffix('</p>')+'</li>' for item in items)+'</'+tag+'>'
+
+    def steps(row):
+        return [markup(step,row) for step in row['solution']]
+
+    def summary(row):
+        items = []
+        for f in row['answer']['fields']:
+            value = f['exact'] if f['kind'] in ('manual','choice') else r'\('+f['latex']+r'\)'
+            items.append(markup(f['label']+': '+value,row))
+        return list_html(items,'ul')
+
+    def checks(row):
+        fields = row['answer']['fields']
+        if any(field['kind']=='manual' for field in fields):
+            return []
+        checks = []
+        index = 0
+        while index < len(fields):
+            field = fields[index]
+            label,kind,expected = (field[k] for k in ('label','kind','exact'))
+            item = dict(key='answer'+str(len(checks)+1),label=label)
+            if label in ('x','Part (a): x') and index+1<len(fields) and fields[index+1]['label']==label[:-1]+'y':
+                p = 'Midpoint coordinates' if row['skill'] in ('midpoint','bisector_intercept') else 'Coordinates (x, y)'
+                item.update(label=p,type='number',expected=json.dumps([expected,fields[index+1]['exact']]),
+                            igcse_format=dict(kind='exact-coordinate-pair'))
+                index += 1
+            elif kind=='line':
+                expected = re.sub(r'(?<=\d)\.0\b','',expected) if field['form']=='general' else expected
+                item.update(type='equation',variables=['x','y'],expected=expected,form='line-'+field['form'])
+            else:
+                fmt = dict(kind='exact-feature')
+                if kind=='estimate':
+                    assert '2 decimal places' in row['prompt'] and field['tolerance']==0.004999999
+                    fmt = dict(kind='decimal-form',places=2)
+                elif kind=='choice':
+                    assert expected=='undefined'
+                    fmt = dict(kind='undefined-gradient')
+                elif 'intercept' in label:
+                    fmt['axis'] = 'y' if label=='y-intercept' else 'x'
+                else:
+                    assert kind in ('number','manual_exact')
+                item.update(type='number',expected=expected,igcse_format=fmt)
+            checks.append(item)
+            index += 1
+        return checks
+
+    def pair(point):
+        return '('+', '.join(map(str,point))+')'
+
+    def caption(row,role):
+        skill,oracle = row['skill'],row['oracle']
+        if role=='SOLUTION':
+            return 'Reference coordinate diagram for '+titles[skill].lower()+'.'
+        if skill in ('draw_line','table_plot','plot_coordinates','general_plot'):
+            return 'Blank labelled coordinate axes for the construction.'
+        if 'point' in oracle and skill in ('quadrants','read_coordinates'):
+            return 'On the coordinate grid, point P is at '+pair(oracle['point'])+'.'
+        if skill=='grid_gradient':
+            return 'The grid shows A at '+pair(oracle['A'])+' and B at '+pair(oracle['B'])+'.'
+        if 'line' in oracle:
+            slope,intercept = oracle['line']
+            if slope is None:
+                points = [(intercept,0),(intercept,2)]
+            else:
+                m,c = Fraction(slope),Fraction(intercept)
+                points = [(x,m*x+c) for x in range(-8,9) if abs(m*x+c)<=8]
+            if len(points)>1:
+                return 'The grid shows a straight line through '+pair(points[0])+' and '+pair(points[-1])+'.'
+        return 'Labelled coordinate grid for this problem.'
+
+    with ZipFile(path) as archive:
+        load = lambda name:json.loads(archive.read(prefix+name))
+        records,sources,tests = (load(name) for name in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json'))
+        examples = [row for source in sources for row in source['worked_examples']]
+        held = [row for test in tests for row in test['questions']]
+        assert (len(records),len(examples),len(held))==(168,20,26)
+        assert len({row['uid'] for row in records+examples+held})==214
+        assert {source['topic_slug'] for source in sources}==active.keys()
+        signatures = {(row['skill'],json.dumps(row['oracle'],sort_keys=True)) for row in records+examples+held}
+        assert len(signatures)==214
+        notes = {source['topic_slug']:source['study_notes'] for source in sources}
+        questions,assets = [],[]
+
+        def public_art(row,key,role):
+            if not (asset := row[key]):
+                return ''
+            data,w,h = source_figure(archive,prefix+asset)
+            target = Path('public/assets/study/0580')/slug/('edition-'+Path(asset).name.lower())
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            return f'<p><img src="/{target.relative_to("public").as_posix()}" alt="{escape(caption(row,role),quote=True)}" width="{w}" height="{h}"></p>'
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            statement = markup(row['prompt'],row)
+            support = list_html(steps(row),'ol')
+            for key,role in [('diagram_asset','STATEMENT'),('answer_diagram_asset','SOLUTION')]:
+                if asset := row[key]:
+                    image = bank_diagram(archive,prefix,asset,uid,role,assets,slug,escape(caption(row,role),quote=True))
+                    if role=='STATEMENT':
+                        statement += image
+                    else:
+                        support += image
+            fields,marks = checks(row),criteria(row)
+            if fields:
+                rubric = list_html([mark['code']+' '+mark['description_html'].removeprefix('<p>').removesuffix('</p>') for mark in marks],'ul')
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric+'</details>'
+                parts = [dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(field['label']))])
+                         for i,field in enumerate(fields)]
+            else:
+                parts = [dict(label='a',marking_criteria=marks)]
+            codes = [row['syllabus'].replace('C/E',tier) for tier in ('C','E')] if 'C/E' in row['syllabus'] else [row['syllabus']]
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=titles[row['skill']],
+                collection='short' if fields else 'exam',fields=fields,marks=len(fields) if fields else row['marks'],
+                difficulty={'foundation':1,'standard':2,'exam':3}[row['difficulty']],prompt_html=statement,
+                answer_html=summary(row),solution_html=support,hint_html=markup(notes[topic]['exam_tip']),parts=parts,
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. {row["tier"]}. {", ".join(codes)}.'))
+
+        lessons = {}
+        for source in sources:
+            uid = source['topic_slug']
+            note,model = notes[uid],source['interactive_model']
+            blocks = [dict(kind='key',html=markup(note['key_idea']))]
+            blocks.extend(dict(kind='text',title=section['title'],html=markup(section['body'])) for section in note['sections'])
+            worked = []
+            for row in source['worked_examples']:
+                blocks.append(dict(kind='example',index=len(worked),tryFirst=bool(worked)))
+                figure = public_art(row,'answer_diagram_asset','SOLUTION')
+                worked.append(dict(title=titles[row['skill']],question=markup(row['prompt'],row)+public_art(row,'diagram_asset','STATEMENT'),
+                                   solution=steps(row)+([figure] if figure else [])))
+            blocks.extend([dict(kind='igcseCoordinatesLab',id=uid+'-lab',title=model_titles[model['id']],lab=model['id']),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            tier = 'extended' if source['tier']=='Extended' else 'core'
+            section = dict(id=uid+'-owner',title=source['title'],label=source['title'],minutes=25,level='core',
+                           requirementStatus='required',syllabusTier=tier,paperNumbers=[2,4] if tier=='extended' else all_papers,
+                           intro=markup(source['objective']),blocks=blocks)
+            prev = baseline[uid]['revision']
+            lessons[uid] = dict(sections=[section],examples=worked,revision=dict(prev,examTip=prev['examTip']+markup(note['exam_tip'])))
+
+        staff_papers = []
+        for test,name in zip(tests,['A','B'],strict=True):
+            assert test['id']==name and len(test['questions'])==13 and sum(r['marks'] for r in test['questions'])==test['total_marks']==33
+            assert sum(r['marks'] for r in test['questions'] if r['tier']=='Core & Extended')==test['core_marks']==12
+            items = []
+            for i,row in enumerate(test['questions'],1):
+                marks = criteria(row)
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt'],row),
+                            solution=summary(row)+list_html(steps(row),'ol'),paperNumbers=[3,4] if row['tier']=='Core & Extended' else [4],
+                            marking=list_html([mark['code']+' '+mark['description_html'].removeprefix('<p>').removesuffix('</p>') for mark in marks],'ul'))
+                for key,role,target in [('diagram_asset','STATEMENT','statementGraphic'),('answer_diagram_asset','SOLUTION','solutionGraphic')]:
+                    if asset := row[key]:
+                        data,w,h = source_figure(archive,prefix+asset)
+                        item[target] = dict(svgBase64=b64encode(data).decode('ascii'),alt=caption(row,role),width=w,height=h)
+                items.append(item)
+            staff_papers.append(dict(id=name,title=f'Chapter Test {name}',calculatorPolicy=test['calculator_policy'],
+                                     marks=33,coreMarks=12,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.2.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff_papers)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -4987,6 +5204,7 @@ if __name__ == '__main__':
                  '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
                  '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
-                 '--differentiation': generate_differentiation, '--functions': generate_functions}.get(
+                 '--differentiation': generate_differentiation, '--functions': generate_functions,
+                 '--coordinate-geometry': generate_coordinate_geometry}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

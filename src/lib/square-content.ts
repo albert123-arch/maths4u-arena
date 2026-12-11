@@ -14,7 +14,7 @@ import trigonometryPracticeDiagrams from "../../content/original/0580/trigonomet
 import transformationPracticeDiagrams from "../../content/original/0580/transformations-vectors-practice-diagrams.json";
 import { quadraticsTeaching } from "./quadratics-notes";
 import pack from "../../content/original/completing-square-20261105-v1.json";
-import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
+import { monicEquationFeedback, lineEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
 import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, restrictedPaperPractice, igcsePaperFilter } from "./square-model";
@@ -189,7 +189,7 @@ function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision
     return precision.classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback;
   }
   const circularFeedback=circularOwnerFeedback(q,f);if(circularFeedback)return circularFeedback;
-  const monicHint = monicEquationFeedback(f, input);
+  const monicHint = monicEquationFeedback(f, input) ?? lineEquationFeedback(f, input);
   if (monicHint) return monicHint;
   const multiplier = q.fields.find(x => /^(a|form_a)$/.test(x.key));
   const centre = q.fields.find(x => /^(h|form_h)$/.test(x.key));

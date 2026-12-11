@@ -33,6 +33,7 @@ export function validatePackageSvg(data: Buffer, width: number, height: number) 
         node.name === "mask" && name === "maskUnits" && value === "userSpaceOnUse" ||
         /^(g|rect)$/.test(node.name) && name === "mask" && /^url\(#[a-zA-Z][\w-]*\)$/.test(value) ||
         name === "font-style" && /^(normal|italic)$/.test(value) ||
+        node.name === "text" && name === "paint-order" && value === "stroke" ||
         node.name === "pattern" && name === "patternUnits" && /^(userSpaceOnUse|objectBoundingBox)$/.test(value) ||
         node.name === "marker" && /^(markerWidth|markerHeight|refX|refY)$/.test(name) && /^-?\d+(\.\d+)?$/.test(value) && Math.abs(Number(value))<=10000 ||
         node.name === "marker" && name === "orient" && value === "auto" ||

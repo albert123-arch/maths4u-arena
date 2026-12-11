@@ -126,17 +126,20 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
-    if (method === "GET" && (route === "learning/differentiation-assessments" || route === "learning/functions-assessments")) {
+    if (method === "GET" && (route === "learning/differentiation-assessments" || route === "learning/functions-assessments" ||
+      route === "learning/coordinate-geometry-assessments")) {
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
       teacher(await requireActor(request));
       const functions = route === "learning/functions-assessments";
-      const anchor = functions ? "igcse-0580-functions-notation" : "igcse-0580-diff-tangent-estimates";
+      const coordinates = route === "learning/coordinate-geometry-assessments";
+      const anchor = coordinates ? "igcse-0580-coordinate-coordinates" : functions ? "igcse-0580-functions-notation" : "igcse-0580-diff-tangent-estimates";
       const lesson = await publicLearningTopic(anchor);
-      ensure(lesson?.packageKey === (functions ? "0580-functions" : "0580-differentiation") && lesson.version === "1.1.0", 404, "NOT_FOUND");
+      const packageKey = coordinates ? "0580-coordinate-geometry" : functions ? "0580-functions" : "0580-differentiation";
+      ensure(lesson?.packageKey === packageKey && lesson.version === (coordinates ? "1.2.0" : "1.1.0"), 404, "NOT_FOUND");
       await assertLessonVisible(null, anchor);
-      const { default: papers } = functions
-        ? await import("../../../../content/original/0580/functions-stage12g-assessments.json")
-        : await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
+      const { default: papers } = coordinates ? await import("../../../../content/original/0580/coordinate-geometry-stage12g-assessments.json")
+        : functions ? await import("../../../../content/original/0580/functions-stage12g-assessments.json")
+          : await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
       return json(papers.map(paper => ({ ...paper, questions: paper.questions.map(question => ({
         ...question, question: renderContent(question.question), solution: renderContent(question.solution),
         marking: renderContent(question.marking),

@@ -23,6 +23,10 @@ const igcseExtendedPapers = [2, 4] as const;
 const equationsCoreLessons: Record<string,string|undefined> = {
   fractional:"linear",quadratic:"linear",nonlinear:"linear-simultaneous","advanced-formulae":"formulae",
 };
+const coordinateCoreLessons: Record<string,string|undefined> = {
+  "coordinate-gradients":"grid-gradients", "midpoint-length":"coordinates", "general-form-lines":"equations",
+  perpendicular:"parallel", "perpendicular-bisectors":"parallel",
+};
 function calculatorChapterPaperPractice(topic: QuadraticTopic) {
   return topic.packageKey === "0580-number-calculator" && topic.version === "1.1.0";
 }
@@ -85,6 +89,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return extendedOnlyPaperPractice(topic) ? "Differentiation paper practice" : undefined;
     case "0580-functions":
       return extendedOnlyPaperPractice(topic) ? "Functions paper practice" : undefined;
+    case "0580-coordinate-geometry":
+      return topic.version === "1.2.0" ? "Coordinate geometry paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
@@ -122,6 +128,10 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
   if (topic.packageKey === "0580-algebra-sketching-curves" && topic.version === "1.1.0"
     && /-(?:turning-points|cubics|reciprocals|exponentials)$/.test(topic.lessonId)) {
     return { papers: igcseExtendedPapers, fallback: "igcse-0580-sketch-parabolas" };
+  }
+  if (topic.packageKey === "0580-coordinate-geometry" && topic.version === "1.2.0") {
+    const coreLesson = coordinateCoreLessons[topic.lessonId.replace("igcse-0580-coordinate-","")];
+    if (coreLesson) return { papers: igcseExtendedPapers, fallback: "igcse-0580-coordinate-"+coreLesson };
   }
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))

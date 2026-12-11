@@ -461,3 +461,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Functions · 11 December 2026
 
 [Chapter 31](arena-stage12g-functions.md) is complete locally. Six Extended lessons add interactive functions and mapping diagrams, twelve worked examples, six A4 revision sheets and two teacher-only assessments. The isolated edition adds 120 tasks and retains 180. Source QA, 185 native tests, thirteen chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Coordinate geometry · 11 December 2026
+
+[Chapter 32](arena-stage12g-coordinate-geometry.md) is complete locally. Ten lessons add interactive coordinate grids, exact line-equation checks, twenty worked examples, ten A4 revision sheets and two teacher-only assessments. The isolated edition adds 168 tasks and retains 300. Source QA, 189 native tests, fourteen chapter Chromium cases and four browser regressions passed.

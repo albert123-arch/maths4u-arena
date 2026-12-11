@@ -70,6 +70,7 @@ const IgcseFunctionGraphsExplorer = dynamic(() => import("./igcse-function-graph
 const IgcseSketchCurvesExplorer = dynamic(() => import("./igcse-sketch-curves-explorer"));
 const IgcseDifferentiationExplorer = dynamic(() => import("./igcse-differentiation-explorer"));
 const IgcseFunctionsExplorer = dynamic(() => import("./igcse-functions-explorer"));
+const IgcseCoordinatesExplorer = dynamic(() => import("./igcse-coordinates-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
@@ -96,6 +97,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <IgcseDifferentiationExplorer key={block.id} {...block} />;
     case "igcseFunctionsLab":
       return <IgcseFunctionsExplorer key={block.id} {...block} />;
+    case "igcseCoordinatesLab":
+      return <IgcseCoordinatesExplorer key={block.id} {...block} />;
     case "manipulationLab":
       return <IgcseManipulationExplorer key={block.id} {...block} />;
     case "introAlgebraLab":

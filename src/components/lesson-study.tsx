@@ -251,6 +251,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "sketchCurvesLab":
     case "igcseDifferentiationLab":
     case "igcseFunctionsLab":
+    case "igcseCoordinatesLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -313,11 +314,12 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-export function StaffStudyAssessments({ chapter }: { chapter: "differentiation" | "functions" }) {
+const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry" };
+export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof assessmentTitles }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
   return <section className="card">
-    <h2>{chapter === "functions" ? "Functions" : "Differentiation"} assessments</h2>
+    <h2>{assessmentTitles[chapter]} assessments</h2>
     {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);
       setFailed(false);
@@ -329,14 +331,16 @@ export function StaffStudyAssessments({ chapter }: { chapter: "differentiation" 
     {papers.map(paper => <details key={paper.id} {...{ [`data-${chapter}-assessment`]: paper.id }}>
       <summary>{paper.title} · {paper.marks} marks</summary>
       <p>{paper.calculatorPolicy}. Use the Maths4U marking guidance to review the written work.</p>
-      <StudyWrittenQuestions questions={paper.questions} />
+      {paper.coreMarks !== undefined && <p>{paper.coreMarks} shared Core and Extended marks. {paper.marks-paper.coreMarks} additional Extended marks.</p>}
+      <StudyWrittenQuestions questions={paper.questions} showTier={paper.coreMarks !== undefined} />
     </details>)}
   </section>;
 }
 
-export function StudyWrittenQuestions({ questions, paper }: {
+export function StudyWrittenQuestions({ questions, paper, showTier }: {
   questions: StudyPaperQuestion[];
   paper?: { id: string; lessonId: string };
+  showTier?: boolean;
 }) {
   const [solutions, setSolutions] = useState<PaperReview>();
   const [loading, setLoading] = useState(false);
@@ -345,7 +349,8 @@ export function StudyWrittenQuestions({ questions, paper }: {
   return <>{questions.map(q => {
     const graphic = solutions?.[q.id]?.solutionGraphic ?? q.solutionGraphic;
     return <details key={q.id} id={q.id} className="exam-starter">
-    <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks</span></summary>
+    <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks
+      {showTier && q.paperNumbers && (q.paperNumbers.includes(3) ? " · Core & Extended" : " · Extended")}</span></summary>
     <MathContent html={q.question} />
     {q.statementGraphic && <Image unoptimized src={`data:image/svg+xml;base64,${q.statementGraphic.svgBase64}`} alt={q.statementGraphic.alt}
       width={q.statementGraphic.width} height={q.statementGraphic.height} style={{maxWidth:"100%",height:"auto"}} />}

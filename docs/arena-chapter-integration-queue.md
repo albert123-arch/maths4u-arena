@@ -78,6 +78,7 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 29 | `0580_Chapter29_Sketching_curves_Codex.zip` | `0580-algebra-sketching-curves` | [Complete locally](arena-stage12g-sketching-curves.md) |
 | 30 | `0580_Chapter30_Differentiation_Codex.zip` | `0580-differentiation` | [Complete locally](arena-stage12g-differentiation.md) |
 | 31 | `0580_Chapter31_Functions_Codex.zip` | `0580-functions` | [Complete locally](arena-stage12g-functions.md) |
+| 32 | `0580_Chapter32_Coordinate_geometry_Codex.zip` | `0580-coordinate-geometry` | [Complete locally](arena-stage12g-coordinate-geometry.md) |
 
 The first nine chapters cover 38 lessons and 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings.
 
@@ -124,3 +125,5 @@ Chapter 29 adds 120 tasks and retains 180 across six Core and Extended lessons. 
 Chapter 30 adds 120 tasks and retains 150 across five Extended lessons. The chapter includes five interactive models, five A4 revision sheets and two teacher-only assessments.
 
 Chapter 31 adds 120 tasks and retains 180 across six Extended lessons. The chapter includes six interactive models, six A4 revision sheets and two teacher-only assessments.
+
+Chapter 32 adds 168 tasks and retains 300 across ten lessons. The chapter includes ten coordinate models, ten A4 revision sheets and two teacher-only assessments with separate Core and Extended marks.

@@ -10,6 +10,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("exact-feature"), axis: z.enum(["x","y"]).optional() }).strict(),
   z.object({ kind: z.literal("exact-root-set") }).strict(),
   z.object({ kind: z.literal("exact-coordinate-pair") }).strict(),
+  z.object({ kind: z.literal("undefined-gradient") }).strict(),
   z.object({ kind: z.literal("graph-reading"), tolerance: z.number().finite().positive().max(50),
     interval: z.tuple([z.number().finite(),z.number().finite()]).refine(([lo,hi])=>lo<hi).optional(),
     roots: z.literal(true).optional() }).strict(),
@@ -230,6 +231,8 @@ export function checkIgcseFormat(
       return checkExactRootSet(raw,expected,equivalent);
     case "exact-coordinate-pair":
       return checkExactCoordinate(raw,expected,equivalent);
+    case "undefined-gradient":
+      return expected === "undefined" && /^(?:undefined|not defined)$/i.test(raw);
     case "graph-reading":
       return checkGraphReading(format,raw,expected);
     case "clock-time": {

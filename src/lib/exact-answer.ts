@@ -148,6 +148,9 @@ export function polynomialKey(raw: string, variables: string[] = [], simplifiedS
 }
 
 export type AlgebraicAnswerForm = "collected" | "factorised" | "completed-square" | "reduced-fraction";
+export type LineAnswerForm = "line-slope" | "line-vertical" | "line-general";
+export const isLineAnswerForm = (form: string | undefined): form is LineAnswerForm =>
+  form === "line-slope" || form === "line-vertical" || form === "line-general";
 export function isAlgebraicAnswerForm(form: string | undefined): form is AlgebraicAnswerForm {
   return form === "collected" || form === "factorised" || form === "completed-square" || form === "reduced-fraction";
 }
@@ -182,6 +185,25 @@ function isCollected(node: PolynomialNode) {
     seen.add(power);
     return true;
   });
+}
+
+function matchesLineForm(input: string, form: LineAnswerForm) {
+  const sides = normalize(input).split("=");
+  if (sides.length !== 2) return false;
+  const [lhs, rhs] = sides;
+  const right = parsePolynomial(rhs, ["x", "y"]);
+  if (!isCollected(right)) return false;
+  if (form !== "line-general") {
+    if (lhs !== (form === "line-slope" ? "y" : "x")) return false;
+    return [...right.value].every(([power, coefficient]) =>
+      (power === 0 || form === "line-slope" && power === 1) && coefficient.size === 1 && coefficient.has(1));
+  }
+  const left = parsePolynomial(lhs, ["x", "y"]);
+  if (!isCollected(left) || !isConstantPolynomial(right) || [...left.value.keys()].some(power => power !== 1 && power !== 7)) return false;
+  const coefficients = [left.value.get(1), left.value.get(7), right.value.get(0)];
+  if (coefficients.some(value => value && (value.size !== 1 || value.get(1)?.[1] !== BigInt(1)))) return false;
+  const [a, b, c] = coefficients.map(value => value?.get(1)?.[0] ?? BigInt(0));
+  return a > BigInt(0) && gcd(gcd(a, b), c) === BigInt(1);
 }
 
 function primitiveFactors(node: PolynomialNode): string[] | undefined {
@@ -605,7 +627,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm; absolute_tolerance?:number; graph_estimate?:true; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm | LineAnswerForm; absolute_tolerance?:number; graph_estimate?:true; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -1020,6 +1042,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if (field.type === "equation") {
     const variables = field.variables ?? [];
     if (!proportional(equation(input, variables), equation(expected, variables))) return false;
+    if (isLineAnswerForm(field.form)) return variables.join(",") === "x,y" && matchesLineForm(input, field.form);
     if (field.form !== "monic") return true;
     if (variables.length !== 1) return fail();
     const sides = input.split("="), left = poly(sides[0], variables), right = poly(sides[1] ?? "0", variables);
@@ -1050,4 +1073,11 @@ export function monicEquationFeedback(field: ExactField, input: string) {
   return field.form === "monic" && checkExact({ ...field, form: undefined }, input) && !checkExact(field, input)
     ? "This equation has the correct roots. Divide by the leading coefficient to make it monic (coefficient 1)."
     : undefined;
+}
+
+export function lineEquationFeedback(field: ExactField, input: string) {
+  if (!isLineAnswerForm(field.form) || !checkExact({ ...field, form: undefined }, input)) return;
+  if (field.form === "line-general") return "This equation gives the correct line. Write it as ax + by = c using integers with no common factor and with a positive.";
+  if (field.form === "line-vertical") return "This equation gives the correct line. Simplify it to x = k.";
+  return "This equation gives the correct line. Simplify it to y = mx + c.";
 }

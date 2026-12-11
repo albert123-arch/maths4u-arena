@@ -122,6 +122,7 @@ import igcseStandardFormStage12GStudy from "../../content/original/0580/standard
 import igcseEstimation from "../../content/original/0580/estimation-study.json";
 import igcseEstimationStage12GStudy from "../../content/original/0580/estimation-stage12g-study.json";
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-study.json";
+import igcseCoordinateStage12GStudy from "../../content/original/0580/coordinate-geometry-stage12g-study.json";
 import igcseGeometry from "../../content/original/0580/geometry-study.json";
 import igcseMensuration from "../../content/original/0580/mensuration-study.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-study.json";
@@ -338,7 +339,7 @@ const numberStudyEditions = {
     ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy,
     ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy,
     ...igcseFunctionsStage12GStudy },
-  "1.2.0": igcseNumberTypesStage12GStudy,
+  "1.2.0": { ...igcseNumberTypesStage12GStudy, ...igcseCoordinateStage12GStudy },
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
@@ -651,6 +652,10 @@ export function studyLayout(lessonId: string, version?: string, includeExampleSo
       ...section,
       ...(version === "1.1.0" && (Object.hasOwn(igcseDiffStage12GStudy, lessonId) || Object.hasOwn(igcseFunctionsStage12GStudy, lessonId)) && {
         syllabusTier: "extended" as const, paperNumbers: [2, 4],
+      }),
+      ...(version === "1.2.0" && Object.hasOwn(igcseCoordinateStage12GStudy, lessonId) && {
+        syllabusTier: /-(?:coordinate-gradients|midpoint-length|general-form-lines|perpendicular|perpendicular-bisectors)$/.test(lessonId)
+          ? "extended" as const : "core" as const,
       }),
       intro: section.intro ? renderContent(section.intro) : "",
       blocks: section.blocks.map(block => publicBlock(block, policy, optionShift)),

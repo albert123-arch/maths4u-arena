@@ -87,6 +87,7 @@ export type StudyBlock =
   | { kind: "sketchCurvesLab"; id: string; lessonId: string; title: string; variants: SketchCurvesVariant[] }
   | { kind: "igcseDifferentiationLab"; id: string; title: string; lab: import("./igcse-differentiation-model").DifferentiationLab; introduction: string }
   | { kind: "igcseFunctionsLab"; id: string; title: string; lab: import("./igcse-functions-model").FunctionsLab }
+  | { kind: "igcseCoordinatesLab"; id: string; title: string; lab: import("./igcse-coordinates-model").CoordinatesLab }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
@@ -128,7 +129,7 @@ export type StudyPaperQuestion = {
   marking?: string;
 };
 
-export type StaffStudyAssessment = { id: string; title: string; marks: number; calculatorPolicy: string; questions: StudyPaperQuestion[] };
+export type StaffStudyAssessment = { id: string; title: string; marks: number; coreMarks?: number; calculatorPolicy: string; questions: StudyPaperQuestion[] };
 
 export type StudyExamPractice = {
   starters: StudyPaperQuestion[];
