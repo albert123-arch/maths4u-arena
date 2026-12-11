@@ -4,6 +4,161 @@
     "description": "Split a modulus into its signed cases and keep precisely the admissible roots.",
     "sections": [
       {
+        "id": "modulus-readiness",
+        "title": "Check the algebra you need",
+        "label": "Readiness check",
+        "minutes": 8,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Use this check to choose where to start in the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-01",
+            "title": "Solve a linear equation",
+            "prompt": "<p>Solve \\(5x-7=18\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Value of x",
+              "expected": "5"
+            },
+            "hint": "<p>Add 7 to both sides, then divide by 5.</p>",
+            "solution": "<p>\\(5x=25\\) gives \\(x=5\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-02",
+            "title": "Solve an inequality with a negative coefficient",
+            "prompt": "<p>Solve \\(4-3x>13\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "All values of x",
+              "expected": "(-inf,-3)"
+            },
+            "hint": "<p>Subtract 4, then reverse the inequality when dividing by -3.</p>",
+            "solution": "<p>\\(-3x>9\\) gives \\(x<-3\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-03",
+            "title": "Factorise a quadratic",
+            "prompt": "<p>Factorise \\(x^2-2x-15\\).</p>",
+            "field": {
+              "type": "polynomial",
+              "key": "answer",
+              "label": "Factorised quadratic",
+              "expected": "(x-5)(x+3)",
+              "variables": [
+                "x"
+              ],
+              "form": "factorised"
+            },
+            "hint": "<p>Find two integers whose sum is -2 and product is -15.</p>",
+            "solution": "<p>The integers are \\(-5\\) and 3, giving \\((x-5)(x+3)\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-04",
+            "title": "Find both quadratic roots",
+            "prompt": "<p>Solve \\(2x^2-3x-2=0\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "All roots",
+              "expected": "{-1/2,2}"
+            },
+            "hint": "<p>Factor into two linear expressions and solve both equations.</p>",
+            "solution": "<p>\\((2x+1)(x-2)=0\\), so \\(x=-1/2\\) or \\(x=2\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-05",
+            "title": "Evaluate two moduli",
+            "prompt": "<p>Evaluate \\(|-9|+|4-10|\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Exact value",
+              "expected": "15"
+            },
+            "hint": "<p>Evaluate the expression inside each modulus first.</p>",
+            "solution": "<p>\\(|-9|=9\\) and \\(|4-10|=6\\), so the total is 15.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-06",
+            "title": "Locate the vertex of a linear modulus graph",
+            "prompt": "<p>Find the x-coordinate of the vertex of \\(y=|3x+5|\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Horizontal coordinate of the vertex",
+              "expected": "-5/3"
+            },
+            "hint": "<p>Set the expression inside the modulus equal to zero.</p>",
+            "solution": "<p>\\(3x+5=0\\) gives \\(x=-5/3\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-07",
+            "title": "Read distinct roots from factors",
+            "prompt": "<p>Give the distinct x-coordinates where \\(y=(x+4)(x-2)^2\\) meets the horizontal axis.</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "Horizontal intercept values",
+              "expected": "{-4,2}"
+            },
+            "hint": "<p>Set each different factor equal to zero. A repeat gives the same root.</p>",
+            "solution": "<p>The distinct values are \\(-4\\) and 2.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-08",
+            "title": "Find a vertical intercept",
+            "prompt": "<p>Find the height where \\(y=2(x-1)(x+3)(x-4)\\) meets the vertical axis.</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Vertical intercept height",
+              "expected": "24"
+            },
+            "hint": "<p>At a vertical intercept the horizontal coordinate is zero.</p>",
+            "solution": "<p>\\(y=2(-1)(3)(-4)=24\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-09",
+            "title": "Read a minimum from completed-square form",
+            "prompt": "<p>Find the minimum of \\(f(x)=3(x+2)^2-7\\).</p>",
+            "field": {
+              "type": "number",
+              "key": "answer",
+              "label": "Minimum value",
+              "expected": "-7"
+            },
+            "hint": "<p>The square is smallest when it equals zero.</p>",
+            "solution": "<p>At \\(x=-2\\) the square vanishes and the minimum is \\(-7\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-eig-diag-10",
+            "title": "Reverse a squared substitution",
+            "prompt": "<p>If \\(u=x^2\\), solve \\(u=16\\) for all real x.</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "All real values of x",
+              "expected": "{-4,4}"
+            },
+            "hint": "<p>Both signs square to the same positive value.</p>",
+            "solution": "<p>\\(x^2=16\\) gives \\(x=-4\\) or \\(x=4\\).</p>"
+          }
+        ]
+      },
+      {
         "id": "constant-level",
         "title": "What does a constant modulus level mean?",
         "label": "Constant level",
@@ -60,6 +215,11 @@
             },
             "solution": "<p>Resolve the two possible signs. Check the candidates in the original equation.</p><p>Use \\(4 x - 16=\\pm 8\\) and solve both linear equations.</p><p>Final answer: \\(\\{2, 6\\}\\).</p>",
             "hint": "<p>Resolve the two possible signs. Check the candidates in the original equation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -142,6 +302,16 @@
                 "feedback": "<p>A candidate fails when the right side of the original equation is negative.</p>"
               }
             ]
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -252,6 +422,32 @@
           "<p>Resolve the two possible signs. Check the candidates in the original equation.</p>",
           "<p>Either \\(4 x - 16=5 x - 45\\) or \\(4 x - 16=45 - 5 x\\).</p>",
           "<p>Final answer: \\(\\{\\frac{61}{9}, 29\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Isolate the modulus before using two signs",
+        "question": "<p>Solve \\(2|5 x|+7=19\\) exactly.</p>",
+        "solution": [
+          "<p>Subtract 7 and divide by 2 to obtain \\(|5x|=6\\).</p>",
+          "<p>Solve \\(5x=6\\) and \\(5x=-6\\). Both values satisfy the original equation.</p>",
+          "<p>The solutions are \\(x=\\pm6/5\\).</p>"
+        ]
+      },
+      {
+        "title": "Check the sign of a moving right-hand side",
+        "question": "<p>Solve \\(|x+3|=2x-6\\). State the restriction imposed by the right-hand side and explain why any other candidate fails.</p>",
+        "solution": [
+          "<p>Require \\(2x-6\\ge0\\), so \\(x\\ge3\\). There \\(x+3\\) is positive.</p>",
+          "<p>Solving \\(x+3=2x-6\\) gives \\(x=9\\), which satisfies the original equation.</p>",
+          "<p>The reflected branch would give \\(x=1\\), but it is outside the required region and makes the right-hand side negative.</p>"
+        ]
+      },
+      {
+        "title": "Solve an equality along a whole branch",
+        "question": "<p>Solve \\(|x - 3|=x - 3\\). Describe the coincident graph branch.</p>",
+        "solution": [
+          "<p>For \\(x\\ge3\\), both expressions equal \\(x-3\\). For \\(x<3\\), the left side is positive and the right side is negative.</p>",
+          "<p>The solution is \\([3,\\infty)\\). The graphs share the right-hand branch, including the vertex \\((3,0)\\).</p>"
         ]
       }
     ],
@@ -486,6 +682,11 @@
             },
             "solution": "<p>Use the boundary values and decide which regions satisfy the comparison.</p><p>The left-hand graph is below the right-hand line between the two crossings. At each crossing equality is included.</p><p>Final answer: \\(\\frac{31}{7}\\le x\\le 9\\).</p>",
             "hint": "<p>Use the boundary values and decide which regions satisfy the comparison.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -562,6 +763,11 @@
             },
             "solution": "<p>Use the boundary values and decide which regions satisfy the comparison.</p><p>Both sides of the inequality are non-negative. Squaring gives a quadratic sign comparison. The right-hand side wins in the two outer regions.</p><p>Final answer: \\(x\\le \\frac{189}{25}\\) or \\(x\\ge 45\\).</p>",
             "hint": "<p>Use the boundary values and decide which regions satisfy the comparison.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       }
@@ -619,6 +825,24 @@
           "<p>Both sides are non-negative, so squaring preserves the inequality. Write \\((x-2)^2\\le(4-x)^2\\).</p>",
           "<p>Expand to obtain \\(x^2-4x+4\\le x^2-8x+16\\). The terms \\(x^2\\) cancel, giving \\(4x\\le12\\).</p>",
           "<p>The solution is \\(x\\le3\\). At \\(x=3\\), both original magnitudes are 1, so include the endpoint.</p>"
+        ]
+      },
+      {
+        "title": "Square two nonnegative sides to find an interval",
+        "question": "<p>Solve \\(2\\left|x + 3\\right|\\leq\\left|x - 7\\right|\\). Give the complete solution set.</p>",
+        "solution": [
+          "<p>Both sides are nonnegative, so squaring preserves the inequality.</p>",
+          "<p>Move everything to one side: \\(4(x+3)^2-(x-7)^2=(x+13)(3x-1)\\le0\\).</p>",
+          "<p>A product of the two increasing linear factors is nonpositive between their roots, including equality. The solution is \\([-13,1/3]\\).</p>"
+        ]
+      },
+      {
+        "title": "Split at the sign change instead of squaring blindly",
+        "question": "<p>Solve \\(|x-5|>x+3\\). Give the full solution set and explain why direct squaring can fail when \\(x<-3\\).</p>",
+        "solution": [
+          "<p>For \\(x<-3\\), the right side is negative, so all those values satisfy the original comparison.</p>",
+          "<p>For \\(-3\\le x<5\\), solve \\(5-x>x+3\\), giving \\(x<1\\). For \\(x\\ge5\\), \\(x-5>x+3\\) is impossible.</p>",
+          "<p>The union is \\(x<1\\). Squaring a negative right side can make it positive and alter the comparison.</p>"
         ]
       }
     ],
@@ -793,6 +1017,11 @@
             },
             "solution": "<p>Split a modulus equality into two signed levels.</p><p>The two levels give \\((x-4)^2=9\\) and \\((x-4)^2=81\\).</p><p>Final answer: \\(\\{-5, 1, 7, 13\\}\\).</p>",
             "hint": "<p>Split a modulus equality into two signed levels.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -846,6 +1075,11 @@
             },
             "solution": "<p>Compare the signed quadratic with both a positive level and its negative.</p><p>Keep the graph between the two signed levels, including the endpoints.</p><p>Final answer: \\(-3\\le x\\le 2\\) or \\(8\\le x\\le 13\\).</p>",
             "hint": "<p>Compare the signed quadratic with both a positive level and its negative.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -956,6 +1190,24 @@
           "<p>Compare the signed quadratic with both a positive level and its negative.</p>",
           "<p>The absolute value is large both outside the wider boundaries and in the middle where the original quadratic falls below the negative level.</p>",
           "<p>Final answer: \\(x<-1\\), \\(1<x<7\\) or \\(x>9\\).</p>"
+        ]
+      },
+      {
+        "title": "Count a tangent intersection once",
+        "question": "<p>Solve \\(\\left|\\left(x - 1\\right)^{2} - 36\\right|=36\\) exactly.</p>",
+        "solution": [
+          "<p>Set \\((x-1)^2-36=36\\) or \\((x-1)^2-36=-36\\).</p>",
+          "<p>The first gives \\(x=1\\pm6\\sqrt2\\). The second gives \\(x=1\\) only.</p>",
+          "<p>There are three distinct solutions.</p>"
+        ]
+      },
+      {
+        "title": "Intersect lower and upper bounds before taking square roots",
+        "question": "<p>Solve \\(\\left|\\left(x - 1\\right)^{2} - 36\\right|\\leq5\\). Give the complete solution set.</p>",
+        "solution": [
+          "<p>The modulus condition means \\(-5\\le (x-1)^2-36\\le5\\).</p>",
+          "<p>Therefore \\(31\\le(x-1)^2\\le41\\). The inner bound excludes the interval around 1.</p>",
+          "<p>The result is \\([1-\\sqrt{41},1-\\sqrt{31}]\\cup[1+\\sqrt{31},1+\\sqrt{41}]\\).</p>"
         ]
       }
     ],
@@ -1183,6 +1435,11 @@
             },
             "solution": "<p>Evaluate the polynomial at zero.</p><p>Use all three factors when calculating \\(f(0)\\).</p><p>Final answer: \\(36\\).</p>",
             "hint": "<p>Evaluate the polynomial at zero.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1244,6 +1501,11 @@
             },
             "solution": "<p>Use each distinct factor to establish where the sign changes.</p><p>The positive parts are retained. Reflect the negative sections in the x-axis.</p><p>Final answer: Yes.</p>",
             "hint": "<p>Use each distinct factor to establish where the sign changes.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -1301,6 +1563,24 @@
           "<p>Use each distinct factor to establish where the sign changes.</p>",
           "<p>The positive parts are retained. Reflect the negative sections in the x-axis.</p>",
           "<p>Final answer: Yes.</p>"
+        ]
+      },
+      {
+        "title": "Label a touch and a crossing before drawing",
+        "question": "<p>Sketch \\(y=4 \\left(x - 6\\right) \\left(x + 5\\right)^{2}\\), labelling the axis intercepts. Indicate the direction of both ends and whether each root is crossed or touched.</p>",
+        "solution": [
+          "<p>The double root \\(x=-5\\) touches the axis. The simple root \\(x=6\\) crosses it.</p>",
+          "<p>At \\(x=0\\), \\(y=4(-6)(25)=-600\\).</p>",
+          "<p>The leading term is \\(4x^3\\), so the left end goes down and the right end goes up.</p>"
+        ]
+      },
+      {
+        "title": "Reflect only the parts below the horizontal axis",
+        "question": "<p>Sketch \\(y=4 \\left(x - 6\\right) \\left(x - 2\\right) \\left(x + 5\\right)\\), labelling the axis intercepts. Hence sketch its modulus and state which intervals must be reflected.</p>",
+        "solution": [
+          "<p>The original cubic crosses at \\(-5,2,6\\). It passes through \\((0,240)\\).</p>",
+          "<p>The positive leading coefficient gives a rising right tail. The sign changes at each crossing.</p>",
+          "<p>Reflect \\(x<-5\\) and \\(2<x<6\\). The modulus keeps the horizontal intercepts and has a corner at each.</p>"
         ]
       }
     ],
@@ -1536,6 +1816,11 @@
             },
             "solution": "<p>Use the crossings as the boundaries of regions. Compare the graph with the horizontal line within each region.</p><p>Read the part between the first two crossings and the part after the third. Equality includes all three endpoints.</p><p>Final answer: \\(-20\\le x\\le 13\\) or \\(x\\ge 19\\).</p>",
             "hint": "<p>Use the crossings as the boundaries of regions. Compare the graph with the horizontal line within each region.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1589,6 +1874,11 @@
             },
             "solution": "<p>Use the crossings as the boundaries of regions. Compare the graph with the horizontal line within each region.</p><p>Read the interval before the first crossing and the gap between the second and third. Exclude all three crossings themselves.</p><p>Final answer: \\(x<-19\\) or \\(14<x<20\\).</p>",
             "hint": "<p>Use the crossings as the boundaries of regions. Compare the graph with the horizontal line within each region.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       }
@@ -1646,6 +1936,24 @@
           "<p>Use the crossings as the boundaries of regions. Compare the graph with the horizontal line within each region.</p>",
           "<p>Read the interval before the first crossing and the gap between the second and third. Exclude all three crossings themselves.</p>",
           "<p>Final answer: \\(x<-21\\) or \\(12<x<18\\).</p>"
+        ]
+      },
+      {
+        "title": "Use a nonzero horizontal line to read two intervals",
+        "question": "<p>The graph of \\(f(x)=7 x - \\left(x - 1\\right)^{3} - 7\\) is supplied. Use the graph to solve \\(f(x)\\leq6\\). Give all solution intervals, including any isolated points. Read noninteger boundaries to the nearest 0.1 where needed.</p><img src=\"/assets/study/0606/equations-inequalities-graphs/m4u-0606-eig-f03-03-ex-given.svg\" width=\"620\" height=\"310\" alt=\"Cubic curve on coordinate axes. The horizontal scale is marked in whole units.\">",
+        "solution": [
+          "<p>Draw \\(y=6\\). It meets the cubic at \\(x=-2,2,3\\).</p>",
+          "<p>The curve is on or below the line between \\(-2\\) and 2 and from 3 onwards.</p>",
+          "<p>The inclusive condition gives \\([-2,2]\\cup[3,\\infty)\\).</p>"
+        ]
+      },
+      {
+        "title": "Retain a single touching point at a nonzero level",
+        "question": "<p>The graph of \\(f(x)=\\left(x - 2\\right)^{2} \\left(x + 1\\right)\\) is supplied. Use the graph to solve \\(f(x)\\geq4\\). Give all solution intervals, including any isolated points. Read noninteger boundaries to the nearest 0.1 where needed.</p><img src=\"/assets/study/0606/equations-inequalities-graphs/m4u-0606-eig-f05-03-ex-given.svg\" width=\"620\" height=\"310\" alt=\"Cubic curve on coordinate axes. The horizontal scale is marked in whole units.\">",
+        "solution": [
+          "<p>Draw \\(y=4\\). It touches the graph at \\(x=0\\) and crosses it at \\(x=3\\).</p>",
+          "<p>The graph is below the line on either side of 0, so the touch contributes just one value, by equality.</p>",
+          "<p>Include all values from 3 onwards as well. The answer is \\(\\{0\\}\\cup[3,\\infty)\\).</p>"
         ]
       }
     ],
@@ -1813,6 +2121,21 @@
             },
             "solution": "<p>Back-substitute each valid value into the original unknown.</p><p>\\(-4\\) cannot be a square root. Square \\(4\\) to recover the input.</p><p>Final answer: \\(\\{16\\}\\).</p>",
             "hint": "<p>Back-substitute each valid value into the original unknown.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -1986,6 +2309,33 @@
           "<p>Factor the quadratic and solve both factors.</p>",
           "<p>Use \\(\\left(u - 4\\right) \\left(u + 3\\right)=0\\).</p>",
           "<p>Final answer: \\(\\{-3, 4\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Keep zero when reversing a substitution",
+        "question": "<p>Solve \\(x^{4} - 25 x^{2} = 0\\) over the reals. Choose a substitution, state its restrictions and recover every valid root.</p>",
+        "solution": [
+          "<p>With \\(u=x^2\\ge0\\), write \\(u(u-25)=0\\).</p>",
+          "<p>Both \\(u=0\\) and \\(u=25\\) are allowed. For \\(u=0\\) use \\(x=0\\); for \\(u=25\\) use both signs.</p>",
+          "<p>The complete set is \\(\\{-5,0,5\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Discard a negative square-root substitute",
+        "question": "<p>Solve \\(- 2 \\sqrt{x} + x - 24 = 0\\) over the reals. Choose a substitution, state its restrictions and recover every valid root.</p>",
+        "solution": [
+          "<p>The original domain is \\(x\\ge0\\). Put \\(u=\\sqrt{x}\\ge0\\).</p>",
+          "<p>Then \\((u-6)(u+4)=0\\). Reject \\(u=-4\\) because a principal square root is nonnegative.</p>",
+          "<p>From \\(u=6\\) get \\(x=36\\), which fits the original equation.</p>"
+        ]
+      },
+      {
+        "title": "Preserve restrictions in a reciprocal substitution",
+        "question": "<p>Solve \\(\\frac{24}{(x - 1)^2}-\\frac{10}{x - 1}+1=0\\) over the reals. Choose a substitution, state its restrictions and recover every valid root.</p>",
+        "solution": [
+          "<p>Require \\(x\\ne1\\) and set \\(u=1/(x-1)\\ne0\\).</p>",
+          "<p>The quadratic is \\((6u-1)(4u-1)=0\\), so \\(u=1/6\\) or \\(u=1/4\\).</p>",
+          "<p>Returning to \\(x\\) gives 7 or 5; neither is excluded.</p>"
         ]
       }
     ],
