@@ -5,6 +5,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("percentage-value") }).strict(),
   z.object({ kind: z.literal("integer-ratio") }).strict(),
   z.object({ kind: z.literal("standard-form") }).strict(),
   z.object({ kind: z.literal("ordinary-decimal") }).strict(),
@@ -154,6 +155,10 @@ export function checkIgcseFormat(
   switch (format.kind) {
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
+    case "percentage-value": {
+      const value = raw.replace(/%$/, "").trim();
+      return !value.includes("%") && compareRationalValues(value, expected) === 0;
+    }
     case "integer-ratio": {
       if (raw.length > 200) return false;
       const parts = raw.split(/\s*[:∶]\s*/);

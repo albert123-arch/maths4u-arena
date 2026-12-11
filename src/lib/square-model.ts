@@ -25,6 +25,7 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
     case "0580-number-limits-of-accuracy": return topic.version !== "1.0.1" ? "Limits of accuracy paper practice" : undefined;
     case "0580-number-ratio-proportion": return topic.version !== "1.0.1" ? "Ratio and proportion paper practice" : undefined;
     case "0580-number-rates": return topic.version !== "1.0.0" ? "Rates paper practice" : undefined;
+    case "0580-number-percentages": return topic.version === "1.1.0" ? "Percentages paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic) {
@@ -32,6 +33,8 @@ export function restrictedPaperPractice(topic: QuadraticTopic) {
     return { papers: [2, 3, 4], fallback: "igcse-0580-standard-form-large-numbers" };
   if (topic.packageKey === "0580-number-limits-of-accuracy" && /-(?:sums-products|quotients-decisions)$/.test(topic.lessonId))
     return { papers: [2, 4], fallback: "igcse-0580-bounds-error-intervals" };
+  if (topic.packageKey === "0580-number-percentages" && /-(?:reverse|successive)$/.test(topic.lessonId))
+    return { papers: [2, 4], fallback: "igcse-0580-percentages-change-and-points" };
 }
 export function paperPracticePath(topic: QuadraticTopic, paper: number) {
   const restriction = restrictedPaperPractice(topic);

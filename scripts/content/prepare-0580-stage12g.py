@@ -1964,10 +1964,163 @@ def generate_rates(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def percentage_record(row):
+    record = estimation_record(row)
+    if not row.get('parts'):
+        return record
+    marks = iter(record['mark_scheme'])
+    parts = []
+    for part in row['parts']:
+        remaining = part['marks']
+        parts.append(dict(part,part_id=part['label']))
+        while remaining:
+            criterion = next(marks)
+            criterion['part_id'] = part['label']
+            if isinstance(criterion.get('follow_through'),str):
+                criterion['criterion'] += ' ' + criterion.pop('follow_through')
+            remaining -= criterion['marks']
+            assert remaining >= 0
+    assert next(marks,None) is None
+    return dict(record,parts=parts)
+
+
+def generate_percentages(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '26bb90723032ba79bf53ef9408398ce80e7cbb403d1eebc8a78b6f2e0945953e'
+    slug = 'percentages'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    prior = json.loads((content/(slug+'-curriculum-revision.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['amounts','increase-decrease','change-and-points','reverse','successive']
+    revised = {question['id']:question for question in prior['questions']}
+    seen = {normal(revised.get(q['id'],q)['prompt_html']):q['id'] for q in bank['questions']}
+    reverse_ids = {29,31,33,34,65,66,67,74,75,76,98,118,120}
+    percentage_ids = set(range(41,50)) | {53,54,55,62,68,69,70,74,75,76}
+    duplicates = {33:74,49:47,91:79}
+
+    def percentage_fields(row):
+        fields = estimation_fields(row)
+        if int(row['id'][-3:]) in percentage_ids:
+            assert fields[0]['igcse_format']['kind'] == 'exact-rational'
+            fields[0].update(label='Percentage',igcse_format={'kind':'percentage-value'})
+        return fields
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter13_Percentages/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [percentage_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        by_number = {int(row['id'][-3:]):row for row in rows}
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = {row['topic_key']:key for row,key in zip(source,
+            ['amounts','change-and-points','increase-decrease','increase-decrease','successive'],strict=True)}
+        questions, skipped = [], {}
+        for number,row in by_number.items():
+            if row['type'] in ('diagnostic','test'):
+                continue
+            fingerprint = normal(operations_text(row['question']))
+            kept = by_number[duplicates[number]]['id'] if number in duplicates else seen.get(fingerprint)
+            if kept:
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            key = 'reverse' if number in reverse_ids else mapping[row['topic_key']]
+            assert (key in ('reverse','successive')) == (row['tier']=='Extended only')
+            question = operations_question(row,key,short_fields=percentage_fields)
+            question['paper_numbers'] = paper_numbers(row)
+            questions.append(question)
+        assert all(kept in seen.values() for kept in skipped.values())
+
+        revision = archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8')
+        summary = re.split(r'\n(?=## )',revision)[1:]
+        assert len(summary)==5
+        revision_for = dict(amounts=summary[0], **{'change-and-points':summary[1],
+            'increase-decrease':summary[2]+'\n'+summary[3]},reverse=summary[4],successive=summary[4])
+        lessons = {uid:dict(sections=[],examples=[],extraPractice=[],
+                           revision=dict(baseline[uid]['revision'],body=operations_text(revision_for[key])))
+                   for key,uid in active.items()}
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        assert len(catalogue)==6
+        extended = source[4]
+        reverse_mistake, successive_mistakes = extended['common_mistakes'].split('. ',1)
+        reverse = dict(extended,title='Reverse percentages',objectives=extended['objectives'][:1],
+                      key_ideas=extended['key_ideas'][:1],worked_examples=extended['worked_examples'][:2],
+                      common_mistakes=reverse_mistake+'.',exam_tip='Write the multiplier equation first.',
+                      summary='Recover the original by dividing by the multiplier.',your_turn=extended['your_turn'][:1])
+        successive = dict(extended,title='Repeated percentage change',objectives=extended['objectives'][1:],
+                         key_ideas=extended['key_ideas'][1:],worked_examples=extended['worked_examples'][2:],
+                         common_mistakes=successive_mistakes,stop_think=None,your_turn=extended['your_turn'][1:])
+        sections = [
+            ('amounts',source[0],'percentage-bar',35), ('change-and-points',source[1],'reference',42),
+            ('increase-decrease',source[2],'change',50), ('increase-decrease',source[3],'interest',59),
+            ('reverse',reverse,'reverse',65), ('successive',successive,'repeated',70),
+        ]
+        by_id = {question['id']:question for question in questions}
+        for key,row,model_id,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+model_id
+            layout = lessons[uid]
+            model = catalogue[model_id]
+            is_extended = model['extended']
+            tier = 'extended' if is_extended else 'core'
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=operations_text(row['prerequisites'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+            blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(row['title']))))
+            for item in row['worked_examples']:
+                index = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {index+1}',question=operations_text(item['question']),
+                                               solution=[operations_text(item['solution'])]))
+                blocks.append(dict(kind='example',index=index,tryFirst=True))
+            check = by_id[by_number[check_number]['id']]
+            assert check['lesson'] == key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=operations_text(stop['question']+'\n\n'+stop['answer'])))
+            blocks.append(dict(kind='percentagesLab',id=section_id+'-explorer',lab=model_id,title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=operations_text(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=operations_text(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,
+                level='extension' if is_extended else 'core',syllabusTier=tier,
+                intro=operations_text('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        lessons[active['amounts']]['sections'].append(lesson_paper(archive,prefix,'0580-percentages-diagnostic',
+            'Prerequisite diagnostic',12,[row for row in rows if row['type']=='diagnostic'],
+            'Complete these ten questions before studying the chapter.','core',operations_text,mark=operations_marks))
+        mixed_ids = {skipped.get(uid,uid) for uid in load('questions/Mixed_Practice.json')['question_ids']}
+        for name,paper,key,tier in [('A',3,'change-and-points','core'),('B',4,'successive','extended')]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(paper in paper_numbers(row) for row in test)
+            target = lessons[active[key]]['sections']
+            section = lesson_paper(archive,prefix,'0580-percentages-test-'+name,'Chapter Test '+name,40,test,
+                f'{tier.capitalize()} · Calculator permitted. Allow 40 minutes for 30 marks. Show your working.',tier,
+                operations_text,True,mark=operations_marks)
+            target.append(dict(section,paperNumbers=[paper]))
+            mixed = sorted((row for row in rows if row['id'] in mixed_ids and (row['tier']=='Extended only')==(tier=='extended')),
+                           key=lambda row:sha256(row['id'].encode()).hexdigest())
+            section = lesson_paper(archive,prefix,'0580-percentages-mixed-'+tier,
+                'Extended mixed practice' if tier=='extended' else 'Mixed practice',25,mixed,
+                'Choose a method before opening the worked solution.',tier,operations_text,mark=operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],mixed,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+            target.append(section)
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
-                 '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates}.get(
+                 '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
+                 '--percentages': generate_percentages}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

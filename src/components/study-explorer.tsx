@@ -51,10 +51,13 @@ const EstimationExplorer = dynamic(() => import("./estimation-explorer"));
 const LimitsOfAccuracyExplorer = dynamic(() => import("./limits-of-accuracy-explorer"));
 const RatioProportionExplorer = dynamic(() => import("./ratio-proportion-explorer"));
 const IgcseRatesExplorer = dynamic(() => import("./igcse-rates-explorer"));
+const IgcsePercentagesExplorer = dynamic(() => import("./igcse-percentages-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "percentagesLab":
+      return <IgcsePercentagesExplorer key={block.id} {...block} />;
     case "ratesLab":
       return <IgcseRatesExplorer key={block.id} {...block} />;
     case "ratioLab":
