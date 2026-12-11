@@ -598,6 +598,22 @@
         "intro": "<p>Take the leading coefficient out of the variable terms. Halve the new coefficient of x and square it.</p>",
         "blocks": [
           {
+            "kind": "completingSquare",
+            "id": "build-a-completed-square"
+          },
+          {
+            "kind": "check",
+            "id": "0606-completing-square-transfer",
+            "title": "Transfer the method to a negative inner coefficient",
+            "prompt": "<p>Write \\(2x^2-10x+9\\) in the form \\(2(x-h)^2+k\\). Enter the exact values of \\(h\\) and \\(k\\).</p>",
+            "fields": [
+              { "type": "number", "key": "h", "label": "h", "expected": "5/2" },
+              { "type": "number", "key": "k", "label": "k", "expected": "-7/2" }
+            ],
+            "hint": "<p>After factoring 2 from the variable terms, halve −5. Remember that the new square term is multiplied by 2.</p>",
+            "solution": "<p>\\(2x^2-10x+9=2(x-\\frac52)^2-\\frac72\\). The square supplies a constant of \\(2(\\frac52)^2=\\frac{25}{2}\\), so the outside constant must be \\(9-\\frac{25}{2}=-\\frac72\\).</p>"
+          },
+          {
             "kind": "key",
             "html": "<p>Restore the constant so the new expression expands to the starting one.</p>",
             "figure": {

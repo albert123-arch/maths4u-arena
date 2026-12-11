@@ -10,6 +10,7 @@ const PgfExplorer = dynamic(() => import("./pgf-explorer"));
 const MotionExplorer = dynamic(() => import("./motion-explorer"));
 const HookeExplorer = dynamic(() => import("./hooke-explorer"));
 const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
+const CompletingSquareExplorer = dynamic(() => import("./completing-square-explorer"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
@@ -213,6 +214,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <RepresentationExplorer key={block.id} lab={block.lab} />;
     case "parabola":
       return <ParabolaExplorer />;
+    case "completingSquare":
+      return <CompletingSquareExplorer />;
     case "inverseReflection":
       return <InverseReflectionExplorer />;
     case "lineCircle":

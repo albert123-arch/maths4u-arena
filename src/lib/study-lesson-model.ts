@@ -27,6 +27,7 @@ export type SketchCurvesVariant = { id: string; axes: string; reference: string;
 
 export type StudyBlock =
   | { kind: "parabola"; id: string }
+  | { kind: "completingSquare"; id: string }
   | { kind: "inverseReflection"; id: string }
   | { kind: "lineCircle"; id: string }
   | { kind: "arcChord"; id: string }
