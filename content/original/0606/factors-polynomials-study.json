@@ -378,6 +378,72 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "polynomial-product-workbench",
+        "title": "Build an expanded polynomial",
+        "label": "Product lab",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-polynomial-product-workbench",
+            "title": "Build a polynomial product",
+            "prompt": "<p>Expand \\((2x^2-3x+4)(2x-5)\\) by finding the product rows and then combining them.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-poly-workbench-rows",
+                "title": "Find the two product rows",
+                "prompt": "<p>Multiply the entire first bracket by \\(2x\\) and by \\(-5\\).</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "first",
+                    "label": "Product with 2x",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x^3 - 6*x^2 + 8*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "second",
+                    "label": "Product with −5",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-10*x^2 + 15*x - 20"
+                  }
+                ],
+                "hint": "<p>Multiply both the coefficient and the power in every term.</p>",
+                "solution": "<p>The rows are \\(4x^3-6x^2+8x\\) and \\(-10x^2+15x-20\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-poly-workbench-sum",
+                "title": "Combine the product rows",
+                "prompt": "<p>Give the expanded polynomial in descending powers of x.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "result",
+                    "label": "Expanded polynomial",
+                    "variables": [
+                      "x"
+                    ],
+                    "form": "expanded",
+                    "expected": "4x^3-16x^2+23x-20"
+                  }
+                ],
+                "hint": "<p>Add only terms with matching powers.</p>",
+                "solution": "<p>After adding the two rows, the result is \\(4x^3-16x^2+23x-20\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -750,6 +816,466 @@
             },
             "solution": "<p>The remainder is the constant left when division can go no further.</p><p>The same result follows by evaluating \\(P(\\frac{5}{4})\\) since the divisor is zero there.</p><p>Final answer: \\(0\\).</p>",
             "hint": "<p>The remainder is the constant left when division can go no further.</p>"
+          }
+        ]
+      },
+      {
+        "id": "division-row-lab",
+        "title": "Build the rows of polynomial long division",
+        "label": "Division lab",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-division-nonmonic",
+            "title": "Divide by a non-monic expression",
+            "prompt": "<p>Divide \\(4 x^{3} - 6 x^{2} + 5 x + 10\\) by \\(2 x + 1\\). Enter exact values at every step. Use 0 for a zero polynomial.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-division-nonmonic-row-1",
+                "title": "Complete division row 1",
+                "prompt": "<p>The current polynomial is \\(4 x^{3} - 6 x^{2} + 5 x + 10\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "2*x^2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x^3 + 2*x^2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-8*x^2 + 5*x + 10"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(2 x^{2}\\), so subtract \\(4 x^{3} + 2 x^{2}\\). The subtraction leaves \\(- 8 x^{2} + 5 x + 10\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-nonmonic-row-2",
+                "title": "Complete division row 2",
+                "prompt": "<p>The current polynomial is \\(- 8 x^{2} + 5 x + 10\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-4*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-8*x^2 - 4*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "9*x + 10"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(- 4 x\\), so subtract \\(- 8 x^{2} - 4 x\\). The subtraction leaves \\(9 x + 10\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-nonmonic-row-3",
+                "title": "Complete division row 3",
+                "prompt": "<p>The current polynomial is \\(9 x + 10\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "9/2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "9*x + 9/2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "11/2"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(\\frac{9}{2}\\), so subtract \\(9 x + \\frac{9}{2}\\). The subtraction leaves \\(\\frac{11}{2}\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-nonmonic-finish",
+                "title": "Give the quotient and remainder",
+                "prompt": "<p>Decide whether to stop. Give the full quotient and remainder.</p>",
+                "fields": [
+                  {
+                    "type": "choice",
+                    "key": "action",
+                    "label": "Next action",
+                    "options": {
+                      "stop": "Stop dividing",
+                      "continue": "Continue dividing"
+                    },
+                    "expected": "stop"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "quotient",
+                    "label": "Full quotient",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "2*x^2 - 4*x + 9/2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remainder",
+                    "label": "Remainder",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "11/2"
+                  }
+                ],
+                "hint": "<p>Compare the degree of the remainder with the degree of the divisor.</p>",
+                "solution": "<p>Stop because the remainder has lower degree than the divisor. The division identity is \\(4 x^{3} - 6 x^{2} + 5 x + 10=\\left(2 x + 1\\right)\\left(2 x^{2} - 4 x + \\frac{9}{2}\\right)+\\left(\\frac{11}{2}\\right)\\).</p>"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-division-missing",
+            "title": "Keep a missing power aligned",
+            "prompt": "<p>Divide \\(x^{3} + 7 x - 9\\) by \\(x - 4\\). Enter exact values at every step. Use 0 for a zero polynomial.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-division-missing-slot",
+                "title": "Supply the missing coefficient",
+                "prompt": "<p>Enter the coefficient of \\(x^2\\) in the dividend.</p>",
+                "fields": [
+                  {
+                    "type": "number",
+                    "key": "coefficient",
+                    "label": "Coefficient of x squared",
+                    "expected": "0"
+                  }
+                ],
+                "hint": "<p>Which number times x squared leaves the polynomial unchanged here?</p>",
+                "solution": "<p>The coefficient of the missing power is zero. Keep its column in the division.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-missing-row-1",
+                "title": "Complete division row 1",
+                "prompt": "<p>The current polynomial is \\(x^{3} + 7 x - 9\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "x^2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "x^3 - 4*x^2"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x^2 + 7*x - 9"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(x^{2}\\), so subtract \\(x^{3} - 4 x^{2}\\). The subtraction leaves \\(4 x^{2} + 7 x - 9\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-missing-row-2",
+                "title": "Complete division row 2",
+                "prompt": "<p>The current polynomial is \\(4 x^{2} + 7 x - 9\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x^2 - 16*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "23*x - 9"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(4 x\\), so subtract \\(4 x^{2} - 16 x\\). The subtraction leaves \\(23 x - 9\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-missing-row-3",
+                "title": "Complete division row 3",
+                "prompt": "<p>The current polynomial is \\(23 x - 9\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "23"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "23*x - 92"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "83"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(23\\), so subtract \\(23 x - 92\\). The subtraction leaves \\(83\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-missing-finish",
+                "title": "Give the quotient and remainder",
+                "prompt": "<p>Decide whether to stop. Give the full quotient and remainder.</p>",
+                "fields": [
+                  {
+                    "type": "choice",
+                    "key": "action",
+                    "label": "Next action",
+                    "options": {
+                      "stop": "Stop dividing",
+                      "continue": "Continue dividing"
+                    },
+                    "expected": "stop"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "quotient",
+                    "label": "Full quotient",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "x^2 + 4*x + 23"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remainder",
+                    "label": "Remainder",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "83"
+                  }
+                ],
+                "hint": "<p>Compare the degree of the remainder with the degree of the divisor.</p>",
+                "solution": "<p>Stop because the remainder has lower degree than the divisor. The division identity is \\(x^{3} + 7 x - 9=\\left(x - 4\\right)\\left(x^{2} + 4 x + 23\\right)+\\left(83\\right)\\).</p>"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-division-quadratic",
+            "title": "Divide by a quadratic",
+            "prompt": "<p>Divide \\(2 x^{3} - x^{2} - 7 x + 10\\) by \\(x^{2} + x - 4\\). Enter exact values at every step. Use 0 for a zero polynomial.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-division-quadratic-row-1",
+                "title": "Complete division row 1",
+                "prompt": "<p>The current polynomial is \\(2 x^{3} - x^{2} - 7 x + 10\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "2*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "2*x^3 + 2*x^2 - 8*x"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-3*x^2 + x + 10"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(2 x\\), so subtract \\(2 x^{3} + 2 x^{2} - 8 x\\). The subtraction leaves \\(- 3 x^{2} + x + 10\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-quadratic-row-2",
+                "title": "Complete division row 2",
+                "prompt": "<p>The current polynomial is \\(- 3 x^{2} + x + 10\\). Give the next quotient term, its product with the divisor and the polynomial left after subtraction.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "term",
+                    "label": "Next quotient term",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-3"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "product",
+                    "label": "Product row",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "-3*x^2 - 3*x + 12"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remaining",
+                    "label": "Result of subtraction",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x - 2"
+                  }
+                ],
+                "hint": "<p>Divide leading terms. Multiply by the entire divisor and subtract the entire product row.</p>",
+                "solution": "<p>The next term is \\(-3\\), so subtract \\(- 3 x^{2} - 3 x + 12\\). The subtraction leaves \\(4 x - 2\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-division-quadratic-finish",
+                "title": "Give the quotient and remainder",
+                "prompt": "<p>Decide whether to stop. Give the full quotient and remainder.</p>",
+                "fields": [
+                  {
+                    "type": "choice",
+                    "key": "action",
+                    "label": "Next action",
+                    "options": {
+                      "stop": "Stop dividing",
+                      "continue": "Continue dividing"
+                    },
+                    "expected": "stop"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "quotient",
+                    "label": "Full quotient",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "2*x - 3"
+                  },
+                  {
+                    "type": "polynomial",
+                    "key": "remainder",
+                    "label": "Remainder",
+                    "variables": [
+                      "x"
+                    ],
+                    "expected": "4*x - 2"
+                  }
+                ],
+                "hint": "<p>Compare the degree of the remainder with the degree of the divisor.</p>",
+                "solution": "<p>Stop because the remainder has lower degree than the divisor. The division identity is \\(2 x^{3} - x^{2} - 7 x + 10=\\left(x^{2} + x - 4\\right)\\left(2 x - 3\\right)+\\left(4 x - 2\\right)\\).</p>"
+              }
+            ]
           }
         ]
       }

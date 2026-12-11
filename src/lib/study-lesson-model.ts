@@ -26,6 +26,7 @@ type StudyLink = { title: string; href: string };
 export type SketchCurvesVariant = { id: string; axes: string; reference: string; check: StudyCheck };
 
 export type StudyBlock =
+  | { kind: "guidedChecks"; id: string; title: string; prompt: string; checks: StudyCheck[] }
   | { kind: "parabola"; id: string }
   | { kind: "completingSquare"; id: string }
   | { kind: "quadraticDecision"; id: string; mode: "signs" | "discriminant" }

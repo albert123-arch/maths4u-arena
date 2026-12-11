@@ -241,7 +241,9 @@ type AuthoredSketchLab = Omit<Extract<StudyBlock, { kind: "sketchCurvesLab" }>, 
 type AuthoredGeometryLab = Omit<Extract<StudyBlock, { kind: "igcseGeometryLab" }>, "variants"> & {
   variants: (GeometryLabVariant & { solution: string })[];
 };
-type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" | "igcseGeometryLab" }> | AuthoredCheck | AuthoredSketchLab | AuthoredGeometryLab;
+type AuthoredGuidedChecks = Omit<Extract<StudyBlock, { kind: "guidedChecks" }>, "checks"> & { checks: AuthoredCheck[] };
+type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" | "igcseGeometryLab" | "guidedChecks" }> |
+  AuthoredCheck | AuthoredSketchLab | AuthoredGeometryLab | AuthoredGuidedChecks;
 type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previousChecks"> & {
   updatedOn: string;
   description: string;
@@ -800,6 +802,10 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
+  if (block.kind === "guidedChecks") return {
+    ...block, prompt: renderContent(block.prompt),
+    checks: block.checks.map(check => publicCheck(check, policy, optionShift(check))),
+  };
   if (block.kind === "igcseGeometryLab") return { ...block, variants: block.variants.map(({ id, label, prediction, figure, construction }) => ({
     id, label, prediction: renderContent(prediction), figure, ...(construction && { construction }),
   })) };
@@ -951,6 +957,7 @@ export const studyCheckRequest = z.object({
 export function gradeStudyCheck(lessonId: string, id: string, answers: string | Record<string, string>, version?: string): StudyCheckResult | undefined {
   const lesson = lessonById(lessonId, version);
   const block = lesson?.sections.flatMap(section => section.blocks).find(b => b.kind === "check" && b.id === id)
+    ?? lesson?.sections.flatMap(section => section.blocks.flatMap(b => b.kind === "guidedChecks" ? b.checks : [])).find(check => check.id === id)
     ?? lesson?.sections.flatMap(section => section.blocks.flatMap(b => b.kind === "sketchCurvesLab" ? b.variants : [])).find(v => v.check.id === id)?.check
     ?? lesson?.extraPractice?.find(b => b.id === id)
     ?? lesson?.previousChecks?.find(b => b.id === id);

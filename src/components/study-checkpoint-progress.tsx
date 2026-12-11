@@ -65,7 +65,8 @@ export function useStudyCheckpoints(lessonId: string, enabled: boolean, session:
 
 export function StudyCheckpointReview({ study, checks }: { study: StudyLesson; checks: Checkpoints }) {
   const available: StudyCheck[] = [
-    ...study.sections.flatMap(section => section.blocks.filter(block => block.kind === "check")),
+    ...study.sections.flatMap(section => section.blocks.flatMap(block =>
+      block.kind === "check" ? [block] : block.kind === "guidedChecks" ? block.checks : [])),
     ...(study.extraPractice ?? []),
     ...(study.previousChecks ?? []),
   ];

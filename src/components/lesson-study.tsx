@@ -108,7 +108,8 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             <MathContent html={section.intro} />
           </header>
           {section.blocks.map((block, i) => (
-            <LessonBlock key={block.kind === "check" ? block.id : i} block={block} lesson={lesson} onCheckpoint={onCheckpoint} session={session} />
+            <LessonBlock key={block.kind === "check" ? block.id : i} block={block} lesson={lesson}
+              checkpoints={block.kind === "guidedChecks" ? checkpoints : undefined} onCheckpoint={onCheckpoint} session={session} />
           ))}
           {section.practiceLinks?.length ? (
             <nav aria-label="Independent practice" className={styles.related}>
@@ -189,8 +190,25 @@ function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").S
   </figure>;
 }
 
-const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
+const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCheckpoint, session }: {
+  block: StudyBlock; lesson: StudyTeaching; checkpoints?: Record<string, StudyCheckpoint>;
+  onCheckpoint?: RecordCheckpoint; session: StudySessionState;
+}) {
   switch (block.kind) {
+    case "guidedChecks": {
+      const next = block.checks.findIndex(check => !checkpoints?.[check.id]?.correct);
+      return <section className="card stack" aria-label={block.title} id={block.id}>
+        <h3>{block.title}</h3>
+        <MathContent html={block.prompt} />
+        <p role="status">{next < 0 ? "All steps complete." : `Step ${next + 1} of ${block.checks.length}`}</p>
+        {block.checks.map((check, i) => {
+          if (next >= 0 && i > next) return null;
+          const step = <YourTurn check={check} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
+          return i === next ? <div key={check.id}>{step}</div> :
+            <details key={check.id}><summary>{check.title ?? "Completed step"}</summary>{step}</details>;
+        })}
+      </section>;
+    }
     case "paperTest":
       return <div data-chapter-test={block.id}>
         {block.print && <p><ButtonLink href={lesson.topic.path + "?view=paper"}>Print question paper (A4)</ButtonLink></p>}
