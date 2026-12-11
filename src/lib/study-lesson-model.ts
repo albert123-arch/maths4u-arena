@@ -27,6 +27,7 @@ export type SketchCurvesVariant = { id: string; axes: string; reference: string;
 
 export type StudyBlock =
   | { kind: "guidedChecks"; id: string; title: string; prompt: string; checks: StudyCheck[] }
+  | { kind: "polynomialDivision"; id: string }
   | { kind: "parabola"; id: string }
   | { kind: "completingSquare"; id: string }
   | { kind: "quadraticDecision"; id: string; mode: "signs" | "discriminant" }
