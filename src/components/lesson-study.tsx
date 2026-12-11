@@ -246,6 +246,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "algebraicFractionsLab":
     case "indicesIILab":
     case "equationsLab":
+    case "inequalitiesLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -306,7 +307,7 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
   </details>;
 }
 
-type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking">>;
+type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
 export function StudyWrittenQuestions({ questions, paper }: {
   questions: StudyPaperQuestion[];
@@ -316,16 +317,22 @@ export function StudyWrittenQuestions({ questions, paper }: {
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const support = !paper || !!solutions;
-  return <>{questions.map(q => <details key={q.id} id={q.id} className="exam-starter">
+  return <>{questions.map(q => {
+    const graphic = solutions?.[q.id]?.solutionGraphic ?? q.solutionGraphic;
+    return <details key={q.id} id={q.id} className="exam-starter">
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks</span></summary>
     <MathContent html={q.question} />
     {support && <>
       {q.hint && <details><summary>Hint</summary><MathContent html={q.hint} /></details>}
-      <details><summary>Worked solution</summary><MathContent html={solutions?.[q.id]?.solution ?? q.solution} /></details>
+      <details><summary>Worked solution</summary><MathContent html={solutions?.[q.id]?.solution ?? q.solution} />
+        {graphic && <Image unoptimized src={`data:image/svg+xml;base64,${graphic.svgBase64}`} alt={graphic.alt}
+          width={graphic.width} height={graphic.height} style={{maxWidth:"100%",height:"auto"}} />}
+      </details>
       {(solutions?.[q.id]?.marking ?? q.marking) && <details><summary>Marking guidance</summary>
         <MathContent html={(solutions?.[q.id]?.marking ?? q.marking)!} /></details>}
     </>}
-  </details>)}{paper && !support && <>
+    </details>;
+  })}{paper && !support && <>
     <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);
       setFailed(false);

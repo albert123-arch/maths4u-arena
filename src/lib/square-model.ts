@@ -68,6 +68,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return topic.version === "1.1.0" ? "Indices II paper practice" : undefined;
     case "0580-algebra-equations":
       return topic.version === "1.1.0" ? "Equations and formulae paper practice" : undefined;
+    case "0580-algebra-inequalities":
+      return topic.version === "1.1.0" ? "Inequalities paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
@@ -83,6 +85,10 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
     const lesson = topic.lessonId.replace("igcse-0580-equations-","");
     const coreLesson = equationsCoreLessons[lesson];
     if (coreLesson) return { papers: igcseExtendedPapers, fallback: "igcse-0580-equations-"+coreLesson };
+  }
+  if (topic.packageKey === "0580-algebra-inequalities" && topic.version === "1.1.0"
+    && /-(?:solving-linear|chained-inequalities|graph-one-boundary|graph-regions)$/.test(topic.lessonId)) {
+    return { papers: igcseExtendedPapers, fallback: "igcse-0580-inequalities-bounded-number-line" };
   }
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))

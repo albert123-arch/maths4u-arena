@@ -2,6 +2,7 @@
 
 from collections import Counter
 from ast import literal_eval
+from base64 import b64encode
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
@@ -260,7 +261,7 @@ def generate_types(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
-def bank_diagram(archive, prefix, name, uid, role, assets, chapter):
+def bank_diagram(archive, prefix, name, uid, role, assets, chapter, caption=None):
     data, width, height = source_figure(archive, prefix + name)
     # Install exactly the checked bytes independently of git checkout line endings.
     data = data.strip().replace(b'\r', b'').replace(b'\n', b'')
@@ -269,7 +270,7 @@ def bank_diagram(archive, prefix, name, uid, role, assets, chapter):
     path = content / chapter / (digest + '.svg')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-    caption = 'Venn diagram for the question' if role == 'STATEMENT' else 'Completed Venn diagram'
+    caption = caption or ('Venn diagram for the question' if role == 'STATEMENT' else 'Completed Venn diagram')
     assets.append(dict(question_uid=uid, file_id=file_id, path=path.as_posix(), sha256=digest,
                        size=len(data), width=width, height=height, mime='image/svg+xml', role=role, caption=caption))
     return f'<figure><img src="/api/files/{file_id}" alt="{caption}" width="{width}" height="{height}"></figure>'
@@ -3603,6 +3604,234 @@ def generate_equations(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def inequalities_text(text):
+    # Normalise comparison glyphs within TeX and keep complete mixed-format comparisons together.
+    relation = re.compile(r'[≤≥≠]')
+    signs = {'≤':r'\le ','≥':r'\ge ','≠':r'\ne ','−':'-','×':r'\times '}
+    delim = r'(\\\(.*?\\\)|\\\[.*?\\\])'
+    operand = r'(?:\\\([^\n]+?\\\)|[-−]?[0-9a-z]+(?:[.+−-][0-9a-z]+)*(?:/[0-9]+)?)'
+    comparison = re.compile(r'(?P<comparison>(?<![\w\\])'+operand+r'(?:\s*[<>≤≥≠]\s*'+operand+r')+(?![\w\\]))|'+delim)
+
+    def tex(value):
+        return ''.join(signs.get(ch,ch) for ch in value)
+
+    def wrap(match):
+        value = match[0]
+        if match['comparison'] is None or any(len(word)>2 for word in re.findall('[A-Za-z]+',re.sub(r'\\frac|\\left|\\right','',value))):
+            return value
+        return r'\('+tex(value.replace(r'\(','').replace(r'\)',''))+r'\)'
+
+    # Pull neighbouring TeX spans into the same comparison before converting prose.
+    if text.strip() in '<>≤≥≠' and text.strip():
+        return equations_text(r'\('+tex(text.strip())+r'\)')
+    text = comparison.sub(wrap,text)
+    def prose(part):
+        return relation.sub(lambda m:r'\('+signs[m[0]].strip()+r'\)',part)
+
+    return equations_text(''.join(tex(part) if i%2 else prose(part)
+        for i,part in enumerate(re.split(delim,text,flags=re.S))))
+
+
+def generate_inequalities(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '3d55bc140901708eec79c757d7dc899eb247c2709ec0c3496f36cc6ab1b64c4d'
+    slug = 'inequalities'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    markup = inequalities_text
+    all_papers, extended = [1,2,3,4], [2,4]
+    assets, statements = [], {}
+
+    def field(kind,value,label,**options):
+        return dict(key='answer',label=label,type=kind,expected=value,**options)
+
+    def short_fields(row):
+        spec = row['accepted_answer_formats']
+        kind,value = spec['kind'],spec['canonical']
+        if kind=='interval':
+            return [field('set',value,'Solution set',variables=['x'])]
+        if kind=='root-set':
+            return [field('number',json.dumps([int(n) for n in value.split(',')]),'All integer values',
+                          igcse_format={'kind':'set-values'})]
+        assert kind=='exact-number', row['id']
+        return [field('number',value,'Exact answer',igcse_format={'kind':'exact-rational'})]
+
+    def description(spec, solution=False):
+        if spec['kind']=='numberline':
+            if spec['blank'] and not solution:
+                return 'Blank labelled number line'
+            interval = spec['interval']
+            marks = [f"{'Filled' if interval[key+'_closed'] else 'Open'} circle at {interval[key]}"
+                     for key in ('lower','upper') if interval[key] is not None]
+            track = ('A ray extends left' if interval['lower'] is None else 'A ray extends right'
+                     if interval['upper'] is None else 'A segment joins the two circles')
+            return '. '.join([*marks,track])+'.'
+        if spec['blank'] and not solution:
+            return 'Blank labelled coordinate grid'
+        lines = []
+        for line in spec['lines']:
+            a,b,c = (line[k] for k in ('a','b','c'))
+            style = 'Dashed' if line['op'] in '<>' else 'Solid'
+            vertical = b==0
+            if vertical:
+                boundary = f'vertical line at {Fraction(c,a)} on the x-axis'
+            else:
+                boundary = f'line with gradient {Fraction(-a,b)} and y-intercept {Fraction(c,b)}'
+            keep_greater = (line['op'] in ('>','≥'))==((a if vertical else b)>0)
+            shaded = ('left' if keep_greater else 'right') if vertical else ('below' if keep_greater else 'above')
+            lines.append(f'{style} {boundary}. Shaded {shaded}.')
+        return ' '.join(lines)
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter24_Inequalities/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows)==len({row['id'] for row in rows})==120
+        assert all(row['calculator']=='non-calculator' and paper_numbers(row) in (all_papers,extended) for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source]==[row['source_key'] for row in load('coverage/topic_map.json')]
+        destinations = list(active)
+        assert destinations==['one-sided-number-line','bounded-number-line','solving-linear','chained-inequalities','graph-one-boundary','graph-regions']
+        mapping = dict(zip((row['topic_key'] for row in source),destinations,strict=True))
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        seen = {(normal(q['prompt_html']), ''):q['id'] for q in bank['questions'] if '<img' not in q['prompt_html']}
+        previous = {q['id']:q for q in bank['questions']}
+        questions, skipped = {}, {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            uid = row['id']
+            number = int(uid[-3:])
+            spec = row.get('visual_spec',{})
+            if number==71:
+                kept = 'igcse-0580-inequalities-bounded-number-line-P1-0'
+                assert previous[kept]['fields'][0]['expected']==row['correct_answer']=='[0,6]' and '<img' in previous[kept]['prompt_html']
+                skipped[uid] = kept
+                continue
+            fingerprint = (normal(markup(row['question'])),json.dumps(spec,sort_keys=True) if spec else '')
+            if kept := seen.get(fingerprint):
+                skipped[uid] = kept
+                continue
+            seen[fingerprint] = uid
+            key = mapping[row['topic_key']]
+            interval = spec.get('interval',{})
+            if key=='one-sided-number-line' and interval.get('lower') is not None and interval.get('upper') is not None:
+                key = 'bounded-number-line'
+            manual_short = row['type']=='short_answer' and not row['auto_check']
+            question = operations_question(dict(row,type='exam') if manual_short else row,key,short_fields=short_fields,markup=markup)
+            if manual_short:
+                question['title'] = 'Short answer · written review'
+            if row.get('parts'):
+                question['prompt_html'] = '<ol class="parts" type="a">' + ''.join(
+                    f'<li>{markup(part["question"])}<span class="marks">[{part["marks"]}]</span></li>'
+                    for part in row['parts']) + '</ol>'
+            if row.get('visuals'):
+                name, = row['visuals']
+                statement = bank_diagram(archive,prefix,name,uid,'STATEMENT',assets,slug,description(spec))
+                statements[uid] = statement
+                question['prompt_html'] += statement
+            if graphic := row.get('solution_visual'):
+                question['solution_html'] += bank_diagram(archive,prefix,graphic,uid,'SOLUTION',assets,slug,description(spec,True))
+            question['answer_html'] = markup(row['answer_display'])
+            questions[number] = dict(question,paper_numbers=paper_numbers(row))
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        lessons = {}
+        for key,row in zip(destinations,revision,strict=True):
+            uid = active[key]
+            _,body,tip = row.strip().split('\n\n')
+            updated = dict(baseline[uid]['revision'])
+            updated['body'] += markup(body)
+            updated['examTip'] += markup(tip.removeprefix('**Exam tip:** '))
+            lessons[uid] = dict(sections=[],examples=[],extraPractice=[],revision=updated)
+
+        models = [['ineq-ray'],['ineq-integers'],['ineq-flip'],['ineq-compound'],['ineq-point','ineq-interpret'],['ineq-region']]
+        checks = [
+            ('Filled at −7, open at −4. Join the points.',[]),
+            ('The integers are −1, 0, 1, 2 and 3.',[field('number','[-1,0,1,2,3]','All integer values',igcse_format={'kind':'set-values'})]),
+            (r'\(-4x\ge 8\). Divide by \(-4\) and reverse the sign to obtain \(x\le-2\).',
+                [field('set','(-inf,-2]','Solution set',variables=['x'])]),
+            (r'\(3\le 3x<12\), so \(1\le x<4\).',[field('set','[1,4)','Solution set',variables=['x'])]),
+            ('Shade above the solid line.',[]),
+            (r'No. The point gives \(x+y=2\), and equality is excluded.',
+                [field('choice','no','Is the point allowed?',options={'yes':'Yes','no':'No'})]),
+        ]
+        for row,key,model_ids,(solution,fields) in zip(source,destinations,models,checks,strict=True):
+            uid = active[key]
+            layout = lessons[uid]
+            section_id = uid+'-'+model_ids[0]
+            papers = extended if row['extended'] else all_papers
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=markup(row['prerequisites'])),
+                      dict(kind='key',html=markup('\n\n'.join(row['key_ideas'])))]
+            for model_id in model_ids:
+                model = catalogue[model_id]
+                assert model['extended']==row['extended']
+                figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for item in row['worked_examples']:
+                index = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {index+1}',question=markup(item['question']),solution=[markup(item['solution'])]))
+                blocks.append(dict(kind='example',index=index,tryFirst=True))
+            prompt = row['your_turn'][0]['question']
+            if fields:
+                blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=markup(prompt),fields=fields,
+                                   hint=markup(row['exam_tip']),solution=markup(solution)))
+            else:
+                blocks.append(dict(kind='further',title='Try it on paper',html=markup(prompt+'\n\n'+solution)))
+            for model_id in model_ids:
+                model = catalogue[model_id]
+                blocks.append(dict(kind='inequalitiesLab',id=section_id+'-'+model_id,lab=model_id,title=model['name'],controls=model['controls']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=markup(stop['question']+'\n\n'+stop['answer'])))
+            blocks.extend([dict(kind='mistake',html=markup(row['common_mistakes'])),dict(kind='tip',html=markup(row['exam_tip'])),
+                           dict(kind='text',title='Summary',html=markup(row['summary']))])
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier='extended' if papers==extended else 'core',paperNumbers=papers,
+                intro=markup('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,papers=all_papers,gated=False):
+            section = lesson_paper(archive,prefix,'0580-inequalities-'+ident,title,minutes,items,intro,
+                                   'extended' if papers==extended else 'core',markup,gated,operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],items,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+                item['solution'] = markup(row['answer_display']+'\n\n'+row['solution'])
+                if row.get('visuals'):
+                    uid = row['id']
+                    spec = row['visual_spec']
+                    if uid in statements:
+                        item['question'] += statements[uid]
+                    else:
+                        name, = row['visuals']
+                        figure = public_diagram(archive,prefix,Path(name).name,slug)
+                        alt = escape(description(spec),quote=True)
+                        item['question'] += f'<p><img src="{figure["src"]}" alt="{alt}" width="{figure["width"]}" height="{figure["height"]}"></p>'
+                    if graphic := row.get('solution_visual'):
+                        data,width,height = source_figure(archive,prefix+graphic)
+                        item['solutionGraphic'] = dict(svgBase64=b64encode(data).decode('ascii'),alt=description(spec,True),
+                                                       width=width,height=height)
+            return dict(section,paperNumbers=papers)
+
+        first = lessons[active['one-sided-number-line']]['sections']
+        final = lessons[active['bounded-number-line']]['sections']
+        first.append(assessment('diagnostic','Prerequisite diagnostic',12,[row for row in rows if row['type']=='diagnostic'],
+                                'Try the questions for your paper before starting the chapter.'))
+        for name,papers in [('A',all_papers),('B',extended)]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(paper_numbers(row)==papers for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                                    'Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.',papers,True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids']) - skipped.keys()
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values()),assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),assets=len(assets),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -3613,6 +3842,6 @@ if __name__ == '__main__':
                  '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
                  '--algebraic-manipulation': generate_algebraic_manipulation,
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
-                 '--equations': generate_equations}.get(
+                 '--equations': generate_equations, '--inequalities': generate_inequalities}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

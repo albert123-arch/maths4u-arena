@@ -50,7 +50,7 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
       html: explanation && "html" in explanation ? explanation.html : sections[0]?.intro ?? renderContent(summary),
       ...((explanation?.kind === "key") && { figure: explanation.figure }) },
     ...(explorer ? [{ id: "explore", title: "Explore the model", minutes: 4, kind: "explorer" as const, block: explorer }] : []),
-    ...blocks.flatMap(block => (block.kind === "indicesIILab" || block.kind === "equationsLab") && block !== explorer
+    ...blocks.flatMap(block => (block.kind === "indicesIILab" || block.kind === "equationsLab" || block.kind === "inequalitiesLab") && block !== explorer
       ? [{ id: "explore-"+block.lab, title: block.title, minutes: 4, kind: "explorer" as const, block }] : []),
     ...(connected && connected !== explorer ? [{ id: "explore-connected", title: "Explore the connected particles", minutes: 4,
       kind: "explorer" as const, block: connected }] : []),

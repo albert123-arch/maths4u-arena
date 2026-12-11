@@ -77,6 +77,7 @@ export type StudyBlock =
   | { kind: "algebraicFractionsLab"; id: string; lab: import("./igcse-algebraic-fractions-model").AlgebraicFractionsLab; title: string; controls: import("./igcse-algebraic-fractions-model").AlgebraicFractionsControl[] }
   | { kind: "indicesIILab"; id: string; lab: import("./igcse-indices-ii-model").IndicesIILab; title: string; controls: import("./igcse-indices-ii-model").IndicesIIControl[] }
   | { kind: "equationsLab"; id: string; lab: import("./igcse-equations-model").EquationsLab; title: string; controls: import("./igcse-equations-model").EquationsControl[] }
+  | { kind: "inequalitiesLab"; id: string; lab: import("./igcse-inequalities-model").InequalitiesLab; title: string; controls: import("./igcse-inequalities-model").InequalitiesControl[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
@@ -112,6 +113,7 @@ export type StudyPaperQuestion = {
   marks: number;
   question: string;
   solution: string;
+  solutionGraphic?: { svgBase64: string; alt: string; width: number; height: number };
   hint?: string;
   marking?: string;
 };

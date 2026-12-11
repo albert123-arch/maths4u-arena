@@ -158,6 +158,7 @@ import igcsePracticalGraphs from "../../content/original/0580/practical-graphs-s
 import igcseDirectInverse from "../../content/original/0580/algebra-proportion-study.json";
 import igcseSequences from "../../content/original/0580/sequences-study.json";
 import igcseInequalities from "../../content/original/0580/inequalities-study.json";
+import igcseInequalitiesStage12GStudy from "../../content/original/0580/inequalities-stage12g-study.json";
 import igcseEquations from "../../content/original/0580/equations-study.json";
 import igcseEquationsStage12GStudy from "../../content/original/0580/equations-stage12g-study.json";
 import igcseIndicesII from "../../content/original/0580/indices-ii-study.json";
@@ -323,7 +324,8 @@ const numberStudyEditions = {
     ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy, ...igcsePercentagesStage12GStudy,
     ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy,
     ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy,
-    ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy },
+    ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
+    ...igcseInequalitiesStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -598,6 +600,7 @@ function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, 
     ...(!block.gated && {
       hint: q.hint ? renderContent(q.hint) : undefined,
       marking: q.marking ? renderContent(q.marking) : undefined,
+      ...(q.solutionGraphic && { solutionGraphic: q.solutionGraphic }),
     }),
   })) };
   if (block.kind === "check") return publicCheck(block, policy, optionShift(block));
@@ -754,5 +757,6 @@ export function studyPaperSolutions(lessonId: string, id: string, version?: stri
   if (paper?.kind !== "paperTest") return undefined;
   return Object.fromEntries(paper.questions.map(q => [q.id, {
     solution: renderContent(q.solution), ...(q.marking && { marking: renderContent(q.marking) }),
+    ...(q.solutionGraphic && { solutionGraphic: q.solutionGraphic }),
   }]));
 }
