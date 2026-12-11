@@ -2254,6 +2254,267 @@
             "hint": "<p>Factor the quadratic and solve both factors.</p>"
           }
         ]
+      },
+      {
+        "id": "equations-substitution-lab",
+        "title": "Build a valid substitution",
+        "label": "Substitution lab",
+        "minutes": 16,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Track the original domain, the substitute and the return to the original variable. If you use a different valid substitution, show your method in the written practice.</p>",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-eig-sub-square",
+            "title": "Biquadratic with two valid squared values",
+            "prompt": "<p>Solve \\(x^4-29x^2+100=0\\) over the real numbers. Use \\(u\\) for your new variable.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-square-setup",
+                "title": "Choose a substitution and its range",
+                "prompt": "<p>Enter the expression in \\(x\\) that you will call \\(u\\). Give the possible values of \\(u\\) in interval notation.</p>",
+                "fields": [
+                  {
+                    "type": "polynomial",
+                    "key": "sub",
+                    "label": "Expression for u",
+                    "expected": "x^2",
+                    "variables": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "type": "set",
+                    "key": "domain",
+                    "label": "Possible values of u",
+                    "expected": "[0,inf)"
+                  }
+                ],
+                "hint": "<p>Look for a quantity whose square gives \\(x^4\\).</p>",
+                "solution": "<p>Use \\(u=x^2\\). Squaring any real number gives \\(u\\ge0\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-square-equation",
+                "title": "Form and solve the quadratic",
+                "prompt": "<p>Write the equation in \\(u\\), then give all its roots.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "equation",
+                    "label": "Quadratic in u",
+                    "expected": "u^2-29u+100=0",
+                    "variables": [
+                      "u"
+                    ]
+                  },
+                  {
+                    "type": "set",
+                    "key": "roots",
+                    "label": "All roots of the quadratic",
+                    "expected": "{4,25}"
+                  }
+                ],
+                "hint": "<p>Replace \\(x^4\\) with \\(u^2\\) and factor the result.</p>",
+                "solution": "<p>\\(u^2-29u+100=(u-4)(u-25)\\), so the two roots are 4 and 25.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-square-back",
+                "title": "Recover all original roots",
+                "prompt": "<p>List the admissible values of \\(u\\) and then all values of \\(x\\) that solve the original equation.</p>",
+                "fields": [
+                  {
+                    "type": "set",
+                    "key": "admissible",
+                    "label": "Admissible values of u",
+                    "expected": "{4,25}"
+                  },
+                  {
+                    "type": "set",
+                    "key": "values",
+                    "label": "All real values of x",
+                    "expected": "{-5,-2,2,5}"
+                  }
+                ],
+                "hint": "<p>Both squared values are positive. Each gives two original values.</p>",
+                "solution": "<p>Keep 4 and 25. Solving \\(x^2=4\\) or \\(x^2=25\\) gives \\(x=\\pm2\\) or \\(x=\\pm5\\).</p>"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-eig-sub-radical",
+            "title": "Square-root equation with one rejected candidate",
+            "prompt": "<p>Solve \\(x+2\\sqrt{x}-15=0\\) over the real numbers. Use \\(u\\) for your new variable.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-radical-setup",
+                "title": "State the domain and the allowed substitute",
+                "prompt": "<p>Give the real domain of \\(x\\). Choose the expression you will call \\(u\\) and give its possible values.</p>",
+                "fields": [
+                  {
+                    "type": "set",
+                    "key": "x-range",
+                    "label": "Original domain of x",
+                    "expected": "[0,inf)"
+                  },
+                  {
+                    "type": "choice",
+                    "key": "sub",
+                    "label": "Expression for u",
+                    "expected": "radical",
+                    "options": { "radical": "\\(\\sqrt{x}\\)", "linear": "\\(x\\)", "square": "\\(x^2\\)" }
+                  },
+                  {
+                    "type": "set",
+                    "key": "u-range",
+                    "label": "Possible values of u",
+                    "expected": "[0,inf)"
+                  }
+                ],
+                "hint": "<p>For real principal square roots, both the input and output are nonnegative.</p>",
+                "solution": "<p>Require \\(x\\ge0\\). For \\(u=\\sqrt{x}\\), we also require \\(u\\ge0\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-radical-equation",
+                "title": "Keep the full quadratic candidate set",
+                "prompt": "<p>Write the equation in \\(u\\) and enter all of its real roots before rejecting any.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "equation",
+                    "label": "Quadratic in u",
+                    "expected": "u^2+2u-15=0",
+                    "variables": [
+                      "u"
+                    ]
+                  },
+                  {
+                    "type": "set",
+                    "key": "roots",
+                    "label": "All quadratic roots",
+                    "expected": "{-5,3}"
+                  }
+                ],
+                "hint": "<p>Since \\(x=u^2\\), factor the quadratic you get after replacing both occurrences of \\(x\\).</p>",
+                "solution": "<p>\\((u+5)(u-3)=0\\) gives \\(u=-5\\) or \\(u=3\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-radical-back",
+                "title": "Filter and return to x",
+                "prompt": "<p>Enter the allowed value of \\(u\\), then give the complete set of real roots of the original equation.</p>",
+                "fields": [
+                  {
+                    "type": "set",
+                    "key": "admissible",
+                    "label": "Admissible values of u",
+                    "expected": "{3}"
+                  },
+                  {
+                    "type": "set",
+                    "key": "values",
+                    "label": "All real values of x",
+                    "expected": "{9}"
+                  }
+                ],
+                "hint": "<p>A principal square root cannot be negative.</p>",
+                "solution": "<p>Keep \\(u=3\\) and square it to get \\(x=9\\). Substituting gives \\(9+6-15=0\\).</p>"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-eig-sub-reciprocal",
+            "title": "Reciprocal substitution with two excluded values",
+            "prompt": "<p>Solve \\(\\frac{12}{(x-2)^2}-\\frac{7}{x-2}+1=0\\) over the real numbers. Use \\(u\\) for your new variable.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-reciprocal-setup",
+                "title": "Identify both restrictions",
+                "prompt": "<p>Enter the excluded value of \\(x\\), the expression you call \\(u\\), and the excluded value of \\(u\\).</p>",
+                "fields": [
+                  {
+                    "type": "number",
+                    "key": "x-excluded",
+                    "label": "Excluded x value",
+                    "expected": "2"
+                  },
+                  {
+                    "type": "expression",
+                    "key": "sub",
+                    "label": "Expression for u",
+                    "expected": "1/(x-2)",
+                    "variables": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "type": "number",
+                    "key": "u-excluded",
+                    "label": "Excluded u value",
+                    "expected": "0"
+                  }
+                ],
+                "hint": "<p>The reciprocal of a nonzero number is defined and cannot equal zero.</p>",
+                "solution": "<p>\\(x=2\\) makes the denominator zero. Use \\(u=1/(x-2)\\), so \\(u\\ne0\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-reciprocal-equation",
+                "title": "Write an equivalent quadratic",
+                "prompt": "<p>Write the equation in \\(u\\) and enter its complete root set.</p>",
+                "fields": [
+                  {
+                    "type": "equation",
+                    "key": "equation",
+                    "label": "Quadratic in u",
+                    "expected": "12u^2-7u+1=0",
+                    "variables": [
+                      "u"
+                    ]
+                  },
+                  {
+                    "type": "set",
+                    "key": "roots",
+                    "label": "All quadratic roots",
+                    "expected": "{1/4,1/3}"
+                  }
+                ],
+                "hint": "<p>Then \\(1/(x-2)^2=u^2\\). Factor the quadratic in \\(u\\).</p>",
+                "solution": "<p>\\((3u-1)(4u-1)=0\\), so \\(u=1/3\\) or \\(1/4\\). Both values are nonzero.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-eig-sub-reciprocal-back",
+                "title": "Invert both allowed values",
+                "prompt": "<p>Give all allowed values of \\(u\\) and use them to find the original values of \\(x\\).</p>",
+                "fields": [
+                  {
+                    "type": "set",
+                    "key": "admissible",
+                    "label": "Admissible values of u",
+                    "expected": "{1/4,1/3}"
+                  },
+                  {
+                    "type": "set",
+                    "key": "values",
+                    "label": "All real values of x",
+                    "expected": "{5,6}"
+                  }
+                ],
+                "hint": "<p>Rearrange \\(u=1/(x-2)\\) to get \\(x=2+1/u\\).</p>",
+                "solution": "<p>Substituting \\(u=1/3\\) gives \\(x=5\\) and \\(u=1/4\\) gives \\(x=6\\). Both avoid \\(x=2\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
