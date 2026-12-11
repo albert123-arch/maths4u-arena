@@ -159,6 +159,7 @@ import igcseStatistics from "../../content/original/0580/statistics-v1.json";
 import igcseStatisticsStage12G from "../../content/original/0580/statistics-stage12g-bank.json";
 import addmathsFunctions from "../../content/original/0606/functions-v1.json";
 import addmathsQuadratics from "../../content/original/0606/quadratics-simultaneous-v1.json";
+import addmathsQuadraticsCodexRoots from "../../content/original/0606/quadratics-codex-roots-bank.json";
 import addmathsPolynomials from "../../content/original/0606/factors-polynomials-v1.json";
 import addmathsEquations from "../../content/original/0606/equations-inequalities-graphs-v1.json";
 import addmathsLogarithms from "../../content/original/0606/logarithms-exponentials-v1.json";
@@ -386,6 +387,9 @@ const bankRevisions = new Map<string, BankRevision>([
     ...stage9CheckpointPracticeBank, lessons: stage9CheckpointReview.lessons, retiredQuestions: [], preserveAllQuestions: true,
   }),
   reviseQuestionBank(addmathsLogarithms, logarithmsRevision),
+  reviseLearningChapter(addmathsQuadratics, {
+    ...addmathsQuadraticsCodexRoots, lessons: addmathsQuadratics.lessons, retiredQuestions: [], preserveAllQuestions: true,
+  }),
   reviseQuestionBank(addmathsStraightLine, straightLineRevision),
   reviseQuestionBank(addmathsDifferentiation1, differentiation1Revision),
   reviseQuestionBank(addmathsDifferentiation2, differentiation2Revision),
