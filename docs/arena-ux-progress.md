@@ -377,3 +377,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Limits of Accuracy · 11 December 2026
 
 [Chapter 10](arena-stage12g-limits-of-accuracy.md) is complete locally. Four lessons include eight models, exact bounds and interval checks, Core and Extended paper filtering and two gated chapter tests. The isolated edition adds 89 tasks and retains 120. Source QA passed, as did 60 native tests and 12 Chromium checks including regressions for chapters 8 and 9.
+
+## Stage 12G · IGCSE 0580 Ratio and Proportion · 11 December 2026
+
+[Chapter 11](arena-stage12g-ratio-and-proportion.md) is complete locally. Four lessons add ten models, simplest-ratio and ordered-share checks, and two paper-filtered chapter tests. The isolated edition adds 84 tasks and retains 120. Source QA passed, as did 64 native tests and 12 Chromium checks including regressions for Chapters 9 and 10.

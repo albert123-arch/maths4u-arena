@@ -1720,10 +1720,151 @@ def generate_limits(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def ratio_fields(row):
+    if row['accepted_answer_formats']['kind'] == 'ratio':
+        answer = row['accepted_answer_formats']['canonical']
+        assert re.fullmatch(r'\d+(?::\d+){1,2}', answer), answer
+        return [dict(key='answer', label='Simplest ratio (use colons)', type='number', expected=answer,
+                     igcse_format={'kind':'integer-ratio'})]
+    fields = accuracy_fields(row)
+    if row['accepted_answer_formats']['kind'] == 'ordered-values':
+        fields[0]['label'] = 'Shares in order (separate with semicolons)'
+    return fields
+
+
+def generate_ratio(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '49b8693455385d77f8b3e7f2ec041b0c5e0b3f68d3d2b9be35af7ea5f61ffb6a'
+    slug = 'ratio-proportion'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert tuple(active) == ('simplifying','sharing','scale','best-value')
+    best_value_items = {31,32,42,52,56,70,86,100,114}
+    duplicates = {36:80, 50:80, 64:80, 94:80, 60:90, 74:90}
+
+    def question_lesson(row, number):
+        if number in best_value_items:
+            assert row['topic_key'] == 'scale_value'
+            return 'best-value'
+        if number in {57,58,71}:
+            return 'simplifying'
+        return {'ratio_language':'simplifying', 'sharing':'sharing',
+                'proportional_reasoning':'scale', 'scale_value':'scale'}[row['topic_key']]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter11_Ratio_and_Proportion/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [estimation_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        by_number = {int(row['id'][-3:]):row for row in rows}
+        for old, replacement in duplicates.items():
+            assert by_number[old]['topic_key'] == by_number[replacement]['topic_key']
+            assert by_number[old]['correct_answer'].split('; ')[-1] == by_number[replacement]['correct_answer'].split('; ')[-1]
+        source = {row['topic_key']:row for row in load('theory/lessons.json')}
+        assert list(source) == [row['topic_key'] for row in load('coverage/topic_map.json')]
+        catalogue = {model['title']:model for model in load('interactive/catalogue.json')}
+        assert set(catalogue) == {name for row in source.values() for name in row['interactive_models']}
+        source_js = archive.read(prefix+'interactive/models.js').decode('utf-8')
+        methods = literal_eval(re.findall(r"choice\('method','Choose the Method','Core and Extended',(\[.+?\])\)\],",source_js)[1])
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        for number,row in by_number.items():
+            if row['type'] in ('diagnostic','test'):
+                continue
+            fingerprint = normal(operations_text(row['question']))
+            kept = by_number[duplicates[number]]['id'] if number in duplicates else seen.get(fingerprint)
+            if kept:
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            if number in (41,69):
+                row['question'] += ' Give an exact value.'
+            question = operations_question(row, question_lesson(row,number), short_fields=ratio_fields)
+            question['paper_numbers'] = paper_numbers(row)
+            questions.append(question)
+        assert all(kept in seen.values() for kept in skipped.values())
+
+        revision = archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8').split('\n\n',1)[1]
+        lessons = {uid:dict(sections=[], examples=[], extraPractice=[],
+                           revision=dict(baseline[uid]['revision'],body=operations_text(revision))) for uid in active.values()}
+        scale_value = source['scale_value']
+        map_practice, value_practice = scale_value['your_turn'][0].split(' Compare ',1)
+        map_answer, value_answer = scale_value['your_turn'][1].split('; ',1)
+        map_summary, value_summary = scale_value['summary'].split('; ',1)
+        scale = dict(scale_value, title='Map scales', visual='scale_value.svg',
+                     learning_objectives=scale_value['learning_objectives'][:2], key_ideas=scale_value['key_ideas'][:2],
+                     worked_examples=scale_value['worked_examples'][:3], stop_and_think=None,
+                     your_turn=(map_practice,map_answer), common_mistakes=scale_value['common_mistakes'][:2],
+                     summary=map_summary+'.', interactive_models=scale_value['interactive_models'][:1])
+        value = dict(scale_value, title='Comparing best value', visual='model_value.svg',
+                     learning_objectives=['Compare value using equal quantities.'], key_ideas=scale_value['key_ideas'][2:],
+                     worked_examples=scale_value['worked_examples'][3:], your_turn=('Compare '+value_practice,value_answer),
+                     common_mistakes=scale_value['common_mistakes'][2:], summary=value_summary.capitalize(),
+                     interactive_models=scale_value['interactive_models'][1:])
+        sections = [('simplifying','language',source['ratio_language'],57), ('sharing','share',source['sharing'],47),
+                    ('scale','reasoning',source['proportional_reasoning'],39), ('scale','map',scale,54),
+                    ('best-value','unit-price',value,31)]
+        by_id = {question['id']:question for question in questions}
+        for key,handle,row,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+handle
+            layout = lessons[uid]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=operations_text(row['prerequisite_knowledge'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            figure = public_diagram(archive,prefix,row['visual'],slug)
+            blocks.append(dict(kind='figure',figure=dict(**figure,alt=row['title'],caption=render(row['title']))))
+            for item in row['worked_examples']:
+                index = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {index+1}',question=operations_text(item['question']),
+                                               solution=[operations_text(item['solution'])]))
+                blocks.append(dict(kind='example',index=index,tryFirst=True))
+            check = by_id[by_number[check_number]['id']]
+            assert check['lesson'] == key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'], hint=check['hint_html'], solution=check['solution_html']))
+            if row['stop_and_think']:
+                prompt, feedback = row['stop_and_think']
+                blocks.append(dict(kind='further',title='Stop and think',html=operations_text(prompt+'\n\n'+feedback)))
+            for name in row['interactive_models']:
+                model = catalogue[name]
+                blocks.append(dict(kind='ratioLab',id=section_id+'-'+model['id'],lab=model['id'],title=name,
+                                   controls=model['controls'], **({'methods':methods} if model['id']=='method' else {})))
+            blocks.extend(dict(kind='mistake',html=operations_text(text)) for text in row['common_mistakes'])
+            blocks.append(dict(kind='tip',html=operations_text(row['exam_tips'])))
+            practice, answer = row['your_turn']
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice+'\n\n'+answer)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                syllabusTier='core',intro=operations_text('\n\n'.join(row['learning_objectives'])),blocks=blocks))
+
+        lessons[active['simplifying']]['sections'].append(lesson_paper(archive,prefix,'0580-ratio-diagnostic',
+            'Prerequisite diagnostic',12,[row for row in rows if row['type']=='diagnostic'],
+            'Complete these ten questions before studying the chapter.','core',operations_text,mark=operations_marks))
+        for name,papers,key,mode in [('A',[1,2],'sharing','Non-calculator.'), ('B',[3,4],'best-value','Calculator allowed.')]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(paper_numbers(row)==papers for row in test)
+            section = lesson_paper(archive,prefix,'0580-ratio-test-'+name,'Chapter Test '+name,40,test,
+                mode+' Allow 40 minutes for 30 marks. Show your working.','core',operations_text,True,mark=operations_marks)
+            lessons[active[key]]['sections'].append(dict(section,paperNumbers=papers))
+        mixed_ids = load('assessments/Mixed_Practice.json')['question_ids']
+        replacements = {skipped.get(uid,uid) for uid in mixed_ids}
+        mixed = sorted((row for row in rows if row['id'] in replacements),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        section = lesson_paper(archive,prefix,'0580-ratio-mixed','Mixed practice',25,mixed,
+            'Choose a method before opening the worked solution.','core',operations_text,mark=operations_marks)
+        for item,row in zip(section['blocks'][0]['questions'],mixed,strict=True):
+            item['paperNumbers'] = paper_numbers(row)
+        lessons[active['best-value']]['sections'].insert(1,section)
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
-                 '--limits': generate_limits}.get(
+                 '--limits': generate_limits, '--ratio': generate_ratio}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

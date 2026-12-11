@@ -23,6 +23,7 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
     case "0580-number-standard-form": return topic.version !== "1.0.0" ? "Standard form paper practice" : undefined;
     case "0580-number-estimation": return topic.version !== "1.0.0" ? "Estimation paper practice" : undefined;
     case "0580-number-limits-of-accuracy": return topic.version !== "1.0.1" ? "Limits of accuracy paper practice" : undefined;
+    case "0580-number-ratio-proportion": return topic.version !== "1.0.1" ? "Ratio and proportion paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic) {

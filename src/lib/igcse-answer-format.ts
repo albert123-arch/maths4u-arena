@@ -5,6 +5,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("integer-ratio") }).strict(),
   z.object({ kind: z.literal("standard-form") }).strict(),
   z.object({ kind: z.literal("ordinary-decimal") }).strict(),
   z.object({ kind: z.literal("simplest-fraction"), allowInteger: z.literal(true).optional(), improper: z.literal(true).optional() }).strict(),
@@ -153,6 +154,14 @@ export function checkIgcseFormat(
   switch (format.kind) {
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
+    case "integer-ratio": {
+      if (raw.length > 200) return false;
+      const parts = raw.split(/\s*[:∶]\s*/);
+      const terms = expected.split(":");
+      return parts.length === terms.length && parts.every((part, index) =>
+        /^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(part)
+        && BigInt(part.replace(/[ \u00a0\u202f]/g, "")) === BigInt(terms[index]));
+    }
     case "standard-form": {
       const value = standardFormValue(raw);
       return !!value && compareRationalValues(value.ordinary, expected) === 0;

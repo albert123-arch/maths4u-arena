@@ -65,6 +65,7 @@ const igcseEditions = {
   "number-standard-form": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
   "number-estimation": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
   "number-limits-of-accuracy": { baseline: "1.0.1", version: "1.1.0", keep: 120, add: 89 },
+  "number-ratio-proportion": { baseline: "1.0.1", version: "1.1.0", keep: 120, add: 84 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];
