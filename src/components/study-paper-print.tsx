@@ -1,11 +1,17 @@
 import type { studyPaperForPrint } from "@/lib/authored-study";
+import type { StudyPaperQuestion } from "@/lib/study-lesson-model";
+import Image from "next/image";
 import { ButtonLink } from "./controls";
 import { PrintRevision } from "./print-revision";
 import { MathContent } from "./ui";
 import styles from "./study-revision.module.css";
 
 export function StudyPaperPrint({ paper, path, title, handout }: {
-  paper: Omit<NonNullable<ReturnType<typeof studyPaperForPrint>>, "minutes"> & { minutes?: number };
+  paper: {
+    paperNumber: NonNullable<ReturnType<typeof studyPaperForPrint>>["paperNumber"];
+    minutes?: number;
+    questions: Pick<StudyPaperQuestion, "id" | "title" | "marks" | "question" | "statementGraphic">[];
+  };
   path: string;
   title: string;
   handout?: { course: string; calculator: string; questionsPerPage: number; returnAnchor: string };
@@ -37,6 +43,9 @@ export function StudyPaperPrint({ paper, path, title, handout }: {
       {questions.map(question => <section key={question.id} className={styles.printQuestion}>
         <h2>{question.title} <span>({question.marks} marks)</span></h2>
         <MathContent html={question.question} />
+        {question.statementGraphic && <Image unoptimized src={`data:image/svg+xml;base64,${question.statementGraphic.svgBase64}`}
+          alt={question.statementGraphic.alt} width={question.statementGraphic.width} height={question.statementGraphic.height}
+          style={{ maxWidth: "100%", height: "auto" }} />}
         <div className={styles.workingLines} aria-hidden="true">
           {Array.from({ length: question.marks }, (_, line) => <div key={line} />)}
         </div>

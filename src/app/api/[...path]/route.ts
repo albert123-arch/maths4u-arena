@@ -177,7 +177,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const { default: papers } = await staffPaper.load();
       return json(papers.map(paper => ({ ...paper, questions: paper.questions.map(question => ({
         ...question, question: renderContent(question.question), solution: renderContent(question.solution),
-        marking: renderContent(question.marking),
+        ...(question.marking && { marking: renderContent(question.marking) }),
       })) })), 200, { "Cache-Control": "private, no-store" });
     }
     if (route === "learning/study-solution" && method === "POST") {

@@ -231,6 +231,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-factors-polynomials-operations" && topic.version === "1.3.0" &&
       <StaffStudyAssessments key="addmaths-polynomials" chapter="addmaths-polynomials"
         handoutPath="?view=assessment-handout&form=" panelId="polynomials-assessments" />}
+    {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-equations-inequalities-graphs-linear-modulus-equations" && topic.version === "1.4.0" &&
+      <StaffStudyAssessments key="addmaths-equations" chapter="addmaths-equations"
+        handoutPath="?view=assessment-handout&form=" panelId="equations-assessments" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="functions" chapter="functions" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-coordinate-coordinates" && topic.version === "1.2.0" &&

@@ -1,4 +1,15 @@
-export const addmathsStaffAssessments = new Map([
+import type { StaffStudyAssessment } from "./study-lesson-model";
+
+type AddmathsAssessmentChapter = {
+  anchor: string;
+  packageKey: string;
+  version: string;
+  panelId: string;
+  questionsPerPage?: number;
+  load: () => Promise<{ default: StaffStudyAssessment[] }>;
+};
+
+export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapter>([
   ["learning/addmaths-quadratics-assessments", {
     anchor: "addmaths-0606-quadratics-simultaneous-quadratic-roots",
     packageKey: "0606-quadratics-simultaneous",
@@ -12,5 +23,13 @@ export const addmathsStaffAssessments = new Map([
     version: "1.3.0",
     panelId: "polynomials-assessments",
     load: () => import("../../content/original/0606/polynomials-codex-assessments.json"),
+  }],
+  ["learning/addmaths-equations-assessments", {
+    anchor: "addmaths-0606-equations-inequalities-graphs-linear-modulus-equations",
+    packageKey: "0606-equations-inequalities-graphs",
+    version: "1.4.0",
+    panelId: "equations-assessments",
+    questionsPerPage: 2,
+    load: () => import("../../content/original/0606/equations-codex-assessments.json"),
   }],
 ]);
