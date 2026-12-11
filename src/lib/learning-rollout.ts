@@ -6,7 +6,7 @@ const numberReaderPackages = new Set([
   "0580-number-four-operations", "0580-number-indices",
   "0580-number-standard-form", "0580-number-estimation",
   "0580-number-limits-of-accuracy", "0580-number-ratio-proportion", "0580-number-rates",
-  "0580-number-percentages", "0580-number-calculator",
+  "0580-number-percentages", "0580-number-calculator", "0580-number-time",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);

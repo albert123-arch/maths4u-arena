@@ -68,6 +68,7 @@ export type StudyBlock =
   | { kind: "ratesLab"; id: string; lab: import("./igcse-rates-model").RatesLab; title: string; controls: import("./igcse-rates-model").RatesControl[]; methods?: import("./igcse-rates-model").RatesMethod[] }
   | { kind: "percentagesLab"; id: string; lab: import("./igcse-percentages-model").PercentagesLab; title: string; controls: import("./igcse-percentages-model").PercentagesControl[] }
   | { kind: "calculatorLab"; id: string; lab: import("./igcse-calculator-model").CalculatorLab; title: string; controls: import("./igcse-calculator-model").CalculatorControl[] }
+  | { kind: "timeLab"; id: string; lab: import("./igcse-time-model").TimeLab; title: string; controls: import("./igcse-time-model").TimeControl[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

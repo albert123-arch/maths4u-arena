@@ -37,6 +37,7 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
     case "0580-number-rates": return topic.version !== "1.0.0" ? "Rates paper practice" : undefined;
     case "0580-number-percentages": return topic.version === "1.1.0" ? "Percentages paper practice" : undefined;
     case "0580-number-calculator": return calculatorChapterPaperPractice(topic) ? "Calculator paper practice" : undefined;
+    case "0580-number-time": return topic.version === "1.1.0" ? "Time paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {

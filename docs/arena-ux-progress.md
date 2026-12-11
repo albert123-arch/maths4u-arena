@@ -393,3 +393,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Using a Calculator · 11 December 2026
 
 [Chapter 14](arena-stage12g-using-a-calculator.md) is complete locally. Four lessons add six models, precision checks for ordinary notation and rounding, and two tests for calculator Papers 3 and 4. The isolated edition adds 88 tasks and retains 120. Source QA, 76 native tests, eight chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Time · 11 December 2026
+
+[Chapter 15](arena-stage12g-time.md) is complete locally. Four lessons add six models, clock notation checks, analogue question diagrams, timetable tables and both paper modes. The isolated edition adds 90 tasks and retains 120. Source QA, 80 native tests, eight chapter Chromium cases and three browser regressions passed.

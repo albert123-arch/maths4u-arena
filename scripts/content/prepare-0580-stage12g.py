@@ -5,7 +5,7 @@ from ast import literal_eval
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
-from html import unescape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -2228,11 +2228,168 @@ def generate_calculator(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def time_fields(row):
+    spec = row['accepted_answer_formats']
+    kind = spec['kind']
+    if kind in ('clock','text'):
+        clock_24 = kind == 'clock'
+        return [dict(key='answer',label='24-hour time' if clock_24 else '12-hour time with a.m. or p.m.',
+                     type='number',expected=spec['canonical'],
+                     igcse_format={'kind':'clock-time','notation':'24-hour' if clock_24 else '12-hour'})]
+    fields = estimation_fields(row)
+    if row['id'][-3:] in ('038','039','040','041','042','043'):
+        fields[0].update(label='Answer as a decimal',igcse_format={'kind':'ordinary-decimal'})
+    return fields
+
+
+def time_question_media(archive,prefix,row):
+    if table := row.get('table'):
+        head = ''.join(f'<th scope="col">{escape(value)}</th>' for value in table['headers'])
+        body = []
+        for first,*remaining in table['rows']:
+            assert len(remaining)+1==len(table['headers'])
+            cells = ''.join(f'<td>{escape(value)}</td>' for value in remaining)
+            body.append(f'<tr><th scope="row">{escape(first)}</th>{cells}</tr>')
+        return f'<div class="table-scroll"><table><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    if diagram := row.get('diagram'):
+        assert diagram['kind']=='clock'
+        source, = row['visuals']
+        assert source == 'visuals/clock-'+row['id'][-3:]+'.svg'
+        figure = public_diagram(archive,prefix,Path(source).name,'time')
+        hour, minute = diagram['hours'] or 12, diagram['minutes']
+        short = f'points at {hour}' if minute==0 else f'is between {hour} and {hour%12+1}'
+        dial, ticks = divmod(minute,5)
+        long = f'points at {dial or 12}' if ticks==0 else f'is {ticks} small tick marks past {dial or 12}'
+        alt = escape(f'Analogue clock. The short hand {short}. The long hand {long}.',quote=True)
+        return f'<p><img src="{figure["src"]}" alt="{alt}" width="{figure["width"]}" height="{figure["height"]}"></p>'
+    return ''
+
+
+def generate_time(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '26bb90723032ba79bf53ef9408398ce80e7cbb403d1eebc8a78b6f2e0945953e'
+    slug = 'time'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['units','clocks','elapsed','timetables']
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter15_Time/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(paper_numbers(row)==[1,2,3,4] and row['tier']=='Core and Extended' for row in rows)
+        media = {row['id']:time_question_media(archive,prefix,row) for row in rows}
+        for row in rows:
+            if row.get('diagram'):
+                row['question'] = re.sub(r' \[Clock \d+\]$','',row['question'])
+
+        def assessment(ident,title,minutes,items,intro,gated=False,papers=None):
+            section = lesson_paper(archive,prefix,ident,title,minutes,
+                [dict(row,diagram=None) for row in items],intro,'core',operations_text,gated,mark=operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],items,strict=True):
+                item['question'] += media[row['id']]
+            return dict(section,paperNumbers=papers) if papers else section
+
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = {row['topic_key']:key for row,key in zip(source,active,strict=True)}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            prompt = operations_text(row['question'])+media[row['id']]
+            fingerprint = normal(prompt)
+            if diagram := row.get('diagram'):
+                fingerprint += f' analogue {diagram["hours"]}:{diagram["minutes"]:02d}'
+            if kept := seen.get(fingerprint):
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            key = 'timetables' if row.get('table') or int(row['id'][-3:]) in (25,28,65,66,67) else mapping[row['topic_key']]
+            question = operations_question(row,key,short_fields=time_fields)
+            question.update(paper_numbers=paper_numbers(row),prompt_html=prompt)
+            questions.append(question)
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        assert len(revision)==4
+        revision_for = dict(zip(active,revision,strict=True))
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        assert set(catalogue)=={'units','clock','twelve','timeline','timetable','zones'}
+        by_number = {int(q['id'][-3:]):q for q in questions}
+        lessons = {uid:dict(sections=[],examples=[],extraPractice=[],
+                           revision=dict(baseline[uid]['revision'],body=operations_text(revision_for[key])))
+                   for key,uid in active.items()}
+        elapsed = source[2]
+        example = elapsed['worked_examples']
+        duration = dict(elapsed,title='Elapsed time and crossing midnight',objectives=elapsed['objectives'][:1],
+                        key_ideas=elapsed['key_ideas'][:2],worked_examples=[example[i] for i in (0,1,3)],
+                        your_turn=elapsed['your_turn'][:2],summary=elapsed['summary'].split('. ',1)[0]+'.')
+        connections = dict(elapsed,title='Reading timetables and planning connections',objectives=elapsed['objectives'][1:],
+                           key_ideas=elapsed['key_ideas'][2:],worked_examples=example[2:3],stop_think=None,
+                           your_turn=elapsed['your_turn'][2:],summary='Use the transfer time or deadline to choose a feasible service.')
+        sections = [
+            ('units',source[0],['units'],35),('clocks',source[1],['clock','twelve'],53),
+            ('elapsed',duration,['timeline'],58),('timetables',connections,['timetable'],65),('timetables',source[3],['zones'],70),
+        ]
+        for key,row,models,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+models[0]
+            layout = lessons[uid]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=operations_text(row['prerequisites'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            figures = [dict(kind='figure',figure=dict(**public_diagram(
+                archive,prefix,name+'.svg',slug,'clock-explorer.svg' if name=='clock' else None),
+                alt=catalogue[name]['name'],caption=render(catalogue[name]['name']))) for name in models]
+            blocks.append(figures[0])
+            for item in row['worked_examples']:
+                index = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {index+1}',question=operations_text(item['question']),
+                                               solution=[operations_text(item['solution'])]))
+                blocks.append(dict(kind='example',index=index,tryFirst=True))
+            check = by_number[check_number]
+            assert check['lesson']==key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=operations_text(stop['question']+'\n\n'+stop['answer'])))
+            for offset,name in enumerate(models):
+                if offset:
+                    blocks.append(figures[offset])
+                model = catalogue[name]
+                blocks.append(dict(kind='timeLab',id=section_id+'-'+name,lab=name,title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=operations_text(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=operations_text(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',syllabusTier='core',
+                intro=operations_text('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        lessons[active['units']]['sections'].append(assessment('0580-time-diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.'))
+        final = lessons[active['timetables']]['sections']
+        for name,papers,mode in [('A',[1,2],'Non-calculator.'),('B',[3,4],'Calculator permitted.')]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30
+            final.append(assessment('0580-time-test-'+name,'Chapter Test '+name,40,test,
+                mode+' Allow 40 minutes for 30 marks. Show your working.',True,papers))
+        mixed_ids = {skipped.get(uid,uid) for uid in load('questions/Mixed_Practice.json')['question_ids']}
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        final.append(assessment('0580-time-mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
                  '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
-                 '--percentages': generate_percentages, '--calculator': generate_calculator}.get(
+                 '--percentages': generate_percentages, '--calculator': generate_calculator,
+                 '--time': generate_time}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))
