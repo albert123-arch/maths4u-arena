@@ -1,0 +1,715 @@
+{
+  "version": "1.2.0",
+  "questions": [
+    {
+      "id": "M4U-0606-LOG-C02-01",
+      "family_uid": "m4u-0606-log-c02",
+      "lesson": "log-equations",
+      "title": "Solve a logarithmic equation with an always-positive argument",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(\\ln((x-2)^2+1)=\\ln 5\\). Give the domain of the left side and check every solution.</p>",
+      "answer_html": "<p>\\(x=0\\) or \\(x=4\\).</p>",
+      "solution_html": "<p>\\((x-2)^2+1\\ge1\\) for every real x. Equality of the logarithms gives \\((x-2)^2=4\\), so \\(x-2=\\pm2\\). Both values are in the domain.</p>",
+      "hint_html": "<p>Recognises the original argument is always positive.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Recognises the original argument is always positive.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Equates the arguments and solves the square.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives and accepts both roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C02-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-C05-01",
+      "family_uid": "m4u-0606-log-c05",
+      "lesson": "log-equations",
+      "title": "Keep the argument positive when using the power law",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(2\\ln x=\\ln4\\) over the reals. If your method gives a negative candidate, explain why it must be discarded.</p>",
+      "answer_html": "<p>\\(x=2\\) only.</p>",
+      "solution_html": "<p>The original equation requires \\(x>0\\). By the power law on that domain, \\(\\ln(x^2)=\\ln4\\). So \\(x^2=4\\), but only \\(x=2\\) satisfies the original restriction.</p>",
+      "hint_html": "<p>States x positive.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States x positive.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Solves the equivalent squared condition.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Keeps only x=2 and explains the rejection.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C05-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-C06-01",
+      "family_uid": "m4u-0606-log-c06",
+      "lesson": "log-equations",
+      "title": "Keep both roots when the square is inside the logarithm",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(\\log_2(x^2)=2\\) over the reals. State which x-values make the original expression defined.</p>",
+      "answer_html": "<p>\\(x=-2\\) or \\(x=2\\).</p>",
+      "solution_html": "<p>The argument \\(x^2\\) is positive for every \\(x\\ne0\\). Convert to \\(x^2=2^2\\), then take both square roots. Both are allowed.</p>",
+      "hint_html": "<p>States the correct domain x not zero.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States the correct domain x not zero.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Converts to the correct squared equation.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives both real roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C06-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-C07-01",
+      "family_uid": "m4u-0606-log-c07",
+      "lesson": "log-equations",
+      "title": "Spot incompatible logarithm domains",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(\\ln(x-2)=\\ln(2-x)\\) over the reals. Explain whether any value of \\(x\\) makes both original expressions defined.</p>",
+      "answer_html": "<p>No real solution.</p>",
+      "solution_html": "<p>The first logarithm requires \\(x>2\\) and the second requires \\(x<2\\). No real number satisfies both. The apparent value \\(x=2\\) makes both arguments zero, so it is invalid.</p>",
+      "hint_html": "<p>States both strict domain restrictions.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States both strict domain restrictions.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Discards the false equality candidate, or correctly explains that the domains do not overlap.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives the empty solution set.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C07-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-C08-01",
+      "family_uid": "m4u-0606-log-c08",
+      "lesson": "log-equations",
+      "title": "Solve two simultaneous logarithm equations",
+      "collection": "exam",
+      "prompt_html": "<p>Find the real pair \\((x,y)\\) satisfying \\(\\log_2 x+\\log_2 y=3\\) and \\(\\log_2 x-\\log_2 y=1\\). State the restrictions on \\(x\\) and \\(y\\).</p>",
+      "answer_html": "<p>\\((x,y)=(4,2)\\).</p>",
+      "solution_html": "<p>Both variables must be positive. Add the equations to get \\(2\\log_2 x=4\\). Subtract to get \\(2\\log_2 y=2\\). Recover \\(x=4\\) and \\(y=2\\).</p>",
+      "hint_html": "<p>States both positivity restrictions.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States both positivity restrictions.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Obtains the two correct logarithm values.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives the ordered pair.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C08-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-C09-01",
+      "family_uid": "m4u-0606-log-c09",
+      "lesson": "log-equations",
+      "title": "Recover a parameter and then determine the domain",
+      "collection": "exam",
+      "prompt_html": "<p>The value \\(x=4\\) solves \\(\\ln(x-k)=\\ln2\\). Find \\(k\\), then give the full real domain of \\(\\ln(x-k)\\) for that value of \\(k\\).</p>",
+      "answer_html": "<p>\\(k=2\\) and the domain is \\(x>2\\).</p>",
+      "solution_html": "<p>At \\(x=4\\), equality of the two logarithms gives \\(4-k=2\\). Therefore \\(k=2\\). For this value, the logarithm requires \\(x-2>0\\).</p>",
+      "hint_html": "<p>Substitutes the given solution and equates positive arguments.</p>",
+      "fields": [],
+      "difficulty": 2,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Substitutes the given solution and equates positive arguments.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Finds k=2.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives the strict domain x>2.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-C09-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D01-01",
+      "family_uid": "m4u-0606-log-d01",
+      "lesson": "change-of-base",
+      "title": "Round a change-of-base calculation at the end",
+      "collection": "exam",
+      "prompt_html": "<p>Use natural logarithms to evaluate \\(\\log_2 3\\). Give your answer to three significant figures.</p>",
+      "answer_html": "<p>\\(1.58\\).</p>",
+      "solution_html": "<p>\\(\\log_2 3=\\ln3/\\ln2=1.5849625\\ldots\\). Retain the unrounded value in the calculation and report \\(1.58\\).</p>",
+      "hint_html": "<p>Writes the correct natural-log quotient.</p>",
+      "fields": [],
+      "difficulty": 1,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Writes the correct natural-log quotient.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Calculates and rounds to three significant figures.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D01-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D02-01",
+      "family_uid": "m4u-0606-log-d02",
+      "lesson": "change-of-base",
+      "title": "Use given logarithms in a change-of-base expression",
+      "collection": "exam",
+      "prompt_html": "<p>Let \\(p=\\ln2\\) and \\(q=\\ln3\\). Write \\(\\log_4 6\\) using only \\(p\\) and \\(q\\).</p>",
+      "answer_html": "<p>\\((p+q)/(2p)\\).</p>",
+      "solution_html": "<p>Change base to obtain \\(\\ln6/\\ln4\\). The numerator is \\(\\ln2+\\ln3=p+q\\), and the denominator is \\(2\\ln2=2p\\).</p>",
+      "hint_html": "<p>Uses the correct change-of-base quotient.</p>",
+      "fields": [],
+      "difficulty": 2,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses the correct change-of-base quotient.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Expresses both numerator and denominator in p and q.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D02-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D04-01",
+      "family_uid": "m4u-0606-log-d04",
+      "lesson": "change-of-base",
+      "title": "Cancel a common log in a product",
+      "collection": "exam",
+      "prompt_html": "<p>Find the exact value of \\(\\log_2 3\\,\\log_3 4\\). Explain the cancellation in your method.</p>",
+      "answer_html": "<p>\\(2\\).</p>",
+      "solution_html": "<p>Using natural logarithms gives \\((\\ln3/\\ln2)(\\ln4/\\ln3)=\\ln4/\\ln2=2\\). The cancelled logarithm is nonzero.</p>",
+      "hint_html": "<p>Writes both factors in a shared base.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Writes both factors in a shared base.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Cancels the nonzero common log and obtains 2.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D04-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D05-01",
+      "family_uid": "m4u-0606-log-d05",
+      "lesson": "change-of-base",
+      "title": "Use a new base without changing the original domain",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(\\log_2 x=\\log_4(x+2)\\). Give the original domain and explain why any other algebraic candidate fails.</p>",
+      "answer_html": "<p>\\(x=2\\) only.</p>",
+      "solution_html": "<p>Require \\(x>0\\) and \\(x+2>0\\), so \\(x>0\\). Since \\(\\log_4(x+2)=\\tfrac12\\log_2(x+2)\\), we obtain \\(x^2=x+2\\). The roots are 2 and \\(-1\\), and only 2 lies in the original domain.</p>",
+      "hint_html": "<p>Finds the original common domain.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Finds the original common domain.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Changes the base correctly and solves the resulting quadratic.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Keeps 2 and explains why -1 fails.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D05-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D07-01",
+      "family_uid": "m4u-0606-log-d07",
+      "lesson": "change-of-base",
+      "title": "Use a reciprocal relation to solve for the base",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(\\log_y2+\\log_2y=5/2\\) for all valid real bases \\(y\\). Give both values exactly.</p>",
+      "answer_html": "<p>\\(y=\\sqrt2\\) or \\(y=4\\).</p>",
+      "solution_html": "<p>Require \\(y>0\\) and \\(y\\ne1\\). Let \\(u=\\log_2 y\\), so \\(u\\ne0\\) and \\(\\log_y2=1/u\\). Multiplying by \\(2u\\) gives \\((2u-1)(u-2)=0\\). Thus \\(y=2^{1/2}\\) or \\(y=2^2\\).</p>",
+      "hint_html": "<p>States the valid base restrictions and uses the reciprocal relation.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States the valid base restrictions and uses the reciprocal relation.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Finds both quadratic roots for the substitute.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Recovers and checks both original bases.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D07-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D08-01",
+      "family_uid": "m4u-0606-log-d08",
+      "lesson": "change-of-base",
+      "title": "Prove the change-of-base identity",
+      "collection": "exam",
+      "prompt_html": "<p>Let \\(b>0\\), \\(c>0\\), \\(b\\ne1\\), \\(c\\ne1\\), and \\(z>0\\). Prove \\(\\log_b z=\\log_c z/\\log_c b\\).</p>",
+      "answer_html": "<p>Write \\(z=b^u\\). Taking logarithms to base \\(c\\) gives \\(\\log_c z=u\\log_c b\\), hence the stated identity.</p>",
+      "solution_html": "<p>Set \\(u=\\log_b z\\) so \\(z=b^u\\). Take logarithms to base \\(c\\) and use the power law. Since \\(b\\ne1\\), \\(\\log_c b\\ne0\\), so division is valid.</p>",
+      "hint_html": "<p>Defines u and writes its exponential form.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Defines u and writes its exponential form.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Applies a new base and the power law.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Divides by the nonzero logarithm to obtain the result.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D08-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-D09-01",
+      "family_uid": "m4u-0606-log-d09",
+      "lesson": "change-of-base",
+      "title": "Choose an efficient shared base",
+      "collection": "exam",
+      "prompt_html": "<p>Choose a convenient common base to find \\(\\log_4 8+\\log_8 64\\) exactly. Explain why the common base simplifies both terms.</p>",
+      "answer_html": "<p>\\(7/2\\).</p>",
+      "solution_html": "<p>All three numbers are powers of 2: \\(4=2^2\\), \\(8=2^3\\) and \\(64=2^6\\). Thus the two logarithms are \\(3/2\\) and \\(6/3=2\\), giving \\(7/2\\).</p>",
+      "hint_html": "<p>Uses a valid common base or equivalent exact powers.</p>",
+      "fields": [],
+      "difficulty": 2,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses a valid common base or equivalent exact powers.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Evaluates both terms and gives the exact sum.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-D09-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E02-01",
+      "family_uid": "m4u-0606-log-e02",
+      "lesson": "exp-equations",
+      "title": "Keep an exact answer when the bases do not match",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(2^x=3\\). Write \\(x\\) as an exact logarithmic expression.</p>",
+      "answer_html": "<p>\\(x=\\ln3/\\ln2\\), equivalently \\(\\log_2 3\\).</p>",
+      "solution_html": "<p>Take logarithms of both positive sides. The power law gives \\(x\\ln2=\\ln3\\). Divide by \\(\\ln2\\ne0\\).</p>",
+      "hint_html": "<p>Uses an equivalent logarithmic equation.</p>",
+      "fields": [],
+      "difficulty": 2,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses an equivalent logarithmic equation.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Gives an exact logarithmic answer.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E02-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E03-01",
+      "family_uid": "m4u-0606-log-e03",
+      "lesson": "exp-equations",
+      "title": "Collect the unknown after taking logarithms on both sides",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(2^{2x-1}=3^{x+2}\\). Give an exact logarithmic expression for \\(x\\) and show the step where you collect its terms.</p>",
+      "answer_html": "<p>\\(x=(\\ln2+2\\ln3)/(2\\ln2-\\ln3)\\).</p>",
+      "solution_html": "<p>Take natural logarithms to get \\((2x-1)\\ln2=(x+2)\\ln3\\). Collect terms: \\(x(2\\ln2-\\ln3)=\\ln2+2\\ln3\\). Divide by the nonzero quantity \\(\\ln(4/3)\\).</p>",
+      "hint_html": "<p>Takes logarithms and correctly brings down both exponents.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Takes logarithms and correctly brings down both exponents.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Collects all terms involving x.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Isolates x in an exact logarithmic form.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E03-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E05-01",
+      "family_uid": "m4u-0606-log-e05",
+      "lesson": "exp-equations",
+      "title": "Reject a negative exponential substitute",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(4^x+2^x-6=0\\). State the range of your substitute and explain which quadratic root is allowed.</p>",
+      "answer_html": "<p>\\(x=1\\).</p>",
+      "solution_html": "<p>Put \\(u=2^x>0\\). Then \\(4^x=u^2\\) and \\((u+3)(u-2)=0\\). Keep \\(u=2\\) and reject \\(u=-3\\). The original root is \\(x=1\\).</p>",
+      "hint_html": "<p>Uses a positive substitute and forms the correct quadratic.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses a positive substitute and forms the correct quadratic.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Finds both substituted roots and rejects the negative one.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Recovers the unique original root.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E05-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E06-01",
+      "family_uid": "m4u-0606-log-e06",
+      "lesson": "exp-equations",
+      "title": "Reject both substituted roots of an exponential equation",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(4^x+5\\cdot2^x+6=0\\) over the reals. Justify your conclusion.</p>",
+      "answer_html": "<p>No real solution.</p>",
+      "solution_html": "<p>For \\(u=2^x>0\\), the quadratic is \\((u+2)(u+3)=0\\), which has only negative roots. Equivalently, every term in the original left side is positive.</p>",
+      "hint_html": "<p>Uses the positive range of the exponential.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses the positive range of the exponential.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Shows that both quadratic roots are inadmissible or gives a correct direct sign proof.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Concludes that no real x satisfies the equation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E06-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E07-01",
+      "family_uid": "m4u-0606-log-e07",
+      "lesson": "natural-log",
+      "title": "Solve an equation containing an exponential and its reciprocal",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(e^x+2e^{-x}=3\\) exactly. State why it is valid to multiply by your substituted variable.</p>",
+      "answer_html": "<p>\\(x=0\\) or \\(x=\\ln2\\).</p>",
+      "solution_html": "<p>Set \\(u=e^x>0\\), so \\(e^{-x}=1/u\\). Multiplication by \\(u\\) is valid and gives \\((u-1)(u-2)=0\\). Both substituted roots are positive, giving the stated logarithms.</p>",
+      "hint_html": "<p>Uses the nonzero positive substitute correctly.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses the nonzero positive substitute correctly.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Obtains both admissible quadratic roots.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Recovers both original exact values.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E07-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E08-01",
+      "family_uid": "m4u-0606-log-e08",
+      "lesson": "natural-log",
+      "title": "Back-substitute both signs of a natural logarithm",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\((\\ln(2x))^2+\\ln(2x)-6=0\\) over the reals. State the original domain and give all exact roots.</p>",
+      "answer_html": "<p>\\(x=e^{-3}/2\\) or \\(x=e^2/2\\).</p>",
+      "solution_html": "<p>The original domain is \\(x>0\\). Let \\(u=\\ln(2x)\\), which may be any real number. From \\((u+3)(u-2)=0\\), keep both \\(u=-3\\) and \\(u=2\\). Invert each to get a positive value of \\(x\\).</p>",
+      "hint_html": "<p>States the original domain and unrestricted logarithm output.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 3,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States the original domain and unrestricted logarithm output.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Solves the quadratic and keeps both log values.</p>"
+            },
+            {
+              "code": "B3",
+              "marks": 1,
+              "description_html": "<p>Gives both exact positive original roots.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E08-01; exact algebra, domains or approximations reviewed."
+    },
+    {
+      "id": "M4U-0606-LOG-E09-01",
+      "family_uid": "m4u-0606-log-e09",
+      "lesson": "exp-equations",
+      "title": "Convert an exponential relationship in simultaneous equations",
+      "collection": "exam",
+      "prompt_html": "<p>Solve the simultaneous equations \\(2^{x+y}=4\\) and \\(x-y=0\\). Give the solution as an ordered pair \\((x,y)\\).</p>",
+      "answer_html": "<p>\\((1,1)\\).</p>",
+      "solution_html": "<p>Since \\(4=2^2\\), the first equation gives \\(x+y=2\\). Together with \\(x-y=0\\) this gives \\(x=y=1\\).</p>",
+      "hint_html": "<p>Converts the exponential equation to a linear equation.</p>",
+      "fields": [],
+      "difficulty": 3,
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Converts the exponential equation to a linear equation.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Uses both conditions to find the ordered pair.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 05, M4U-0606-LOG-E09-01; exact algebra, domains or approximations reviewed."
+    }
+  ]
+}
