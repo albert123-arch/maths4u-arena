@@ -6304,6 +6304,249 @@ def generate_probability(path):
     emit(content/(slug+'-stage12g-assessments.json'),staff)
     print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets),skipped=skipped)))
 
+def generate_statistics(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest=='29e8b5942b212f9928e111a0315a521eb87e848e035e87a8fee4dcd8936ca8ec'
+    slug, prefix = 'statistics', '0580_Chapter38_Statistics/'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in bank['lessons']}
+    public = Path('public/assets/study/0580')/slug
+    public.mkdir(parents=True,exist_ok=True)
+    pictures = dict(bar='Bar chart',dual='Dual bar chart',stack='Stacked bar chart',pie='Pie chart',pictogram='Pictogram',
+                    stem='Stem-and-leaf diagram',scatter='Scatter diagram',cf='Cumulative frequency curve',hist='Histogram',box='Box plot')
+
+    def markup(raw):
+        parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',raw)
+        fraction = lambda m: r'\('+m[1]+r'\frac{'+m[2]+'}{'+m[3]+r'}\)'
+        return equations_text(''.join(part if i%2 else re.sub(r'(?<![\d/])(-?)(\d+)/(\d+)(?![\d/])',fraction,part)
+                                      for i,part in enumerate(parts)))
+
+    def short_title(row):
+        return row['skill'].replace('_',' ').capitalize()
+
+    def listing(rows, tag='ol'):
+        return '<'+tag+'>'+''.join('<li>'+r.removeprefix('<p>').removesuffix('</p>')+'</li>' for r in rows)+'</'+tag+'>'
+
+    def figure_name(row,solution):
+        return 'assets/diagrams/'+row['uid']+('_answer' if solution else '')+'.svg'
+
+    def picture_caption(row,solution):
+        return ('Worked solution · ' if solution else '')+pictures[row['chart']['type']]
+
+    def core(row):
+        return row['tier']=='Core & Extended'
+
+    def papers(row):
+        assert row['tier'] in ('Core & Extended','Extended')
+        return [1,2,3,4] if core(row) else [2,4]
+
+    def criteria(row):
+        result = []
+        for item in row['mark_scheme']:
+            code,n,description = re.fullmatch(r'([MAB](\d+)):\s*(.+)',item).groups()
+            result.append(dict(code=code,marks=int(n),description_html=markup(description)))
+        assert sum(x['marks'] for x in result)==row['marks'],row['uid']
+        return result
+
+    def rubric(marks):
+        return listing([x['code']+' '+x['description_html'].removeprefix('<p>').removesuffix('</p>') for x in marks],'ul')
+
+    def summary(row):
+        return listing([markup(f['label']+' · '+f['display']) for f in row['answer']['fields']],'ul') if row['answer']['fields'] else '<p>See the completed construction.</p>'
+
+    def chart_field(row):
+        s = row['chart']
+        kind = s['type']
+        chart = dict(kind=kind)
+        if kind in ('bar','dual','stack'):
+            chart.update(categories=s['categories'],series=s['series_names'],yMax=20,step=s['step'])
+            key = {'values':sum(s['series'],[])}
+        elif kind in ('cf','scatter'):
+            chart.update(xLabel=s['x_label'],yLabel=s['y_label'],xMax=s['x_max'],yMax=s['y_max'],stepX=s['step_x'],stepY=s['step_y'])
+            if kind=='scatter':
+                chart['fit'] = bool(s['line'])
+            key = {'points':s['points']}
+        elif kind=='hist':
+            chart.update(bounds=s['bounds'],xLabel=s['x_label'],yMax=6,step=s['step'])
+            key = {'values':s['heights']}
+        elif kind=='pie':
+            chart.update(categories=s['categories'])
+            key = {'values':s['angles']}
+        elif kind=='pictogram':
+            chart.update(categories=s['categories'],key=s['key'])
+            key = {'values':s['values']}
+        elif kind=='stem':
+            chart.update(stems=s['stems'])
+            key = {'values':s['leaves']}
+        else:
+            assert kind=='box'
+            chart.update(xMax=s['x_max'],step=s['step'])
+            key = {'values':s['values']}
+        return dict(key='statistics-chart',label='Construct the chart',type='number',expected=json.dumps(key,separators=(',',':')),
+                    igcse_format=dict(kind='statistics-chart',chart=chart))
+
+    def fields(row):
+        result = []
+        if row.get('chart',{}).get('build'):
+            result.append(chart_field(row))
+        for i,f in enumerate(row['answer']['fields'],1):
+            kind,expected = f['kind'],str(f['reference'])
+            if kind=='list':
+                expected = json.dumps(list(map(str,f['reference'])))
+                fmt = dict(kind='exact-root-set')
+            elif kind=='text':
+                aliases={'no correlation':['zero correlation','none','zero'],'positive':['positive correlation'],'negative':['negative correlation'],
+                         'categorical':['qualitative'],'A':['Team A','Route A']}
+                fmt = dict(kind='geometry-term',**({'aliases':aliases[expected]} if expected in aliases else {}))
+            elif 'tolerance' in f:
+                fmt = dict(kind='graph-reading',tolerance=f['tolerance'])
+            elif 'rounded_3sf' in f or f['label']=='Percentage':
+                fmt = dict(kind='statistics-number',percent=f['label']=='Percentage')
+                expected = json.dumps(dict(exact=expected,rounded=f.get('rounded_3sf')))
+            else:
+                fmt = dict(kind='exact-rational')
+            result.append(dict(key=f'answer{i}',label=f['label'],type='number',expected=expected,igcse_format=fmt))
+        return result
+
+    def grouped_prompt(row):
+        prompt = row['prompt']
+        if row['skill'] not in ('grouped_discrete','grouped_continuous','grouped_unequal'):
+            return markup(prompt)
+        first,rest = prompt.split(': ',1)
+        data,ask = rest.split('. ',1)
+        groups = [part.split(': ') for part in data.split('; ')]
+        assert all(len(pair)==2 for pair in groups), row['uid']
+        return '<table><caption>'+escape(first)+'</caption><thead><tr><th scope="col">Class</th><th scope="col">Frequency</th></tr></thead><tbody>'+''.join(
+            '<tr><th scope="row">'+markup(interval).removeprefix('<p>').removesuffix('</p>')+'</th><td>'+escape(frequency)+'</td></tr>'
+            for interval,frequency in groups)+'</tbody></table>'+markup(ask)
+
+    def role_svg(data):
+        return re.sub(rb'(<svg\b[^>]*>)',rb'\1<desc>Worked statistics solution</desc>',data,count=1)
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,lessons,tests = (load(name) for name in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json'))
+        all_rows = records+[r for l in lessons for r in l['worked_examples']]+sum(tests.values(),[])
+        assert len(records)==216 and len({r['uid'] for r in all_rows})==len(all_rows)==264
+        assert set(active)=={l['topic_slug'] for l in lessons}
+        assert all(r['source']=='original author-created' for r in records)
+        members=set(archive.namelist())
+        note_of={lesson['topic_slug']:lesson['study_notes'] for lesson in lessons}
+        existing={normal(q['prompt_html']) for q in bank['questions']}
+        signatures, skipped, tasks, assets = set(),[],[],[]
+        optional={}
+
+        def worked_figure(row,solution):
+            name=figure_name(row,solution)
+            if prefix+name not in members:
+                return ''
+            data,w,h=source_figure(archive,prefix+name)
+            target=public/('edition-'+Path(name).name.lower())
+            target.write_bytes(data)
+            caption=picture_caption(row,solution)
+            return f'<figure><img src="/{target.relative_to("public").as_posix()}" alt="{caption}" width="{w}" height="{h}"></figure>'
+
+        def staff_figure(row,solution):
+            name=figure_name(row,solution)
+            if prefix+name in members:
+                data,w,h=source_figure(archive,prefix+name)
+                return dict(svgBase64=b64encode(data).decode('ascii'),alt=picture_caption(row,solution),width=w,height=h)
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            chart = row.get('chart',{})
+            title = pictures[chart['type']] if chart.get('build') else short_title(row)
+            if row['assessment']=='enrichment':
+                f=chart_field(row)
+                optional[uid]=dict(id=uid,title='Box plot '+str(len(optional)+1),prompt=markup(row['prompt'].removeprefix('Optional enrichment: ')),
+                    chart=f['igcse_format']['chart'],expected=f['expected'],solution=listing([markup(s) for s in row['solution']]))
+                continue
+            stem=normal(row['prompt'])
+            # A shared reading stem can refer to different displayed data.
+            signature=(stem,json.dumps(chart,sort_keys=True))
+            if signature in signatures or stem in existing:
+                skipped.append(uid)
+                continue
+            signatures.add(signature)
+            prompt,support=grouped_prompt(row),listing([markup(s) for s in row['solution']])
+            for solution in (False,True):
+                if chart.get('build') and not solution:
+                    continue
+                name=figure_name(row,solution)
+                if prefix+name in members:
+                    diagram=bank_diagram(archive,prefix,name,uid,'SOLUTION' if solution else 'STATEMENT',assets,'statistics-assets',
+                        picture_caption(row,solution),role_svg if solution else None)
+                    if solution: support+=diagram
+                    else: prompt+=diagram
+            checks=fields(row)
+            marks=criteria(row)
+            award=[x for x in marks if x['code']=='A1']
+            assert len(award)==len(row['answer']['fields']),uid
+            if chart.get('build'):
+                # The last independently checkable B mark rewards the complete chart/plot.
+                construction=[x for x in marks if x['code']=='B1' and 'Review line' not in x['description_html']
+                              and 'smooth non-decreasing' not in x['description_html']]
+                award=[construction[-1]]+award
+            manual=[x for x in marks if x not in award]
+            parts=[dict(label=chr(97+i),marking_criteria=[x]) for i,x in enumerate(award)]
+            if manual:
+                parts.append(dict(label=chr(97+len(award)),marking_criteria=manual))
+                support+='<details><summary>Suggested marks for working</summary>'+rubric(marks)+'</details>'
+            assert len(checks)==len(award)
+            tasks.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=title,collection='short',
+                fields=checks,marks=row['marks'],difficulty={'foundation':1,'developing':2,'standard':2,'exam':3,'exam-style':3}[row['difficulty']],
+                prompt_html=prompt,answer_html=summary(row),solution_html=support,hint_html=markup(note_of[topic]['common_mistake']),parts=parts,
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}.'))
+
+        study={}
+        for lesson in lessons:
+            uid,title=lesson['topic_slug'],lesson['title']
+            note=lesson['study_notes']
+            blocks=[dict(kind='key',html=markup(note['key_idea']))]
+            if formula:=note['formula_latex']:
+                blocks.append(dict(kind='text',html=r'<p>\['+formula+r'\]</p>'))
+            blocks.extend(dict(kind='text',title=s['title'],html=markup(s['body'])) for s in note['sections'])
+            examples=[]
+            for row in lesson['worked_examples']:
+                prompt,support=grouped_prompt(row)+worked_figure(row,False),[markup(s) for s in row['solution']]
+                if fig:=worked_figure(row,True):
+                    support.append(fig)
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=bool(examples)))
+                examples.append(dict(title=short_title(row),question=prompt,solution=support))
+            stop=note['stop_and_think']
+            blocks.extend([dict(kind='text',html='<details><summary>Stop and think</summary>'+markup(stop['prompt'])+
+                               '<details><summary>Check your thinking</summary>'+markup(stop['answer'])+'</details></details>'),
+                           dict(kind='igcseStatisticsLab',id=uid+'-lab',model=active[uid],title=title+' explorer'),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            if active[uid]=='quartiles-and-spread':
+                blocks.append(dict(kind='statisticsEnrichment',id=uid+'-box-plots',items=[{k:r[k] for k in ('id','title','prompt','chart')} for r in optional.values()]))
+            section=dict(id=uid+'-owner',title=title,label=title,minutes=25,level='core',requirementStatus='required',
+                         syllabusTier=lesson['syllabusTier'],paperNumbers=papers(lesson),blocks=blocks)
+            revision='<h2>Method</h2>'+listing([markup(s['body']) for s in note['sections']],'ul')
+            row=lesson['worked_examples'][0]
+            revision+='<h2>Worked example</h2>'+grouped_prompt(row)+listing([markup(s) for s in row['solution']])+worked_figure(row,True)
+            study[uid]=dict(sections=[section],examples=examples,revision=dict(body=revision,checks=markup(note['common_mistake']),examTip=markup(note['exam_tip'])))
+
+        staff=[]
+        for letter,rows in tests.items():
+            assert len(rows)==12 and sum(r['marks'] for r in rows)==37 and sum(r['marks'] for r in rows if core(r))==18
+            questions=[]
+            for i,row in enumerate(rows,1):
+                item=dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=grouped_prompt(row),paperNumbers=papers(row),
+                          solution=summary(row)+listing([markup(s) for s in row['solution']]),marking=rubric(criteria(row)))
+                for key,is_solution in [('statementGraphic',False),('solutionGraphic',True)]:
+                    if image:=staff_figure(row,is_solution):
+                        item[key]=image
+                questions.append(item)
+            staff.append(dict(id=letter,title='Statistics — Test '+letter,marks=37,coreMarks=18,
+                              calculatorPolicy='Follow the calculator policy for your selected paper',questions=questions))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=tasks,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),study)
+    emit(content/(slug+'-stage12g-assessments.json'),staff)
+    emit(content/(slug+'-stage12g-enrichment.json'),optional)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in tasks),assets=len(assets),optional=len(optional),skipped=skipped)))
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -6320,6 +6563,6 @@ if __name__ == '__main__':
                  '--differentiation': generate_differentiation, '--functions': generate_functions,
                  '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry,
                  '--mensuration': generate_mensuration, '--trigonometry': generate_trigonometry,
-                 '--transformations-vectors': generate_transformations_vectors, '--probability': generate_probability}.get(
+                 '--transformations-vectors': generate_transformations_vectors, '--probability': generate_probability, '--statistics': generate_statistics}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

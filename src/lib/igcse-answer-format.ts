@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { commonDivisor, compareRationalValues, rationalValue, recurringFraction } from "./rational-answer";
 import { gradeProbabilityDiagram, matchesProbabilityValue, probabilityDiagram, probabilityValueKind } from "./igcse-probability-answer";
+import { gradeStatisticsChart, statisticsChart } from "./igcse-statistics-chart";
 
 export { commonDivisor, compareRationalValues, rationalValue, recurringFraction } from "./rational-answer";
 import { readClock } from "./igcse-clock-format";
@@ -14,6 +15,8 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("exact-rational") }).strict(),
   z.object({ kind: z.literal("probability-value"), valueKind: probabilityValueKind }).strict(),
   z.object({ kind: z.literal("probability-diagram"), diagram: probabilityDiagram }).strict(),
+  z.object({kind:z.literal("statistics-chart"),chart:statisticsChart}).strict(),
+  z.object({kind:z.literal("statistics-number"),percent:z.boolean()}).strict(),
   z.object({ kind: z.literal("exact-feature"), axis: z.enum(["x","y"]).optional() }).strict(),
   z.object({ kind: z.literal("exact-root-set") }).strict(),
   z.object({ kind: z.literal("trig-angles") }).strict(),
@@ -206,6 +209,14 @@ export function checkIgcseFormat(
     case "sequence-exponential":
     case "simplified-surd":
       return equivalent(raw,expected);
+    case "statistics-chart":
+      return gradeStatisticsChart(format.chart,expected,raw).correct;
+    case "statistics-number": {
+      const key=JSON.parse(expected) as {exact:string;rounded:string|null};
+      const value=format.percent ? raw.trim().replace(/%$/,"").trim() : raw;
+      return !value.includes("%") && (compareRationalValues(value,key.exact)===0
+        || key.rounded!==null && compareRationalValues(value,key.rounded)===0);
+    }
     case "probability-value":
       return matchesProbabilityValue(raw, expected, format.valueKind);
     case "probability-diagram":

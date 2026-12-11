@@ -9,7 +9,9 @@ import { Feedback } from "./feedback";
 import { QuestionSupport } from "./question-support";
 import { TransformationDrawingInput } from "./transformation-drawing-input";
 import { ProbabilityDiagramInput } from "./probability-diagram-input";
+import { StatisticsChartInput } from "./statistics-chart-input";
 import { probabilityDraftLimit } from "@/lib/igcse-probability-answer";
+import { statisticsDraftLimit } from "@/lib/igcse-statistics-chart";
 import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
 import { AdminArchiveLinks } from './admin-archive-links';
@@ -130,7 +132,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
       const d = JSON.parse(firstStoredValue(localStorage,[draftKey,...(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid)]) ?? "null");
       if (d && typeof d.answers === "object" && !(Number.isFinite(d.checkedAt) && Date.now() - d.checkedAt >= 86400000)) {
         setAnswers(Object.fromEntries(q.fields.map(f => {
-          const limit=f.probabilityDiagram ? probabilityDraftLimit : 400;
+          const limit=f.statisticsChart ? statisticsDraftLimit : f.probabilityDiagram ? probabilityDraftLimit : 400;
           const value=d.answers[f.key];
           return [f.key,typeof value==="string" ? value.slice(0,limit) : ""];
         })));
@@ -162,7 +164,9 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
       <div className="square-answer-grid">{q.fields.map(f => {
         const field = result?.fields[f.key], format = answerFormat(f), invalid = field && !field.correct, feedbackId = fieldId + "-feedback-" + f.key, helpId = fieldId + "-format-" + f.key;
         return <div className="square-answer" key={f.key}>
-          {f.probabilityDiagram ? <ProbabilityDiagramInput diagram={f.probabilityDiagram} value={answers[f.key] ?? ""}
+          {f.statisticsChart ? <StatisticsChartInput chart={f.statisticsChart} value={answers[f.key] ?? ""}
+            onChange={value=>change(f.key,value)} disabled={!enabled || busy} describedBy={helpId + " " + feedbackId} />
+          : f.probabilityDiagram ? <ProbabilityDiagramInput diagram={f.probabilityDiagram} value={answers[f.key] ?? ""}
             onChange={value=>change(f.key,value)} disabled={!enabled || busy} describedBy={helpId + " " + feedbackId} />
           : f.drawing ? <TransformationDrawingInput grid={f.drawing} value={answers[f.key] ?? ""}
             onChange={value=>change(f.key,value)} disabled={!enabled || busy} describedBy={helpId + " " + feedbackId} />
@@ -175,10 +179,10 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
               disabled={!enabled || busy} onChange={value => change(f.key, value)} /> :
             <label>{f.label}<Input name={f.key} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={format.placeholder} /></label>}
           {field?.intermediateCorrect !== undefined && <p role="status">{field.intermediateCorrect ? "The intermediate image is correct." : "Check the saved intermediate image."}</p>}
-          <div className="square-field-status"><p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p><div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{(f.probabilityDiagram || !field.correct) && (field.formatError ? t("Используйте формат, указанный под этим полем.", "Use the answer format shown under this field.") : field.message)}</Feedback>}</div></div>
+          <div className="square-field-status"><p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p><div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{(f.statisticsChart || f.probabilityDiagram || !field.correct) && (field.formatError ? t("Используйте формат, указанный под этим полем.", "Use the answer format shown under this field.") : field.message)}</Feedback>}</div></div>
         </div>;
       })}</div>
-      {q.fields.some(f => f.type !== "choice" && !f.probabilityDiagram) && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
+      {q.fields.some(f => f.type !== "choice" && !f.probabilityDiagram && !f.statisticsChart) && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
       <div className="row square-form-actions"><Button variant="primary" type="submit" disabled={!enabled || busy || paper}>{busy ? t("Проверка…", "Checking…") : t("Проверить ответ", "Check answer")}</Button></div>
     </form>}
     {q.fields.some(f=>f.drawing) && <p className="muted">Arena checks the drawing. Method marks require review.</p>}

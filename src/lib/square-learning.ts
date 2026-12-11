@@ -14,6 +14,7 @@ import { quadraticTopic, squareSnapshot, type Evidence, type QuadraticTopic } fr
 import { databaseConfig } from "./database-url";
 import { grantPackageHelp } from "./content-package-assets";
 import { probabilityDraftLimit } from "./igcse-probability-answer";
+import { readStatisticsDraft, statisticsDraftLimit } from "./igcse-statistics-chart";
 import { packageCheckVersionAliases, type CompatibleCheckVersion } from "./content-package-progress";
 
 export function squareTask(q: SourceQuestion, topic: QuadraticTopic = quadraticTopic()) {
@@ -73,8 +74,8 @@ export const squareMappings = cache(async (key = "completing-square", version?: 
   ensure(lesson && !lesson.archivedAt && lesson.topic.course.published && !lesson.topic.course.archivedAt && !lesson.topic.course.featureKey, 404, "NOT_FOUND");
   return mappings;
 });
-const squareAnswers = z.record(z.string().max(50), z.string().max(probabilityDraftLimit)).refine(values=>
-  Object.entries(values).every(([key,value])=>key==="probability-diagram" || value.length<=400));
+const squareAnswers = z.record(z.string().max(50), z.string().max(statisticsDraftLimit)).refine(values=>
+  Object.entries(values).every(([key,value])=>key==="statistics-chart" || value.length<=(key==="probability-diagram" ? probabilityDraftLimit : 400)));
 const eventSchema = z.object({ eventKey: z.string().uuid(), uid: z.string().max(80), answers: squareAnswers.refine(v => Object.keys(v).length <= 12), helpUsed: z.boolean(), at: z.number().finite().nonnegative() }).strict();
 const requestSchema = (topic: QuadraticTopic) => eventSchema.extend({ version: z.literal(topic.version) });
 const answerKey = (value: unknown) => JSON.stringify(Object.entries(value as Record<string,string>).sort(([a],[b])=>a.localeCompare(b)));
@@ -112,6 +113,10 @@ export async function helpSquare(input: unknown, topic: QuadraticTopic = quadrat
   ensure(kind === "hint" || access !== "attempt" || (answers && Object.keys(answers).length === q.fields.length && q.fields.every(f => Object.hasOwn(answers,f.key)) && Object.values(answers).some(v => v.trim())), 403, "CHECK_ANSWER_FIRST");
   if (kind !== "hint" && access === "attempt" && q.fields.some(f=>f.igcse_format?.kind==="probability-diagram")) {
     ensure(answers && gradeSquare(q,answers).valid,403,"CHECK_ANSWER_FIRST");
+  }
+  if (kind !== "hint" && access === "attempt" && q.fields.some(f=>f.igcse_format?.kind==="statistics-chart")) {
+    const chart=readStatisticsDraft(answers?.["statistics-chart"]??"");
+    ensure(chart && (chart.points.length || chart.values.some(value=>value.trim())),403,"CHECK_ANSWER_FIRST");
   }
   ensure(access !== "paper" || usesWrittenPractice(q), 400, "INVALID_INPUT");
   return kind === "guidance" ? { rows: squareMarkingRows(q), total: q.marks } : { html: await grantPackageHelp(squareHelp(q, kind),mappings.get(uid)!,kind,actor) };

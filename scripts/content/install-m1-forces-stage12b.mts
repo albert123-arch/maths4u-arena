@@ -92,6 +92,7 @@ const igcseEditions = {
   "trigonometry": { baseline: "1.0.1", version: "1.1.0", keep: 300, add: 249 },
   "transformations-vectors": { baseline: "1.0.0", version: "1.1.0", keep: 300, add: 244 },
   probability: { baseline: "1.0.0", version: "1.1.0", keep: 270, add: 195 },
+  statistics: { baseline:"1.0.0", version:"1.1.0", keep:360, add:212 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

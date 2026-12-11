@@ -12,7 +12,7 @@ export const quadraticTopics: QuadraticTopic[] = [
   { key: "simultaneous", code: "SY", lessonId: "orig_quadratics_simultaneous", title: "Linear and quadratic simultaneous equations", summary: "Find every matched pair and connect algebra with intersections and tangency." },
 ].map(t => ({ ...t, path: "/courses/maths4u-9709-p1/topics/" + t.lessonId, version: t.code === "CS" ? squareVersion : "2026-11-05.quadratics.1", sourceProject: t.code === "CS" ? "arena-original-square" : "arena-original-quadratics-20261105", storage: t.code === "CS" ? "maths4u.square" : "maths4u.quadratics." + t.key, api: t.code === "CS" ? "learning/square" : "learning/quadratics/" + t.key }));
 export function quadraticTopic(key = "completing-square") { const t = quadraticTopics.find(t => t.key === key); if (!t) throw Error("UNKNOWN_QUADRATICS_TOPIC"); return t; }
-export type SquareField = { mechanicsInput?:import("./mechanics-answer-spec").MechanicsInput; key: string; label: string; type: string; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?: true; rows?: number; columns?: number; vectorMode?: "direction"|"unit"; geometry?: "line"|"plane"; constantKind?: "pi"|"log"|"exp"; graph_estimate?: true; graphReading?: "value" | "roots"; orderedValues?: true; sketchFeature?: "number" | "roots" | "pair"; factor_variable?: string; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; classroom?: import("./igcse-number-input").ClassroomAnswerKind; vectorComponents?: true; simplifiedSurd?: true; indexMonomial?: true; exponentialSequence?: true; algebraicForm?: import("./exact-answer").AlgebraicAnswerForm; mixedNumber?: import("./mixed-number").MixedNumberFormat; drawing?: import("./transformation-drawing").DrawingGrid; probabilityDiagram?: import("./igcse-probability-answer").ProbabilityDiagram };
+export type SquareField = { mechanicsInput?:import("./mechanics-answer-spec").MechanicsInput; key: string; label: string; type: string; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?: true; rows?: number; columns?: number; vectorMode?: "direction"|"unit"; geometry?: "line"|"plane"; constantKind?: "pi"|"log"|"exp"; graph_estimate?: true; graphReading?: "value" | "roots"; orderedValues?: true; sketchFeature?: "number" | "roots" | "pair"; factor_variable?: string; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; classroom?: import("./igcse-number-input").ClassroomAnswerKind; vectorComponents?: true; simplifiedSurd?: true; indexMonomial?: true; exponentialSequence?: true; algebraicForm?: import("./exact-answer").AlgebraicAnswerForm; mixedNumber?: import("./mixed-number").MixedNumberFormat; drawing?: import("./transformation-drawing").DrawingGrid; probabilityDiagram?: import("./igcse-probability-answer").ProbabilityDiagram; statisticsChart?: import("./igcse-statistics-chart").StatisticsChart };
 export type SquareQuestionSummary = { uid: string; family: string; title: string; collection: string; variantIndex?: number; marks: number; manual: boolean };
 export type SquareQuestion = SquareQuestionSummary & { prompt: string; fields: SquareField[]; partMarks?: { label: string; marks: number }[] };
 export type SquareExample = { title: string; question: string; solution: string; steps?: string[] };
@@ -101,6 +101,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return /^1\.3\.[01]$/.test(topic.version) ? "Mensuration paper practice" : undefined;
     case "0580-trigonometry":
       return topic.version === "1.1.0" ? "Trigonometry paper practice" : undefined;
+    case "0580-statistics":
+      return topic.version === "1.1.0" ? "Statistics paper practice" : undefined;
     case "0580-probability":
       return topic.version === "1.1.0" ? "Probability paper practice" : undefined;
     case "0580-transformations-vectors":
@@ -161,6 +163,10 @@ export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readon
     && !/-(?:pythagoras|right-triangle-ratios|bearings-and-two-dimensions)$/.test(topic.lessonId)) {
     return { papers:igcseExtendedPapers, fallback:"igcse-0580-trigonometry-"+
       (topic.lessonId.endsWith("-three-dimensional-trigonometry") ? "pythagoras" : "right-triangle-ratios") };
+  }
+  if (topic.packageKey === "0580-statistics" && topic.version === "1.1.0"
+    && /^igcse-0580-statistics-(?:quartiles-and-spread|grouped-data|cumulative-frequency|percentiles-from-graphs|histograms)$/.test(topic.lessonId)) {
+    return {papers:igcseExtendedPapers,fallback:"igcse-0580-statistics-data-and-tables"};
   }
   if (topic.packageKey === "0580-probability" && topic.version === "1.1.0"
     && /^igcse-0580-prob-(?:extended-venn|trees-without-replacement|conditional-groups|conditional-trees)$/.test(topic.lessonId)) {

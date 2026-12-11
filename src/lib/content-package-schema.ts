@@ -79,6 +79,10 @@ export const contentPackageSchema = z.object({ schema_version: z.literal(1), pra
     if(q.fields.some(f=>f.igcse_format?.kind==="transformation-drawing")
       && (p.key!=="0580-transformations-vectors"||q.fields.length!==1||drawing?.kind!=="transformation-drawing"
         || q.collection!=="short"||q.marks!==(drawing.grid.intermediate ? 3 : 2)))fail("Invalid transformation drawing: "+q.id);
+    if(q.fields.some(f=>f.igcse_format?.kind==="statistics-chart")
+      && (p.key!=="0580-statistics" || q.collection!=="short" || q.fields[0].igcse_format?.kind!=="statistics-chart"
+        || q.fields.filter(f=>f.igcse_format?.kind==="statistics-chart").length!==1 || q.marks<=q.fields.length))
+      fail("Invalid statistics chart: "+q.id);
     if(q.fields.some(f=>f.igcse_format?.kind==="probability-diagram")
       && (p.key!=="0580-probability" || q.collection!=="short" || q.fields.length!==1 || ![3,4,5].includes(q.marks)))
       fail("Invalid probability diagram: "+q.id);

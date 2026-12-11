@@ -28,6 +28,7 @@ import { lessonAnswerInput, lessonAnswerPrecision, type LessonPrecision } from "
 import { isExamQuestion, usesExamQuestionViewer } from "./question-viewer-model";
 import { gradeTransformationDrawing } from "./transformation-drawing";
 import { gradeProbabilityDiagram } from "./igcse-probability-answer";
+import { gradeStatisticsChart } from "./igcse-statistics-chart";
 import { mixedNumberFeedback } from "./mixed-number";
 import { projectSolutionImages } from "./solution-image-display";
 
@@ -164,7 +165,7 @@ function questionSummary(q: SourceQuestion): SquareQuestionSummary {
 }
 
 function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQuestion {
-  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.igcse_format?.kind === "probability-diagram" && { probabilityDiagram:f.igcse_format.diagram }), ...(f.igcse_format?.kind === "transformation-drawing" && { drawing:f.igcse_format.grid }), ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
+  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.igcse_format?.kind === "statistics-chart" && { statisticsChart:f.igcse_format.chart }), ...(f.igcse_format?.kind === "probability-diagram" && { probabilityDiagram:f.igcse_format.diagram }), ...(f.igcse_format?.kind === "transformation-drawing" && { drawing:f.igcse_format.grid }), ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
   const partMarks = q.parts?.filter(part => part.label.trim()).map(part => ({
     label: part.label.replace(/^\((.+)\)$/, "$1"), marks: part.marking_criteria.reduce((sum, criterion) => sum + criterion.marks, 0),
   }));
@@ -227,6 +228,11 @@ export function gradeSquare(q: SourceQuestion, answers: Record<string,string>): 
   if (Object.keys(answers).length !== q.fields.length || Object.keys(answers).some(k => !q.fields.some(f => f.key === k))) return { valid: false, correct: false, fields, error: "Complete every labelled field." };
   let valid = true;
   for (const f of q.fields) {
+    if (f.igcse_format?.kind==="statistics-chart") {
+      const result=gradeStatisticsChart(f.igcse_format.chart,f.expected as string,answers[f.key]);
+      fields[f.key]={correct:result.correct,message:result.message};
+      continue;
+    }
     if (f.igcse_format?.kind==="probability-diagram") {
       const result=gradeProbabilityDiagram(f.igcse_format.diagram,f.expected as string,answers[f.key]);
       valid &&= result.complete;

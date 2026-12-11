@@ -4,6 +4,7 @@ import { db } from "@/lib/prisma";
 import { AppError, ensure } from "@/lib/errors";
 import { actorForToken, tokenFrom, register, login, logout, sessionCookie, requireActor, admin, teacher, changeUser, issueRecovery, recover, rateLimit, userSelect } from "@/lib/security";
 import { library, saveTask, editorTask, exportTask, renderContent } from "@/lib/content";
+import { gradeStatisticsChart, readStatisticsDraft, statisticsChart, statisticsDraftLimit } from "@/lib/igcse-statistics-chart";
 import { catalogSupport, saveSelfMarks, squareSelfMarks } from "@/lib/question-support";
 import { teacherTaskPreview, teacherPackageTaskPreview } from "@/lib/teacher-task-preview";
 import { createClass, listClasses, classDetail, joinClass, editClass } from "@/lib/classrooms";
@@ -107,6 +108,10 @@ const staffStudyPapers = new Map([
     anchor: "igcse-0580-prob-single-events", packageKey: "0580-probability", version: "1.1.0",
     load: () => import("../../../../content/original/0580/probability-stage12g-assessments.json"),
   }],
+  ["learning/statistics-assessments", {
+    anchor: "igcse-0580-statistics-data-and-tables", packageKey: "0580-statistics", version: "1.1.0",
+    load: () => import("../../../../content/original/0580/statistics-stage12g-assessments.json"),
+  }],
 ]);
 async function dispatch(request: Request, context: { params: Promise<{ path: string[] }> }) {
   let administrative = false;
@@ -190,6 +195,20 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       ensure(html, 404, "NOT_FOUND");
       return json({ html });
     }
+    if (route === "learning/statistics-enrichment" && method === "POST") {
+      const lessonId="igcse-0580-statistics-quartiles-and-spread";
+      const published=await publicLearningTopic(lessonId);
+      ensure(published?.packageKey==="0580-statistics" && published.version==="1.1.0",404,"NOT_FOUND");
+      await assertLessonVisible(null,lessonId);
+      const {id,draft,reveal}=z.object({id:z.string().regex(/^M4U-0580-PKG38-08-X00[1-4]$/),
+        draft:z.string().min(1).max(statisticsDraftLimit),reveal:z.boolean()}).strict().parse(input);
+      const records=(await import("../../../../content/original/0580/statistics-stage12g-enrichment.json")).default;
+      const item=records[id as keyof typeof records];
+      const attempt=readStatisticsDraft(draft);
+      ensure(item && attempt?.values.some(value=>value.trim()),400,"INVALID_INPUT");
+      const result=gradeStatisticsChart(statisticsChart.parse(item.chart),item.expected,draft);
+      return json({message:result.message, ...(reveal && {solution:renderContent(item.solution)})},200,{"Cache-Control":"private, no-store"});
+    }
     if (route === "learning/study-check" && method === "GET") {
       const lessonId = studyCheckpointLesson.parse(url.searchParams.get("lessonId"));
       const actor = requestView()?.lens ? null : await actorForToken(tokenFrom(request));
@@ -214,7 +233,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
       await assertLessonVisible(null, published.lessonId);
       const paper = (published.packageKey === "0580-mensuration" || published.packageKey === "0580-trigonometry"
-        || published.packageKey === "0580-transformations-vectors" || published.packageKey === "0580-probability") && igcsePaperFilter(published)
+        || published.packageKey === "0580-transformations-vectors" || published.packageKey === "0580-probability" || published.packageKey === "0580-statistics") && igcsePaperFilter(published)
         ? igcsePaperNumbers.find(n => String(n) === url.searchParams.get("paper")) : undefined;
       if (url.searchParams.get("batch") === "1") {
         ensure(usesExamQuestionViewer(published), 404, "NOT_FOUND");

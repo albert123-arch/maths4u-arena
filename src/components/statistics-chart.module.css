@@ -1,0 +1,26 @@
+.editor { min-inline-size: 0; margin: 0; padding: .65rem; border: 1px solid var(--c-border); border-radius: .75rem; }
+.editor legend { font-weight: 650; padding-inline: .35rem; }
+.editor svg, .explorer svg { display: block; width: 100%; height: auto; max-inline-size: 100%; color: var(--c-text); }
+.editor svg text, .explorer svg text { fill: currentColor; font: 13px system-ui,sans-serif; }
+.axis, .grid, .cross, .fit { stroke: currentColor; fill: none; }
+.axis { stroke-width: 1.3; }
+.grid { opacity: .38; }
+.cross, .fit { stroke-width: 2; }
+.fit { stroke: #bd7e2e; }
+.sector { stroke: var(--c-surface); stroke-width: 1; }
+.legend, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; padding: 0; }
+.legend { margin-block: .35rem .6rem; list-style: none; }
+.legend li { display: flex; gap: .35rem; align-items: center; }
+.legend span { width: .9rem; height: .9rem; display: inline-block; }
+.controls { margin-block: .5rem; }
+.controls button { min-height: 44px; }
+.fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem .7rem; margin-block: .6rem; }
+.fields label, .editor select { min-width: 0; overflow-wrap: anywhere; }
+.fields input { width: 100%; min-width: 0; }
+.table { border-collapse: collapse; width: 100%; text-align: left; }
+.table :is(th,td) { padding: .3rem .4rem; border: 1px solid var(--c-border); overflow-wrap: anywhere; }
+.table caption { text-align: left; margin-block: .35rem; font-weight: 600; }
+.symbols { display: flex; flex-wrap: wrap; gap: .2rem; color: var(--c-primary); }
+.explorer { border: 1px solid var(--c-border); border-radius: .75rem; padding: .8rem; margin-block: .6rem; min-width: 0; }
+.explorer h3 { margin-block-start: 0; }
+.explorer input[type="range"] { display: block; width: min(100%,28rem); }

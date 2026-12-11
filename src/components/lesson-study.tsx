@@ -14,6 +14,7 @@ import { YourTurn } from "./study-your-turn";
 import styles from "./lesson-study.module.css";
 import { inlineLessonGlossary } from "@/lib/lesson-glossary";
 import { useLessonGlossary } from "./lesson-glossary";
+import { StatisticsEnrichment } from "./statistics-enrichment";
 import { StudyExplorer } from "./study-explorer";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
@@ -257,9 +258,12 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "igcseTrigonometryLab":
     case "igcseTransformationsLab":
     case "igcseProbabilityLab":
+    case "igcseStatisticsLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
+    case "statisticsEnrichment":
+      return <StatisticsEnrichment items={block.items}/>;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
     case "check":
@@ -319,7 +323,7 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability" };
+const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
 export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof assessmentTitles }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);

@@ -26,7 +26,8 @@ export function packageTask(p:ContentPackage,q:PackageQuestion) {
   const methodCriteria=drawing || probability ? q.parts.flatMap(part=>part.marking_criteria.filter(c=>c.code.startsWith("M")))
     .map(c=>c.description_html).join("") : "";
   const probabilityScalar=f?.igcse_format?.kind==="probability-value";
-  const probabilityMethod=probabilityScalar ? q.parts.at(-1)?.marking_criteria ?? [] : [];
+  const statistics=p.key==="0580-statistics" && q.id.startsWith("M4U-0580-PKG38-");
+  const writtenMethod=probabilityScalar || statistics && q.parts.length>q.fields.length ? q.parts.at(-1)?.marking_criteria ?? [] : [];
   return taskSchema.parse({visibility:"PRIVATE",materialCategory:manual?"EXAM":"TRAINING",difficulty:q.difficulty,difficultyKnown:true,
     source:"Maths4U",sourceUid:q.id,syllabus:p.course.code,component:p.course.title,topicIds:[p.chapter.id],
     // Source exam metadata is not copied into public TaskVersion columns.
@@ -50,8 +51,8 @@ export function packageTask(p:ContentPackage,q:PackageQuestion) {
       :[...q.fields.map(f=>f.type==="choice"
         ?{kind:"CHOICE",maxPoints:1,texts:[{locale:"en",prompt:"<p>"+f.label+"</p>",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}
         :{kind:"SHORT",maxPoints:1,acceptedAnswers:[JSON.stringify({checker:"arena-exact-v1",field:f})],texts:[{locale:"en",prompt:"<p>"+f.label+"</p>",answer:q.answer_html,rubric:"One mark for this complete field."}]}),
-          ...probabilityMethod.length ? [{kind:"MANUAL" as const,maxPoints:probabilityMethod.reduce((sum,c)=>sum+c.marks,0),
-            texts:[{locale:"en" as const,prompt:"<p>Show how you calculated the result.</p>",rubric:probabilityMethod.map(c=>c.description_html).join("")}]}] : []],
+          ...writtenMethod.length ? [{kind:"MANUAL" as const,maxPoints:writtenMethod.reduce((sum,c)=>sum+c.marks,0),
+            texts:[{locale:"en" as const,prompt:"<p>Show how you calculated the result.</p>",rubric:writtenMethod.map(c=>c.description_html).join("")}]}] : []],
   });
 }
 function lessonText(p:ContentPackage,l:ContentPackage["lessons"][number]){

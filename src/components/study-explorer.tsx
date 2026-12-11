@@ -76,6 +76,7 @@ const IgcseMensurationExplorer = dynamic(() => import("./igcse-mensuration-explo
 const IgcseTrigonometryExplorer = dynamic(() => import("./igcse-trigonometry-explorer"));
 const IgcseTransformationsExplorer = dynamic(() => import("./igcse-transformations-explorer"));
 const IgcseProbabilityExplorer = dynamic(() => import("./igcse-probability-explorer"));
+const IgcseStatisticsExplorer = dynamic(() => import("./igcse-statistics-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
@@ -114,6 +115,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <IgcseTransformationsExplorer key={block.id} {...block} />;
     case "igcseProbabilityLab":
       return <IgcseProbabilityExplorer key={block.id} {...block} />;
+    case "igcseStatisticsLab":
+      return <IgcseStatisticsExplorer key={block.id} {...block} />;
     case "manipulationLab":
       return <IgcseManipulationExplorer key={block.id} {...block} />;
     case "introAlgebraLab":
