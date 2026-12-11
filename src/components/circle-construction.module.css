@@ -1,0 +1,74 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-block: .75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .65rem;
+}
+
+.toolbar label {
+  flex: 1 1 6rem;
+  min-width: 0;
+}
+
+.toolbar input {
+  width: 100%;
+}
+
+.grid {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.gridLine,
+.axes {
+  stroke: currentColor;
+}
+
+.gridLine {
+  opacity: .18;
+}
+
+.axes {
+  opacity: .72;
+}
+
+.axisLabels,
+.grid text {
+  fill: currentColor;
+  font-size: .42px;
+}
+
+.given {
+  stroke-width: 1.5px;
+}
+
+.mark {
+  color: var(--c-primary);
+  stroke-width: 2.4px;
+}
+
+.objects {
+  padding-inline-start: 1.35rem;
+}
+
+.objects li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

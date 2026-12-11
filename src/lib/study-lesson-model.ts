@@ -37,6 +37,7 @@ export type StudyBlock =
   | { kind: "lineParabola"; id: string; aim: "intersect" | "tangent" }
   | { kind: "inverseReflection"; id: string }
   | { kind: "lineCircle"; id: string }
+  | { kind: "circleConstruction"; id: string; studio: import("./circle-construction").CircleStudio }
   | { kind: "arcChord"; id: string }
   | { kind: "unitCircle"; id: string }
   | { kind: "seriesConvergence"; id: string }

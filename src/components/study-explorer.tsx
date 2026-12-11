@@ -19,6 +19,7 @@ const PolynomialCubicLab = dynamic(() => import("./polynomial-cubic-lab"));
 const IntervalReasoningLab = dynamic(() => import("./interval-reasoning-lab"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
+const CircleConstruction = dynamic(() => import("./circle-construction"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
 const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"));
 const SeriesConvergenceExplorer = dynamic(() => import("./series-convergence-explorer"));
@@ -238,6 +239,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <InverseReflectionExplorer />;
     case "lineCircle":
       return <LineCircleExplorer />;
+    case "circleConstruction":
+      return <CircleConstruction studio={block.studio} />;
     case "arcChord":
       return <ArcChordExplorer />;
     case "unitCircle":

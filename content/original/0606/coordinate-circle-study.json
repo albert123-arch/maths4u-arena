@@ -4,6 +4,207 @@
     "description": "Translate between the geometry and both common equation forms.",
     "sections": [
       {
+        "id": "circle-readiness",
+        "title": "Check the algebra and geometry used with circles",
+        "label": "Readiness check",
+        "minutes": 9,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-01",
+            "title": "Find the midpoint of a segment",
+            "prompt": "<p>Find the midpoint of \\((-3,7)\\) and \\((5,-1)\\).</p>",
+            "hint": "<p>Find the mean of the two horizontal coordinates and the mean of the two vertical coordinates.</p>",
+            "solution": "<p>Average each pair of coordinates: \\((-3+5)/2=1\\) and \\((7-1)/2=3\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Midpoint coordinates",
+              "type": "pairs",
+              "expected": "{(1,3)}",
+              "dimension": 2
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-02",
+            "title": "Use Pythagoras to find a distance",
+            "prompt": "<p>Find the exact distance between \\((2,1)\\) and \\((6,4)\\).</p>",
+            "hint": "<p>Use the two coordinate differences as the legs of a right triangle.</p>",
+            "solution": "<p>The horizontal and vertical separations are 4 and 3. The distance is \\(\\sqrt{4^2+3^2}=5\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact distance",
+              "type": "number",
+              "expected": "5"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-03",
+            "title": "Simplify a surd",
+            "prompt": "<p>Simplify \\(\\sqrt{72}\\) exactly.</p>",
+            "hint": "<p>Look for a square factor of 72.</p>",
+            "solution": "<p>\\(72=36\\times2\\), so \\(\\sqrt{72}=6\\sqrt2\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact simplified value",
+              "type": "number",
+              "expected": "6*sqrt(2)"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-04",
+            "title": "Recognise a vertical line",
+            "prompt": "<p>Write the equation of the vertical line through \\((4,-2)\\).</p>",
+            "hint": "<p>Which coordinate stays fixed along a vertical line?</p>",
+            "solution": "<p>All points on this vertical line have \\(x=4\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Vertical line equation",
+              "type": "equation",
+              "expected": "x=4",
+              "variables": [
+                "x",
+                "y"
+              ],
+              "form": "line-vertical"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-05",
+            "title": "Find a perpendicular gradient",
+            "prompt": "<p>Find the gradient perpendicular to a line of gradient \\(-\\frac23\\).</p>",
+            "hint": "<p>Find the number whose product with the given gradient is minus one.</p>",
+            "solution": "<p>The product of the two gradients must be \\(-1\\). Here \\((-2/3)(3/2)=-1\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Perpendicular gradient",
+              "type": "number",
+              "expected": "3/2"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-06",
+            "title": "Write a line equation from two points",
+            "prompt": "<p>Find the line through \\((1,4)\\) and \\((3,10)\\).</p>",
+            "hint": "<p>Find the gradient and use either point to determine the constant.</p>",
+            "solution": "<p>The gradient is \\((10-4)/(3-1)=3\\). Substituting \\((1,4)\\) gives \\(y=3x+1\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Line equation",
+              "type": "equation",
+              "expected": "3*x-y=-1",
+              "variables": [
+                "x",
+                "y"
+              ]
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-07",
+            "title": "Complete two squares",
+            "prompt": "<p>Rewrite \\(x^2+6x+y^2-8y\\) as \\((x+a)^2+(y+b)^2+c\\). Give \\(a\\), \\(b\\) and \\(c\\).</p>",
+            "hint": "<p>Take half of each linear coefficient separately.</p>",
+            "solution": "<p>\\(x^2+6x=(x+3)^2-9\\) and \\(y^2-8y=(y-4)^2-16\\). The total constant after completing the squares is \\(-25\\).</p>",
+            "fields": [
+              {
+                "key": "a",
+                "label": "a",
+                "type": "number",
+                "expected": "3"
+              },
+              {
+                "key": "b",
+                "label": "b",
+                "type": "number",
+                "expected": "-4"
+              },
+              {
+                "key": "c",
+                "label": "c",
+                "type": "number",
+                "expected": "-25"
+              }
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-08",
+            "title": "Use a discriminant to count roots",
+            "prompt": "<p>How many distinct real roots has \\(2x^2-4x+5=0\\)? Give its discriminant.</p>",
+            "hint": "<p>Calculate the discriminant, then interpret its sign.</p>",
+            "solution": "<p>The discriminant is \\((-4)^2-4(2)(5)=-24\\), so the equation has no real roots.</p>",
+            "fields": [
+              {
+                "key": "discriminant",
+                "label": "Discriminant",
+                "type": "number",
+                "expected": "-24"
+              },
+              {
+                "key": "count",
+                "label": "Number of distinct real roots",
+                "type": "number",
+                "expected": "0"
+              }
+            ]
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-09",
+            "title": "Keep both coordinate pairs",
+            "prompt": "<p>Solve \\(y=x+1\\) and \\(x^2+y^2=13\\) simultaneously. Enter every ordered pair \\((x,y)\\).</p>",
+            "hint": "<p>Substitute for y and keep each x paired with its own y.</p>",
+            "solution": "<p>Substitute \\(y=x+1\\) to get \\(2x^2+2x-12=0\\). Its roots are \\(2\\) and \\(-3\\). Find the matching \\(y\\) for each.</p>",
+            "field": {
+              "key": "answer",
+              "label": "All intersection points",
+              "type": "pairs",
+              "expected": "{(2,3),(-3,-2)}",
+              "dimension": 2
+            }
+          },
+          {
+            "kind": "check",
+            "id": "m4u-0606-cir-diag-10",
+            "title": "Use Pythagoras to identify a right angle",
+            "prompt": "<p>A triangle has sides 6, 8 and 10 units long. Give the sum of the squares of the shorter sides and the length of the side opposite the right angle.</p>",
+            "hint": "<p>Compare the sum of two squares with the square of the longest side.</p>",
+            "solution": "<p>\\(6^2+8^2=100=10^2\\). By the converse of Pythagoras' theorem, the right angle lies opposite the side of length 10.</p>",
+            "fields": [
+              {
+                "key": "sum",
+                "label": "Sum of the squares",
+                "type": "number",
+                "expected": "100"
+              },
+              {
+                "key": "opposite",
+                "label": "Length opposite the right angle",
+                "type": "number",
+                "expected": "10"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Review perpendicular bisectors and exact coordinates",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-lines-parallel-perpendicular#line-bisector-studio"
+          },
+          {
+            "title": "Review completing the square",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-quadratics-simultaneous-turning-point"
+          }
+        ]
+      },
+      {
         "id": "expanded",
         "title": "Where are the centre and radius in the equation?",
         "label": "Expanded",
@@ -64,6 +265,11 @@
           {
             "kind": "tip",
             "html": "<p>Add both completing-square corrections to the other side of the original equation as well.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -128,6 +334,16 @@
           {
             "kind": "tip",
             "html": "<p>Substitute both endpoints into your final equation to check.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
         ]
       },
@@ -185,6 +401,280 @@
           {
             "kind": "tip",
             "html": "<p>Keep the radius squared in your calculations if the question only needs an equation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "circumcircle-methods",
+        "title": "Find a circle through three points",
+        "label": "Method and examples",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "key",
+            "title": "Find the centre before the radius",
+            "html": "<p>A circle's centre is equidistant from any two points on its circumference. For three points that are not collinear, intersect two perpendicular bisectors to find the centre. Use the distance to any one of the three points as the radius.</p>"
+          },
+          {
+            "kind": "tip",
+            "title": "Use subtraction as an algebraic method",
+            "html": "<p>Substitute each point into \\(x^2+y^2+Dx+Ey+F=0\\). Subtract one resulting equation from each of the other two to eliminate \\(F\\). Solve for \\(D\\) and \\(E\\), then use one of the original equations to find \\(F\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "title": "Test whether a circle exists",
+            "html": "<p>Three distinct points on a single straight line cannot all lie on the same circle. A straight line meets the circumference in at most two points.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 11,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "locus-circle-studio",
+        "title": "Predict a centre, then construct the locus",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Keep the scale on both axes equal. Before drawing, predict what will happen when a positive squared radius becomes zero or negative.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "locus-construction",
+            "studio": "locus"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "locus-construction-check",
+            "title": "Predict a centre, then construct the locus · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-locus-centre",
+                "title": "Read the centre and exact radius",
+                "prompt": "<p>Give the centre and exact radius of \\(2x^2+8x+2y^2-12y+12=0\\).</p>",
+                "fields": [
+                  {
+                    "key": "centre",
+                    "label": "Centre",
+                    "type": "pairs",
+                    "expected": "{(-2,3)}",
+                    "dimension": 2
+                  },
+                  {
+                    "key": "radius",
+                    "label": "Exact radius",
+                    "type": "number",
+                    "expected": "sqrt(7)"
+                  }
+                ],
+                "hint": "<p>Divide by 2, then complete both squares.</p>",
+                "solution": "<p>The equation becomes \\((x+2)^2+(y-3)^2=7\\), giving centre \\((-2,3)\\) and radius \\(\\sqrt7\\).</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-locus-form",
+                "title": "Write a circle equation from a point",
+                "prompt": "<p>Write the equation of the circle of centre \\((-3,2)\\) through \\((1,0)\\).</p>",
+                "fields": [
+                  {
+                    "key": "circle",
+                    "label": "Circle equation",
+                    "type": "equation",
+                    "expected": "(x+3)^2+(y-2)^2=20",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                ],
+                "hint": "<p>Find the squared distance between the given points.</p>",
+                "solution": "<p>The squared radius is \\(4^2+(-2)^2=20\\), so \\((x+3)^2+(y-2)^2=20\\).</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-equations-of-circles?item=M4U-0606-CIR-A08-01#practice"
+          }
+        ]
+      },
+      {
+        "id": "reconstruction-circle-studio",
+        "title": "Recover all possible centres",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict how many circles are possible if the radius is just half the given chord. Then test this and the cases on either side of it.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "reconstruction-construction",
+            "studio": "reconstruction"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "reconstruction-construction-check",
+            "title": "Recover all possible centres · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-reconstruction-two",
+                "title": "Find all centres of a fixed radius",
+                "prompt": "<p>The points \\((1,-2)\\) and \\((7,-2)\\) lie on a circle of radius \\(5\\). Give all possible centres as ordered pairs.</p>",
+                "fields": [
+                  {
+                    "key": "centres",
+                    "label": "All possible centres",
+                    "type": "pairs",
+                    "expected": "{(4,2),(4,-6)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>Use the midpoint and half-length of the chord.</p>",
+                "solution": "<p>The midpoint is \\((4,-2)\\) and the half-chord is 3. The centre is 4 units above or below the midpoint.</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-reconstruction-boundary",
+                "title": "Find the feasible radius range",
+                "prompt": "<p>A circle must pass through \\((1,-2)\\) and \\((7,-2)\\). Give the full interval of possible radii and the radius that gives exactly one circle.</p>",
+                "fields": [
+                  {
+                    "key": "range",
+                    "label": "Radius interval",
+                    "type": "set",
+                    "expected": "[3,inf)"
+                  },
+                  {
+                    "key": "unique",
+                    "label": "Radius for exactly one circle",
+                    "type": "number",
+                    "expected": "3"
+                  }
+                ],
+                "hint": "<p>A chord cannot be longer than the diameter.</p>",
+                "solution": "<p>The chord is 6 units long. The radius is at least 3, with equality only when the chord is a diameter.</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-equations-of-circles?item=M4U-0606-CIR-B08-01#practice"
+          }
+        ]
+      },
+      {
+        "id": "circumcircle-circle-studio",
+        "title": "Build a circumcircle from two bisectors",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict whether replacing a vertex by a point on the line through the other two always leaves a circle. Then try both cases.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "circumcircle-construction",
+            "studio": "circumcircle"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "circumcircle-construction-check",
+            "title": "Build a circumcircle from two bisectors · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-circumcentre",
+                "title": "Recover a circle from three vertices",
+                "prompt": "<p>Find the equation of the circle through \\((-2,0)\\), \\((4,0)\\) and \\((1,3)\\).</p>",
+                "fields": [
+                  {
+                    "key": "circle",
+                    "label": "Circle equation",
+                    "type": "equation",
+                    "expected": "(x-1)^2+y^2=9",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                ],
+                "hint": "<p>Intersect two perpendicular bisectors.</p>",
+                "solution": "<p>The first segment has bisector \\(x=1\\). A centre at \\((1,0)\\) is 3 units from all three points.</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-circumcircle-collinear",
+                "title": "Diagnose a failed construction",
+                "prompt": "<p>Decide how many circles pass through \\((1,2)\\), \\((3,5)\\) and \\((5,8)\\).</p>",
+                "fields": [
+                  {
+                    "key": "count",
+                    "label": "Number of possible circles",
+                    "type": "choice",
+                    "expected": "zero",
+                    "options": {
+                      "zero": "None",
+                      "one": "One",
+                      "more": "Two or more"
+                    }
+                  }
+                ],
+                "hint": "<p>Compare the gradient of the first segment with that of the second.</p>",
+                "solution": "<p>The two slopes are \\(3/2\\), so the three distinct points lie on one line. A line meets a circle at most twice.</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-equations-of-circles?item=M4U-0606-CIR-C05-01#practice"
           }
         ]
       }
@@ -270,6 +760,76 @@
           "<p>\\((x-6)^2+(y-8)^2=169\\)</p>",
           "<p><strong>(c)</strong> Expand both squared brackets in \\((x-6)^2+(y-8)^2=169\\), then bring the constant to the left.</p>",
           "<p>\\(x^2+y^2-12x-16y-69=0\\)</p>"
+        ]
+      },
+      {
+        "title": "Normalise an expanded equation first",
+        "question": "<p>Divide \\(3x^2-36x+3y^2+18y+60=0\\) by its common quadratic coefficient and complete both squares. Give the centre and radius.</p>",
+        "solution": [
+          "<p>Divide by 3: \\(x^{2} - 12 x + y^{2} + 6 y + 20=0\\).</p>",
+          "<p>The half-linear coefficients are \\(-6\\) and \\(3\\). Add their squares \\(36\\) and \\(9\\) to complete the two squares, compensating on the right.</p>",
+          "<p>This gives \\(\\left(x - 6\\right)^{2} + \\left(y + 3\\right)^{2}=25\\).</p>",
+          "<p>The centre is \\(\\left(6,-3\\right)\\); the squared radius is \\(25\\).</p>",
+          "<p>The radius is \\(5\\), so the equation is \\(\\left(x - 6\\right)^{2} + \\left(y + 3\\right)^{2}=25\\).</p>",
+          "<p>Divide by 3 first. The equation becomes \\((x-6)^2+(y+3)^2=25\\), so the centre is \\((6,-3)\\) and the radius is 5.</p>"
+        ]
+      },
+      {
+        "title": "Recover a radius from one marked point",
+        "question": "<p>Find the equation of the circle centred at \\((0,0)\\) through \\((4,-1)\\). Sketch both points and the circle.</p>",
+        "solution": [
+          "<p>Squared distance is \\(17\\).</p>",
+          "<p>The centre is \\(\\left(0,0\\right)\\); the squared radius is \\(17\\).</p>",
+          "<p>The radius is \\(\\sqrt{17}\\), so the equation is \\(x^{2} + y^{2}=17\\).</p>",
+          "<p>The squared radius is \\(4^2+(-1)^2=17\\). The equation is \\(x^2+y^2=17\\).</p>"
+        ]
+      },
+      {
+        "title": "Find both fixed-radius circles",
+        "question": "<p>Find both circles of radius 5 through \\((3,-1)\\) and \\((9,-1)\\). Sketch both and draw the line containing their centres.</p>",
+        "solution": [
+          "<p>Equate squared distances to \\(\\left(3,-1\\right)\\) and \\(\\left(9,-1\\right)\\); this gives the perpendicular bisector \\(6 x=36\\).</p>",
+          "<p>The half-chord is 3. Each centre is at distance \\(\\sqrt{25-9}=4\\) from midpoint \\(\\left(6,-1\\right)\\).</p>",
+          "<p>Both centres: \\(\\left(6,3\\right)\\), \\(\\left(6,-5\\right)\\). Equations: \\(\\left(x - 6\\right)^{2} + \\left(y - 3\\right)^{2}=25\\); \\(\\left(x - 6\\right)^{2} + \\left(y + 5\\right)^{2}=25\\).</p>",
+          "<p>The two centres are \\((6,3)\\) and \\((6,-5)\\). Both circles have squared radius 25.</p>"
+        ]
+      },
+      {
+        "title": "Apply a centre constraint before using Pythagoras",
+        "question": "<p>A circle passes through \\((-3,4)\\) and \\((5,0)\\). Its centre is on the \\(x\\)-axis. Find its equation and sketch the circle with the perpendicular bisector.</p>",
+        "solution": [
+          "<p>Equate squared distances to \\(\\left(-3,4\\right)\\) and \\(\\left(5,0\\right)\\); this gives the perpendicular bisector \\(8 x - 4 y=0\\).</p>",
+          "<p>Intersect this with \\(y=0\\) to obtain \\(\\left(0,0\\right)\\).</p>",
+          "<p>The centre is \\(\\left(0,0\\right)\\); the squared radius is \\(25\\).</p>",
+          "<p>The radius is \\(5\\), so the equation is \\(x^{2} + y^{2}=25\\).</p>",
+          "<p>The bisector \\(8x-4y=0\\) meets \\(y=0\\) at \\((0,0)\\). The equation is \\(x^2+y^2=25\\).</p>"
+        ]
+      },
+      {
+        "title": "Intersect two bisectors to find a circumcentre",
+        "question": "<p>Find the circle through \\((11,-1)\\), \\((6,4)\\) and \\((3,-5)\\). Sketch the two bisectors used to locate its centre.</p>",
+        "solution": [
+          "<p>Equate squared distances to \\(\\left(11,-1\\right)\\) and \\(\\left(6,4\\right)\\); this gives the perpendicular bisector \\(- 5 x + 5 y=-35\\).</p>",
+          "<p>Equate squared distances to \\(\\left(6,4\\right)\\) and \\(\\left(3,-5\\right)\\); this gives the perpendicular bisector \\(- 3 x - 9 y=-9\\).</p>",
+          "<p>Solve simultaneously: centre \\(\\left(6,-1\\right)\\).</p>",
+          "<p>Alternatively substitute all three points in \\(x^2+y^2+Dx+Ey+F=0\\) and subtract to obtain these same centre equations.</p>",
+          "<p>The centre is \\(\\left(6,-1\\right)\\); the squared radius is \\(25\\).</p>",
+          "<p>The radius is \\(5\\), so the equation is \\(\\left(x - 6\\right)^{2} + \\left(y + 1\\right)^{2}=25\\).</p>",
+          "<p>The bisectors are \\(-5x+5y=-35\\) and \\(-3x-9y=-9\\). They meet at \\((6,-1)\\), so the circle is \\((x-6)^2+(y+1)^2=25\\).</p>"
+        ]
+      },
+      {
+        "title": "Verify whether a fourth point lies on the same circle",
+        "question": "<p>Find the circle through \\((3,4)\\), \\((4,-3)\\) and \\((-5,0)\\). Does \\((4,4)\\) lie on it? Justify your answer.</p>",
+        "solution": [
+          "<p>Equate squared distances to \\(\\left(3,4\\right)\\) and \\(\\left(4,-3\\right)\\); this gives the perpendicular bisector \\(x - 7 y=0\\).</p>",
+          "<p>Equate squared distances to \\(\\left(4,-3\\right)\\) and \\(\\left(-5,0\\right)\\); this gives the perpendicular bisector \\(- 9 x + 3 y=0\\).</p>",
+          "<p>Solve simultaneously: centre \\(\\left(0,0\\right)\\).</p>",
+          "<p>Alternatively substitute all three points in \\(x^2+y^2+Dx+Ey+F=0\\) and subtract to obtain these same centre equations.</p>",
+          "<p>The centre is \\(\\left(0,0\\right)\\); the squared radius is \\(25\\).</p>",
+          "<p>The radius is \\(5\\), so the equation is \\(x^{2} + y^{2}=25\\).</p>",
+          "<p>Fourth point squared distance is \\(32\\); not equal to 25.</p>",
+          "<p>The circle is \\(x^2+y^2=25\\). The point \\((4,4)\\) has squared distance \\(32\\) from the origin, so it is outside the circle.</p>"
         ]
       }
     ],
@@ -517,6 +1077,11 @@
             },
             "hint": "<p>Substitute \\(x-1\\) in place of \\(y\\) and pair each root with its own value of \\(y\\).</p>",
             "solution": "<p>Substitution gives \\(x^2+(x-1)^2=25\\), then \\(x^2-x-12=0\\). The factors are \\((x-4)(x+3)\\), giving \\((4,3)\\) and \\((-3,-4)\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -614,11 +1179,90 @@
               }
             ],
             "solution": "<p>Substitution gives \\(2x^2+2cx+c^2-18=0\\). Its discriminant is \\(144-4c^2\\), so \\(c^2=36\\) and \\(c=-6\\) or \\(c=6\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
           }
         ],
         "requirementStatus": "required",
         "objectiveCodes": [
           "8.2"
+        ]
+      },
+      {
+        "id": "intersection-circle-studio",
+        "title": "Track both intersections and the tangent boundary",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.2"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict whether a line passing closer to the centre is more likely to meet the circle twice, then move the line using the explorer. Use the construction grid for the independent drawing.</p>"
+          },
+          {
+            "kind": "lineCircle",
+            "id": "chapter-07-line-circle-explorer"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "intersection-construction",
+            "studio": "intersection"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "intersection-construction-check",
+            "title": "Track both intersections and the tangent boundary · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-intersection-pairs",
+                "title": "Keep the two coordinate pairs together",
+                "prompt": "<p>Give all exact intersections of \\(x^2+y^2=25\\) and \\(y=x+1\\).</p>",
+                "fields": [
+                  {
+                    "key": "points",
+                    "label": "All common points",
+                    "type": "pairs",
+                    "expected": "{(3,4),(-4,-3)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>Substitute for y and solve the quadratic before finding the matching y-values.</p>",
+                "solution": "<p>\\(x^2+(x+1)^2=25\\) gives \\(x=3\\) or \\(x=-4\\). Their matching \\(y\\)-coordinates are 4 and \\(-3\\).</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-intersection-k",
+                "title": "Distinguish secants from the boundary",
+                "prompt": "<p>Find the interval of \\(k\\) for which \\(y=x+k\\) and \\(x^2+y^2=8\\) have two distinct common points.</p>",
+                "fields": [
+                  {
+                    "key": "interval",
+                    "label": "Interval for k",
+                    "type": "set",
+                    "expected": "(-4,4)"
+                  }
+                ],
+                "hint": "<p>Compare perpendicular distance with the radius, or check the discriminant.</p>",
+                "solution": "<p>The line's distance is \\(|k|/\\sqrt2\\). The radius is \\(2\\sqrt2\\), so \\(|k|&lt;4\\). At equality there is only one intersection.</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-intersections-with-a-line?item=M4U-0606-CIR-D08-01#practice"
+          }
         ]
       }
     ],
@@ -713,6 +1357,26 @@
           "<p>Substitution gives the quadratic \\(2x^2+2cx+c^2-25=0\\). Its leading coefficient stays non-zero for every \\(c\\).</p>",
           "<p>For exactly one intersection, set its discriminant to zero. The discriminant is \\((2c)^2-8(c^2-25)=200-4c^2\\).</p>",
           "<p>So \\(c^2=50\\), giving both \\(c=5\\sqrt2\\) and \\(c=-5\\sqrt2\\). Parallel tangents occur on opposite sides of the centre.</p>"
+        ]
+      },
+      {
+        "title": "Solve for both points on a sloping secant",
+        "question": "<p>Eliminate \\(y\\) from \\((x-6)^2+(y+1)^2=25\\) and \\(x-y=8\\). Show the resulting quadratic equation, find both exact intersections, then mark them on a sketch.</p>",
+        "solution": [
+          "<p>Rearrange the line to \\(y=x - 8\\) and substitute in \\(\\left(x - 6\\right)^{2} + \\left(y + 1\\right)^{2}=25\\).</p>",
+          "<p>The resulting equation is \\(2 x^{2} - 26 x + 60=0\\); its discriminant is \\(196\\).</p>",
+          "<p>Back-substitution gives \\(\\left(3,-5\\right)\\), \\(\\left(10,2\\right)\\). Check each pair in both original equations.</p>",
+          "<p>The quadratic is \\(2x^2-26x+60=0\\) and the points are \\((3,-5)\\) and \\((10,2)\\).</p>"
+        ]
+      },
+      {
+        "title": "Exclude the endpoints of a secant interval",
+        "question": "<p>Find the range of \\(k\\) such that \\(y=2x+k\\) cuts \\(x^{2} + y^{2}=25\\) at two distinct points.</p>",
+        "solution": [
+          "<p>The perpendicular distance is \\(|0+k|/\\sqrt{5}\\).</p>",
+          "<p>Two intersections require \\(|0+k|&lt;5 \\sqrt{5}\\).</p>",
+          "<p>Therefore \\(- 5 \\sqrt{5}&lt;k&lt;5 \\sqrt{5}\\); equality gives tangency.</p>",
+          "<p>The intercept interval is \\(-5\\sqrt5&lt;k&lt;5\\sqrt5\\). At either endpoint the line is tangent.</p>"
         ]
       }
     ],
@@ -909,6 +1573,11 @@
           {
             "kind": "tip",
             "html": "<p>Put the point of contact back into your tangent equation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -974,6 +1643,11 @@
           {
             "kind": "tip",
             "html": "<p>Read h or k from the point of contact.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1039,6 +1713,94 @@
           {
             "kind": "tip",
             "html": "<p>Find the other contact point before writing the line.</p>"
+          }
+        ]
+      },
+      {
+        "id": "tangent-circle-studio",
+        "title": "Build a tangent through its contact point",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.3"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict how the direction of the tangent changes as the radius turns from horizontal to vertical. Check which direction gives a vertical tangent.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "tangent-construction",
+            "studio": "tangent"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "tangent-construction-check",
+            "title": "Build a tangent through its contact point · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-tangent-line",
+                "title": "Find the tangent and normal",
+                "prompt": "<p>For \\((x-1)^2+(y+2)^2=25\\) at \\(T(5,1)\\), write equations for both the tangent and the normal.</p>",
+                "fields": [
+                  {
+                    "key": "tangent",
+                    "label": "Tangent equation",
+                    "type": "equation",
+                    "expected": "4*x+3*y=23",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  {
+                    "key": "normal",
+                    "label": "Normal equation",
+                    "type": "equation",
+                    "expected": "3*x-4*y=11",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                ],
+                "hint": "<p>Find the direction from the centre to T.</p>",
+                "solution": "<p>The radius direction is \\((4,3)\\). The tangent is \\(4x+3y=23\\). The normal has gradient \\(3/4\\) and equation \\(3x-4y=11\\).</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-tangent-axis",
+                "title": "Find a vertical tangent",
+                "prompt": "<p>Give the equation of the tangent to \\((x-1)^2+(y+2)^2=25\\) at \\((6,-2)\\).</p>",
+                "fields": [
+                  {
+                    "key": "line",
+                    "label": "Tangent equation",
+                    "type": "equation",
+                    "expected": "x=6",
+                    "variables": [
+                      "x",
+                      "y"
+                    ],
+                    "form": "line-vertical"
+                  }
+                ],
+                "hint": "<p>The radius at this point is horizontal.</p>",
+                "solution": "<p>The perpendicular through \\((6,-2)\\) is \\(x=6\\).</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-equations-of-tangents?item=M4U-0606-CIR-E07-01#practice"
           }
         ]
       }
@@ -1114,6 +1876,29 @@
           "<p>\\((-9,14)\\)</p>",
           "<p><strong>(c)</strong> The slope stays \\(\\frac{3}{4}\\). Use the new contact point \\((-9,14)\\).</p>",
           "<p>\\(y=\\frac{3}{4}x+\\frac{83}{4}\\)</p>"
+        ]
+      },
+      {
+        "title": "Construct a tangent by making a right angle",
+        "question": "<p>Find an equation for the tangent to \\((x-6)^2+(y+1)^2=25\\) at \\((9,3)\\). Mark the radius and tangent on a sketch.</p>",
+        "solution": [
+          "<p>Substitution gives squared distance \\(25\\), equal to the squared radius.</p>",
+          "<p>The radius direction is \\(\\left(3,4\\right)\\). The tangent has this as its normal and passes through \\(\\left(9,3\\right)\\).</p>",
+          "<p>Hence the tangent is \\(3 x + 4 y=39\\).</p>",
+          "<p>The radius direction is \\((3,4)\\). It gives tangent \\(3x+4y=39\\) at \\((9,3)\\).</p>"
+        ]
+      },
+      {
+        "title": "Prove that a line touches a circle",
+        "question": "<p>Prove that \\(- 4 x + 3 y=25\\) touches \\(x^{2} + y^{2}=25\\) and find the contact point.</p>",
+        "solution": [
+          "<p>Rearrange the line to \\(y=\\frac{4 x}{3} + \\frac{25}{3}\\) and substitute in \\(x^{2} + y^{2}=25\\).</p>",
+          "<p>The resulting equation is \\(\\frac{25 x^{2}}{9} + \\frac{200 x}{9} + \\frac{400}{9}=0\\); its discriminant is \\(0\\).</p>",
+          "<p>Back-substitution gives \\(\\left(-4,3\\right)\\). Check each pair in both original equations.</p>",
+          "<p>Substitution gives squared distance \\(25\\), equal to the squared radius.</p>",
+          "<p>The radius direction is \\(\\left(-4,3\\right)\\). The tangent has this as its normal and passes through \\(\\left(-4,3\\right)\\).</p>",
+          "<p>Hence the tangent is \\(- 4 x + 3 y=25\\).</p>",
+          "<p>The line is 5 units from the origin, which equals the radius. It touches at \\((-4,3)\\).</p>"
         ]
       }
     ],
@@ -1317,6 +2102,11 @@
           {
             "kind": "tip",
             "html": "<p>Compute both bounds before deciding the type of intersection.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -1389,6 +2179,16 @@
           {
             "kind": "tip",
             "html": "<p>After finding the chord line, substitute it into a circle to find the actual common points.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 10,
+            "tryFirst": true
           }
         ]
       },
@@ -1483,11 +2283,166 @@
             ],
             "hint": "<p>Expand the second circle before subtracting. The centres differ in both coordinates, so both variables survive the subtraction.</p>",
             "solution": "<p>Expanding the second circle gives \\(x^2+y^2-6x-2y=0\\). Use \\(x^2+y^2=20\\) to get \\(3x+y=10\\). Substituting \\(y=10-3x\\) into the first circle gives \\(x^2-6x+8=0\\), so \\(x=2\\) or \\(x=4\\). The points are \\((2,4)\\) and \\((4,-2)\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ],
         "requirementStatus": "required",
         "objectiveCodes": [
           "8.4"
+        ]
+      },
+      {
+        "id": "relationships-circle-studio",
+        "title": "Distinguish circle-pair boundaries",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.4"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict the relationship before you plot any common points. Decide whether contact lies between the centres or beyond one of them.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "relationships-construction",
+            "studio": "relationships"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "relationships-construction-check",
+            "title": "Distinguish circle-pair boundaries · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-relationships-internal",
+                "title": "Locate an internal contact",
+                "prompt": "<p>The circles \\(x^2+y^2=36\\) and \\(x^2+(y-4)^2=4\\) are internally tangent. Find the exact contact point.</p>",
+                "fields": [
+                  {
+                    "key": "contact",
+                    "label": "Point of contact",
+                    "type": "pairs",
+                    "expected": "{(0,6)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>Check the two points on the larger circumference along the line joining the centres.</p>",
+                "solution": "<p>The direction from the larger centre to the smaller is upwards. The only common point is \\((0,6)\\).</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-relationships-range",
+                "title": "Find both intervals of centre positions",
+                "prompt": "<p>One circle has radius 4 and centre \\((0,0)\\). Another has radius 3 and centre \\((t,0)\\). Give the complete set of values of \\(t\\) for exactly two intersections.</p>",
+                "fields": [
+                  {
+                    "key": "interval",
+                    "label": "Intervals for t",
+                    "type": "set",
+                    "expected": "(-7,-1)U(1,7)"
+                  }
+                ],
+                "hint": "<p>Use a strict inequality on the distance between centres.</p>",
+                "solution": "<p>We need \\(1&lt;|t|&lt;7\\), giving \\(-7&lt;t&lt;-1\\) or \\(1&lt;t&lt;7\\).</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-two-circles?item=M4U-0606-CIR-F05-01#practice"
+          }
+        ]
+      },
+      {
+        "id": "chord-circle-studio",
+        "title": "Draw the shared chord and test whether it exists",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "8.4"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict what subtracting the circle equations can tell you. Before drawing a chord, check whether the circles really have two common points.</p>"
+          },
+          {
+            "kind": "circleConstruction",
+            "id": "chord-construction",
+            "studio": "chord"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "chord-construction-check",
+            "title": "Draw the shared chord and test whether it exists · exact answers",
+            "prompt": "<p>Work each new example from its own data. Give exact values even when a result can be estimated on a grid.</p>",
+            "checks": [
+              {
+                "id": "0606-circle-chord-oblique",
+                "title": "Find an oblique chord and both endpoints",
+                "prompt": "<p>Give the line of the common chord and both exact endpoints for \\(x^2+y^2=25\\) and \\((x-4)^2+(y-2)^2=5\\).</p>",
+                "fields": [
+                  {
+                    "key": "chord",
+                    "label": "Chord line",
+                    "type": "equation",
+                    "expected": "2*x+y=10",
+                    "variables": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  {
+                    "key": "points",
+                    "label": "Both endpoints",
+                    "type": "pairs",
+                    "expected": "{(5,0),(3,4)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>First subtract the two circle equations, then solve with one of the originals.</p>",
+                "solution": "<p>Subtraction gives \\(2x+y=10\\). Substituting \\(y=10-2x\\) into the first equation gives \\(5(x-3)(x-5)=0\\), so the endpoints are \\((3,4)\\) and \\((5,0)\\).</p>",
+                "kind": "check"
+              },
+              {
+                "id": "0606-circle-chord-none",
+                "title": "Test whether the elimination line carries a chord",
+                "prompt": "<p>How many common points do \\(x^2+y^2=4\\) and \\((x-6)^2+y^2=9\\) have?</p>",
+                "fields": [
+                  {
+                    "key": "count",
+                    "label": "Number of common points",
+                    "type": "number",
+                    "expected": "0"
+                  }
+                ],
+                "hint": "<p>Compare the distance between the centres with the sum of the radii.</p>",
+                "solution": "<p>The centre distance 6 exceeds the sum \\(2+3\\). There is no common chord.</p>",
+                "kind": "check"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-two-circles?item=M4U-0606-CIR-G06-01#practice"
+          }
         ]
       }
     ],
@@ -1577,6 +2532,49 @@
           "<p>Expand the second equation to \\(x^2+y^2-8x-4y=-15\\). At a point on both circles, substitute \\(x^2+y^2=25\\). This gives \\(8x+4y=40\\), hence the chord line is \\(2x+y=10\\).</p>",
           "<p>Substitute \\(y=10-2x\\) into the first circle: \\(x^2+(10-2x)^2=25\\). Rearrange to \\(x^2-8x+15=0\\), or \\((x-3)(x-5)=0\\).</p>",
           "<p>From the chord line, \\(x=3\\) gives \\(y=4\\) and \\(x=5\\) gives \\(y=0\\). Thus the endpoints are \\((3,4)\\) and \\((5,0)\\). Substitution into both original equations confirms both points.</p>"
+        ]
+      },
+      {
+        "title": "Locate contact for internal tangency",
+        "question": "<p>Consider \\(y^{2} + \\left(x - 4\\right)^{2}=25\\) and \\(y^{2} + \\left(x - 7\\right)^{2}=4\\). Classify their relationship. Find the contact point and justify whether it is internal or external.</p>",
+        "solution": [
+          "<p>Centres: \\(\\left(4,0\\right)\\), \\(\\left(7,0\\right)\\); radii \\(5\\), \\(2\\).</p>",
+          "<p>Centre distance \\(3\\); sum \\(7\\); absolute difference \\(3\\). Compare these, checking coincidence first.</p>",
+          "<p>Therefore: Internal tangency.</p>",
+          "<p>The contact point on the line of centres is \\(\\left(9,0\\right)\\); substitution satisfies both equations.</p>",
+          "<p>The centre distance is 3, the difference of the radii. The contact is at \\((9,0)\\), beyond the smaller circle's centre.</p>"
+        ]
+      },
+      {
+        "title": "Locate contact for external tangency",
+        "question": "<p>Consider \\(x^{2} + \\left(y + 3\\right)^{2}=25\\) and \\(x^{2} + \\left(y - 4\\right)^{2}=4\\). Classify their relationship. Find the contact point and justify whether it is internal or external.</p>",
+        "solution": [
+          "<p>Centres: \\(\\left(0,-3\\right)\\), \\(\\left(0,4\\right)\\); radii \\(5\\), \\(2\\).</p>",
+          "<p>Centre distance \\(7\\); sum \\(7\\); absolute difference \\(3\\). Compare these, checking coincidence first.</p>",
+          "<p>Therefore: External tangency.</p>",
+          "<p>The contact point on the line of centres is \\(\\left(0,2\\right)\\); substitution satisfies both equations.</p>",
+          "<p>The centre distance is 7, the sum of the radii. The contact is at \\((0,2)\\), between the two centres.</p>"
+        ]
+      },
+      {
+        "title": "Use subtraction to find an oblique common chord",
+        "question": "<p>Find the equation of the line through both common points of \\((x-4)^2+y^2=25\\) and \\(x^2-12x+y^2-2y+27=0\\). Show the line on a sketch.</p>",
+        "solution": [
+          "<p>Expand and normalize: \\(x^{2} - 8 x + y^{2} - 9=0\\) and \\(x^{2} - 12 x + y^{2} - 2 y + 27=0\\).</p>",
+          "<p>Subtract the equations to get \\(4 x + 2 y=36\\).</p>",
+          "<p>Rearrange the line to \\(y=18 - 2 x\\) and substitute in \\(y^{2} + \\left(x - 4\\right)^{2}=25\\).</p>",
+          "<p>The resulting equation is \\(5 x^{2} - 80 x + 315=0\\); its discriminant is \\(100\\).</p>",
+          "<p>Back-substitution gives \\(\\left(9,0\\right)\\), \\(\\left(7,4\\right)\\). Check each pair in both original equations.</p>",
+          "<p>The circles' squared terms cancel, giving \\(4x+2y=36\\).</p>"
+        ]
+      },
+      {
+        "title": "Find an area using perpendicular diagonals",
+        "question": "<p>The line \\(y=-4\\) cuts \\(x^2+y^2=25\\) at \\(A\\) and \\(B\\), with \\(A\\) left of \\(B\\). The perpendicular bisector of \\(AB\\) meets the circle at \\(U\\) above \\(V\\). Find the coordinates of all four points and the area of \\(AUBV\\). Sketch the diagonals.</p>",
+        "solution": [
+          "<p>The chord endpoints have \\(x^2=25-16=9\\), giving \\(A=(-3,-4)\\) and \\(B=(3,-4)\\).</p>",
+          "<p>The perpendicular bisector \\(x=0\\) passes through the centre. The other diagonal is a diameter from \\(U=(0,5)\\) to \\(V=(0,-5)\\).</p>",
+          "<p>\\(A=(-3,-4)\\), \\(B=(3,-4)\\), \\(U=(0,5)\\) and \\(V=(0,-5)\\). The perpendicular diagonals have lengths 6 and 10, giving area 30.</p>"
         ]
       }
     ],

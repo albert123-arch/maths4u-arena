@@ -52,4 +52,13 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7.",
     load: () => import("../../content/original/0606/lines-codex-assessments.json"),
   }],
+  ["learning/addmaths-circles-assessments", {
+    anchor: "addmaths-0606-circles-equations-of-circles",
+    packageKey: "0606-coordinate-circle",
+    version: "1.1.0",
+    panelId: "circles-assessments",
+    pageSizes: [2, 2, 2, 1],
+    calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7. Use labelled axes for sketches.",
+    load: () => import("../../content/original/0606/circles-codex-assessments.json"),
+  }],
 ]);

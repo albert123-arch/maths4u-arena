@@ -185,6 +185,7 @@ import straightLineRevision from "../../content/original/0606/straight-line-grap
 import straightLineCodexCoordinates from "../../content/original/0606/lines-codex-coordinate-bank.json";
 import straightLineCodexModels from "../../content/original/0606/lines-codex-geometry-models-bank.json";
 import addmathsCircle from "../../content/original/0606/coordinate-circle-v1.json";
+import circleCodexBank from "../../content/original/0606/circles-codex-bank.json";
 import addmathsCircularMeasure from "../../content/original/0606/circular-measure-v1.json";
 import addmathsTrigonometry from "../../content/original/0606/trigonometry-v1.json";
 import addmathsCounting from "../../content/original/0606/permutations-combinations-v1.json";
@@ -464,6 +465,10 @@ const addmathsStraightLineCoordinates = reviseLearningChapter(addmathsStraightLi
 });
 bankRevisions.set(addmathsStraightLine.key, reviseLearningChapter(addmathsStraightLineCoordinates.current, {
   ...straightLineCodexModels, lessons: addmathsStraightLine.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+}));
+bankRevisions.set(addmathsCircle.key, reviseLearningChapter(addmathsCircle, {
+  ...circleCodexBank, lessons: addmathsCircle.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 }));
 const addmathsRootsRevision = bankRevisions.get(addmathsQuadratics.key)!;
