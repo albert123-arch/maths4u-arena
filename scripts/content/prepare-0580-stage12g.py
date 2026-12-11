@@ -2644,12 +2644,168 @@ def generate_growth_decay(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def surds_text(text):
+    # Some source strings use a tab in place of the backslash and t in \times.
+    text = text.replace('\times', r'\times')
+    parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S)
+
+    def root(match):
+        coefficient, radicand = match.groups()
+        radicand = radicand.removeprefix('(').removesuffix(')').replace('−','-')
+        if fraction := re.fullmatch(r'(\d+)/(\d+)',radicand):
+            radicand = r'\frac{' + fraction[1] + '}{' + fraction[2] + '}'
+        return r'\(' + coefficient + r'\sqrt{' + radicand + r'}\)'
+
+    for i in range(0,len(parts),2):
+        parts[i] = re.sub(r'(\d+)?\*?sqrt\((\d+)\)',lambda m:(m[1] or '')+'√'+m[2],parts[i])
+        parts[i] = re.sub(r'(\d*)√(\([^()]+\)|\d+|[a-z]+)',root,parts[i])
+    return operations_text(''.join(parts))
+
+
+def generate_surds(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '64527b9e4eac19405e5fab2c4a5f7ee7bf82ed0bbb4a9088502b497e1360fc1e'
+    slug = 'surds'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['exact-roots','surds-operations','surds-brackets','single-denominators','conjugates']
+
+    def short_fields(row):
+        spec = row['accepted_answer_formats']
+        assert spec['kind']=='surd'
+        label = 'Exact answer in cm' if int(row['id'][-3:]) in {62,63,64,74,75,76} else 'Exact answer'
+        return [dict(key='answer',label=label,type='number',expected=spec['canonical'],igcse_format={'kind':'simplified-surd'})]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter18_Surds/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(row['tier']=='Extended only' and paper_numbers(row)==[2,4] for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = dict(zip((row['topic_key'] for row in source),
+            ['exact-roots','surds-operations','surds-operations','surds-brackets','conjugates'],strict=True))
+        single_denominator = {30,33,53,54,55,89,90}
+        exact_geometry = {34,62,63,64,95,96,99}
+        examples = {normal(surds_text(item['question'])) for row in source for item in row['worked_examples']}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = {}, {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            number = int(row['id'][-3:])
+            fingerprint = normal(surds_text(row['question']))
+            # The operands of 038 occur in the opposite order in the worked example.
+            if number==38:
+                assert row['question']==r'Simplify \(\sqrt{112}+\sqrt{63}\).'
+                assert normal(surds_text(r'Simplify \(\sqrt{63}+\sqrt{112}\).')) in examples
+            if number==38 or fingerprint in examples or fingerprint in seen:
+                skipped[row['id']] = seen.get(fingerprint,'worked example')
+                continue
+            seen[fingerprint] = row['id']
+            key = mapping[row['topic_key']]
+            if number in single_denominator:
+                key = 'single-denominators'
+            elif number in exact_geometry:
+                key = 'exact-roots'
+            question = operations_question(row,key,short_fields=short_fields,markup=surds_text)
+            questions[number] = dict(question,paper_numbers=paper_numbers(row))
+
+        summaries = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        assert len(summaries)==5
+        revision = {
+            'exact-roots':summaries[0], 'surds-operations':'\n'.join(summaries[1:3]), 'surds-brackets':summaries[3],
+            'single-denominators':r'Multiply both numerator and denominator by the radical in the denominator. For \(b\ne0\) and \(d>0\), \(\frac{a}{b\sqrt d}=\frac{a\sqrt d}{bd}\). Simplify the resulting fraction and check the denominator is rational.',
+            'conjugates':summaries[4].replace('Cambridge 2025 specimen Paper 2 rewards simplification and use of a conjugate. ',''),
+        }
+        lessons = {active[key]:dict(sections=[],examples=[],extraPractice=[],
+                   revision=dict(baseline[active[key]]['revision'],body=surds_text(summary)))
+                   for key,summary in revision.items()}
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        assert set(catalogue)=={'extract','collect','product','grid','conjugate','rationalise','conjfrac'}
+        rationalising = source[4]
+        sections = [
+            (source[0],'exact-roots',['extract'],35),
+            (source[1],'surds-operations',['collect'],39),
+            (source[2],'surds-operations',['product'],44),
+            (source[3],'surds-brackets',['grid','conjugate'],47),
+            (dict(rationalising,title='Rationalising a single surd denominator',
+                  objectives=['Rationalise a denominator containing a single surd.',rationalising['objectives'][1]],
+                  key_ideas=rationalising['key_ideas'][::2],worked_examples=rationalising['worked_examples'][:2],
+                  your_turn=rationalising['your_turn'][:1],summary=revision['single-denominators']),
+             'single-denominators',['rationalise'],53),
+            (dict(rationalising,title='Rationalising with a conjugate',
+                  objectives=['Rationalise a binomial denominator with its conjugate.'],
+                  key_ideas=rationalising['key_ideas'][1:],worked_examples=rationalising['worked_examples'][2:],
+                  your_turn=rationalising['your_turn'][1:],stop_think=None),
+             'conjugates',['conjfrac'],56),
+        ]
+        for row,key,models,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+models[0]
+            layout = lessons[uid]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=surds_text(row['prerequisites'])),
+                      dict(kind='key',html=surds_text('\n\n'.join(row['key_ideas'])))]
+            for model_id in models:
+                model = catalogue[model_id]
+                figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for item in row['worked_examples']:
+                offset = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {offset+1}',question=surds_text(item['question']),
+                                               solution=[surds_text(item['solution'])]))
+                blocks.append(dict(kind='example',index=offset,tryFirst=True))
+            check = questions[check_number]
+            assert check['lesson']==key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=surds_text(stop['question']+'\n\n'+stop['answer'])))
+            for model_id in models:
+                model = catalogue[model_id]
+                blocks.append(dict(kind='surdsLab',id=uid+'-'+model_id,lab=model_id,title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=surds_text(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=surds_text(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=surds_text(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=surds_text(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier='extended',paperNumbers=[2,4],
+                intro=surds_text('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,gated=False):
+            section = lesson_paper(archive,prefix,'0580-surds-'+ident,title,minutes,items,intro,
+                                   'extended',surds_text,gated,mark=operations_marks)
+            return dict(section,paperNumbers=[2,4])
+
+        lessons[active['exact-roots']]['sections'].append(assessment('diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.'))
+        final = lessons[active['conjugates']]['sections']
+        for name in ('A','B'):
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(row['calculator']=='non-calculator' for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                'Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.',True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids']) - skipped.keys()
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
                  '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
                  '--percentages': generate_percentages, '--calculator': generate_calculator,
-                 '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay}.get(
+                 '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay,
+                 '--surds': generate_surds}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

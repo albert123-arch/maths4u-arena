@@ -54,7 +54,7 @@ function normalize(raw: string) {
   for (let i = 0; i < 4; i++) s = s.replace(/\\(?:[dt]?frac)\{([^{}]+)\}\{([^{}]+)\}/g, "(($1)/($2))").replace(/\\sqrt\{([^{}]+)\}/g, "sqrt($1)");
   return s.replace(/√\(([^()]*)\)/g, "sqrt($1)").replace(/√(\d+)/g, "sqrt($1)").replace(/\*\*/g, "^").replace(/\s+/g, "");
 }
-export function polynomialKey(raw: string, variables: string[] = []): [number, [number, string, string][]][] {
+export function polynomialKey(raw: string, variables: string[] = [], simplifiedSurd = false): [number, [number, string, string][]][] {
   const s = normalize(raw), tokens = s.match(/sqrt|pi|\d+(?:\.\d*)?|\.\d+|[a-z]|[()+*/^\-]/g) ?? [];
   if (!s || tokens.join("") !== s || tokens.length > 120 || variables.length > 3 || new Set(variables).size !== variables.length || variables.some(v=>!/^\w$/.test(v))) fail();
   let at = 0, depth = 0;
@@ -63,27 +63,41 @@ export function polynomialKey(raw: string, variables: string[] = []): [number, [
   function term(): Poly {
     let p = unary();
     while (at < tokens.length) {
-      if (take("*")) p = pmul(p, unary());
-      else if (take("/")) p = pmul(p, constant(inv(pscalar(unary()))));
-      else if (/^(?:\d|\.|[a-z]|\()/.test(tokens[at])) p = pmul(p, unary());
-      else break;
+      if (take("/")) {
+        const divisor = pscalar(unary());
+        if (simplifiedSurd && [...divisor.keys()].some(key=>key!==1)) fail();
+        p = pmul(p, constant(inv(divisor)));
+      } else if (take("*") || /^(?:\d|\.|[a-z]|\()/.test(tokens[at])) {
+        const next = unary();
+        if (simplifiedSurd && [...pscalar(p).keys()].some(key=>key!==1) && [...pscalar(next).keys()].some(key=>key!==1)) fail();
+        p = pmul(p, next);
+      } else break;
     } return p;
   }
   function unary(): Poly { if (take("+")) return unary(); if (take("-")) return pmul(constant(scalar(-BigInt(1))), unary()); return power(); }
   function power(): Poly {
     let p = atom();
-    if (take("^")) { const n = tokens[at++]; if (!/^[0-6]$/.test(n ?? "")) fail(); const base = p; p = constant(scalar(BigInt(1))); for (let i = 0; i < Number(n); i++) p = pmul(p, base); }
+    if (take("^")) { const n = tokens[at++]; if (simplifiedSurd || !/^[0-6]$/.test(n ?? "")) fail(); const base = p; p = constant(scalar(BigInt(1))); for (let i = 0; i < Number(n); i++) p = pmul(p, base); }
     return p;
   }
   function atom(): Poly {
     if (++depth > 24) fail();
     try {
       if (take("(")) { const p = expr(); if (!take(")")) fail(); return p; }
-      if (take("pi")) return new Map([[49,scalar(BigInt(1))]]);
+      if (take("pi")) {
+        if (simplifiedSurd) fail();
+        return new Map([[49,scalar(BigInt(1))]]);
+      }
       if (take("sqrt")) {
-        if (!take("(")) fail(); const v = pscalar(expr()); if (!take(")") || [...v.keys()].some(k => k !== 1)) fail();
+        if (!take("(")) fail();
+        if (simplifiedSurd && (!/^\d+$/.test(tokens[at] ?? "") || tokens[at+1]!==")")) fail();
+        const v = pscalar(expr()); if (!take(")") || [...v.keys()].some(k => k !== 1)) fail();
         const [n, d] = v.get(1) ?? [BigInt(0), BigInt(1)]; if (n < 0 || n * d > BigInt(1000000)) fail();
-        if (!n) return new Map(); const [a, b] = rootParts(Number(n * d)); return constant(new Map([[b, rat(BigInt(a), d)]]));
+        if (simplifiedSurd && n < BigInt(2)) fail();
+        if (!n) return new Map();
+        const [a, b] = rootParts(Number(n * d));
+        if (simplifiedSurd && a!==1) fail();
+        return constant(new Map([[b, rat(BigInt(a), d)]]));
       }
       const t = tokens[at++];
       if (variables.includes(t)) return new Map([[7 ** (variables.indexOf(t) < 2 ? variables.indexOf(t) : variables.indexOf(t) + 1), scalar(BigInt(1))]]);
@@ -95,6 +109,14 @@ export function polynomialKey(raw: string, variables: string[] = []): [number, [
   return [...p].sort(([a], [b]) => a - b).map(([k, v]) => [k, [...v].sort(([a], [b]) => a - b).map(([d, r]) => [d, r[0].toString(), r[1].toString()])]);
 }
 const numberKey = (s: string) => JSON.stringify(polynomialKey(s));
+
+export function sameSimplifiedSurd(actual: string, expected: string) {
+  try {
+    return JSON.stringify(polynomialKey(actual,[],true)) === JSON.stringify(polynomialKey(expected,[],true));
+  } catch {
+    return false;
+  }
+}
 /** An expanded answer is a sum of monomials, not an unevaluated squared binomial. */
 export function isExpandedPolynomial(raw: string, variables: string[]) {
   let s = normalize(raw);
@@ -693,7 +715,8 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if(field.mechanics)return checkMechanicsAnswer(field.mechanics,input);
   if(field.igcse_format){
     if(field.type!=="number"||typeof field.expected!=="string")return fail();
-    return checkIgcseFormat(field.igcse_format,input,field.expected,(a,b)=>same(poly(a),poly(b)));
+    const equivalent = field.igcse_format.kind==="simplified-surd" ? sameSimplifiedSurd : (a: string,b: string)=>same(poly(a),poly(b));
+    return checkIgcseFormat(field.igcse_format,input,field.expected,equivalent);
   }
   input = scalarAnswerValue(field, input);
   if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();

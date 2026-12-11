@@ -6,6 +6,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("simplified-surd") }).strict(),
   z.object({ kind: z.literal("clock-time"), notation: z.enum(["24-hour","12-hour","day-and-time"]) }).strict(),
   z.object({ kind: z.literal("percentage-value") }).strict(),
   z.object({ kind: z.literal("integer-ratio") }).strict(),
@@ -155,6 +156,8 @@ export function checkIgcseFormat(
 ) {
   const raw = input.trim().replace(/[−–]/g, "-");
   switch (format.kind) {
+    case "simplified-surd":
+      return equivalent(raw,expected);
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
     case "clock-time": {

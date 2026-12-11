@@ -405,3 +405,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Exponential Growth and Decay · 11 December 2026
 
 [Chapter 17](arena-stage12g-exponential-growth-decay.md) is complete locally. Four Extended lessons add six models, positive-root rate recovery, whole-period thresholds and chapter tests for Papers 2 and 4. The isolated edition adds 90 tasks and retains 120. Source QA, 88 native tests, eight chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Surds · 11 December 2026
+
+[Chapter 18](arena-stage12g-surds.md) is complete locally. Five Extended lessons add seven models, exact simplified-surd grading, rationalisation and two chapter tests for Papers 2 and 4. The isolated edition adds 88 tasks and retains 150. Source QA, 133 native tests, nine chapter Chromium cases and three browser regressions passed.

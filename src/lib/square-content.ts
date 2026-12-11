@@ -178,6 +178,7 @@ function matchesFeedbackPattern(f: ExactField, input: string) {
   try { return checkExact(f, input); } catch { return false; }
 }
 function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision: ReturnType<typeof lessonAnswerPrecision>) {
+  if (precision.simplifiedSurd) return answerFormat({...f,...precision}).en;
   if(f.constant && /^[+-]?(?:\d*\.\d+|\d+)$/.test(input.trim()))return "Give the exact expression, using pi, e^(...) or ln(...) as needed. Keep brackets around a whole denominator.";
   if (isRoundedNumberAnswer(f, input, q.precisionPolicy === "mechanics" || !!precision.classroom)) {
     if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...(f.constant && {constantKind:f.constant.kind}), ...precision }).en;

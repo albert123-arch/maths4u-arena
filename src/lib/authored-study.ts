@@ -164,6 +164,7 @@ import igcseAlgebraicFractions from "../../content/original/0580/algebraic-fract
 import igcseManipulation from "../../content/original/0580/algebraic-manipulation-study.json";
 import igcseIntroAlgebra from "../../content/original/0580/introduction-to-algebra-study.json";
 import igcseSurds from "../../content/original/0580/surds-study.json";
+import igcseSurdsStage12GStudy from "../../content/original/0580/surds-stage12g-study.json";
 import igcseGrowthDecay from "../../content/original/0580/exponential-growth-decay-study.json";
 import igcseGrowthDecayStage12GStudy from "../../content/original/0580/exponential-growth-decay-stage12g-study.json";
 import igcseMoney from "../../content/original/0580/money-study.json";
@@ -315,7 +316,8 @@ const numberStudyEditions = {
     ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
     ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy,
     ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy, ...igcsePercentagesStage12GStudy,
-    ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy },
+    ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy,
+    ...igcseSurdsStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -677,6 +679,7 @@ function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, p
       return { status: "retry", feedback: renderContent("<p>" + feedback + "</p>") };
     }
     if (correct) return undefined;
+    if (format.simplifiedSurd) return { status: "retry", feedback: renderContent("<p>"+answerFormat(format).en+"</p>") };
     const monicHint = monicEquationFeedback(field, answer);
     if (monicHint) return { status: "retry", feedback: renderContent("<p>" + monicHint + "</p>") };
     if (field.constant && /^[+-]?(?:\d*\.\d+|\d+)$/u.test(answer.trim()))precisionHint="<p>Give the exact expression, using pi, e^(...) or ln(...) as needed; keep brackets around a whole denominator.</p>";
