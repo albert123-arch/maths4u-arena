@@ -155,6 +155,7 @@ import igcseDiff from "../../content/original/0580/differentiation-study.json";
 import igcseGraphsFunctions from "../../content/original/0580/graphs-of-functions-study.json";
 import igcseGraphsFunctionsStage12GStudy from "../../content/original/0580/graphs-of-functions-stage12g-study.json";
 import igcseSketching from "../../content/original/0580/sketching-curves-study.json";
+import igcseSketchingStage12GStudy from "../../content/original/0580/sketching-curves-stage12g-study.json";
 import igcsePracticalGraphs from "../../content/original/0580/practical-graphs-study.json";
 import igcsePracticalGraphsStage12GStudy from "../../content/original/0580/practical-graphs-stage12g-study.json";
 import igcseDirectInverse from "../../content/original/0580/algebra-proportion-study.json";
@@ -204,7 +205,7 @@ import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision, studyPrecisionPolicy, type LessonPrecision } from "./lesson-answer-precision";
 import { mixedNumberFeedback } from "./mixed-number";
-import type { StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
+import type { SketchCurvesVariant, StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
 import type { SquareExample } from "./square-model";
 
 import {mechanicsInput} from "./mechanics-answer-spec";
@@ -214,7 +215,10 @@ type AuthoredCheck = { kind: "check"; solution: string } & Omit<StudyCheck, "fie
   | { field: ExactField; retry?: Retry }
   | { fields: StudyField[] }
 );
-type AuthoredBlock = Exclude<StudyBlock, { kind: "check" }> | AuthoredCheck;
+type AuthoredSketchLab = Omit<Extract<StudyBlock, { kind: "sketchCurvesLab" }>, "variants"> & {
+  variants: (Omit<SketchCurvesVariant, "check"> & { check: AuthoredCheck })[];
+};
+type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" }> | AuthoredCheck | AuthoredSketchLab;
 type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previousChecks"> & {
   updatedOn: string;
   description: string;
@@ -330,7 +334,7 @@ const numberStudyEditions = {
     ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy,
     ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
     ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy,
-    ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy },
+    ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -598,6 +602,9 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
+  if (block.kind === "sketchCurvesLab") return { ...block, variants: block.variants.map(v => ({
+    ...v, check: publicCheck(v.check, policy, optionShift(v.check)),
+  })) };
   if (block.kind === "paperTest") return { ...block, questions: block.questions.map(q => ({
     id: q.id, title: q.title, marks: q.marks, question: renderContent(q.question),
     ...(q.paperNumbers && { paperNumbers: q.paperNumbers }),
@@ -729,6 +736,7 @@ export const studyCheckRequest = z.object({
 export function gradeStudyCheck(lessonId: string, id: string, answers: string | Record<string, string>, version?: string): StudyCheckResult | undefined {
   const lesson = lessonById(lessonId, version);
   const block = lesson?.sections.flatMap(section => section.blocks).find(b => b.kind === "check" && b.id === id)
+    ?? lesson?.sections.flatMap(section => section.blocks.flatMap(b => b.kind === "sketchCurvesLab" ? b.variants : [])).find(v => v.check.id === id)?.check
     ?? lesson?.extraPractice?.find(b => b.id === id)
     ?? lesson?.previousChecks?.find(b => b.id === id);
   if (block?.kind !== "check") return undefined;

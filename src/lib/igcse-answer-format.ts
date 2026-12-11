@@ -7,6 +7,9 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("exact-feature"), axis: z.enum(["x","y"]).optional() }).strict(),
+  z.object({ kind: z.literal("exact-root-set") }).strict(),
+  z.object({ kind: z.literal("exact-coordinate-pair") }).strict(),
   z.object({ kind: z.literal("graph-reading"), tolerance: z.number().finite().positive().max(50),
     interval: z.tuple([z.number().finite(),z.number().finite()]).refine(([lo,hi])=>lo<hi).optional(),
     roots: z.literal(true).optional() }).strict(),
@@ -177,6 +180,36 @@ function checkGraphReading(format: Extract<IgcseAnswerFormat,{kind:"graph-readin
   });
 }
 
+function equivalentFeature(a:string,b:string,equivalent:(a:string,b:string)=>boolean) {
+  return compareRationalValues(a,b)===0 || equivalent(a,b);
+}
+
+function checkExactRootSet(raw:string,expected:string,equivalent:(a:string,b:string)=>boolean) {
+  const canonical:string[]=JSON.parse(expected);
+  const set=raw.replace(/\\(?:left|right)/g,"").replace(/\\([{}])/g,"$1").replace(/\\varnothing|\\emptyset/g,"∅");
+  if(/^(?:∅|empty|none|no (?:real )?(?:roots|solutions)|\{\s*\})$/i.test(set))return canonical.length===0;
+  if(set.startsWith("{")!==set.endsWith("}"))return false;
+  const entries=set.replace(/^\{(.*)\}$/,"$1").split(/\s*(?:[,;]|\b(?:and|or)\b)\s*/)
+    .map(value=>value.trim().replace(/^x\s*=\s*/,""));
+  if(entries.length!==canonical.length||entries.some(value=>!value))return false;
+  const unmatched=[...canonical];
+  return entries.every(value=>{
+    const index=unmatched.findIndex(root=>equivalentFeature(value,root,equivalent));
+    if(index<0)return false;
+    unmatched.splice(index,1);
+    return true;
+  });
+}
+
+function checkExactCoordinate(raw:string,expected:string,equivalent:(a:string,b:string)=>boolean) {
+  const entry=raw.replace(/\\(?:left|right)/g,"");
+  const values=entry.replace(/^\((.*)\)$/,"$1").split(",").map(value=>value.trim());
+  const [x,y]:string[]=JSON.parse(expected);
+  if(values.length!==2 || !values[0] || !values[1])return false;
+  return equivalentFeature(values[0].replace(/^x\s*=\s*/,""),x,equivalent)
+    && equivalentFeature(values[1].replace(/^y\s*=\s*/,""),y,equivalent);
+}
+
 export function checkIgcseFormat(
   format: IgcseAnswerFormat, input: string, expected: string, equivalent: (a: string, b: string) => boolean,
 ) {
@@ -188,6 +221,15 @@ export function checkIgcseFormat(
       return equivalent(raw,expected);
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
+    case "exact-feature": {
+      const label=/^([xy])\s*=\s*/.exec(raw);
+      if(label && label[1]!==format.axis)return false;
+      return equivalentFeature(label?raw.slice(label[0].length):raw,expected,equivalent);
+    }
+    case "exact-root-set":
+      return checkExactRootSet(raw,expected,equivalent);
+    case "exact-coordinate-pair":
+      return checkExactCoordinate(raw,expected,equivalent);
     case "graph-reading":
       return checkGraphReading(format,raw,expected);
     case "clock-time": {

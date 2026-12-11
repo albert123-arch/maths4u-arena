@@ -4420,6 +4420,207 @@ def generate_graphs_of_functions(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def generate_sketching_curves(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '5df94548e19098942354b9c4055ee31396318cc317900a3edfb41b046b01541c'
+    slug = 'sketching-curves'
+    prefix = '0580_Chapter29_Sketching_curves/'
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    all_papers, extended = [1,2,3,4],[2,4]
+    markup = equations_text
+
+    def papers(row):
+        assert not row['calculator'] and row['tier'] in ('Core','Extended')
+        return all_papers if row['tier']=='Core' else extended
+
+    def fields(items):
+        checks = []
+        for i,item in enumerate(items,1):
+            kind,expected,label = (item[k] for k in ('kind','exact','label'))
+            label = label.removesuffix(' (set; type empty if none)')
+            check = dict(key='feature'+str(i),label=label)
+            if kind=='choice':
+                choices = {f'option{n}':markup(option) for n,option in enumerate(item['options'],1)}
+                value = f'option{item["options"].index(expected)+1}'
+                check.update(type='choice',options=choices,expected=value)
+            else:
+                fmt = dict(kind={'numeric':'exact-feature','ordered_list':'exact-coordinate-pair','unordered_set':'exact-root-set'}[kind])
+                if kind=='numeric' and label in ('Symmetry line x-value','Vertical asymptote x-value','Horizontal asymptote y-value','y-intercept value'):
+                    fmt['axis'] = 'x' if 'x-value' in label else 'y'
+                check.update(type='number',expected=expected if isinstance(expected,str) else json.dumps(expected),igcse_format=fmt)
+            checks.append(check)
+        return checks
+
+    def prompt(row):
+        text = row['prompt']
+        if row['grading']=='structured':
+            text = text.replace(' Use the equation and justify each feature.',' Work out your reasons on paper.')
+        return markup(text)
+
+    def display_fields(items):
+        values = []
+        for item in items:
+            if item['kind']=='choice':
+                value = item['exact']
+            elif item['kind']=='unordered_set' and not item['exact']:
+                value = 'No real x-intercepts'
+            else:
+                value = r'\('+item['latex']+r'\)'
+            values.append('<li>'+markup(item['label'].removesuffix(' (set; type empty if none)')+' = '+value)+'</li>')
+        return '<ul>'+''.join(values)+'</ul>' if values else ''
+
+    def answer(row):
+        spec = row['answer']
+        return (markup(spec['expected']) if spec.get('expected') else '')+display_fields(spec.get('fields',[]))
+
+    def steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def solution_list(steps):
+        return '<ol>'+''.join('<li>'+step+'</li>' for step in steps)+'</ol>'
+
+    def criteria(row):
+        marks = []
+        for item in row['mark_scheme']:
+            code,points,text = re.fullmatch(r'([MABR](\d+)):\s*(.+)',item).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(text)))
+        assert sum(item['marks'] for item in marks)==row['marks'],row['uid']
+        return marks
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records = load('question_bank/questions.json')
+        sources = load('lessons.json')
+        tests = load('assessments/heldout_tests.json')
+        held = [r for test in tests for r in test['questions']]
+        examples = [r for lesson in sources for r in lesson['worked_examples']]
+        assert len(records)==120 and len(examples)==12 and len(held)==22
+        assert len({r['uid'] for r in records+examples+held})==154
+        assert {row['topic_slug'] for row in sources}==active.keys()
+        notes = {row['topic_slug']:row['study_notes'] for row in sources}
+        questions,seen,statements,assets = {},set(),{},[]
+
+        def caption(asset,role):
+            if asset.endswith('-axes.svg'):
+                return 'Blank sketch axes'
+            data,_,_ = source_figure(archive,prefix+asset)
+            root = ElementTree.fromstring(data)
+            labels = [node.text for node in root.iter('{http://www.w3.org/2000/svg}text') if node.text and node.text not in ('x','y')]
+            title = 'Reference sketch' if role=='SOLUTION' else 'Sketch on coordinate axes'
+            return title+('. Marked features: '+', '.join(labels)+'.' if labels else '')
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            signature = (topic,row['skill'],row['oracle']['expression'],normal(prompt(row)))
+            assert signature not in seen,uid
+            seen.add(signature)
+            statement = ''
+            if graphic := row.get('diagram_asset'):
+                statement = bank_diagram(archive,prefix,graphic,uid,'STATEMENT',assets,slug,escape(caption(graphic,'STATEMENT'),quote=True))
+            statements[uid] = statement
+            support = solution_list(steps(row))
+            if graphic := row.get('answer_diagram_asset'):
+                support += bank_diagram(archive,prefix,graphic,uid,'SOLUTION',assets,slug,escape(caption(graphic,'SOLUTION'),quote=True))
+            checks = fields(row['answer'].get('fields',[])) if row['grading']=='structured' else []
+            marks = criteria(row)
+            if checks:
+                assert len(checks)==len(marks) and all(mark['marks']==1 for mark in marks),uid
+                parts = [dict(label=chr(97+i),marking_criteria=[mark]) for i,mark in enumerate(marks)]
+            else:
+                parts = [dict(label='a',marking_criteria=marks)]
+            questions[uid] = dict(id=uid,family_uid=uid,lesson=active[topic],title='Feature check' if checks else 'Written sketch work',
+                collection='short' if checks else 'exam',fields=checks,marks=row['marks'],
+                difficulty={'foundation':1,'standard':2,'exam':3}[row['difficulty']],
+                prompt_html=prompt(row)+statement,answer_html=answer(row),solution_html=support,
+                hint_html=markup(notes[topic]['exam_tip']),parts=parts,paper_numbers=papers(row),
+                verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}. Non-calculator.')
+
+        def public_asset(asset):
+            data,w,h = source_figure(archive,prefix+asset)
+            target = Path('public/assets/study/0580')/slug/('edition-'+Path(asset).name.lower())
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            return dict(src='/'+target.relative_to('public').as_posix(),width=w,height=h)
+
+        def public_art(asset,role):
+            if not asset:
+                return ''
+            info = public_asset(asset)
+            label = escape(caption(asset,role),quote=True)
+            return f'<p><img src="{info["src"]}" alt="{label}" width="{info["width"]}" height="{info["height"]}"></p>'
+
+        def written(row,index):
+            uid = row['uid']
+            statement = statements[uid] if uid in statements else public_art(row.get('diagram_asset'),'STATEMENT')
+            item = dict(id=uid,title=f'Question {index}',marks=row['marks'],question=prompt(row)+statement,
+                        solution=answer(row)+solution_list(steps(row)),paperNumbers=papers(row))
+            item['marking'] = '<ul>'+''.join(f'<li>{mark["code"]} {mark["description_html"]}</li>' for mark in criteria(row))+'</ul>'
+            if graphic := row.get('answer_diagram_asset'):
+                data,w,h = source_figure(archive,prefix+graphic)
+                item['solutionGraphic'] = dict(svgBase64=b64encode(data).decode('ascii'),alt=caption(graphic,'SOLUTION'),width=w,height=h)
+            return item
+
+        lessons = {}
+        for source in sources:
+            uid = source['topic_slug']
+            note,model = notes[uid],source['interactive_model']
+            section_id = uid+'-owner'
+            blocks = [dict(kind='key',html=markup(note['key_idea']))]
+            chosen = source['worked_examples']
+            cover = chosen[0]['answer_diagram_asset']
+            blocks.append(dict(kind='figure',figure=dict(**public_asset(cover),alt=caption(cover,'SOLUTION'),caption=prompt(chosen[0]))))
+            blocks.extend(dict(kind='text',title=step['title'],html=markup(step['body'])) for step in note['sections'])
+            examples = []
+            for item in chosen:
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
+                examples.append(dict(title=f'Worked sketch {len(examples)+1}',question=prompt(item)+public_art(item['diagram_asset'],'STATEMENT'),
+                    solution=steps(item)+[public_art(item['answer_diagram_asset'],'SOLUTION')]))
+
+            variants = []
+            for case in model['variants']:
+                axes,reference = public_asset(case['axes_asset']),public_asset(case['reference_asset'])
+                assert (axes['width'],axes['height'])==(reference['width'],reference['height'])==(640,400)
+                check = dict(kind='check',id=case['id']+'-features',title='Predict the features',prompt=markup(case['formula']),
+                    fields=fields(case['fields']),hint=markup(note['exam_tip']),solution=solution_list([markup(step) for step in case['explanation']]))
+                variants.append(dict(id=case['id'],axes=axes['src'],reference=reference['src'],check=check))
+            blocks.extend([dict(kind='sketchCurvesLab',id=section_id+'-lab',lessonId=uid,title=model['title'],variants=variants),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            assert len(variants)==10
+            tier = source['tier'].lower()
+            section = dict(id=section_id,title=source['title'],label=source['title'],minutes=25,level='core',requirementStatus='required',
+                syllabusTier=tier,paperNumbers=all_papers if tier=='core' else extended,intro=markup(source['objective']),blocks=blocks)
+            prev = baseline[uid]['revision']
+            lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],revision=dict(prev,examTip=prev['examTip']+markup(note['exam_tip'])))
+
+        def assessment(ident,title,minutes,rows,intro,applicable,gated=False):
+            key = '0580-sketch-curves-'+ident
+            items = [written(row,i) for i,row in enumerate(rows,1)]
+            if gated:
+                for item in items:
+                    item['paperNumbers'] = applicable
+            return dict(id=key,title=title,label=title,minutes=minutes,level='further',
+                syllabusTier='extended' if applicable==extended else 'core',paperNumbers=applicable,intro=markup(intro),
+                blocks=[dict(kind='paperTest',id=key,questions=items,**({'gated':True} if gated else {}))])
+
+        anchor = lessons['igcse-0580-sketch-lines']['sections']
+        for test,(name,paper,number,total,minutes) in zip(tests,[('A',all_papers,6,25,30),('B',extended,16,79,95)],strict=True):
+            rows = test['questions']
+            assert test['id']==name and len(rows)==number and sum(row['marks'] for row in rows)==test['total_marks']==total
+            assert all(set(paper)<=set(papers(row)) for row in rows)
+            anchor.append(assessment('test-'+name,'Chapter Test '+name,minutes,rows,
+                f'Non-calculator. Allow {minutes} minutes for {total} marks. Show your working.',paper,True))
+        mixed = [row for row in records if row['uid'][-4:] in {'Q003','Q007','Q011','Q016','Q020'}]
+        mixed.sort(key=lambda row:sha256(row['uid'].encode()).hexdigest())
+        anchor.append(assessment('mixed','Mixed practice',30,mixed,'Identify the family and predict its features before sketching.',all_papers))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values()),assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),assets=len(assets),
+                          structured=sum(bool(q['fields']) for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -4432,6 +4633,6 @@ if __name__ == '__main__':
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
                  '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
-                 '--graphs-of-functions': generate_graphs_of_functions}.get(
+                 '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

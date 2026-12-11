@@ -449,3 +449,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Graphs of Functions · 11 December 2026
 
 [Chapter 28](arena-stage12g-graphs-of-functions.md) is complete locally. Seven lessons add interactive plotting before reference reveal, exact ordered tables and distinct-root checks tied to graph scale. The isolated edition adds 140 tasks and retains 210. Both complete calculator tests keep their worked-solution gates. Source QA, 173 native tests, twelve chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Sketching Curves · 11 December 2026
+
+[Chapter 29](arena-stage12g-sketching-curves.md) is complete locally. Six lessons add 60 sketch cases with exact feature checks, separate drawing strokes and revealable reference curves. The isolated edition adds 120 tasks and retains 180. The two non-calculator tests retain their full marks, drawings and worked-solution gates. Source QA, 177 native tests, thirteen chapter Chromium cases and three browser regressions passed.

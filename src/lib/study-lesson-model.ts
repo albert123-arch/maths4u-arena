@@ -17,6 +17,8 @@ export type StudyCheck = {
   solutionAvailable?: true;
 };
 
+export type SketchCurvesVariant = { id: string; axes: string; reference: string; check: StudyCheck };
+
 export type StudyBlock =
   | { kind: "parabola"; id: string }
   | { kind: "inverseReflection"; id: string }
@@ -82,6 +84,7 @@ export type StudyBlock =
   | { kind: "algebraProportionLab"; id: string; lab: import("./igcse-algebra-proportion-model").AlgebraProportionLab; title: string }
   | { kind: "practicalGraphsLab"; id: string; lab: import("./igcse-practical-graphs-model").PracticalGraphsLab; title: string }
   | { kind: "functionGraphsLab"; id: string; lab: import("./igcse-function-graphs-model").FunctionGraphsLab; title: string }
+  | { kind: "sketchCurvesLab"; id: string; lessonId: string; title: string; variants: SketchCurvesVariant[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
