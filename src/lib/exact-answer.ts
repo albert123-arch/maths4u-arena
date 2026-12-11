@@ -605,7 +605,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm; absolute_tolerance?:number; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm; absolute_tolerance?:number; graph_estimate?:true; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -919,6 +919,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
     return matchesAlgebraicForm(input,field.expected,field.variables,field.form);
   }
   if(field.significant_figures!==undefined&&(field.type!=="approximate"||field.significant_figures!==3))fail();
+  if(field.graph_estimate&&(field.type!=="approximate"||field.significant_figures!==undefined))fail();
   if(field.pgf&&(field.type!=="expression"||field.variables?.length!==1||field.constant||field.form))return fail();
   if(field.constant){if(field.type!=="number"||typeof field.expected!=="string"||field.variables?.length||field.form)return fail();return sameExactConstant(input,field.expected,field.constant);}
   // Opt-in descriptor is saved in the assigned immutable version. Existing
@@ -926,7 +927,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if(field.type==="approximate"){
     const target=typeof field.expected==="string"&&field.expected.trim()!==""?Number(field.expected):NaN,tolerance=field.absolute_tolerance;
     if(typeof tolerance!=="number")return fail();
-    if(!Number.isFinite(target)||!Number.isFinite(tolerance)||tolerance<=0||tolerance>1||field.variables?.length||field.form)fail();
+    if(!Number.isFinite(target)||!Number.isFinite(tolerance)||tolerance<=0||tolerance>(field.graph_estimate?2:1)||field.variables?.length||field.form)fail();
     for(const value of [field.minimum,field.maximum])if(value!==undefined&&!Number.isFinite(value))fail();
     if(field.minimum!==undefined&&target<field.minimum||field.maximum!==undefined&&target>field.maximum||field.minimum!==undefined&&field.maximum!==undefined&&field.minimum>field.maximum)fail();
     const raw=input.trim().replace(/[−–]/g,"-");

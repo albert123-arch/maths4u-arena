@@ -65,6 +65,7 @@ const IgcseEquationsExplorer = dynamic(() => import("./igcse-equations-explorer"
 const IgcseInequalitiesExplorer = dynamic(() => import("./igcse-inequalities-explorer"));
 const IgcseSequencesExplorer = dynamic(() => import("./igcse-sequences-explorer"));
 const IgcseAlgebraProportionExplorer = dynamic(() => import("./igcse-algebra-proportion-explorer"));
+const IgcsePracticalGraphsExplorer = dynamic(() => import("./igcse-practical-graphs-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
@@ -81,6 +82,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <IgcseSequencesExplorer key={block.id} {...block} />;
     case "algebraProportionLab":
       return <IgcseAlgebraProportionExplorer key={block.id} {...block} />;
+    case "practicalGraphsLab":
+      return <IgcsePracticalGraphsExplorer key={block.id} {...block} />;
     case "manipulationLab":
       return <IgcseManipulationExplorer key={block.id} {...block} />;
     case "introAlgebraLab":

@@ -168,6 +168,7 @@ export function renderContent(raw: string, anonymousImages = false) {
       !/^\/assets\/study\/9709\/orig_[a-z0-9_]+\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9709\/stage12b-(?:forces|friction|connected|general-motion|momentum|work-energy)\/[a-z0-9_-]+\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/(?:0580|0606)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
+      !/^\/assets\/study\/0580\/practical-graphs\/stage12g\/M4U-0580-PKG27-0[1-5]-T00[1-4]-question\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/0862\/stage-[789]\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp1-rational-v2\/[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&
       !/^\/assets\/study\/9231\/fp2-(?:(?:hyperbolic|matrices2)-v2|integration-v1|complex-v1|ode-v1|differentiation-v1)\/[a-z0-9]+(?:[-_][a-z0-9]+)*\.svg$/.test(frame.attribs.src || "") &&

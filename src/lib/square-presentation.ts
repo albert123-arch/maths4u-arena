@@ -124,6 +124,7 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
     ru: "Запишите ответ с четырьмя знаками после запятой.",
     placeholder: "0.6827",
   };
+  if (f.graph_estimate) return { en: "Enter your graph estimate as a number. Decimals and fractions are accepted.", ru: "Введите численное значение, полученное по графику. Можно ввести десятичную или обыкновенную дробь.", placeholder: "" };
   if (f.type === "approximate") return { en: "Round as requested in the label, or enter your calculator value. Decimal or fraction input is accepted.", ru: "Округлите как указано в подписи или введите значение калькулятора. Можно ввести десятичное число или дробь.", placeholder: "0.6827" };
   if (f.type === "choice") return { en: "Choose one option. Explain your reasoning on paper.", ru: "Выберите один вариант. Объясните рассуждение на бумаге.", placeholder: "" };
   if (f.type === "integers") return { en: "List every integer in braces, for example {1, 2, 3}; use empty if there are none.", ru: "Перечислите все целые числа в фигурных скобках, например {1, 2, 3}; если их нет, введите empty.", placeholder: "{1, 2, 3}" };

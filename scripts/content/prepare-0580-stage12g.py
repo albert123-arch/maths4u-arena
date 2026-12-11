@@ -4022,6 +4022,200 @@ def generate_algebra_proportion(path):
     generate_batch_practice(path,26)
 
 
+def practical_graph_description(diagram):
+    def coordinates(points):
+        return ', '.join(f'({x:g}, {y:g})' for x,y in points)
+
+    axes = f"Horizontal axis: {diagram['xlabel']}. Vertical axis: {diagram['ylabel']}."
+    if diagram['kind']=='blank':
+        return f"Blank grid. {axes} Axis ranges: 0 to {diagram['xmax']} and 0 to {diagram['ymax']}."
+    if diagram['kind']=='curve':
+        whole = [(x,y) for x,y in diagram['points'] if x==int(x)]
+        text = f"{axes} Curve readings at whole seconds: {coordinates(whole)}."
+        if point := diagram.get('point'):
+            text += f' Marked point: {coordinates([point])}.'
+        if line := diagram.get('tangent'):
+            (x0,y0),(x1,y1) = line
+            slope = Fraction(y1-y0)/Fraction(x1-x0)
+            visible = [(x,y0+slope*(x-x0)) for x,_ in whole if 0<=y0+slope*(x-x0)<=diagram['ymax']]
+            first,last = visible[0],visible[-1]
+            text += f' Drawn tangent passes through {coordinates([(float(x),float(y)) for x,y in (first,last)])}.'
+        return text
+    if second := diagram.get('second'):
+        return f"{axes} Plan A, solid: {coordinates(diagram['points'])}. Plan B, dashed: {coordinates(second)}."
+    return f"{axes} Straight segments join {coordinates(diagram['points'])}."
+
+
+def generate_practical_graphs(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'bf6cfe109a9e2cd5f3aca07c547e9a5579849e4616473139d60342b293510bc1'
+    slug = 'practical-graphs'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in bank['lessons']}
+    prefix = '0580_Chapter27_Graphs_in_practical_situations/'
+    all_papers,extended = [1,2,3,4],[2,4]
+    section_prefix = '0580-practical-graphs-'
+
+    def markup(text):
+        return equations_text(text.replace('(v_start + v_end) × time / 2',
+            r'\(\frac{v_{\text{start}}+v_{\text{end}}}{2}\times\text{time}\)'))
+
+    def papers(row):
+        assert row['tier'] in ('Core','Extended')
+        options = all_papers if row['tier']=='Core' else extended
+        return [p for p in options if p>=3] if row['calculator'] else options
+
+    def fields(row):
+        spec = row['answer']
+        if spec['kind']=='teacher_review':
+            return []
+        assert spec['kind']=='numeric'
+        unit = f" ({spec['unit']})" if spec.get('unit') else ''
+        if tolerance := spec.get('tolerance'):
+            assert 0<tolerance<=2 and row['diagram']['kind']=='curve' and row['diagram']['tangent']
+            return [dict(key='answer',type='approximate',label='Estimated speed'+unit,expected=spec['exact'],
+                         absolute_tolerance=tolerance,graph_estimate=True,minimum=0)]
+        return [dict(key='answer',type='number',label='Exact answer'+unit,expected=spec['exact'],
+                     igcse_format={'kind':'exact-rational'})]
+
+    def prompt(row):
+        text = row['prompt']
+        spec = row['answer']
+        if spec['kind']=='numeric' and '/' in spec['exact']:
+            text += ' Give an exact value.'
+        return markup(text)
+
+    def answer(row):
+        spec = row['answer']
+        if spec['kind']=='teacher_review':
+            return markup(spec['expected'])
+        unit = (' '+spec['unit']) if spec.get('unit') else ''
+        return markup(r'\('+spec['latex']+r'\)'+unit)
+
+    def solution_steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def solution(row):
+        return '<ol>'+''.join('<li>'+step+'</li>' for step in solution_steps(row))+'</ol>'
+
+    def criteria(row):
+        marks = []
+        for value in row['mark_scheme']:
+            code,points,text = re.fullmatch(r'([MABR](\d+)):\s*(.+)',value).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(text)))
+        assert sum(item['marks'] for item in marks)==row['marks'],row['uid']
+        return marks
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records = load('question_bank/questions.json')
+        assert len(records)==len({row['uid'] for row in records})==120
+        sources = load('lessons.json')
+        assert {row['topic_slug'] for row in sources}==active.keys()
+        notes = {row['topic_slug']:row['study_notes'] for row in sources}
+        assets,statements,questions,skipped = [],{},{},{}
+        seen = {}
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            drawing = row['diagram']
+            fingerprint = (normal(markup(row['prompt'])),json.dumps(drawing,sort_keys=True))
+            if kept := seen.get(fingerprint):
+                skipped[uid] = kept
+                continue
+            seen[fingerprint] = uid
+            label = practical_graph_description(drawing)
+            statements[uid] = bank_diagram(archive,prefix,row['diagram_asset'],uid,'STATEMENT',assets,slug,escape(label,quote=True))
+            support = solution(row)
+            if graphic := row.get('answer_diagram_asset'):
+                alt = practical_graph_description(row['answer_diagram'])
+                support += bank_diagram(archive,prefix,graphic,uid,'SOLUTION',assets,slug,escape(alt,quote=True))
+            check = fields(row)
+            assert bool(check)==(row['grading']=='structured')
+            title = ('Graph estimate' if row['answer'].get('tolerance') else 'Short answer') if check else 'Written graph work'
+            mode = 'Calculator' if row['calculator'] else 'Non-calculator'
+            questions[uid] = dict(id=uid,family_uid=uid,lesson=active[topic],
+                title=title+(' · Calculator' if row['calculator'] else ''),collection='short' if check else 'exam',
+                fields=check,marks=row['marks'],difficulty={'foundation':1,'application':2,'reasoning':3}[row['difficulty']],
+                prompt_html=prompt(row)+statements[uid],answer_html=answer(row),solution_html=support,
+                hint_html=markup(notes[topic]['exam_tip']),parts=[dict(label='a',marking_criteria=criteria(row))],
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}. {mode}.')
+
+        def statement(row):
+            uid = row['uid']
+            if uid in statements:
+                return statements[uid]
+            data,w,h = source_figure(archive,prefix+row['diagram_asset'])
+            public = Path('public/assets/study/0580')/slug/'stage12g'/Path(row['diagram_asset']).name
+            public.parent.mkdir(parents=True,exist_ok=True)
+            public.write_bytes(data)
+            alt = escape(practical_graph_description(row['diagram']),quote=True)
+            return f'<figure><img src="/{public.relative_to("public").as_posix()}" alt="{alt}" width="{w}" height="{h}"></figure>'
+
+        def written(row,index):
+            updated = dict(id=row['uid'],title=f'Question {index}',marks=row['marks'],question=prompt(row)+statement(row),
+                           solution=answer(row)+solution(row),paperNumbers=papers(row))
+            updated['marking'] = '<ul>'+''.join(f'<li>{item["code"]} {item["description_html"]}</li>' for item in criteria(row))+'</ul>'
+            if graphic := row.get('answer_diagram_asset'):
+                data,w,h = source_figure(archive,prefix+graphic)
+                updated['solutionGraphic'] = dict(svgBase64=b64encode(data).decode('ascii'),
+                    alt=practical_graph_description(row['answer_diagram']),width=w,height=h)
+            return updated
+
+        lessons = {}
+        for source in sources:
+            uid = source['topic_slug']
+            note,model = notes[uid],source['model']
+            section_id = uid+'-owner'
+            examples,blocks = [],[dict(kind='key',html=markup(note['key_idea']))]
+            for item in source['worked_examples']:
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
+                examples.append(dict(title=f'Worked example {len(examples)+1}',
+                    question=prompt(item)+statement(item),solution=solution_steps(item)))
+            check = source['stop_and_think']
+            if auto := fields(check):
+                blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=prompt(check)+statement(check),
+                    fields=auto,hint=markup(note['exam_tip']),solution=solution(check)))
+            else:
+                blocks.append(dict(kind='paperTest',id=section_id+'-draw',questions=[dict(written(check,1),title='Try it on paper')]))
+            blocks.extend([dict(kind='practicalGraphsLab',id=section_id+'-lab',lab=model['id'],title=model['title']),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            section = dict(id=section_id,title=source['title'],label=source['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier=source['tier'].lower(),paperNumbers=all_papers if source['tier']=='Core' else extended,
+                intro=markup(source['objective']),blocks=blocks)
+            previous = baseline[uid]['revision']
+            revision = dict(previous,examTip=previous['examTip']+markup(note['exam_tip']))
+            lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],revision=revision)
+
+        def assessment(ident,title,minutes,items,intro,applicable=all_papers,gated=False):
+            questions = [written(row,i) for i,row in enumerate(items,1)]
+            if gated:
+                for item in questions:
+                    item['paperNumbers'] = applicable
+            return dict(id=section_prefix+ident,title=title,label=title,minutes=minutes,level='further',
+                syllabusTier='core' if applicable==all_papers else 'extended',paperNumbers=applicable,intro=markup(intro),
+                blocks=[dict(kind='paperTest',id=section_prefix+ident,questions=questions,**({'gated':True} if gated else {}))])
+
+        anchor = lessons['igcse-0580-practical-graphs-conversion']['sections']
+        tests = load('assessments/heldout_tests.json')
+        for test,(name,applicable,marks,minutes) in zip(tests,[('A',all_papers,20,25),('B',[4],23,30)],strict=True):
+            items = test['questions']
+            assert test['id']==name and len(items)==9 and sum(row['marks'] for row in items)==test['marks']==marks
+            assert sum(row['calculator'] for row in items)==(0 if name=='A' else 4)
+            assert all(set(applicable)<=set(papers(row)) for row in items)
+            mode = 'Non-calculator' if name=='A' else 'Calculator allowed'
+            anchor.append(assessment('test-'+name,'Chapter Test '+name,minutes,items,
+                f'{mode}. Allow {minutes} minutes for {marks} marks. Show your working.',applicable,True))
+        mixed = [row for row in records if row['uid'] in questions and row['uid'][-4:] in {'Q002','Q005','Q009','Q018','Q024'}]
+        mixed.sort(key=lambda row:sha256(row['uid'].encode()).hexdigest())
+        anchor.append(assessment('mixed','Mixed practice',25,mixed,'Use the axes and units before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values()),assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),assets=len(assets),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -4033,6 +4227,6 @@ if __name__ == '__main__':
                  '--algebraic-manipulation': generate_algebraic_manipulation,
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
                  '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
-                 '--algebra-proportion': generate_algebra_proportion}.get(
+                 '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

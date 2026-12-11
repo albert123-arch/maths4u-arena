@@ -80,6 +80,7 @@ export type StudyBlock =
   | { kind: "inequalitiesLab"; id: string; lab: import("./igcse-inequalities-model").InequalitiesLab; title: string; controls: import("./igcse-inequalities-model").InequalitiesControl[] }
   | { kind: "sequencesLab"; id: string; lab: import("./igcse-sequences-model").SequencesLab; title: string }
   | { kind: "algebraProportionLab"; id: string; lab: import("./igcse-algebra-proportion-model").AlgebraProportionLab; title: string }
+  | { kind: "practicalGraphsLab"; id: string; lab: import("./igcse-practical-graphs-model").PracticalGraphsLab; title: string }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

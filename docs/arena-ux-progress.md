@@ -441,3 +441,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Direct and Inverse Proportion · 11 December 2026
 
 [Chapter 26](arena-stage12g-direct-and-inverse-proportion.md) is complete locally. Six Extended lessons add six interactive graphs and exact grading of proportion formulas on the positive domain. The isolated edition adds 120 tasks and retains 180. Paper 2 offers the non-calculator practice items. Paper 4 includes both complete 36-mark chapter tests. Source QA, 165 native tests, ten chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Practical Graphs · 11 December 2026
+
+[Chapter 27](arena-stage12g-practical-graphs.md) is complete locally. Five lessons add interactive graph models and grading tolerances for tangent readings. The isolated edition adds 120 tasks and retains 150. The chapter contains two nine-question tests and uses manual review for drawings. Source QA, 169 native tests, ten chapter Chromium cases and three browser regressions passed.
