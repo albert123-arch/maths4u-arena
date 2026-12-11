@@ -442,6 +442,42 @@
                 "solution": "<p>After adding the two rows, the result is \\(4x^3-16x^2+23x-20\\).</p>"
               }
             ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-polynomial-cancellation",
+            "title": "Find the degree after cancellation",
+            "prompt": "<p>Let \\(F(x)=(x^2+3)(x-2)-(x^3-2x^2+x+1)\\). The factor \\(x^2+3\\) has no \\(x\\) term. Complete the two product rows first, then subtract the cubic.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-polynomial-cancellation-grid",
+                "title": "Fill the coefficient grid",
+                "prompt": "<p>Use the grid to match each input to a power. Enter six numbers, including 0 when a term is missing.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Product row</th><th scope=\"col\">x³</th><th scope=\"col\">x²</th><th scope=\"col\">x</th><th scope=\"col\">1</th></tr></thead><tbody><tr><th scope=\"row\">Multiply by x</th><td>A</td><td>B</td><td>C</td><td>0</td></tr><tr><th scope=\"row\">Multiply by −2</th><td>0</td><td>D</td><td>E</td><td>F</td></tr></tbody></table></div>",
+                "fields": [
+                  { "type": "number", "key": "a", "label": "A · x row, x³ coefficient", "expected": "1" },
+                  { "type": "number", "key": "b", "label": "B · x row, x² coefficient", "expected": "0" },
+                  { "type": "number", "key": "c", "label": "C · x row, x coefficient", "expected": "3" },
+                  { "type": "number", "key": "d", "label": "D · −2 row, x² coefficient", "expected": "-2" },
+                  { "type": "number", "key": "e", "label": "E · −2 row, x coefficient", "expected": "0" },
+                  { "type": "number", "key": "f", "label": "F · −2 row, constant", "expected": "-6" }
+                ],
+                "hint": "<p>A missing power has coefficient 0. Multiplying the zero \\(x\\) term by either factor still gives zero.</p>",
+                "solution": "<p>The product rows are \\(x^3+3x\\) and \\(-2x^2-6\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-polynomial-cancellation-degree",
+                "title": "Subtract and determine the degree",
+                "prompt": "<p>Combine the product rows, then subtract the entire cubic in the second bracket of \\(F(x)\\). Give the simplified polynomial and its degree.</p>",
+                "fields": [
+                  { "type": "polynomial", "key": "result", "label": "Simplified polynomial", "variables": ["x"], "form": "expanded", "expected": "2x-7" },
+                  { "type": "number", "key": "degree", "label": "Degree of the simplified polynomial", "expected": "1" }
+                ],
+                "hint": "<p>Check what happens to the cubic and squared terms when you subtract.</p>",
+                "solution": "<p>The cubic and squared terms cancel. The remaining terms are \\(3x-x=2x\\) and \\(-6-1=-7\\), so \\(F(x)=2x-7\\) and its degree is 1.</p>"
+              }
+            ]
           }
         ]
       }
@@ -2118,6 +2154,129 @@
             "kind": "example",
             "index": 10,
             "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "polynomial-cubic-solver",
+        "title": "Check a complete cubic solution",
+        "label": "Cubic solver",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "polynomialCubic",
+            "id": "0606-polynomial-cubic-lab"
+          }
+        ]
+      },
+      {
+        "id": "polynomial-sketch-lab",
+        "title": "Sketch and reconstruct cubic graphs",
+        "label": "Cubic sketches",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Predict the important features first. Sketch them on the grid, then reveal the reference and compare the roots, intercept and shape. If you use the keyboard, enter the features here and make the sketch on paper.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "0606-cubic-sketch-lab",
+            "lessonId": "addmaths-0606-factors-polynomials-cubic-roots",
+            "title": "Cubic graph sketch lab",
+            "variants": [
+              {
+                "id": "0606-cubic-sketch-repeated",
+                "axes": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-grid.svg",
+                "reference": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-repeated.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-cubic-sketch-repeated-features",
+                  "title": "Predict roots and intercept",
+                  "prompt": "<p>Sketch \\(y=\\tfrac12(x+2)(x-1)^2\\). Find every real root and give the root where the curve touches the horizontal axis. Give the height where the curve meets the vertical axis.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "label": "All real roots",
+                      "type": "set",
+                      "expected": "{-2,1}"
+                    },
+                    {
+                      "key": "touch",
+                      "label": "Root where the curve touches",
+                      "type": "number",
+                      "expected": "1"
+                    },
+                    {
+                      "key": "height",
+                      "label": "Vertical-axis intercept height",
+                      "type": "number",
+                      "expected": "1"
+                    }
+                  ],
+                  "hint": "<p>A repeated factor of even multiplicity keeps the same sign on either side of its zero. Substitute \\(x=0\\) for the vertical intercept.</p>",
+                  "solution": "<p>There is a simple root at \\(x=-2\\) and a double root at \\(x=1\\). The curve crosses at the first and touches at the second. It passes through \\((0,1)\\).</p>"
+                }
+              },
+              {
+                "id": "0606-cubic-sketch-reconstruction",
+                "axes": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-grid.svg",
+                "reference": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-reconstruction.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-cubic-sketch-reconstruction-features",
+                  "title": "Reconstruct a cubic from its sketch features",
+                  "prompt": "<p>A cubic has a double root at \\(x=-1\\), a simple root at \\(x=3\\) and a vertical-axis intercept of \\((0,6)\\). Find the polynomial in any equivalent form, and sketch its graph.</p>",
+                  "fields": [
+                    {
+                      "key": "expression",
+                      "label": "Polynomial P(x)",
+                      "type": "polynomial",
+                      "expected": "-2*(x+1)^2*(x-3)",
+                      "variables": [
+                        "x"
+                      ]
+                    }
+                  ],
+                  "hint": "<p>Start with \\(k(x+1)^2(x-3)\\) and use the given point to find \\(k\\).</p>",
+                  "solution": "<p>The roots and multiplicities give \\(P(x)=k(x+1)^2(x-3)\\). At zero, \\(-3k=6\\), so \\(P(x)=-2(x+1)^2(x-3)\\).</p>"
+                }
+              },
+              {
+                "id": "0606-cubic-sketch-modulus",
+                "axes": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-grid.svg",
+                "reference": "/assets/study/0606/factors-polynomials/codex-cubic-sketch-modulus.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-cubic-sketch-modulus-features",
+                  "title": "Reconstruct both cubics from a modulus graph",
+                  "prompt": "<p>The cubic \\(P\\) has a simple root at \\(x=-1\\) and a double root at \\(x=2\\). The graph of \\(y=|P(x)|\\) passes through \\((0,2)\\). Give the two possible original cubic polynomials, ordered by the sign of their leading coefficients. Sketch the single modulus graph that both give.</p>",
+                  "fields": [
+                    {
+                      "key": "positive",
+                      "label": "P(x) with positive leading coefficient",
+                      "type": "polynomial",
+                      "expected": "(x+1)*(x-2)^2/2",
+                      "variables": [
+                        "x"
+                      ]
+                    },
+                    {
+                      "key": "negative",
+                      "label": "P(x) with negative leading coefficient",
+                      "type": "polynomial",
+                      "expected": "-(x+1)*(x-2)^2/2",
+                      "variables": [
+                        "x"
+                      ]
+                    }
+                  ],
+                  "hint": "<p>Write \\(P(x)=k(x+1)(x-2)^2\\) and use \\(|P(0)|=2\\) to find the two values of \\(k\\).</p>",
+                  "solution": "<p>At zero, \\(|4k|=2\\), so \\(k=\\pm\\tfrac12\\). The two cubics have opposite signs at each nonzero point, so they give the same modulus graph.</p>"
+                }
+              }
+            ]
           }
         ]
       }

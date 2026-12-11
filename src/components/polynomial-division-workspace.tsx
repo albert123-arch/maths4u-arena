@@ -6,7 +6,7 @@ import {
 } from "@/lib/polynomial-division-workspace";
 import { ActorContext } from "./ui";
 import { Button, Input } from "./controls";
-import styles from "./polynomial-division-workspace.module.css";
+import styles from "./polynomial-workspace.module.css";
 
 const subscribe = () => () => {};
 const serverDraft = () => null;
