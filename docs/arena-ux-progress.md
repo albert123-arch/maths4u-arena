@@ -445,3 +445,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Practical Graphs · 11 December 2026
 
 [Chapter 27](arena-stage12g-practical-graphs.md) is complete locally. Five lessons add interactive graph models and grading tolerances for tangent readings. The isolated edition adds 120 tasks and retains 150. The chapter contains two nine-question tests and uses manual review for drawings. Source QA, 169 native tests, ten chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Graphs of Functions · 11 December 2026
+
+[Chapter 28](arena-stage12g-graphs-of-functions.md) is complete locally. Seven lessons add interactive plotting before reference reveal, exact ordered tables and distinct-root checks tied to graph scale. The isolated edition adds 140 tasks and retains 210. Both complete calculator tests keep their worked-solution gates. Source QA, 173 native tests, twelve chapter Chromium cases and three browser regressions passed.

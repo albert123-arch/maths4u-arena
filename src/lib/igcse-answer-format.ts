@@ -1,11 +1,15 @@
 import { z } from "zod";
 import { readClock } from "./igcse-clock-format";
+import { approximateConstantValue } from "./exact-expression-ast";
 
 export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
+  z.object({ kind: z.literal("graph-reading"), tolerance: z.number().finite().positive().max(50),
+    interval: z.tuple([z.number().finite(),z.number().finite()]).refine(([lo,hi])=>lo<hi).optional(),
+    roots: z.literal(true).optional() }).strict(),
   z.object({ kind: z.literal("index-monomial"), variables: z.array(z.enum(["x","y"])).max(2), subject: z.literal("y").optional() }).strict(),
   z.object({ kind: z.literal("sequence-exponential") }).strict(),
   z.object({ kind: z.literal("simplified-surd") }).strict(),
@@ -153,6 +157,26 @@ export function commonDivisor(a: bigint, b: bigint) {
   return a;
 }
 
+function checkGraphReading(format: Extract<IgcseAnswerFormat,{kind:"graph-reading"}>, raw:string, expected:string) {
+  if(raw.length>400)return false;
+  const targets:string[]=format.roots?JSON.parse(expected):[expected];
+  let readings=[raw];
+  if(format.roots){
+    const set=raw.replace(/\\([{}])/g,"$1");
+    if(set.startsWith("{")!==set.endsWith("}"))return false;
+    readings=/^(?:∅|empty|none|no (?:real )?solutions|\{\s*\})$/i.test(set)?[]:
+      set.replace(/^\{(.*)\}$/,"$1").split(/\s*[,;]\s*/).map(value=>value.replace(/^\s*x\s*=\s*/,""));
+  }
+  if(targets.length!==readings.length)return false;
+  const references=targets.map(approximateConstantValue).sort((a,b)=>a-b);
+  const values=readings.map(approximateConstantValue).sort((a,b)=>a-b);
+  return values.every((value,i)=>{
+    if(i>0&&Math.abs(value-values[i-1])<1e-10)return false;
+    if(format.interval&&(value<format.interval[0]||value>format.interval[1]))return false;
+    return Math.abs(value-references[i])<=format.tolerance+8*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(references[i]));
+  });
+}
+
 export function checkIgcseFormat(
   format: IgcseAnswerFormat, input: string, expected: string, equivalent: (a: string, b: string) => boolean,
 ) {
@@ -164,6 +188,8 @@ export function checkIgcseFormat(
       return equivalent(raw,expected);
     case "exact-rational":
       return compareRationalValues(raw, expected) === 0;
+    case "graph-reading":
+      return checkGraphReading(format,raw,expected);
     case "clock-time": {
       const value = readClock(raw,format.notation);
       return value !== undefined && value === readClock(expected,format.notation);

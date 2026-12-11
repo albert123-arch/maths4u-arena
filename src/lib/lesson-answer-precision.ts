@@ -4,7 +4,7 @@ import { hasStatedAnswerPrecision, permitsThreeSignificantFigures, s1FourDecimal
 import { requestedMixedNumber, type MixedNumberFormat } from "./mixed-number";
 
 export type LessonPrecision = "statistics-1" | "mechanics" | "further-statistics" | "igcse" | "lower-secondary" | "additional-maths";
-type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true; indexMonomial?: true; exponentialSequence?: true; algebraicForm?: AlgebraicAnswerForm; graph_estimate?: true };
+type AnswerPrecision = { classroom?: ClassroomAnswerKind; significantFigures?: 3; decimalPlaces?: 0 | 1 | 2 | 4; vectorComponents?: true; mixedNumber?: MixedNumberFormat; simplifiedSurd?: true; indexMonomial?: true; exponentialSequence?: true; algebraicForm?: AlgebraicAnswerForm; graph_estimate?: true; graphReading?: "value" | "roots"; orderedValues?: true };
 
 export function studyPrecisionPolicy(lessonId: string): LessonPrecision | undefined {
   if (s1StudyRounding(lessonId)) return "statistics-1";
@@ -51,6 +51,8 @@ function mechanicsAllowsRounding(id: string, field: ExactField, prompt: string) 
 
 export function lessonAnswerPrecision(policy: LessonPrecision | undefined, id: string, field: ExactField & { schoolDecimalPlaces?: 0 | 1 | 2 }, prompt: string): AnswerPrecision {
   if (field.graph_estimate) return { graph_estimate: true };
+  if (field.igcse_format?.kind === "graph-reading") return { graphReading: field.igcse_format.roots ? "roots" : "value" };
+  if (field.igcse_format?.kind === "ordered-values") return { orderedValues: true };
   if (isAlgebraicAnswerForm(field.form)) return { algebraicForm:field.form };
   if (field.igcse_format?.kind === "simplified-surd") return { simplifiedSurd: true };
   if (field.igcse_format?.kind === "index-monomial") return { indexMonomial: true };

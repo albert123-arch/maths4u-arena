@@ -82,6 +82,7 @@ const igcseEditions = {
   "sequences": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 120 },
   "algebra-proportion": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 120 },
   "algebra-practical-graphs": { baseline: "1.0.0", version: "1.1.0", keep: 150, add: 120 },
+  "algebra-graphs-functions": { baseline: "1.0.0", version: "1.1.0", keep: 210, add: 140 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

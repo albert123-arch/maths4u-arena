@@ -178,6 +178,7 @@ function matchesFeedbackPattern(f: ExactField, input: string) {
   try { return checkExact(f, input); } catch { return false; }
 }
 function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision: ReturnType<typeof lessonAnswerPrecision>) {
+  if (precision.graphReading || precision.orderedValues) return answerFormat({...f,...precision}).en;
   if (f.graph_estimate) return "Check both axis scales. Use two well-separated points on the straight tangent and divide rise by run.";
   if (precision.algebraicForm) return answerFormat({...f,...precision}).en;
   if (precision.simplifiedSurd || precision.indexMonomial || precision.exponentialSequence) return answerFormat({...f,...precision}).en;
