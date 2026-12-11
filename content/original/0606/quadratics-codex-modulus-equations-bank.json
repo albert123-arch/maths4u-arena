@@ -1,0 +1,131 @@
+{
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "M4U-0606-QS-115",
+      "family_uid": "m4u-0606-qs-115",
+      "lesson": "quadratic-modulus",
+      "title": "Count a repeated root once in a modulus equation",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(|(x-1)^2-4|=4\\) exactly. Give the set of distinct real solutions.</p>",
+      "answer_html": "<p>\\(\\{1-2\\sqrt2,1,1+2\\sqrt2\\}\\)</p>",
+      "solution_html": "<p>The two branches give \\((x-1)^2=8\\) and \\((x-1)^2=0\\). The first gives \\(x=1\\pm2\\sqrt2\\). The second gives only \\(x=1\\) because its square root is zero.</p>",
+      "hint_html": "<p>Set the inside of the modulus equal to both 4 and −4.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Sets up both equations.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both exact roots of the first branch.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Finds 1 from the second branch.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Lists the repeated root only once in the complete set.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-115; modulus branches, domains and written criteria checked."
+    },
+    {
+      "id": "M4U-0606-QS-117",
+      "family_uid": "m4u-0606-qs-117",
+      "lesson": "quadratic-modulus",
+      "title": "Shade both closed solution intervals",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(|(x-1)^2-4|\\le3\\). Give exact boundaries and shade the complete solution set on a number line.</p>",
+      "answer_html": "<p>\\([1-\\sqrt7,0]\\cup[2,1+\\sqrt7]\\)</p>",
+      "solution_html": "<p>The modulus condition gives \\(1\\le(x-1)^2\\le7\\). Therefore the distance from 1 lies between 1 and \\(\\sqrt7\\), inclusive. This gives the two stated intervals. Shade them and use closed dots at all four boundaries.</p>",
+      "hint_html": "<p>Translate the modulus bound into a pair of inequalities before taking square roots.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Obtains 1 ≤ (x − 1)² ≤ 7.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Uses both signs of x − 1 with both bounds.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct exact intervals.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Shades both intervals with all boundary points included.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-117; modulus branches, domains and written criteria checked."
+    },
+    {
+      "id": "M4U-0606-QS-125",
+      "family_uid": "m4u-0606-qs-125",
+      "lesson": "quadratic-modulus",
+      "title": "Check candidates when the right-hand side varies",
+      "collection": "exam",
+      "prompt_html": "<p>Solve \\(|x^2-4|=x\\) over the real numbers. Give exact answers and explain why any algebraic candidates must be discarded.</p>",
+      "answer_html": "<p>\\(x=\\frac{-1+\\sqrt{17}}2\\ \\text{or}\\ x=\\frac{1+\\sqrt{17}}2\\)</p>",
+      "solution_html": "<p>A modulus is nonnegative, so \\(x\\ge0\\). The branches give \\(x^2-x-4=0\\) and \\(x^2+x-4=0\\). Each has one negative candidate and one positive candidate. The negative values violate \\(x\\ge0\\). Each positive value satisfies its signed equation and hence the original modulus equation.</p>",
+      "hint_html": "<p>Decide which sign the right-hand side must have before splitting into cases.</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States x ≥ 0.</p>"
+            },
+            {
+              "code": "M1",
+              "marks": 1,
+              "description_html": "<p>Forms both quadratics and uses a valid exact method.</p>"
+            },
+            {
+              "code": "A1",
+              "marks": 1,
+              "description_html": "<p>Gives both correct exact positive roots.</p>"
+            },
+            {
+              "code": "E1",
+              "marks": 1,
+              "description_html": "<p>Rejects the negative candidates using the original equation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 02, M4U-0606-QS-125; modulus branches, domains and written criteria checked."
+    }
+  ]
+}
