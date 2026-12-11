@@ -1,0 +1,162 @@
+[
+  {
+    "id": "A",
+    "title": "Permutations and Combinations Test A",
+    "marks": 36,
+    "calculatorPolicy": "Work without a calculator for questions 1–5. You may use a calculator for questions 6–9",
+    "questions": [
+      {
+        "id": "0606-ch10-test-A-01",
+        "title": "Question 1",
+        "marks": 3,
+        "question": "<ol type=\"a\" class=\"parts\"><li><p>Simplify \\(10!/7!\\) exactly.</p><span class=\"marks\">[2]</span></li><li><p>Give the value of \\(0!\\) and explain it using arrangements.</p><span class=\"marks\">[1]</span></li></ol>",
+        "solution": "<p>Cancel 7!: 10 × 9 × 8 = 720.</p><p>The empty product / empty arrangement has value 1.</p>",
+        "marking": "<ul><li>1 mark. Cancels the shared factorial, leaving only the three uncancelled factors.</li><li>1 mark. Evaluates the product correctly.</li><li>1 mark. Gives 0! = 1 with the empty arrangement or empty product explanation.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-02",
+        "title": "Question 2",
+        "marks": 3,
+        "question": "<ol type=\"a\" class=\"parts\"><li><p>From 5 pupils, choose a leader and a recorder. Different pupils must hold these jobs. How many assignments are possible?</p><span class=\"marks\">[1]</span></li><li><p>Instead choose two equal-status delegates from the same 5 pupils. How many selections are possible? Explain why the answer changes.</p><span class=\"marks\">[2]</span></li></ol>",
+        "solution": "<p>Roles are ordered: 5×4=20.</p><p>Unordered choices divide by 2, giving 10.</p>",
+        "marking": "<ul><li>1 mark. Counts assignments to different jobs in order.</li><li>1 mark. Explains why swapping equal-status delegates leaves the selection unchanged.</li><li>1 mark. Gives the correct unordered count.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-03",
+        "title": "Question 3",
+        "marks": 4,
+        "question": "<p>Five distinct books are arranged on a shelf. Books A and B must be next to each other, in either order. How many arrangements are possible? Show your reasoning.</p>",
+        "solution": "<p>Group the 2 books as a block; 4 outer objects.</p><p>4! × 2! = 48.</p>",
+        "marking": "<ul><li>1 mark. Identifies the specified contiguous block.</li><li>1 mark. Counts the orders of the outer units.</li><li>1 mark. Includes the internal orders of the block.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-04",
+        "title": "Question 4",
+        "marks": 4,
+        "question": "<p>Choose three people from a group A of three distinct people and a separate group B of four. At most one person can come from A. Find the total and explain your cases.</p>",
+        "solution": "<p>Quota cases: [[0, 3], [1, 2]].</p><p>Counts: C(3,0) × C(4,3)=4, C(3,1) × C(4,2)=18.</p><p>Sum = 22.</p>",
+        "marking": "<ul><li>1 mark. Lists every allowed composition or uses a valid complement.</li><li>1 mark. Uses combinations appropriately for each count.</li><li>1 mark. Combines disjoint counts correctly.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-05",
+        "title": "Question 5",
+        "marks": 4,
+        "question": "<p>There are 30 ordered ways to choose two different objects from \\(n\\) distinct objects. Find \\(n\\). Show the algebra and explain why you reject the other root.</p>",
+        "solution": "<p>n≥2. Expand to n(n−1)=30.</p><p>n²−n−30=(n−6)(n+5)=0.</p><p>Roots 6 and -5; only 6 is admissible.</p>",
+        "marking": "<ul><li>1 mark. Writes the counting formula for two distinct objects.</li><li>1 mark. Forms the correct quadratic equation.</li><li>1 mark. Finds both algebraic roots.</li><li>1 mark. Keeps the valid group size and rejects the nonpositive root.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-06",
+        "title": "Question 6",
+        "marks": 5,
+        "question": "<p>Use digits from 0, 1, 2, 3, 5, 7 and 8 without repeating any digit. Count the four-digit even integers greater than 4000. Explain how you avoid reusing a digit that is allowed at both ends.</p>",
+        "solution": "<p>First digit is one of 5, 7, 8; last digit is one of 0, 2, 8.</p><p>Count distinct pairs: 3×3−1 = 8.</p><p>For each pair, fill two middle slots in P(5,2) ways. Total=160.</p>",
+        "marking": "<ul><li>1 mark. Identifies the allowed thousands digits.</li><li>1 mark. Identifies the parity restriction on the last digit.</li><li>1 mark. Does not reuse a digit permitted at both ends.</li><li>1 mark. Counts both middle positions after the ends are fixed.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-07",
+        "title": "Question 7",
+        "marks": 5,
+        "question": "<p>Separate groups A, B and C contain six, five and four distinct people respectively. Choose a team of six. Choose two to four from A, one to three from B, and one to four from C. Find the number of teams and show the feasible compositions.</p>",
+        "solution": "<p>List every feasible quota tuple: [[2, 1, 3], [2, 2, 2], [2, 3, 1], [3, 1, 2], [3, 2, 1], [4, 1, 1]].</p><p>Products for those tuples: 300, 900, 600, 600, 800, 300.</p><p>Sum the disjoint cases: 3500.</p>",
+        "marking": "<ul><li>1 mark. Applies the stated bounds and the total team size.</li><li>1 mark. Lists all feasible disjoint quota cases.</li><li>1 mark. Uses a product of combinations for each case.</li><li>1 mark. Combines the case counts correctly.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-08",
+        "title": "Question 8",
+        "marks": 4,
+        "question": "<p>Eight distinct people stand in a row, with C fixed in the last position. Exactly two people must stand between A and B. How many arrangements are possible?</p>",
+        "solution": "<p>Among the first 7 positions the left endpoint can occupy 4 positions.</p><p>There are two orders of A and B; arrange remaining 5 people in 5! ways.</p><p>Total=960.</p>",
+        "marking": "<ul><li>1 mark. Counts the two permitted positions as a pair with the right gap and excludes the fixed position of C.</li><li>1 mark. Allows both orders of A and B.</li><li>1 mark. Arranges the remaining people.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-A-09",
+        "title": "Question 9",
+        "marks": 4,
+        "question": "<p>Choose a committee of three from nine distinct people. At least one of A and B must be included. A learner adds the number of committees containing A to the number containing B. Explain the error and find the correct number of committees.</p>",
+        "solution": "<p>Committees containing both A and B are counted twice. Their number is C(7,1)=7.</p><p>Use 2C(8,2)−C(7,1) or subtract committees with neither from C(9,3).</p><p>Total 49.</p>",
+        "marking": "<ul><li>1 mark. Identifies that groups containing both A and B would be counted twice.</li><li>1 mark. Uses a correct overlap subtraction, disjoint partition or complement.</li><li>1 mark. Evaluates the required counts.</li><li>1 mark. Gives the correct total.</li></ul>"
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "title": "Permutations and Combinations Test B",
+    "marks": 36,
+    "calculatorPolicy": "Work without a calculator for questions 1–5. You may use a calculator for questions 6–9",
+    "questions": [
+      {
+        "id": "0606-ch10-test-B-01",
+        "title": "Question 1",
+        "marks": 3,
+        "question": "<ol type=\"a\" class=\"parts\"><li><p>Simplify \\(8!/5!\\) exactly.</p><span class=\"marks\">[2]</span></li><li><p>Give the value of \\(0!\\) and explain it using arrangements.</p><span class=\"marks\">[1]</span></li></ol>",
+        "solution": "<p>Cancel 5!: 8 × 7 × 6 = 336.</p><p>The empty product / empty arrangement has value 1.</p>",
+        "marking": "<ul><li>1 mark. Cancels the shared factorial, leaving only the three uncancelled factors.</li><li>1 mark. Evaluates the product correctly.</li><li>1 mark. Gives 0! = 1 with the empty arrangement or empty product explanation.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-02",
+        "title": "Question 2",
+        "marks": 3,
+        "question": "<ol type=\"a\" class=\"parts\"><li><p>From 6 pupils, choose a leader and a recorder. Different pupils must hold these jobs. How many assignments are possible?</p><span class=\"marks\">[1]</span></li><li><p>Instead choose two equal-status delegates from the same 6 pupils. How many selections are possible? Explain why the answer changes.</p><span class=\"marks\">[2]</span></li></ol>",
+        "solution": "<p>Roles are ordered: 6×5=30.</p><p>Unordered choices divide by 2, giving 15.</p>",
+        "marking": "<ul><li>1 mark. Counts assignments to different jobs in order.</li><li>1 mark. Explains why swapping equal-status delegates leaves the selection unchanged.</li><li>1 mark. Gives the correct unordered count.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-03",
+        "title": "Question 3",
+        "marks": 4,
+        "question": "<p>Six distinct books are arranged on a shelf. Books A, B and C must fill consecutive positions, in any order. How many arrangements are possible? Show your reasoning.</p>",
+        "solution": "<p>Group the 3 books as a block; 4 outer objects.</p><p>4! × 3! = 144.</p>",
+        "marking": "<ul><li>1 mark. Identifies the specified contiguous block.</li><li>1 mark. Counts the orders of the outer units.</li><li>1 mark. Includes the internal orders of the block.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-04",
+        "title": "Question 4",
+        "marks": 4,
+        "question": "<p>Choose four people from a group A of four distinct people and a separate group B of three. At least two people must come from A. Find the total and explain your cases.</p>",
+        "solution": "<p>Quota cases: [[2, 2], [3, 1], [4, 0]].</p><p>Counts: C(4,2) × C(3,2)=18, C(4,3) × C(3,1)=12, C(4,4) × C(3,0)=1.</p><p>Sum = 31.</p>",
+        "marking": "<ul><li>1 mark. Lists every allowed composition or uses a valid complement.</li><li>1 mark. Uses combinations appropriately for each count.</li><li>1 mark. Combines disjoint counts correctly.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-05",
+        "title": "Question 5",
+        "marks": 4,
+        "question": "<p>There are 36 unordered ways to choose two different objects from \\(n\\) distinct objects. Find \\(n\\). Show the algebra and explain why you reject the other root.</p>",
+        "solution": "<p>n≥2. Expand to n(n−1)=72.</p><p>n²−n−72=(n−9)(n+8)=0.</p><p>Roots 9 and -8; only 9 is admissible.</p>",
+        "marking": "<ul><li>1 mark. Writes the counting formula for two distinct objects.</li><li>1 mark. Forms the correct quadratic equation.</li><li>1 mark. Finds both algebraic roots.</li><li>1 mark. Keeps the valid group size and rejects the nonpositive root.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-06",
+        "title": "Question 6",
+        "marks": 5,
+        "question": "<p>Use digits from 0, 1, 2, 3, 4, 6 and 9 without repeating any digit. Count the four-digit odd integers greater than 3000. Explain how you avoid reusing a digit that is allowed at both ends.</p>",
+        "solution": "<p>First digit is one of 3, 4, 6, 9; last digit is one of 1, 3, 9.</p><p>Count distinct pairs: 4×3−2 = 10.</p><p>For each pair, fill two middle slots in P(5,2) ways. Total=200.</p>",
+        "marking": "<ul><li>1 mark. Identifies the allowed thousands digits.</li><li>1 mark. Identifies the parity restriction on the last digit.</li><li>1 mark. Does not reuse a digit permitted at both ends.</li><li>1 mark. Counts both middle positions after the ends are fixed.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-07",
+        "title": "Question 7",
+        "marks": 5,
+        "question": "<p>Separate groups A, B and C contain five, six and four distinct people respectively. Choose a team of five. Choose one to three from A, two to four from B, and zero or one from C. Find the number of teams and show the feasible compositions.</p>",
+        "solution": "<p>List every feasible quota tuple: [[1, 3, 1], [1, 4, 0], [2, 2, 1], [2, 3, 0], [3, 2, 0]].</p><p>Products for those tuples: 400, 75, 600, 200, 150.</p><p>Sum the disjoint cases: 1425.</p>",
+        "marking": "<ul><li>1 mark. Applies the stated bounds and the total team size.</li><li>1 mark. Lists all feasible disjoint quota cases.</li><li>1 mark. Uses a product of combinations for each case.</li><li>1 mark. Combines the case counts correctly.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-08",
+        "title": "Question 8",
+        "marks": 4,
+        "question": "<p>Nine distinct people stand in a row, with C fixed in the last position. Exactly three people must stand between A and B. How many arrangements are possible?</p>",
+        "solution": "<p>Among the first 8 positions the left endpoint can occupy 4 positions.</p><p>There are two orders of A and B; arrange remaining 6 people in 6! ways.</p><p>Total=5760.</p>",
+        "marking": "<ul><li>1 mark. Counts the two permitted positions as a pair with the right gap and excludes the fixed position of C.</li><li>1 mark. Allows both orders of A and B.</li><li>1 mark. Arranges the remaining people.</li><li>1 mark. Gives the correct total.</li></ul>"
+      },
+      {
+        "id": "0606-ch10-test-B-09",
+        "title": "Question 9",
+        "marks": 4,
+        "question": "<p>Choose a committee of four from twelve distinct people. At least one of A and B must be included. A learner adds the number of committees containing A to the number containing B. Explain the error and find the correct number of committees.</p>",
+        "solution": "<p>Committees containing both A and B are counted twice. Their number is C(10,2)=45.</p><p>Use 2C(11,3)−C(10,2) or subtract committees with neither from C(12,4).</p><p>Total 285.</p>",
+        "marking": "<ul><li>1 mark. Identifies that groups containing both A and B would be counted twice.</li><li>1 mark. Uses a correct overlap subtraction, disjoint partition or complement.</li><li>1 mark. Evaluates the required counts.</li><li>1 mark. Gives the correct total.</li></ul>"
+      }
+    ]
+  }
+]

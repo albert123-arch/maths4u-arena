@@ -249,6 +249,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-trig-exact-values" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="addmaths-trigonometry" chapter="addmaths-trigonometry"
         handoutPath="?view=assessment-handout&form=" panelId="addmaths-trigonometry-assessments" />}
+    {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-count-factorial-notation" && topic.version === "1.1.0" &&
+      <StaffStudyAssessments key="addmaths-counting" chapter="addmaths-counting"
+        handoutPath="?view=assessment-handout&form=" panelId="addmaths-counting-assessments" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="functions" chapter="functions" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-coordinate-coordinates" && topic.version === "1.2.0" &&

@@ -79,4 +79,13 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     calculatorInstruction: "Work without a calculator for questions 1–6. You may use a calculator for questions 7–12.",
     load: () => import("../../content/original/0606/trig-codex-assessments.json"),
   }],
+  ["learning/addmaths-counting-assessments", {
+    anchor: "addmaths-0606-count-factorial-notation",
+    packageKey: "0606-permutations-combinations",
+    version: "1.1.0",
+    panelId: "addmaths-counting-assessments",
+    pageSizes: [2, 2, 1, 2, 2],
+    calculatorInstruction: "Work without a calculator for questions 1–5. You may use a calculator for questions 6–9.",
+    load: () => import("../../content/original/0606/counting-codex-assessments.json"),
+  }],
 ]);

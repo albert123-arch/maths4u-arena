@@ -42,6 +42,7 @@ export type StudyBlock =
   | { kind: "circularMeasureLab"; id: string; mode: import("./circular-measure-lab").CircularMeasureMode | "inverse" }
   | { kind: "unitCircle"; id: string }
   | { kind: "addmathsTrigLab"; id: string; mode: import("./addmaths-trigonometry-lab").TrigStudioMode }
+  | { kind: "addmathsCountingLab"; id: string; studio: import("./addmaths-counting-lab").CountingStudio }
   | { kind: "seriesConvergence"; id: string }
   | { kind: "pascalBinomial"; id: string }
   | { kind: "secantTangent"; id: string }

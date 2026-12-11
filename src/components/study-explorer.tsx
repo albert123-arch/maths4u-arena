@@ -24,6 +24,7 @@ const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
 const CircularMeasureLab = dynamic(() => import("./circular-measure-lab"));
 const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"));
 const AddmathsTrigonometryLab = dynamic(() => import("./addmaths-trigonometry-lab"));
+const AddmathsCountingLab = dynamic(() => import("./addmaths-counting-lab"));
 const SeriesConvergenceExplorer = dynamic(() => import("./series-convergence-explorer"));
 const PascalBinomialExplorer = dynamic(() => import("./pascal-binomial-explorer"));
 const SecantTangentExplorer = dynamic(() => import("./secant-tangent-explorer"));
@@ -251,6 +252,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <UnitCircleExplorer />;
     case "addmathsTrigLab":
       return <AddmathsTrigonometryLab mode={block.mode} />;
+    case "addmathsCountingLab":
+      return <AddmathsCountingLab studio={block.studio} />;
     case "seriesConvergence":
       return <SeriesConvergenceExplorer />;
     case "pascalBinomial":
