@@ -421,3 +421,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Algebraic Fractions · 11 December 2026
 
 [Chapter 21](arena-stage12g-algebraic-fractions.md) is complete locally. Four Extended lessons add seven models, lowest-terms fraction grading, original-domain explanations and two chapter tests for Papers 2 and 4. The isolated edition adds 89 tasks and retains 120. Source QA, 145 native tests, eight chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Indices II · 11 December 2026
+
+[Chapter 22](arena-stage12g-indices-ii.md) is complete locally. Five lessons add six models and exact grading for signed and fractional indices. Test A is available on all four Papers and Test B on Papers 2 and 4. The isolated edition adds 88 tasks and retains 150. Source QA, 149 native tests, nine chapter Chromium cases and three browser regressions passed.

@@ -60,12 +60,15 @@ const IgcseSurdsExplorer = dynamic(() => import("./igcse-surds-explorer"));
 const IgcseIntroAlgebraExplorer = dynamic(() => import("./igcse-intro-algebra-explorer"));
 const IgcseManipulationExplorer = dynamic(() => import("./igcse-manipulation-explorer"));
 const IgcseAlgebraicFractionsExplorer = dynamic(() => import("./igcse-algebraic-fractions-explorer"));
+const IgcseIndicesIIExplorer = dynamic(() => import("./igcse-indices-ii-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
     case "algebraicFractionsLab":
       return <IgcseAlgebraicFractionsExplorer key={block.id} {...block} />;
+    case "indicesIILab":
+      return <IgcseIndicesIIExplorer key={block.id} {...block} />;
     case "manipulationLab":
       return <IgcseManipulationExplorer key={block.id} {...block} />;
     case "introAlgebraLab":

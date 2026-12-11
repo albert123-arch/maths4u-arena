@@ -121,7 +121,7 @@ export function renderContent(raw: string, anonymousImages = false) {
   // Apply reviewed text spans to the display copy only, after protecting TeX
   // inequalities and without replacing anything inside HTML attributes.
   const protectedHtml: string = protectMathHtml(raw);
-  const displayHtml: string = /\b(?:sqrt|cbrt)\s*\(|(?<!<)\//.test(protectedHtml)
+  const displayHtml: string = /\b(?:sqrt|cbrt)\s*\(|(?<!<)\/|\)[\^²]/.test(protectedHtml)
     ? protectedHtml.split(htmlTag).map((text, index) =>
         index % 2 === 0 && Object.hasOwn(reviewedBankProse, text) ? reviewedBankProse[text] : text).join("")
     : protectedHtml;

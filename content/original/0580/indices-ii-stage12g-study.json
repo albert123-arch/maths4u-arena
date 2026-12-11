@@ -1,0 +1,1844 @@
+{
+  "igcse-0580-indices-ii-products-quotients": {
+    "sections": [
+      {
+        "id": "igcse-0580-indices-ii-products-quotients-idx-cancel",
+        "title": "Products and quotients of powers",
+        "label": "Products and quotients of powers",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Simplify products and quotients with one or more letter bases.</p><p>Apply the rules to numerical coefficients separately.</p><p>Recognise restrictions caused by original denominators.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Chapter 7 (Indices I), multiplication, division and collecting like factors.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For equal non-zero bases, \\(x^m x^n=x^{m+n}\\) and \\(\\frac{x^m}{x^n}=x^{m-n}\\). These identities come from combining and cancelling repeated factors, and extend to integer indices. With fractional indices in Extended, assume positive bases unless otherwise stated.</p><p>Separate the coefficient and every base. In \\(12x^4y^{-2}\\div 3x^{-3}y\\), divide 12 by 3, subtract \\(-3\\) from 4, and subtract 1 from \\(-2\\). This gives \\(4x^7y^{-3}\\).</p><p>A product of different bases is not one power unless the exponents match (and the relevant bases are admissible). An addition is not a product: \\(x^3+x^2\\) does not simplify to \\(x^5\\). Preserve the original restrictions when cancelling.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-cancel.svg",
+              "width": 340,
+              "height": 120,
+              "alt": "Factor Cancellation and Product Lab",
+              "caption": "<p>Factor Cancellation and Product Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-products-quotients-idx-cancel-check",
+            "title": "Your turn",
+            "prompt": "<p>Simplify \\(3x^{4}\\times 4x^{-2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Single monomial or equivalent fraction",
+                "type": "number",
+                "expected": "12*x^2",
+                "igcse_format": {
+                  "kind": "index-monomial",
+                  "variables": [
+                    "x"
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Apply the index rule separately to each base.</p>",
+            "solution": "<p>Multiply 3 by 4; add the indices 4 and \\(-2\\). Therefore \\(12 x^{2}\\).</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-products-quotients-idx-cancel-lab",
+            "lab": "idx-cancel",
+            "title": "Factor Cancellation and Product Lab",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First coefficient",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "b",
+                "label": "Second coefficient",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "m",
+                "label": "First index",
+                "min": -5,
+                "max": 8,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "n",
+                "label": "Second index",
+                "min": -5,
+                "max": 8,
+                "step": 1,
+                "value": -2
+              },
+              {
+                "key": "op",
+                "label": "Operation",
+                "values": [
+                  "multiply",
+                  "divide"
+                ],
+                "value": "divide"
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>What is \\(x^{-2}/x^{-5}\\) for \\(x\\ne 0\\)?</p><p>Subtract the denominator index: \\(-2-(-5)=3\\), giving \\(x^{3}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Subtract the signed denominator index, not its absolute value; never add coefficients when multiplying.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Make a small table with one column for each base, then combine exponents.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\(6x^{-3}\\times5x^7\\). \\(30x^4\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Multiply/divide coefficients; add/subtract exponents of matching bases.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Simplify \\(7a^5\\times 2a^{-2}\\).</p>",
+        "solution": [
+          "<p>Multiply the coefficients: 14. Add exponents: \\(5-2=3\\). Answer \\(14a^3\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Simplify \\(\\frac{18x^2}{6x^{-4}}\\).</p>",
+        "solution": [
+          "<p>Coefficients: 3. Index: \\(2-(-4)=6\\). Answer \\(3x^6\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Simplify \\(\\frac{15p^2q^{-3}}{9p^{-1}q^2}\\).</p>",
+        "solution": [
+          "<p>Coefficient \\(\\frac{5}{3}\\); p-index 3; q-index \\(-5\\). Answer \\(\\frac{5p^3}{3q^5}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Simplify \\(y^{-4}y^4\\), \\(y\\ne 0\\).</p>",
+        "solution": [
+          "<p>Add exponents: 0, so the value is 1. Keep \\(y\\ne 0\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Products and an unwritten index</h2><p>Use \\(x^m x^n=x^{m+n}\\). A letter on its own contributes one factor, so \\(x=x^1\\). Multiply the ordinary numerical coefficients separately.</p><h2>Subtract matching denominator indices</h2><p>For \\(x\\ne0\\), use \\(\\frac{x^m}{x^n}=x^{m-n}\\). Subtract the denominator index from the numerator index. Divide the coefficients as a separate calculation.</p><h2>Keep a group for each base</h2><p>In \\(5x^3y\\cdot 2xy^4\\), group the two coefficient factors, the copies of \\(x\\) and the copies of \\(y\\). The result is \\(10x^4y^5\\).</p><p><img src=\"/assets/study/0580/indices-ii/factor-cancellation.svg\" alt=\"Matching pairs of factors in a numerator and denominator are crossed out. A numerator factor remains.\" width=\"300\"></p><h2>Example</h2><p>\\(\\frac{18x^8}{6x^3}=3x^5\\) for \\(x\\ne0\\). Divide 18 by 6 and subtract 3 from 8.</p><h2>Check yourself</h2><ul><li>Simplify \\(4a^3b^2\\cdot 3a^2b\\).</li><li>Simplify \\(\\frac{45m^9}{9m^3}\\) for \\(m\\ne0\\).</li></ul><p><strong>Answers</strong> \\(12a^5b^3\\) and \\(5m^6\\).</p><p>Multiply/divide coefficients; add/subtract exponents of matching bases.</p>",
+      "checks": "<ul><li>Adding two terms is different from multiplying their factors. For example, \\(x^2+x^2=2x^2\\). The expression \\(x^2x^2\\) is \\(x^4\\).</li><li>The order of subtraction follows the fraction. Reversing top and bottom changes the resulting power.</li><li>Do not add the indices of different bases. The powers of \\(x\\) provide no extra factors of \\(y\\).</li></ul>",
+      "examTip": "<p>When the numerator has several factors, simplify the numerator before dividing or use a separate index calculation for each letter.</p><p>Make a small table with one column for each base, then combine exponents.</p>"
+    }
+  },
+  "igcse-0580-indices-ii-zero-negative-powers": {
+    "sections": [
+      {
+        "id": "igcse-0580-indices-ii-zero-negative-powers-idx-stair",
+        "title": "Algebraic powers and integer indices",
+        "label": "Algebraic powers and integer indices",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Interpret signed bases and integer indices.</p><p>Explain zero and negative indices.</p><p>Evaluate and check exact powers without a calculator.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Squares, cubes, reciprocals and signed multiplication.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A positive integer exponent counts equal factors: \\(a^4=a\\times a\\times a\\times a\\). The base includes a negative sign only if the sign lies inside brackets. For instance, \\((-5)^2=25\\) but \\(-5^2=-25\\).</p><p>For a non-zero base, the quotient \\(a^3/a^3=1=a^{3-3}\\) motivates \\(a^0=1\\). Moving one step down an exponent ladder divides by a. Consequently \\(a^{-n}=\\frac1{a^n}\\) for non-zero a. A negative index does not make a positive base negative.</p><p>Do not use the zero-index rule on a zero base. In this chapter any example involving a negative index has a non-zero base. When a task says give an exact fraction, do not replace it by a rounded decimal.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-stair.svg",
+              "width": 340,
+              "height": 143,
+              "alt": "Zero and Negative Index Staircase",
+              "caption": "<p>Zero and Negative Index Staircase</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-zero-negative-powers-idx-stair-check",
+            "title": "Your turn",
+            "prompt": "<p>Evaluate \\(4^{-4}\\). Give an exact fraction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "1/256",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use the reciprocal rule.</p>",
+            "solution": "<p>A negative index means take a reciprocal: \\(\\frac{1}{256}\\). The base is positive.</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-zero-negative-powers-idx-stair-lab",
+            "lab": "idx-stair",
+            "title": "Zero and Negative Index Staircase",
+            "controls": [
+              {
+                "key": "b",
+                "label": "Positive base",
+                "min": 2,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "n",
+                "label": "Index",
+                "min": -4,
+                "max": 4,
+                "step": 1,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is \\((-2)^{-3}\\) positive, negative or undefined?</p><p>Negative: it is the reciprocal of \\(-8\\), so \\(-\\frac{1}{8}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not change the sign merely because the exponent is negative. Do not write \\(0^0=1\\) as a general rule.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the base in brackets when needed, and show the reciprocal step before evaluating.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\((-4)^{-2}\\). \\(1/16\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Non-zero bases have a zero power of 1; negative powers are reciprocals.</p>"
+          }
+        ]
+      },
+      {
+        "id": "igcse-0580-indices-ii-zero-negative-powers-idx-power",
+        "title": "Powers of products and fractions",
+        "label": "Powers of products and fractions",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Raise a complete product or quotient to a power.</p><p>Use a negative outer exponent correctly.</p><p>Combine several index rules efficiently.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Products, quotients and reciprocal rules.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>The identity \\((x^m)^n=x^{mn}\\) multiplies the indices. When raising a whole product, every factor is raised to the outer power: \\((3x^2)^4=81x^8\\).</p><p>With non-zero bases, \\((a/b)^n=a^n/b^n\\). When n is negative, first invert the quotient, then raise it to the positive power. For example, \\(\\left(\\frac{2x}{3y}\\right)^{-2}=\\frac{9y^2}{4x^2}\\).</p><p>For a mixed expression, evaluate bracket powers before combining products and quotients. Check whether a final exponent is zero. If so, that factor becomes 1, not 0. The exponent law does not distribute over addition.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-power.svg",
+              "width": 340,
+              "height": 126,
+              "alt": "Power of a Product Grid",
+              "caption": "<p>Power of a Product Grid</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-zero-negative-powers-idx-power-check",
+            "title": "Your turn",
+            "prompt": "<p>Simplify \\((3x^{4})^{4}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Single monomial or equivalent fraction",
+                "type": "number",
+                "expected": "81*x^16",
+                "igcse_format": {
+                  "kind": "index-monomial",
+                  "variables": [
+                    "x"
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Apply the index rule separately to each base.</p>",
+            "solution": "<p>Raise the coefficient to 4 and multiply the x-index by 4. Therefore \\(81 x^{16}\\).</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-zero-negative-powers-idx-power-lab",
+            "lab": "idx-power",
+            "title": "Power of a Product Grid",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Coefficient",
+                "min": 2,
+                "max": 5,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "m",
+                "label": "Inner index",
+                "min": -4,
+                "max": 5,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "n",
+                "label": "Outer index",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "value": 3
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>A student writes \\((5x^3)^2=10x^6\\). Find the error.</p><p>The coefficient is squared, not doubled. The correct answer is \\(25x^{6}\\).</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not leave the coefficient unchanged when raising an entire product.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use brackets around a negative coefficient and apply the outer exponent to it too.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\((2a^3b)^3\\). \\(8a^9b^3\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>An outer exponent multiplies inner indices and acts on all factors.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-indices-ii-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Try the questions for your paper before starting the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-indices-ii-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch22-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Find n if \\(243=3^n\\).</p>",
+                "solution": "<p>\\(5\\)</p><p>3×3×3×3×\\(3=243\\); exponent 5.</p>",
+                "marking": "<ul><li>B1 <p>5</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Evaluate the reciprocal of 11.</p>",
+                "solution": "<p>\\(\\frac{1}{11}\\)</p><p>A reciprocal multiplied by its original number is 1.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{1}{11}\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Evaluate (-7) squared.</p>",
+                "solution": "<p>\\(49\\)</p><p>(-7)(-7)=49.</p>",
+                "marking": "<ul><li>B1 <p>49</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Calculate 18 ÷ 6.</p>",
+                "solution": "<p>\\(3\\)</p><p>\\(18=6\\)×3.</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Calculate \\(-8-(-11)\\).</p>",
+                "solution": "<p>\\(3\\)</p><p>Subtracting a negative is addition: \\(-8+11=3\\).</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Calculate 4 cubed.</p>",
+                "solution": "<p>\\(64\\)</p><p>4×4×\\(4=64\\).</p>",
+                "marking": "<ul><li>B1 <p>64</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Calculate \\((\\frac{2}{7})^2\\).</p>",
+                "solution": "<p>\\(\\frac{4}{49}\\)</p><p>Square both numerator and denominator.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{4}{49}\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Find the positive square root of 225.</p>",
+                "solution": "<p>\\(15\\)</p><p>15×\\(15=225\\).</p>",
+                "marking": "<ul><li>B1 <p>15</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Work out \\(\\frac{5}{6}-\\frac{1}{4}\\).</p>",
+                "solution": "<p>\\(\\frac{7}{12}\\)</p><p>Use common denominator 12: \\(\\frac{10}{12}-\\frac{3}{12}=\\frac{7}{12}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{7}{12}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Find n if \\(4n=36\\).</p>",
+                "solution": "<p>\\(9\\)</p><p>Divide both sides by 4.</p>",
+                "marking": "<ul><li>B1 <p>9</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Evaluate \\((-6)^3\\).</p>",
+        "solution": [
+          "<p>Multiply three copies of \\(-6\\): (−6)(−6)(−6)=−216.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Evaluate \\((-5)^{-2}\\).</p>",
+        "solution": [
+          "<p>Square first: (−5)²=25. Invert: \\(1/25\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Evaluate \\((-12)^0\\).</p>",
+        "solution": [
+          "<p>The base is non-zero, so the value is 1.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Compare \\(-3^4\\) and \\((-3)^4\\).</p>",
+        "solution": [
+          "<p>The first is \\(-81\\); the second is +81. The brackets determine the base.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>Simplify \\((4a^3)^2\\).</p>",
+        "solution": [
+          "<p>Square the coefficient and multiply the inner exponent by 2: \\(16a^6\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 6",
+        "question": "<p>Simplify \\((3x^2/y)^3\\).</p>",
+        "solution": [
+          "<p>Cube every factor: \\(27x^6/y^3\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7",
+        "question": "<p>Simplify \\((2p/q^2)^{-3}\\).</p>",
+        "solution": [
+          "<p>Invert first, then cube: \\(\\frac{q^6}{8p^3}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 8",
+        "question": "<p>Simplify \\(\\frac{(2x^2)^3}{4x^5}\\).</p>",
+        "solution": [
+          "<p>Numerator is \\(8x^{6}\\). Divide coefficients and subtract indices: \\(2x\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Repeat the complete bracket</h2><p>Use \\((cx^m)^n=c^n x^{mn}\\). The outer power acts on the coefficient as well as the letter. If the bracket contains a quotient, simplify the quotient first when possible.</p><h2>Cancel the same nonzero powers</h2><p>For a nonzero base \\(A\\), \\(A^0=1\\). If a bracket has exponent zero, first identify the whole bracket as the base.</p><h2>Use a reciprocal and retain scope</h2><p>Compare \\(4x^{-3}=\\frac{4}{x^3}\\) and \\((4x^3)^{-1}=\\frac{1}{4x^3}\\). For a quotient, subtract the indices first and then convert any remaining negative power to a reciprocal.</p><p><img src=\"/assets/study/0580/indices-ii/bracket-scope.svg\" alt=\"An outer power is connected by arrows to both the coefficient and the letter factor inside a bracket.\" width=\"300\"></p><h2>Example</h2><p>\\((3x^4)^{-2}=\\frac{1}{9x^8}\\) for \\(x\\ne0\\). Square the whole bracket and take its reciprocal.</p><h2>Check yourself</h2><ul><li>Simplify \\((5a^3)^2\\).</li><li>Use positive indices for \\(7y^{-4}\\), where \\(y\\ne0\\).</li></ul><p><strong>Answers</strong> \\(25a^6\\) and \\(\\frac7{y^4}\\).</p><p>Non-zero bases have a zero power of 1; negative powers are reciprocals.</p><p>An outer exponent multiplies inner indices and acts on all factors.</p>",
+      "checks": "<ul><li>In \\((4x^2)^3\\), the multiplier becomes \\(4^3\\). It is easy to cube only the letter and accidentally retain 4.</li><li>A zero exponent does not make the expression zero. If the base is zero, the rule does not apply.</li><li>Moving a negative-index factor through the fraction bar changes its exponent sign. It does not change the sign of the factor's coefficient.</li></ul>",
+      "examTip": "<p>Use a separate line for the signed exponents before writing the final expression with positive exponents.</p><p>Write the base in brackets when needed, and show the reciprocal step before evaluating.</p><p>Use brackets around a negative coefficient and apply the outer exponent to it too.</p>"
+    }
+  },
+  "igcse-0580-indices-ii-direct-index-equations": {
+    "sections": [
+      {
+        "id": "igcse-0580-indices-ii-direct-index-equations-idx-common",
+        "title": "Equations with indices",
+        "label": "Equations with indices",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Solve simple integer index equations (Core and Extended).</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Index laws and simple linear equations.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Core: if \\(4^n=64\\), write 64 as \\(4^{3}\\), then \\(n=3\\). If \\(5^n=1/125\\), use \\(5^{-3}\\), giving \\(n=-3\\).</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-common.svg",
+              "width": 340,
+              "height": 120,
+              "alt": "Integer Index Equation Lab",
+              "caption": "<p>Integer Index Equation Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-direct-index-equations-idx-common-check",
+            "title": "Your turn",
+            "prompt": "<p>Solve \\(4^n\\) = \\(\\frac{1}{256}\\) for n.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "n",
+                "type": "number",
+                "expected": "-4",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Express both sides using one common base. Logarithms are not needed.</p>",
+            "solution": "<p>Write the reciprocal as \\(4^{-4}\\); equate indices. Therefore n = \\(-4\\).</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-direct-index-equations-idx-common-lab",
+            "lab": "idx-common",
+            "title": "Integer Index Equation Lab",
+            "controls": [
+              {
+                "key": "base",
+                "label": "Common base",
+                "min": 2,
+                "max": 5,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "n",
+                "label": "Unknown index target",
+                "min": -4,
+                "max": 4,
+                "step": 1,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Why must the common base be neither 0 nor 1?</p><p>With base 1, every exponent gives 1, so equality of powers does not imply equality of indices. Zero also causes undefined powers.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not equate coefficients or multiply the base by its exponent.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the common-base equation before equating indices; check the solution by substitution.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Solve \\(9^n=1/81\\). \\(n=-2\\)</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-indices-ii-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-indices-ii-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch22-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Find the integer n for which \\(6^n=36\\).</p>",
+                "solution": "<p>\\(2\\)</p><p>36 is 6 multiplied by itself 2 times, so n = 2.</p>",
+                "marking": "<ul><li>M1 <p>m1. Write the right-hand side as a power of the same base.</p></li><li>M1 <p>m2. Apply the rule to the given base or exponent.</p></li><li>A1 <p>m3. Correct exact answer. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{5x^{4}x^{-4}}{2y^{6}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{5}{2 y^{6}}\\)</p><p>The x-index is zero, so the x-factors give 1. Retain the y-denominator and reduce coefficients. Therefore \\(\\frac{5}{2 y^{6}}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. The x-index is zero, so the x-factors give 1. Retain the y-denominator and reduce coefficients.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\left(\\frac{5x^{2}}{6}\\right)^3\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{125 x^{6}}{216}\\)</p><p>Cube both numerator and denominator. Multiply the x-index by 3; simplify the coefficient. Therefore \\(\\frac{125 x^{6}}{216}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Cube both numerator and denominator. Multiply the x-index by 3; simplify the coefficient.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Solve \\(3^n\\) = \\(\\frac{1}{9}\\) for n.</p>",
+                "solution": "<p>\\(-2\\)</p><p>Write the reciprocal as \\(3^{-2}\\); equate indices. Therefore n = \\(-2\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Write both sides using the same base.</p></li><li>M1 <p>m2. Equate indices and isolate n.</p></li><li>A1 <p>m3. Correct value of n. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Evaluate \\(7^{-3}\\). Give an exact fraction.</p>",
+                "solution": "<p>\\(\\frac{1}{343}\\)</p><p>A negative index means take a reciprocal: \\(\\frac{1}{343}\\). The base is positive.</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the reciprocal rule.</p></li><li>M1 <p>m2. Apply the rule to the given base or exponent.</p></li><li>A1 <p>m3. Correct exact answer. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Simplify \\(6x^{2}\\times 3x^{-5}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{18}{x^{3}}\\)</p><p>Multiply 6 by 3; add the indices 2 and \\(-5\\). Therefore \\(\\frac{18}{x^{3}}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Multiply 6 by 3; add the indices 2 and \\(-5\\).</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{(5x^{4})^2}{2x^{6}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{25 x^{2}}{2}\\)</p><p>Expand the power of the product first, then divide coefficients and subtract indices. Therefore \\(\\frac{25 x^{2}}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Expand the power of the product first, then divide coefficients and subtract indices.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Solve \\(4^n\\) = \\(\\frac{1}{64}\\) for n.</p>",
+                "solution": "<p>\\(-3\\)</p><p>Write the reciprocal as \\(4^{-3}\\); equate indices. Therefore n = \\(-3\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Write both sides using the same base.</p></li><li>M1 <p>m2. Equate indices and isolate n.</p></li><li>A1 <p>m3. Correct value of n. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Given that \\(x=-7\\), evaluate \\((7x)^0\\).</p>",
+                "solution": "<p>\\(1\\)</p><p>\\(7x\\) is non-zero at the given value. Any non-zero base raised to zero is 1.</p>",
+                "marking": "<ul><li>M1 <p>m1. Check the base is non-zero.</p></li><li>M1 <p>m2. Apply the rule to the given base or exponent.</p></li><li>A1 <p>m3. Correct exact answer. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{18x^{5}}{3x^{2}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(6 x^{3}\\)</p><p>Divide the coefficients to obtain 6; subtract 2 from 5. Therefore \\(6 x^{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Divide the coefficients to obtain 6; subtract 2 from 5.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": "0580-indices-ii-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-indices-ii-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch22-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Evaluate \\((-7)^{2}\\).</p>",
+                "solution": "<p>\\(49\\)</p><p>The minus sign is part of the base. Multiply 2 copies of \\(-7\\). Answer \\(49\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Read the brackets before choosing the sign.</p></li><li>M1 <p>m2. Apply the rule to the given base or exponent.</p></li><li>A1 <p>m3. Correct exact answer. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{11x^{-2}y^{4}}{4x^{-10}y^{5}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{11 x^{8}}{4 y}\\)</p><p>Divide coefficients; for each base subtract the denominator index (including its sign). Therefore \\(\\frac{11 x^{8}}{4 y}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Divide coefficients; for each base subtract the denominator index (including its sign).</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{(10x^{9})^2}{3x^{6}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{100 x^{12}}{3}\\)</p><p>Expand the power of the product first, then divide coefficients and subtract indices. Therefore \\(\\frac{100 x^{12}}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Expand the power of the product first, then divide coefficients and subtract indices.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Simplify \\((100x^{12})^{1/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(10 x^{6}\\)</p><p>Take the positive square root of the coefficient and halve the exponent; x is positive. Therefore \\(10 x^{6}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Take the positive square root of the coefficient and halve the exponent; x is positive.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Solve \\(25^n\\) = \\(\\frac{1}{78125}\\) for n.</p>",
+                "solution": "<p>\\(- \\frac{7}{2}\\)</p><p>Use base 5. Then \\(2n=-7\\). Therefore n = \\(- \\frac{7}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Write both sides using the same base.</p></li><li>M1 <p>m2. Equate indices and isolate n.</p></li><li>A1 <p>m3. Correct value of n. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{12x^{11}x^{-11}}{5y^{3}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{12}{5 y^{3}}\\)</p><p>The x-index is zero, so the x-factors give 1. Retain the y-denominator and reduce coefficients. Therefore \\(\\frac{12}{5 y^{3}}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. The x-index is zero, so the x-factors give 1. Retain the y-denominator and reduce coefficients.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{(11x^{10})^2}{4x^{2}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{121 x^{18}}{4}\\)</p><p>Expand the power of the product first, then divide coefficients and subtract indices. Therefore \\(\\frac{121 x^{18}}{4}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Expand the power of the product first, then divide coefficients and subtract indices.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{12x^{11/3}}{x^{-2/3}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(12 x^{\\frac{13}{3}}\\)</p><p>Subtract \\(-\\frac{2}{3}\\) from the numerator index. Therefore \\(12 x^{\\frac{13}{3}}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Subtract \\(-\\frac{2}{3}\\) from the numerator index.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Solve \\(3^{2n-9}\\) = 1 for n.</p>",
+                "solution": "<p>\\(\\frac{9}{2}\\)</p><p>\\(1=3^{0}\\), so \\(2n-9=0\\). Therefore n = \\(\\frac{9}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Write both sides using the same base.</p></li><li>M1 <p>m2. Equate indices and isolate n.</p></li><li>A1 <p>m3. Correct value of n. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Solve \\(5^{n+11}\\) = \\(125^n\\) for n.</p>",
+                "solution": "<p>\\(\\frac{11}{2}\\)</p><p>Rewrite the right side as \\(5^{3n}\\). Then \\(n+11=3n\\). Therefore n = \\(\\frac{11}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Write both sides using the same base.</p></li><li>M1 <p>m2. Equate indices and isolate n.</p></li><li>A1 <p>m3. Correct value of n. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "0580-indices-ii-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-indices-ii-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-ch22-v1-074",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Solve \\(5^{2n-3}\\) = 1 for n.</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>\\(1=5^{0}\\), so \\(2n-3=0\\). Therefore n = \\(\\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{2}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-076",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{4x^{-5}y^{5}}{5x^{-3}y^{6}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{4}{5 x^{2} y}\\)</p><p>Divide coefficients; for each base subtract the denominator index (including its sign). Therefore \\(\\frac{4}{5 x^{2} y}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(4/(5\\cdot x^2\\cdot y)\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-061",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Simplify \\(4x^{5}\\times 5x^{-3}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(20 x^{2}\\)</p><p>Multiply 4 by 5; add the indices 5 and \\(-3\\). Therefore \\(20 x^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(20\\cdot x^2\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-072",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Simplify \\((x^{3}y^{-5})^{-2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{y^{10}}{x^{6}}\\)</p><p>Multiply both indices by \\(-2\\); the y-index becomes positive. Therefore \\(\\frac{y^{10}}{x^{6}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(y^10/x^6\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-071",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Simplify \\(4x^{5}y^{-5}\\times 5x^{-3}y^{6}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(20 x^{2} y\\)</p><p>Multiply coefficients; collect x-powers and y-powers separately by adding their indices. Therefore \\(20 x^{2} y\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(20\\cdot x^2\\cdot y\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-057",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{(3x^{2})^2}{4x^{4}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{9}{4}\\)</p><p>Expand the power of the product first, then divide coefficients and subtract indices. Therefore \\(\\frac{9}{4}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{9}{4}\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-098",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{5x^{-6}y^{2}}{2x^{-4}y^{3}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{5}{2 x^{2} y}\\)</p><p>Divide coefficients; for each base subtract the denominator index (including its sign). Therefore \\(\\frac{5}{2 x^{2} y}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Divide coefficients; for each base subtract the denominator index (including its sign).</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-038",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Simplify \\(3x^{1/2}\\times 4x^{-4/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{12}{x^{\\frac{3}{2}}}\\)</p><p>Add the fractional indices with common denominator 2; multiply coefficients. Therefore \\(\\frac{12}{x^{\\frac{3}{2}}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(12/x^{3/2}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-100",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Simplify \\((25x^{12})^{1/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(5 x^{6}\\)</p><p>Take the positive square root of the coefficient and halve the exponent; x is positive. Therefore \\(5 x^{6}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Take the positive square root of the coefficient and halve the exponent; x is positive.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-066",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{20x^{3}}{5x^{5}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{4}{x^{2}}\\)</p><p>Divide the coefficients to obtain 4; subtract 5 from 3. Therefore \\(\\frac{4}{x^{2}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(4/x^2\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-052",
+                "title": "Question 11",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\left(\\frac{3x^{4}}{4}\\right)^3\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{27 x^{12}}{64}\\)</p><p>Cube both numerator and denominator. Multiply the x-index by 3; simplify the coefficient. Therefore \\(\\frac{27 x^{12}}{64}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(27\\cdot x^\\frac{12}{64}\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-036",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>Simplify \\(3x^{4}\\times 4x^{-2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(12 x^{2}\\)</p><p>Multiply 3 by 4; add the indices 4 and \\(-2\\). Therefore \\(12 x^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(12\\cdot x^2\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-082",
+                "title": "Question 13",
+                "marks": 3,
+                "question": "<p>Evaluate \\(6^{-2}\\). Give an exact fraction.</p>",
+                "solution": "<p>\\(\\frac{1}{36}\\)</p><p>A negative index means take a reciprocal: \\(\\frac{1}{36}\\). The base is positive.</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the reciprocal rule.</p></li><li>M1 <p>m2. Apply the rule to the given base or exponent.</p></li><li>A1 <p>m3. Correct exact answer. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-062",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>Simplify \\((4x^{5})^{5}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(1024 x^{25}\\)</p><p>Raise the coefficient to 5 and multiply the x-index by 5. Therefore \\(1024 x^{25}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(1024\\cdot x^25\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-070",
+                "title": "Question 15",
+                "marks": 1,
+                "question": "<p>Given that \\(x=-5\\), evaluate \\((5x)^0\\).</p>",
+                "solution": "<p>\\(1\\)</p><p>\\(5x\\) is non-zero at the given value. Any non-zero base raised to zero is 1.</p>",
+                "marking": "<ul><li>B1 <p>1</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-095",
+                "title": "Question 16",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{5x^{4/3}}{x^{-2/3}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(5 x^{2}\\)</p><p>Subtract \\(-\\frac{2}{3}\\) from the numerator index. Therefore \\(5 x^{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Subtract \\(-\\frac{2}{3}\\) from the numerator index.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-047",
+                "title": "Question 17",
+                "marks": 1,
+                "question": "<p>Simplify \\((x^{2}y^{-4})^{-2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{y^{8}}{x^{4}}\\)</p><p>Multiply both indices by \\(-2\\); the y-index becomes positive. Therefore \\(\\frac{y^{8}}{x^{4}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(y^8/x^4\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-049",
+                "title": "Question 18",
+                "marks": 1,
+                "question": "<p>Solve \\(4^{2n-2}\\) = 1 for n.</p>",
+                "solution": "<p>\\(1\\)</p><p>\\(1=4^{0}\\), so \\(2n-2=0\\). Therefore n = \\(1\\).</p>",
+                "marking": "<ul><li>B1 <p>1</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-063",
+                "title": "Question 19",
+                "marks": 1,
+                "question": "<p>Simplify \\(4x^{1/2}\\times 5x^{-5/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{20}{x^{2}}\\)</p><p>Add the fractional indices with common denominator 2; multiply coefficients. Therefore \\(\\frac{20}{x^{2}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(20/x^2\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-042",
+                "title": "Question 20",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\left(\\frac{3x^{-2}}{y^{4}}\\right)^2\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{9}{x^{4} y^{8}}\\)</p><p>Square the coefficient and double the index of every base; move negative powers to the denominator if desired. Therefore \\(\\frac{9}{x^{4} y^{8}}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(9/(x^4\\cdot y^8)\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-073",
+                "title": "Question 21",
+                "marks": 1,
+                "question": "<p>Simplify \\((16x^{10})^{1/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(4 x^{5}\\)</p><p>Take the positive square root of the coefficient and halve the exponent; x is positive. Therefore \\(4 x^{5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(4\\cdot x^5\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-046",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>Simplify \\(3x^{4}y^{-4}\\times 4x^{-2}y^{5}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(12 x^{2} y\\)</p><p>Multiply coefficients; collect x-powers and y-powers separately by adding their indices. Therefore \\(12 x^{2} y\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(12\\cdot x^2\\cdot y\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-054",
+                "title": "Question 23",
+                "marks": 1,
+                "question": "<p>Solve \\(4^{n+2}\\) = \\(256^n\\) for n.</p>",
+                "solution": "<p>\\(\\frac{2}{3}\\)</p><p>Rewrite the right side as \\(4^{4n}\\). Then \\(n+2=4n\\). Therefore n = \\(\\frac{2}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2}{3}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-078",
+                "title": "Question 24",
+                "marks": 5,
+                "question": "<p>(a) Simplify \\(8x^5y^{-2}\\div4x^{-1}y^3\\). Assume x,\\(y&gt;0\\). [3]</p><p>(b) Hence find the value of your expression when \\(x=2\\) and \\(y=4\\). [2]</p>",
+                "solution": "<p>(a) \\(2x^6y^{-5}\\); (b) \\(1/8\\)</p><p>(a) Divide coefficients: 8÷\\(4=2\\). Subtract the indices for each base: \\(5-(-1)=6\\), \\(-2-3=-5\\).</p><p>(b) Substitute into the simplified expression: 2×\\(\\frac{64}{1024}=\\frac{1}{8}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Valid method: Divide coefficients: 8÷\\(4=2\\).</p></li><li>M1 <p>m2. (a) Complete the next necessary calculation or algebraic step.</p></li><li>A1 <p>m3. (a) \\(2x^6y^{-5}\\) Depends on m2.</p></li><li>M1 <p>m4. (b) Valid method: Substitute into the simplified expression: 2×\\(\\frac{64}{1024}=\\frac{1}{8}\\).. Allow a correct method using their consistent result from (a), if it preserves the intended difficulty.</p></li><li>A1 <p>m5. (b) \\(1/8\\) Depends on m4.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-089",
+                "title": "Question 25",
+                "marks": 3,
+                "question": "<p>Simplify \\((5x^{6})^{2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(25 x^{12}\\)</p><p>Raise the coefficient to 2 and multiply the x-index by 2. Therefore \\(25 x^{12}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Raise the coefficient to 2 and multiply the x-index by 2.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-085",
+                "title": "Question 26",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\left(\\frac{x^{3/3}}{y^{1/2}}\\right)^{-2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{y}{x^{2}}\\)</p><p>Multiply the x-index by \\(-2\\); the denominator contributes a positive y-index. Therefore \\(\\frac{y}{x^{2}}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use the correct coefficient rule.</p></li><li>M1 <p>m2. Multiply the x-index by \\(-2\\); the denominator contributes a positive y-index.</p></li><li>A1 <p>m3. Correct simplified expression. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-040",
+                "title": "Question 27",
+                "marks": 1,
+                "question": "<p>Evaluate \\((-4)^{4}\\).</p>",
+                "solution": "<p>\\(256\\)</p><p>The minus sign is part of the base. Multiply 4 copies of \\(-4\\). Answer \\(256\\).</p>",
+                "marking": "<ul><li>B1 <p>256</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-051",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{3x^{-4}y^{4}}{4x^{-2}y^{5}}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+                "solution": "<p>\\(\\frac{3}{4 x^{2} y}\\)</p><p>Divide coefficients; for each base subtract the denominator index (including its sign). Therefore \\(\\frac{3}{4 x^{2} y}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(3/(4\\cdot x^2\\cdot y)\\)</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch22-v1-079",
+                "title": "Question 29",
+                "marks": 4,
+                "question": "<p>(a) Write \\((2p^3q^{-2})^{-2}\\) as a fraction with positive indices. Assume p,\\(q&gt;0\\). [3]</p><p>(b) State a reason why the original expression is not defined when \\(p=0\\). [1]</p>",
+                "solution": "<p>(a) \\(\\frac{q^4}{4p^6}\\); (b) The whole base becomes zero (for q≠0).</p><p>(a) Raise the coefficient to \\(-2\\) and multiply each index by \\(-2\\). \\(2^{-2}=\\frac{1}{4}\\), \\(p^{-6}\\) is in the denominator and \\(q^4\\) is in the numerator.</p><p>(b) A negative outer index requires a reciprocal. A zero base would make the denominator zero.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Valid method: Raise the coefficient to \\(-2\\) and multiply each index by \\(-2\\).</p></li><li>M1 <p>m2. (a) Complete the next necessary calculation or algebraic step.</p></li><li>A1 <p>m3. (a) \\(\\frac{q^4}{4p^6}\\) Depends on m2.</p></li><li>B1 <p>m4. (b) The whole base becomes zero (for q≠0).</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Solve \\(7^n=1/343\\).</p>",
+        "solution": [
+          "<p>\\(343=7^{3}\\), so \\(\\frac{1}{343}=7^{-3}\\). Therefore \\(n=-3\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Solve \\(12^n=1\\).</p>",
+        "solution": [
+          "<p>Write \\(1=12^{0}\\), so \\(n=0\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Recognise a whole-number power</h2><p>With base greater than 1, the powers increase as their indices increase. Two equal powers of that fixed base have equal indices. For example, \\(2^x=128\\) becomes \\(2^x=2^7\\).</p><h2>Match zero and negative powers</h2><p>Rewrite \\(\\frac{1}{a^n}\\) as \\(a^{-n}\\). If you see \\(a^x=1\\), the matching power is \\(a^0\\), provided \\(a>1\\).</p><h2>Combine and solve the resulting index equation</h2><p>Add indices in a product and subtract them in a quotient. After matching bases, solve the equation between the resulting index expressions.</p><p><img src=\"/assets/study/0580/indices-ii/direct-index-flow.svg\" alt=\"A sequence points from recognising the base to matching indices and checking the value.\" width=\"300\"></p><h2>Example</h2><p>\\(6^x=\\frac{1}{216}=6^{-3}\\) gives \\(x=-3\\). The denominator is \\(6^3\\).</p><h2>Check yourself</h2><ul><li>Solve \\(7^x=343\\).</li><li>Solve \\(\\frac{5^x}{5^4}=5^2\\).</li></ul><p><strong>Answers</strong> \\(x=3\\) and \\(x=6\\).</p><p>Same base, then same exponent; solve the remaining linear equation.</p>",
+      "checks": "<ul><li>Dividing the right-hand number by the base once does not find its index. Look for repeated multiplication by the base.</li><li>A fraction on the right does not force the unknown index to be a fractional number. An integer such as \\(-2\\) can give an exact reciprocal.</li><li>A quotient subtracts the index in its denominator. An index attached to a power is not a numerical multiplier outside it.</li></ul>",
+      "examTip": "<p>Substitute the index into the original equation and check the two powers agree.</p><p>Write the common-base equation before equating indices; check the solution by substitution.</p>"
+    }
+  },
+  "igcse-0580-indices-ii-algebraic-fractional": {
+    "sections": [
+      {
+        "id": "igcse-0580-indices-ii-algebraic-fractional-idx-root",
+        "title": "Fractional indices",
+        "label": "Fractional indices",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Interpret rational indices as a root followed by a power.</p><p>Simplify products involving rational indices.</p><p>Evaluate negative fractional powers exactly.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Fractions, nth roots and the integer index laws. Extended only.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For \\(a&gt;0\\) and positive integer q, \\(a^{1/q}=\\sqrt[q]{a}\\) and \\(a^{p/q}=(\\sqrt[q]{a})^p\\). Taking the root first usually makes the arithmetic easier. For a negative index, take the reciprocal as well.</p><p>For a positive variable, combine fractional indices using the usual fraction rules. For example \\(x^{5/6}x^{-1/3}=x^{5/6-2/6}=x^{1/2}\\).</p><p>Positive bases are used throughout the symbolic practice so the laws are valid over the real numbers. In particular \\(\\sqrt{x^2}=|x|\\) in general; it equals x when x≥0. Do not extend the rules blindly to negative bases with even roots.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-root.svg",
+              "width": 340,
+              "height": 120,
+              "alt": "Fractional Index Machine",
+              "caption": "<p>Fractional Index Machine</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-algebraic-fractional-idx-root-check",
+            "title": "Your turn",
+            "prompt": "<p>Simplify \\(3x^{1/2}\\times 4x^{-4/2}\\). Assume all letters are positive. Give a single monomial or its equivalent fraction.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Single monomial or equivalent fraction",
+                "type": "number",
+                "expected": "12/x^(3/2)",
+                "igcse_format": {
+                  "kind": "index-monomial",
+                  "variables": [
+                    "x"
+                  ]
+                }
+              }
+            ],
+            "hint": "<p>Apply the index rule separately to each base.</p>",
+            "solution": "<p>Add the fractional indices with common denominator 2; multiply coefficients. Therefore \\(\\frac{12}{x^{\\frac{3}{2}}}\\).</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-algebraic-fractional-idx-root-lab",
+            "lab": "idx-root",
+            "title": "Fractional Index Machine",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Root value",
+                "min": 2,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "q",
+                "label": "Denominator of index",
+                "min": 2,
+                "max": 4,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "p",
+                "label": "Numerator of index",
+                "min": 1,
+                "max": 3,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "sg",
+                "label": "Index sign",
+                "values": [
+                  "positive",
+                  "negative"
+                ],
+                "value": "negative"
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Which is easier for \\(216^{2/3}\\): cube root first or square first?</p><p>Cube root first: \\(6^{2}=36\\). Squaring first creates a larger number.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not swap numerator and denominator of the exponent. Do not treat a fractional index as multiplication by a fraction.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the root, power and reciprocal as separate steps when appropriate.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Evaluate \\(32^{3/5}\\). 8</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Denominator = root; numerator = power; negative sign = reciprocal.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Evaluate \\(64^{5/6}\\).</p>",
+        "solution": [
+          "<p>The sixth root of 64 is 2. Raise to the fifth power: 32.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Evaluate \\(81^{-3/4}\\).</p>",
+        "solution": [
+          "<p>Fourth root 3, cube 27, reciprocal \\(1/27\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Simplify \\(4x^{2/3}\\times3x^{-1/6}\\), \\(x&gt;0\\).</p>",
+        "solution": [
+          "<p>Coefficient 12; exponent \\(\\frac{4}{6}-\\frac{1}{6}=\\frac{1}{2}\\). Answer \\(12x^{1/2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Simplify \\(\\frac{(25x^6)^{1/2}}{x^{-1/2}}\\), \\(x&gt;0\\).</p>",
+        "solution": [
+          "<p>The numerator is \\(5x^{3}\\). Subtract \\(-\\frac{1}{2}\\) from 3: \\(5x^{7/2}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Root first, then raise</h2><p>For \\(x>0\\), \\(x^{\\frac{m}{n}}=(\\sqrt[n]{x})^m\\). If the base is a positive product, the root and the power act on all its factors.</p><h2>Add or subtract indices as exact fractions</h2><p>Use a common denominator for addition and subtraction. For example, \\(\\frac{x^{\\frac34}}{x^{-\\frac12}}=x^{\\frac54}\\) since \\(\\frac34-(-\\frac12)=\\frac54\\).</p><h2>Take a reciprocal of the positive power</h2><p>When the power acts on a product, use the positive root and power on each factor. Take the reciprocal of the complete result.</p><p><img src=\"/assets/study/0580/indices-ii/root-power-reciprocal.svg\" alt=\"A flow chart starts with a root, then shows a power and an optional reciprocal for a negative exponent.\" width=\"300\"></p><h2>Example</h2><p>\\((27x^6)^{\\frac23}\\) first becomes \\((3x^2)^2\\) after taking the cube root. The final result is \\(9x^4\\).</p><h2>Check yourself</h2><ul><li>Simplify \\((49a^4)^{\\frac12}\\) for \\(a>0\\).</li><li>Simplify \\((16b^8)^{-\\frac34}\\) for \\(b>0\\).</li></ul><p><strong>Answers</strong> \\(7a^2\\) and \\(\\frac{1}{8b^6}\\).</p><p>Denominator = root; numerator = power; negative sign = reciprocal.</p>",
+      "checks": "<ul><li>The square root of an arbitrary square is its non-negative magnitude. For a letter known to be positive, \\(\\sqrt{x^2}=x\\).</li><li>Subtract the entire denominator exponent, including its sign. A number outside a power is a coefficient and is treated separately.</li><li>The minus sign on an index changes which side of a fraction holds the factor. It does not make the base or the result negative.</li></ul>",
+      "examTip": "<p>Keep the exact fraction and use positive powers in the final expression if the question asks for them.</p><p>Show the root, power and reciprocal as separate steps when appropriate.</p>"
+    }
+  },
+  "igcse-0580-indices-ii-common-base-equations": {
+    "sections": [
+      {
+        "id": "igcse-0580-indices-ii-common-base-equations-idx-affine",
+        "title": "Equate linear indices in a common base",
+        "label": "Equate linear indices in a common base",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Rewrite different powers in a common base (Extended).</p><p>Solve linear equations in the exponent without logarithms (Extended).</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Index laws and simple linear equations.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Extended: if both sides can be expressed as powers of the same positive base other than 1, equate their indices. For example \\(8^{x+1}=4^{2x}\\) becomes \\(2^{3(x+1)}=2^{4x}\\). Solve \\(3x+3=4x\\), giving \\(x=3\\).</p><p>When the right side is 1, write it as the zero power. When it is a reciprocal, use a negative exponent. The syllabus does not require logarithms. Keep an exact fraction for a non-integer exponent.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/indices-ii/idx-affine.svg",
+              "width": 340,
+              "height": 145,
+              "alt": "Common-Base Equation with Linear Indices",
+              "caption": "<p>Common-Base Equation with Linear Indices</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-indices-ii-common-base-equations-idx-affine-check",
+            "title": "Your turn",
+            "prompt": "<p>Solve \\(4^{2n-2}\\) = 1 for n.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "n",
+                "type": "number",
+                "expected": "1",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Express both sides using one common base. Logarithms are not needed.</p>",
+            "solution": "<p>\\(1=4^{0}\\), so \\(2n-2=0\\). Therefore n = \\(1\\).</p>"
+          },
+          {
+            "kind": "indicesIILab",
+            "id": "igcse-0580-indices-ii-common-base-equations-idx-affine-lab",
+            "lab": "idx-affine",
+            "title": "Common-Base Equation with Linear Indices",
+            "controls": [
+              {
+                "key": "b",
+                "label": "Base",
+                "min": 2,
+                "max": 4,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "p",
+                "label": "Power of right base",
+                "min": 2,
+                "max": 4,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "h",
+                "label": "Left index offset",
+                "min": -5,
+                "max": 6,
+                "step": 1,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Why must the common base be neither 0 nor 1?</p><p>With base 1, every exponent gives 1, so equality of powers does not imply equality of indices. Zero also causes undefined powers.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not equate coefficients or multiply the base by its exponent.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the common-base equation before equating indices; check the solution by substitution.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Extended: solve \\(16^n=8\\).</p>",
+        "solution": [
+          "<p>Use base 2: \\(2^{4n}=2^{3}\\). Then \\(n=\\frac{3}{4}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Extended: solve \\(27^{n-1}=9^{n+2}\\).</p>",
+        "solution": [
+          "<p>Use base 3: \\(3(n-1)=2(n+2)\\). Hence \\(3n-3=2n+4\\), \\(n=7\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Find a common base greater than one</h2><p>When rewriting \\((a^m)^{kx+d}\\), multiply the whole index by \\(m\\). Write \\(a^{m(kx+d)}\\) before expanding or matching the indices.</p><h2>Change to a negative power of the common base</h2><p>With \\(a>1\\), \\(\\left(\\frac1a\\right)^{x+d}=a^{-(x+d)}\\). If there are several terms in the exponent, the minus sign applies to the entire group.</p><h2>Combine factors and solve a linear equation</h2><p>Move the unknown terms to one side and the constants to the other. Be prepared for a zero, negative or fractional answer.</p><p><img src=\"/assets/study/0580/indices-ii/common-base-paths.svg\" alt=\"Arrows from the original left and right bases meet at the common base before finding the unknown.\" width=\"300\"></p><h2>Example</h2><p>\\(8^{x+1}=4^{2x}\\) gives \\(2^{3(x+1)}=2^{4x}\\). Thus \\(3x+3=4x\\) and \\(x=3\\).</p><h2>Check yourself</h2><ul><li>Solve \\(25^x=5^3\\).</li><li>Solve \\(\\left(\\frac14\\right)^x=4^{2x+6}\\).</li></ul><p><strong>Answers</strong> \\(x=\\frac32\\) and \\(x=-2\\).</p><p>Same base, then same exponent; solve the remaining linear equation.</p>",
+      "checks": "<ul><li>Each term of an index bracket is multiplied. Rewriting the base can change both the coefficient of \\(x\\) and the constant term.</li><li>A reciprocal base is not a negative base. Its value stays positive, but its rewritten index changes sign.</li><li>Do not equate indices while the displayed bases are different. Check that both sides have the same base after any products or quotients are simplified.</li></ul>",
+      "examTip": "<p>These examples can all be rewritten to one base. Show that rewrite and the linear equation it produces.</p><p>Write the common-base equation before equating indices; check the solution by substitution.</p>"
+    }
+  }
+}
