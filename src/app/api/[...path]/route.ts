@@ -76,6 +76,11 @@ function csvCell(value: unknown) {
   return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"';
 }
 const staffStudyPapers = new Map([
+  ["learning/addmaths-quadratics-assessments", {
+    anchor: "addmaths-0606-quadratics-simultaneous-quadratic-roots",
+    packageKey: "0606-quadratics-simultaneous", version: "1.6.0",
+    load: () => import("../../../../content/original/0606/quadratics-codex-assessments.json"),
+  }],
   ["learning/differentiation-assessments", {
     anchor: "igcse-0580-diff-tangent-estimates", packageKey: "0580-differentiation", version: "1.1.0",
     load: () => import("../../../../content/original/0580/differentiation-stage12g-assessments.json"),
