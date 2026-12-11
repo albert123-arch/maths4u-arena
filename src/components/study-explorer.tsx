@@ -51,6 +51,7 @@ const EstimationExplorer = dynamic(() => import("./estimation-explorer"));
 const LimitsOfAccuracyExplorer = dynamic(() => import("./limits-of-accuracy-explorer"));
 const RatioProportionExplorer = dynamic(() => import("./ratio-proportion-explorer"));
 const TwoPartRatioExplorer = dynamic(() => import("./two-part-ratio-explorer"));
+const RatioOrderGame = dynamic(() => import("./ratio-order-game"));
 const MassRatioExplorer = dynamic(() => import("./mass-ratio-explorer"));
 const ProportionTableExplorer = dynamic(() => import("./proportion-table-explorer"));
 const RobotTrackExplorer = dynamic(() => import("./robot-track-explorer"));
@@ -142,7 +143,10 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
     case "ratioLab":
       return <RatioProportionExplorer key={block.id} {...block} />;
     case "twoPartRatioLab":
-      return <TwoPartRatioExplorer key={block.id} />;
+      return <>
+        <TwoPartRatioExplorer key={block.id} />
+        {block.orderGame && <RatioOrderGame {...block.orderGame} />}
+      </>;
     case "massRatioLab":
       return <MassRatioExplorer key={block.id} />;
     case "proportionTableLab":

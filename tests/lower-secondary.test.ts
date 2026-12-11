@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { contentPackage, packageTeaching, packageTopic, publicChapterPath } from "../src/lib/content-package-content";
+import { contentPackage, contentPackageVersions, packageTeaching, packageTopic, publicChapterPath } from "../src/lib/content-package-content";
 import { packageTask } from "../src/lib/content-packages";
 import { renderContent } from "../src/lib/content";
 import { checkExact } from "../src/lib/exact-answer";
 import { igcseNumberInput } from "../src/lib/igcse-number-input";
-import { gradeSquare, squareQuestion } from "../src/lib/square-content";
+import { gradeSquare, squareMarkingRows, squareQuestion } from "../src/lib/square-content";
 import { answerFormat } from "../src/lib/square-presentation";
 import { automaticPoints } from "../src/lib/works";
-import { checkMassInUnit, checkMassRatio, massInUnit, ratioPrediction, ratioSharingFigure, splitWholeItems } from "../src/lib/ratio-proportion-model";
+import { checkMassInUnit, checkMassRatio, completeRatioSets, massInUnit, ratioPrediction, ratioSharingFigure, splitWholeItems, twoPartRatio } from "../src/lib/ratio-proportion-model";
 import { gradeStudyCheck, studyLayout, studyRevision } from "../src/lib/authored-study";
 import { classroomLessonSlides } from "../src/lib/classroom-presentation";
 import { ratioReviewSuggestion, ratioStudyTrail, ratioWholeCheck, ratioWholeRetry, ratioMixedLink } from "../src/lib/stage7-ratio-review";
@@ -84,6 +84,54 @@ test("the ratio pilot preserves the old bank and puts the lab only in the new le
     assert(gradeSquare(question, { answer: correct }).correct);
     assert(!gradeSquare(question, { answer: unsimplified }).correct);
   }
+});
+
+test("whole pack capacity is the largest count that fits both stocks", () => {
+  assert.deepEqual(completeRatioSets([1, 8], twoPartRatio), { capacities: [0, 2], sets: 0, leftovers: [1, 8] });
+  assert.deepEqual(completeRatioSets([0, 0], twoPartRatio), { capacities: [0, 0], sets: 0, leftovers: [0, 0] });
+  assert.deepEqual(completeRatioSets([9, 8], twoPartRatio), { capacities: [4, 2], sets: 2, leftovers: [5, 2] });
+  assert.deepEqual(completeRatioSets([6, 9], twoPartRatio), { capacities: [3, 3], sets: 3, leftovers: [0, 0] });
+  assert.equal(completeRatioSets([8, 3], [0, 3]), undefined);
+  assert.equal(completeRatioSets([2.5, 3], twoPartRatio), undefined);
+  for (let blue = 0; blue <= 12; blue++) {
+    for (let gold = 0; gold <= 12; gold++) {
+      const { sets, leftovers: [blueLeft, goldLeft] } = completeRatioSets([blue, gold], twoPartRatio)!;
+      assert(blueLeft >= 0 && goldLeft >= 0);
+      assert(blueLeft < twoPartRatio[0] || goldLeft < twoPartRatio[1]);
+      assert.equal(blueLeft + sets * twoPartRatio[0], blue);
+      assert.equal(goldLeft + sets * twoPartRatio[1], gold);
+    }
+  }
+  for (const stock of [[4, 6], [5, 10], [10, 8]] as const) {
+    assert.equal(completeRatioSets(stock, twoPartRatio)?.sets, 2);
+  }
+});
+
+test("the optional order game keeps previous editions and uses an ordinary written transfer task", () => {
+  const id = "lower-0862-s7-ratio-proportion";
+  const [current, pilot, base] = contentPackageVersions("0862-s7-fractions-ratio");
+  assert.deepEqual([current.version, pilot.version, base.version], ["1.2.0", "1.1.0", "1.0.0"]);
+  assert.deepEqual(current.lessons, pilot.lessons);
+  assert.deepEqual(current.questions.slice(0, -1), pilot.questions);
+  assert.equal(current.questions.length, pilot.questions.length + 1);
+  const transfer = current.questions.at(-1)!;
+  assert(!pilot.questions.some(q => q.prompt_html === transfer.prompt_html));
+  const partRows = packageTask(current, transfer).parts;
+  assert.deepEqual(partRows.map(part => [part.kind, part.maxPoints]), [["MANUAL", 4]]);
+  const rubric = squareMarkingRows(squareQuestion(transfer.id, id, current.version));
+  assert.deepEqual(rubric.map(row => [row.part, row.marks]), [["a", 1], ["a", 1], ["b", 1], ["b", 1]]);
+  const layout = studyLayout(id, current.version, false)!;
+  const previous = studyLayout(id, pilot.version, false)!;
+  const share = layout.study.sections.find(section => section.id === "share")!;
+  const oldShare = previous.study.sections.find(section => section.id === "share")!;
+  const explorer = share.blocks.find(block => block.kind === "twoPartRatioLab");
+  assert(explorer?.orderGame);
+  assert(explorer.orderGame.transferHref.endsWith("?item=" + transfer.id + "#practice"));
+  assert.deepEqual(share.blocks.map(block => block.kind === "twoPartRatioLab" ? { kind: block.kind, id: block.id } : block), oldShare.blocks);
+  assert.deepEqual(share.studyLinks, oldShare.studyLinks);
+  assert.deepEqual(studyRevision(id, current.version), studyRevision(id, pilot.version));
+  assert(classroomLessonSlides("Ratio", layout, undefined, "#practice")
+    .some(slide => slide.kind === "explorer" && slide.block.kind === "twoPartRatioLab" && slide.block.orderGame));
 });
 
 test("the ratio review connects existing Stage 7 sections and grades two distinct fraction questions", () => {

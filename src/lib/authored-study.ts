@@ -154,6 +154,7 @@ import addmathsKinematics from "../../content/original/0606/kinematics-study.jso
 import stage7Study from "../../content/original/0862/stage-7-study.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
+import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-orders-bank.json";
 import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
@@ -441,18 +442,22 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
       revision: stage8RatioMass.revision,
     };
   }
-  if (id === "lower-0862-s7-ratio-proportion" && version === stage7RatioPilotBank.version) {
+  if (id === "lower-0862-s7-ratio-proportion" && (version === stage7RatioPilotBank.version || version === stage7RatioOrdersBank.version)) {
     const lesson = lessons[id];
-    const practiceLinks = stage7RatioPilotBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
+    const orders = version === stage7RatioOrdersBank.version ? stage7RatioOrdersBank.questions : [];
+    const practiceLinks = [...stage7RatioPilotBank.questions.filter(question => question.id.endsWith("-0")), ...orders].map(question => ({
       title: question.title,
       href: "/courses/maths4u-0862-stage-7/topics/" + id + "?item=" + question.id + "#practice",
     }));
+    const orderPractice = orders.length ? practiceLinks.at(-1) : undefined;
+    const blocks = (stage7RatioPilot.blocks as AuthoredBlock[]).map(block => block.kind === "twoPartRatioLab" && orderPractice
+      ? { ...block, orderGame: { transferHref: orderPractice.href } } : block);
     return {
       ...lesson,
       updatedOn: stage7RatioPilot.updatedOn,
       sections: lesson.sections.map(section => section.id === "share" ? {
         ...section,
-        blocks: [...section.blocks, ...stage7RatioPilot.blocks as AuthoredBlock[]],
+        blocks: [...section.blocks, ...blocks],
         practiceLinks,
       } : section),
       revision: stage7RatioPilot.revision,
@@ -684,7 +689,8 @@ function lessonById(id: string, version?: string) {
   if (!raw) return undefined;
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
   const trail = ratioStudyTrail[id];
-  if (!trail || version !== trail.version) return raw;
+  if (!trail || (version !== trail.version
+    && !(trail.version === stage7RatioPilotBank.version && version === stage7RatioOrdersBank.version))) return raw;
   return {
     ...raw,
     sections: raw.sections.map(section => section.id === trail.section ? {

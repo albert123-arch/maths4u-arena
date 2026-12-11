@@ -227,6 +227,7 @@ import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
+import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-orders-bank.json";
 import stage7Probability from "../../content/original/0862/stage-7-probability-v1.json";
 import stage7SequencesGraphs from "../../content/original/0862/stage-7-sequences-graphs-v1.json";
 import stage7PositionTransform from "../../content/original/0862/stage-7-position-transform-v1.json";
@@ -386,6 +387,10 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseQuestionBank(addmathsDifferentiation2, differentiation2Revision),
   reviseQuestionBank(addmathsIntegration, integrationRevision),
 ].map(revision => [revision.current.key, revision]));
+const ratioPilotRevision = bankRevisions.get(stage7FractionsRatio.key)!;
+bankRevisions.set(stage7FractionsRatio.key, reviseLearningChapter(ratioPilotRevision.current, {
+  ...stage7RatioOrdersBank, lessons: stage7FractionsRatio.lessons, retiredQuestions: [], preserveAllQuestions: true,
+}));
 const rationalLearningRevision=bankRevisions.get("9231-fp1-rational")!;
 const correctedRational=reviseQuestionBank(rationalLearningRevision.current,rationalDomains);
 bankRevisions.set("9231-fp1-rational",{...correctedRational,retired:rationalLearningRevision.retired,preserveRetiredProgress:true});
@@ -484,7 +489,8 @@ bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.cu
 }));
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
-  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision];
+  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
+  ratioPilotRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;

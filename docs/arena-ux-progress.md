@@ -532,3 +532,13 @@ The lab reuses the 0580 line-intersection calculation and plot. Pupils predict t
 The isolated import preserved 140 prior tasks, versions and mappings, three lesson records and all ten checked groups of progress and assessment rows. Replay returned `ALREADY_APPLIED` with 148 skips. Twenty-five focused tests, independent arithmetic and rubric checks, TypeScript and ESLint passed.
 
 Chromium verified the guest at 375 px and the student at 1280 px, including graph scales, reconstructed coordinates, touch and keyboard operation, exact checkpoint feedback and saved evidence, fresh written practice, Classroom Mode and View as student. The original 0580 interactive rates chart still passed. The revision sheet printed as one A4 page.
+
+## Cambridge 0862 Stage 7 · Fill the order · 11 December 2026
+
+Prompt 8 adds [an optional game](http://127.0.0.1:3197/courses/maths4u-0862-stage-7/topics/lower-0862-s7-ratio-proportion#ratio-order-game) alongside the two-part ratio lab. Pupils first predict how many full packs can be filled with two colours of beads. They then design two different stocks that each fill exactly two packs. Both rounds show the leftovers by colour. The game keeps its state on the page and uses no timer, sound or curriculum scoring.
+
+`0862-s7-fractions-ratio@1.2.0` adds one original four-mark written transfer task about the recording and editing time available to a radio team. It uses the normal paper practice and marking workflow. The isolated import retained all 187 prior tasks, their versions and mappings, all four lesson records and ten checked groups of progress and assessment rows. Replay returned `ALREADY_APPLIED` with 188 skips.
+
+Twenty-three focused native tests and independent arithmetic checks covered stock limits, both previous package editions, the review trail and the new marking rubric. The whole-pack test checked all 169 stocks offered in the design round.
+
+TypeScript and ESLint passed. Chromium verified the lesson and both rounds on a 375 px touch screen and at 1280 px with a keyboard. The game left the synthetic learner's checkpoint evidence unchanged. The paper link opened the exact transfer task, with worked solutions available to the learner and in View as student. Classroom Mode, the existing A4 revision view and local HTTP health passed.

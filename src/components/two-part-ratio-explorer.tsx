@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { compareRationalValues } from "@/lib/igcse-answer-format";
-import { splitWholeItems } from "@/lib/ratio-proportion-model";
+import { splitWholeItems, twoPartRatio } from "@/lib/ratio-proportion-model";
 import styles from "./number-types-explorer.module.css";
 
 export default function TwoPartRatioExplorer() {
@@ -12,7 +12,7 @@ export default function TwoPartRatioExplorer() {
   const [white, setWhite] = useState("");
   const [result, setResult] = useState<"retry" | "correct" | "explanation">();
   const split = /^\d{1,3}$/.test(total.trim()) && Number(total) <= 100
-    ? splitWholeItems(Number(total), 2, 3) : undefined;
+    ? splitWholeItems(Number(total), ...twoPartRatio) : undefined;
   const showModel = split && (result === "correct" || result === "explanation");
 
   function changeTotal(value: string) {

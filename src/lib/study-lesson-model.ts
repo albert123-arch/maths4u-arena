@@ -73,7 +73,7 @@ export type StudyBlock =
   | ({ kind: "estimationLab"; id: string; lab: import("./estimation-model").EstimationLab } & import("./estimation-model").EstimationScenarios)
   | { kind: "limitsLab"; id: string; lab: import("./limits-of-accuracy-model").LimitsLab; controls: import("./limits-of-accuracy-model").LimitsControl[]; methods?: import("./limits-of-accuracy-model").LimitsMethod[] }
   | { kind: "ratioLab"; id: string; lab: import("./ratio-proportion-model").RatioLab; title: string; controls: import("./ratio-proportion-model").RatioControl[]; methods?: import("./ratio-proportion-model").RatioMethod[] }
-  | { kind: "twoPartRatioLab"; id: string }
+  | { kind: "twoPartRatioLab"; id: string; orderGame?: { transferHref: string } }
   | { kind: "massRatioLab"; id: string }
   | { kind: "proportionTableLab"; id: string }
   | { kind: "robotTrackLab"; id: string }

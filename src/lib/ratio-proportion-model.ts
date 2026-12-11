@@ -8,6 +8,19 @@ export type RatioControl = { key: string; label: string } & (
 );
 export type RatioMethod = [question: string, answer: string, explanation: string];
 
+export const twoPartRatio = [2, 3] as const;
+export type ItemPair = readonly [first: number, second: number];
+
+export function completeRatioSets(stock: ItemPair, recipe: ItemPair) {
+  if (![...stock, ...recipe].every(Number.isSafeInteger) || stock.some(amount => amount < 0)
+    || recipe.some(amount => amount <= 0)) return;
+
+  const capacities = [Math.floor(stock[0] / recipe[0]), Math.floor(stock[1] / recipe[1])] as const;
+  const sets = Math.min(...capacities);
+  const leftovers = [stock[0] - sets * recipe[0], stock[1] - sets * recipe[1]] as const;
+  return { capacities, sets, leftovers };
+}
+
 export function splitWholeItems(total: number, firstParts: number, secondParts: number) {
   const parts = firstParts + secondParts;
   if (![total, firstParts, secondParts, parts].every(Number.isSafeInteger)
