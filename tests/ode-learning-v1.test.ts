@@ -11,13 +11,13 @@ import {type ExactField}from"../src/lib/exact-answer";
 import study from"../content/original/9231-fp2/ode-study-v1.json";
 import edition from"../content/original/9231-fp2/ode-learning-v1.json";
 import report from"../content/original/9231-fp2/ode-learning-v1-verification.json";
-const p=contentPackage("9231-fp2-ode");
+const p=contentPackage("9231-fp2-ode", "1.1.0");
 const answers=(fields:ExactField[])=>Object.fromEntries(fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 test("Differential Equations owner edition preserves the complete authored bank and historical lesson routes",()=>{
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,12);assert.equal(p.questions.length,141);assert.equal(edition.retiredQuestions.length,40);assert(edition.preserveRetiredProgress);
  const old=contentPackage(p.key,"1.0.1"),exams=old.questions.filter(q=>q.collection==="exam");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),exams);assert.deepEqual(p.assets,old.assets);assert.equal(exams.length,69);assert.equal(exams.reduce((n,q)=>n+q.parts.length,0),135);assert.equal(exams.reduce((n,q)=>n+q.marks,0),655);assert.equal(p.assets?.length??0,0);
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,old.version));}
- assert.equal(bankRevision(p.key)?.changed.size,72);assert.equal(report.workedExamples,40);assert.equal(report.independentFreshChecks.length,72);assert.equal(report.independentlyCheckedSourceExamples.length,40);assert.equal(report.yourTurn,24);assert.equal(report.independentPractice,78);assert.equal(report.stopAndThink,12);assert.equal(report.sourceErrata.length,5);assert(report.independentlyCheckedSourceExercises.length>=102);
+ assert.equal(bankRevision(p.key,p.version)?.changed.size,72);assert.equal(report.workedExamples,40);assert.equal(report.independentFreshChecks.length,72);assert.equal(report.independentlyCheckedSourceExamples.length,40);assert.equal(report.yourTurn,24);assert.equal(report.independentPractice,78);assert.equal(report.stopAndThink,12);assert.equal(report.sourceErrata.length,5);assert(report.independentlyCheckedSourceExercises.length>=102);
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-fp2/ode-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);
 });
 test("all 114 source checkpoints accept complete keys, reject missing/wrong fields and reveal the matching worked solution",()=>{

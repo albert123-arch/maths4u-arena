@@ -11,7 +11,7 @@ import {gradeStudyCheck,studyLayout,studyRevision,studyCheckSolution} from "../s
 import {checkExact,type ExactField} from "../src/lib/exact-answer";
 import {gradeSquare,squarePublicLesson} from "../src/lib/square-content";
 import {renderContent} from "../src/lib/content";
-const p=contentPackage("9231-fp1-matrices1");
+const p=contentPackage("9231-fp1-matrices1", "1.1.0");
 type SourceCheck={kind:"check";id:string;prompt:string;fields:ExactField[]};
 function forms(raw:unknown):SourceCheck[]{const l=raw as {sections:{blocks:{kind:string}[]}[];extraPractice:SourceCheck[]};return [...l.sections.flatMap(s=>s.blocks.filter(b=>b.kind==="check").map(b=>b as SourceCheck)),...l.extraPractice];}
 const answer=(f:ExactField)=>Array.isArray(f.expected)?f.expected.join(";"):f.expected;

@@ -7,6 +7,7 @@ const CircularExplorer = dynamic(() => import("./circular-explorer"));
 const EquilibriumExplorer = dynamic(() => import("./equilibrium-explorer"));
 const ProjectilesExplorer = dynamic(() => import("./projectiles-explorer"));
 const PgfExplorer = dynamic(() => import("./pgf-explorer"));
+const FurtherLabExplorer = dynamic(() => import("./further-lab-explorer"));
 const MotionExplorer = dynamic(() => import("./motion-explorer"));
 const HookeExplorer = dynamic(() => import("./hooke-explorer"));
 const ParabolaExplorer = dynamic(() => import("./parabola-explorer"));
@@ -97,6 +98,7 @@ const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explor
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "furtherLab": return <FurtherLabExplorer key={block.id} model={block.model} />;
     case "algebraicFractionsLab":
       return <IgcseAlgebraicFractionsExplorer key={block.id} {...block} />;
     case "indicesIILab":

@@ -15,7 +15,7 @@ import edition from"../content/original/9231-statistics/pgf-learning-v1.json";
 import studySource from"../content/original/9231-statistics/pgf-study-v1.json";
 import report from"../content/original/9231-statistics/pgf-learning-v1-verification.json";
 import media from"../content/original/9231-statistics/pgf-owner-verification-v1.json";
-const p=contentPackage("9231-stats-pgf"),old=contentPackage(p.key,"1.0.1");
+const p=contentPackage("9231-stats-pgf", "1.1.0"),old=contentPackage(p.key,"1.0.1");
 type Check={kind:string;id:string;fields:ExactField[];hint:string;solution:string;prompt:string};
 type Lesson={sections:{blocks:{kind:string;id?:string;html?:string}[]}[];extraPractice:Check[];examples:{question:string;solution:string[]}[];description:string;revision:{body:string}};
 const study=studySource as unknown as Record<string,Lesson>;
@@ -26,7 +26,7 @@ test("PGF additive edition preserves all 90 bank records, the archive boundary a
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,8);assert.equal(p.questions.length,318);
  assert.equal(edition.questions.length,228);assert(edition.preserveAllQuestions);assert.deepEqual(edition.retiredQuestions,[]);
  for(const q of old.questions)assert.deepEqual(p.questions.find(n=>n.id===q.id),q,q.id);
- assert.deepEqual(p.assets,old.assets);assert.equal(bankRevision(p.key)!.changed.size,228);assert.equal(bankRevision(p.key)!.retired!.size,0);
+ assert.deepEqual(p.assets,old.assets);assert.equal(bankRevision(p.key,p.version)!.changed.size,228);assert.equal(bankRevision(p.key,p.version)!.retired!.size,0);
  for(const l of old.lessons){assert(p.lessons.some(n=>n.id===l.id&&n.key===l.key));assert(studyLayout(l.id,old.version));}
  assert.equal(report.autoVerification.length,190);assert.equal(report.writtenVerification.length,38);assert.equal(report.workedVerification.length,30);
  assert.equal(report.sourceForms,55);assert.equal(report.sourceErrata.length,3);

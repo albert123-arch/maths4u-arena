@@ -147,8 +147,8 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
-  const explicitLowerSecondaryExam = !!defer?.exam && topic.packageKey?.startsWith("0862-");
-  const exam = pilot || explicitLowerSecondaryExam ? source.filter(isExamQuestion) : [];
+  const explicitExam = !!defer?.exam && /^(0862-|9231-(fp[12]|stats)-)/.test(topic.packageKey ?? "");
+  const exam = pilot || explicitExam ? source.filter(isExamQuestion) : [];
   // An older item link already opens its written-work form in Practice.
   const legacyWrittenItem = requested && isExamQuestion(requested) && !defer?.exam;
   const selectedExam = legacyWrittenItem ? undefined

@@ -13,7 +13,7 @@ import { squarePublicLesson, gradeSquare, questionsForTopic } from "../src/lib/s
 import { packageTask } from "../src/lib/content-packages";
 import { automaticPoints } from "../src/lib/works";
 
-const pack = contentPackage("9231-fp1-roots");
+const pack = contentPackage("9231-fp1-roots", "1.1.0");
 test("owner edition preserves all 62 authored questions and stable URLs, retiring only the named 32 training identities", () => {
   const previous = contentPackage(pack.key, "1.0.2");
   assert.deepEqual(previous, baseline);
@@ -36,7 +36,7 @@ test("owner edition preserves all 62 authored questions and stable URLs, retirin
     assert(!previous.questions.some(old => old.id === q.id || old.family_uid === q.family_uid));
     assert.equal(questionPackageVersion(pack, q.id), pack.version);
   }
-  assert.deepEqual(packageTopic(previous.lessons[0].id)!.compatibleVersions, ["1.0.2", "1.0.1", "1.0.0"]);
+  assert.deepEqual(packageTopic(previous.lessons[0].id, pack.version)!.compatibleVersions, ["1.0.2", "1.0.1", "1.0.0"]);
   assert.equal(createHash("sha256").update(readFileSync("content/original/9231-fp1/roots-source-v3.md")).digest("hex"), edition.sourceMarkdownSha256);
 });
 

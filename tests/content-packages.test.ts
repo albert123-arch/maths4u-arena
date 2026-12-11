@@ -21,7 +21,7 @@ test("lesson summaries render maths and preserve surrounding plain text", () => 
   assert.equal(squarePublicLesson({ ...topic, summary: "Plain summary" }).summaryHtml, undefined);
 });
 test("C1 package schema, complete marks and all supplied identities",()=>{
- const p=contentPackages[0];assert.equal(p.questions.length,126);assert.equal(p.source.supplied,62);assert.equal(p.source.held.length,0);
+ const p=contentPackages[0];assert.equal(p.questions.length,130);assert.equal(p.source.supplied,62);assert.equal(p.source.held.length,0);
  assert.equal(p.questions.filter(q=>q.provenance).length,62);
  const wrong=structuredClone(p);wrong.questions[0].marks++;assert.equal(contentPackageSchema.safeParse(wrong).success,false);
  const duplicate=structuredClone(p);duplicate.questions.push(duplicate.questions[0]);assert.equal(contentPackageSchema.safeParse(duplicate).success,false);

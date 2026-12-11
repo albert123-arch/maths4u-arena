@@ -627,7 +627,7 @@ function proportional(a: Poly,b: Poly) {
   return !!left && same(a,pmul(b,constant(mul(left,inv(b.get(power)!)))));
 }
 function equation(raw:string,variables:string[]) { const sides=raw.split("="); if(sides.length>2)fail();return padd(poly(sides[0],variables),poly(sides[1]??"0",variables),-BigInt(1)); }
-export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm | LineAnswerForm; absolute_tolerance?:number; graph_estimate?:true; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; constant?: ExactConstant };
+export type ExactField = { mechanics?:MechanicsAnswer; igcse_format?:IgcseAnswerFormat; key: string; label: string; type: string; expected: string | string[]; variables?: string[]; options?: Record<string, string>; dimension?: number; complex?: true; pgf?:true; factor_variable?: string; form?: "expanded" | "monic" | AlgebraicAnswerForm | LineAnswerForm; absolute_tolerance?:number; graph_estimate?:true; significant_figures?:3; minimum?:number; maximum?:number; rows?:number; columns?:number; vectorMode?:"direction"|"unit"; geometry?:"line"|"plane"; left_zero?:string; independentColumns?:true; constant?: ExactConstant };
 
 /** A study exercise can name one exact inverse-trig constant to compare symbolically. */
 export type InverseAngle = { fn: "asin" | "acos" | "atan"; argument: string };
@@ -966,6 +966,11 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if (field.type === "matrix") {
     if(typeof field.expected!=="string"||!field.rows||!field.columns||(field.variables?.length??0)>1)return fail();
     const cells=matrixCells(input,field.rows,field.columns),expected=matrixCells(field.expected,field.rows,field.columns);
+    if (field.independentColumns) {
+      if (field.rows !== 2 || field.columns !== 2 || field.variables?.length) return fail();
+      const [[a,b],[c,d]] = cells.map(row => row.map(value => poly(value)));
+      return padd(pmul(a,d),pmul(b,c),-BigInt(1)).size !== 0;
+    }
     if(field.geometry) {
       if(field.rows!==3||field.columns!==(field.geometry==="line"?2:3)||field.variables?.length)return fail();
       const actual=cells.map(row=>row.map(v=>poly(v))),reference=expected.map(row=>row.map(v=>poly(v)));

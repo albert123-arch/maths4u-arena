@@ -1,25 +1,30 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useContext, useEffect, useId, useRef, useState } from "react";
 import { answerFormat } from "@/lib/square-presentation";
 import type { StudyCheck, StudyCheckpoint, StudyCheckResult } from "@/lib/study-lesson-model";
 import { Button, Input } from "./controls";
 import { MatrixInput } from "./matrix-input";
 import { MixedNumberInput } from "./mixed-number-input";
 import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-progress";
-import { api, MathContent } from "./ui";
+import { ActorContext, api, MathContent } from "./ui";
 import { useView } from "./view-state";
 import styles from "./lesson-study.module.css";
 
 type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
+type CheckAnswers = Record<string, string>;
+const FurtherLabAnswerPlot = dynamic(() => import("./further-lab-answer-plot"));
 
 export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
+  const account = useContext(ActorContext);
   const [solution, setSolution] = useState<string | null>(null);
   const [solutionOpen, setSolutionOpen] = useState(false);
   const [loadingSolution, setLoadingSolution] = useState(false);
   const [solutionFailed, setSolutionFailed] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<CheckAnswers>({});
+  const [history, setHistory] = useState<CheckAnswers[]>([]);
   const [hint, setHint] = useState(false);
   const [helpUsed, setHelpUsed] = useState(false);
   const attempt = useRef<{ signature: string; key: string }>(null);
@@ -28,6 +33,32 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const [failed, setFailed] = useState(false);
   const preview = lens?.mode === "USER";
   const { fields } = check;
+  const workspace = check.workspace;
+  const draftKey = workspace && !lens && session !== "loading"
+    ? `maths4u.study-workspace.v1.${account?.id ?? "guest"}.${lessonId}.${check.id}` : undefined;
+  const pointField = workspace?.kind === "points" ? fields.find(field => field.key === workspace.field) : undefined;
+  const table = workspace?.kind === "table" ? workspace : undefined;
+  useEffect(() => {
+    if (!draftKey) return;
+    let restored: CheckAnswers = {};
+    try {
+      const draft = JSON.parse(localStorage.getItem(draftKey) ?? "null");
+      if (draft && typeof draft === "object") restored = Object.fromEntries(fields.flatMap(({key}) =>
+        typeof draft[key] === "string" && draft[key].length<=400 ? [[key,draft[key]]] : []));
+    } catch { /* An unavailable or invalid draft starts clean. */ }
+    // The browser is the source of truth for drafts and is only accessible after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAnswers(restored);
+    setHistory([]);
+  }, [draftKey, fields]);
+
+  function saveDraft(values: CheckAnswers) {
+    setAnswers(values);
+    if (draftKey) {
+      try { localStorage.setItem(draftKey,JSON.stringify(values)); }
+      catch { /* Checking remains available when browser storage is unavailable. */ }
+    }
+  }
   const simple = fields.length === 1 && !["choice", "matrix"].includes(fields[0].type) && !fields[0].mixedNumber;
   const complete = fields.every(field => answers[field.key]?.trim());
   const next = result?.status === "correct" && !helpUsed
@@ -50,18 +81,28 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   </>;
   function change(key: string, value: string) {
     if (check.followUp && result?.status === "retry" && answers[key] !== value) setHelpUsed(true);
-    setAnswers(current => ({ ...current, [key]: value }));
+    if (workspace) setHistory(previous => [...previous.slice(-19), answers]);
+    saveDraft({ ...answers, [key]: value });
     setResult(null);
     setFailed(false);
   }
   function restart() {
-    setAnswers({});
+    if (workspace) setHistory(previous => [...previous.slice(-19), answers]);
+    saveDraft({});
     setHint(false);
     setSolutionOpen(false);
     setSolutionFailed(false);
     setHelpUsed(false);
     setResult(null);
     attempt.current = null;
+  }
+  function undo() {
+    const previous = history.at(-1);
+    if (!previous) return;
+    saveDraft(previous);
+    setHistory(history.slice(0,-1));
+    setResult(null);
+    setFailed(false);
   }
   return <form id={checkpointAnchor(check.id)} className={styles.yourTurn} aria-label={(check.title ?? fields[0].label) + " quick check"} data-study-check={check.id}
     onSubmit={async event => {
@@ -86,7 +127,17 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     {(!supplementary || check.title) && <h3>{check.title ?? "Your turn"}</h3>}
     <MathContent html={check.prompt} />
     <noscript><p>Work out your answer on paper. Enable JavaScript to check it here.</p></noscript>
-    {fields.map(field => {
+    {table && <div className="table-wrap" tabIndex={0} role="region" aria-label="Editable results table">
+      <table><thead><tr>{table.headings.map(heading=><th key={heading} scope="col">{heading}</th>)}</tr></thead>
+        <tbody><tr><th scope="row">{table.row}</th>{table.fields.map(key => {
+          const field = fields.find(item => item.key === key)!;
+          return <td key={key}><Input aria-label={field.label} value={answers[key] ?? ""} required readOnly={busy || preview}
+            className={styles.workspaceCell} maxLength={40} autoComplete="off" spellCheck={false}
+            onChange={event => change(key,event.target.value)} /></td>;
+        })}</tr></tbody>
+      </table>
+    </div>}
+    {fields.filter(field=>!table?.fields.includes(field.key)).map(field => {
       const fieldId = id + "-" + field.key;
       const format = answerFormat(field);
       const label = field.labelHtml ? <span dangerouslySetInnerHTML={{ __html: field.labelHtml }} /> : field.label.replace(/([=<>≤≥]\s*)-(?=\d)/g, "$1−");
@@ -125,7 +176,13 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
           : format.en}</p>
       </div>;
     })}
+    {workspace?.kind === "points" && pointField?.columns && <FurtherLabAnswerPlot
+      text={answers[pointField.key] ?? ""} columns={pointField.columns} original={workspace.original} close={workspace.close} />}
     {!simple && <div className={styles.actions}>{actions}</div>}
+    {workspace && <div className={styles.actions}>
+      <Button type="button" variant="outline" disabled={busy || preview || !history.length} onClick={undo}>Undo edit</Button>
+      <Button type="button" variant="outline" disabled={busy || preview || !Object.values(answers).some(Boolean)} onClick={restart}>Clear workspace</Button>
+    </div>}
     <div className={styles.hint} id={id + "-hint"} hidden={!hint}>{hint && <MathContent html={check.hint} />}</div>
     {check.solutionAvailable && <div className={styles.hint} id={id + "-solution"} hidden={!solutionOpen}>
       <strong>Worked solution</strong>

@@ -1,0 +1,2026 @@
+{
+  "9231-fp1-roots": {
+    "version": "1.2.0",
+    "anchor": "fp1_roots_transformations",
+    "lessonIds": [
+      "fp1_roots_coefficients",
+      "fp1_roots_cubic_quartic",
+      "fp1_roots_symmetric_sums",
+      "fp1_roots_power_sums",
+      "fp1_roots_transformations",
+      "fp1_roots_fractional_transformations",
+      "fp1_roots_powers_transformations",
+      "fp1_roots_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_roots_transformations#lab-roots",
+    "section": {
+      "id": "lab-roots",
+      "title": "Recover an equation from transformed roots",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-roots-explore",
+          "model": "roots"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-roots-challenge",
+          "title": "Challenge · Recover an equation from transformed roots",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-roots-shift",
+              "title": "Construct an equation from transformed roots",
+              "prompt": "<p>The roots of a cubic are −2, 1 and 3. Form the monic cubic equation in y whose roots are obtained by applying y = 2x − 1 to the original roots.</p>",
+              "fields": [
+                {
+                  "key": "equation",
+                  "label": "Monic equation in y",
+                  "expected": "y^3-y^2-25*y+25=0",
+                  "type": "equation",
+                  "variables": [
+                    "y"
+                  ],
+                  "form": "monic"
+                }
+              ],
+              "hint": "<p>Find the three transformed roots before expanding.</p>",
+              "solution": "<p>The transformed roots are −5, 1 and 5. Their monic polynomial is \\((y+5)(y-1)(y-5)=y^3-y^2-25y+25\\).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-roots-reciprocal",
+              "title": "Check the reciprocal transformation",
+              "prompt": "<p>A monic cubic has roots −2, 2 and 4. Form a monic equation for their reciprocals. Give all coefficients exactly.</p>",
+              "fields": [
+                {
+                  "key": "equation",
+                  "label": "Monic equation in y",
+                  "expected": "y^3-y^2/4-y/4+1/16=0",
+                  "type": "equation",
+                  "variables": [
+                    "y"
+                  ],
+                  "form": "monic"
+                }
+              ],
+              "hint": "<p>The first two roots remain a pair of opposites.</p>",
+              "solution": "<p>The factors are \\((y+1/2)(y-1/2)(y-1/4)\\). Expanding gives \\(y^3-y^2/4-y/4+1/16\\).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_roots_transformations?exam=further-roots-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-rational": {
+    "version": "1.2.0",
+    "anchor": "fp1_rational_asymptotes",
+    "lessonIds": [
+      "fp1_rational_introduction",
+      "fp1_rational_division",
+      "fp1_rational_asymptotes",
+      "fp1_rational_quadratic",
+      "fp1_rational_ranges",
+      "fp1_rational_graph_solving",
+      "fp1_rational_relationships",
+      "fp1_rational_modulus",
+      "fp1_rational_squared",
+      "fp1_rational_parameters"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_rational_asymptotes#lab-rational",
+    "section": {
+      "id": "lab-rational",
+      "title": "Build the branches of a rational function",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-rational-explore",
+          "model": "rational"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-rational-challenge",
+          "title": "Challenge · Build the branches of a rational function",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-rational-two-branches",
+              "title": "Plot two points and identify the asymptotes",
+              "prompt": "<p>For \\(y=(x^2-x+2)/(x-2)\\), enter the points at x = 0 and x = 4 in columns P1 and P2. Put x in the first row and y in the second row. Give both asymptote equations.</p>",
+              "fields": [
+                {
+                  "key": "points",
+                  "label": "P1 and P2 coordinates",
+                  "expected": "0,4;-1,7",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 2
+                },
+                {
+                  "key": "vertical",
+                  "label": "Vertical asymptote",
+                  "expected": "x=2",
+                  "type": "equation",
+                  "variables": [
+                    "x",
+                    "y"
+                  ]
+                },
+                {
+                  "key": "oblique",
+                  "label": "Oblique asymptote",
+                  "expected": "y=x+1",
+                  "type": "equation",
+                  "variables": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ],
+              "hint": "<p>Divide by x−2 and examine the remainder term.</p>",
+              "solution": "<p>Division gives \\(x+1+4/(x-2)\\). The points are (0, −1) and (4, 7). The asymptotes are x = 2 and y = x + 1.</p>",
+              "workspace": {
+                "kind": "points",
+                "field": "points"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-rational-pole-or-hole",
+              "title": "Classify an excluded input",
+              "prompt": "<p>The function is \\(y=(x^2-4)/(x-2)\\) with x ≠ 2. Classify the excluded input at x = 2 and give the height the simplified straight line has there.</p>",
+              "fields": [
+                {
+                  "key": "kind",
+                  "label": "Behaviour at x = 2",
+                  "expected": "hole",
+                  "type": "choice",
+                  "options": {
+                    "hole": "<p>A removable hole</p>",
+                    "pole": "<p>A vertical asymptote</p>",
+                    "normal": "<p>An included point</p>"
+                  }
+                },
+                {
+                  "key": "height",
+                  "label": "y-coordinate at x = 2 on the simplified line",
+                  "expected": "4",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Cancel the common factor while keeping the domain.</p>",
+              "solution": "<p>The function agrees with \\(y=x+2\\) for x ≠ 2, giving a hole at (2,4).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_rational_asymptotes?exam=further-rational-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-summation": {
+    "version": "1.2.0",
+    "anchor": "fp1_series_differences",
+    "lessonIds": [
+      "fp1_series_power_sums",
+      "fp1_series_patterns",
+      "fp1_series_finite_sums",
+      "fp1_series_differences",
+      "fp1_series_advanced_differences",
+      "fp1_series_convergence",
+      "fp1_series_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_series_differences#lab-summation",
+    "section": {
+      "id": "lab-summation",
+      "title": "Cancel terms and trace both boundaries",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-summation-explore",
+          "model": "summation"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-summation-challenge",
+          "title": "Challenge · Cancel terms and trace both boundaries",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-sums-boundaries",
+              "title": "Find both surviving boundary terms",
+              "prompt": "<p>The sum is of \\(1/r-1/(r+1)\\) from r = 3 to n, where n ≥ 3. Give the positive boundary term, the magnitude of the negative boundary term and the finite sum.</p>",
+              "fields": [
+                {
+                  "key": "first",
+                  "label": "Positive boundary term",
+                  "expected": "1/3",
+                  "type": "number"
+                },
+                {
+                  "key": "last",
+                  "label": "Magnitude of the negative boundary term",
+                  "expected": "1/(n+1)",
+                  "type": "expression",
+                  "variables": [
+                    "n"
+                  ]
+                },
+                {
+                  "key": "sn",
+                  "label": "Finite sum",
+                  "expected": "1/3-1/(n+1)",
+                  "type": "expression",
+                  "variables": [
+                    "n"
+                  ]
+                }
+              ],
+              "hint": "<p>A negative contribution matches the positive contribution in the following row.</p>",
+              "solution": "<p>Only 1/3 and \\(-1/(n+1)\\) survive.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-sums-gap",
+              "title": "Find what survives a two-step shift",
+              "prompt": "<p>For n ≥ 4, sum \\(1/r-1/(r+2)\\) from r = 2 to n. Give the combined value of the surviving positive terms and give the finite sum.</p>",
+              "fields": [
+                {
+                  "key": "positive",
+                  "label": "Combined positive boundary terms",
+                  "expected": "5/6",
+                  "type": "number"
+                },
+                {
+                  "key": "sn",
+                  "label": "Finite sum",
+                  "expected": "5/6-1/(n+1)-1/(n+2)",
+                  "type": "expression",
+                  "variables": [
+                    "n"
+                  ]
+                }
+              ],
+              "hint": "<p>A negative term matches a positive term two rows later.</p>",
+              "solution": "<p>The first two positive terms have sum 5/6. Subtract the last two reciprocal terms.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_series_differences?exam=further-summation-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-matrices1": {
+    "version": "1.2.0",
+    "anchor": "fp1_matrices_plane_maps",
+    "lessonIds": [
+      "fp1_matrices_operations",
+      "fp1_matrices_determinants",
+      "fp1_matrices_inverses",
+      "fp1_matrices_equations",
+      "fp1_matrices_plane_maps",
+      "fp1_matrices_stretches_shears",
+      "fp1_matrices_composition",
+      "fp1_matrices_fixed_points",
+      "fp1_matrices_invariants",
+      "fp1_matrices_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_matrices_plane_maps#lab-matrices",
+    "section": {
+      "id": "lab-matrices",
+      "title": "Construct a matrix image and distinguish fixed points",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-matrices-explore",
+          "model": "matrices"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-matrices-challenge",
+          "title": "Challenge · Construct a matrix image and distinguish fixed points",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-matrix-placement",
+              "title": "Plot the labelled image of a triangle",
+              "prompt": "<p>The vertices A, B and C are (0, 1), (2, 1) and (0, 3). Apply the matrix with rows (1, 2) and (0, −1). Enter the image coordinates in A, B, C order, with x first in each column. Give the signed determinant too.</p>",
+              "fields": [
+                {
+                  "key": "vertices",
+                  "label": "Image vertices A′, B′ and C′",
+                  "expected": "2,4,6;-1,-1,-3",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 3
+                },
+                {
+                  "key": "det",
+                  "label": "Signed determinant",
+                  "expected": "-1",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Apply the matrix to one position vector at a time.</p>",
+              "solution": "<p>The images are (2, −1), (4, −1), (6, −3). The determinant is −1, so orientation reverses without changing area.</p>",
+              "workspace": {
+                "kind": "points",
+                "field": "vertices",
+                "original": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "close": true
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-matrix-invariance",
+              "title": "Separate an invariant line from fixed points",
+              "prompt": "<p>A shear sends (x,y) to (x + 3y,y). For points on y = 2, give the change in the x-coordinate and decide how the line behaves.</p>",
+              "fields": [
+                {
+                  "key": "shift",
+                  "label": "Change in x-coordinate",
+                  "expected": "6",
+                  "type": "number"
+                },
+                {
+                  "key": "kind",
+                  "label": "Status of y = 2",
+                  "expected": "set",
+                  "type": "choice",
+                  "options": {
+                    "set": "<p>Invariant as a set, with no point fixed</p>",
+                    "fixed": "<p>Every point is fixed</p>",
+                    "lost": "<p>The image lies on a different line</p>"
+                  }
+                }
+              ],
+              "hint": "<p>Follow each coordinate separately.</p>",
+              "solution": "<p>Every y remains 2 and every x increases by 6. The line is invariant as a set.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_matrices_plane_maps?exam=further-matrices-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-polar": {
+    "version": "1.2.0",
+    "anchor": "fp1_polar_areas",
+    "lessonIds": [
+      "fp1_polar_coordinates",
+      "fp1_polar_equations",
+      "fp1_polar_sketches",
+      "fp1_polar_families",
+      "fp1_polar_extrema",
+      "fp1_polar_intersections",
+      "fp1_polar_areas",
+      "fp1_polar_between",
+      "fp1_polar_advanced_areas",
+      "fp1_polar_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_polar_areas#lab-polar",
+    "section": {
+      "id": "lab-polar",
+      "title": "Choose an interval and measure one polar petal",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-polar-explore",
+          "model": "polar"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-polar-challenge",
+          "title": "Challenge · Choose an interval and measure one polar petal",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-polar-complete-petal",
+              "title": "Trace one complete petal",
+              "prompt": "<p>For \\(r=3\\sin(2\\theta)\\), take the petal in the first quadrant. Starting at θ = 0, give the final angle for one complete trace, the angle of maximum radius, and the exact area. Use radians.</p>",
+              "fields": [
+                {
+                  "key": "end",
+                  "label": "Final angle in radians",
+                  "expected": "pi/2",
+                  "type": "number",
+                  "constant": {
+                    "kind": "pi"
+                  }
+                },
+                {
+                  "key": "peak",
+                  "label": "Angle of maximum radius in radians",
+                  "expected": "pi/4",
+                  "type": "number",
+                  "constant": {
+                    "kind": "pi"
+                  }
+                },
+                {
+                  "key": "area",
+                  "label": "Area",
+                  "expected": "9*pi/8",
+                  "type": "number",
+                  "constant": {
+                    "kind": "pi"
+                  }
+                }
+              ],
+              "hint": "<p>Use consecutive zeroes of r around the positive interval.</p>",
+              "solution": "<p>The end is π/2, the maximum occurs at π/4 and the area is 9π/8.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-polar-zero-end",
+              "title": "Identify a zero-area sweep",
+              "prompt": "<p>For the same curve, a student chooses the same angle π/4 for both endpoints of the sweep. Give the radius at that angle and the area swept.</p>",
+              "fields": [
+                {
+                  "key": "radius",
+                  "label": "Radius",
+                  "expected": "3",
+                  "type": "number"
+                },
+                {
+                  "key": "area",
+                  "label": "Area swept",
+                  "expected": "0",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>An angular interval of length zero sweeps no area.</p>",
+              "solution": "<p>The radius is 3. The angular interval has length zero, so the area swept is zero.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_polar_areas?exam=further-polar-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-vectors": {
+    "version": "1.2.0",
+    "anchor": "fp1_vectors_intersections",
+    "lessonIds": [
+      "fp1_vectors_fundamentals",
+      "fp1_vectors_products",
+      "fp1_vectors_lines",
+      "fp1_vectors_planes",
+      "fp1_vectors_intersections",
+      "fp1_vectors_angles",
+      "fp1_vectors_distances",
+      "fp1_vectors_skew",
+      "fp1_vectors_common_perpendicular",
+      "fp1_vectors_parameters"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_vectors_intersections#lab-vectors",
+    "section": {
+      "id": "lab-vectors",
+      "title": "Construct a line and check where it meets a plane",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-vectors-explore",
+          "model": "vectors"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-vectors-challenge",
+          "title": "Challenge · Construct a line and check where it meets a plane",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-vectors-line-plane",
+              "title": "Build a line and find its intersection",
+              "prompt": "<p>The line goes through A(1, 0, 2) and B(3, 1, 1). Enter its vector equation as two columns: one position vector and one direction vector. Give the intersection with z = 0.</p>",
+              "fields": [
+                {
+                  "key": "line",
+                  "label": "Line position and direction",
+                  "expected": "1,2;0,1;2,-1",
+                  "type": "matrix",
+                  "rows": 3,
+                  "columns": 2,
+                  "geometry": "line"
+                },
+                {
+                  "key": "point",
+                  "label": "Intersection coordinates",
+                  "expected": "5;2;0",
+                  "type": "matrix",
+                  "rows": 3,
+                  "columns": 1
+                }
+              ],
+              "hint": "<p>Subtract A from B for a possible direction.</p>",
+              "solution": "<p>One direction is (2, 1, −1). With A as the position, t = 2 at z = 0, giving (5,2,0). Equivalent vector equations are valid.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-vectors-plane",
+              "title": "Build a plane from a position and independent directions",
+              "prompt": "<p>Give a vector equation for the plane z = 2. Give a position vector in the first column and two independent direction vectors in the next two columns.</p>",
+              "fields": [
+                {
+                  "key": "plane",
+                  "label": "Position and two directions",
+                  "expected": "0,1,0;0,0,1;2,0,0",
+                  "type": "matrix",
+                  "rows": 3,
+                  "columns": 3,
+                  "geometry": "plane"
+                }
+              ],
+              "hint": "<p>Directions within this plane have a zero third component.</p>",
+              "solution": "<p>A possible position is (0,0,2), with directions (1,0,0) and (0,1,0). Equivalent spanning vectors are valid.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_vectors_intersections?exam=further-vectors-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp1-induction": {
+    "version": "1.2.0",
+    "anchor": "fp1_induction_sums",
+    "lessonIds": [
+      "fp1_induction_principle",
+      "fp1_induction_sums",
+      "fp1_induction_divisibility",
+      "fp1_induction_recurrences",
+      "fp1_induction_bounds",
+      "fp1_induction_matrices",
+      "fp1_induction_derivatives",
+      "fp1_induction_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp1/topics/fp1_induction_sums#lab-induction",
+    "section": {
+      "id": "lab-induction",
+      "title": "Build an induction step without assuming the conclusion",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-induction-explore",
+          "model": "induction"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-induction-challenge",
+          "title": "Challenge · Build an induction step without assuming the conclusion",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-induction-step",
+              "title": "Fill the hypothesis and the next term",
+              "prompt": "<p>To prove \\(2+6+10+\\cdots+(4n-2)=2n^2\\) for all integers n ≥ 1, give the base-case total, the assumed total through k and the term added at k+1.</p>",
+              "fields": [
+                {
+                  "key": "base",
+                  "label": "Base case total",
+                  "expected": "2",
+                  "type": "number"
+                },
+                {
+                  "key": "hypothesis",
+                  "label": "Assumed total",
+                  "expected": "2*k^2",
+                  "type": "polynomial",
+                  "variables": [
+                    "k"
+                  ]
+                },
+                {
+                  "key": "added",
+                  "label": "Term added at k+1",
+                  "expected": "4*k+2",
+                  "type": "polynomial",
+                  "variables": [
+                    "k"
+                  ]
+                }
+              ],
+              "hint": "<p>Use k+1 as the index of the single term added.</p>",
+              "solution": "<p>The base is 2. The hypothesis is \\(2k^2\\). The next term is \\(4(k+1)-2=4k+2\\).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-induction-closure",
+              "title": "Identify the conclusion",
+              "prompt": "<p>A proof establishes n = 1 and proves that the claim at any integer k ≥ 1 implies the claim at k+1. Which conclusion is justified?</p>",
+              "fields": [
+                {
+                  "key": "reason",
+                  "label": "Conclusion",
+                  "expected": "all",
+                  "type": "choice",
+                  "options": {
+                    "all": "<p>The claim holds for every integer n ≥ 1</p>",
+                    "only": "<p>The claim only holds at k+1</p>",
+                    "real": "<p>The claim holds for all real n ≥ 1</p>"
+                  }
+                }
+              ],
+              "hint": "<p>Start the chain of implications at the verified base case.</p>",
+              "solution": "<p>The base and implication cover each successive integer.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp1/topics/fp1_induction_sums?exam=further-induction-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-hyperbolic": {
+    "version": "1.2.0",
+    "anchor": "fp2_hyperbolic_inverse",
+    "lessonIds": [
+      "fp2_hyperbolic_exponential",
+      "fp2_hyperbolic_graphs",
+      "fp2_hyperbolic_identities",
+      "fp2_hyperbolic_addition",
+      "fp2_hyperbolic_equations",
+      "fp2_hyperbolic_inverse",
+      "fp2_hyperbolic_logarithms",
+      "fp2_hyperbolic_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_hyperbolic_inverse#lab-hyperbolic",
+    "section": {
+      "id": "lab-hyperbolic",
+      "title": "Resolve the branches of a hyperbolic inverse",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-hyperbolic-explore",
+          "model": "hyperbolic"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-hyperbolic-challenge",
+          "title": "Challenge · Resolve the branches of a hyperbolic inverse",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-hyperbolic-both",
+              "title": "Find both real roots before restricting the domain",
+              "prompt": "<p>Solve \\(\\cosh x=5/4\\) for real x. Give the negative solution first and the nonnegative inverse value second. Use exact logarithms.</p>",
+              "fields": [
+                {
+                  "key": "negative",
+                  "label": "Negative root",
+                  "expected": "-ln(2)",
+                  "type": "number",
+                  "constant": {
+                    "kind": "log"
+                  }
+                },
+                {
+                  "key": "positive",
+                  "label": "Nonnegative inverse value",
+                  "expected": "ln(2)",
+                  "type": "number",
+                  "constant": {
+                    "kind": "log"
+                  }
+                }
+              ],
+              "hint": "<p>Use the quadratic in the positive number exp(x).</p>",
+              "solution": "<p>The possible values of exp(x) are 2 and 1/2. They give −ln 2 and ln 2.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-hyperbolic-minimum",
+              "title": "Recognise the minimum boundary",
+              "prompt": "<p>Give the number of real solutions when cosh x = 1 and when cosh x = 3/4.</p>",
+              "fields": [
+                {
+                  "key": "at",
+                  "label": "Count at 1",
+                  "expected": "1",
+                  "type": "number"
+                },
+                {
+                  "key": "below",
+                  "label": "Count at 3/4",
+                  "expected": "0",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>The range begins at 1.</p>",
+              "solution": "<p>The first equation has the single solution x = 0. The second has no real solution.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_hyperbolic_inverse?exam=further-hyperbolic-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-matrices2": {
+    "version": "1.2.0",
+    "anchor": "fp2_matrices2_diagonal",
+    "lessonIds": [
+      "fp2_matrices2_systems",
+      "fp2_matrices2_consistency",
+      "fp2_matrices2_parameters",
+      "fp2_matrices2_eigen",
+      "fp2_matrices2_eigen3",
+      "fp2_matrices2_algebra",
+      "fp2_matrices2_reconstruct",
+      "fp2_matrices2_diagonal",
+      "fp2_matrices2_cayley",
+      "fp2_matrices2_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_matrices2_diagonal#lab-eigen",
+    "section": {
+      "id": "lab-eigen",
+      "title": "Match eigenvalues, directions and a diagonal matrix",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-eigen-explore",
+          "model": "eigen"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-eigen-challenge",
+          "title": "Challenge · Match eigenvalues, directions and a diagonal matrix",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-eigen-coordinates",
+              "title": "Give matched eigenvectors and diagonal entries",
+              "prompt": "<p>A has rows (4,1) and (1,4). Give a nonzero eigenvector for λ = 5 and a nonzero eigenvector for λ = 3. Enter the diagonal matrix for the basis in that order.</p>",
+              "fields": [
+                {
+                  "key": "plus",
+                  "label": "Direction for eigenvalue 5",
+                  "expected": "1;1",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 1,
+                  "vectorMode": "direction"
+                },
+                {
+                  "key": "minus",
+                  "label": "Direction for eigenvalue 3",
+                  "expected": "1;-1",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 1,
+                  "vectorMode": "direction"
+                },
+                {
+                  "key": "diag",
+                  "label": "Diagonal matrix",
+                  "expected": "5,0;0,3",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 2
+                }
+              ],
+              "hint": "<p>Multiply a proposed vector by A and compare the output with the chosen eigenvalue.</p>",
+              "solution": "<p>The directions (1,1) and (1,−1) match eigenvalues 5 and 3. Any nonzero scalar multiples are valid. Diagonal entries follow the given column order.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-eigen-repeated",
+              "title": "Interpret a repeated eigenvalue",
+              "prompt": "<p>The matrix is 3 times the two-dimensional identity. Give two independent eigenvectors by entering one in each column.</p>",
+              "fields": [
+                {
+                  "key": "basis",
+                  "label": "Independent eigenvectors",
+                  "expected": "1,0;0,1",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 2,
+                  "independentColumns": true
+                }
+              ],
+              "hint": "<p>The null vector is excluded. Two independent vectors span the plane.</p>",
+              "solution": "<p>Every nonzero vector is an eigenvector. Any independent pair is valid.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_matrices2_diagonal?exam=further-eigen-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-differentiation": {
+    "version": "1.2.0",
+    "anchor": "fp2_differentiation_maclaurin",
+    "lessonIds": [
+      "fp2_differentiation_implicit",
+      "fp2_differentiation_geometry",
+      "fp2_differentiation_parametric",
+      "fp2_differentiation_functions",
+      "fp2_differentiation_inverse_functions",
+      "fp2_differentiation_maclaurin",
+      "fp2_differentiation_standard_expansions",
+      "fp2_differentiation_implicit_series",
+      "fp2_differentiation_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_differentiation_maclaurin#lab-maclaurin",
+    "section": {
+      "id": "lab-maclaurin",
+      "title": "Construct coefficients and transfer to a tangent",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-maclaurin-explore",
+          "model": "maclaurin"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-maclaurin-challenge",
+          "title": "Challenge · Construct coefficients and transfer to a tangent",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-maclaurin-coefficients",
+              "title": "Build a fifth-degree truncation",
+              "prompt": "<p>Give the coefficients of x, x³ and x⁵ in the Maclaurin expansion of sin(2x).</p>",
+              "fields": [
+                {
+                  "key": "first",
+                  "label": "Coefficient of x",
+                  "expected": "2",
+                  "type": "number"
+                },
+                {
+                  "key": "third",
+                  "label": "Coefficient of x cubed",
+                  "expected": "-4/3",
+                  "type": "number"
+                },
+                {
+                  "key": "fifth",
+                  "label": "Coefficient of x to the fifth",
+                  "expected": "4/15",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Substitute 2x into each term of the sine expansion.</p>",
+              "solution": "<p>The coefficients are 2, −8/6 and 32/120, hence 2, −4/3 and 4/15.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-differentiation-tangent",
+              "title": "Recover a tangent from a relation",
+              "prompt": "<p>The curve is \\(x^2+y^2=13\\). Give the gradient and the tangent equation at (2,3).</p>",
+              "fields": [
+                {
+                  "key": "gradient",
+                  "label": "Tangent gradient",
+                  "expected": "-2/3",
+                  "type": "number"
+                },
+                {
+                  "key": "line",
+                  "label": "Tangent line",
+                  "expected": "2*x+3*y=13",
+                  "type": "equation",
+                  "variables": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ],
+              "hint": "<p>Differentiate with respect to x, including dy/dx when differentiating y².</p>",
+              "solution": "<p>The derivative gives 2x+2y(dy/dx)=0. At (2,3) the gradient is −2/3 and the tangent is 2x+3y=13.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_differentiation_maclaurin?exam=further-maclaurin-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-integration": {
+    "version": "1.2.0",
+    "anchor": "fp2_integration_surfaces",
+    "lessonIds": [
+      "fp2_integration_hyperbolic",
+      "fp2_integration_techniques",
+      "fp2_integration_inverse",
+      "fp2_integration_reduction",
+      "fp2_integration_trigonometric",
+      "fp2_integration_further_reductions",
+      "fp2_integration_arcs",
+      "fp2_integration_parametric_polar",
+      "fp2_integration_surfaces",
+      "fp2_integration_rectangles",
+      "fp2_integration_limits",
+      "fp2_integration_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_integration_surfaces#lab-integration",
+    "section": {
+      "id": "lab-integration",
+      "title": "Choose the area element and bounds for a surface of revolution",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-integration-explore",
+          "model": "integration"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-integration-challenge",
+          "title": "Challenge · Choose the area element and bounds for a surface of revolution",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-surface-slant",
+              "title": "Find the curved surface area",
+              "prompt": "<p>Rotate the segment y = 2x, 0 ≤ x ≤ 3, about the x-axis. Give the exact slant length and curved surface area. Exclude the circular end.</p>",
+              "fields": [
+                {
+                  "key": "length",
+                  "label": "Slant length",
+                  "expected": "3*sqrt(5)",
+                  "type": "number"
+                },
+                {
+                  "key": "area",
+                  "label": "Curved surface area",
+                  "expected": "18*pi*sqrt(5)",
+                  "type": "number",
+                  "constant": {
+                    "kind": "pi"
+                  }
+                }
+              ],
+              "hint": "<p>The element of arc length is √5 times dx.</p>",
+              "solution": "<p>The length is 3√5. The integral of 2π times 2x times √5 from 0 to 3 is 18π√5.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-reduction-coefficient",
+              "title": "Find the reduction relationship",
+              "prompt": "<p>For n ≥ 1, \\(I_n\\) is the integral of \\(x^n e^x\\) from 0 to 1. Write \\(I_n=e-C(n)I_{n-1}\\). Give C(n) and the exact value of \\(I_1\\).</p>",
+              "fields": [
+                {
+                  "key": "coefficient",
+                  "label": "Coefficient C(n)",
+                  "expected": "n",
+                  "type": "polynomial",
+                  "variables": [
+                    "n"
+                  ]
+                },
+                {
+                  "key": "first",
+                  "label": "Value of I₁",
+                  "expected": "1",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Use integration by parts, differentiating x to the power n.</p>",
+              "solution": "<p>The boundary term is e, and C(n)=n. Since \\(I_0=e-1\\), the value of \\(I_1\\) is 1.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_integration_surfaces?exam=further-integration-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-complex": {
+    "version": "1.2.0",
+    "anchor": "fp2_complex_roots",
+    "lessonIds": [
+      "fp2_complex_powers",
+      "fp2_complex_roots",
+      "fp2_complex_angles",
+      "fp2_complex_polynomials",
+      "fp2_complex_harmonics",
+      "fp2_complex_unity",
+      "fp2_complex_sums",
+      "fp2_complex_infinite",
+      "fp2_complex_binomial",
+      "fp2_complex_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_complex_roots#lab-complex",
+    "section": {
+      "id": "lab-complex",
+      "title": "Construct every root on an Argand diagram",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-complex-explore",
+          "model": "complex"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-complex-challenge",
+          "title": "Challenge · Construct every root on an Argand diagram",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-complex-argand",
+              "title": "Give all four roots and plot them",
+              "prompt": "<p>Solve \\(z^4=81\\). Give the full set of roots. The positive real root is marked on the diagram. Plot the other three roots in anticlockwise order after it. Use the real coordinate first and imaginary coefficient second.</p>",
+              "fields": [
+                {
+                  "key": "set",
+                  "label": "Full set of roots",
+                  "expected": "3,3*i,-3,-3*i",
+                  "type": "pairs",
+                  "dimension": 2,
+                  "complex": true
+                },
+                {
+                  "key": "roots",
+                  "label": "Real and imaginary coordinates of the remaining roots",
+                  "expected": "0,-3,0;3,0,-3",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 3
+                }
+              ],
+              "hint": "<p>Divide the argument increments for the fourth power by four.</p>",
+              "solution": "<p>The roots in order are 3, 3i, −3 and −3i.</p>",
+              "workspace": {
+                "kind": "points",
+                "field": "roots",
+                "original": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "close": true
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-complex-total",
+              "title": "Find the product of the roots",
+              "prompt": "<p>For the same equation, give the sum of all the roots and their product.</p>",
+              "fields": [
+                {
+                  "key": "sum",
+                  "label": "Sum of the four roots",
+                  "expected": "0",
+                  "type": "number"
+                },
+                {
+                  "key": "product",
+                  "label": "Product of the four roots",
+                  "expected": "-81",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Use the monic polynomial z⁴−81 and the relationship to its coefficients.</p>",
+              "solution": "<p>The sum is zero. The product is the constant term (the degree is even), −81.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_complex_roots?exam=further-complex-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-fp2-ode": {
+    "version": "1.2.0",
+    "anchor": "fp2_ode_forcing",
+    "lessonIds": [
+      "fp2_ode_first",
+      "fp2_ode_further_first",
+      "fp2_ode_complementary",
+      "fp2_ode_forcing",
+      "fp2_ode_oscillations",
+      "fp2_ode_overlap",
+      "fp2_ode_conditions",
+      "fp2_ode_models",
+      "fp2_ode_substitutions",
+      "fp2_ode_dependent",
+      "fp2_ode_independent",
+      "fp2_ode_mixed"
+    ],
+    "path": "/courses/maths4u-9231-fp2/topics/fp2_ode_forcing#lab-ode",
+    "section": {
+      "id": "lab-ode",
+      "title": "Choose a particular solution when resonance occurs",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-ode-explore",
+          "model": "ode"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-ode-challenge",
+          "title": "Challenge · Choose a particular solution when resonance occurs",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-ode-resonance",
+              "title": "Build the resonant term and use initial data",
+              "prompt": "<p>The equation is \\(y''-2y'+y=e^x\\) with y(0)=1 and y′(0)=3. Write the solution as \\((A+Bx+Cx^2)e^x\\). Give A, B and C.</p>",
+              "fields": [
+                {
+                  "key": "a",
+                  "label": "Coefficient A",
+                  "expected": "1",
+                  "type": "number"
+                },
+                {
+                  "key": "b",
+                  "label": "Coefficient B",
+                  "expected": "2",
+                  "type": "number"
+                },
+                {
+                  "key": "c",
+                  "label": "Coefficient C",
+                  "expected": "1/2",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>If y = eˣu, the left side reduces to eˣu″.</p>",
+              "solution": "<p>Then u″ = 1, so C=1/2. Since y(0)=A and y′(0)=A+B, A=1 and B=2.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-ode-family",
+              "title": "Recognise a repeated-root family",
+              "prompt": "<p>The auxiliary equation is \\((r-2)^2=0\\). Which expression is the complementary function?</p>",
+              "fields": [
+                {
+                  "key": "family",
+                  "label": "Complementary function",
+                  "expected": "repeated",
+                  "type": "choice",
+                  "options": {
+                    "repeated": "<p>\\((A+Bx)e^{2x}\\)</p>",
+                    "double": "<p>\\((A+B)e^{2x}\\)</p>",
+                    "oscillates": "<p>\\(A\\cos(2x)+B\\sin(2x)\\)</p>"
+                  }
+                }
+              ],
+              "hint": "<p>Two independent terms are needed.</p>",
+              "solution": "<p>A repeated root contributes both exp(2x) and x exp(2x).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-fp2/topics/fp2_ode_forcing?exam=further-ode-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-stats-crv": {
+    "version": "1.2.0",
+    "anchor": "stats_crv_cdf",
+    "lessonIds": [
+      "stats_crv_density",
+      "stats_crv_piecewise_pdf",
+      "stats_crv_cdf",
+      "stats_crv_quantiles",
+      "stats_crv_moments",
+      "stats_crv_infinite",
+      "stats_crv_monotone",
+      "stats_crv_decreasing",
+      "stats_crv_piecewise",
+      "stats_crv_mixed"
+    ],
+    "path": "/courses/maths4u-9231-statistics/topics/stats_crv_cdf#lab-density",
+    "section": {
+      "id": "lab-density",
+      "title": "Construct a cumulative function and read its support",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-density-explore",
+          "model": "density"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-density-challenge",
+          "title": "Challenge · Construct a cumulative function and read its support",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-density-normalise",
+              "title": "Normalise a density and give its cumulative expression",
+              "prompt": "<p>The density is f(x)=kx for 0 ≤ x ≤ 4 and zero otherwise. Give k and an expression for F(x) on the support. Give F(−1) and F(5) as well.</p>",
+              "fields": [
+                {
+                  "key": "normal",
+                  "label": "Constant k",
+                  "expected": "1/8",
+                  "type": "number"
+                },
+                {
+                  "key": "cdf",
+                  "label": "F(x) on the support",
+                  "expected": "x^2/16",
+                  "type": "polynomial",
+                  "variables": [
+                    "x"
+                  ]
+                },
+                {
+                  "key": "below",
+                  "label": "F(−1)",
+                  "expected": "0",
+                  "type": "number"
+                },
+                {
+                  "key": "above",
+                  "label": "F(5)",
+                  "expected": "1",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Integrate the density across the support and use total probability one.</p>",
+              "solution": "<p>The integral of kx from 0 to 4 is 8k, so k=1/8. The CDF on the support is x²/16, with outside values 0 and 1.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-density-probability",
+              "title": "Compute an interval probability and a point probability",
+              "prompt": "<p>For the same density, give P(1 ≤ X ≤ 3) and P(X = 3) exactly.</p>",
+              "fields": [
+                {
+                  "key": "between",
+                  "label": "Probability over the interval",
+                  "expected": "1/2",
+                  "type": "number"
+                },
+                {
+                  "key": "single",
+                  "label": "Probability at the single point",
+                  "expected": "0",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Use the difference of the cumulative function at the two endpoints.</p>",
+              "solution": "<p>The change is 9/16−1/16=1/2. A point has probability zero.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-statistics/topics/stats_crv_cdf?exam=further-density-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-stats-inference": {
+    "version": "1.2.0",
+    "anchor": "stats_inference_choose_test",
+    "lessonIds": [
+      "stats_inference_sampling",
+      "stats_inference_hypotheses",
+      "stats_inference_one_sample",
+      "stats_inference_pooling",
+      "stats_inference_pooled",
+      "stats_inference_paired",
+      "stats_inference_normal",
+      "stats_inference_intervals",
+      "stats_inference_differences",
+      "stats_inference_interval_problems",
+      "stats_inference_choose_test",
+      "stats_inference_mixed"
+    ],
+    "path": "/courses/maths4u-9231-statistics/topics/stats_inference_choose_test#lab-inference",
+    "section": {
+      "id": "lab-inference",
+      "title": "Select a reference distribution and interpret a test",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-inference-explore",
+          "model": "inference"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-inference-challenge",
+          "title": "Challenge · Select a reference distribution and interpret a test",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-inference-unknown",
+              "title": "Decide how the unknown variance changes the test",
+              "prompt": "<p>Sixteen independent observations from a normal population have sample mean 55 and sample standard deviation 8. The population variance is unknown. Test a null mean of 50 against a greater mean. Give the reference family, the degrees of freedom and the observed statistic.</p>",
+              "fields": [
+                {
+                  "key": "ref",
+                  "label": "Reference family",
+                  "expected": "t",
+                  "type": "choice",
+                  "options": {
+                    "z": "<p>Standard normal</p>",
+                    "t": "<p>Student t</p>",
+                    "chi": "<p>Chi-square</p>"
+                  }
+                },
+                {
+                  "key": "df",
+                  "label": "Degrees of freedom",
+                  "expected": "15",
+                  "type": "number"
+                },
+                {
+                  "key": "statistic",
+                  "label": "Observed test statistic",
+                  "expected": "5/2",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Use the sample standard deviation with the sample size.</p>",
+              "solution": "<p>The reference family is t with 15 degrees of freedom. The standard error is 2 and the statistic is 2.5.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-inference-decision",
+              "title": "Match the decision to a contextual claim",
+              "prompt": "<p>The upper critical value is 1.753 at the 5% level. The observed statistic is 2.5. Choose the conclusion about the population mean.</p>",
+              "fields": [
+                {
+                  "key": "decision",
+                  "label": "Conclusion",
+                  "expected": "reject",
+                  "type": "choice",
+                  "options": {
+                    "reject": "<p>Reject the null. There is evidence that the population mean is greater than 50.</p>",
+                    "accept": "<p>There is insufficient evidence that the mean is greater than 50.</p>",
+                    "equal": "<p>The data prove that the mean is exactly 50.</p>"
+                  }
+                }
+              ],
+              "hint": "<p>Compare the statistic to the given upper critical value.</p>",
+              "solution": "<p>The statistic exceeds the critical value. At the stated level, the sample supports a population mean greater than 50.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-statistics/topics/stats_inference_choose_test?exam=further-inference-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-stats-chi2": {
+    "version": "1.2.0",
+    "anchor": "stats_chi2_contingency",
+    "lessonIds": [
+      "stats_chi2_introduction",
+      "stats_chi2_pooling",
+      "stats_chi2_specified",
+      "stats_chi2_estimated",
+      "stats_chi2_continuous",
+      "stats_chi2_normal",
+      "stats_chi2_contingency",
+      "stats_chi2_merging",
+      "stats_chi2_interpretation",
+      "stats_chi2_mixed"
+    ],
+    "path": "/courses/maths4u-9231-statistics/topics/stats_chi2_contingency#lab-chisquare",
+    "section": {
+      "id": "lab-chisquare",
+      "title": "Build expected counts and decide whether to combine classes",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-chisquare-explore",
+          "model": "chiSquare"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-chisquare-challenge",
+          "title": "Challenge · Build expected counts and decide whether to combine classes",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-chi-expected",
+              "title": "Complete the expected table and statistic",
+              "prompt": "<p>Observed counts are rows (12,8) and (8,12). Enter the 2 by 2 table of expected counts under independence, the statistic, and the degrees of freedom.</p>",
+              "fields": [
+                {
+                  "key": "expected",
+                  "label": "Expected counts by row",
+                  "expected": "10,10;10,10",
+                  "type": "matrix",
+                  "rows": 2,
+                  "columns": 2
+                },
+                {
+                  "key": "score",
+                  "label": "Chi-square statistic",
+                  "expected": "8/5",
+                  "type": "number"
+                },
+                {
+                  "key": "df",
+                  "label": "Degrees of freedom",
+                  "expected": "1",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Each expected count is row total times column total divided by grand total.</p>",
+              "solution": "<p>All expected counts are 10. The four contributions are 0.4 each, so the statistic is 1.6 with one degree of freedom.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-chi-pooled",
+              "title": "Combine a small expected class",
+              "prompt": "<p>For a goodness-of-fit test of a fully specified distribution, ordered expected counts are 3, 9 and 18. Observed counts are 2, 11 and 17. Pool the first class with its neighbour. Give the new first observed count, new first expected count, statistic and degrees of freedom.</p>",
+              "fields": [
+                {
+                  "key": "observed",
+                  "label": "First pooled observed count",
+                  "expected": "13",
+                  "type": "number"
+                },
+                {
+                  "key": "expected",
+                  "label": "First pooled expected count",
+                  "expected": "12",
+                  "type": "number"
+                },
+                {
+                  "key": "score",
+                  "label": "Chi-square statistic",
+                  "expected": "5/36",
+                  "type": "number"
+                },
+                {
+                  "key": "df",
+                  "label": "Degrees of freedom",
+                  "expected": "1",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Pool observations and expectations before calculating contributions.</p>",
+              "solution": "<p>The new first cell has observed count 13 and expected count 12. The other cell has 17 and 18. The statistic is 1/12+1/18=5/36 with one degree of freedom.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-statistics/topics/stats_chi2_contingency?exam=further-chisquare-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-stats-nonparam": {
+    "version": "1.2.0",
+    "anchor": "stats_nonparam_paired",
+    "lessonIds": [
+      "stats_nonparam_introduction",
+      "stats_nonparam_sign",
+      "stats_nonparam_paired_sign",
+      "stats_nonparam_signed",
+      "stats_nonparam_paired",
+      "stats_nonparam_signed_normal",
+      "stats_nonparam_rank_sum",
+      "stats_nonparam_rank_normal",
+      "stats_nonparam_comparison",
+      "stats_nonparam_mixed"
+    ],
+    "path": "/courses/maths4u-9231-statistics/topics/stats_nonparam_paired#lab-ranking",
+    "section": {
+      "id": "lab-ranking",
+      "title": "Rank paired differences and compare the signed totals",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-ranking-explore",
+          "model": "ranking"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-ranking-challenge",
+          "title": "Challenge · Rank paired differences and compare the signed totals",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-rank-pairs",
+              "title": "Enter the signed ranks in original order",
+              "prompt": "<p>A paired study gives differences −4, 1, 3, −2 and 8, in that order. Enter the signed rank for each difference. Give the positive rank total, the magnitude of the negative total and the smaller total.</p>",
+              "fields": [
+                {
+                  "key": "first",
+                  "label": "Signed rank for −4",
+                  "expected": "-4",
+                  "type": "number"
+                },
+                {
+                  "key": "second",
+                  "label": "Signed rank for 1",
+                  "expected": "1",
+                  "type": "number"
+                },
+                {
+                  "key": "third",
+                  "label": "Signed rank for 3",
+                  "expected": "3",
+                  "type": "number"
+                },
+                {
+                  "key": "fourth",
+                  "label": "Signed rank for −2",
+                  "expected": "-2",
+                  "type": "number"
+                },
+                {
+                  "key": "fifth",
+                  "label": "Signed rank for 8",
+                  "expected": "5",
+                  "type": "number"
+                },
+                {
+                  "key": "positive",
+                  "label": "Positive rank total",
+                  "expected": "9",
+                  "type": "number"
+                },
+                {
+                  "key": "negative",
+                  "label": "Magnitude of negative rank total",
+                  "expected": "6",
+                  "type": "number"
+                },
+                {
+                  "key": "smallest",
+                  "label": "Smaller total",
+                  "expected": "6",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Rank by absolute size first. Restore each sign after ranking.</p>",
+              "solution": "<p>The signed ranks are −4, 1, 3, −2, 5. The two absolute totals are 9 and 6, so the statistic is 6.</p>",
+              "workspace": {
+                "kind": "table",
+                "headings": [
+                  "Difference",
+                  "−4",
+                  "1",
+                  "3",
+                  "−2",
+                  "8"
+                ],
+                "row": "Signed rank",
+                "fields": [
+                  "first",
+                  "second",
+                  "third",
+                  "fourth",
+                  "fifth"
+                ]
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-rank-independent",
+              "title": "Pool and rank independent samples",
+              "prompt": "<p>Sample A contains 1, 4 and 7. Sample B contains 2, 3, 5 and 6. In a rank-sum test, give the sum of ranks for each sample after pooling.</p>",
+              "fields": [
+                {
+                  "key": "rankA",
+                  "label": "Rank sum for A",
+                  "expected": "12",
+                  "type": "number"
+                },
+                {
+                  "key": "rankB",
+                  "label": "Rank sum for B",
+                  "expected": "16",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Rank all seven values together.</p>",
+              "solution": "<p>A has ranks 1, 4, 7 with sum 12. The total of all ranks is 28, so B has rank sum 16.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-statistics/topics/stats_nonparam_paired?exam=further-ranking-transfer-0#challenge"
+        }
+      ]
+    }
+  },
+  "9231-stats-pgf": {
+    "version": "1.2.0",
+    "anchor": "stats_pgf_sums",
+    "lessonIds": [
+      "stats_pgf_construct",
+      "stats_pgf_standard",
+      "stats_pgf_coefficients",
+      "stats_pgf_moments",
+      "stats_pgf_sums",
+      "stats_pgf_transform",
+      "stats_pgf_copies",
+      "stats_pgf_modelling"
+    ],
+    "path": "/courses/maths4u-9231-statistics/topics/stats_pgf_sums#lab-pgf",
+    "section": {
+      "id": "lab-pgf",
+      "title": "Build a PGF and fill the convolution distribution",
+      "label": "Explore and challenge",
+      "minutes": 18,
+      "level": "core",
+      "requirementStatus": "required",
+      "blocks": [
+        {
+          "kind": "furtherLab",
+          "id": "lab-pgf-explore",
+          "model": "pgf"
+        },
+        {
+          "kind": "guidedChecks",
+          "id": "lab-pgf-challenge",
+          "title": "Challenge · Build a PGF and fill the convolution distribution",
+          "prompt": "<p>Use the new data below. Your workspace starts with blank answers. Try the task independently before requesting help.</p>",
+          "checks": [
+            {
+              "kind": "check",
+              "id": "further-lab-pgf-normalise",
+              "title": "Construct a PGF from one incomplete distribution",
+              "prompt": "<p>X takes values 0, 1 and 2. Its probabilities at 0 and 2 are 1/4 and 1/2. Find the missing probability and enter G(t), the PGF of X.</p>",
+              "fields": [
+                {
+                  "key": "missing",
+                  "label": "Probability of X = 1",
+                  "expected": "1/4",
+                  "type": "number"
+                },
+                {
+                  "key": "pgf",
+                  "label": "G(t) as a polynomial in t",
+                  "expected": "(1+t+2*t^2)/4",
+                  "type": "expression",
+                  "variables": [
+                    "t"
+                  ],
+                  "pgf": true
+                }
+              ],
+              "hint": "<p>The probabilities sum to one. Associate each coefficient with its outcome.</p>",
+              "solution": "<p>The missing probability is 1/4. The PGF is \\((1+t+2t^2)/4\\).</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-pgf-convolve",
+              "title": "Fill every coefficient of the sum distribution",
+              "prompt": "<p>Use X from the previous question. Independently, Y equals 0 with probability 2/3 and 1 with probability 1/3. Fill the four probability cells for X+Y taking values 0, 1, 2 and 3. Give the coefficient sum and the mean of X+Y.</p>",
+              "fields": [
+                {
+                  "key": "p0",
+                  "label": "P(X+Y = 0)",
+                  "expected": "1/6",
+                  "type": "number"
+                },
+                {
+                  "key": "p1",
+                  "label": "P(X+Y = 1)",
+                  "expected": "1/4",
+                  "type": "number"
+                },
+                {
+                  "key": "p2",
+                  "label": "P(X+Y = 2)",
+                  "expected": "5/12",
+                  "type": "number"
+                },
+                {
+                  "key": "p3",
+                  "label": "P(X+Y = 3)",
+                  "expected": "1/6",
+                  "type": "number"
+                },
+                {
+                  "key": "total",
+                  "label": "Sum of coefficients",
+                  "expected": "1",
+                  "type": "number"
+                },
+                {
+                  "key": "mean",
+                  "label": "Mean of X+Y",
+                  "expected": "19/12",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Match the exponent x+y. A middle coefficient can receive contributions from two pairs.</p>",
+              "solution": "<p>The probabilities from 0 to 3 are 1/6, 1/4, 5/12 and 1/6. They sum to 1. The expected value is 5/4+1/3=19/12.</p>",
+              "workspace": {
+                "kind": "table",
+                "headings": [
+                  "Outcome",
+                  "0",
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "row": "Probability",
+                "fields": [
+                  "p0",
+                  "p1",
+                  "p2",
+                  "p3"
+                ]
+              }
+            },
+            {
+              "kind": "check",
+              "id": "further-lab-pgf-boundary",
+              "title": "Interpret a constant generating function",
+              "prompt": "<p>For a variable Y that equals zero with probability one, give G_Y(t). Then give the probability that X+Y = 2, using the original X.</p>",
+              "fields": [
+                {
+                  "key": "pgf",
+                  "label": "G_Y(t)",
+                  "expected": "1",
+                  "type": "expression",
+                  "variables": [
+                    "t"
+                  ],
+                  "pgf": true
+                },
+                {
+                  "key": "probability",
+                  "label": "Probability of X+Y = 2",
+                  "expected": "1/2",
+                  "type": "number"
+                }
+              ],
+              "hint": "<p>Multiplying by the PGF of a constant zero leaves the original PGF unchanged.</p>",
+              "solution": "<p>The PGF is 1. The sum equals X, whose probability at 2 is 1/2.</p>",
+              "workspace": {
+                "kind": "form"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceLinks": [
+        {
+          "title": "Continue to independent written practice",
+          "href": "/courses/maths4u-9231-statistics/topics/stats_pgf_sums?exam=further-pgf-transfer-0#challenge"
+        }
+      ]
+    }
+  }
+}

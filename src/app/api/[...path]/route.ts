@@ -33,7 +33,7 @@ import { courseChoices, learningHome, openSquareLesson } from "@/lib/learning-ho
 
 import { archiveOverview, changeContentAccess, classifyImportBatch } from "@/lib/content-archive";
 import { igcsePaperFilter, igcsePaperNumbers, quadraticTopics } from "@/lib/square-model";
-import { contentPackage, packageTopic } from "@/lib/content-package-content";
+import { contentPackage, packageTopic, selectableImportVersion } from "@/lib/content-package-content";
 import { contentPackageStatus, planContentPackage, applyContentPackage, changeContentPackage } from "@/lib/content-packages";
 import { adminArchiveContext, planCourseTree, applyCourseTree, disableCourseTree, archivePresentationLessons } from '@/lib/course-tree';
 import { squarePublicLesson, squarePublicQuestion } from "@/lib/square-content";
@@ -382,7 +382,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if(parts.length===4&&method==="POST"){
         if(parts[3]==="dry-run"||parts[3]==="apply"){
           const version = url.searchParams.get("version") ?? undefined;
-          ensure(version === undefined || (key === "0580-mensuration" && version === "1.3.0"),400,"INVALID_PACKAGE_VERSION");
+          ensure(version === undefined || selectableImportVersion(key,version),400,"INVALID_PACKAGE_VERSION");
           if(parts[3]==="dry-run")return json(await planContentPackage(actor,key,version));
           return json(await applyContentPackage(actor,key,input,version));
         }

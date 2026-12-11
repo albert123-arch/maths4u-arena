@@ -250,6 +250,7 @@ import stage7NumberClarity from "../../content/original/0862/stage-7-number-clar
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
+import furtherLabEditions from "../../content/original/9231-labs/editions.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
@@ -628,6 +629,19 @@ const revisionHistory: BankRevision[]=[...bankRevisions.values(), stage7NumberCl
   addmathsSignDiscriminantRevision, addmathsPolynomialOperations, addmathsPolynomialDivision, addmathsModulusFromQuadratics,
   addmathsModulusEquations, addmathsModulusIntervals, addmathsLogarithmsPrevious, addmathsLogarithmsFoundations,
   addmathsLogarithmsEquations, addmathsStraightLinePrevious, addmathsStraightLineCoordinates];
+for (const [key, edition] of Object.entries(furtherLabEditions)) {
+  const previous = bankRevisions.get(key)?.current;
+  if (!previous || previous.version !== edition.previousVersion) throw Error(`Unexpected lab base version for ${key}`);
+  const revision = reviseLearningChapter(previous, {
+    version: edition.version,
+    lessons: previous.lessons,
+    questions: edition.questions,
+    retiredQuestions: [],
+    preserveAllQuestions: true,
+  });
+  bankRevisions.set(key, revision);
+  revisionHistory.push(revision);
+}
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
@@ -645,6 +659,18 @@ const geometryLegacyExtended = new Set([
   "polygon-angles-E5-1", "polygon-angles-E5-2", "polygon-angles-E5-3",
 ].map(key => "igcse-0580-geometry-" + key));
 export function contentPackageVersions(key:string){const latest=contentPackages.find(p=>p.key===key);return latest?[latest,...packageAncestors(latest)]:[];}
+
+const additionalMathsReleaseKeys = new Set([
+  "0606-functions", "0606-quadratics-simultaneous", "0606-factors-polynomials", "0606-equations-inequalities-graphs",
+  "0606-logarithms-exponentials", "0606-straight-line-graphs", "0606-coordinate-circle", "0606-circular-measure",
+  "0606-trigonometry", "0606-permutations-combinations",
+]);
+
+export function selectableImportVersion(key: string, version: string) {
+  if (key === "0580-mensuration" && version === "1.3.0") return true;
+  if (!additionalMathsReleaseKeys.has(key) && !key.startsWith("0862-") && !Object.hasOwn(furtherLabEditions,key)) return false;
+  return contentPackageVersions(key).some(pack => pack.version === version);
+}
 export function questionPackageVersion(p:ContentPackage,uid:string):string{
  const revision=bankRevision(p.key,p.version);
  return revision&&!revision.changed.has(uid)?questionPackageVersion(revision.previous,uid):p.version;
@@ -722,14 +748,19 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
+    const ancestors = previous ? packageAncestors(p) : [];
+    const retired = new Set([p,...ancestors].flatMap(pack => [...(bankRevision(pack.key,pack.version)?.retired ?? [])]));
+    const active = retired.size ? new Set(p.questions.map(question => question.id)) : undefined;
+    const retiredQuestions = retired.size ? [...new Set(ancestors.flatMap(pack => pack.questions
+      .filter(q => q.lesson===l.key && retired.has(q.id) && !active?.has(q.id)).map(q=>q.id)))] : [];
     return {key:l.id,code:l.key,lessonId:l.id,
     title:l.title,summary:l.summary,version:p.version,sourceProject:"arena-package-"+p.key,
     storage:"maths4u.package."+l.id,api:"learning/packages/"+l.id,
     path:"/courses/"+p.course.slug+"/topics/"+l.id,packageKey:p.key,
     compatibleVersions: previous && revision
-      ? [...new Set(packageAncestors(p).flatMap(pack=>[pack.version,...notationProgressPolicy(pack).map(r=>r.fromVersion)]))]
+      ? [...new Set(ancestors.flatMap(pack=>[pack.version,...notationProgressPolicy(pack).map(r=>r.fromVersion)]))]
       : notationProgressPolicy(p).map(r => r.fromVersion),
-    ...(previous && revision?.retired && { retiredQuestions: [...new Set(packageAncestors(p).flatMap(pack=>pack.questions.filter(q=>q.lesson===l.key&&revision.retired?.has(q.id)).map(q=>q.id)))] }),
+    ...(retiredQuestions.length && { retiredQuestions }),
     ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
   }
 }

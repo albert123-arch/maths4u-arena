@@ -18,6 +18,9 @@ export type StudyCheck = {
   fields: (SquareField & { inverseAngle?: boolean; labelHtml?: string })[];
   hint: string;
   solutionAvailable?: true;
+  workspace?: { kind: "form" }
+    | { kind: "points"; field: string; original?: [number, number][]; close?: true }
+    | { kind: "table"; headings: string[]; row: string; fields: string[] };
   followUp?: { retry?: StudyLink; independent: StudyLink };
 };
 
@@ -27,6 +30,7 @@ export type SketchCurvesVariant = { id: string; axes: string; reference: string;
 
 export type StudyBlock =
   | { kind: "guidedChecks"; id: string; title: string; prompt: string; checks: StudyCheck[] }
+  | { kind: "furtherLab"; id: string; model: import("./further-lab-model").FurtherLabId }
   | { kind: "polynomialDivision"; id: string }
   | { kind: "polynomialRemainder"; id: string }
   | { kind: "polynomialCubic"; id: string }

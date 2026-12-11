@@ -15,13 +15,13 @@ import report from "../content/original/9231-statistics/nonparam-learning-v1-ver
 type ReaderBlock={kind:string;html?:string;title?:string};
 type ReaderLesson={sections:{blocks:ReaderBlock[]}[];extraPractice:ReaderBlock[];glossary:unknown[];examples:{solution:string[];title:string}[];revision:{body:string;checks:string};description:string};
 const study:Record<keyof typeof studySource,ReaderLesson>=studySource;
-const p=contentPackage("9231-stats-nonparam");
+const p=contentPackage("9231-stats-nonparam", "1.1.0");
 const answers=(fs:ExactField[])=>Object.fromEntries(fs.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 
 test("owner Non-parametric tests preserves all 27 authored questions, four routes and the historical version",()=>{
  const old=contentPackage(p.key,"1.0.0");assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,10);assert.equal(p.questions.length,87);
  assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),old.questions.filter(q=>q.collection==="exam"));assert.deepEqual(p.assets,old.assets);assert.equal(edition.retiredQuestions.length,32);assert(edition.preserveRetiredProgress);
- assert.equal(bankRevision(p.key)!.changed.size,60);assert.equal(bankRevision(p.key)!.retired!.size,32);assert(packageAncestors(p).some(q=>q.version==="1.0.0"));
+ assert.equal(bankRevision(p.key,p.version)!.changed.size,60);assert.equal(bankRevision(p.key,p.version)!.retired!.size,32);assert(packageAncestors(p).some(q=>q.version==="1.0.0"));
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,"1.0.0"));}
  assert.equal(report.workedExamples,39);assert.equal(report.independentlyVerifiedWorkedExamples.length,39);assert.equal(report.independentlyVerifiedSourceExercises.length,86);assert.equal(report.independentFreshChecks.length,60);assert(report.independentFreshChecks.every(q=>q.verified.length));
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-statistics/nonparam-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);

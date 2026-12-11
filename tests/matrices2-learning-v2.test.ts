@@ -8,10 +8,10 @@ import {type ExactField}from "../src/lib/exact-answer";
 import {renderContent}from "../src/lib/content";
 import study from "../content/original/9231-fp2/matrices2-study-v2.json";
 import edition from "../content/original/9231-fp2/matrices2-learning-v2.json";
-const p=contentPackage("9231-fp2-matrices2");
+const p=contentPackage("9231-fp2-matrices2", "1.1.0");
 test("owner Matrices 2 v2 retains every source exercise and exact authored bank object",()=>{
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,10);assert.equal(edition.retiredQuestions.length,56);assert(edition.preserveRetiredProgress);
- const previous=contentPackage(p.key,"1.0.2");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),previous.questions.filter(q=>q.collection==="exam"));assert.equal(p.questions.filter(q=>q.collection==="exam").length,70);assert.equal(bankRevision(p.key)?.changed.size,60);assert([...bankRevision(p.key)!.changed.keys()].every(id=>id.startsWith("M4U-9231-MAT2-V2-")));
+ const previous=contentPackage(p.key,"1.0.2");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),previous.questions.filter(q=>q.collection==="exam"));assert.equal(p.questions.filter(q=>q.collection==="exam").length,70);assert.equal(bankRevision(p.key,p.version)?.changed.size,60);assert([...bankRevision(p.key,p.version)!.changed.keys()].every(id=>id.startsWith("M4U-9231-MAT2-V2-")));
  assert(previous.lessons.every(l=>p.lessons.some(n=>n.id===l.id)));
 
  const all=Object.values(study);assert.equal(all.reduce((n,l)=>n+l.examples.length,0),40);assert.equal(all.reduce((n,l)=>n+l.sections.flatMap(s=>s.blocks).filter(b=>b.kind==="check").length+l.extraPractice.length,0),107);

@@ -8,10 +8,10 @@ import {type ExactField}from "../src/lib/exact-answer";
 import {renderContent}from "../src/lib/content";
 import study from "../content/original/9231-fp2/hyperbolic-study-v2.json";
 import edition from "../content/original/9231-fp2/hyperbolic-learning-v2.json";
-const p=contentPackage("9231-fp2-hyperbolic");
+const p=contentPackage("9231-fp2-hyperbolic", "1.1.0");
 test("owner Hyperbolic v2 retains every source exercise and exact authored bank object",()=>{
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,8);assert.equal(edition.retiredQuestions.length,48);assert(edition.preserveRetiredProgress);
- const previous=contentPackage(p.key,"1.0.1");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),previous.questions.filter(q=>q.collection==="exam"));assert.equal(p.questions.filter(q=>q.collection==="exam").length,50);assert.equal(bankRevision(p.key)?.changed.size,48);assert([...bankRevision(p.key)!.changed.keys()].every(id=>id.startsWith("M4U-9231-HYP-V2-")));
+ const previous=contentPackage(p.key,"1.0.1");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),previous.questions.filter(q=>q.collection==="exam"));assert.equal(p.questions.filter(q=>q.collection==="exam").length,50);assert.equal(bankRevision(p.key,p.version)?.changed.size,48);assert([...bankRevision(p.key,p.version)!.changed.keys()].every(id=>id.startsWith("M4U-9231-HYP-V2-")));
  assert(previous.lessons.every(l=>p.lessons.some(n=>n.id===l.id)));
  assert(p.lessons.at(-1)!.before.includes("first-order differential equations"));
  const all=Object.values(study);assert.equal(all.reduce((n,l)=>n+l.examples.length,0),29);assert.equal(all.reduce((n,l)=>n+l.sections.flatMap(s=>s.blocks).filter(b=>b.kind==="check").length+l.extraPractice.length,0),76);

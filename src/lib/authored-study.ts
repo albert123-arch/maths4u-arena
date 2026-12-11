@@ -60,6 +60,7 @@ import binomialGeometricStage12CStudy from "../../content/original/9709-s1/binom
 import normal from "../../content/original/9709-s1/normal-study.json";
 import normalStage12CStudy from "../../content/original/9709-s1/normal-stage12c-study.json";
 import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
+import furtherLabStudy from "../../content/original/9231-labs/study.json";
 import previous9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
 import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study-v2.json";
 import previous9231Fp1Rational from "../../content/original/9231-fp1/rational-study.json";
@@ -734,10 +735,21 @@ const ratioReviewChecks: AuthoredCheck[] = [
   },
 ];
 
+type FurtherLabStudy = { version: string; anchor: string; lessonIds: string[]; path: string; section: AuthoredLesson["sections"][number] };
+const furtherLabByLesson = new Map(Object.values(furtherLabStudy as unknown as Record<string, FurtherLabStudy>)
+  .flatMap(chapter => chapter.lessonIds.map(id => [id,chapter] as const)));
+
 function lessonById(id: string, version?: string) {
   const raw = rawLessonById(id, version);
   if (!raw) return undefined;
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
+  const lab = furtherLabByLesson.get(id);
+  if (lab && (!version || version === lab.version)) {
+    if (id === lab.anchor) return { ...raw, sections: [...raw.sections,lab.section] };
+    return { ...raw, sections: raw.sections.map((section,index) => index === raw.sections.length-1
+      ? { ...section, studyLinks: [...(section.studyLinks ?? []), { title: lab.section.title, href: lab.path }] }
+      : section) };
+  }
   version = studyPilotVersion(id, version);
   const trail = ratioStudyTrail[id];
   if (!trail || (version !== trail.version
@@ -815,7 +827,8 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
     ...(check.followUp && { followUp: check.followUp }),
-    ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(check.id) && { solutionAvailable: true as const }),
+    ...(check.workspace && { workspace: check.workspace }),
+    ...(/^(?:further-lab-|roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };
 }
@@ -1002,9 +1015,11 @@ export function studyCheckSolution(lessonId: string, id: string, version?: strin
     const variant = geometryLabVariant(lessonId, id, version);
     return variant ? renderContent(variant.solution) : undefined;
   }
-  if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(id)) return undefined;
+  if (!/^(?:further-lab-|roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
+    ?? lesson?.sections.flatMap(section => section.blocks.flatMap(block => block.kind === "guidedChecks" ? block.checks : []))
+      .find(block => block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);
   return check?.kind === "check" ? renderContent(check.solution) : undefined;
 }

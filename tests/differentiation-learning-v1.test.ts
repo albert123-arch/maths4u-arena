@@ -11,14 +11,14 @@ import {type ExactField} from "../src/lib/exact-answer";
 import study from "../content/original/9231-fp2/differentiation-study-v1.json";
 import edition from "../content/original/9231-fp2/differentiation-learning-v1.json";
 import report from "../content/original/9231-fp2/differentiation-learning-v1-verification.json";
-const p=contentPackage("9231-fp2-differentiation");
+const p=contentPackage("9231-fp2-differentiation", "1.1.0");
 const answers=(fs:ExactField[])=>Object.fromEntries(fs.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 const check=(lid:string,id:string,a:Record<string,string>)=>gradeStudyCheck("fp2_differentiation_"+lid,"fp2-differentiation-v1-"+id,a,p.version);
 
 test("owner Differentiation preserves all 77 authored questions, six routes and historical versions",()=>{
  const old=contentPackage(p.key,"1.0.1");assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,9);assert.equal(p.questions.length,131);
  assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),old.questions.filter(q=>q.collection==="exam"));assert.deepEqual(p.assets,old.assets);assert.equal(edition.retiredQuestions.length,48);assert(edition.preserveRetiredProgress);
- assert.equal(bankRevision(p.key)!.changed.size,54);assert.equal(bankRevision(p.key)!.retired!.size,48);assert(packageAncestors(p).some(q=>q.version==="1.0.1"));
+ assert.equal(bankRevision(p.key,p.version)!.changed.size,54);assert.equal(bankRevision(p.key,p.version)!.retired!.size,48);assert(packageAncestors(p).some(q=>q.version==="1.0.1"));
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,"1.0.1"));}
  assert.equal(report.workedExamples,29);assert.equal(report.independentlyCheckedSourceExamples.length,29);assert.equal(report.independentlyCheckedSourceExercises.length,76);assert.equal(report.independentFreshChecks.length,54);assert(report.independentFreshChecks.every(q=>q.verified.length));
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-fp2/differentiation-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);

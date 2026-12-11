@@ -14,13 +14,13 @@ import report from "../content/original/9231-statistics/inference-learning-v1-ve
 type ReaderBlock={kind:string;html?:string;title?:string};
 type ReaderLesson={sections:{blocks:ReaderBlock[]}[];extraPractice:ReaderBlock[];glossary:unknown[];examples:{solution:unknown[];title:string}[];revision:{body:string};description:string};
 const study:Record<keyof typeof studySource,ReaderLesson>=studySource;
-const p=contentPackage("9231-stats-inference");
+const p=contentPackage("9231-stats-inference", "1.1.0");
 const answers=(fs:ExactField[])=>Object.fromEntries(fs.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 
 test("owner Inferential statistics preserves all 67 authored questions, six routes and historical versions",()=>{
  const old=contentPackage(p.key,"1.0.0");assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,12);assert.equal(p.questions.length,139);
  assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),old.questions.filter(q=>q.collection==="exam"));assert.deepEqual(p.assets,old.assets);assert.equal(edition.retiredQuestions.length,48);assert(edition.preserveRetiredProgress);
- assert.equal(bankRevision(p.key)!.changed.size,72);assert.equal(bankRevision(p.key)!.retired!.size,48);assert(packageAncestors(p).some(q=>q.version==="1.0.0"));
+ assert.equal(bankRevision(p.key,p.version)!.changed.size,72);assert.equal(bankRevision(p.key,p.version)!.retired!.size,48);assert(packageAncestors(p).some(q=>q.version==="1.0.0"));
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,"1.0.0"));}
  assert.equal(report.workedExamples,42);assert.equal(report.independentlyVerifiedWorkedExamples.length,42);assert.equal(report.independentlyVerifiedSourceExercises.length,102);assert.equal(report.independentFreshChecks.length,72);assert(report.independentFreshChecks.every(q=>q.verified.length));
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-statistics/inference-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);

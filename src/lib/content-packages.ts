@@ -87,11 +87,15 @@ async function plan(client:Client,p:ContentPackage){
   if (previous && state && !release) {
     const approved = await packageReleaseMembers(previous, client);
     const previousIds=new Set(previous.questions.map(q=>q.id)),priorRecords=records.filter(r=>previousIds.has(r.legacyId));
-    const historical=records.filter(r=>!previousIds.has(r.legacyId)),retired=retiredLearningChecks(p);
-    const historicalApprovals=historical.length?await Promise.all(packageAncestors(previous).map(pack=>packageReleaseMembers(pack,client))):[];
+    const historical=records.filter(r=>!previousIds.has(r.legacyId));
+    const ancestors=historical.length ? packageAncestors(previous) : [];
+    // An additive edition can follow an edition that archived practice checks.
+    // Recognise those released identities without retiring them or resetting their progress again.
+    const historicalRetirements=new Set([p,previous,...ancestors].flatMap(pack=>[...retiredLearningChecks(pack)]));
+    const historicalApprovals=await Promise.all(ancestors.map(pack=>packageReleaseMembers(pack,client)));
     ensure(state.version === previous.version && state.fingerprint === packageFingerprint(previous)
       && priorRecords.length === previous.questions.length
-      && historical.every(r=>retired.has(r.legacyId)&&r.task.archivedAt&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt&&r.task.versions[0]?.sourceUid===r.legacyId&&historicalApprovals.some(members=>matchesPackageMember(r,members)))
+      && historical.every(r=>historicalRetirements.has(r.legacyId)&&r.task.archivedAt&&r.task.origin==="ORIGINAL"&&r.task.originManual&&!r.task.examArchivedAt&&r.task.versions[0]?.sourceUid===r.legacyId&&historicalApprovals.some(members=>matchesPackageMember(r,members)))
       && priorRecords.every(r=>matchesPackageMember(r,approved)), 409, "BANK_REVISION_BASE_CHANGED");
   }
   const retiredIds = retiredLearningChecks(p);

@@ -11,13 +11,13 @@ import {type ExactField}from"../src/lib/exact-answer";
 import study from "../content/original/9231-fp2/integration-study-v1.json";
 import edition from "../content/original/9231-fp2/integration-learning-v1.json";
 import verification from "../content/original/9231-fp2/integration-learning-v1-verification.json";
-const p=contentPackage("9231-fp2-integration");
+const p=contentPackage("9231-fp2-integration", "1.1.0");
 const answer=(fields:ExactField[])=>Object.fromEntries(fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 
 test("Integration owner edition preserves all authored tasks, assets, historical routes and identities",()=>{
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,12);assert.equal(edition.retiredQuestions.length,48);assert(edition.preserveRetiredProgress);
  const old=contentPackage(p.key,"1.0.1");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),old.questions.filter(q=>q.collection==="exam"));assert.deepEqual(p.assets,old.assets);assert.equal(p.questions.filter(q=>q.collection==="exam").length,109);
- assert.equal(bankRevision(p.key)?.changed.size,72);assert([...bankRevision(p.key)!.changed.keys()].every(id=>id.startsWith("M4U-9231-INT-V2-")));
+ assert.equal(bankRevision(p.key,p.version)?.changed.size,72);assert([...bankRevision(p.key,p.version)!.changed.keys()].every(id=>id.startsWith("M4U-9231-INT-V2-")));
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id));assert(studyLayout(l.id,old.version));}
  assert.equal(verification.independentlyCheckedSourceExamples.length,43);assert.equal(verification.workedExamples,43);assert.equal(verification.yourTurn,24);assert.equal(verification.independentPractice,78);assert.equal(verification.stopAndThink,12);
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-fp2/integration-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);

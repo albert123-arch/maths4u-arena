@@ -11,13 +11,13 @@ import {type ExactField}from"../src/lib/exact-answer";
 import study from"../content/original/9231-fp2/complex-study-v1.json";
 import edition from"../content/original/9231-fp2/complex-learning-v1.json";
 import report from"../content/original/9231-fp2/complex-learning-v1-verification.json";
-const p=contentPackage("9231-fp2-complex");
+const p=contentPackage("9231-fp2-complex", "1.1.0");
 const answers=(fields:ExactField[])=>Object.fromEntries(fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 test("Complex Numbers owner edition preserves the complete authored bank and historical lesson routes",()=>{
  assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,10);assert.equal(p.questions.length,119);assert.equal(edition.retiredQuestions.length,40);assert(edition.preserveRetiredProgress);
  const old=contentPackage(p.key,"1.0.1"),exams=old.questions.filter(q=>q.collection==="exam");assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),exams);assert.deepEqual(p.assets,old.assets);assert.equal(exams.length,59);assert.equal(exams.reduce((n,q)=>n+q.parts.length,0),146);assert.equal(exams.reduce((n,q)=>n+q.marks,0),551);assert.equal(p.assets?.length,9);
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,old.version));}
- assert.equal(bankRevision(p.key)?.changed.size,60);assert.equal(report.workedExamples,38);assert.equal(report.independentFreshChecks.length,70);assert.equal(report.independentlyCheckedSourceExamples.length,38);assert.equal(report.yourTurn,20);assert.equal(report.independentPractice,66);assert.equal(report.stopAndThink,10);
+ assert.equal(bankRevision(p.key,p.version)?.changed.size,60);assert.equal(report.workedExamples,38);assert.equal(report.independentFreshChecks.length,70);assert.equal(report.independentlyCheckedSourceExamples.length,38);assert.equal(report.yourTurn,20);assert.equal(report.independentPractice,66);assert.equal(report.stopAndThink,10);
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-fp2/complex-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);
 });
 test("all 96 source checkpoints accept complete keys, reject missing/wrong fields and reveal the matching worked solution",()=>{

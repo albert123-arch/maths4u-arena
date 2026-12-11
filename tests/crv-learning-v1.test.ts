@@ -11,14 +11,14 @@ import {type ExactField} from "../src/lib/exact-answer";
 import study from "../content/original/9231-statistics/crv-study-v1.json";
 import edition from "../content/original/9231-statistics/crv-learning-v1.json";
 import report from "../content/original/9231-statistics/crv-learning-v1-verification.json";
-const p=contentPackage("9231-stats-crv");
+const p=contentPackage("9231-stats-crv", "1.1.0");
 const answers=(fs:ExactField[])=>Object.fromEntries(fs.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(";"):f.expected]));
 const check=(lid:string,id:string,a:Record<string,string>)=>gradeStudyCheck("stats_crv_"+lid,"fs-crv-v1-"+id,a,p.version);
 
 test("owner Continuous random variables preserves all 38 authored questions, five routes and historical versions",()=>{
  const old=contentPackage(p.key,"1.0.2");assert.equal(p.version,"1.1.0");assert.equal(p.lessons.length,10);assert.equal(p.questions.length,98);
  assert.deepEqual(p.questions.filter(q=>q.collection==="exam"),old.questions.filter(q=>q.collection==="exam"));assert.deepEqual(p.assets,old.assets);assert.equal(edition.retiredQuestions.length,40);assert(edition.preserveRetiredProgress);
- assert.equal(bankRevision(p.key)!.changed.size,60);assert.equal(bankRevision(p.key)!.retired!.size,40);assert(packageAncestors(p).some(q=>q.version==="1.0.2"));
+ assert.equal(bankRevision(p.key,p.version)!.changed.size,60);assert.equal(bankRevision(p.key,p.version)!.retired!.size,40);assert(packageAncestors(p).some(q=>q.version==="1.0.2"));
  for(const l of old.lessons){assert(p.lessons.some(q=>q.id===l.id&&q.key===l.key));assert(studyLayout(l.id,"1.0.2"));}
  assert.equal(report.workedExamples,39);assert.equal(report.independentlyVerifiedWorkedExamples.length,39);assert.equal(report.independentlyVerifiedSourceExercises.length,86);assert.equal(report.independentFreshChecks.length,60);assert(report.independentFreshChecks.every(q=>q.verified.length));
  assert.equal(createHash("sha256").update(readFileSync("content/original/9231-statistics/crv-source-v1.md")).digest("hex"),edition.sourceMarkdownSha256);

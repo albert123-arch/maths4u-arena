@@ -218,6 +218,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "hooke":
     case "mechanics":
     case "exploration":
+    case "furtherLab":
     case "parabola":
     case "completingSquare":
     case "quadraticDecision":

@@ -63,6 +63,8 @@ jobs:
         run: npx tsx --test tests/differentiation-learning-v1.test.ts
       - name: Check owner-reviewed FP1 learning editions and exact answers
         run: npx tsx --test tests/roots-learning-v3.test.ts tests/rational-learning-v2.test.ts tests/rational-domain-revision.test.ts tests/summation-learning-v2.test.ts tests/matrices1-learning-v1.test.ts tests/polar-learning-v1.test.ts tests/vectors-learning-v1.test.ts tests/induction-learning-v2.test.ts tests/spatial-vector-answer.test.ts tests/exact-constant-answer.test.ts tests/matrix-answer.test.ts tests/rational-function-answer.test.ts
+      - name: Check interactive Further Mathematics labs and Checkpoint compatibility
+        run: npx tsx --test tests/further-labs.test.ts tests/0862-checkpoint-practice.test.ts
       - name: Check teacher self-service authoring boundaries
         run: npx tsx --test tests/teacher-account.test.ts tests/teacher-authoring-model.test.ts tests/math-editor-model.test.ts
       - name: Check 9709 Pure 1 and Statistics 1 packages and complete answers
