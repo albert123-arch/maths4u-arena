@@ -160,6 +160,7 @@ import igcseStatisticsStage12G from "../../content/original/0580/statistics-stag
 import addmathsFunctions from "../../content/original/0606/functions-v1.json";
 import addmathsQuadratics from "../../content/original/0606/quadratics-simultaneous-v1.json";
 import addmathsQuadraticsCodexRoots from "../../content/original/0606/quadratics-codex-roots-bank.json";
+import addmathsQuadraticsCodexRootsExtension from "../../content/original/0606/quadratics-codex-roots-extension.json";
 import addmathsPolynomials from "../../content/original/0606/factors-polynomials-v1.json";
 import addmathsEquations from "../../content/original/0606/equations-inequalities-graphs-v1.json";
 import addmathsLogarithms from "../../content/original/0606/logarithms-exponentials-v1.json";
@@ -395,6 +396,11 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseQuestionBank(addmathsDifferentiation2, differentiation2Revision),
   reviseQuestionBank(addmathsIntegration, integrationRevision),
 ].map(revision => [revision.current.key, revision]));
+const addmathsRootsRevision = bankRevisions.get(addmathsQuadratics.key)!;
+bankRevisions.set(addmathsQuadratics.key, reviseLearningChapter(addmathsRootsRevision.current, {
+  ...addmathsQuadraticsCodexRootsExtension, lessons: addmathsQuadratics.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+}));
 const ratioPilotRevision = bankRevisions.get(stage7FractionsRatio.key)!;
 bankRevisions.set(stage7FractionsRatio.key, reviseLearningChapter(ratioPilotRevision.current, {
   ...stage7RatioOrdersBank, lessons: stage7FractionsRatio.lessons, retiredQuestions: [], preserveAllQuestions: true,
@@ -498,7 +504,7 @@ bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.cu
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
-  ratioPilotRevision];
+  ratioPilotRevision, addmathsRootsRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
