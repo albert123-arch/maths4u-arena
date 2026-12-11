@@ -40,7 +40,8 @@ export function classroomLessonSlides(summary: string, layout: { study: StudyLes
   const explanation = blocks.find(block => block.kind === "key") ?? blocks.find(block => block.kind === "text");
   const worked = blocks.find(block => block.kind === "example");
   const exampleIndex = worked?.index ?? 0, example = layout.examples[exampleIndex];
-  const checks = blocks.filter(block => block.kind === "check");
+  const checks = blocks.filter((block): block is StudyCheck & { kind: "check" } =>
+    block.kind === "check" && !block.followUp);
   const pause = checks.find(check => /stop.and.think/i.test(check.title ?? "")) ?? (checks.length > 1 ? checks[0] : undefined);
   const practice = checks.findLast(check => check.id !== pause?.id);
 

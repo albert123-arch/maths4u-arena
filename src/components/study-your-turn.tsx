@@ -30,6 +30,8 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const { fields } = check;
   const simple = fields.length === 1 && !["choice", "matrix"].includes(fields[0].type) && !fields[0].mixedNumber;
   const complete = fields.every(field => answers[field.key]?.trim());
+  const next = result?.status === "correct" && !helpUsed
+    ? check.followUp?.independent : helpUsed || result?.status === "retry" ? check.followUp?.retry : undefined;
   const actions = <>
     <Button variant="primary" disabled={busy || preview || session === "loading" || !complete} type="submit">{busy ? "Checking…" : session === "loading" ? "Preparing check…" : "Check"}</Button>
     <Button type="button" aria-expanded={hint} aria-controls={id + "-hint"} onClick={() => { if (!hint) setHelpUsed(true); setHint(!hint); }}>Hint</Button>
@@ -47,6 +49,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
       }}>{loadingSolution ? "Loading solution…" : "Worked solution"}</Button>}
   </>;
   function change(key: string, value: string) {
+    if (check.followUp && result?.status === "retry" && answers[key] !== value) setHelpUsed(true);
     setAnswers(current => ({ ...current, [key]: value }));
     setResult(null);
     setFailed(false);
@@ -135,8 +138,9 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
         <strong>{result.status === "correct" ? "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
         <MathContent html={result.feedback} />
         {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}
-        {result.checkpoint?.helpUsed && <Button type="button" disabled={loadingSolution} onClick={restart}>Start a new attempt</Button>}
+        {result.checkpoint?.helpUsed && !check.followUp?.retry && <Button type="button" disabled={loadingSolution} onClick={restart}>Start a new attempt</Button>}
       </div>}
+      {next && <p><a href={next.href}>{next.title} →</a></p>}
       {failed && <p className={styles.checkResult} data-status="retry">The answer could not be checked. Try again.</p>}
     </div>
   </form>;

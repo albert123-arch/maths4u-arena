@@ -18,7 +18,10 @@ export type StudyCheck = {
   fields: (SquareField & { inverseAngle?: boolean; labelHtml?: string })[];
   hint: string;
   solutionAvailable?: true;
+  followUp?: { retry?: StudyLink; independent: StudyLink };
 };
+
+type StudyLink = { title: string; href: string };
 
 export type SketchCurvesVariant = { id: string; axes: string; reference: string; check: StudyCheck };
 
@@ -123,7 +126,8 @@ export type StudySection = {
   syllabusTier?: "core" | "extended";
   paperNumbers?: number[];
   objectiveCodes?: string[];
-  practiceLinks?: { title: string; href: string }[];
+  practiceLinks?: StudyLink[];
+  studyLinks?: StudyLink[];
   intro: string;
   blocks: StudyBlock[];
 };

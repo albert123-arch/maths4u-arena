@@ -154,6 +154,7 @@ import addmathsKinematics from "../../content/original/0606/kinematics-study.jso
 import stage7Study from "../../content/original/0862/stage-7-study.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
+import { ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
@@ -567,7 +568,49 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
   return Object.hasOwn(lessons, id) ? lessons[id] : undefined;
 }
 
-function lessonById(id:string,version?:string){const raw=rawLessonById(id,version);return raw&&/^fm_(?:hooke|variable|momentum)_/.test(id)?hookePresentation(raw):raw;}
+const ratioReviewChecks: AuthoredCheck[] = [
+  {
+    kind: "check",
+    id: ratioWholeCheck,
+    title: "Which number counts the whole?",
+    prompt: "<p>A page has two kinds of stickers: kites and stars. For every 3 kite stickers, there are 5 star stickers. What fraction of all the stickers are kites?</p>",
+    field: { key: "answer", label: "Fraction of all the stickers", type: "number", expected: "3/8" },
+    hint: "<p>Count the kite stickers and the star stickers in one group. Use the total for the bottom number.</p>",
+    retry: [{
+      answer: "3/5",
+      feedback: "<p>Five counts just the stars. Put both parts together: 3 kites + 5 stars = 8 stickers. Use 8 for the bottom number, then try a fresh question.</p>",
+    }],
+    solution: String.raw`<p>One group has 3 kites and 8 stickers altogether. The kite stickers are \(\frac{3}{8}\) of the whole.</p>`,
+    followUp: { retry: ratioRetryLink, independent: ratioTransferLink },
+  },
+  {
+    kind: "check",
+    id: ratioWholeRetry,
+    title: "Try it with a new set",
+    prompt: "<p>A display uses only blue and white lights. For every 4 blue lights, there are 5 white lights. What fraction of all the lights are blue?</p>",
+    field: { key: "answer", label: "Fraction of all the lights", type: "number", expected: "4/9" },
+    hint: "<p>How many blue and white lights are there altogether in one group?</p>",
+    retry: [{ answer: "4/5", feedback: "<p>Five counts the white lights. Count the blue lights as part of the whole too.</p>" }],
+    solution: String.raw`<p>One group has 4 blue lights and 9 lights altogether. The fraction is \(\frac{4}{9}\).</p>`,
+    followUp: { independent: ratioTransferLink },
+  },
+];
+
+function lessonById(id: string, version?: string) {
+  const raw = rawLessonById(id, version);
+  if (!raw) return undefined;
+  if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
+  const trail = ratioStudyTrail[id];
+  if (!trail || version !== trail.version) return raw;
+  return {
+    ...raw,
+    sections: raw.sections.map(section => section.id === trail.section ? {
+      ...section,
+      studyLinks: trail.links,
+      blocks: id === "lower-0862-s7-ratio-proportion" ? [...section.blocks, ...ratioReviewChecks] : section.blocks,
+    } : section),
+  };
+}
 
 export function hasOriginalRevisionStudy(lessonId: string) {
   return Object.hasOwn(crossTopic, lessonId);
@@ -631,6 +674,7 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
     title: check.title,
     prompt: renderContent(check.prompt + precisionTip),
     hint: renderContent(check.hint),
+    ...(check.followUp && { followUp: check.followUp }),
     ...(/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(check.id) && { solutionAvailable: true as const }),
     fields,
   };

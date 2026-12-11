@@ -9,8 +9,9 @@ import { gradeSquare, squareQuestion } from "../src/lib/square-content";
 import { answerFormat } from "../src/lib/square-presentation";
 import { automaticPoints } from "../src/lib/works";
 import { splitWholeItems } from "../src/lib/ratio-proportion-model";
-import { studyLayout, studyRevision } from "../src/lib/authored-study";
+import { gradeStudyCheck, studyLayout, studyRevision } from "../src/lib/authored-study";
 import { classroomLessonSlides } from "../src/lib/classroom-presentation";
+import { ratioReviewSuggestion, ratioStudyTrail, ratioWholeCheck, ratioWholeRetry, ratioMixedLink } from "../src/lib/stage7-ratio-review";
 
 test("0862 stages use separate school routes and can import twelve practice pairs per lesson", () => {
   for (const stage of [7, 8, 9]) {
@@ -82,4 +83,40 @@ test("the ratio pilot preserves the old bank and puts the lab only in the new le
     assert(gradeSquare(question, { answer: correct }).correct);
     assert(!gradeSquare(question, { answer: unsimplified }).correct);
   }
+});
+
+test("the ratio review connects existing Stage 7 sections and grades two distinct fraction questions", () => {
+  for (const [id, trail] of Object.entries(ratioStudyTrail)) {
+    const layout = studyLayout(id, packageTopic(id)!.version)!;
+    assert.deepEqual(layout.study.sections.find(section => section.id === trail.section)?.studyLinks, trail.links);
+    for (const link of trail.links) {
+      if (!link.href.startsWith("/")) continue;
+      const [target, anchor] = link.href.split("#");
+      const uid = target.split("/").at(-1)!.split("?")[0], version = packageTopic(uid)!.version;
+      if (anchor?.startsWith("study-check-")) {
+        const checkId = anchor.slice("study-check-".length);
+        assert(studyLayout(uid, version)?.study.sections.some(s => s.blocks.some(b => b.kind === "check" && b.id === checkId)));
+      } else if (anchor !== "practice") {
+        assert(studyLayout(uid, version)?.study.sections.some(s => s.id === anchor));
+      }
+    }
+  }
+  const id = "lower-0862-s7-ratio-proportion", version = "1.1.0";
+  assert.equal(gradeStudyCheck(id, ratioWholeCheck, "6/16", version)?.status, "correct");
+  assert.match(gradeStudyCheck(id, ratioWholeCheck, "0.6", version)?.feedback ?? "", /3 kites \+ 5 stars = 8 stickers/);
+  assert.equal(gradeStudyCheck(id, ratioWholeRetry, "4/9", version)?.status, "correct");
+  assert.equal(gradeStudyCheck(id, ratioWholeRetry, "3/8", version)?.status, "retry");
+  assert.equal(gradeStudyCheck(id, ratioWholeCheck, "3/8", "1.0.0"), undefined);
+  assert.match(ratioMixedLink.href, new RegExp("\\?item=" + id + "-camera-0#practice$"));
+  assert.equal(squareQuestion(id + "-camera-0", id, version).fields.length, 0);
+});
+
+test("ratio review offers a fresh check after help and dates only the latest independent success", () => {
+  const original = { id: ratioWholeCheck, eventKey: "first", checkedAt: 100, helpUsed: false, correct: false };
+  const fresh = { id: ratioWholeRetry, eventKey: "second", checkedAt: 200, helpUsed: false, correct: true };
+  assert.equal(ratioReviewSuggestion({}), undefined);
+  assert.deepEqual(ratioReviewSuggestion({ [original.id]: original }), { reviewAt: null });
+  assert.deepEqual(ratioReviewSuggestion({ [original.id]: {...original, correct: true, helpUsed: true} }), { reviewAt: null });
+  assert.deepEqual(ratioReviewSuggestion({ [original.id]: original, [fresh.id]: fresh }), { reviewAt: 200 + 604_800_000 });
+  assert.deepEqual(ratioReviewSuggestion({ [original.id]: {...original, checkedAt: 300}, [fresh.id]: fresh }), { reviewAt: null });
 });

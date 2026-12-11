@@ -116,6 +116,11 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
               {section.practiceLinks.map(link => <a key={link.href} href={link.href}>{link.title}</a>)}
             </nav>
           ) : null}
+          {section.studyLinks?.length ? (
+            <nav aria-label="Continue this skill" className={styles.related}>
+              {section.studyLinks.map(link => <a key={link.href} href={link.href}>{link.title}</a>)}
+            </nav>
+          ) : null}
           {index === sections.length - 1 && children}
           {index === sections.length - 1 && related?.length ? (
             <nav data-reading-extra aria-label="Related topics" className={styles.related}>

@@ -498,3 +498,11 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 The pilot adds five independent tasks, five fresh variants and a separate written transfer problem. The ratio field requires the simplest form in the stated order. Written explanations use indicative marking criteria. The isolated import kept 176 earlier tasks, their versions, mappings and the four lesson records. Nine groups of progress and related rows matched before and after the import. Reapplying returned `ALREADY_APPLIED` with 187 skips.
 
 Eleven focused tests, TypeScript and ESLint passed. Local Webpack and Chromium checks covered the guest at 375 px, the student at 1280 px, touch and keyboard input, a saved answer after reload, a fresh written variant, Classroom Mode and a worked solution in View as student. The revision sheet printed as one A4 page.
+
+## Cambridge 0862 Stage 7 · Ratio review · 11 December 2026
+
+The existing lessons now connect fractions of a whole, sharing in a ratio, recovering the whole from one colour, and probability. Two new formative checks distinguish the ratio of two parts from the fraction of the whole. A pupil who uses the other part as the denominator gets a worked step and a fresh question. An independent answer links to the existing one-colour transfer question.
+
+[Ratio Review](http://127.0.0.1:3197/courses/maths4u-0862-stage-7/topics/lower-0862-s7-ratio-proportion#review) uses the existing checkpoint timestamp to calculate a review date seven days after independent success. The next-lesson transfer, probability question and end-of-unit camera task stay available in programme order before a check and in View as student. The lesson routes, question bank and Classroom Mode sequence are retained.
+
+Fourteen focused tests, TypeScript and ESLint passed. Local Chromium verified the 375 px guest and 1280 px student routes, return links, reload, equivalent fractions, and a single stored event for repeated submission. View as student returned feedback with no changes to the synthetic teacher or student's checkpoints, practice, attempts, automatic points or reviews.
