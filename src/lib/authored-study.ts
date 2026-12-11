@@ -170,6 +170,7 @@ import igcseTime from "../../content/original/0580/time-study.json";
 import igcseCalculator from "../../content/original/0580/using-a-calculator-study.json";
 import igcsePercentages from "../../content/original/0580/percentages-study.json";
 import igcseRates from "../../content/original/0580/rates-study.json";
+import igcseRatesStage12GStudy from "../../content/original/0580/rates-stage12g-study.json";
 import igcseRatioProportion from "../../content/original/0580/ratio-proportion-study.json";
 import igcseRatioProportionStage12GStudy from "../../content/original/0580/ratio-proportion-stage12g-study.json";
 import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accuracy-study.json";
@@ -308,7 +309,7 @@ const numberStudyEditions = {
   "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy,
     ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
     ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy,
-    ...igcseRatioProportionStage12GStudy },
+    ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 

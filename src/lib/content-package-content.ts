@@ -190,6 +190,7 @@ import igcseTime from "../../content/original/0580/time-v1.json";
 import igcseCalculator from "../../content/original/0580/using-a-calculator-v1.json";
 import igcsePercentages from "../../content/original/0580/percentages-v1.json";
 import igcseRates from "../../content/original/0580/rates-v1.json";
+import igcseRatesStage12G from "../../content/original/0580/rates-stage12g-bank.json";
 import igcseRatioProportion from "../../content/original/0580/ratio-proportion-v1.json";
 import igcseRatioProportionStage12G from "../../content/original/0580/ratio-proportion-stage12g-bank.json";
 import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accuracy-v1.json";
@@ -382,6 +383,7 @@ for (const [base, edition] of [
   [igcseEstimation, igcseEstimationStage12G],
   [igcseLimitsOfAccuracy, igcseLimitsOfAccuracyStage12G],
   [igcseRatioProportion, igcseRatioProportionStage12G],
+  [igcseRates, igcseRatesStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
