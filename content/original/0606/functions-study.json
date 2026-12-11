@@ -1541,6 +1541,11 @@
             ],
             "hint": "<p>Set the expression inside the modulus equal to both 9 and −9. Count a repeated root once.</p>",
             "solution": "<p>The two branches give \\((x+2)^2=18\\) and \\((x+2)^2=0\\). Hence the three distinct roots are \\(-2-3\\sqrt2,-2,-2+3\\sqrt2\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       }
@@ -1616,6 +1621,15 @@
           "<p>First sketch \\(y=2(x-3)^2-8\\). The vertex is \\((3,-8)\\). Set the expression to zero to get \\((x-3)^2=4\\), so the roots are \\(1\\) and \\(5\\).</p>",
           "<p>The quadratic is negative between its roots. Reflect this arc in the \\(x\\)-axis. Its new equation is \\(y=8-2(x-3)^2\\) for \\(1\\le x\\le5\\), with a smooth local maximum at \\((3,8)\\).</p>",
           "<p>Keep both outer branches. The graph touches the \\(x\\)-axis at the two sharp corners \\((1,0)\\) and \\((5,0)\\). At \\(x=0\\), \\(y=|18-8|=10\\), so label \\((0,10)\\).</p><p><img src=\"/assets/study/0606/functions/modulus-quadratic-reflection.svg\" alt=\"The dashed quadratic arc between (1,0) and (5,0) is reflected above the x-axis. Its vertex becomes (3,8), the y-intercept is (0,10), and the outer branches stay in place.\" width=\"350\" height=\"250\"></p>"
+        ]
+      },
+      {
+        "title": "Fold the negative part of a parabola",
+        "question": "<p>Sketch \\(y=\\left|{\\left(x - 3\\right)^{2} - 14}\\right|\\). Mark the intercepts and central extremum; explain which part of the original graph is reflected.</p>",
+        "solution": [
+          "<p>The original function is zero at \\(x=3\\pm\\sqrt{14}\\) and is negative between those inputs.</p>",
+          "<p>Reflect that middle arc in the x-axis. The original turning point \\((3,-14)\\) moves to \\((3,14)\\).</p>",
+          "<p>The two roots stay on the x-axis and the y-intercept is \\((0,5)\\). The outer branches stay above the x-axis.</p>"
         ]
       }
     ],
@@ -2320,6 +2334,11 @@
             ],
             "hint": "<p>Use the left branch of the parabola. The domain of its inverse is the range of the original function.</p>",
             "solution": "<p>The equation \\(7-(x-2)^2=3\\) has candidate inputs 0 and 4. The restriction \\(x\\le2\\) keeps 0. The original outputs are at most 7, so the inverse domain is \\(x\\le7\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       }
@@ -2377,6 +2396,15 @@
           "<p>Solve the quadratic for the input and then keep the stated branch.</p>",
           "<p>The equation gives \\(6\\) and \\(2\\). Keep the one that meets \\(x\\le 4\\).</p>",
           "<p>Final answer: \\(2\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the inverse of a restricted downward parabola",
+        "question": "<p>Given \\(f{\\left(x \\right)}=- 4 x^{2} + 24 x - 29\\) on \\(\\left(-\\infty, 3\\right]\\), find its inverse and state the inverse domain.</p>",
+        "solution": [
+          "<p>Rearrange y=\\(- 4 x^{2} + 24 x - 29\\) to \\((x - 3)^2=\\frac{7-y}{4}\\).</p>",
+          "<p>Choose the left branch using the original domain. Swap variables: \\(g{\\left(x \\right)}=3 - \\sqrt{\\frac{7}{4} - \\frac{x}{4}}\\).</p>",
+          "<p>The inverse domain is the range of f: \\(\\left(-\\infty, 7\\right]\\).</p>"
         ]
       }
     ],

@@ -254,6 +254,11 @@
                 "feedback": "<p>The other factor or square-root sign gives a second solution.</p>"
               }
             ]
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -319,6 +324,11 @@
                 "feedback": "<p>The other factor or square-root sign gives a second solution.</p>"
               }
             ]
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -441,6 +451,25 @@
           "<p>Take out the common factor x and use the zero-product rule.</p>",
           "<p>The factors are \\(4 x \\left(x - 3\\right)\\). The root at zero must be retained.</p>",
           "<p>Final answer: \\(\\{0, 3\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Factorise a non-monic quadratic",
+        "question": "<p>Solve \\(6 x^{2} + 13 x - 28=0\\) exactly. Choose a suitable exact method.</p>",
+        "solution": [
+          "<p>Factorise as \\(\\left(2 x + 7\\right) \\left(3 x - 4\\right)\\).</p>",
+          "<p>Each factor can be zero.</p>",
+          "<p>Roots: \\(\\left\\{- \\frac{7}{2},\\frac{4}{3}\\right\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Find both irrational roots exactly",
+        "question": "<p>Solve \\(3 x^{2} - 8 x - 2=0\\) exactly. Use the quadratic formula.</p>",
+        "solution": [
+          "<p>Put the equation in the form \\(ax^2+bx+c=0\\).</p>",
+          "<p>The discriminant is \\(88\\).</p>",
+          "<p>Substitute into \\(x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\): \\(x=\\frac{8\\pm\\sqrt{88}}{6}\\) if the discriminant is nonnegative.</p>",
+          "<p>Hence \\(\\left\\{\\frac{4}{3} - \\frac{\\sqrt{22}}{3},\\frac{4}{3} + \\frac{\\sqrt{22}}{3}\\right\\}\\).</p>"
         ]
       }
     ],
@@ -678,6 +707,11 @@
             },
             "solution": "<p>Factor the leading coefficient from the quadratic and linear terms. Complete the square inside the bracket.</p><p>The horizontal offset is \\(4\\), yielding \\(3 \\left(x - 4\\right)^{2} - 2\\).</p><p>Final answer: \\(3 \\left(x - 4\\right)^{2} - 2\\).</p>",
             "hint": "<p>Factor the leading coefficient from the quadratic and linear terms. Complete the square inside the bracket.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -754,10 +788,30 @@
             "title": "Match the three forms of a quadratic",
             "prompt": "<p>Let \\(f(x)=-2(x-4)(x+2)\\). Give the coefficients \\(b\\) and \\(c\\) in the expanded form \\(-2x^2+bx+c\\). Then find the turning point \\((h,k)\\) and enter its two coordinates.</p>",
             "fields": [
-              { "type": "number", "key": "b", "label": "Expanded coefficient b", "expected": "4" },
-              { "type": "number", "key": "c", "label": "Expanded constant c", "expected": "16" },
-              { "type": "number", "key": "h", "label": "Turning-point x-coordinate h", "expected": "1" },
-              { "type": "number", "key": "k", "label": "Turning-point y-coordinate k", "expected": "18" }
+              {
+                "type": "number",
+                "key": "b",
+                "label": "Expanded coefficient b",
+                "expected": "4"
+              },
+              {
+                "type": "number",
+                "key": "c",
+                "label": "Expanded constant c",
+                "expected": "16"
+              },
+              {
+                "type": "number",
+                "key": "h",
+                "label": "Turning-point x-coordinate h",
+                "expected": "1"
+              },
+              {
+                "type": "number",
+                "key": "k",
+                "label": "Turning-point y-coordinate k",
+                "expected": "18"
+              }
             ],
             "hint": "<p>Expand both factors before multiplying by −2. The axis of symmetry is halfway between the two roots.</p>",
             "solution": "<p>\\(-2(x-4)(x+2)=-2x^2+4x+16=-2(x-1)^2+18\\). The turning point is \\((1,18)\\). Its x-coordinate is the midpoint of the roots −2 and 4.</p>"
@@ -768,11 +822,26 @@
             "title": "Read a repeated root from the turning-point form",
             "prompt": "<p>Let \\(g(x)=3(x+2)^2\\). Give the set of distinct real roots and the y-intercept value.</p>",
             "fields": [
-              { "type": "set", "key": "roots", "label": "Distinct roots", "expected": "{-2}" },
-              { "type": "number", "key": "intercept", "label": "y-intercept value", "expected": "12" }
+              {
+                "type": "set",
+                "key": "roots",
+                "label": "Distinct roots",
+                "expected": "{-2}"
+              },
+              {
+                "type": "number",
+                "key": "intercept",
+                "label": "y-intercept value",
+                "expected": "12"
+              }
             ],
             "hint": "<p>Ask when the square is zero. For the y-intercept, use an input of zero.</p>",
             "solution": "<p>Only \\(x=-2\\) makes the square zero. It is a repeated root, counted once in the set. At \\(x=0\\), \\(g(0)=3(2)^2=12\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ],
         "studyLinks": [
@@ -832,6 +901,11 @@
             },
             "solution": "<p>The sign of the leading coefficient determines which side of the vertex is reached.</p><p>The vertex gives the maximum value \\(-5\\) and is attained.</p><p>Final answer: \\(y\\le -5\\).</p>",
             "hint": "<p>The sign of the leading coefficient determines which side of the vertex is reached.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -889,6 +963,35 @@
           "<p>The sign of the leading coefficient determines which side of the vertex is reached.</p>",
           "<p>The vertex gives the maximum value \\(5\\) and is attained.</p>",
           "<p>Final answer: \\(y\\le 5\\).</p>"
+        ]
+      },
+      {
+        "title": "Complete a square when halving gives a fraction",
+        "question": "<p>Complete the square for \\(x^{2} - 7 x + \\frac{41}{4}\\). Give exact coefficients \\(a,h,k\\).</p>",
+        "solution": [
+          "<p>Factor out \\(1\\) from the quadratic and linear terms: \\(1\\left(x^2-7x\\right)+\\frac{41}{4}\\).</p>",
+          "<p>Half the inner linear coefficient: \\(- \\frac{7}{2}\\).</p>",
+          "<p>Add and subtract its square; simplify: \\(\\left(x - \\frac{7}{2}\\right)^{2} - 2\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the maximum of a downward parabola",
+        "question": "<p>Express \\(- 2 x^{2} - 14 x - \\frac{35}{2}\\) as \\(a(x-h)^2+k\\) and state its greatest value and where it occurs.</p>",
+        "solution": [
+          "<p>Factor out \\(-2\\) from the quadratic and linear terms: \\(-2\\left(x^2+7x\\right)- \\frac{35}{2}\\).</p>",
+          "<p>Half the inner linear coefficient: \\(\\frac{7}{2}\\).</p>",
+          "<p>Add and subtract its square; simplify: \\(7 - 2 \\left(x + \\frac{7}{2}\\right)^{2}\\).</p>",
+          "<p>Because a&lt;0, the maximum is \\(7\\) at x=\\(- \\frac{7}{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch a parabola through the origin",
+        "question": "<p>Sketch \\(y=x^{2} - 6 x\\). Label the vertex, axis of symmetry and every intercept that exists.</p>",
+        "solution": [
+          "<p>Complete the square: \\(\\left(x - 3\\right)^{2} - 9\\).</p>",
+          "<p>Vertex: \\((3,-9)\\); axis x=\\(3\\).</p>",
+          "<p>x-intercepts: \\(\\left\\{0,6\\right\\}\\); y-intercept \\(0\\).</p>",
+          "<p>The graph opens up.</p>"
         ]
       }
     ],
@@ -1097,6 +1200,11 @@
                 "feedback": "<p>The vertex supplies one extreme. The question asks for the opposite extreme on this closed interval.</p>"
               }
             ]
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1361,6 +1469,15 @@
           "<p>The graph is continuous and takes every value from \\(-187\\) to \\(5\\).</p>",
           "<p>Final answer: \\(-187\\le y\\le 5\\).</p>"
         ]
+      },
+      {
+        "title": "Find the range when the vertex is outside the domain",
+        "question": "<p>Find the range of \\(f{\\left(x \\right)}=- x^{2} + 2 x + 4\\) for \\(\\left[2, 5\\right]\\). Show the relevant extreme values.</p>",
+        "solution": [
+          "<p>Vertex x=\\(1\\).</p>",
+          "<p>Endpoint values/limits: \\(4\\) and \\(-11\\).</p>",
+          "<p>On the stated domain, the range is \\(\\left[-11, 4\\right]\\).</p>"
+        ]
       }
     ],
     "extraPractice": [
@@ -1550,6 +1667,11 @@
             },
             "solution": "<p>Equal roots occur when the discriminant is zero.</p><p>The discriminant is \\(20(83-k)\\) .</p><p>Final answer: \\(83\\).</p>",
             "hint": "<p>Equal roots occur when the discriminant is zero.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1634,6 +1756,11 @@
               "label": "Solution set",
               "expected": "(-inf,2)U(2,6)"
             }
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1744,6 +1871,25 @@
           "<p>Use a negative discriminant.</p>",
           "<p>The discriminant is \\(4(k-(-16))\\) .</p>",
           "<p>Final answer: \\(k<-16\\).</p>"
+        ]
+      },
+      {
+        "title": "Find both parameter intervals",
+        "question": "<p>Find every k for which \\(x^{2} + x \\left(k - 3\\right) + 4=0\\) has two distinct real roots.</p>",
+        "solution": [
+          "<p>Identify coefficients: a=\\(1\\), b=\\(k - 3\\), c=\\(4\\).</p>",
+          "<p>Discriminant \\(k^{2} - 6 k - 7\\). Solve \\(k^{2} - 6 k - 7 &gt; 0\\).</p>",
+          "<p>Answer: \\(\\left(-\\infty, -1\\right) \\cup \\left(7, \\infty\\right)\\).</p>"
+        ]
+      },
+      {
+        "title": "Exclude the parameter that makes the equation linear",
+        "question": "<p>Find every k for which \\(x^{2} \\left(k - 3\\right) - 6 x + 2=0\\) is a quadratic with two distinct real roots.</p>",
+        "solution": [
+          "<p>Identify coefficients: a=\\(k - 3\\), b=\\(-6\\), c=\\(2\\).</p>",
+          "<p>Discriminant \\(60 - 8 k\\). Solve \\(60 - 8 k &gt; 0\\).</p>",
+          "<p>Exclude \\(\\left\\{3\\right\\}\\) because the equation is not quadratic.</p>",
+          "<p>Answer: \\(\\left(-\\infty, 3\\right) \\cup \\left(3, \\frac{15}{2}\\right)\\).</p>"
         ]
       }
     ],
@@ -1949,6 +2095,11 @@
               "label": "Solution set",
               "expected": "(-1/2,4)"
             }
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -2055,6 +2206,11 @@
             },
             "solution": "<p>Use the fact that a perfect square is non-negative.</p><p>A repeated root touches the horizontal axis. The sign elsewhere does not change.</p><p>Final answer: \\(x\\ne 7\\).</p>",
             "hint": "<p>Use the fact that a perfect square is non-negative.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -2112,6 +2268,23 @@
           "<p>Use the fact that a perfect square is non-negative.</p>",
           "<p>A repeated root touches the horizontal axis. The sign elsewhere does not change.</p>",
           "<p>Final answer: \\(x\\ne 4\\).</p>"
+        ]
+      },
+      {
+        "title": "Solve a strict quadratic inequality",
+        "question": "<p>Solve \\(x^{2} + x - 20 &gt; 0\\). Represent the complete solution set.</p>",
+        "solution": [
+          "<p>Factorise as \\((x+5)(x-4)\\).</p>",
+          "<p>The roots \\(-5\\) and \\(4\\) split the line into three intervals. Both factors have the same sign on each outer interval, so the product is positive there.</p>",
+          "<p>The inequality is strict, so the two roots are excluded. The solution is \\(x&lt;-5\\) or \\(x&gt;4\\).</p>"
+        ]
+      },
+      {
+        "title": "Recognise a one-point solution set",
+        "question": "<p>Solve \\(x^{2} - 6 x + 9 \\leq 0\\). Represent the complete solution set.</p>",
+        "solution": [
+          "<p>Rewrite as \\((x-3)^2≤0\\). Every square of a real number is nonnegative.</p>",
+          "<p>Only a square of zero is allowed. Thus the solution set is \\({3}\\).</p>"
         ]
       }
     ],
@@ -2365,6 +2538,11 @@
             ],
             "hint": "<p>Equate the two expressions for y. Substitute each root into the line equation.</p>",
             "solution": "<p>Equating gives \\(x^2-3x+2=(x-1)(x-2)=0\\). So \\(x=1\\) or \\(x=2\\). The line gives heights 2 and 5 respectively.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -2418,6 +2596,11 @@
             },
             "solution": "<p>Subtract the two outputs at the same input. Take the absolute value for the separation.</p><p>Evaluate the difference at \\(1\\).</p><p>Final answer: \\(50\\).</p>",
             "hint": "<p>Subtract the two outputs at the same input. Take the absolute value for the separation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       }
@@ -2475,6 +2658,27 @@
           "<p>Subtract the two outputs at the same input. Take the absolute value for the separation.</p>",
           "<p>Evaluate the difference at \\(0\\).</p>",
           "<p>Final answer: \\(32\\).</p>"
+        ]
+      },
+      {
+        "title": "Find exact intersections with irrational coordinates",
+        "question": "<p>Find all intersections of \\(y=x^{2} - 6 x + 2\\) and \\(y=2 x - 3\\).</p>",
+        "solution": [
+          "<p>Substitute the line into the parabola.</p>",
+          "<p>Reduced equation: \\(- x^{2} + 8 x - 5=0\\).</p>",
+          "<p>Real x-values: \\(\\left\\{4 - \\sqrt{11},\\sqrt{11} + 4\\right\\}\\).</p>",
+          "<p>Back-substitute into the linear equation and check both originals: \\(\\left\\{\\left(4 - \\sqrt{11},5 - 2 \\sqrt{11}\\right),\\left(\\sqrt{11} + 4,5 + 2 \\sqrt{11}\\right)\\right\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the midpoint, length and bisector of a chord",
+        "question": "<p>Find intersections A and B of \\(y=x^{2} - 5 x - 4\\) and \\(y=x + 1\\). Find the midpoint, exact length AB and the equation of its perpendicular bisector.</p>",
+        "solution": [
+          "<p>Solve \\(x^{2} - 6 x - 5=0\\).</p>",
+          "<p>Pairs: \\(\\left\\{\\left(3 - \\sqrt{14},4 - \\sqrt{14}\\right),\\left(3 + \\sqrt{14},\\sqrt{14} + 4\\right)\\right\\}\\).</p>",
+          "<p>Average the coordinates for midpoint \\((3,4)\\).</p>",
+          "<p>Use the distance formula to get \\(4 \\sqrt{7}\\).</p>",
+          "<p>AB has gradient 1, so the perpendicular bisector has gradient −1 and passes through the midpoint: \\(y=7 - x\\).</p>"
         ]
       }
     ],
@@ -2765,6 +2969,11 @@
             },
             "solution": "<p>Use each result to find its corresponding y-value, then check both original equations.</p><p>The admissible pairs are \\((-35,-28),\\quad (28,35)\\). Any forbidden zero in a denominator is excluded.</p><p>Final answer: \\((-35,-28),\\quad (28,35)\\).</p>",
             "hint": "<p>Use each result to find its corresponding y-value, then check both original equations.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       }
@@ -2822,6 +3031,16 @@
           "<p>Use each result to find its corresponding y-value, then check both original equations.</p>",
           "<p>The admissible pairs are \\((-12,-8),\\quad (8,12)\\). Any forbidden zero in a denominator is excluded.</p>",
           "<p>Final answer: \\((-12,-8),\\quad (8,12)\\).</p>"
+        ]
+      },
+      {
+        "title": "Use a common denominator in a simultaneous system",
+        "question": "<p>Solve \\(\\frac{x}{y}+\\frac{y}{x}=\\frac52\\) and \\(x + y=15\\). State restrictions.</p>",
+        "solution": [
+          "<p>Require x≠0, y≠0; multiply by 2xy to obtain \\(2 x^{2} - 5 x y + 2 y^{2}=0\\).</p>",
+          "<p>Reduced equation: \\(9 \\left(x - 10\\right) \\left(x - 5\\right)=0\\).</p>",
+          "<p>Real x-values: \\(\\left\\{5,10\\right\\}\\).</p>",
+          "<p>Back-substitute into the linear equation and check both originals: \\(\\left\\{\\left(5,10\\right),\\left(10,5\\right)\\right\\}\\).</p>"
         ]
       }
     ],
@@ -3082,6 +3301,11 @@
             ],
             "hint": "<p>Set the discriminant of the intersection equation equal to zero. Then use its repeated root.</p>",
             "solution": "<p>The intersection equation is \\(x^2+3x+1-c=0\\). The discriminant is \\(9-4(1-c)=5+4c\\), so \\(c=-\\frac54\\). The repeated root is \\(x=-\\frac32\\), and the curve gives \\(y=\\frac{13}{4}\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -3135,6 +3359,71 @@
             },
             "solution": "<p>The horizontal shift in the level must give a strictly positive squared offset.</p><p>The equation rearranges to \\(3 \\left(x - 10\\right)^{2}=k-(-153)\\) . Divide by the signed leading coefficient.</p><p>Final answer: \\(k>-153\\).</p>",
             "hint": "<p>The horizontal shift in the level must give a strictly positive squared offset.</p>"
+          }
+        ]
+      },
+      {
+        "id": "calculator-transfer",
+        "title": "Apply the chapter with a calculator",
+        "label": "Calculator practice",
+        "minutes": 25,
+        "level": "extension",
+        "requirementStatus": "optional",
+        "intro": "<p>Use a calculator and show your set-up. Carry full precision through the calculation and round only at the last step. Compare your written work with the solutions after trying each question.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0606-quadratics-calculator-transfer",
+            "questions": [
+              {
+                "id": "M4U-0606-QS-CALC-1",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Solve \\(7x^2-11x-4=0\\), giving both real roots to 3 significant figures.</p>",
+                "solution": "<p>Quadratic formula gives \\(x=(11\\pm\\sqrt{233})/14\\), so \\(x=-0.305\\) or \\(1.88\\). Do not round until the final result.</p>",
+                "marking": "<ul><li>M1 uses a valid exact equation or substitutes correctly into the quadratic formula.</li><li>A1 obtains both unrounded roots or the correct exact expressions.</li><li>A1 gives both roots to 3 significant figures.</li></ul>"
+              },
+              {
+                "id": "M4U-0606-QS-CALC-2",
+                "title": "Question 2",
+                "marks": 4,
+                "question": "<p>A rectangular enclosure has perimeter 31.4 m and area 51.7 m². Find its two side lengths to 3 significant figures and the maximum possible area for this perimeter to 3 significant figures.</p>",
+                "solution": "<p>The side lengths sum to 15.7 m. Solve \\(x(15.7-x)=51.7\\) to obtain 4.70 m and 11.0 m. For a fixed perimeter the area is \\(7.85^2-(x-7.85)^2\\), so the maximum is 61.6 m² to 3 significant figures.</p>",
+                "marking": "<ul><li>M1 uses the fixed sum of sides to form the quadratic.</li><li>A1 gives both side lengths to 3 significant figures.</li><li>M1 uses a valid maximum argument.</li><li>A1 gives the maximum area in square metres to 3 significant figures.</li></ul>"
+              },
+              {
+                "id": "M4U-0606-QS-CALC-3",
+                "title": "Question 3",
+                "marks": 4,
+                "question": "<p>The line \\(y=3x-2\\) meets \\(y=2x^2-7x+1\\). Find both intersections to 3 significant figures. Calculate the distance between them to 3 significant figures.</p>",
+                "solution": "<p>Equating gives \\(2x^2-10x+3=0\\). The coordinates are \\((0.321,-1.04)\\) and \\((4.68,12.0)\\) to 3 significant figures. The differences of the unrounded coordinates satisfy \\(\\Delta y=3\\Delta x\\), so the distance is \\(\\sqrt{10}\\,\\Delta x\\), or 13.8 to 3 significant figures.</p>",
+                "marking": "<ul><li>M1 forms the intersection equation.</li><li>A1 gives both intersections with correct rounding.</li><li>M1 uses the distance formula with unrounded values.</li><li>A1 gives the distance to 3 significant figures.</li></ul>"
+              },
+              {
+                "id": "M4U-0606-QS-CALC-4",
+                "title": "Question 4",
+                "marks": 4,
+                "question": "<p>Find the coordinates of the turning point of \\(y=1.4x^2-2.3x+3\\) to 3 significant figures. Classify the turning point and explain whether the graph crosses the x-axis.</p>",
+                "solution": "<p>Complete the square or use \\(h=-b/(2a)\\), giving x=0.821, y=2.06. This is a minimum because a&gt;0; the minimum is positive, so there are no real x-intercepts.</p>",
+                "marking": "<ul><li>M1 finds the vertex using the completed square or an equivalent method.</li><li>A1 gives both rounded coordinates.</li><li>E1 uses the sign of the leading coefficient to classify the vertex.</li><li>E1 uses the positive minimum to rule out an x-intercept.</li></ul>"
+              },
+              {
+                "id": "M4U-0606-QS-CALC-5",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Find the two gradients of tangents to \\(y=1.5x^2-2x+5\\) that pass through (0,2). Give gradients to 3 significant figures.</p>",
+                "solution": "<p>Equating with \\(y=mx+2\\) gives \\(1.5x^2-(2+m)x+3=0\\). The discriminant is \\((m+2)^2-18\\). Hence \\(m=-2\\pm\\sqrt{18}\\), or 2.24 and -6.24.</p>",
+                "marking": "<ul><li>M1 equates the line through the point to the curve.</li><li>M1 sets the intersection discriminant to zero.</li><li>A1 gives both gradients to 3 significant figures.</li></ul>"
+              },
+              {
+                "id": "M4U-0606-QS-CALC-6",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Solve \\(|(x-1.75)^2-5|=3\\). Give all distinct real solutions to 3 significant figures.</p>",
+                "solution": "<p>Solve \\((x-1.75)^2=8\\) or \\(=2\\). The four roots, rounded only at the end, are -1.08, 0.336, 3.16, 4.58.</p>",
+                "marking": "<ul><li>M1 splits into two signed equations.</li><li>M1 takes both square-root signs in each branch.</li><li>A1 gives all four distinct roots to 3 significant figures.</li></ul>"
+              }
+            ]
           }
         ]
       }
@@ -3192,6 +3481,15 @@
           "<p>The horizontal shift in the level must give a strictly positive squared offset.</p>",
           "<p>The equation rearranges to \\(3 \\left(x - 5\\right)^{2}=k-(-30)\\) . Divide by the signed leading coefficient.</p>",
           "<p>Final answer: \\(k>-30\\).</p>"
+        ]
+      },
+      {
+        "title": "Find a tangent and its point of contact",
+        "question": "<p>Find c for which \\(y=c + 6 x\\) is tangent to \\(y=3 x^{2} + 5\\). Find the contact point.</p>",
+        "solution": [
+          "<p>Equate the two expressions for y to obtain \\(3x^2-6x+5-c=0\\).</p>",
+          "<p>Tangency requires a repeated root, so \\(36-12(5-c)=0\\). This gives \\(c=2\\).</p>",
+          "<p>The repeated root is \\(x=1\\). Substituting into the curve gives \\(y=8\\), so the point of contact is \\((1,8)\\).</p>"
         ]
       }
     ],
