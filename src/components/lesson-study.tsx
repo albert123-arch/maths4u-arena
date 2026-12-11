@@ -244,6 +244,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "limitsLab":
     case "ratioLab":
     case "twoPartRatioLab":
+    case "massRatioLab":
     case "ratesLab":
     case "percentagesLab":
     case "calculatorLab":

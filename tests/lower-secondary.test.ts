@@ -8,7 +8,7 @@ import { igcseNumberInput } from "../src/lib/igcse-number-input";
 import { gradeSquare, squareQuestion } from "../src/lib/square-content";
 import { answerFormat } from "../src/lib/square-presentation";
 import { automaticPoints } from "../src/lib/works";
-import { splitWholeItems } from "../src/lib/ratio-proportion-model";
+import { checkMassInUnit, checkMassRatio, massInUnit, ratioPrediction, ratioSharingFigure, splitWholeItems } from "../src/lib/ratio-proportion-model";
 import { gradeStudyCheck, studyLayout, studyRevision } from "../src/lib/authored-study";
 import { classroomLessonSlides } from "../src/lib/classroom-presentation";
 import { ratioReviewSuggestion, ratioStudyTrail, ratioWholeCheck, ratioWholeRetry, ratioMixedLink } from "../src/lib/stage7-ratio-review";
@@ -119,4 +119,39 @@ test("ratio review offers a fresh check after help and dates only the latest ind
   assert.deepEqual(ratioReviewSuggestion({ [original.id]: {...original, correct: true, helpUsed: true} }), { reviewAt: null });
   assert.deepEqual(ratioReviewSuggestion({ [original.id]: original, [fresh.id]: fresh }), { reviewAt: 200 + 604_800_000 });
   assert.deepEqual(ratioReviewSuggestion({ [original.id]: {...original, checkedAt: 300}, [fresh.id]: fresh }), { reviewAt: null });
+});
+
+test("Stage 8 mass predictions accept equivalent values in grams or kilograms", () => {
+  for (const ratio of ["2:3", "300:450", ".3 : .45", "3/10 to 9/20"]) assert(checkMassRatio(ratio, 300, 450), ratio);
+  for (const ratio of ["0.3:450", "3:2", "0:0", "-2:-3", "2%:3%"]) assert(!checkMassRatio(ratio, 300, 450), ratio);
+  const figure = ratioSharingFigure([2, 3, 5], 150);
+  assert.deepEqual(figure.shares, [300, 450, 750]);
+  assert.deepEqual(figure.shares.map(grams => massInUnit(grams, "kg")), ["0.3", "0.45", "0.75"]);
+  assert(checkMassInUnit("300", 300, "g"));
+  assert(checkMassInUnit("3/10", 300, "kg"));
+  assert(checkMassInUnit("0.450", 450, "kg"));
+  assert(!checkMassInUnit("300", 300, "kg"));
+  assert(!checkMassInUnit("30%", 300, "kg"));
+  assert.deepEqual(ratioPrediction("share", { a: 2, b: 3, c: 5, k: 150 }, []).figure, figure);
+});
+
+test("Stage 8 preserves the previous package and adds the lab at the canonical lesson", () => {
+  const key = "0862-s8-fractions-ratio", id = "lower-0862-s8-ratio-proportion";
+  const old = contentPackage(key, "1.0.0"), current = contentPackage(key, "1.1.0");
+  assert.deepEqual(current.lessons, old.lessons);
+  assert.deepEqual(current.questions.slice(0, old.questions.length), old.questions);
+  const additions = current.questions.slice(old.questions.length);
+  assert.equal(additions.length, 8);
+  assert(additions.every(question => question.lesson === "ratio-proportion" && question.fields.length === 0));
+  for (const family of ["mixes", "conversion", "design", "tiles"]) {
+    assert.equal(additions.filter(question => question.family_uid === id + "-" + family).length, 2);
+  }
+  assert(!studyLayout(id, old.version)?.study.sections.some(section => section.blocks.some(block => block.kind === "massRatioLab")));
+  const layout = studyLayout(id, current.version, false)!;
+  assert.equal(layout.study.sections.find(section => section.id === "proportion")?.practiceLinks?.length, 4);
+  assert.equal(gradeStudyCheck(id, "ratio-two-part-recap", "12", current.version)?.status, "correct");
+  assert(classroomLessonSlides("Ratios", layout, undefined, "#practice")
+    .some(slide => slide.kind === "explorer" && slide.block.kind === "massRatioLab"));
+  assert.match(studyRevision(id, current.version)!.body, /<td>300<\/td>.*<td>450<\/td>.*<td>750<\/td>/);
+  assert.equal(packageTopic(id)?.path, "/courses/maths4u-0862-stage-8/topics/" + id);
 });

@@ -1,6 +1,6 @@
 import { terminatingDecimal } from "./equivalent-forms-model";
 import { calculateRational, commonDenominator, rationalText } from "./four-operations-model";
-import { checkIgcseFormat, commonDivisor, compareRationalValues } from "./igcse-answer-format";
+import { checkIgcseFormat, commonDivisor, compareRationalValues, rationalValue } from "./igcse-answer-format";
 
 export type RatioLab = "strip" | "equivalent" | "share" | "difference" | "recipe" | "linked" | "mixture" | "map" | "value" | "method";
 export type RatioControl = { key: string; label: string } & (
@@ -42,6 +42,29 @@ function quotient(numerator: number, denominator: number) {
   return terminatingDecimal(result.n, result.d) ?? rationalText(result);
 }
 
+export function ratioSharingFigure(parts: number[], perPart: number) {
+  return { kind: "strip" as const, parts, shares: parts.map(part => part * perPart) };
+}
+
+export type MassUnit = "g" | "kg";
+export function massInUnit(grams: number, unit: MassUnit) {
+  return unit === "g" ? String(grams) : quotient(grams, 1000);
+}
+
+export function checkMassInUnit(answer: string, grams: number, unit: MassUnit) {
+  return !answer.includes("%") && compareRationalValues(answer, massInUnit(grams, unit)) === 0;
+}
+
+export function checkMassRatio(answer: string, firstGrams: number, secondGrams: number) {
+  const terms = answer.split(/[:∶;]|\bto\b/i);
+  if (terms.length !== 2 || answer.includes("%")) return false;
+  const first = rationalValue(terms[0]), second = rationalValue(terms[1]);
+  const zero = BigInt(0);
+  if (!first || !second || first.numerator <= zero || second.numerator <= zero) return false;
+  return first.numerator * second.denominator * BigInt(secondGrams)
+    === second.numerator * first.denominator * BigInt(firstGrams);
+}
+
 function simplestRatio(terms: number[]) {
   const divisor = terms.reduce((gcd, term) => commonDivisor(gcd, BigInt(term)), BigInt(0));
   return terms.map(term => String(BigInt(term) / divisor)).join(":");
@@ -60,10 +83,10 @@ export function ratioPrediction(lab: RatioLab, values: Record<string, string | n
         figure: { kind: "table", headings: ["Original", "Scale factor", "Equivalent"],
           values: [`${a}:${b}`, `×${k}`, `${a*k}:${b*k}`] } };
     case "share": {
-      const c = Number(values.c), total = a+b+c, shares = [a*k,b*k,c*k];
-      return { prompt: `Share ${total*k} tokens in ratio ${a}:${b}:${c}. Enter A; B; C.`, answer: shares.join("; "),
+      const c = Number(values.c), total = a+b+c, figure = ratioSharingFigure([a,b,c],k);
+      return { prompt: `Share ${total*k} tokens in ratio ${a}:${b}:${c}. Enter A; B; C.`, answer: figure.shares.join("; "),
         format: "ordered-values", explanation: `Divide ${total*k} by ${total}. One part is ${k}. Multiply each part count by ${k}.`,
-        figure: { kind: "strip", parts: [a,b,c], shares } };
+        figure };
     }
     case "difference": {
       const delta = Number(values.delta), larger = a+delta, fromDifference = values.mode === "diff";

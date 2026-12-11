@@ -4,7 +4,7 @@ import { useState } from "react";
 import { checkRatioPrediction, ratioPrediction, type RatioControl, type RatioFigure, type RatioLab, type RatioMethod } from "@/lib/ratio-proportion-model";
 import styles from "./number-types-explorer.module.css";
 
-function RatioDiagram({ figure }: { figure: RatioFigure }) {
+export function RatioDiagram({ figure }: { figure: RatioFigure }) {
   switch (figure.kind) {
     case "table":
       return <table>

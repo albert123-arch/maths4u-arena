@@ -154,9 +154,11 @@ import addmathsKinematics from "../../content/original/0606/kinematics-study.jso
 import stage7Study from "../../content/original/0862/stage-7-study.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
-import { ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
+import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
+import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
+import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
 import stage9Study from "../../content/original/0862/stage-9-study.json";
 import stage9Thinking from "../../content/original/0862/stage-9-thinking-study.json";
@@ -358,6 +360,27 @@ const numberStudyEditions = {
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  if (id === "lower-0862-s8-ratio-proportion" && version === stage8RatioMassBank.version) {
+    const lesson = lessons[id];
+    const practiceLinks = stage8RatioMassBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
+      title: question.title,
+      href: "/courses/maths4u-0862-stage-8/topics/" + id + "?item=" + question.id + "#practice",
+    }));
+    return {
+      ...lesson,
+      updatedOn: stage8RatioMass.updatedOn,
+      sections: lesson.sections.map(section => {
+        if (section.id === "units") return {
+          ...section,
+          blocks: [stage8RatioMass.warmup as AuthoredCheck, ...section.blocks],
+          studyLinks: [{ title: "Revisit two-part sharing in Stage 7", href: ratioLabLink.href }],
+        };
+        if (section.id === "sharing") return { ...section, blocks: [...section.blocks, stage8RatioMass.lab as AuthoredBlock] };
+        return section.id === "proportion" ? { ...section, practiceLinks } : section;
+      }),
+      revision: stage8RatioMass.revision,
+    };
+  }
   if (id === "lower-0862-s7-ratio-proportion" && version === stage7RatioPilotBank.version) {
     const lesson = lessons[id];
     const practiceLinks = stage7RatioPilotBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({

@@ -506,3 +506,11 @@ The existing lessons now connect fractions of a whole, sharing in a ratio, recov
 [Ratio Review](http://127.0.0.1:3197/courses/maths4u-0862-stage-7/topics/lower-0862-s7-ratio-proportion#review) uses the existing checkpoint timestamp to calculate a review date seven days after independent success. The next-lesson transfer, probability question and end-of-unit camera task stay available in programme order before a check and in View as student. The lesson routes, question bank and Classroom Mode sequence are retained.
 
 Fourteen focused tests, TypeScript and ESLint passed. Local Chromium verified the 375 px guest and 1280 px student routes, return links, reload, equivalent fractions, and a single stored event for repeated submission. View as student returned feedback with no changes to the synthetic teacher or student's checkpoints, practice, attempts, automatic points or reviews.
+
+## Cambridge 0862 Stage 8 · Ratio and common units · 11 December 2026
+
+`0862-s8-fractions-ratio@1.1.0` updates the existing [Stage 8 lesson](http://127.0.0.1:3197/courses/maths4u-0862-stage-8/topics/lower-0862-s8-ratio-proportion#sharing). A two-part entry check and a link to Stage 7 lead into equivalent ratios, common mass units and three-part sharing. The lab checks predictions before revealing the comparison and lets pupils display the same masses in grams or kilograms. The three-share calculation and strip use the existing ratio model.
+
+Four new written tasks and four fresh versions cover pack comparison, conversion errors, open design and direct-proportion transfer. The isolated import kept all 144 prior tasks, their versions and mappings, three lesson records, and the checked progress and assessment rows. Replay returned `ALREADY_APPLIED` with 152 skips.
+
+Twenty focused tests, independent arithmetic and marking checks, KaTeX, TypeScript and ESLint passed. Chromium used the standard Stage 8 route at 375 and 1280 px, including the Stage 7 return, saved progress, written feedback, Classroom Mode and View as student. The revision table printed on one A4 page.
