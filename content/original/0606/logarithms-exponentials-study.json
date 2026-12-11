@@ -420,6 +420,73 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "log-exponent-lab",
+        "title": "Exponent and logarithm studio",
+        "label": "Exponent and logarithm studio",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "logarithmLab",
+            "id": "0606-log-exponent-plot",
+            "lab": "laws"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-exponent",
+            "title": "Move between a power and a logarithm",
+            "prompt": "<p>Use powers and reciprocals to predict logarithm values before checking them.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-a-power",
+                "title": "Read a negative fractional exponent",
+                "prompt": "<p>For \\(9^r=1/27\\), find \\(r\\). Then give the value of \\(\\log_9(1/27)\\).</p>",
+                "fields": [
+                  {
+                    "key": "expo",
+                    "label": "Exponent r",
+                    "type": "number",
+                    "expected": "-3/2"
+                  },
+                  {
+                    "key": "log",
+                    "label": "Logarithm value",
+                    "type": "number",
+                    "expected": "-3/2"
+                  }
+                ],
+                "hint": "<p>Express 9 and 27 as powers of 3.</p>",
+                "solution": "<p>\\(9=3^2\\) and \\(1/27=3^{-3}\\), so \\(r=-3/2\\). A logarithm gives that same exponent.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-a-domain",
+                "title": "Find the domain when the base changes",
+                "prompt": "<p>Give the full real domain of \\(\\log_{x-1}(6-x)\\). Enter the first condition on the base, then combine it with the argument restriction.</p>",
+                "fields": [
+                  {
+                    "key": "base",
+                    "label": "Allowed values from the base",
+                    "type": "set",
+                    "expected": "(1,2) U (2,inf)"
+                  },
+                  {
+                    "key": "domain",
+                    "label": "Full domain in x",
+                    "type": "set",
+                    "expected": "(1,2) U (2,6)"
+                  }
+                ],
+                "hint": "<p>The base must be positive and different from 1. The argument must be positive.</p>",
+                "solution": "<p>The base gives \\(x>1\\) and \\(x\\ne2\\); the argument gives \\(x<6\\). Intersect them.</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -1048,6 +1115,93 @@
             "html": "<p>Check your evaluation by combining the logs and simplifying the powers inside.</p>"
           }
         ]
+      },
+      {
+        "id": "log-law-lab",
+        "title": "Log law builder",
+        "label": "Log law builder",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-laws",
+            "title": "Move between logarithms and their positive arguments",
+            "prompt": "<p>Let \\(p=\\ln a\\) and \\(q=\\ln b\\), where \\(a,b>0\\). Build and check each step.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-b-expand",
+                "title": "Express a quotient using p and q",
+                "prompt": "<p>Enter \\(\\ln(a^3/b^2)\\) in terms of \\(p\\) and \\(q\\).</p>",
+                "fields": [
+                  {
+                    "key": "result",
+                    "label": "Expression in p and q",
+                    "type": "polynomial",
+                    "expected": "3p-2q",
+                    "variables": [
+                      "p",
+                      "q"
+                    ]
+                  }
+                ],
+                "hint": "<p>Split the quotient first. Apply each power separately.</p>",
+                "solution": "<p>\\(\\ln(a^3/b^2)=3\\ln a-2\\ln b=3p-2q\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-b-build",
+                "title": "Work backwards to a single logarithm",
+                "prompt": "<p>Let \\(2p-3q=\\ln(a^m/b^n)\\). Find the positive integers \\(m\\) and \\(n\\).</p>",
+                "fields": [
+                  {
+                    "key": "num",
+                    "label": "Power m in the numerator",
+                    "type": "number",
+                    "expected": "2"
+                  },
+                  {
+                    "key": "den",
+                    "label": "Power n in the denominator",
+                    "type": "number",
+                    "expected": "3"
+                  }
+                ],
+                "hint": "<p>A sum of logs multiplies arguments; a difference forms a quotient.</p>",
+                "solution": "<p>\\(2p-3q=\\ln(a^2)-\\ln(b^3)=\\ln(a^2/b^3)\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-b-full-domain",
+                "title": "Preserve the entire domain of a squared argument",
+                "prompt": "<p>Which expansion of \\(\\ln((x-3)^2)\\) is valid wherever the original expression is defined? Give that entire domain.</p>",
+                "fields": [
+                  {
+                    "key": "identity",
+                    "label": "Expansion",
+                    "type": "choice",
+                    "expected": "absolute",
+                    "options": {
+                      "absolute": "\\(2\\ln|x-3|\\)",
+                      "one-side": "\\(2\\ln(x-3)\\)",
+                      "wrong": "\\((\\ln(x-3))^2\\)"
+                    }
+                  },
+                  {
+                    "key": "domain",
+                    "label": "Domain of the original expression",
+                    "type": "set",
+                    "expected": "(-inf,3) U (3,inf)"
+                  }
+                ],
+                "hint": "<p>A nonzero square is positive on either side of the zero.</p>",
+                "solution": "<p>The expansion is \\(2\\ln|x-3|\\), valid for every \\(x\\ne3\\). The form without a modulus works only when \\(x>3\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -1672,6 +1826,67 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "log-change-of-base-lab",
+        "title": "Change of base studio",
+        "label": "Change of base studio",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-base",
+            "title": "Use one shared base and a reciprocal relationship",
+            "prompt": "<p>Let \\(p=\\ln 3\\) and \\(q=\\ln 5\\). Use the natural logarithms to rewrite expressions with different bases.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-d-common",
+                "title": "Express a change-of-base quotient without a calculator",
+                "prompt": "<p>Let \\(v=\\log_9 15\\). Enter an equation in \\(p\\), \\(q\\) and \\(v\\) showing the change of base. Multiply through by the denominator to remove fractions.</p>",
+                "fields": [
+                  {
+                    "key": "equation",
+                    "label": "Equation in p, q and v",
+                    "type": "equation",
+                    "expected": "2pv=p+q",
+                    "variables": [
+                      "p",
+                      "q",
+                      "v"
+                    ]
+                  }
+                ],
+                "hint": "<p>Replace \\(\\ln15\\) by \\(p+q\\) and \\(\\ln9\\) by \\(2p\\).</p>",
+                "solution": "<p>\\(v=(p+q)/(2p)\\), so \\(2pv=p+q\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-d-recip",
+                "title": "Use reciprocal logarithms with a variable base",
+                "prompt": "<p>Solve \\(\\log_b 8+\\log_8 b=10/3\\). Enter both values of \\(u=\\log_8 b\\), then the exact original values of \\(b\\).</p>",
+                "fields": [
+                  {
+                    "key": "sub",
+                    "label": "Both values of u",
+                    "type": "set",
+                    "expected": "{1/3,3}"
+                  },
+                  {
+                    "key": "bases",
+                    "label": "Both values of b",
+                    "type": "set",
+                    "expected": "{2,512}"
+                  }
+                ],
+                "hint": "<p>\\(\\log_b8=1/u\\). Multiply by \\(3u\\) only when \\(u\\ne0\\).</p>",
+                "solution": "<p>The quadratic is \\(3u^2-10u+3=0\\), whose roots are \\(1/3\\) and 3. Thus \\(b=2\\) or \\(b=512\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -2203,6 +2418,92 @@
             "html": "<p>At the end, substitute to confirm that both log arguments are positive.</p>"
           }
         ]
+      },
+      {
+        "id": "log-domain-lab",
+        "title": "Domain and logarithm equations",
+        "label": "Domain and logarithm equations",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "logarithmLab",
+            "id": "0606-log-domain-plot",
+            "lab": "log_equations"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-domain",
+            "title": "Filter roots using the original equation",
+            "prompt": "<p>Solve \\(\\ln(x-1)+\\ln(x+2)=\\ln10\\) over the reals.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-c-domain",
+                "title": "Intersect the two original restrictions",
+                "prompt": "<p>Enter the values of \\(x\\) that make both arguments positive.</p>",
+                "fields": [
+                  {
+                    "key": "domain",
+                    "label": "Original common domain",
+                    "type": "set",
+                    "expected": "(1,inf)"
+                  }
+                ],
+                "hint": "<p>Treat both original arguments separately.</p>",
+                "solution": "<p>\\(x-1>0\\) and \\(x+2>0\\) together give \\(x>1\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-c-candidates",
+                "title": "Check the equation before filtering roots",
+                "prompt": "<p>Use the product law to write the resulting polynomial equation. Give both algebraic candidates.</p>",
+                "fields": [
+                  {
+                    "key": "eq",
+                    "label": "Polynomial equation in x",
+                    "type": "equation",
+                    "expected": "x^2+x-12=0",
+                    "variables": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "key": "candidates",
+                    "label": "All algebraic roots",
+                    "type": "set",
+                    "expected": "{-4,3}"
+                  }
+                ],
+                "hint": "<p>On the common domain, \\((x-1)(x+2)=10\\).</p>",
+                "solution": "<p>Expanding gives \\(x^2+x-12=0\\), with roots 3 and \\(-4\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-c-filter",
+                "title": "Keep the admissible candidate and check the product",
+                "prompt": "<p>Give the admissible set and the product of the two original arguments at the valid root.</p>",
+                "fields": [
+                  {
+                    "key": "valid",
+                    "label": "Admissible root set",
+                    "type": "set",
+                    "expected": "{3}"
+                  },
+                  {
+                    "key": "product",
+                    "label": "Product at the valid root",
+                    "type": "number",
+                    "expected": "10"
+                  }
+                ],
+                "hint": "<p>Return to the original positivity restrictions, then substitute.</p>",
+                "solution": "<p>For \\(x=3\\), the arguments are 2 and 5 and their product is 10. The candidate \\(-4\\) makes both arguments negative.</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -2722,6 +3023,98 @@
           {
             "kind": "tip",
             "html": "<p>For each positive solution in u, solve a separate exponential equation for x.</p>"
+          }
+        ]
+      },
+      {
+        "id": "exponential-substitution-lab",
+        "title": "Exponential equation studio",
+        "label": "Exponential equation studio",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-exp",
+            "title": "Use the positive range of an exponential substitution",
+            "prompt": "<p>Solve \\(9^x-2\\cdot3^x-3=0\\). Record the intermediate equation and all its roots before filtering.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-e-domain",
+                "title": "Choose the substitute and its possible values",
+                "prompt": "<p>Which expression would you call \\(u\\) to make the expression quadratic, and what values can it take?</p>",
+                "fields": [
+                  {
+                    "key": "sub",
+                    "label": "Expression for u",
+                    "type": "choice",
+                    "expected": "power",
+                    "options": {
+                      "power": "\\(3^x\\)",
+                      "nine": "\\(9^x\\)",
+                      "triple": "\\(3x\\)"
+                    }
+                  },
+                  {
+                    "key": "range",
+                    "label": "Possible values of u",
+                    "type": "set",
+                    "expected": "(0,inf)"
+                  }
+                ],
+                "hint": "<p>Find an expression whose square is \\(9^x\\).</p>",
+                "solution": "<p>Use \\(u=3^x\\), so \\(u>0\\) and \\(9^x=u^2\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-e-equation",
+                "title": "Solve the equivalent quadratic",
+                "prompt": "<p>Enter the equation in \\(u\\) and give all its roots, before applying the range restriction.</p>",
+                "fields": [
+                  {
+                    "key": "eq",
+                    "label": "Quadratic in u",
+                    "type": "equation",
+                    "expected": "u^2-2u-3=0",
+                    "variables": [
+                      "u"
+                    ]
+                  },
+                  {
+                    "key": "roots",
+                    "label": "All quadratic roots",
+                    "type": "set",
+                    "expected": "{-1,3}"
+                  }
+                ],
+                "hint": "<p>Factor \\(u^2-2u-3\\).</p>",
+                "solution": "<p>\\((u-3)(u+1)=0\\), so the candidates are 3 and \\(-1\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-e-return",
+                "title": "Reject the negative root and return to the original x",
+                "prompt": "<p>Give the admissible set for \\(u\\), then give the complete real solution set for \\(x\\).</p>",
+                "fields": [
+                  {
+                    "key": "valid",
+                    "label": "Admissible u values",
+                    "type": "set",
+                    "expected": "{3}"
+                  },
+                  {
+                    "key": "result",
+                    "label": "All real x-values",
+                    "type": "set",
+                    "expected": "{1}"
+                  }
+                ],
+                "hint": "<p>An exponential with positive base cannot take a negative value.</p>",
+                "solution": "<p>Only \\(u=3\\) remains. Then \\(3^x=3\\) gives \\(x=1\\).</p>"
+              }
+            ]
           }
         ]
       }
@@ -3669,6 +4062,110 @@
             "html": "<p>Distinguish the reference time from the first time the process really existed.</p>"
           }
         ]
+      },
+      {
+        "id": "log-growth-threshold-lab",
+        "title": "Growth and decay studio",
+        "label": "Growth and decay studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "growthDecayLab",
+            "id": "0606-log-growth-threshold",
+            "lab": "threshold",
+            "title": "Test a whole-period threshold",
+            "controls": [
+              {
+                "key": "mode",
+                "label": "Model direction",
+                "value": "growth",
+                "values": [
+                  "growth",
+                  "decay"
+                ]
+              },
+              {
+                "key": "strict",
+                "label": "Threshold rule",
+                "value": "strict",
+                "values": [
+                  "strict",
+                  "inclusive"
+                ]
+              },
+              {
+                "key": "r",
+                "label": "Rate per complete period (%)",
+                "value": 20,
+                "min": 5,
+                "max": 40,
+                "step": 5
+              },
+              {
+                "key": "target",
+                "label": "Target amount",
+                "value": 144,
+                "min": 30,
+                "max": 200,
+                "step": 1
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-model",
+            "title": "Distinguish reaching a threshold from exceeding it",
+            "prompt": "<p>A population starts at \\(120\\) and grows by \\(50\\%\\) each hour. Use \\(P(t)=120(3/2)^t\\).</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-h-compare",
+                "title": "Compare equality with strict inequality",
+                "prompt": "<p>Enter \\(P(2)\\). Then give the first whole hour at which \\(P\\) is strictly greater than 270.</p>",
+                "fields": [
+                  {
+                    "key": "amount",
+                    "label": "Population at 2 hours",
+                    "type": "number",
+                    "expected": "270"
+                  },
+                  {
+                    "key": "time",
+                    "label": "First whole hour above 270",
+                    "type": "number",
+                    "expected": "3"
+                  }
+                ],
+                "hint": "<p>If a value equals the threshold, that time does not satisfy a strict comparison.</p>",
+                "solution": "<p>\\(P(2)=270\\) and \\(P(3)=405\\). The first whole hour strictly above 270 is 3.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-h-recovery",
+                "title": "Recover a multiplier from two later observations",
+                "prompt": "<p>A different model is \\(Q(t)=Ab^t\\), with \\(A,b>0\\). If \\(Q(1)=90\\) and \\(Q(3)=202.5\\), find exact values of \\(A\\) and \\(b\\).</p>",
+                "fields": [
+                  {
+                    "key": "scale",
+                    "label": "Initial value A",
+                    "type": "number",
+                    "expected": "60"
+                  },
+                  {
+                    "key": "mult",
+                    "label": "Positive multiplier b",
+                    "type": "number",
+                    "expected": "3/2"
+                  }
+                ],
+                "hint": "<p>Divide the two observations so that the initial value cancels.</p>",
+                "solution": "<p>\\(Q(3)/Q(1)=b^2=9/4\\), so \\(b=3/2\\). Then \\(A=90/(3/2)=60\\).</p>"
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -4247,6 +4744,75 @@
             "html": "<p>Keep inferred parameters separate from supplied graph features.</p>"
           }
         ]
+      },
+      {
+        "id": "shifted-exponential-sketch",
+        "title": "Exponential graph studio",
+        "label": "Exponential graph studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Draw the graph and label the asymptote. Check its exact features before comparing your sketch with the reference.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "shifted-exponential-sketch-sketch",
+            "lessonId": "addmaths-0606-logs-exp-graphs",
+            "title": "Exponential graph studio workbench",
+            "variants": [
+              {
+                "id": "shifted-exponential-sketch-case",
+                "axes": "/assets/study/0606/logarithms-exponentials/lab-log-exp-axes.svg",
+                "reference": "/assets/study/0606/logarithms-exponentials/lab-exp-below-asymptote.svg",
+                "requiredStrokes": 1,
+                "check": {
+                  "kind": "check",
+                  "id": "shifted-exponential-sketch-features",
+                  "title": "Check exact graph features",
+                  "prompt": "<p>Sketch \\(y=4-2e^x\\). Give the asymptote height, the exact intercept coordinates as requested, and the domain and range.</p>",
+                  "fields": [
+                    {
+                      "key": "asym",
+                      "label": "Horizontal asymptote height",
+                      "type": "number",
+                      "expected": "4"
+                    },
+                    {
+                      "key": "x",
+                      "label": "Horizontal intercept x-coordinate",
+                      "type": "number",
+                      "expected": "ln(2)",
+                      "constant": {
+                        "kind": "log",
+                        "argument": "2"
+                      }
+                    },
+                    {
+                      "key": "y",
+                      "label": "Vertical intercept height",
+                      "type": "number",
+                      "expected": "2"
+                    },
+                    {
+                      "key": "domain",
+                      "label": "Domain of x",
+                      "type": "set",
+                      "expected": "(-inf,inf)"
+                    },
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "(-inf,4)"
+                    }
+                  ],
+                  "hint": "<p>Set \\(x=0\\) and \\(y=0\\) separately. The exponential factor is always positive.</p>",
+                  "solution": "<p>The curve stays below \\(y=4\\) and decreases. It meets the horizontal axis at \\((\\ln2,0)\\) and the vertical axis at \\((0,2)\\).</p>"
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -4724,6 +5290,75 @@
         "objectiveCodes": [
           "6.1"
         ]
+      },
+      {
+        "id": "shifted-logarithm-sketch",
+        "title": "Logarithmic graph studio",
+        "label": "Logarithmic graph studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Draw the graph and label the asymptote. Check its exact features before comparing your sketch with the reference.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "shifted-logarithm-sketch-sketch",
+            "lessonId": "addmaths-0606-logs-log-graphs",
+            "title": "Logarithmic graph studio workbench",
+            "variants": [
+              {
+                "id": "shifted-logarithm-sketch-case",
+                "axes": "/assets/study/0606/logarithms-exponentials/lab-log-exp-axes.svg",
+                "reference": "/assets/study/0606/logarithms-exponentials/lab-log-left-asymptote.svg",
+                "requiredStrokes": 1,
+                "check": {
+                  "kind": "check",
+                  "id": "shifted-logarithm-sketch-features",
+                  "title": "Check exact graph features",
+                  "prompt": "<p>Sketch \\(y=2\\ln(2-x)\\) on its natural domain. Give the asymptote x-coordinate, both intercept values, and the domain and range.</p>",
+                  "fields": [
+                    {
+                      "key": "asym",
+                      "label": "Vertical asymptote x-coordinate",
+                      "type": "number",
+                      "expected": "2"
+                    },
+                    {
+                      "key": "x",
+                      "label": "Horizontal intercept x-coordinate",
+                      "type": "number",
+                      "expected": "1"
+                    },
+                    {
+                      "key": "y",
+                      "label": "Vertical intercept height",
+                      "type": "number",
+                      "expected": "2*ln(2)",
+                      "constant": {
+                        "kind": "log",
+                        "argument": "2"
+                      }
+                    },
+                    {
+                      "key": "domain",
+                      "label": "Domain of x",
+                      "type": "set",
+                      "expected": "(-inf,2)"
+                    },
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "(-inf,inf)"
+                    }
+                  ],
+                  "hint": "<p>The argument \\(2-x\\) must be positive. The logarithm equals zero when its argument is 1.</p>",
+                  "solution": "<p>The decreasing branch is to the left of \\(x=2\\). It crosses at \\((1,0)\\) and meets the vertical axis at \\((0,2\\ln2)\\).</p>"
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -5152,6 +5787,90 @@
           {
             "kind": "tip",
             "html": "<p>Use the original definition to check any numerical inverse value.</p>"
+          }
+        ]
+      },
+      {
+        "id": "log-inverse-lab",
+        "title": "Inverse reflection studio",
+        "label": "Inverse reflection studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "logarithmLab",
+            "id": "0606-log-exp-inverse-plot",
+            "lab": "natural"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "0606-log-guided-inverse",
+            "title": "Reflect a point and recover a shifted inverse",
+            "prompt": "<p>Let \\(f(x)=2+e^{2x}\\) for real \\(x\\). The inverse exchanges the input and output.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-log-lab-g-reflect",
+                "title": "Reflect an exact point in the diagonal",
+                "prompt": "<p>Find the output when \\(x=0\\). Then enter the x- and y-coordinates of the corresponding point on the inverse.</p>",
+                "fields": [
+                  {
+                    "key": "original",
+                    "label": "Original output when x = 0",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "inverse-x",
+                    "label": "Inverse point x-coordinate",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "inverse-y",
+                    "label": "Inverse point y-coordinate",
+                    "type": "number",
+                    "expected": "0"
+                  }
+                ],
+                "hint": "<p>The inverse swaps both coordinates.</p>",
+                "solution": "<p>The original point \\((0,3)\\) becomes \\((3,0)\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-log-lab-g-domain",
+                "title": "Swap the domain and range and identify the rule",
+                "prompt": "<p>Give the domain and range of the inverse, then choose its rule.</p>",
+                "fields": [
+                  {
+                    "key": "domain",
+                    "label": "Domain of the inverse",
+                    "type": "set",
+                    "expected": "(2,inf)"
+                  },
+                  {
+                    "key": "range",
+                    "label": "Range of the inverse",
+                    "type": "set",
+                    "expected": "(-inf,inf)"
+                  },
+                  {
+                    "key": "rule",
+                    "label": "Inverse rule",
+                    "type": "choice",
+                    "expected": "correct",
+                    "options": {
+                      "correct": "\\(\\tfrac12\\ln(x-2)\\)",
+                      "scale": "\\(\\ln((x-2)/2)\\)",
+                      "shift": "\\(\\tfrac12\\ln x-2\\)"
+                    }
+                  }
+                ],
+                "hint": "<p>Swap \\(x\\) and \\(y\\), subtract 2, then take a natural logarithm.</p>",
+                "solution": "<p>\\(x-2=e^{2y}>0\\) so \\(y=\\tfrac12\\ln(x-2)\\); the inverse range is all real numbers.</p>"
+              }
+            ]
           }
         ]
       }
