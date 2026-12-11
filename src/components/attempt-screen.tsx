@@ -10,6 +10,7 @@ import { ReviewScreen } from "./review-screen";
 import { StudyActions } from "./study-panel";
 import { AnswerAttachments } from "./answer-attachments";
 import { MarkSchemeText } from "./mark-scheme-text";
+import { TransformationDrawingInput } from "./transformation-drawing-input";
 type ResponseValue = { value: string; optionId?: string };
 
 export function AttemptScreen({ id, review, backHref }: { id: string; review: boolean; backHref?: string }) {
@@ -107,7 +108,7 @@ function AttemptForm({ initial, review }: { initial: AttemptDto; review: boolean
       {q.parts.map((p, pi) => { const answer = dto.answers.find(a => a.partId === p.id), response = responses[p.id] ?? { value: "" }; return <section className="part" key={p.id}>
         <div className="row spread"><strong>{t("Часть ", "Part ")}{pi + 1}</strong><span className="muted">{p.maxPoints} {t("балл.", "pts")}</span></div>
         <MathContent html={p.prompt} />
-        {q.unavailable && p.kind === "CHOICE" ? <p>{t("Сохранённый ответ", "Saved answer")}: {answer?.savedChoiceLabel ?? t("Нет ответа", "No saved answer")}</p> : p.kind === "CHOICE" ? <div className="stack space-top-14" >{p.options.map(o => <label className="check choice" key={o.id}><Input type="radio" name={p.id} checked={response.optionId === o.id} disabled={readOnly} onChange={() => change(p.id, { value: "", optionId: o.id })} /><MathContent html={o.text} />{o.correct !== undefined && o.correct && <span>✓</span>}</label>)}</div> :
+        {q.unavailable && p.kind === "CHOICE" ? <p>{t("Сохранённый ответ", "Saved answer")}: {answer?.savedChoiceLabel ?? t("Нет ответа", "No saved answer")}</p> : p.drawing ? <TransformationDrawingInput grid={p.drawing} value={response.value} disabled={readOnly} onChange={value=>change(p.id,{value})} /> : p.kind === "CHOICE" ? <div className="stack space-top-14" >{p.options.map(o => <label className="check choice" key={o.id}><Input type="radio" name={p.id} checked={response.optionId === o.id} disabled={readOnly} onChange={() => change(p.id, { value: "", optionId: o.id })} /><MathContent html={o.text} />{o.correct !== undefined && o.correct && <span>✓</span>}</label>)}</div> :
           <label className="space-top-14">{p.answerFormat ? t("Число или дробь", "Number or fraction") : t("Ваш ответ", "Your answer")}{p.kind === "MANUAL" ? <Textarea aria-label={t("Ваш ответ", "Your answer")} value={response.value} readOnly={readOnly} onChange={e => change(p.id, { value: e.target.value })} placeholder={t("Запишите рассуждение или приложите файл решения…", "Write your reasoning or attach your solution…")} rows={5} /> : <Input aria-label={t("Ваш ответ", "Your answer")} value={response.value} readOnly={readOnly} inputMode={p.kind === "NUMERIC" && !p.answerFormat ? "decimal" : "text"} onChange={e => change(p.id, { value: e.target.value })} />}</label>}
         {(!dto.independent || !!answer?.files.length) && <AnswerAttachments files={answer?.files ?? []} attemptId={dto.id} partId={p.id} readOnly={readOnly || !dto.allowFiles} disabledByTeacher={!readOnly && !dto.allowFiles} mutate={mutateFiles} />}
         {dto.resultVisible && answer && <div className="notice space-top-16" ><strong>{t("Баллы: ", "Points: ")}{answer.points ?? t("ожидает проверки", "pending")} / {p.maxPoints}</strong>{answer.comment && <p className="answer-comment">{answer.comment}</p>}</div>}

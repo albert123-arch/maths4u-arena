@@ -1,0 +1,938 @@
+{
+  "igcse-0580-tv-translations": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-translations-owner",
+        "title": "Translations",
+        "label": "Translations",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Translate shapes, recover a translation vector, and reverse a displacement.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Every vertex moves by the same directed displacement.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\binom{x\\prime}{y\\prime}=\\binom{x}{y}+\\binom{u}{v}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Read the vector",
+            "html": "<p>The upper entry is horizontal movement; the lower entry is vertical. A negative entry means left or down.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Construct the image",
+            "html": "<p>Move each vertex independently, using the same horizontal and vertical steps. Connect corresponding vertices in boundary order and close the polygon.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Describe the transformation",
+            "html": "<p>Subtract the original coordinates from the image coordinates. Check a second pair. State translation and give the column vector.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-translations-lab",
+            "model": "translations",
+            "title": "Translations explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Swapping the two entries, or translating just one vertex and changing the shape.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check that the image has unchanged size, orientation and parallel edges.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after translation by vector \\(\\begin{pmatrix}6\\\\6\\end{pmatrix}\\). Join all the image vertices with straight edges and close the shape.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-01-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-5, 0)\\), \\((-1, 0)\\), \\((-2, 2)\\), \\((-5, 3)\\).</p>",
+          "<p>Stage 1: translation by vector \\(\\begin{pmatrix}6\\\\6\\end{pmatrix}\\). The corresponding vertices are \\((1, 6)\\), \\((5, 6)\\), \\((4, 8)\\), \\((1, 9)\\).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-01-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-01-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((-5, -5)\\), \\((-1, -5)\\), \\((-1, -4)\\), \\((-4, -4)\\), \\((-4, -2)\\), \\((-5, -2)\\)) and B (\\((-3, -10)\\), \\((1, -10)\\), \\((1, -9)\\), \\((-2, -9)\\), \\((-2, -7)\\), \\((-3, -7)\\)).</p>",
+          "<p>For the first pair, subtract the original from the image: \\((-3, -10)\\) − \\((-5, -5)\\) = \\((2, -5)\\). The same difference holds for every pair.</p>",
+          "<p>The full description is translation by vector \\(\\begin{pmatrix}2\\\\-5\\end{pmatrix}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-01-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do the two entries tell me where to go?</h2><p>The top entry of a column vector is the horizontal movement. The lower entry is the vertical movement. Positive means right or up, and negative means left or down.</p><p>Move one vertex at a time, then join corresponding image vertices in the same order. A translation preserves the shape, size and orientation.</p><h2>How do I find the vector from two corresponding points?</h2><p>Choose matched points and compare their x-coordinates and y-coordinates from object to image.</p><p>Subtract the old coordinate from the new coordinate in each direction. Check a second corresponding pair if both shapes are shown.</p><h2>How can I undo a translation?</h2><p>To return to the original point, reverse the horizontal and the vertical movements.</p><p>Subtract the original translation vector from the image coordinates. You can also translate by the vector with both signs changed.</p><h2>Quick worked example</h2><p>Triangle ABC has vertices \\(A(1,-1),\\quad B(3,-1),\\quad C(2,2)\\). Translate it by \\(\\begin{pmatrix}6\\\\6\\end{pmatrix}\\). Give all three image vertices.</p><p>The horizontal move is \\(6\\) and the vertical move is \\(6\\).</p><p>Make this same move from each vertex, then join the corresponding vertices in the original order.</p><p>The coordinates are \\((7,5),\\;(9,5),\\;(8,8)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-e48a6be3dbc8df.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (1,-1). B at (3,-1). C at (2,2). A′ at (7,5). B′ at (9,5). C′ at (8,8).\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Check that the image has unchanged size, orientation and parallel edges.</p>"
+    }
+  },
+  "igcse-0580-tv-reflections": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-reflections-owner",
+        "title": "Reflections",
+        "label": "Reflections",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Draw and describe reflections in horizontal or vertical lines.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The mirror is the perpendicular bisector of the segment joining any point to its image.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[x\\prime=2k-x\\ (x=k),\\qquad y\\prime=2k-y\\ (y=k)\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Find the mirror",
+            "html": "<p>A vertical line has equation x = constant. A horizontal line has equation y = constant.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Equal perpendicular distance",
+            "html": "<p>Count across a vertical mirror or up/down across a horizontal mirror; a point on the mirror stays fixed.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Recover the line",
+            "html": "<p>Take the midpoint between a point and its image. Use a second pair to confirm the mirror. State reflection in the line \\(x = k\\) or \\(y = k\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-reflections-lab",
+            "model": "reflections",
+            "title": "Reflections explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Counting distance along the mirror or describing a vertical line as \\(y = k\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check the original and image are congruent; the orientation is reversed.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after reflection in \\(x = 2\\). Join all the image vertices with straight edges and close the shape.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-02-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-4, -3)\\), \\((0, -3)\\), \\((-1, -1)\\), \\((-4, 0)\\).</p>",
+          "<p>Stage 1: reflection in \\(x = 2\\). The corresponding vertices are \\((8, -3)\\), \\((4, -3)\\), \\((5, -1)\\), \\((8, 0)\\).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-02-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-02-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((-5, 2)\\), \\((-1, 2)\\), \\((-1, 3)\\), \\((-4, 3)\\), \\((-4, 5)\\), \\((-5, 5)\\)) and B (\\((-5, -4)\\), \\((-1, -4)\\), \\((-1, -5)\\), \\((-4, -5)\\), \\((-4, -7)\\), \\((-5, -7)\\)).</p>",
+          "<p>The line through the midpoints of corresponding segments is perpendicular to those segments. Fixed vertices lie on that line.</p>",
+          "<p>The full description is reflection in \\(y = -1\\).</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-02-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I use a mirror line on the grid?</h2><p>The mirror line lies halfway along the perpendicular segment from a point to its reflection.</p><p>For a vertical line, count horizontally to the mirror and continue the same number of units on the other side. For a horizontal line, count vertically.</p><h2>How can I find the mirror line from an object and image?</h2><p>Join a point to its image. The mirror passes through the midpoint of this segment and is perpendicular to it.</p><p>When only x changes, the mirror is vertical and its equation starts with x. When only y changes, it is horizontal and its equation starts with y.</p><h2>What if the vertex already lies on the mirror?</h2><p>A point on the mirror has zero perpendicular distance from it. The point remains in exactly the same place after reflection.</p><p>After reflecting each vertex, check lengths and orientation. The reflected image is the same size with its orientation reversed.</p><h2>Quick worked example</h2><p>Reflect triangle ABC with vertices \\(A(3,3),\\quad B(6,3),\\quad C(4,7)\\) in the line \\(y=1\\). Enter the three image vertices.</p><p>Measure the distance to the mirror line \\(y=1\\) along the perpendicular grid direction.</p><p>Place each corresponding image point the same distance from the line on the opposite side.</p><p>The coordinates are \\((3,-1),\\;(6,-1),\\;(4,-5)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-0dfa97e56c983a.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (3,3). B at (6,3). C at (4,7). A′ at (3,-1). B′ at (6,-1). C′ at (4,-5). Dashed lines show the construction guides.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Check the original and image are congruent; the orientation is reversed.</p>"
+    }
+  },
+  "igcse-0580-tv-rotations": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-rotations-owner",
+        "title": "Rotations",
+        "label": "Rotations",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Rotate about the origin, a vertex or an edge midpoint and give a full description.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The centre stays fixed and each vertex stays the same distance from it.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[(x,y)\\xrightarrow{90^\\circ\\ \\mathrm{anticlockwise}}(-y,x)\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Choose the centre",
+            "html": "<p>Draw a radius from the centre to a vertex. The centre need not be the origin. A vertex or an edge midpoint can be the centre.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Turn, do not slide",
+            "html": "<p>For a quarter-turn anticlockwise, a rightward displacement becomes upward; for clockwise it becomes downward. A half-turn negates both displacements.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Work relative to the centre",
+            "html": "<p>Subtract the centre, rotate the displacement, then add the centre. To recover the centre use perpendicular bisectors of two corresponding segments; for 180 degrees use their common midpoint.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-rotations-lab",
+            "model": "rotations",
+            "title": "Rotations explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the origin as the centre when another point is stated.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Give centre, angle and direction (either direction for 180 degrees). A 90 degree clockwise rotation is equivalent to 270 degrees anticlockwise.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after rotation \\(180^\\circ\\) about \\((-6, -1)\\). Join all the image vertices with straight edges and close the shape.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-03-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-6, -1)\\), \\((-2, -1)\\), \\((-3, 1)\\), \\((-6, 2)\\).</p>",
+          "<p>Stage 1: rotation \\(180^\\circ\\) about \\((-6, -1)\\). The corresponding vertices are \\((-6, -1)\\), \\((-10, -1)\\), \\((-9, -3)\\), \\((-6, -4)\\).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-03-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-03-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((-2, -4)\\), \\((2, -4)\\), \\((2, -3)\\), \\((-1, -3)\\), \\((-1, -1)\\), \\((-2, -1)\\)) and B (\\((0, -2)\\), \\((0, -6)\\), \\((1, -6)\\), \\((1, -3)\\), \\((3, -3)\\), \\((3, -2)\\)).</p>",
+          "<p>The centre is equidistant from corresponding points. Determine it using the common intersection of perpendicular bisectors (or midpoints for \\(180^\\circ\\)); compare the turn direction.</p>",
+          "<p>The full description is rotation \\(90^\\circ\\) clockwise about \\((0, -4)\\).</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-03-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I make a quarter-turn on a grid?</h2><p>Find the centre and imagine an arm from it to a vertex. The arm changes direction by a quarter-turn and keeps the same length.</p><p>Use tracing paper or count the relative steps from the centre. For an anticlockwise quarter-turn, an arm pointing right turns up. Check the sense before marking the image.</p><h2>How do I rotate about a vertex or midpoint?</h2><p>Locate the centre first. If it is a midpoint, mark it halfway between the two given vertices. Leave the centre in place.</p><p>Rotate each relative movement from this centre. For a half-turn, the image lies the same distance on the opposite side of the centre.</p><h2>What do I include in a full description?</h2><p>A full description uses the name rotation, the centre, the angle and the direction when the directions differ.</p><p>Use a corresponding ray from the centre to compare its before and after directions. A \\(180^\\circ\\) turn has the same result in either sense.</p><h2>Quick worked example</h2><p>Triangle ABC has vertices \\(A(-2,-4),\\quad B(0,-4),\\quad C(-1,-2)\\). Rotate it through \\(90^\\circ\\) clockwise about the origin \\((0,0)\\). Give the three image vertices.</p><p>For each vertex, count its horizontal and vertical steps from the centre of rotation.</p><p>Turn that relative movement through \\(90^\\circ\\) clockwise and add the centre back. Join the rotated vertices.</p><p>The coordinates are \\((-4,2),\\;(-4,0),\\;(-2,1)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-062756a325f14f.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (-2,-4). B at (0,-4). C at (-1,-2). A′ at (-4,2). B′ at (-4,0). C′ at (-2,1). O at (0,0). Arrowheads indicate the directions.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Give centre, angle and direction (either direction for 180 degrees). A 90 degree clockwise rotation is equivalent to 270 degrees anticlockwise.</p>"
+    }
+  },
+  "igcse-0580-tv-positive-enlargements": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-positive-enlargements-owner",
+        "title": "Positive enlargements",
+        "label": "Positive enlargements",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Draw positive and fractional enlargements and recover their centre and factor.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Distances from the centre are multiplied by the scale factor, not increased by a fixed amount.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\overrightarrow{CP\\prime}=k\\overrightarrow{CP},\\quad k>0\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Use rays",
+            "html": "<p>Draw a ray from the centre through each vertex. Multiply the distance along that ray by k.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Fractional factors",
+            "html": "<p>For 0 &lt; k &lt; 1, the image is closer to the centre. The centre may be outside, inside or on the shape.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Recover centre and factor",
+            "html": "<p>Join corresponding points. Their lines meet at the centre. Compare corresponding lengths or directed centre-to-vertex distances to find k.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-positive-enlargements-lab",
+            "model": "positive-enlargements",
+            "title": "Positive enlargements explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding k to coordinates or enlarging around the origin instead of the specified centre.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>The image remains similar. A centre fixed point does not give a usable distance ratio; choose another pair.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after enlargement with centre \\((1, 2)\\) and scale factor \\(\\frac{3}{2}\\). Join all the image vertices with straight edges and close the shape.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-04-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-4, -3)\\), \\((0, -3)\\), \\((-1, -1)\\), \\((-4, 0)\\).</p>",
+          "<p>Stage 1: enlargement with centre \\((1, 2)\\) and scale factor \\(\\frac{3}{2}\\). The corresponding vertices are (\\(-\\frac{13}{2}\\), \\(-\\frac{11}{2}\\)), (\\(-\\frac{1}{2}\\), \\(-\\frac{11}{2}\\)), (-2, \\(-\\frac{5}{2}\\)), (\\(-\\frac{13}{2}\\), -1).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-04-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-04-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((-6, 0)\\), \\((-2, 0)\\), \\((-2, 1)\\), \\((-5, 1)\\), \\((-5, 3)\\), \\((-6, 3)\\)) and B (\\((-11, -2)\\), \\((-3, -2)\\), \\((-3, 0)\\), \\((-9, 0)\\), \\((-9, 4)\\), \\((-11, 4)\\)).</p>",
+          "<p>Extend the lines joining corresponding non-fixed vertices to their common centre. Compare the directed distances from the centre to obtain the signed factor.</p>",
+          "<p>The full description is enlargement with centre \\((-1, 2)\\) and scale factor 2.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-04-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I measure from the centre?</h2><p>The centre and each pair of corresponding vertices lie on one ray for a positive factor.</p><p>For example, a factor of \\(2\\) puts an image vertex twice as far from the centre. A factor of \\(\\frac12\\) puts it halfway along the same ray.</p><h2>How can I recover the scale factor?</h2><p>Compare two matching lengths, or compare the distances from the centre to an original point and its image.</p><p>Divide image length by object length. If the image is smaller, the positive factor is between zero and one.</p><h2>How can I find a missing centre?</h2><p>Draw straight lines joining matched vertices, then extend them. The common meeting point is the centre of enlargement.</p><p>Use two non-parallel joins. Verify the same factor at a second vertex after locating the centre.</p><h2>Quick worked example</h2><p>Enlarge triangle ABC with vertices \\(A(4,4),\\quad B(10,4),\\quad C(6,10)\\) by scale factor \\(\\frac{1}{2}\\) from centre \\((0,2)\\). Give the image vertices.</p><p>Draw or imagine a line through the centre and each original point.</p><p>Multiply each displacement from the centre by \\(\\frac{1}{2}\\). The image is on the same ray from the centre.</p><p>The coordinates are \\((2,3),\\;(5,3),\\;(3,6)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-52d3abc16d1f6e.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (4,4). B at (10,4). C at (6,10). A′ at (2,3). B′ at (5,3). C′ at (3,6). K at (0,2). Dashed lines show the construction guides.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>The image remains similar. A centre fixed point does not give a usable distance ratio; choose another pair.</p>"
+    }
+  },
+  "igcse-0580-tv-extended-constructions": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-extended-constructions-owner",
+        "title": "Extended transformations",
+        "label": "Extended transformations",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Reflect in diagonal or sloping lines, rotate around other centres and enlarge by negative factors.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>For a negative enlargement, each image vertex lies on the opposite side of the centre.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P\\prime=C+k(P-C),\\quad k<0\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Diagonal mirrors",
+            "html": "<p>In \\(y = x\\) swap coordinates; in \\(y = -x\\) swap and negate both. For a shifted or other sloping mirror use the perpendicular foot and equal distances.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Negative enlargement",
+            "html": "<p>Use the same line through centre and vertex, but reverse the direction when k is negative. The image stays similar; a factor of \\(-1\\) acts like a half-turn.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Other rotation centres",
+            "html": "<p>Find the displacement from the actual centre first. Check distance and turn direction before drawing the remaining vertices.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-extended-constructions-lab",
+            "model": "extended-constructions",
+            "title": "Extended transformations explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating a negative scale factor as a reflection, or using the formula for \\(y = x\\) on a shifted diagonal.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use the given centre and signed factor. If asked to identify a single transformation, avoid ambiguous special cases.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after reflection in \\(y = -x\\) - 2. Join all the image vertices with straight edges and close the shape.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-05-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-3, -5)\\), \\((1, -5)\\), \\((0, -3)\\), \\((-3, -2)\\).</p>",
+          "<p>Stage 1: reflection in \\(y = -x\\) - 2. The corresponding vertices are \\((3, 1)\\), \\((3, -3)\\), \\((1, -2)\\), \\((0, 1)\\).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-05-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-05-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((-1, 0)\\), \\((2, 0)\\), \\((3, 1)\\), \\((0, 3)\\)) and B (\\((-1, -3)\\), \\((-7, -3)\\), \\((-9, -5)\\), \\((-3, -9)\\)).</p>",
+          "<p>Extend the lines joining corresponding non-fixed vertices to their common centre. Compare the directed distances from the centre to obtain the signed factor.</p>",
+          "<p>The full description is enlargement with centre \\((-1, -1)\\) and scale factor \\(-2\\).</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-05-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I reflect across a diagonal or oblique line?</h2><p>Use the perpendicular to the mirror through the vertex. Find the perpendicular foot, then continue the same distance beyond it.</p><p>For a diagonal on a square grid, the perpendicular is the other diagonal direction. For a general straight line, use a constructed right angle or a known perpendicular foot.</p><h2>What if the rotation centre is outside the object?</h2><p>Translate your thinking to the centre: compare each vertex with that centre, rather than with the origin of the whole grid.</p><p>Turn the relative movement by the stated angle, then start from the centre and make the new movement.</p><h2>What changes when the scale factor is negative?</h2><p>The image moves to the opposite ray from the centre. The magnitude of the factor controls the size of the image.</p><p>A factor of \\(-\\frac12\\) means half the original distance away, on the opposite side. A factor of \\(-2\\) doubles the distance on that opposite ray.</p><h2>Quick worked example</h2><p>Reflect triangle ABC with vertices \\(A(2,4),\\quad B(4,4),\\quad C(3,8)\\) in \\(y=-x+3\\). Give its image vertices.</p><p>For each vertex, follow a perpendicular to \\(y=-x+3\\). For this diagonal, the perpendicular uses a slope of \\(1\\).</p><p>Carry that same perpendicular distance beyond the mirror to mark the new point. Repeat for all three vertices.</p><p>The coordinates are \\((-1,1),\\;(-1,-1),\\;(-5,0)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-a0131d03bb692f.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (2,4). B at (4,4). C at (3,8). A′ at (-1,1). B′ at (-1,-1). C′ at (-5,0). Dashed lines show the construction guides.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Use the given centre and signed factor. If asked to identify a single transformation, avoid ambiguous special cases.</p>"
+    }
+  },
+  "igcse-0580-tv-combined-transformations": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-combined-transformations-owner",
+        "title": "Combined transformations",
+        "label": "Combined transformations",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Apply transformations in order and recognise selected single equivalents.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The output of the first transformation is the input of the second; order can matter.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P\\xrightarrow{T_1}P_1\\xrightarrow{T_2}P_2\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Keep an intermediate image",
+            "html": "<p>Label the first image separately. Apply the second transformation to that image rather than to the original.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Reverse the order",
+            "html": "<p>Compare the two final images. Translation and reflection, or translation and rotation, usually do not commute.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Describe a single equivalent",
+            "html": "<p>Two translations add their vectors. Two reflections in parallel lines give a translation by twice the signed separation. Two quarter-turns about the same centre combine their angles. Only give a single equivalent if one of the permitted types actually matches.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-combined-transformations-lab",
+            "model": "combined-transformations",
+            "title": "Combined transformations explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Applying both instructions to the original or assuming the order is irrelevant.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Read the command carefully: describe a single transformation only when asked. A ruler should be used for every straight edge on paper.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Draw the image",
+        "question": "<p>On the grid, draw the image of shape A after reflection in \\(y = -1\\); then translation by vector \\(\\begin{pmatrix}2\\\\3\\end{pmatrix}\\). Join all the image vertices with straight edges and close the shape. Draw the final image B; use an intermediate image if helpful.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-06-w001.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Use the vertices of A: \\((-4, -1)\\), \\((0, -1)\\), \\((-1, 1)\\), \\((-4, 2)\\).</p>",
+          "<p>Stage 1: reflection in \\(y = -1\\). The corresponding vertices are \\((-4, -1)\\), \\((0, -1)\\), \\((-1, -3)\\), \\((-4, -4)\\).</p>",
+          "<p>Stage 2: translation by vector \\(\\begin{pmatrix}2\\\\3\\end{pmatrix}\\). The corresponding vertices are \\((-2, 2)\\), \\((2, 2)\\), \\((1, 0)\\), \\((-2, -1)\\).</p>",
+          "<p>Join consecutive image vertices using straight edges, including the final edge back to the first vertex.</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-06-w001_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      },
+      {
+        "title": "Describe the transformation",
+        "question": "<p>Describe fully the single transformation that maps shape A onto shape B. Give every parameter needed to define it. If the image is a half-turn, describe it as a rotation.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-06-w002.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>",
+        "solution": [
+          "<p>Compare corresponding vertices of A (\\((1, -2)\\), \\((5, -2)\\), \\((4, 0)\\), \\((1, 1)\\)) and B (\\((1, 0)\\), \\((-3, 0)\\), \\((-2, -2)\\), \\((1, -3)\\)).</p>",
+          "<p>The centre is equidistant from corresponding points. Determine it using the common intersection of perpendicular bisectors (or midpoints for \\(180^\\circ\\)); compare the turn direction.</p>",
+          "<p>The full description is rotation \\(180^\\circ\\) about \\((1, -1)\\).</p>",
+          "<figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-06-w002_answer.svg\" alt=\"Worked example diagram\" width=\"380\" height=\"380\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Which shape goes into the second transformation?</h2><p>The object for the second step is the image from the first step. A labelled intermediate figure makes it clear which points to move next.</p><p>Complete the stated first transformation and label its vertices. Apply the second one to those vertices, then give the final image.</p><h2>What do two parallel reflections do?</h2><p>Each reflection reverses the orientation. Two such reflections restore it. With parallel mirrors, the final movement is a translation.</p><p>Its component perpendicular to the mirrors is twice the signed separation from the first mirror to the second. Its parallel component is zero.</p><h2>How can I check whether one step has the same effect?</h2><p>Follow a point through the two steps and express the final coordinates in terms of the original ones. Compare that rule with a known transformation.</p><p>Confirm that the same single rule works for the whole shape. Give the line, centre, factor, angle or vector required by that transformation.</p><h2>Quick worked example</h2><p>Triangle ABC has vertices \\(A(-3,-3),\\quad B(0,-3),\\quad C(-2,-1)\\). Reflect in \\(x=-4\\), then translate by \\(\\begin{pmatrix}5\\\\-3\\end{pmatrix}\\). Give the final image vertices.</p><p>Reflect the triangle in the stated line and label the intermediate vertices.</p><p>Translate that intermediate triangle. The order matters because the horizontal move appears in a different place relative to the reflection.</p><p>The coordinates are \\((0,-6),\\;(-3,-6),\\;(-1,-4)\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-6bd3310e9add97.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. A at (-3,-3). B at (0,-3). C at (-2,-1). A₁ at (-5,-3). B₁ at (-8,-3). C₁ at (-6,-1). A′ at (0,-6). B′ at (-3,-6). C′ at (-1,-4). Dashed lines show the construction guides.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Read the command carefully: describe a single transformation only when asked. A ruler should be used for every straight edge on paper.</p>"
+    }
+  },
+  "igcse-0580-tv-vector-arithmetic": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-vector-arithmetic-owner",
+        "title": "Vector arithmetic",
+        "label": "Vector arithmetic",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Represent displacement, add and subtract vectors and multiply by a scalar.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A vector is a displacement, with direction and magnitude; its starting point need not be fixed.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\mathbf{u}+\\mathbf{v}=\\binom{u_x+v_x}{u_y+v_y}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Directed segments",
+            "html": "<p>For \\(\\overrightarrow{AB}\\) subtract A from B. \\(\\overrightarrow{BA}\\) is the negative of \\(\\overrightarrow{AB}\\). Equal vectors have the same displacement, even when drawn in different positions.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Head to tail",
+            "html": "<p>Place the second arrow at the head of the first. The resultant goes from the first tail to the last head. Subtract by adding the negative vector.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Scalar multiplication",
+            "html": "<p>Multiply both components. A negative scalar reverses the arrow; zero produces the zero vector.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-vector-arithmetic-lab",
+            "model": "vector-arithmetic",
+            "title": "Vector arithmetic explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding coordinates to get a displacement, or changing the sign of only one component.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use column-vector notation for numerical vectors. For directed segments read the arrow from tail to head.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Calculate a column vector",
+        "question": "<p>Vector u has components \\(\\begin{pmatrix}-4\\\\7\\end{pmatrix}\\) and vector v has components \\(\\begin{pmatrix}-6\\\\5\\end{pmatrix}\\). Find u + v.</p>",
+        "solution": [
+          "<p>Add horizontal components and vertical components separately: \\((-10, 12)\\).</p>"
+        ]
+      },
+      {
+        "title": "Calculate a column vector",
+        "question": "<p>Vector u = \\(\\begin{pmatrix}4\\\\-7\\end{pmatrix}\\) and vector v = \\(\\begin{pmatrix}6\\\\-2\\end{pmatrix}\\). Find u − v.</p>",
+        "solution": [
+          "<p>Reverse v, then add: \\((4, -7)\\) − \\((6, -2)\\) = \\((-2, -5)\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What changes if I reverse the arrow?</h2><p>The first letter of \\(\\overrightarrow{AB}\\) is the start and the second is the end. Its components are obtained from end minus start.</p><p>Reversing the arrow changes the signs of both components and keeps the length.</p><h2>How do I add or subtract two vectors?</h2><p>To add, put the tail of the next arrow at the head of the first. The resultant goes directly from the original start to the final end.</p><p>Add matching components. To subtract a vector, reverse both of its signs and add the reversed vector.</p><h2>What does a scalar do to a vector?</h2><p>A scalar multiplies both components. A positive scalar keeps the direction. A negative scalar points in the opposite direction.</p><p>Apply any scalars first, then add or subtract the resulting components. State the complete column vector.</p><h2>Quick worked example</h2><p>Given \\(A(-1,8)\\) and \\(B(-5,15)\\), find \\(\\overrightarrow{AB}\\) as a column vector.</p><p>Start at A and travel to B. Subtract the coordinates of A from those of B.</p><p>The column vector is \\(\\begin{pmatrix}-4\\\\7\\end{pmatrix}\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-87ab74bed1c586.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. O at (0,0). A at (-1,8). B at (-5,15). Arrowheads indicate the directions.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Use column-vector notation for numerical vectors. For directed segments read the arrow from tail to head.</p>"
+    }
+  },
+  "igcse-0580-tv-vector-magnitude": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-vector-magnitude-owner",
+        "title": "Magnitude of a vector",
+        "label": "Magnitude of a vector",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Calculate exact or approximate magnitudes and solve missing-component problems.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The magnitude is the non-negative length of an arrow.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\left|\\binom{x}{y}\\right|=\\sqrt{x^2+y^2},\\qquad |k\\mathbf{u}|=|k|\\,|\\mathbf{u}|\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Pythagoras",
+            "html": "<p>Use the horizontal and vertical components as signed changes; squaring removes their signs.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Exact or rounded",
+            "html": "<p>Keep a square root when exact form is requested. If asked for three significant figures, round the final magnitude only.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Work backwards",
+            "html": "<p>Square the given magnitude, subtract the square of the known component, then take a square root. If there is no sign restriction, consider both signs.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-vector-magnitude-lab",
+            "model": "vector-magnitude",
+            "title": "Magnitude of a vector explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding absolute component lengths instead of applying Pythagoras, or giving a negative magnitude.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>When the question states a component is negative, use the negative root. A zero component has just one possible sign/value.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Use the magnitude of a vector",
+        "question": "<p>Points A and B are \\((1, -7)\\) and \\((0, -1)\\). Find |\\(\\overrightarrow{AB}\\)| exactly.</p>",
+        "solution": [
+          "<p>\\(\\overrightarrow{AB}\\) = \\((-1, 6)\\).</p>",
+          "<p>Square the components and add: magnitude squared = 37.</p>",
+          "<p>Take the non-negative square root: \\(\\sqrt{37}\\).</p>"
+        ]
+      },
+      {
+        "title": "Use the magnitude of a vector",
+        "question": "<p>Vector u = \\(\\begin{pmatrix}8\\\\1\\end{pmatrix}\\). Find the exact magnitude of \\(-3u\\).</p>",
+        "solution": [
+          "<table><thead><tr><th>\\(-3u\\)</th><th>= 3</th><th>u</th><th>.</th></tr></thead><tbody></tbody></table>",
+          "<p>Square the components and add: magnitude squared = 585.</p>",
+          "<p>Take the non-negative square root: 3×\\(\\sqrt{65}\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Why do I square the components?</h2><p>The horizontal and vertical components are perpendicular. Pythagoras gives \\(\\sqrt{x^2+y^2}\\) for the magnitude.</p><p>Square each signed component with brackets, add the squares, then take the non-negative square root.</p><h2>How do I find the magnitude between two points?</h2><p>First find the directed displacement by subtracting the starting position from the final position. Then apply Pythagoras to the two resulting components.</p><p>Replacing a vector by a negative multiple can reverse its direction. Its length scales by the absolute value of that multiple.</p><h2>How can I recover a missing component?</h2><p>Square the given length and take away the square of the known component. The result is the square of the unknown component.</p><p>Use the required sign to choose a square root when the question states a direction or sign.</p><h2>Quick worked example</h2><p>A vector has column form \\(\\begin{pmatrix}-10\\\\-4\\end{pmatrix}\\). Find its exact magnitude.</p><p>The horizontal and vertical components form perpendicular legs. Square both signed components and add the squares to get \\(116\\).</p><p>Take the non-negative square root of the sum.</p><p>The result is \\(2\\sqrt{29}\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-35a296080918b3.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. O at (0,0). U at (-10,-4). Dashed lines show the construction guides. Arrowheads indicate the directions.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>When the question states a component is negative, use the negative root. A zero component has just one possible sign/value.</p>"
+    }
+  },
+  "igcse-0580-tv-vector-routes": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-vector-routes-owner",
+        "title": "Position vectors, routes and ratios",
+        "label": "Position vectors, routes and ratios",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Express routes using basis vectors and locate points that divide a segment in a ratio.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A position vector starts at the chosen origin; a displacement is the difference of two position vectors.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\overrightarrow{AB}=\\mathbf b-\\mathbf a,\\qquad \\overrightarrow{OP}=\\mathbf a+\\frac{m}{m+n}(\\mathbf b-\\mathbf a)\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Travel via a known point",
+            "html": "<p>For \\(\\overrightarrow{AB}\\), use \\(\\overrightarrow{AO}\\) + \\(\\overrightarrow{OB}\\). Reverse an arrow by changing its sign. If a and b are independent basis vectors, collect their coefficients separately.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Midpoint",
+            "html": "<p>The midpoint lies halfway along \\(\\overrightarrow{AB}\\), so average the position vectors.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Internal division",
+            "html": "<p>If \\(\\overrightarrow{AP}\\):\\(\\overrightarrow{PB}\\) = m:n, travel m/(m+n) of the way from A to B. The point closer to A has the smaller fraction of \\(\\overrightarrow{AB}\\). Use a diagram to decide the direction.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-vector-routes-lab",
+            "model": "vector-routes",
+            "title": "Position vectors, routes and ratios explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using n instead of m for the distance from A, or adding a and b for \\(\\overrightarrow{AB}\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show a valid route before simplifying; for a ratio question, explain which fraction of the full segment you used.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Express a vector in terms of a and b",
+        "question": "<p>Position vectors of A and B are \\(6a\\) and \\(7b\\). M is the midpoint of \\(\\overrightarrow{AB}\\). Express OM in terms of a and b.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-09-w001.svg\" alt=\"Worked example diagram\" width=\"350\" height=\"290\"></figure>",
+        "solution": [
+          "<p>OM = ½(\\(\\overrightarrow{OA}\\) + \\(\\overrightarrow{OB}\\)) = 3 a +\\(\\frac{7}{2}\\) b.</p>"
+        ]
+      },
+      {
+        "title": "Express a vector in terms of a and b",
+        "question": "<p>Position vectors of A and B are \\(1a\\) and \\(7b\\). P lies on \\(\\overrightarrow{AB}\\) with \\(\\overrightarrow{AP}\\):\\(\\overrightarrow{PB}\\) = 1:5. Express \\(\\overrightarrow{OP}\\) in terms of a and b.</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-09-w002.svg\" alt=\"Worked example diagram\" width=\"350\" height=\"290\"></figure>",
+        "solution": [
+          "<p>\\(\\overrightarrow{AB}\\) = -a +7 b.</p>",
+          "<p>\\(\\overrightarrow{AP}\\) = \\(\\frac{1}{6}\\) \\(\\overrightarrow{AB}\\) = \\(-\\frac{1}{6}\\) a +\\(\\frac{7}{6}\\) b.</p>",
+          "<p>\\(\\overrightarrow{OP}\\) = \\(\\overrightarrow{OA}\\) + \\(\\overrightarrow{AP}\\) = \\(\\frac{5}{6}\\) a +\\(\\frac{7}{6}\\) b.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Which arrows start at the origin?</h2><p>A position vector always starts at the origin. A displacement between two points starts at the named first point and may not touch the origin.</p><p>Use end position minus start position. This combines the backwards journey to the origin with the forward journey to the end point.</p><h2>How do I write a route using two directions?</h2><p>Follow a known route and add its movements. Reverse the sign of any vector used in the opposite direction.</p><p>If \\(\\overrightarrow{OA}=\\mathbf a\\) and \\(\\overrightarrow{OB}=\\mathbf b\\), then \\(\\overrightarrow{AB}=\\mathbf b-\\mathbf a\\).</p><h2>What part of the full segment do I travel?</h2><p>An internal ratio counts parts on both sides of the point. Add the two numbers to find the total parts.</p><p>To get a position vector, reach the first endpoint from the origin and then travel the required fraction of the full segment.</p><h2>Quick worked example</h2><p>Points S, T and U have position vectors \\(\\begin{pmatrix}-3\\\\1\\end{pmatrix}\\), \\(\\begin{pmatrix}-5\\\\6\\end{pmatrix}\\) and \\(\\begin{pmatrix}0\\\\13\\end{pmatrix}\\) respectively. Find the directed displacement \\(\\overrightarrow{SU}\\).</p><p>A position vector starts at the origin. The displacement starts at S, so subtract the position of S from the position of U.</p><p>The column vector is \\(\\begin{pmatrix}3\\\\12\\end{pmatrix}\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-2441e2b359dd19.svg\" width=\"235\" alt=\"Coordinate grid with labelled axes. O at (0,0). S at (-3,1). T at (-5,6). U at (0,13). Arrowheads indicate the directions.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Show a valid route before simplifying; for a ratio question, explain which fraction of the full segment you used.</p>"
+    }
+  },
+  "igcse-0580-tv-vector-proofs": {
+    "sections": [
+      {
+        "id": "igcse-0580-tv-vector-proofs-owner",
+        "title": "Vector geometry and proofs",
+        "label": "Vector geometry and proofs",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Use scalar multiples and shared points to justify parallelism, collinearity and ratios.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Non-zero scalar multiples have parallel directions; a shared point is needed for collinearity.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\overrightarrow{PQ}=k\\overrightarrow{PR}\\quad\\Longrightarrow\\quad P,Q,R\\ \\text{are collinear}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Parallelism",
+            "html": "<p>Express both directed segments in the same independent vectors a and b. Compare both coefficients. A non-zero scalar multiple proves parallel directions.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Collinearity",
+            "html": "<p>Use two non-zero segments with a common point. A scalar multiple then proves that all three points lie on the same line. Distinctness and the shared point matter.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Ratio and similarity",
+            "html": "<p>If \\(\\overrightarrow{PQ}\\) = k \\(\\overrightarrow{AB}\\), the length ratio is |k|. Use the stated geometry and parallel lines to justify triangle similarity, then use the appropriate length ratios.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseTransformationsLab",
+            "id": "igcse-0580-tv-vector-proofs-lab",
+            "model": "vector-proofs",
+            "title": "Vector geometry and proofs explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Claiming that any parallel vectors prove all endpoints are collinear, or comparing only one coefficient.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Give the actual vector equation, the scalar multiple and a sentence concluding the requested property.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Prove a vector relationship",
+        "question": "<p>In triangle OAB, \\(\\overrightarrow{OA}\\) = a and \\(\\overrightarrow{OB}\\) = b. P lies on \\(\\overrightarrow{OA}\\) and Q lies on \\(\\overrightarrow{OB}\\), with \\(\\overrightarrow{OP}\\):\\(\\overrightarrow{PA}\\) = \\(\\overrightarrow{OQ}\\):\\(\\overrightarrow{QB}\\) = 5:3. Find \\(\\overrightarrow{PQ}\\) in terms of a and b. Show that \\(\\overrightarrow{PQ}\\) is parallel to \\(\\overrightarrow{AB}\\) and give the length ratio \\(\\overrightarrow{PQ}\\):\\(\\overrightarrow{AB}\\).</p><figure><img src=\"/assets/study/0580/transformations-vectors/edition-m4u-0580-pkg36-10-w001.svg\" alt=\"Worked example diagram\" width=\"350\" height=\"290\"></figure>",
+        "solution": [
+          "<p>\\(\\overrightarrow{OP}\\) = \\(\\frac{5}{8}\\)a and \\(\\overrightarrow{OQ}\\) = \\(\\frac{5}{8}\\)b.</p>",
+          "<p>\\(\\overrightarrow{PQ}\\) = \\(\\overrightarrow{OQ}\\) − \\(\\overrightarrow{OP}\\) = \\(-\\frac{5}{8}\\) a +\\(\\frac{5}{8}\\) b; \\(\\overrightarrow{AB}\\) = b − a.</p>",
+          "<p>\\(\\overrightarrow{PQ}\\) = \\(\\frac{5}{8}\\)AB. Since \\(\\frac{5}{8}\\) is non-zero, \\(\\overrightarrow{PQ}\\) is parallel to \\(\\overrightarrow{AB}\\).</p>",
+          "<p>\\(\\overrightarrow{PQ}\\)/\\(\\overrightarrow{AB}\\) = \\(\\frac{5}{8}\\) because lengths scale by the absolute scalar.</p>"
+        ]
+      },
+      {
+        "title": "Prove a vector relationship",
+        "question": "<p>Let a and b be independent. Points P, Q and R have position vectors 8 a \\(-4\\) b, 11 a +2 b and \\(\\frac{31}{2}\\) a +11 b respectively. Show that P, Q and R are collinear.</p>",
+        "solution": [
+          "<p>\\(\\overrightarrow{PQ}\\) = \\(\\overrightarrow{OQ}\\) − \\(\\overrightarrow{OP}\\) = 3 a +6 b.</p>",
+          "<p>\\(\\overrightarrow{PR}\\) = \\(\\overrightarrow{OR}\\) − \\(\\overrightarrow{OP}\\) = \\(\\frac{15}{2}\\) a +15 b.</p>",
+          "<p>\\(\\overrightarrow{PR}\\) = \\(\\frac{5}{2}\\)PQ. They share the point P and have parallel directions, hence P, Q and R are collinear.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How can I show that two vectors are parallel?</h2><p>Two nonzero vectors are parallel when one is a scalar multiple of the other. The scalar may be positive or negative.</p><p>Find a multiplier from one nonzero component, then check it scales the other component too. For an expression in two independent vectors, compare both coefficients.</p><h2>What extra step proves that points are collinear?</h2><p>Parallel directions can belong to different lines. To show that three points lie on one line, use two displacements with a common endpoint.</p><p>For example, show that AC is a scalar multiple of AB and note that the two segments meet at A. The scalar can also locate C along that line.</p><h2>How do I link a scalar and triangle similarity?</h2><p>When two rays from a common vertex are scaled by the same positive factor, the new triangle is an enlargement of the old one.</p><p>Subtract the two new position vectors to find the third side. Its scalar relationship to the old side gives the direction and the length ratio.</p><h2>Quick worked example</h2><p>In triangle OAB, \\(\\overrightarrow{OA}=\\mathbf a\\) and \\(\\overrightarrow{OB}=\\mathbf b\\). P lies on OA and Q lies on OB, with \\(\\frac{OP}{OA}=\\frac{OQ}{OB}=\\frac{9}{23}\\). Express \\(\\overrightarrow{PQ}\\) in terms of \\(\\mathbf a,\\mathbf b\\).</p><p>The two position vectors are \\(\\frac{9}{23}\\mathbf a\\) and \\(\\frac{9}{23}\\mathbf b\\). Use end minus start.</p><p>The result is \\(\\frac{9}{23}\\) times \\(\\overrightarrow{AB}\\). The corresponding sides are parallel and the triangles are similar.</p><p>The vector is \\(-\\frac{9}{23}\\mathbf{a}+\\frac{9}{23}\\mathbf{b}\\).</p><p><img src=\"/assets/study/0580/transformations-vectors/audit-grid-47448d5e49816c.svg\" width=\"235\" alt=\"Schematic vector diagram. O. A. B. P. Q. Arrowheads indicate the directions.\"></p>",
+      "checks": "<ul><li>Read each point in x, y order.</li><li>Check the direction of the movement.</li><li>Give all details required in your description.</li></ul>",
+      "examTip": "<p>Give the actual vector equation, the scalar multiple and a sentence concluding the requested property.</p>"
+    }
+  }
+}

@@ -130,6 +130,7 @@ import igcseMensurationStage12GStudy from "../../content/original/0580/mensurati
 import igcseTrigonometry from "../../content/original/0580/trigonometry-study.json";
 import igcseTrigonometryStage12G from "../../content/original/0580/trigonometry-stage12g-study.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-study.json";
+import igcseTransformationsStage12G from "../../content/original/0580/transformations-vectors-stage12g-study.json";
 import igcseProbability from "../../content/original/0580/probability-study.json";
 import igcseStatistics from "../../content/original/0580/statistics-study.json";
 import addmathsFunctions from "../../content/original/0606/functions-study.json";
@@ -344,7 +345,8 @@ const numberStudyEditions = {
     ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
     ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy,
     ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy,
-    ...igcseFunctionsStage12GStudy, ...igcseGeometryStage12GStudy, ...igcseTrigonometryStage12G },
+    ...igcseFunctionsStage12GStudy, ...igcseGeometryStage12GStudy, ...igcseTrigonometryStage12G,
+    ...igcseTransformationsStage12G },
   "1.2.0": { ...igcseNumberTypesStage12GStudy, ...igcseCoordinateStage12GStudy },
   "1.3.0": igcseMensurationStage12GStudy,
   "1.3.1": igcseMensurationStage12GStudy,

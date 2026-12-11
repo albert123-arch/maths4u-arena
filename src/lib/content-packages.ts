@@ -21,13 +21,22 @@ function permit(actor:Actor){admin(actor);ensure(!requestView()?.lens,403,"FORBI
 export function packageTask(p:ContentPackage,q:PackageQuestion) {
   const manual=q.collection==="exam",choice=q.fields.length===1&&q.fields[0].type==="choice",f=q.fields[0];
   const criteria=q.parts.flatMap(p=>p.marking_criteria.map(c=>'<p>'+p.label+' · '+c.code+': '+c.description_html+'</p>')).join('');
+  const drawing=f?.igcse_format?.kind==="transformation-drawing";
+  const methodCriteria=drawing ? q.parts.flatMap(part=>part.marking_criteria.filter(c=>c.code.startsWith("M")))
+    .map(c=>c.description_html).join("") : "";
   return taskSchema.parse({visibility:"PRIVATE",materialCategory:manual?"EXAM":"TRAINING",difficulty:q.difficulty,difficultyKnown:true,
     source:"Maths4U",sourceUid:q.id,syllabus:p.course.code,component:p.course.title,topicIds:[p.chapter.id],
     // Source exam metadata is not copied into public TaskVersion columns.
     texts:[{locale:"en",title:q.title,statement:q.prompt_html,answer:q.answer_html,hint:q.hint_html,solution:q.solution_html,markScheme:criteria,markSchemeText:criteria,markSchemeStatus:"DRAFT",
       teacherNote:JSON.stringify({editorialUid:q.id,provenance:q.provenance??{type:"independently-authored"},package:p.key,version:questionPackageVersion(p,q.id),markingStatus:"DRAFT",fullAnswerChecker:"exact-v1"})}],
     assets:packageTaskAssets(p,q.id),
-    parts:choice?[{kind:"CHOICE",maxPoints:q.marks,texts:[{locale:"en",prompt:"",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}]
+    parts:drawing?[
+      {kind:"SHORT",maxPoints:q.marks-1,acceptedAnswers:[JSON.stringify({checker:"arena-exact-v1",field:f})],
+        texts:[{locale:"en",prompt:"<p>Draw the image on the grid.</p>",answer:q.answer_html}]},
+      {kind:"MANUAL",maxPoints:1,texts:[{locale:"en",prompt:"<p>Show how you used the stated transformation.</p>",
+        rubric:methodCriteria,markSchemeText:methodCriteria,markSchemeStatus:"DRAFT"}]},
+    ]
+      :choice?[{kind:"CHOICE",maxPoints:q.marks,texts:[{locale:"en",prompt:"",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}]
       :manual?[{kind:"MANUAL",maxPoints:q.marks,texts:[{locale:"en",prompt:"",answer:q.answer_html,rubric:criteria,markSchemeText:criteria,markSchemeStatus:"DRAFT"}]}]
       :q.fields.map(f=>f.type==="choice"
         ?{kind:"CHOICE",maxPoints:1,texts:[{locale:"en",prompt:"<p>"+f.label+"</p>",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}

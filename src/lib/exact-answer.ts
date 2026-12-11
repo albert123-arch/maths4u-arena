@@ -933,6 +933,7 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
       sameIndexMonomial(format.subject==="y" ? a.replace(/^y\s*=\s*/,"") : a,b,format.variables)
       : format.kind==="sequence-exponential" ? sameExponentialSequence
       : format.kind==="simplified-surd" ? sameSimplifiedSurd
+      : format.kind==="transformation-basis" ? (a: string,b: string)=>same(poly(a,["a","b"]),poly(b,["a","b"]))
       : format.kind==="mensuration-value" && format.notation==="pi" ? (a: string,b: string)=>sameExactConstant(a,b,{kind:"pi"})
       : (a: string,b: string)=>same(poly(a),poly(b));
     return checkIgcseFormat(format,input,field.expected,equivalent);

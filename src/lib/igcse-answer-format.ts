@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { readClock } from "./igcse-clock-format";
 import { approximateConstantValue } from "./exact-expression-ast";
+import { drawingGrid, gradeTransformationDrawing } from "./transformation-drawing";
 
 export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-list") }).strict(),
@@ -11,6 +12,8 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("exact-root-set") }).strict(),
   z.object({ kind: z.literal("trig-angles") }).strict(),
   z.object({ kind: z.literal("trig-exact"), unit: z.literal("cm").optional() }).strict(),
+  z.object({ kind: z.literal("transformation-drawing"), grid:drawingGrid }).strict(),
+  z.object({ kind: z.enum(["transformation-pair","transformation-basis","transformation-turn"]) }).strict(),
   z.object({ kind: z.literal("exact-coordinate-pair") }).strict(),
   z.object({ kind: z.literal("undefined-gradient") }).strict(),
   z.object({ kind: z.literal("geometry-term"), aliases: z.array(z.string().min(1).max(80)).max(8).optional() }).strict(),
@@ -219,6 +222,27 @@ function checkExactCoordinate(raw:string,expected:string,equivalent:(a:string,b:
     && equivalentFeature(values[1].replace(/^y\s*=\s*/,""),y,equivalent);
 }
 
+function transformationPair(raw:string) {
+  const input=raw.replace(/\\(?:left|right)/g,"").trim();
+  const column=/^\\begin\{([pbvB]?matrix)\}(.+)\\end\{\1\}$/.exec(input);
+  if (column) return column[2].split(/\\\\/).map(s=>s.trim());
+  const pair=/^\((.+)\)$|^\[(.+)\]$/.exec(input);
+  const parts=pair && (pair[1]??pair[2]).split(/[,;]/).map(s=>s.trim());
+  return parts && parts.length>1 ? parts : undefined;
+}
+
+function quarterTurns(raw:string) {
+  const word=raw.toLowerCase().replace(/[-‐‑–]/g,"-").trim();
+  if (/^(?:a )?half[- ]turn$/.test(word)) return 2;
+  const match=/^([+-]?)(90|180|270)\s*(?:°|degrees?|\^\\circ)?\s*(?:(anti[- ]?clockwise|counter[- ]?clockwise|ccw|clockwise|cw))?$/.exec(word);
+  if (!match) return;
+  const [,sign,angle,sense]=match;
+  if (angle==="180") return 2;
+  if ((!sense && !sign) || (sense && sign)) return;
+  const direction=sense==="cw"||sense==="clockwise"||sign==="-" ? -1 : 1;
+  return (Number(angle)/90*direction+4)%4;
+}
+
 export function checkIgcseFormat(
   format: IgcseAnswerFormat, input: string, expected: string, equivalent: (a: string, b: string) => boolean,
 ) {
@@ -246,6 +270,20 @@ export function checkIgcseFormat(
     }
     case "trig-exact":
       return !raw.includes("%") && equivalent(format.unit ? raw.replace(/\s*cm$/i,"") : raw,expected);
+    case "transformation-drawing":
+      return gradeTransformationDrawing(format.grid,expected,raw)?.correct ?? false;
+    case "transformation-turn":
+      return quarterTurns(raw) === Number(expected);
+    case "transformation-pair": {
+      const pair=transformationPair(raw), keys:string[]=JSON.parse(expected);
+      return !!pair && pair.length===2 && pair.every((entry,i)=>!!entry && equivalentFeature(entry,keys[i],equivalent));
+    }
+    case "transformation-basis": {
+      const pair=transformationPair(raw);
+      if (pair && (pair.length!==2 || pair.some(s=>!s||/[ab]/i.test(s)))) return false;
+      const expression=pair ? "("+pair[0]+")a+("+pair[1]+")b" : raw.replace(/\\(?:mathbf|boldsymbol)\{([ab])\}/g,"$1");
+      return equivalent(expression,expected);
+    }
     case "exact-coordinate-pair":
       return checkExactCoordinate(raw,expected,equivalent);
     case "undefined-gradient":

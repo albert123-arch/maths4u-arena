@@ -5878,6 +5878,249 @@ def generate_trigonometry(path):
                           guided=sum(len(b['variants']) for item in lessons.values() for b in item['sections'][0]['blocks'] if b['kind']=='igcseGeometryLab'))))
 
 
+def generate_transformations_vectors(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '239b4dd1c8c512d7bca330a0b77438a092fe3d233d76d4e1d7e248dfe33f3362'
+    slug, prefix = 'transformations-vectors', '0580_Chapter36_Transformations_and_vectors/'
+    base = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in base['lessons']}
+    titles = dict(draw_transformation='Draw the image',describe_transformation='Describe the transformation',
+                  vector_arithmetic='Calculate a column vector',vector_magnitude='Use the magnitude of a vector',
+                  vector_routes='Express a vector in terms of a and b',vector_proof='Prove a vector relationship')
+
+    def markup(raw):
+        def fraction(term):
+            neg, numerator, denominator = re.fullmatch(r'(-?)(\d+)(?:/(\d+))?',term).groups()
+            return neg + (r'\frac{'+numerator+'}{'+denominator+'}' if denominator else numerator)
+        raw = re.sub(r'(\b(?:vector|components)\s+|\b[uvw]\s*=\s*|\b[uvw] has components\s+)'
+                     r'\((-?\d+(?:/\d+)?),\s*(-?\d+(?:/\d+)?)\)(?: \(horizontal, vertical(?: components)?\))?',
+                     lambda m:m[1]+r'\(\begin{pmatrix}'+fraction(m[2])+r'\\'+fraction(m[3])+r'\end{pmatrix}\)',raw)
+        tokens = re.compile(r'√(?:\([^()]+\)|\d+)|(?<![\w/])-?\d+/\d+(?![\d/])|\d+°|[²]|\b[OPABPRQ]{2}\b')
+        def tex(m):
+            s=m[0]
+            if s.startswith('√'):
+                s=r'\sqrt{'+s[1:].strip('()')+'}'
+            elif '/' in s:
+                s=fraction(s)
+            elif s.endswith('°'):
+                s=s[:-1]+r'^\circ'
+            elif s=='²':
+                return '²'
+            else:
+                s=r'\overrightarrow{'+s+'}'
+            return r'\('+s+r'\)'
+        tokens_in_math = str.maketrans({'²':'^2','−':'-','°':r'^\circ','′':r'\prime ','×':r'\times ','→':r'\to '})
+        parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',raw)
+        text = equations_text(''.join(part if i%2 else tokens.sub(tex,part) for i,part in enumerate(parts)))
+        return re.sub(r'\\\((.*?)\\\)',lambda m:r'\('+m[1].translate(tokens_in_math)+r'\)',text)
+
+    def list_html(items, tag):
+        return '<'+tag+'>'+''.join('<li>'+item.removeprefix('<p>').removesuffix('</p>')+'</li>' for item in items)+'</'+tag+'>'
+
+    def core(row):
+        assert row['tier'] in ('Core & Extended','Extended')
+        return row['tier']=='Core & Extended'
+
+    def papers(row):
+        return ([3,4] if core(row) else [4]) if row['calculator'] else ([1,2,3,4] if core(row) else [2,4])
+
+    def criteria(row):
+        marks = []
+        for item in row['mark_scheme']:
+            code,points,description = re.fullmatch(r'([MAB](\d+)):\s*(.+)',item).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(mark['marks'] for mark in marks)==row['marks'],row['uid']
+        return marks
+
+    def rubric(marks):
+        return list_html([mark['code']+' '+mark['description_html'].removeprefix('<p>').removesuffix('</p>') for mark in marks],'ul')
+
+    def summary(row):
+        if row['answer']['kind']=='polygon':
+            vs = ', '.join('('+', '.join(map(str,p))+')' for p in row['answer']['vertices'])
+            return markup('Closed image with vertices '+vs+' in boundary order.')
+        return list_html([markup(f['label']+' · '+f['display']) for f in row['answer']['fields']],'ul')
+
+    def drawing(row):
+        draw = row['drawing']
+        assert draw['unlabelled'] and row['answer']['closed_required']
+        assert draw['stage_count'] in (1,2) and row['marks']==draw['stage_count']+1
+        refs = []
+        for operation in draw['operations']:
+            if operation['kind'] in ('rotate','enlarge'):
+                ref = dict(kind='centre',point=operation['center'])
+            elif operation['kind']=='reflect':
+                ref = dict(kind='mirror',line=[operation[key] for key in ('a','b','c')])
+            else:
+                continue
+            if ref not in refs:
+                refs.append(ref)
+        grid = dict(source=draw['source'],extent=draw['extent'],snap=draw['snap'],references=refs,intermediate=draw['stage_count']==2)
+        key = dict(final=row['answer']['vertices'])
+        if grid['intermediate']:
+            key['stage'] = draw['stages'][0]
+        return dict(key='image',label='Draw the image',type='number',expected=json.dumps(key,separators=(',',':')),
+                    igcse_format=dict(kind='transformation-drawing',grid=grid))
+
+    def fields(row):
+        checks = []
+        for i,f in enumerate(row['answer']['fields'],1):
+            kind,label = f['kind'],f['label']
+            expected = f.get('exact',f['display'])
+            field = dict(key='answer'+str(i),label=label,type='number',expected=expected)
+            if kind=='line':
+                a,b,c = f['reference']
+                field.update(type='equation',variables=['x','y'],expected=f'{a}x+({b})y={c}')
+            else:
+                if kind=='pair':
+                    fmt = dict(kind='transformation-pair')
+                    field['expected'] = json.dumps(expected)
+                elif kind=='basis':
+                    fmt = dict(kind='transformation-basis')
+                    field['label'] = 'Vector in terms of a and b'
+                    field['expected'] = f'({expected[0]})a+({expected[1]})b'
+                elif kind=='set':
+                    fmt = dict(kind='exact-root-set')
+                    field['expected'] = json.dumps([str(n) for n in f['reference']])
+                elif kind=='text' and label=='Angle and direction':
+                    fmt = dict(kind='transformation-turn')
+                    field['expected'] = {'90° anticlockwise':'1','180°':'2','90° clockwise':'3'}[f['reference']]
+                elif kind=='text':
+                    fmt = dict(kind='geometry-term',**({'aliases':f['aliases']} if f['aliases'] else {}))
+                    field['expected'] = f['reference']
+                elif kind=='radical':
+                    fmt = dict(kind='trig-exact')
+                elif kind=='rounded':
+                    assert f['precision']=='3sf'
+                    fmt = dict(kind='mensuration-value',notation='rounded')
+                else:
+                    assert kind=='rational', f
+                    fmt = dict(kind='exact-rational')
+                field['igcse_format'] = fmt
+            checks.append(field)
+        return checks
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,sources,tests = (load(name) for name in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json'))
+        worked = [row for lesson in sources for row in lesson['worked_examples']]
+        held = [row for test in tests for row in test['questions']]
+        assert (len(records),len(worked),len(held))==(244,20,32)
+        assert len({row['uid'] for row in records+worked+held})==296
+        assert {l['topic_slug'] for l in sources}==active.keys()
+        notes = {l['topic_slug']:l['study_notes'] for l in sources}
+        existing = {normal(q['prompt_html']) for q in base['questions']}
+        signatures,skipped,questions,assets = set(),[],[],[]
+        public = Path('public/assets/study/0580')/slug
+        public.mkdir(parents=True,exist_ok=True)
+        def arrow_svg(data):
+            if b'orient="auto-start-reverse"' in data:
+                assert b'marker-start=' not in data
+                data = data.replace(b'orient="auto-start-reverse"',b'orient="auto"')
+            return data
+
+        def reference_image(asset):
+            data,w,h = source_figure(archive,prefix+asset)
+            name = public/('edition-'+Path(asset).name.lower())
+            name.write_bytes(arrow_svg(data))
+            return f'<figure><img src="/{name.relative_to("public").as_posix()}" alt="Worked example diagram" width="{w}" height="{h}"></figure>'
+
+        def role_svg(data):
+            # Disjoint file identities keep the solution route protected even
+            # if the same geometric image illustrates another statement.
+            return re.sub(rb'(<svg\b[^>]*>)',rb'\1<desc>Worked solution diagram</desc>',arrow_svg(data),count=1)
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            assert row['source']=='original author-created'
+            oracle = row['oracle']
+            if oracle['family']=='transform':
+                # Description prompts may have identical wording and different figures.
+                signature = json.dumps([oracle['mode'],sorted(oracle['source']),sorted(oracle['expected']),
+                                        oracle['steps'] if oracle['mode']=='draw' else None],sort_keys=True)
+            else:
+                signature = normal(row['prompt'])
+            if signature in signatures or signature in existing:
+                skipped.append(uid)
+                continue
+            signatures.add(signature)
+            polygon = row['answer']['kind']=='polygon'
+            written = not polygon and any(f['kind']=='manual' for f in row['answer']['fields'])
+            marks = criteria(row)
+            checks = [drawing(row)] if polygon else [] if written else fields(row)
+            statement,support = markup(row['prompt']),list_html([markup(step) for step in row['solution']],'ol')
+            if polygon:
+                source_vertices = ', '.join('('+', '.join(map(str,p))+')' for p in row['drawing']['source'])
+                statement += markup('The vertices of shape A in boundary order are '+source_vertices+'.')
+            for key,role in [('diagram_asset','STATEMENT'),('answer_diagram_asset','SOLUTION')]:
+                if polygon and role=='STATEMENT':
+                    continue
+                if asset := row[key]:
+                    diagram = bank_diagram(archive,prefix,asset,uid,role,assets,slug,'Coordinate or vector diagram',
+                                            role_svg if role=='SOLUTION' else arrow_svg)
+                    if role=='STATEMENT':
+                        statement += diagram
+                    else:
+                        support += diagram
+            if not written:
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(marks)+'</details>'
+            if written or polygon:
+                parts = [dict(label='a',marking_criteria=marks)]
+            else:
+                parts = [dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(f['label']))])
+                         for i,f in enumerate(checks)]
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=titles[row['skill']],collection='exam' if written else 'short',
+                fields=checks,marks=row['marks'] if written or polygon else len(checks),difficulty={'developing':2,'exam-style':3,'foundation':1}[row['difficulty']],
+                prompt_html=statement,answer_html=summary(row),solution_html=support,hint_html=markup(notes[topic]['exam_tip']),parts=parts,
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}.'))
+
+        lessons = {}
+        for lesson in sources:
+            uid,title = lesson['topic_slug'],lesson['title']
+            note = notes[uid]
+            blocks = [dict(kind='key',html=markup(note['key_idea'])),dict(kind='text',html=r'<p>\['+note['formula_latex']+r'\]</p>')]
+            blocks.extend(dict(kind='text',title=s['title'],html=markup(s['body'])) for s in note['sections'])
+            examples = []
+            for row in lesson['worked_examples']:
+                prompt,support = markup(row['prompt']),[markup(step) for step in row['solution']]
+                if asset := row['diagram_asset']:
+                    prompt += reference_image(asset)
+                if asset := row['answer_diagram_asset']:
+                    support.append(reference_image(asset))
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
+                examples.append(dict(title=titles[row['skill']],question=prompt,solution=support))
+            blocks.extend([dict(kind='igcseTransformationsLab',id=uid+'-lab',model=active[uid],title=title+' explorer'),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            section = dict(id=uid+'-owner',title=title,label=title,minutes=25,level='core',requirementStatus='required',
+                           syllabusTier='core' if core(lesson) else 'extended',paperNumbers=[1,2,3,4] if core(lesson) else [2,4],
+                           intro=markup(lesson['objective']),blocks=blocks)
+            lessons[uid] = dict(sections=[section],examples=examples,revision=dict(baseline[uid]['revision'],examTip=markup(note['exam_tip'])))
+
+        staff = []
+        for paper in tests:
+            assert len(paper['questions'])==16 and sum(r['marks'] for r in paper['questions'])==paper['total_marks']==40
+            assert sum(r['marks'] for r in paper['questions'] if core(r))==paper['core_marks']==18
+            items = []
+            for i,row in enumerate(paper['questions'],1):
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                            solution=summary(row)+list_html([markup(step) for step in row['solution']],'ol'),
+                            marking=rubric(criteria(row)),paperNumbers=papers(row))
+                for key,graphic in [('diagram_asset','statementGraphic'),('answer_diagram_asset','solutionGraphic')]:
+                    if asset := row[key]:
+                        data,w,h = source_figure(archive,prefix+asset)
+                        item[graphic] = dict(svgBase64=b64encode(arrow_svg(data)).decode('ascii'),alt='Coordinate or vector diagram',width=w,height=h)
+                items.append(item)
+            staff.append(dict(id=paper['id'],title='Chapter Test '+paper['id'],calculatorPolicy='Complete the test without a calculator. Use a ruler for straight edges',
+                              marks=40,coreMarks=18,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets),skipped=skipped,
+                          drawings=sum(q['fields'] and q['fields'][0].get('igcse_format',{}).get('kind')=='transformation-drawing' for q in questions if q['fields']))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -5893,6 +6136,7 @@ if __name__ == '__main__':
                  '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
                  '--differentiation': generate_differentiation, '--functions': generate_functions,
                  '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry,
-                 '--mensuration': generate_mensuration, '--trigonometry': generate_trigonometry}.get(
+                 '--mensuration': generate_mensuration, '--trigonometry': generate_trigonometry,
+                 '--transformations-vectors': generate_transformations_vectors}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

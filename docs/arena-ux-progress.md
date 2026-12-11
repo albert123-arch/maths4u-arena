@@ -477,3 +477,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Trigonometry · 11 December 2026
 
 [Chapter 35](arena-stage12g-trigonometry.md) is complete locally. Ten lessons add ten live models, 67 guided predictions, 20 worked examples, ten A4 revision sheets and two protected teacher tests. The isolated import adds 249 tasks and retains 300.
+
+## Stage 12G · IGCSE 0580 Transformations and vectors · 11 December 2026
+
+[Chapter 36](arena-stage12g-transformations-vectors.md) is complete locally. The edition adds 244 tasks and retains 300 across ten lessons. It adds 101 drawing tasks with a shared construction editor, ten explorers, 20 worked examples and two protected teacher tests.

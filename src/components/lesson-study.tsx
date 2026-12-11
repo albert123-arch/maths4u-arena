@@ -255,6 +255,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "igcseGeometryLab":
     case "igcseMensurationLab":
     case "igcseTrigonometryLab":
+    case "igcseTransformationsLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -317,7 +318,7 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry" };
+const assessmentTitles = { differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors" };
 export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof assessmentTitles }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
@@ -353,7 +354,7 @@ export function StudyWrittenQuestions({ questions, paper, showTier }: {
     const graphic = solutions?.[q.id]?.solutionGraphic ?? q.solutionGraphic;
     return <details key={q.id} id={q.id} className="exam-starter">
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks
-      {showTier && q.paperNumbers && (q.paperNumbers.includes(3) ? " · Core & Extended" : " · Extended")}</span></summary>
+      {showTier && q.paperNumbers && (q.paperNumbers.some(p=>p===1||p===3) ? " · Core & Extended" : " · Extended")}</span></summary>
     <MathContent html={q.question} />
     {q.statementGraphic && <Image unoptimized src={`data:image/svg+xml;base64,${q.statementGraphic.svgBase64}`} alt={q.statementGraphic.alt}
       width={q.statementGraphic.width} height={q.statementGraphic.height} style={{maxWidth:"100%",height:"auto"}} />}

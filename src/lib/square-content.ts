@@ -26,6 +26,7 @@ import { isCoordinateField, isIntervalField, rangeOutputs } from "./answer-notat
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { lessonAnswerInput, lessonAnswerPrecision, type LessonPrecision } from "./lesson-answer-precision";
 import { isExamQuestion, usesExamQuestionViewer } from "./question-viewer-model";
+import { gradeTransformationDrawing } from "./transformation-drawing";
 import { mixedNumberFeedback } from "./mixed-number";
 import { projectSolutionImages } from "./solution-image-display";
 
@@ -162,7 +163,7 @@ function questionSummary(q: SourceQuestion): SquareQuestionSummary {
 }
 
 function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQuestion {
-  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
+  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.igcse_format?.kind === "transformation-drawing" && { drawing:f.igcse_format.grid }), ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
   const partMarks = q.parts?.filter(part => part.label.trim()).map(part => ({
     label: part.label.replace(/^\((.+)\)$/, "$1"), marks: part.marking_criteria.reduce((sum, criterion) => sum + criterion.marks, 0),
   }));
@@ -225,6 +226,16 @@ export function gradeSquare(q: SourceQuestion, answers: Record<string,string>): 
   if (Object.keys(answers).length !== q.fields.length || Object.keys(answers).some(k => !q.fields.some(f => f.key === k))) return { valid: false, correct: false, fields, error: "Complete every labelled field." };
   let valid = true;
   for (const f of q.fields) {
+    if (f.igcse_format?.kind==="transformation-drawing") {
+      const result=gradeTransformationDrawing(f.igcse_format.grid,f.expected as string,answers[f.key]);
+      if (!result) {
+        valid=false;
+        fields[f.key]={correct:false,formatError:true,message:"Place the corners on the question grid."};
+      } else {
+        fields[f.key]={correct:result.correct,message:result.feedback,intermediateCorrect:result.stage};
+      }
+      continue;
+    }
     const precision = lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html);
     const typed = answers[f.key];
     const mixedFeedback = mixedNumberFeedback(precision.mixedNumber, typed);

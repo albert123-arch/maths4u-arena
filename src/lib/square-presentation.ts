@@ -23,6 +23,7 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.drawing) return {en:"Place the corners in boundary order and close the polygon.",ru:"Укажите вершины по порядку и замкните многоугольник.",placeholder:""};
   if (f.sketchFeature === "roots") return { en: "Enter every distinct exact root, separated by commas. Use empty if there are no roots.", ru: "Введите все различные точные корни через запятую. Если корней нет, введите empty.", placeholder: "{−2, 3}" };
   if (f.sketchFeature === "pair") return { en: "Enter one exact pair with the x-coordinate first.", ru: "Введите одну пару точных координат, сначала x, затем y.", placeholder: "(2, −3)" };
   if (f.sketchFeature === "number") return { en: "Enter the exact value. You may use a fraction or a square root.", ru: "Введите точное значение. Можно использовать дробь или квадратный корень.", placeholder: "" };

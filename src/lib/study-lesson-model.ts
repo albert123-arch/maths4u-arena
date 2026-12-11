@@ -1,6 +1,7 @@
 import type { SquareField } from "./square-model";
 import type { MensurationModel } from "./igcse-mensuration-model";
 import type { TrigonometryModel } from "./igcse-trigonometry-model";
+import type { TransformationsModel } from "./igcse-transformations-model";
 
 export type StudyFigure = {
   src: string;
@@ -93,6 +94,7 @@ export type StudyBlock =
   | { kind: "igcseGeometryLab"; id: string; lessonId: string; title: string; description: string; variants: GeometryLabVariant[] }
   | { kind: "igcseMensurationLab"; id: string; model: MensurationModel; title: string; core: boolean }
   | { kind: "igcseTrigonometryLab"; id: string; model: TrigonometryModel; title: string }
+  | { kind: "igcseTransformationsLab"; id: string; model: TransformationsModel; title: string }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

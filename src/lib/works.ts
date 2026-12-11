@@ -1,5 +1,6 @@
 import { restrictedMaterial, restrictedWhere, approvedWhere } from "./content-access";
 import { checkExact } from "./exact-answer";
+import { gradeTransformationDrawing } from "./transformation-drawing";
 import { igcseNumberInput } from "./igcse-number-input";
 import { requireVisibleTasks, requireVisibleWork } from "./cambridge-access";
 import { z } from "zod";
@@ -109,7 +110,12 @@ export async function lockAttempt(tx: Prisma.TransactionClient, id: string) {
 }
 export const responseSchema = z.object({ value: z.string().max(30000).default(""), optionId: z.string().max(100).optional() }).strict();
 const saveSchema = z.object({ revision: z.number().int().min(0), answers: z.array(z.object({ partId: z.string(), response: responseSchema })).max(1500) }).strict();
-export function automaticPoints(part: FullAttempt["workVersion"]["items"][number]["taskVersion"]["parts"][number], response: z.infer<typeof responseSchema>, sourceUid?: string | null) {
+type ScorablePart = Pick<FullAttempt["workVersion"]["items"][number]["taskVersion"]["parts"][number],
+  "kind" | "maxPoints" | "numericAnswer" | "tolerance" | "caseSensitive"> & {
+    acceptedAnswers: { value:string }[];
+    options: { id:string; correct:boolean }[];
+  };
+export function automaticPoints(part: ScorablePart, response: z.infer<typeof responseSchema>, sourceUid?: string | null) {
   if (part.kind === "MANUAL") return null;
   if (part.kind === "CHOICE") return part.options.some(o => o.id === response.optionId && o.correct) ? part.maxPoints : 0;
   const value = response.value.trim();
@@ -119,6 +125,10 @@ export function automaticPoints(part: FullAttempt["workVersion"]["items"][number
   if(part.kind==="SHORT"&&part.acceptedAnswers.length===1&&part.acceptedAnswers[0].value.startsWith('{"checker":"arena-exact-v1"')){
     try {
       const { field } = JSON.parse(part.acceptedAnswers[0].value);
+      if (field.igcse_format?.kind==="transformation-drawing") {
+        const mark=gradeTransformationDrawing(field.igcse_format.grid,field.expected,value);
+        return Number(!!mark?.correct)+Number(part.maxPoints===2 && mark?.verticesCorrect===true);
+      }
       const answer = sourceUid?.startsWith("lower-0862-") ? igcseNumberInput(field, value) : value;
       return checkExact(field, answer) ? part.maxPoints : 0;
     } catch { return 0; }

@@ -152,6 +152,7 @@ import igcseMensurationDiagrams from "../../content/original/0580/mensuration-st
 import igcseTrigonometry from "../../content/original/0580/trigonometry-v1.json";
 import igcseTrigonometryStage12G from "../../content/original/0580/trigonometry-stage12g-bank.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-v1.json";
+import igcseTransformationsStage12G from "../../content/original/0580/transformations-vectors-stage12g-bank.json";
 import igcseProbability from "../../content/original/0580/probability-v1.json";
 import igcseStatistics from "../../content/original/0580/statistics-v1.json";
 import addmathsFunctions from "../../content/original/0606/functions-v1.json";
@@ -434,6 +435,7 @@ for (const [base, edition] of [
   [geometryRevision.current, igcseGeometryStage12G],
   [igcseMensuration, igcseMensurationStage12G],
   [trigonometryRevision.current, igcseTrigonometryStage12G],
+  [igcseTransformations, igcseTransformationsStage12G],
 ] as const) {
   const lessons = base.key === igcseTrigonometry.key ? base.lessons.map(lesson =>
     lesson.key === "sine-rule" ? { ...lesson, examples: lesson.examples.map(example => ({

@@ -48,12 +48,13 @@ export const contentPackageSchema = z.object({ schema_version: z.literal(1), pra
   lessons: z.array(z.object({ key:id, id, title:z.string().min(1), summary:z.string().min(1), objective:z.string().min(1), before:html, ideas:html, method:html, mistakes:z.array(z.string()).min(3).max(5),
     examples:z.array(z.object({ title:z.string(),question:html,solution:html,verification:z.string() }).strict()).min(3).max(4),
   }).strict()).min(1), questions:z.array(question).min(1), marking_status:z.literal("DRAFT"),
-  assets:z.array(z.object({question_uid:id,file_id:id,path:z.string().regex(/^content\/original\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+\/[a-f0-9]{64}\.(png|svg)$/),sha256:z.string().regex(/^[a-f0-9]{64}$/),size:z.number().int().positive().max(8*1024*1024),width:z.number().int().positive().max(10000),height:z.number().int().positive().max(10000),mime:z.enum(["image/png","image/svg+xml"]),role:z.enum(["STATEMENT","SOLUTION"]),caption:z.string().max(500)}).strict()).max(500).optional(),
+  assets:z.array(z.object({question_uid:id,file_id:id,path:z.string().regex(/^content\/original\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+\/[a-f0-9]{64}\.(png|svg)$/),sha256:z.string().regex(/^[a-f0-9]{64}$/),size:z.number().int().positive().max(8*1024*1024),width:z.number().int().positive().max(10000),height:z.number().int().positive().max(10000),mime:z.enum(["image/png","image/svg+xml"]),role:z.enum(["STATEMENT","SOLUTION"]),caption:z.string().max(500)}).strict()).max(900).optional(),
 }).strict().superRefine((p,c)=>{
   const fail=(message:string)=>c.addIssue({code:"custom",message});
   if(new Set(p.questions.map(q=>q.id)).size!==p.questions.length)fail("Duplicate question identity");
   if(new Set(p.lessons.map(l=>l.id)).size!==p.lessons.length||new Set(p.lessons.map(l=>l.key)).size!==p.lessons.length)fail("Duplicate lesson identity");
   const media=p.assets??[];
+  if (media.length>500 && p.key!=="0580-transformations-vectors") fail("Too many package assets");
   if(new Set(media.map(a=>a.question_uid+":"+a.file_id+":"+a.role)).size!==media.length)fail("Duplicate asset placement");
   const identities=new Map<string,string>();
   for(const a of media){
@@ -74,6 +75,10 @@ export const contentPackageSchema = z.object({ schema_version: z.literal(1), pra
     if(!p.lessons.some(l=>l.key===q.lesson))fail("Unmapped lesson: "+q.id);
     if(q.parts.flatMap(p=>p.marking_criteria).reduce((s,r)=>s+r.marks,0)!==q.marks)fail("Mark total: "+q.id);
     if(q.collection!=="exam"&&!q.fields.length)fail("Quick check needs a complete answer: "+q.id);
+    const drawing=q.fields[0]?.igcse_format;
+    if(q.fields.some(f=>f.igcse_format?.kind==="transformation-drawing")
+      && (p.key!=="0580-transformations-vectors"||q.fields.length!==1||drawing?.kind!=="transformation-drawing"
+        || q.collection!=="short"||q.marks!==(drawing.grid.intermediate ? 3 : 2)))fail("Invalid transformation drawing: "+q.id);
     if(q.fields.some(f=>f.type==='choice'&&(!f.options||typeof f.expected!=='string'||!f.options[f.expected])))fail("Invalid choice: "+q.id);
     for(const text of [q.title,q.prompt_html,q.hint_html,q.solution_html,q.answer_html])if(/Maths4U Original|teacher review pending|AI-assisted|\b(?:June|November)\s+20\d{2}\s+p\d+\s+q\d+/i.test(text))fail("Editorial metadata in teaching content: "+q.id);
   }

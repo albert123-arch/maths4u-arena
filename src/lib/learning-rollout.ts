@@ -17,6 +17,7 @@ const igcseReaderPackages = new Set([
   "0580-geometry",
   "0580-mensuration",
   "0580-trigonometry",
+  "0580-transformations-vectors",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);
