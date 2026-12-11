@@ -3843,17 +3843,36 @@ def sequence_text(text):
         for i,part in enumerate(re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S))))
 
 
-def generate_sequences(path):
+def algebra_proportion_text(text):
+    compact = re.compile(r'(?<![\w\\])(?:y\s*[=∝]\s*(?:k\s*)?(?:/\s*)?[∛√]?x[²³]?|xy\s*=\s*k|yx[²³]\s*=\s*k|k\s*=\s*y/x|[∛√]x)')
+
+    def math(match):
+        formula = match[0].replace('√x',r'\sqrt{x}').replace('∛x',r'\sqrt[3]{x}')
+        formula = formula.replace('∝',r'\propto ').replace('²','^2').replace('³','^3')
+        return r'\('+formula+r'\)'
+
+    return equations_text(''.join(part if i%2 else compact.sub(math,part)
+        for i,part in enumerate(re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S))))
+
+
+def generate_batch_practice(path, chapter):
     digest = sha256(path.read_bytes()).hexdigest()
     assert digest == 'bf6cfe109a9e2cd5f3aca07c547e9a5579849e4616473139d60342b293510bc1'
-    slug = 'sequences'
+    proportion = chapter==26
+    slug = 'algebra-proportion' if proportion else 'sequences'
+    section_prefix = '0580-proportion-' if proportion else '0580-sequences-'
+    lab_kind = 'algebraProportionLab' if proportion else 'sequencesLab'
     bank = json.loads((content/(slug+'-v1.json')).read_bytes())
     baseline = json.loads((content/(slug+'-study.json')).read_bytes())
     active = {lesson['id']:lesson['key'] for lesson in bank['lessons']}
-    markup = sequence_text
-    all_papers,extended = [1,2,3,4],[2,4]
+    markup = algebra_proportion_text if proportion else sequence_text
+    all_papers,extended,calculator = [1,2,3,4],[2,4],[4]
+    chapter_papers = extended if proportion else all_papers
 
     def papers(row):
+        if proportion:
+            assert row['tier']=='Extended'
+            return calculator if row['calculator'] else extended
         assert row['tier'] in ('Core','Extended') and not row['calculator']
         return all_papers if row['tier']=='Core' else extended
 
@@ -3867,6 +3886,10 @@ def generate_sequences(path):
             return [dict(key,label='Terms in order',expected=json.dumps(spec['exact']),igcse_format={'kind':'ordered-values'})]
         if kind=='numeric':
             return [dict(key,label='Exact answer',expected=spec['exact'],igcse_format={'kind':'exact-rational'})]
+        if proportion:
+            assert kind=='expression' and spec['variable']=='x' and spec['domain']=='positive real values'
+            return [dict(key,label='Formula for y',expected=spec['exact'].replace('**','^'),
+                         igcse_format={'kind':'index-monomial','variables':['x'],'subject':'y'})]
         assert kind=='expression' and spec['variable']=='n' and spec['domain']=='positive integers'
         value = spec['exact'].replace('**','^')
         if re.search(r'\^\s*(?:n\b|\([^)]*\bn\b)',value):
@@ -3888,8 +3911,14 @@ def generate_sequences(path):
     def solution(row):
         return '<ol>'+''.join('<li>'+markup(step)+'</li>' for step in row['solution'])+'</ol>'
 
+    def prompt(row):
+        text = row['prompt']
+        if proportion and row['answer']['kind']=='expression':
+            text += r' Assume \(x>0\).'
+        return markup(text)
+
     with ZipFile(path) as archive:
-        prefix = '0580_Chapter25_Sequences/'
+        prefix = '0580_Chapter26_Direct_and_inverse_proportion/' if proportion else '0580_Chapter25_Sequences/'
         load = lambda name: json.loads(archive.read(prefix+name))
         rows = load('question_bank/questions.json')
         source = load('lessons.json')
@@ -3901,21 +3930,24 @@ def generate_sequences(path):
         questions,skipped = {},{}
         for row in rows:
             uid = row['uid']
-            prompt = markup(row['prompt'])
-            fingerprint = normal(prompt)
+            fingerprint = normal(markup(row['prompt']))
             if kept := seen.get(fingerprint):
                 skipped[uid] = kept
                 continue
             seen[fingerprint] = uid
             checks = fields(row)
             assert bool(checks)==(row['grading']=='structured')
+            mode = 'Calculator' if row['calculator'] else 'Non-calculator'
+            title = 'Short answer' if checks else 'Written reasoning'
+            if row['calculator']:
+                title += ' · Calculator'
             questions[uid] = dict(id=uid,family_uid=uid,lesson=active[row['topic_slug']],
-                title='Short answer' if checks else 'Written reasoning', collection='short' if checks else 'exam',
+                title=title, collection='short' if checks else 'exam',
                 fields=checks,marks=row['marks'],difficulty={'foundation':1,'application':2,'reasoning':3}[row['difficulty']],
-                prompt_html=prompt,answer_html=answer(row),solution_html=solution(row),
+                prompt_html=prompt(row),answer_html=answer(row),solution_html=solution(row),
                 hint_html=markup(next(l['study_notes']['exam_tip'] for l in source if l['topic_slug']==row['topic_slug'])),
                 parts=[dict(label='a',marking_criteria=marks(row))],paper_numbers=papers(row),
-                verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}. Non-calculator.')
+                verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}. {mode}.')
 
         lessons = {}
         for row in source:
@@ -3927,7 +3959,7 @@ def generate_sequences(path):
             examples,blocks = [],[dict(kind='key',html=markup(note['key_idea']))]
             for item in row['worked_examples']:
                 blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
-                examples.append(dict(title=f'Worked example {len(examples)+1}',question=markup(item['prompt']),
+                examples.append(dict(title=f'Worked example {len(examples)+1}',question=prompt(item),
                                      solution=[markup(step) for step in item['solution']]))
             check = row['stop_and_think']
             section_id = uid+'-owner'
@@ -3936,7 +3968,7 @@ def generate_sequences(path):
                     fields=checks,hint=markup(note['exam_tip']),solution=solution(check)))
             else:
                 blocks.append(dict(kind='further',title='Stop and think',html=markup(check['prompt'])+solution(check)))
-            blocks.extend([dict(kind='sequencesLab',id=uid+'-lab',lab=model['id'],title=model['title']),
+            blocks.extend([dict(kind=lab_kind,id=uid+'-lab',lab=model['id'],title=model['title']),
                            dict(kind='mistake',html=markup(note['common_mistake'])),
                            dict(kind='tip',html=markup(note['exam_tip']))])
             section = dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
@@ -3949,24 +3981,29 @@ def generate_sequences(path):
                             checks=previous['checks']+answer(retrieval),examTip=previous['examTip'])
             lessons[uid] = dict(sections=[section],examples=examples,extraPractice=[],revision=revision)
 
-        def assessment(ident,title,minutes,items,intro,paper_numbers=all_papers,gated=False):
+        def assessment(ident,title,minutes,items,intro,paper_numbers=chapter_papers,gated=False):
             questions = []
             for i,row in enumerate(items,1):
                 marking = '<ul>'+''.join('<li>'+item['code']+' '+item['description_html']+'</li>' for item in marks(row))+'</ul>'
-                questions.append(dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                questions.append(dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=prompt(row),
                                       solution=answer(row)+solution(row),marking=marking,paperNumbers=paper_numbers if gated else papers(row)))
-            return dict(id='0580-sequences-'+ident,title=title,label=title,minutes=minutes,level='further',
-                syllabusTier='extended' if paper_numbers==extended else 'core',paperNumbers=paper_numbers,intro=markup(intro),
-                blocks=[dict(kind='paperTest',id='0580-sequences-'+ident,questions=questions,**({'gated':True} if gated else {}))])
+            return dict(id=section_prefix+ident,title=title,label=title,minutes=minutes,level='further',
+                syllabusTier='core' if paper_numbers==all_papers else 'extended',paperNumbers=paper_numbers,intro=markup(intro),
+                blocks=[dict(kind='paperTest',id=section_prefix+ident,questions=questions,**({'gated':True} if gated else {}))])
 
-        final = lessons['igcse-0580-sequences-linear-nth']['sections']
+        final = lessons[('igcse-0580-proportion-direct-linear' if proportion else 'igcse-0580-sequences-linear-nth')]['sections']
         assert [test['id'] for test in tests]==['A','B']
-        for test,test_papers,total in zip(tests,[all_papers,extended],[27,29],strict=True):
+        test_options = [(calculator,36),(calculator,36)] if proportion else [(all_papers,27),(extended,29)]
+        for test,(test_papers,total) in zip(tests,test_options,strict=True):
             name,items = test['id'],test['questions']
             assert len(items)==12 and sum(row['marks'] for row in items)==test['marks']==total
-            assert all(not row['calculator'] for row in items) and (name=='B' or all(row['tier']=='Core' for row in items))
-            final.append(assessment('test-'+name,'Chapter Test '+name,40,items,
-                f'Non-calculator. Allow 40 minutes for {total} marks. Show your working.',test_papers,True))
+            if proportion:
+                assert all(row['tier']=='Extended' for row in items) and sum(row['calculator'] for row in items)==6
+            else:
+                assert all(not row['calculator'] for row in items) and (name=='B' or all(row['tier']=='Core' for row in items))
+            minutes,mode = (45,'Calculator allowed') if proportion else (40,'Non-calculator')
+            final.append(assessment('test-'+name,'Chapter Test '+name,minutes,items,
+                f'{mode}. Allow {minutes} minutes for {total} marks. Show your working.',test_papers,True))
         mixed = [row for row in rows if row['uid'] in questions and row['uid'][-4:] in {'Q006','Q009','Q012','Q018','Q020'}]
         mixed.sort(key=lambda row:sha256(row['uid'].encode()).hexdigest())
         final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
@@ -3975,6 +4012,14 @@ def generate_sequences(path):
     emit(content/(slug+'-stage12g-study.json'),lessons)
     print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
+def generate_sequences(path):
+    generate_batch_practice(path,25)
+
+
+def generate_algebra_proportion(path):
+    generate_batch_practice(path,26)
 
 
 if __name__ == '__main__':
@@ -3987,6 +4032,7 @@ if __name__ == '__main__':
                  '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
                  '--algebraic-manipulation': generate_algebraic_manipulation,
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
-                 '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences}.get(
+                 '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
+                 '--algebra-proportion': generate_algebra_proportion}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

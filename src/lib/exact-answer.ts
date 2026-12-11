@@ -907,7 +907,8 @@ export function checkExact(field: ExactField, input: string, prompt?: string): b
   if(field.igcse_format){
     if(field.type!=="number"||typeof field.expected!=="string")return fail();
     const format = field.igcse_format;
-    const equivalent = format.kind==="index-monomial" ? (a: string,b: string)=>sameIndexMonomial(a,b,format.variables)
+    const equivalent = format.kind==="index-monomial" ? (a: string,b: string)=>
+      sameIndexMonomial(format.subject==="y" ? a.replace(/^y\s*=\s*/,"") : a,b,format.variables)
       : format.kind==="sequence-exponential" ? sameExponentialSequence
       : format.kind==="simplified-surd" ? sameSimplifiedSurd : (a: string,b: string)=>same(poly(a),poly(b));
     return checkIgcseFormat(format,input,field.expected,equivalent);

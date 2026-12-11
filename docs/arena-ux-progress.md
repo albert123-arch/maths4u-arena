@@ -437,3 +437,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Sequences · 11 December 2026
 
 [Chapter 25](arena-stage12g-sequences.md) is complete locally. Six lessons add six models and exact checks for ordered terms, polynomial rules and exponential rules, including negative multipliers. The isolated edition adds 120 tasks and retains 180. The 27-mark and 29-mark tests each have 12 questions. Source QA, 161 native tests, ten chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Direct and Inverse Proportion · 11 December 2026
+
+[Chapter 26](arena-stage12g-direct-and-inverse-proportion.md) is complete locally. Six Extended lessons add six interactive graphs and exact grading of proportion formulas on the positive domain. The isolated edition adds 120 tasks and retains 180. Paper 2 offers the non-calculator practice items. Paper 4 includes both complete 36-mark chapter tests. Source QA, 165 native tests, ten chapter Chromium cases and three browser regressions passed.

@@ -6,7 +6,7 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("ordered-values") }).strict(),
   z.object({ kind: z.literal("comparison-symbol") }).strict(),
   z.object({ kind: z.literal("exact-rational") }).strict(),
-  z.object({ kind: z.literal("index-monomial"), variables: z.array(z.enum(["x","y"])).max(2) }).strict(),
+  z.object({ kind: z.literal("index-monomial"), variables: z.array(z.enum(["x","y"])).max(2), subject: z.literal("y").optional() }).strict(),
   z.object({ kind: z.literal("sequence-exponential") }).strict(),
   z.object({ kind: z.literal("simplified-surd") }).strict(),
   z.object({ kind: z.literal("clock-time"), notation: z.enum(["24-hour","12-hour","day-and-time"]) }).strict(),

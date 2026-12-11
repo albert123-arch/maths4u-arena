@@ -156,6 +156,7 @@ import igcseGraphsFunctions from "../../content/original/0580/graphs-of-function
 import igcseSketching from "../../content/original/0580/sketching-curves-study.json";
 import igcsePracticalGraphs from "../../content/original/0580/practical-graphs-study.json";
 import igcseDirectInverse from "../../content/original/0580/algebra-proportion-study.json";
+import igcseDirectInverseStage12GStudy from "../../content/original/0580/algebra-proportion-stage12g-study.json";
 import igcseSequences from "../../content/original/0580/sequences-study.json";
 import igcseSequencesStage12GStudy from "../../content/original/0580/sequences-stage12g-study.json";
 import igcseInequalities from "../../content/original/0580/inequalities-study.json";
@@ -326,7 +327,7 @@ const numberStudyEditions = {
     ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy,
     ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy,
     ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
-    ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy },
+    ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
