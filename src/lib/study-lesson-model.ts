@@ -23,13 +23,14 @@ export type StudyCheck = {
 
 type StudyLink = { title: string; href: string };
 
-export type SketchCurvesVariant = { id: string; axes: string; reference: string; check: StudyCheck };
+export type SketchCurvesVariant = { id: string; axes: string; reference: string; check: StudyCheck; requiredStrokes?: number };
 
 export type StudyBlock =
   | { kind: "guidedChecks"; id: string; title: string; prompt: string; checks: StudyCheck[] }
   | { kind: "polynomialDivision"; id: string }
   | { kind: "polynomialRemainder"; id: string }
   | { kind: "polynomialCubic"; id: string }
+  | { kind: "intervalReasoning"; id: string; mode: import("./interval-reasoning-lab").IntervalLabMode }
   | { kind: "parabola"; id: string }
   | { kind: "completingSquare"; id: string }
   | { kind: "quadraticDecision"; id: string; mode: "signs" | "discriminant" }

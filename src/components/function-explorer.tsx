@@ -5,9 +5,12 @@ import type { FunctionModel, FunctionPlot } from "@/lib/function-model";
 import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
-export function FunctionGraph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title, marker }: FunctionPlot & {
+export function FunctionGraph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title,
+  markers, xTicks, yTicks }: FunctionPlot & {
   title: string;
-  marker?: [number, number];
+  markers?: [number, number][];
+  xTicks?: number[];
+  yTicks?: number[];
 }) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
@@ -16,6 +19,10 @@ export function FunctionGraph({ bounds: [left, right, low, high], curves, axes =
   const axisY = y(Math.max(low, Math.min(high, 0)));
   return <DiagramZoom><svg viewBox="0 0 300 275" role="img" aria-label={title}>
     <defs><clipPath id={clip}><rect x="25" y="15" width="240" height="240" /></clipPath></defs>
+    <g stroke="currentColor" strokeOpacity=".12">
+      {xTicks?.map(value => <path key={value} d={`M${x(value)} 15V255`} />)}
+      {yTicks?.map(value => <path key={value} d={`M25 ${y(value)}H265`} />)}
+    </g>
     <path d={`M25 ${axisY}H265 M${axisX} 15V255`} stroke="currentColor" opacity=".5" />
     <g clipPath={`url(#${clip})`}>
       {vertical !== undefined && <path d={`M${x(vertical)} 15V255`} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />}
@@ -38,8 +45,12 @@ export function FunctionGraph({ bounds: [left, right, low, high], curves, axes =
       })}
       {trail && <polyline points={trail.map(([u, v]) => `${x(u)},${y(v)}`).join(" ")}
         fill="none" stroke="currentColor" strokeWidth="1.5" />}
-      {marker && <circle cx={x(marker[0])} cy={y(marker[1])} r="4" fill="var(--c-primary)"
-        stroke="var(--c-surface)" strokeWidth="1.5" />}
+      {markers?.map(([u, v], index) => <circle key={index} cx={x(u)} cy={y(v)} r="4" fill="var(--c-primary)"
+        stroke="var(--c-surface)" strokeWidth="1.5" />)}
+    </g>
+    <g fill="currentColor" fontSize="10">
+      {xTicks?.map(value => <text key={value} x={x(value)} y={axisY + 13} textAnchor="middle">{value}</text>)}
+      {yTicks?.map(value => <text key={value} x={axisX - 4} y={y(value) + 3} textAnchor="end">{value}</text>)}
     </g>
     <text x="268" y={axisY + 4} fill="currentColor" fontSize="12">{axes[0]}</text>
     <text x={axisX + 4} y="12" fill="currentColor" fontSize="12">{axes[1]}</text>

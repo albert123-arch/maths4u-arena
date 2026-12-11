@@ -225,6 +225,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "polynomialDivision":
     case "polynomialRemainder":
     case "polynomialCubic":
+    case "intervalReasoning":
     case "inverseReflection":
     case "lineCircle":
     case "arcChord":

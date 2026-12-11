@@ -367,6 +367,81 @@
             "hint": "<p>Resolve the two possible signs. Check the candidates in the original equation.</p>"
           }
         ]
+      },
+      {
+        "id": "modulus-equation-lab",
+        "title": "Modulus equation studio",
+        "label": "Modulus equation studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Draw both graphs before revealing the reference. On the reference the first curve is solid and the second is dashed.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "modulus-equation-lab1",
+            "lessonId": "addmaths-0606-equations-inequalities-graphs-linear-modulus-equations",
+            "title": "Sketch and compare two graphs",
+            "variants": [
+              {
+                "id": "0606-eig-sketch-modulus-two",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-modulus-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-modulus-two-curves.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-modulus-two-features",
+                  "title": "Find all common x-values",
+                  "prompt": "<p>On the same axes, draw \\(y=|2x-2|\\) and \\(y=|x+4|\\). Give the x-coordinate of each vertex, then give the complete set of exact x-values where the graphs meet.</p>",
+                  "fields": [
+                    {
+                      "key": "left",
+                      "type": "number",
+                      "label": "Vertex x-value of the first graph",
+                      "expected": "1"
+                    },
+                    {
+                      "key": "right",
+                      "type": "number",
+                      "label": "Vertex x-value of the second graph",
+                      "expected": "-4"
+                    },
+                    {
+                      "key": "roots",
+                      "type": "set",
+                      "label": "All x-values of intersection",
+                      "expected": "{-2/3,6}"
+                    }
+                  ],
+                  "solution": "<p>The vertices are at \\(x=1\\) and \\(x=-4\\). The two signed equations yield \\(x=6\\) and \\(x=-2/3\\). Both satisfy the comparison.</p>",
+                  "hint": "<p>Find each vertex by setting the inside expression to zero. Both moduli are nonnegative, so you may square both sides.</p>"
+                },
+                "requiredStrokes": 2
+              },
+              {
+                "id": "0606-eig-sketch-modulus-overlap",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-modulus-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-modulus-overlap.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-modulus-overlap-features",
+                  "title": "Find a full branch of intersections",
+                  "prompt": "<p>Draw \\(y=|x+2|\\) and \\(y=x+2\\) on the same axes. Give every x-value where their heights agree as an interval.</p>",
+                  "fields": [
+                    {
+                      "key": "interval",
+                      "type": "set",
+                      "label": "Interval of common x-values",
+                      "expected": "[-2,inf)"
+                    }
+                  ],
+                  "solution": "<p>Both expressions equal \\(x+2\\) when \\(x\\ge-2\\). They also agree at the vertex, so the interval starts with an included endpoint.</p>",
+                  "hint": "<p>For which values is the linear expression nonnegative?</p>"
+                },
+                "requiredStrokes": 2
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -770,6 +845,21 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "equations-interval-lab",
+        "title": "Interval and sign studio",
+        "label": "Interval and sign studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "intervalReasoning",
+            "id": "equations-interval-lab-workspace",
+            "mode": "sign"
+          }
+        ]
       }
     ],
     "examples": [
@@ -1133,6 +1223,101 @@
             },
             "solution": "<p>Compare the signed quadratic with both a positive level and its negative.</p><p>The absolute value is large both outside the wider boundaries and in the middle where the original quadratic falls below the negative level.</p><p>Final answer: \\(x<-1\\), \\(3<x<9\\) or \\(x>13\\).</p>",
             "hint": "<p>Compare the signed quadratic with both a positive level and its negative.</p>"
+          }
+        ]
+      },
+      {
+        "id": "quadratic-modulus-lab",
+        "title": "Quadratic modulus studio",
+        "label": "Quadratic modulus studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Use the two different grids. Find the key features of the original parabola before reflecting any part of it.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "quadratic-modulus-lab1",
+            "lessonId": "addmaths-0606-equations-inequalities-graphs-quadratic-modulus",
+            "title": "Sketch the original parabola",
+            "variants": [
+              {
+                "id": "0606-eig-sketch-quad-original",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-quadratic-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-quadratic-original.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-quad-original-features",
+                  "title": "Find the original features",
+                  "prompt": "<p>Sketch \\(y=(x-1)^2-4\\). Give both x-intercepts as a set of x-values, the y-coordinate of the central turning point, and the y-intercept height.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "type": "set",
+                      "label": "All horizontal intercept x-values",
+                      "expected": "{-1,3}"
+                    },
+                    {
+                      "key": "turn",
+                      "type": "number",
+                      "label": "Central turning point height",
+                      "expected": "-4"
+                    },
+                    {
+                      "key": "height",
+                      "type": "number",
+                      "label": "Vertical intercept height",
+                      "expected": "-3"
+                    }
+                  ],
+                  "solution": "<p>The roots are \\(-1\\) and 3. The lowest point is \\((1,-4)\\). At \\(x=0\\), the value is \\(-3\\).</p>",
+                  "hint": "<p>Use completed-square form for the lowest point. Set x to zero for the vertical intercept.</p>"
+                },
+                "requiredStrokes": 1
+              }
+            ]
+          },
+          {
+            "kind": "sketchCurvesLab",
+            "id": "quadratic-modulus-lab2",
+            "lessonId": "addmaths-0606-equations-inequalities-graphs-quadratic-modulus",
+            "title": "Sketch the modulus on new axes",
+            "variants": [
+              {
+                "id": "0606-eig-sketch-quad-absolute",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-quadratic-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-quadratic-modulus.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-quad-absolute-features",
+                  "title": "Decide which section to reflect",
+                  "prompt": "<p>On this separate grid sketch \\(y=|(x-1)^2-4|\\). State the open interval of x-values for the points that move. Give the new central turning point height and vertical intercept height.</p>",
+                  "fields": [
+                    {
+                      "key": "interval",
+                      "type": "set",
+                      "label": "Open interval of points that move",
+                      "expected": "(-1,3)"
+                    },
+                    {
+                      "key": "turn",
+                      "type": "number",
+                      "label": "New central turning point height",
+                      "expected": "4"
+                    },
+                    {
+                      "key": "height",
+                      "type": "number",
+                      "label": "New vertical intercept height",
+                      "expected": "3"
+                    }
+                  ],
+                  "solution": "<p>Reflect points where the parabola is negative: \\(-1<x<3\\). The heights \\(-4\\) and \\(-3\\) become 4 and 3 respectively.</p>",
+                  "hint": "<p>The zeros stay on the horizontal axis. Only negative vertical coordinates change sign.</p>"
+                },
+                "requiredStrokes": 1
+              }
+            ]
           }
         ]
       }
@@ -1508,6 +1693,109 @@
             "tryFirst": true
           }
         ]
+      },
+      {
+        "id": "cubic-feature-lab",
+        "title": "Cubic sketch studio",
+        "label": "Cubic sketch studio",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Mark the intercepts and sketch the whole curve. Enter the intercept values and root behaviour so the site can check the important features.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "cubic-feature-lab1",
+            "lessonId": "addmaths-0606-equations-inequalities-graphs-cubic-sketches",
+            "title": "Sketch with the correct intercepts and root behaviour",
+            "variants": [
+              {
+                "id": "0606-eig-sketch-cubic-double",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-cubic-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-cubic-touch.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-cubic-double-features",
+                  "title": "Match a double root to the shape of the curve",
+                  "prompt": "<p>Sketch \\(y=-(x+2)^2(x-3)\\). Enter both horizontal intercept x-values, the x-value where the curve touches the horizontal axis, and the vertical intercept height. Choose the direction of the two ends.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "type": "set",
+                      "label": "All horizontal intercept x-values",
+                      "expected": "{-2,3}"
+                    },
+                    {
+                      "key": "touch",
+                      "type": "number",
+                      "label": "Touching x-value",
+                      "expected": "-2"
+                    },
+                    {
+                      "key": "height",
+                      "type": "number",
+                      "label": "Vertical intercept height",
+                      "expected": "12"
+                    },
+                    {
+                      "key": "ends",
+                      "type": "choice",
+                      "label": "End directions",
+                      "expected": "up-down",
+                      "options": {
+                        "up-down": "Left rises, right falls",
+                        "down-up": "Left falls, right rises",
+                        "up-up": "Both ends rise"
+                      }
+                    }
+                  ],
+                  "solution": "<p>The double root is \\(-2\\), so it touches there. It crosses at 3. At zero the height is 12. The leading term is \\(-x^3\\).</p>",
+                  "hint": "<p>Use the exponents of the factors to distinguish a touch from a crossing.</p>"
+                },
+                "requiredStrokes": 1
+              },
+              {
+                "id": "0606-eig-sketch-cubic-triple",
+                "axes": "/assets/study/0606/equations-inequalities-graphs/lab-cubic-axes.svg",
+                "reference": "/assets/study/0606/equations-inequalities-graphs/lab-cubic-flat-crossing.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-eig-sketch-cubic-triple-features",
+                  "title": "Distinguish a flat crossing from a touch",
+                  "prompt": "<p>Sketch \\(y=(x-1)^3\\). Enter the horizontal intercept x-value and vertical intercept height, then choose what the curve does at its root.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "type": "number",
+                      "label": "Horizontal intercept x-value",
+                      "expected": "1"
+                    },
+                    {
+                      "key": "height",
+                      "type": "number",
+                      "label": "Vertical intercept height",
+                      "expected": "-1"
+                    },
+                    {
+                      "key": "behaviour",
+                      "type": "choice",
+                      "label": "Behaviour at the root",
+                      "expected": "cross",
+                      "options": {
+                        "cross": "Crosses with a flat tangent",
+                        "touch": "Touches and turns back",
+                        "avoid": "Does not meet the axis"
+                      }
+                    }
+                  ],
+                  "solution": "<p>The root \\(x=1\\) has odd multiplicity three. The curve crosses with a flat tangent, and it passes through \\((0,-1)\\).</p>",
+                  "hint": "<p>Check the sign just before and just after the repeated root.</p>"
+                },
+                "requiredStrokes": 1
+              }
+            ]
+          }
+        ]
       }
     ],
     "examples": [
@@ -1879,6 +2167,21 @@
             "kind": "example",
             "index": 6,
             "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "cubic-level-lab",
+        "title": "Cubic level studio",
+        "label": "Cubic level studio",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "intervalReasoning",
+            "id": "cubic-level-lab-workspace",
+            "mode": "level"
           }
         ]
       }
@@ -2367,7 +2670,11 @@
                     "key": "sub",
                     "label": "Expression for u",
                     "expected": "radical",
-                    "options": { "radical": "\\(\\sqrt{x}\\)", "linear": "\\(x\\)", "square": "\\(x^2\\)" }
+                    "options": {
+                      "radical": "\\(\\sqrt{x}\\)",
+                      "linear": "\\(x\\)",
+                      "square": "\\(x^2\\)"
+                    }
                   },
                   {
                     "type": "set",

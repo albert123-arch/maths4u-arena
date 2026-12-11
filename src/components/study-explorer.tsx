@@ -16,6 +16,7 @@ const LineParabolaExplorer = dynamic(() => import("./line-parabola-explorer"));
 const PolynomialDivisionWorkspace = dynamic(() => import("./polynomial-division-workspace"));
 const PolynomialRemainderExplorer = dynamic(() => import("./polynomial-remainder-explorer"));
 const PolynomialCubicLab = dynamic(() => import("./polynomial-cubic-lab"));
+const IntervalReasoningLab = dynamic(() => import("./interval-reasoning-lab"));
 const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-explorer"));
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
@@ -231,6 +232,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <PolynomialRemainderExplorer />;
     case "polynomialCubic":
       return <PolynomialCubicLab />;
+    case "intervalReasoning":
+      return <IntervalReasoningLab mode={block.mode} />;
     case "inverseReflection":
       return <InverseReflectionExplorer />;
     case "lineCircle":

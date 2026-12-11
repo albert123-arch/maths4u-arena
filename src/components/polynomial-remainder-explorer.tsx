@@ -60,7 +60,7 @@ export default function PolynomialRemainderExplorer() {
     </>}
     onReset={() => { setValues(initial); setChecked(false); }}
     diagram={<FunctionGraph bounds={[-3.75, 3.75, -20, 20]} curves={[evaluateRemainderCurve]}
-      marker={show ? [result.x, result.y] : undefined}
+      markers={show ? [[result.x, result.y]] : undefined}
       trail={show ? [[result.x, 0], [result.x, result.y]] : undefined}
       title={show ? "Polynomial graph with the verified point marked" : "Graph of the polynomial P"} />}
     results={<>

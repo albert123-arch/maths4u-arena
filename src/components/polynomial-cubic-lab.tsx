@@ -5,7 +5,7 @@ import { renderToString } from "katex";
 import { checkCubicLab, cubicLabCases, type CubicLabEntries } from "@/lib/polynomial-cubic-lab";
 import { Button, Input, Select } from "./controls";
 import { ActorContext, MathContent } from "./ui";
-import styles from "./polynomial-workspace.module.css";
+import styles from "./algebra-workspace.module.css";
 
 type CubicDraft = { index: number; stage: number; entries: CubicLabEntries };
 const emptyEntries: CubicLabEntries = { root: "", quotient: "", delta: "", roots: "", factors: "" };

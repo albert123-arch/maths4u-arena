@@ -44,6 +44,7 @@ function SketchCanvas({ variant, draftKey }: { variant: SketchCurvesVariant; dra
   const strokes = useMemo(() => editedStrokes ?? draftStrokes(savedDraft), [editedStrokes, savedDraft]);
   const [draft,setDraft]=useState<Stroke>([]);
   const [revealed,setRevealed]=useState(false);
+  const [paperSketch, setPaperSketch] = useState(false);
   const [status,setStatus]=useState("");
   const active=useRef<{ pointer:number; points:Stroke }|null>(null);
   function save(strokes: Stroke[], message: string) {
@@ -108,8 +109,11 @@ function SketchCanvas({ variant, draftKey }: { variant: SketchCurvesVariant; dra
     <div className={styles.controls}>
       <Button type="button" disabled={!strokes.length} onClick={() => save(strokes.slice(0,-1), "Last stroke removed.")}>Undo stroke</Button>
       <Button type="button" disabled={!strokes.length} onClick={() => save([], "Sketch cleared.")}>Clear sketch</Button>
-      <Button type="button" aria-pressed={revealed} onClick={()=>setRevealed(!revealed)}>{revealed?"Hide reference sketch":"Reveal reference sketch"}</Button>
+      <Button type="button" aria-pressed={revealed} disabled={!revealed && !paperSketch && strokes.length < (variant.requiredStrokes ?? 0)}
+        onClick={()=>setRevealed(!revealed)}>{revealed?"Hide reference sketch":"Reveal reference sketch"}</Button>
     </div>
+    {variant.requiredStrokes && <label><input type="checkbox" checked={paperSketch}
+      onChange={event=>setPaperSketch(event.target.checked)} /> I drew the sketch on paper</label>}
     <p role="status">{status}</p>
   </>;
 }

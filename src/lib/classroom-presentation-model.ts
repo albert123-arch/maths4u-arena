@@ -1,13 +1,13 @@
 import type { StudyBlock, StudyFigure } from "./study-lesson-model";
 
 export type ExplorerBlock = Extract<StudyBlock, {
-  kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "completingSquare" | "quadraticDecision" | "lineParabola" | "polynomialDivision" | "polynomialRemainder" | "polynomialCubic" | "inverseReflection" | "twoPartRatioLab" | "massRatioLab" | "proportionTableLab" | "robotTrackLab" |
+  kind: "mechanics" | "motionlab" | "hooke" | "exploration" | "parabola" | "completingSquare" | "quadraticDecision" | "lineParabola" | "polynomialDivision" | "polynomialRemainder" | "polynomialCubic" | "intervalReasoning" | "inverseReflection" | "twoPartRatioLab" | "massRatioLab" | "proportionTableLab" | "robotTrackLab" |
     "lineCircle" | "arcChord" | "unitCircle" | "seriesConvergence" | "pascalBinomial" | "secantTangent" | "signedArea" | "uniformAcceleration" | "forceLab" | "frictionLab" | "connectedLab" | "generalMotionLab" | "momentumLab" | "workEnergyLab" | "powerLab" | "representationLab" | "centreLab" | "variationLab" | "probabilityLab" | "countingLab" | "distributionLab" | "binomialGeometricLab" | "normalLab" | "algebraLab" | "logarithmLab" | "trigonometryLab" | "differentiationLab" | "integrationLab" | "numericalMethodsLab" | "furtherAlgebraLab" | "furtherCalculusLab" | "vectorsLab" | "differentialEquationsLab" | "complexNumbersLab" | "numberTypesLab" | "setsLab" | "powersRootsLab" | "equivalentFormsLab" | "orderingLab" | "operationsLab" | "indicesLab" | "standardFormLab" | "estimationLab" | "limitsLab" | "ratioLab" | "ratesLab" | "percentagesLab" | "calculatorLab" | "timeLab" | "moneyLab" | "growthDecayLab" | "surdsLab" | "introAlgebraLab" | "manipulationLab" | "algebraicFractionsLab" | "indicesIILab" | "equationsLab" | "inequalitiesLab" | "sequencesLab" | "algebraProportionLab" | "practicalGraphsLab" | "functionGraphsLab" | "sketchCurvesLab" | "igcseDifferentiationLab" | "igcseFunctionsLab" | "igcseCoordinatesLab" | "igcseGeometryLab" | "igcseMensurationLab" | "igcseTrigonometryLab" | "igcseTransformationsLab" | "igcseProbabilityLab" | "igcseStatisticsLab";
 }>;
 
 export function isExplorerBlock(block: StudyBlock): block is ExplorerBlock {
   return block.kind === "mechanics" || block.kind === "motionlab" || block.kind === "hooke" ||
-    block.kind === "polynomialDivision" || block.kind === "polynomialRemainder" || block.kind === "polynomialCubic" ||
+    block.kind === "polynomialDivision" || block.kind === "polynomialRemainder" || block.kind === "polynomialCubic" || block.kind === "intervalReasoning" ||
     block.kind === "exploration" || block.kind === "parabola" || block.kind === "completingSquare" || block.kind === "quadraticDecision" || block.kind === "lineParabola" || block.kind === "inverseReflection" || block.kind === "twoPartRatioLab" || block.kind === "massRatioLab" || block.kind === "proportionTableLab" || block.kind === "robotTrackLab" ||
     block.kind === "lineCircle" || block.kind === "arcChord" || block.kind === "unitCircle" ||
     block.kind === "seriesConvergence" || block.kind === "pascalBinomial" || block.kind === "secantTangent" || block.kind === "signedArea" ||
