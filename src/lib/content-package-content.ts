@@ -247,6 +247,7 @@ import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accurac
 import igcseLimitsOfAccuracyStage12G from "../../content/original/0580/limits-of-accuracy-stage12g-bank.json";
 import stage7NumberCalculation from "../../content/original/0862/stage-7-number-calculation-v1.json";
 import stage7NumberClarity from "../../content/original/0862/stage-7-number-clarity-bank.json";
+import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
@@ -679,6 +680,26 @@ const lowerSecondaryPackages = [
   stage9CheckpointReview,
   stage9MathematicalThinking,
 ];
+for (const [key, edition] of Object.entries(stage7SpiralEditions)) {
+  const previous = bankRevisions.get(key)?.current
+    ?? lowerSecondaryPackages.find(pkg => pkg.key === key);
+  if (!previous || previous.version !== edition.previousVersion) {
+    throw new Error(`Unexpected base version for the 0862 edition of ${key}`);
+  }
+  const clarity = reviseQuestionBank(previous, {
+    version: edition.clarityVersion,
+    questions: edition.updatedQuestions,
+  });
+  const learning = reviseLearningChapter(clarity.current, {
+    version: edition.version,
+    lessons: clarity.current.lessons,
+    questions: edition.questions,
+    retiredQuestions: [],
+    preserveAllQuestions: true,
+  });
+  revisionHistory.push(clarity, learning);
+  bankRevisions.set(key, learning);
+}
 export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
   .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {

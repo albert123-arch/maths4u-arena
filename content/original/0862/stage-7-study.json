@@ -2358,6 +2358,124 @@
             "html": "<p>Check an expansion by trying a small value of x in both forms.</p>"
           }
         ]
+      },
+      {
+        "id": "rectangle-expansion-studio",
+        "title": "Build an expression from a rectangle",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ae.01",
+          "7Ae.03"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict what each smaller rectangle contributes to the total area. Change one side and compare the expansion.</p>"
+          },
+          {
+            "kind": "manipulationLab",
+            "id": "s7-distribute-grid",
+            "lab": "distribute",
+            "title": "Build the two parts of a rectangle",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Height",
+                "min": 2,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "Number of x-length strips",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "c",
+                "label": "Extra width",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "rectangle-expansion-challenge",
+            "title": "Build an expression from a rectangle · try it yourself",
+            "prompt": "<p>Use the new data in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-algebra-area-parts",
+                "title": "Write both parts of an area",
+                "prompt": "<p>A rectangle has height 4 cm and width \\((x+3)\\) cm. Its width is split into \\(x\\) cm and 3 cm. Give both areas and the expanded expression for the total.</p>",
+                "fields": [
+                  {
+                    "key": "left",
+                    "label": "Area of the x-width part",
+                    "expected": "4*x",
+                    "type": "polynomial",
+                    "variables": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "key": "right",
+                    "label": "Area of the 3 cm part",
+                    "expected": "12",
+                    "type": "number"
+                  },
+                  {
+                    "key": "total",
+                    "label": "Expanded total area",
+                    "expected": "4*x+12",
+                    "type": "polynomial",
+                    "variables": [
+                      "x"
+                    ]
+                  }
+                ],
+                "hint": "<p>Multiply the height by each width.</p>",
+                "solution": "<p>The two areas are \\(4x\\) and 12 square centimetres. Their sum is \\(4x+12\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "s7-algebra-border-compare",
+                "title": "Compare two expressions",
+                "prompt": "<p>One border needs \\(3x+9\\) tiles and another needs \\(2x+6\\) tiles. Write an expression for how many more tiles the first needs.</p>",
+                "fields": [
+                  {
+                    "key": "more",
+                    "label": "Difference in tile counts",
+                    "expected": "x+3",
+                    "type": "polynomial",
+                    "variables": [
+                      "x"
+                    ]
+                  }
+                ],
+                "hint": "<p>Subtract both parts of the second expression.</p>",
+                "solution": "<p>\\((3x+9)-(2x+6)=x+3\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Revisit the method in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-expressions#expand"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2789,6 +2907,123 @@
           {
             "kind": "tip",
             "html": "<p>Show the substituted calculation before the answer.</p>"
+          }
+        ]
+      },
+      {
+        "id": "machine-order-studio",
+        "title": "Compare two instruction orders",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ae.02",
+          "7Ae.04",
+          "7Ae.05"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict what changes when you add first. Check one input, then write a rule that works for any input.</p>"
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "s7-machine-order",
+            "lab": "language",
+            "title": "Change the order of a number machine",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Multiplier",
+                "min": 2,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "Amount to add",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "order",
+                "label": "Order of operations",
+                "values": [
+                  "multiply then add",
+                  "add then multiply"
+                ],
+                "value": "multiply then add"
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "machine-order-challenge",
+            "title": "Compare two instruction orders · try it yourself",
+            "prompt": "<p>Use the new data in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-algebra-machine-rule",
+                "title": "Write a rule for each machine",
+                "prompt": "<p>Machine A triples \\(x\\) then adds 5. Machine B adds 5 to \\(x\\) then triples the result. Write an output expression for each machine.</p>",
+                "fields": [
+                  {
+                    "key": "a",
+                    "label": "Output from machine A",
+                    "expected": "3*x+5",
+                    "type": "polynomial",
+                    "variables": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "key": "b",
+                    "label": "Output from machine B",
+                    "expected": "3*x+15",
+                    "type": "polynomial",
+                    "variables": [
+                      "x"
+                    ]
+                  }
+                ],
+                "hint": "<p>Write the intermediate expression before the second instruction.</p>",
+                "solution": "<p>The outputs are \\(3x+5\\) and \\(3(x+5)=3x+15\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "s7-algebra-club-formula",
+                "title": "Substitute a value and interpret the fixed charge",
+                "prompt": "<p>A club charges \\(C=3n+4\\) pounds, where \\(n\\) is the number of visits. Find the charge for six visits and the charge for no visits.</p>",
+                "fields": [
+                  {
+                    "key": "visits",
+                    "label": "Charge for six visits in pounds",
+                    "expected": "22",
+                    "type": "number"
+                  },
+                  {
+                    "key": "fixed",
+                    "label": "Charge for no visits in pounds",
+                    "expected": "4",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>Use 6 and 0 in place of n.</p>",
+                "solution": "<p>\\(3(6)+4=22\\) and \\(3(0)+4=4\\).</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Revisit the method in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-linear-functions#rules"
           }
         ]
       }
@@ -3248,6 +3483,115 @@
           {
             "kind": "tip",
             "html": "<p>On a number line, mark the boundary with an open circle, then test one value to choose the side.</p>"
+          }
+        ]
+      },
+      {
+        "id": "balance-check-studio",
+        "title": "Undo a change on both sides",
+        "label": "Investigate",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "7Ae.06",
+          "7Ae.07"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Predict first",
+            "html": "<p>Predict which operation removes the same amount from both sides. Check by putting your answer into the original equation.</p>"
+          },
+          {
+            "kind": "equationsLab",
+            "id": "s7-equation-balance",
+            "lab": "eq-balance",
+            "title": "Balance a two-step equation",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Coefficient of x",
+                "min": 2,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "Fixed amount on the left",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "r",
+                "label": "Right-hand total",
+                "min": 14,
+                "max": 36,
+                "step": 1,
+                "value": 26
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "balance-check-challenge",
+            "title": "Undo a change on both sides · try it yourself",
+            "prompt": "<p>Use the new data in each question.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "s7-algebra-balance-undo",
+                "title": "Keep an equation true after both moves",
+                "prompt": "<p>Solve \\(4x+7=31\\). Give the right-hand side after subtracting 7 from both sides. Then give \\(x\\).</p>",
+                "fields": [
+                  {
+                    "key": "first",
+                    "label": "Right-hand side after subtracting 7",
+                    "expected": "24",
+                    "type": "number"
+                  },
+                  {
+                    "key": "x",
+                    "label": "Value of x",
+                    "expected": "6",
+                    "type": "number"
+                  }
+                ],
+                "hint": "<p>After subtraction the left side is 4x.</p>",
+                "solution": "<p>Subtract 7 to get \\(4x=24\\). Divide both sides by 4 to get \\(x=6\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "s7-algebra-boundary-test",
+                "title": "Separate a boundary from an allowed value",
+                "prompt": "<p>A carton must hold fewer than 8 balls. Enter all the allowed whole-number counts from 6 through 9.</p>",
+                "fields": [
+                  {
+                    "key": "counts",
+                    "label": "Allowed ball counts",
+                    "expected": "{6,7}",
+                    "type": "set"
+                  }
+                ],
+                "hint": "<p>Fewer than 8 excludes 8 itself.</p>",
+                "solution": "<p>Six and seven are below 8. The boundary 8 is excluded.</p>"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Revisit the method in Stage 8",
+            "href": "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-equations-intervals#balance"
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Compare two club costs independently",
+            "href": "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-equations-inequalities?exam=s7-compare-club-costs-0#challenge"
           }
         ]
       }
