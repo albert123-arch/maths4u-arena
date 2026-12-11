@@ -1,6 +1,6 @@
 # Authorized Arena chapter integration queue
 
-The owner approved this order on 10 December 2026. Complete and commit each authorized chapter locally. The first pass ended after IGCSE 0580 Chapter 9. The owner authorized Chapters 10–15 individually on 11 December. Pause at a specific unresolved validation blocker and record the chapter, evidence and remaining work.
+The owner approved this order on 10 December 2026. Complete and commit each authorized chapter locally. The first pass ended after IGCSE 0580 Chapter 9. The owner authorized Chapters 10–16 individually on 11 December. Pause at a specific unresolved validation blocker and record the chapter, evidence and remaining work.
 
 For each chapter, confirm the authoritative source and SHA-256, map the supplied lessons to the current Arena IDs, review provenance and deduplicate the bank. Dry-run the isolated import before applying it. Verify previous task and lesson IDs, immutable versions, assignments, archive records and student progress. Run the supplied mathematical checks and Arena tests, including KaTeX, supported inputs, diagrams, print output, lesson and question flows at 375 and 1280 px and worked-solution access in View as student. Update this queue and the progress log in the chapter’s local commit. Push, deployment and production operations require a separate owner instruction.
 
@@ -62,6 +62,7 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 13 | `0580_Chapters13-15_Codex.zip` | `0580-number-percentages` | [Complete locally](arena-stage12g-percentages.md) |
 | 14 | `0580_Chapters13-15_Codex.zip` | `0580-number-calculator` | [Complete locally](arena-stage12g-using-a-calculator.md) |
 | 15 | `0580_Chapters13-15_Codex.zip` | `0580-number-time` | [Complete locally](arena-stage12g-time.md) |
+| 16 | `0580_Chapters16-18_Codex.zip` | `0580-number-money` | [Complete locally](arena-stage12g-money.md) |
 
 The first nine chapters cover 38 lessons and 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings.
 
@@ -76,3 +77,5 @@ Chapter 13 adds 87 tasks and retains 150 across five lessons. The combined nativ
 Chapter 14 adds 88 tasks and retains 120 across four lessons. The combined native suite passed 76 tests.
 
 Chapter 15 adds 90 tasks and retains 120 across four lessons. The combined native suite passed 80 tests.
+
+Chapter 16 adds 89 tasks across two updated lessons and retains all 120 tasks across the four existing lessons. The combined native suite passed 84 tests.

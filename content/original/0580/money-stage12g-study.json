@@ -1,0 +1,1971 @@
+{
+  "igcse-0580-money-totals-and-change": {
+    "sections": [
+      {
+        "id": "igcse-0580-money-totals-and-change-receipt",
+        "title": "Money calculations and change",
+        "label": "Money calculations and change",
+        "minutes": 15,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Convert between dollars and cents (or pounds and pence).</p><p>Calculate costs, totals and change exactly.</p><p>Interpret a monetary amount to the nearest cent.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Place value, decimal operations, multiplication and rounding to decimal places.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>In these examples one dollar is 100 cents, and one pound is 100 pence. A dollar amount of &#36;4.08 means 408 cents, not 48 cents. Convert all amounts to the same currency and unit before calculating.</p><p>For identical goods, total cost = quantity × unit price. For several goods, calculate each line total before adding them. Change = money paid − total cost. A negative difference means the payment is insufficient.</p><p>Work in integer cents if this helps you calculate without a calculator. If a price is rounded to the nearest cent, round the total once unless the question specifies rounding individual transactions. Include the currency symbol and two decimal places when asked.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/receipt.svg",
+              "width": 340,
+              "height": 152,
+              "alt": "Receipt and Change Studio",
+              "caption": "<p>Receipt and Change Studio</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-money-totals-and-change-receipt-check",
+            "title": "Your turn",
+            "prompt": "<p>4 museum postcards cost &#36;2.65 each. Find the change in dollars from &#36;20. Give 2 d.p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 2 d.p.",
+                "type": "number",
+                "expected": "9.40",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "places": 2
+                }
+              }
+            ],
+            "hint": "<p>Identify the currency units and required operation.</p>",
+            "solution": "<p>Total = 4 × 2.65 = &#36;10.60. Change = 20 − 10.60 = &#36;9.40.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is &#36;0.8 the same as &#36;0.08?</p><p>No: &#36;0.8 is 80 cents; &#36;0.08 is 8 cents.</p>"
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-totals-and-change-receipt",
+            "lab": "receipt",
+            "title": "Receipt and Change Studio",
+            "controls": [
+              {
+                "key": "n",
+                "label": "Quantity",
+                "min": 1,
+                "max": 12,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "price",
+                "label": "Unit price (cents)",
+                "min": 25,
+                "max": 450,
+                "step": 5,
+                "value": 235
+              },
+              {
+                "key": "cash",
+                "label": "Cash paid ($)",
+                "min": 5,
+                "max": 60,
+                "step": 5,
+                "value": 20
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not align decimal digits incorrectly or add values in different units. Do not confuse the amount paid with the change.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>On a non-calculator paper show each line total; write dollars and cents consistently.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Convert 284 cents to dollars. &#36;2.84</p><p>Buy 5 rulers at &#36;1.38 each and pay &#36;10. Find the change. &#36;3.10</p><p>Find the total of &#36;4.19, 75 cents and &#36;2.60. &#36;7.54</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Use one unit, calculate line totals, then add or subtract. Round to cents only when required.</p>"
+          }
+        ]
+      },
+      {
+        "id": "igcse-0580-money-totals-and-change-bill",
+        "title": "Bills, wages and budgets",
+        "label": "Bills, wages and budgets",
+        "minutes": 15,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Calculate bills with fixed and variable charges.</p><p>Use hourly rates, budgets and instalments.</p><p>Calculate actual profit or loss from all stated costs.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>The four operations, time conversions, unit rates and basic percentages.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A bill may include a fixed charge (paid once) plus variable charges. If the fixed charge is F, the unit rate is r and q units are used, the total is \\(F+rq\\). Use the units in the question to calculate q.</p><p>For hourly pay, convert minutes to fractions of an hour: \\(h+\\frac{m}{60}\\). If two rates apply, calculate the earnings for each block separately. A budget balance is income or available money minus expenditure.</p><p>A deposit forms part of a payment. If a purchase costs a deposit plus instalments, the full cost is their sum. For profit, subtract all stated expenses from the selling price; do not confuse a gross amount with the remainder.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/bill.svg",
+              "width": 340,
+              "height": 145,
+              "alt": "Fixed and Variable Bill Lab",
+              "caption": "<p>Fixed and Variable Bill Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-money-totals-and-change-bill-check",
+            "title": "Your turn",
+            "prompt": "<p>A water bill contains a fixed charge of &#36;4.50 and a charge of &#36;0.28 per cubic metre. 35 cubic metres are used. Find the bill to the nearest cent.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 2 d.p.",
+                "type": "number",
+                "expected": "14.30",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "places": 2
+                }
+              }
+            ],
+            "hint": "<p>Identify the currency units and required operation.</p>",
+            "solution": "<p>Usage charge = 35 × 0.28 = &#36;9.8. Add fixed charge and round once: &#36;14.30.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>A bill charges &#36;5 fixed plus &#36;2 per unit. Is it correct to multiply both charges by 6 if 6 units are used?</p><p>No. The fixed charge is paid once: 5 + 2 × 6 = &#36;17.</p>"
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-totals-and-change-bill",
+            "lab": "bill",
+            "title": "Fixed and Variable Bill Lab",
+            "controls": [
+              {
+                "key": "f",
+                "label": "Fixed charge ($)",
+                "min": 0,
+                "max": 20,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "r",
+                "label": "Rate (cents/unit)",
+                "min": 10,
+                "max": 95,
+                "step": 5,
+                "value": 35
+              },
+              {
+                "key": "n",
+                "label": "Units",
+                "min": 5,
+                "max": 80,
+                "step": 5,
+                "value": 35
+              }
+            ]
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/wages.svg",
+              "width": 340,
+              "height": 133,
+              "alt": "Wage and Time Lab",
+              "caption": "<p>Wage and Time Lab</p>"
+            }
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-totals-and-change-wages",
+            "lab": "wages",
+            "title": "Wage and Time Lab",
+            "controls": [
+              {
+                "key": "h",
+                "label": "Hours",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "m",
+                "label": "Minutes",
+                "min": 0,
+                "max": 55,
+                "step": 5,
+                "value": 20
+              },
+              {
+                "key": "r",
+                "label": "Hourly pay ($)",
+                "min": 8,
+                "max": 30,
+                "step": 2,
+                "value": 18
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not interpret 3 h 20 min as 3.20 hours. Include fixed fees once. Subtract expenses only after calculating the total.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write intermediate amounts with their units; the required final amount may be a balance, total, or difference.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>A taxi fare is &#36;4 plus &#36;1.60 per km for 9 km. Find the fare. &#36;18.40</p><p>Find pay for 2 h 45 min at &#36;20/h. &#36;55</p><p>Income &#36;76, materials &#36;18 and transport &#36;9. Find profit. &#36;49</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Break a bill or budget into its components. Match units, multiply variable charges, then combine.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-money-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-money-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch16-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Write 387 cents in dollars.</p>",
+                "solution": "<p>3.87</p><p>100 cents = &#36;1, so divide by 100.</p>",
+                "marking": "<ul><li>B1 <p>3.87</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Write &#36;12.06 in cents.</p>",
+                "solution": "<p>1206</p><p>Multiply dollars by 100.</p>",
+                "marking": "<ul><li>B1 <p>1206</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>A ticket costs &#36;8.35. You pay with &#36;20. Find the change in dollars.</p>",
+                "solution": "<p>11.65</p><p>Subtract the ticket price from the payment.</p>",
+                "marking": "<ul><li>B1 <p>11.65</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Find the cost in dollars of 7 pencils costing 45 cents each.</p>",
+                "solution": "<p>3.15</p><p>7 × 45 = 315 cents = &#36;3.15.</p>",
+                "marking": "<ul><li>B1 <p>3.15</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Find the pay in dollars for 6 hours at &#36;14.25 per hour.</p>",
+                "solution": "<p>85.5</p><p>Multiply hours by rate.</p>",
+                "marking": "<ul><li>B1 <p>85.5</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>A budget is &#36;125. Expenses are &#36;36 and &#36;42. Find the remaining dollars.</p>",
+                "solution": "<p>47</p><p>Subtract both expenses.</p>",
+                "marking": "<ul><li>B1 <p>47</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>At &#36;1 = 4 tokens, convert &#36;17 into tokens.</p>",
+                "solution": "<p>68</p><p>Multiply dollars by tokens per dollar.</p>",
+                "marking": "<ul><li>B1 <p>68</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>At £1 = 8 tokens, convert 96 tokens to pounds.</p>",
+                "solution": "<p>12</p><p>Divide tokens by tokens per pound.</p>",
+                "marking": "<ul><li>B1 <p>12</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Find the difference in dollars between &#36;13.80 and &#36;15.25.</p>",
+                "solution": "<p>1.45</p><p>Subtract in the same currency.</p>",
+                "marking": "<ul><li>B1 <p>1.45</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>A pack of 12 costs &#36;9. Find the price per item in dollars.</p>",
+                "solution": "<p>0.75</p><p>Divide the total cost by number of items.</p>",
+                "marking": "<ul><li>B1 <p>0.75</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A book costs &#36;7.85 and a bookmark costs 65 cents. Find the combined price.</p>",
+        "solution": [
+          "<p>Convert 65 cents to &#36;0.65. Add 7.85 + 0.65 = &#36;8.50.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Six paintbrushes cost &#36;2.45 each. Pay with &#36;20. Find the change.</p>",
+        "solution": [
+          "<p>Cost = 6 × 2.45 = &#36;14.70. Change = 20 − 14.70 = &#36;5.30.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A customer buys 3 folders at &#36;1.75 and 8 pencils at 35 cents each. Find the total.</p>",
+        "solution": [
+          "<p>Folders = &#36;5.25; pencils = &#36;2.80. Total = &#36;8.05.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>A machine quotes &#36;3.125 for a service. Find the charge to the nearest cent.</p>",
+        "solution": [
+          "<p>The third decimal digit is 5, so round to &#36;3.13. The extra half cent is not written as a third decimal place.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>A service costs &#36;6.20 plus &#36;0.18 per minute. Find the bill for 25 minutes.</p>",
+        "solution": [
+          "<p>Variable charge = 25 × 0.18 = &#36;4.50. Total = 6.20 + 4.50 = &#36;10.70.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 6",
+        "question": "<p>A tutor works 3 h 20 min at &#36;18 per hour. Find the pay.</p>",
+        "solution": [
+          "<p>20 min = \\(\\frac{1}{3}\\) h, so duration = \\(\\frac{10}{3}\\) h. Pay = 18 × \\(\\frac{10}{3}\\) = &#36;60.00.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7",
+        "question": "<p>A bicycle can be bought for &#36;420 cash or with &#36;80 deposit and 8 payments of &#36;46. How much extra is paid?</p>",
+        "solution": [
+          "<p>Instalment total = 80 + 8 × 46 = &#36;448. Difference = 448 − 420 = &#36;28.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 8",
+        "question": "<p>A group has &#36;190. Venue costs &#36;45 and meals cost &#36;12 for each of 9 members. What remains?</p>",
+        "solution": [
+          "<p>Meal expense = 9 × 12 = &#36;108. Total = 45 + 108 = &#36;153. Balance = &#36;37.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Money calculations and change</p><p>Use one unit, calculate line totals, then add or subtract. Round to cents only when required.</p><p><strong>Avoid:</strong> Do not align decimal digits incorrectly or add values in different units. Do not confuse the amount paid with the change.</p><p><strong>Exam tip:</strong> On a non-calculator paper show each line total; write dollars and cents consistently.</p><p>## Bills, wages and budgets</p><p>Break a bill or budget into its components. Match units, multiply variable charges, then combine.</p><p><strong>Avoid:</strong> Do not interpret 3 h 20 min as 3.20 hours. Include fixed fees once. Subtract expenses only after calculating the total.</p><p><strong>Exam tip:</strong> Write intermediate amounts with their units; the required final amount may be a balance, total, or difference.</p>",
+      "checks": "<ul><li>Have I counted each item and each fixed charge correctly?</li><li>Does the question ask for the cost or for the money left?</li><li>Is the answer in pounds and pence?</li></ul>",
+      "examTip": "<p>Label the subtotal, the bill and the change in your working. Write two digits after the point for pounds and pence.</p>"
+    }
+  },
+  "igcse-0580-money-exchange-rates": {
+    "sections": [
+      {
+        "id": "igcse-0580-money-exchange-rates-exchange",
+        "title": "Currency conversion",
+        "label": "Currency conversion",
+        "minutes": 15,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Interpret an exchange rate as destination units per source unit.</p><p>Convert currencies in both directions.</p><p>Handle a stated fee in the correct order.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Multiplication, division, equivalent ratios and money rounding.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>An exchange rate is a relationship, not a bare number. If £1 = 1.25 euros, there are 1.25 euros per pound. Pounds → euros: multiply by 1.25. Euros → pounds: divide by 1.25. This follows from cancelling the units.</p><p>If A is an amount in source currency and the rate is r destination units per source unit, destination amount = Ar. To reverse the conversion, divide the destination amount by r. Use the positive exchange rate given in the question, not a live exchange rate.</p><p>A stated fee can be deducted before conversion or from the converted amount, depending on its currency and the instructions. Avoid rounding the rate or an intermediate amount unless the question explicitly says to do so.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/exchange.svg",
+              "width": 340,
+              "height": 135,
+              "alt": "Exchange Direction Lab",
+              "caption": "<p>Exchange Direction Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-money-exchange-rates-exchange-check",
+            "title": "Your turn",
+            "prompt": "<p>At a rate of £1 = 1.25 euros, how many pounds can be bought with €95.00? Give 2 d.p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 2 d.p.",
+                "type": "number",
+                "expected": "76.00",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "places": 2
+                }
+              }
+            ],
+            "hint": "<p>Identify the currency units and required operation.</p>",
+            "solution": "<p>Euros → pounds: divide by euros per pound. 95.00 ÷ 1.25 = £76.00.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>If £1 = €1.25, would £100 become fewer euros than pounds?</p><p>No: each pound gives 1.25 euros. £100 becomes €125.</p>"
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-exchange-rates-exchange",
+            "lab": "exchange",
+            "title": "Exchange Direction Lab",
+            "controls": [
+              {
+                "key": "mode",
+                "label": "Direction",
+                "values": [
+                  "GBP to EUR",
+                  "EUR to GBP"
+                ],
+                "value": "EUR to GBP"
+              },
+              {
+                "key": "amount",
+                "label": "Source amount",
+                "min": 20,
+                "max": 500,
+                "step": 20,
+                "value": 180
+              },
+              {
+                "key": "rate",
+                "label": "Euro cents per pound",
+                "min": 80,
+                "max": 180,
+                "step": 5,
+                "value": 125
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not multiply in both directions. Fees in different currencies must be applied at their stated stage.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the given rate first. Use a unit-rate statement or proportional table to justify the operation.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>£1 = €1.4. Convert £65. €91</p><p>At £1 = €1.5, convert €216 to pounds. £144</p><p>A £4 fee is deducted before converting £104 at €1.2 per pound. Find euros. €120</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Multiply in the stated rate direction; divide to reverse it. Apply charges where specified.</p>"
+          }
+        ]
+      },
+      {
+        "id": "igcse-0580-money-exchange-rates-trip",
+        "title": "Comparing offers and exchange journeys",
+        "label": "Comparing offers and exchange journeys",
+        "minutes": 15,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Compare prices in a common currency or per item.</p><p>Solve outward and return exchange journeys.</p><p>Choose the cheapest feasible offer with whole-pack constraints.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Money, ratio, unit rates, exchange rates and contextual rounding.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Two printed prices in different currencies cannot be compared directly. Choose one currency, convert both, then subtract or compare. A unit price comparison also requires equal units: dollars per item, or dollars per kg, for example.</p><p>In a journey, convert the initial sum, subtract the spending in the foreign currency, then convert only the remainder using the return rate. A rate change alone can alter the amount returned. Check that expenses do not exceed the converted amount.</p><p>When items are available only in whole packs, unit price is not always enough: calculate the number of packs needed and their actual total cost. Round the number of packs up if all required items must be bought.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/trip.svg",
+              "width": 340,
+              "height": 150,
+              "alt": "Currency Journey Lab",
+              "caption": "<p>Currency Journey Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-money-exchange-rates-trip-check",
+            "title": "Your turn",
+            "prompt": "<p>Name badges are sold only in packs of 6 for &#36;7.20. At least 17 badges are needed. Find the minimum cost in dollars to 2 d.p.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Answer to 2 d.p.",
+                "type": "number",
+                "expected": "21.60",
+                "igcse_format": {
+                  "kind": "decimal-form",
+                  "places": 2
+                }
+              }
+            ],
+            "hint": "<p>Identify the currency units and required operation.</p>",
+            "solution": "<p>\\(\\frac{17}{6}\\) requires 3 whole packs. Cost = 3 × 7.20 = &#36;21.60.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Can the offer with the smaller price per item be more expensive for a fixed order?</p><p>Yes. A larger pack may require buying extra items. Compare whole-pack total costs.</p>"
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-exchange-rates-trip",
+            "lab": "trip",
+            "title": "Currency Journey Lab",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Initial GBP",
+                "min": 100,
+                "max": 500,
+                "step": 25,
+                "value": 250
+              },
+              {
+                "key": "r1",
+                "label": "Outward coins/GBP",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "spend",
+                "label": "Spend (% of coins)",
+                "min": 0,
+                "max": 100,
+                "step": 10,
+                "value": 40
+              },
+              {
+                "key": "r2",
+                "label": "Return coins/GBP",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/money/pack.svg",
+              "width": 340,
+              "height": 138,
+              "alt": "Whole-Pack Offer Comparator",
+              "caption": "<p>Whole-Pack Offer Comparator</p>"
+            }
+          },
+          {
+            "kind": "moneyLab",
+            "id": "igcse-0580-money-exchange-rates-pack",
+            "lab": "pack",
+            "title": "Whole-Pack Offer Comparator",
+            "controls": [
+              {
+                "key": "need",
+                "label": "Items required",
+                "min": 6,
+                "max": 40,
+                "step": 1,
+                "value": 19
+              },
+              {
+                "key": "a",
+                "label": "Pack A size",
+                "min": 3,
+                "max": 9,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "b",
+                "label": "Pack B size",
+                "min": 7,
+                "max": 14,
+                "step": 1,
+                "value": 10
+              },
+              {
+                "key": "pa",
+                "label": "Pack A cost (cents)",
+                "min": 200,
+                "max": 600,
+                "step": 20,
+                "value": 320
+              },
+              {
+                "key": "pb",
+                "label": "Pack B cost (cents)",
+                "min": 400,
+                "max": 1000,
+                "step": 20,
+                "value": 580
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not compare different currencies or use the outward rate for the return automatically. Do not round down when an order requires all items.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use a flow diagram and label every stage. State the actual choice, not merely two computed prices.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>A book costs &#36;24 or €20, €1 = &#36;1.3. Find the cheaper price in dollars. &#36;24</p><p>Exchange £160 at 4 coins/£, spend 240 coins, return at 5 coins/£. £80</p><p>Buy at least 25 items in packs of 8 at &#36;5.50. Find the total. &#36;22</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Convert to comparable units. For exchange journeys, apply the correct rate at each step; for packs, enforce whole-number constraints.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-money-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-money-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch16-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>6 museum postcards cost &#36;3.15 each. Find the change in dollars from &#36;25. Give 2 d.p.</p>",
+                "solution": "<p>6.10</p><p>Total = 6 × 3.15 = &#36;18.90. Change = 25 − 18.90 = &#36;6.10.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies quantity by unit price.</p></li><li>B1 <p>m2. Correct total cost.</p></li><li>A1 <p>m3. Correct change in dollars. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A cafe sells 8 rolls at &#36;1.45 each and 5 drinks at &#36;2.35 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>23.35</p><p>Rolls: &#36;11.60; drinks: &#36;11.75. Add: &#36;23.35.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct multiplication for rolls.</p></li><li>B1 <p>m2. Correct multiplication for drinks.</p></li><li>A1 <p>m3. Adds to correct bill. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A club has &#36;90 to spend. It pays a &#36;15 booking fee and &#36;12 for each of 4 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>27</p><p>Variable expense = &#36;48. Total expense = &#36;63. Balance = &#36;27.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds variable expense.</p></li><li>B1 <p>m2. Adds fixed fee.</p></li><li>A1 <p>m3. Subtracts expenses from budget. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A technician works 3 h 45 min at &#36;24.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>90.00</p><p>Duration = 3+\\(\\frac{45}{60}\\) = 3.75 h. Earnings = 3.75 × 24.00 = &#36;90.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts minutes to fraction of hour.</p></li><li>B1 <p>m2. Multiplies by hourly pay.</p></li><li>A1 <p>m3. Correct earnings. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>An exchange rate is £1 = 1.12 euros. Convert £350 to euros, to the nearest cent.</p>",
+                "solution": "<p>392.00</p><p>Rate is euros per pound. 350 × 1.12 = €392.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses multiplication in the correct direction.</p></li><li>B1 <p>m2. Correct substitution of amount and rate.</p></li><li>A1 <p>m3. Correct euro amount. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>At a rate of £1 = 1.2 euros, how many pounds can be bought with €174.00? Give 2 d.p.</p>",
+                "solution": "<p>145.00</p><p>Euros → pounds: divide by euros per pound. 174.00 ÷ 1.2 = £145.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses division.</p></li><li>B1 <p>m2. Uses the correct exchange rate.</p></li><li>A1 <p>m3. Correct amount in pounds. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A bureau deducts a £20 fee from £400, then changes the rest at £1 = 1.15 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>437.00</p><p>Amount converted = £380. Multiply by 1.15 to get €437.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Subtracts the fee before exchanging.</p></li><li>B1 <p>m2. Multiplies by rate.</p></li><li>A1 <p>m3. Correct amount received. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Two stores sell identical headphones for &#36;96 and €75.00 respectively. €1 = &#36;1.2. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>6.00</p><p>Euro offer in dollars: 75.00 × 1.2 = &#36;90.00. Difference &#36;6.00. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts euro offer into dollars.</p></li><li>B1 <p>m2. Compares like currencies.</p></li><li>A1 <p>m3. Correct positive difference. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A visitor changes £300 into local coins at £1 = 4 coins. They spend 180 coins and change the remainder back at £1 = 5 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>204.00</p><p>Outward amount = 1200 coins. Remaining = 1020 coins. Divide by 5 to receive £204.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses outward exchange rate.</p></li><li>B1 <p>m2. Subtracts spending in coins.</p></li><li>A1 <p>m3. Uses return rate correctly. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A water bill contains a fixed charge of &#36;6.60 and a charge of &#36;0.24 per cubic metre. 40 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>16.20</p><p>Usage charge = 40 × 0.24 = &#36;9.6. Add fixed charge and round once: &#36;16.20.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies usage by unit charge.</p></li><li>B1 <p>m2. Adds the fixed amount.</p></li><li>A1 <p>m3. Correct bill rounded once. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "0580-money-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Calculator permitted. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-money-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch16-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>13 museum postcards cost &#36;2.47 each. Find the change in dollars from &#36;50. Give 2 d.p.</p>",
+                "solution": "<p>17.89</p><p>Total = 13 × 2.47 = &#36;32.11. Change = 50 − 32.11 = &#36;17.89.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies quantity by unit price.</p></li><li>B1 <p>m2. Correct total cost.</p></li><li>A1 <p>m3. Correct change in dollars. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A cafe sells 11 rolls at &#36;3.65 each and 6 drinks at &#36;2.47 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>54.97</p><p>Rolls: &#36;40.15; drinks: &#36;14.82. Add: &#36;54.97.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct multiplication for rolls.</p></li><li>B1 <p>m2. Correct multiplication for drinks.</p></li><li>A1 <p>m3. Adds to correct bill. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A club has &#36;320 to spend. It pays a &#36;35 booking fee and &#36;47 for each of 5 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>50</p><p>Variable expense = &#36;235. Total expense = &#36;270. Balance = &#36;50.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds variable expense.</p></li><li>B1 <p>m2. Adds fixed fee.</p></li><li>A1 <p>m3. Subtracts expenses from budget. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A technician works 7 h 18 min at &#36;19.50 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>142.35</p><p>Duration = 7+\\(\\frac{18}{60}\\) = 7.3 h. Earnings = 7.3 × 19.50 = &#36;142.35.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts minutes to fraction of hour.</p></li><li>B1 <p>m2. Multiplies by hourly pay.</p></li><li>A1 <p>m3. Correct earnings. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>An exchange rate is £1 = 1.278 euros. Convert £485 to euros, to the nearest cent.</p>",
+                "solution": "<p>619.83</p><p>Rate is euros per pound. 485 × 1.278 = €619.83.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses multiplication in the correct direction.</p></li><li>B1 <p>m2. Correct substitution of amount and rate.</p></li><li>A1 <p>m3. Correct euro amount. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>At a rate of £1 = 1.37 euros, how many pounds can be bought with €291.65? Give 2 d.p.</p>",
+                "solution": "<p>212.88</p><p>Euros → pounds: divide by euros per pound. 291.65 ÷ 1.37 = £212.88.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses division.</p></li><li>B1 <p>m2. Uses the correct exchange rate.</p></li><li>A1 <p>m3. Correct amount in pounds. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A bureau deducts a £7 fee from £625, then changes the rest at £1 = 1.287 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>795.37</p><p>Amount converted = £618. Multiply by 1.287 to get €795.37.</p>",
+                "marking": "<ul><li>M1 <p>m1. Subtracts the fee before exchanging.</p></li><li>B1 <p>m2. Multiplies by rate.</p></li><li>A1 <p>m3. Correct amount received. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Two stores sell identical headphones for &#36;182 and €137.50 respectively. €1 = &#36;1.28. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>6.00</p><p>Euro offer in dollars: 137.50 × 1.28 = &#36;176.00. Difference &#36;6.00. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts euro offer into dollars.</p></li><li>B1 <p>m2. Compares like currencies.</p></li><li>A1 <p>m3. Correct positive difference. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A visitor changes £580 into local coins at £1 = 1.27 coins. They spend 192.5 coins and change the remainder back at £1 = 1.31 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>415.34</p><p>Outward amount = 736.6 coins. Remaining = 544.1 coins. Divide by 1.31 to receive £415.34.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses outward exchange rate.</p></li><li>B1 <p>m2. Subtracts spending in coins.</p></li><li>A1 <p>m3. Uses return rate correctly. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch16-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A water bill contains a fixed charge of &#36;13.75 and a charge of &#36;0.217 per cubic metre. 185 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>53.90</p><p>Usage charge = 185 × 0.217 = &#36;40.145. Add fixed charge and round once: &#36;53.90.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies usage by unit charge.</p></li><li>B1 <p>m2. Adds the fixed amount.</p></li><li>A1 <p>m3. Correct bill rounded once. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": "0580-money-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-money-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-ch16-v1-057",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Two stores sell identical headphones for &#36;90 and €68.00 respectively. €1 = &#36;1.25. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>5.00</p><p>Euro offer in dollars: 68.00 × 1.25 = &#36;85.00. Difference &#36;5.00. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>B1 <p>5.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-046",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>A technician works 2 h 45 min at &#36;20.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>55.00</p><p>Duration = 2+\\(\\frac{45}{60}\\) = 2.75 h. Earnings = 2.75 × 20.00 = &#36;55.00.</p>",
+                "marking": "<ul><li>B1 <p>55.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-082",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A club has &#36;250 to spend. It pays a &#36;20 booking fee and &#36;34 for each of 5 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>60</p><p>Variable expense = &#36;170. Total expense = &#36;190. Balance = &#36;60.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds variable expense.</p></li><li>B1 <p>m2. Adds fixed fee.</p></li><li>A1 <p>m3. Subtracts expenses from budget. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-044",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>A technician works 3 h 30 min at &#36;12.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>42.00</p><p>Duration = 3+\\(\\frac{30}{60}\\) = 3.5 h. Earnings = 3.5 × 12.00 = &#36;42.00.</p>",
+                "marking": "<ul><li>B1 <p>42.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-078",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>9 museum postcards cost &#36;1.78 each. Find the change in dollars from &#36;30. Give 2 d.p.</p>",
+                "solution": "<p>13.98</p><p>Total = 9 × 1.78 = &#36;16.02. Change = 30 − 16.02 = &#36;13.98.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies quantity by unit price.</p></li><li>B1 <p>m2. Correct total cost.</p></li><li>A1 <p>m3. Correct change in dollars. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-053",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>A bureau deducts a £5 fee from £150, then changes the rest at £1 = 1.4 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>203.00</p><p>Amount converted = £145. Multiply by 1.4 to get €203.00.</p>",
+                "marking": "<ul><li>B1 <p>203.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-098",
+                "title": "Question 7",
+                "marks": 5,
+                "question": "<p>A hall needs 37 chairs. Hire company A charges &#36;22 delivery plus &#36;3 per chair. Company B charges no delivery but hires chairs in sets of 10 for &#36;35 per set. (a) Find both costs. (b) Choose the cheaper company and state the saving.</p>",
+                "solution": "<p>(a) A: &#36;133; B: &#36;140; (b) A; &#36;7</p><p>(a) A = 22+37×3=133. B needs 4 sets, 4×35=140. (b) 140−133=7.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Computes A including delivery.</p></li><li>M1 <p>m2. (a) Rounds up sets for B and multiplies.</p></li><li>A1 <p>m3. (a) Both correct costs. Depends on m2.</p></li><li>B1 <p>m4. (b) A</p></li><li>A1 <p>m5. (b) 7 with valid comparison.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-099",
+                "title": "Question 8",
+                "marks": 5,
+                "question": "<p>A traveller has £375. A bureau quotes £1 = €1.24 and deducts a £5 fee before conversion. (a) Find the euros received. (b) They spend €208.80 and return the rest at £1 = €1.30. Find pounds received, to 2 d.p.</p>",
+                "solution": "<p>(a) €458.80; (b) £192.31</p><p>(a) (375−5)×1.24=458.80. (b) (458.80−208.80)/1.30 = 192.307…; round to £192.31.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Deducts fee then multiplies.</p></li><li>A1 <p>m2. (a) 458.80 Depends on m1.</p></li><li>M1 <p>m3. (b) Subtracts euros spent.</p></li><li>M1 <p>m4. (b) Divides by return rate.</p></li><li>A1 <p>m5. (b) 192.31 Depends on m4.</p></li></ul>",
+                "paperNumbers": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-055",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A bureau deducts a £8 fee from £280, then changes the rest at £1 = 0.85 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>231.20</p><p>Amount converted = £272. Multiply by 0.85 to get €231.20.</p>",
+                "marking": "<ul><li>B1 <p>231.20</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-062",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>A water bill contains a fixed charge of &#36;4.50 and a charge of &#36;0.28 per cubic metre. 35 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>14.30</p><p>Usage charge = 35 × 0.28 = &#36;9.8. Add fixed charge and round once: &#36;14.30.</p>",
+                "marking": "<ul><li>B1 <p>14.30</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-063",
+                "title": "Question 11",
+                "marks": 1,
+                "question": "<p>A water bill contains a fixed charge of &#36;7.20 and a charge of &#36;0.15 per cubic metre. 48 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>14.40</p><p>Usage charge = 48 × 0.15 = &#36;7.2. Add fixed charge and round once: &#36;14.40.</p>",
+                "marking": "<ul><li>B1 <p>14.40</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-081",
+                "title": "Question 12",
+                "marks": 3,
+                "question": "<p>A club has &#36;200 to spend. It pays a &#36;30 booking fee and &#36;25 for each of 6 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>20</p><p>Variable expense = &#36;150. Total expense = &#36;180. Balance = &#36;20.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds variable expense.</p></li><li>B1 <p>m2. Adds fixed fee.</p></li><li>A1 <p>m3. Subtracts expenses from budget. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-079",
+                "title": "Question 13",
+                "marks": 3,
+                "question": "<p>A cafe sells 6 rolls at &#36;2.65 each and 4 drinks at &#36;1.75 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>22.90</p><p>Rolls: &#36;15.90; drinks: &#36;7.00. Add: &#36;22.90.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct multiplication for rolls.</p></li><li>B1 <p>m2. Correct multiplication for drinks.</p></li><li>A1 <p>m3. Adds to correct bill. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-054",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>A bureau deducts a £4 fee from £220, then changes the rest at £1 = 1.25 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>270.00</p><p>Amount converted = £216. Multiply by 1.25 to get €270.00.</p>",
+                "marking": "<ul><li>B1 <p>270.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-095",
+                "title": "Question 15",
+                "marks": 3,
+                "question": "<p>A water bill contains a fixed charge of &#36;9.80 and a charge of &#36;0.45 per cubic metre. 26 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>21.50</p><p>Usage charge = 26 × 0.45 = &#36;11.7. Add fixed charge and round once: &#36;21.50.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies usage by unit charge.</p></li><li>B1 <p>m2. Adds the fixed amount.</p></li><li>A1 <p>m3. Correct bill rounded once. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-067",
+                "title": "Question 16",
+                "marks": 1,
+                "question": "<p>A group collects &#36;96. They pay for 8 tickets costing &#36;8.75 each. How many dollars are left to donate? Give 2 d.p.</p>",
+                "solution": "<p>26.00</p><p>Tickets cost &#36;70.00. Donation = &#36;26.00.</p>",
+                "marking": "<ul><li>B1 <p>26.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-093",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>A visitor changes £225 into local coins at £1 = 4 coins. They spend 260 coins and change the remainder back at £1 = 5 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>128.00</p><p>Outward amount = 900 coins. Remaining = 640 coins. Divide by 5 to receive £128.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses outward exchange rate.</p></li><li>B1 <p>m2. Subtracts spending in coins.</p></li><li>A1 <p>m3. Uses return rate correctly. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-083",
+                "title": "Question 18",
+                "marks": 3,
+                "question": "<p>A technician works 5 h 30 min at &#36;18.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>99.00</p><p>Duration = 5+\\(\\frac{30}{60}\\) = 5.5 h. Earnings = 5.5 × 18.00 = &#36;99.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts minutes to fraction of hour.</p></li><li>B1 <p>m2. Multiplies by hourly pay.</p></li><li>A1 <p>m3. Correct earnings. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-071",
+                "title": "Question 19",
+                "marks": 1,
+                "question": "<p>A trader exchanges £180 at £1 = 1.2 euros, then pays a supplier €192. Find the remaining euros to 2 d.p.</p>",
+                "solution": "<p>24.00</p><p>Exchanged amount = €216.00. Subtract supplier payment: €24.00.</p>",
+                "marking": "<ul><li>B1 <p>24.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-088",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>At a rate of £1 = 1.4 euros, how many pounds can be bought with €224.00? Give 2 d.p.</p>",
+                "solution": "<p>160.00</p><p>Euros → pounds: divide by euros per pound. 224.00 ÷ 1.4 = £160.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses division.</p></li><li>B1 <p>m2. Uses the correct exchange rate.</p></li><li>A1 <p>m3. Correct amount in pounds. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-094",
+                "title": "Question 21",
+                "marks": 3,
+                "question": "<p>A visitor changes £240 into local coins at £1 = 5 coins. They spend 350 coins and change the remainder back at £1 = 4 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>212.50</p><p>Outward amount = 1200 coins. Remaining = 850 coins. Divide by 4 to receive £212.50.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses outward exchange rate.</p></li><li>B1 <p>m2. Subtracts spending in coins.</p></li><li>A1 <p>m3. Uses return rate correctly. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-069",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>Name badges are sold only in packs of 7 for &#36;9.80. At least 23 badges are needed. Find the minimum cost in dollars to 2 d.p.</p>",
+                "solution": "<p>39.20</p><p>\\(\\frac{23}{7}\\) requires 4 whole packs. Cost = 4 × 9.80 = &#36;39.20.</p>",
+                "marking": "<ul><li>B1 <p>39.20</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-047",
+                "title": "Question 23",
+                "marks": 1,
+                "question": "<p>An exchange rate is £1 = 1.24 euros. Convert £75 to euros, to the nearest cent.</p>",
+                "solution": "<p>93.00</p><p>Rate is euros per pound. 75 × 1.24 = €93.00.</p>",
+                "marking": "<ul><li>B1 <p>93.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-087",
+                "title": "Question 24",
+                "marks": 3,
+                "question": "<p>At a rate of £1 = 2.4 euros, how many pounds can be bought with €198.00? Give 2 d.p.</p>",
+                "solution": "<p>82.50</p><p>Euros → pounds: divide by euros per pound. 198.00 ÷ 2.4 = £82.50.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses division.</p></li><li>B1 <p>m2. Uses the correct exchange rate.</p></li><li>A1 <p>m3. Correct amount in pounds. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-072",
+                "title": "Question 25",
+                "marks": 1,
+                "question": "<p>A trader exchanges £240 at £1 = 1.5 euros, then pays a supplier €315. Find the remaining euros to 2 d.p.</p>",
+                "solution": "<p>45.00</p><p>Exchanged amount = €360.00. Subtract supplier payment: €45.00.</p>",
+                "marking": "<ul><li>B1 <p>45.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-097",
+                "title": "Question 26",
+                "marks": 4,
+                "question": "<p>A school buys 18 science kits at &#36;7.85 each. Delivery costs &#36;12.40. It receives &#36;175 from parents. (a) Calculate the total cost. (b) Find the money remaining.</p>",
+                "solution": "<p>(a) &#36;153.70; (b) &#36;21.30</p><p>(a) 18 × 7.85 = 141.30. Add 12.40 to obtain &#36;153.70. (b) 175 − 153.70 = 21.30.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Finds kit cost and adds delivery.</p></li><li>A1 <p>m2. (a) 153.70 Depends on m1.</p></li><li>M1 <p>m3. (b) Subtracts their total cost.</p></li><li>A1 <p>m4. (b) 21.30, or correct follow-through from (a). Accept their positive remaining balance if their part (a) is used consistently. Depends on m3.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-077",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>8 museum postcards cost &#36;2.35 each. Find the change in dollars from &#36;25. Give 2 d.p.</p>",
+                "solution": "<p>6.20</p><p>Total = 8 × 2.35 = &#36;18.80. Change = 25 − 18.80 = &#36;6.20.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies quantity by unit price.</p></li><li>B1 <p>m2. Correct total cost.</p></li><li>A1 <p>m3. Correct change in dollars. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-050",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>At a rate of £1 = 1.25 euros, how many pounds can be bought with €95.00? Give 2 d.p.</p>",
+                "solution": "<p>76.00</p><p>Euros → pounds: divide by euros per pound. 95.00 ÷ 1.25 = £76.00.</p>",
+                "marking": "<ul><li>B1 <p>76.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-039",
+                "title": "Question 29",
+                "marks": 1,
+                "question": "<p>A cafe sells 2 rolls at &#36;6.45 each and 4 drinks at &#36;1.30 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>18.10</p><p>Rolls: &#36;12.90; drinks: &#36;5.20. Add: &#36;18.10.</p>",
+                "marking": "<ul><li>B1 <p>18.10</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-051",
+                "title": "Question 30",
+                "marks": 1,
+                "question": "<p>At a rate of £1 = 1.6 euros, how many pounds can be bought with €112.00? Give 2 d.p.</p>",
+                "solution": "<p>70.00</p><p>Euros → pounds: divide by euros per pound. 112.00 ÷ 1.6 = £70.00.</p>",
+                "marking": "<ul><li>B1 <p>70.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-064",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>A water bill contains a fixed charge of &#36;5.40 and a charge of &#36;0.35 per cubic metre. 24 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>13.80</p><p>Usage charge = 24 × 0.35 = &#36;8.4. Add fixed charge and round once: &#36;13.80.</p>",
+                "marking": "<ul><li>B1 <p>13.80</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-074",
+                "title": "Question 32",
+                "marks": 1,
+                "question": "<p>A maker spends &#36;8.40 on materials and &#36;2.65 on packaging. The item sells for &#36;15.00. Calculate profit in dollars to 2 d.p.</p>",
+                "solution": "<p>3.95</p><p>Total cost = &#36;11.05. Profit = &#36;3.95.</p>",
+                "marking": "<ul><li>B1 <p>3.95</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-038",
+                "title": "Question 33",
+                "marks": 1,
+                "question": "<p>A cafe sells 3 rolls at &#36;4.20 each and 5 drinks at &#36;0.85 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>16.85</p><p>Rolls: &#36;12.60; drinks: &#36;4.25. Add: &#36;16.85.</p>",
+                "marking": "<ul><li>B1 <p>16.85</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-060",
+                "title": "Question 34",
+                "marks": 1,
+                "question": "<p>A visitor changes £180 into local coins at £1 = 4 coins. They spend 144 coins and change the remainder back at £1 = 6 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>96.00</p><p>Outward amount = 720 coins. Remaining = 576 coins. Divide by 6 to receive £96.00.</p>",
+                "marking": "<ul><li>B1 <p>96.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-092",
+                "title": "Question 35",
+                "marks": 3,
+                "question": "<p>Two stores sell identical headphones for &#36;135 and €82.00 respectively. €1 = &#36;1.5. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>12.00</p><p>Euro offer in dollars: 82.00 × 1.5 = &#36;123.00. Difference &#36;12.00. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts euro offer into dollars.</p></li><li>B1 <p>m2. Compares like currencies.</p></li><li>A1 <p>m3. Correct positive difference. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-045",
+                "title": "Question 36",
+                "marks": 1,
+                "question": "<p>A technician works 4 h 15 min at &#36;16.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>68.00</p><p>Duration = 4+\\(\\frac{15}{60}\\) = 4.25 h. Earnings = 4.25 × 16.00 = &#36;68.00.</p>",
+                "marking": "<ul><li>B1 <p>68.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-037",
+                "title": "Question 37",
+                "marks": 1,
+                "question": "<p>5 museum postcards cost &#36;3.48 each. Find the change in dollars from &#36;30. Give 2 d.p.</p>",
+                "solution": "<p>12.60</p><p>Total = 5 × 3.48 = &#36;17.40. Change = 30 − 17.40 = &#36;12.60.</p>",
+                "marking": "<ul><li>B1 <p>12.60</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-086",
+                "title": "Question 38",
+                "marks": 3,
+                "question": "<p>An exchange rate is £1 = 0.72 euros. Convert £280 to euros, to the nearest cent.</p>",
+                "solution": "<p>201.60</p><p>Rate is euros per pound. 280 × 0.72 = €201.60.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses multiplication in the correct direction.</p></li><li>B1 <p>m2. Correct substitution of amount and rate.</p></li><li>A1 <p>m3. Correct euro amount. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-096",
+                "title": "Question 39",
+                "marks": 3,
+                "question": "<p>A water bill contains a fixed charge of &#36;11.25 and a charge of &#36;0.32 per cubic metre. 50 cubic metres are used. Find the bill to the nearest cent.</p>",
+                "solution": "<p>27.25</p><p>Usage charge = 50 × 0.32 = &#36;16. Add fixed charge and round once: &#36;27.25.</p>",
+                "marking": "<ul><li>M1 <p>m1. Multiplies usage by unit charge.</p></li><li>B1 <p>m2. Adds the fixed amount.</p></li><li>A1 <p>m3. Correct bill rounded once. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-065",
+                "title": "Question 40",
+                "marks": 1,
+                "question": "<p>A group collects &#36;84. They pay for 6 tickets costing &#36;9.25 each. How many dollars are left to donate? Give 2 d.p.</p>",
+                "solution": "<p>28.50</p><p>Tickets cost &#36;55.50. Donation = &#36;28.50.</p>",
+                "marking": "<ul><li>B1 <p>28.50</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-066",
+                "title": "Question 41",
+                "marks": 1,
+                "question": "<p>A group collects &#36;105. They pay for 7 tickets costing &#36;11.40 each. How many dollars are left to donate? Give 2 d.p.</p>",
+                "solution": "<p>25.20</p><p>Tickets cost &#36;79.80. Donation = &#36;25.20.</p>",
+                "marking": "<ul><li>B1 <p>25.20</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-049",
+                "title": "Question 42",
+                "marks": 1,
+                "question": "<p>An exchange rate is £1 = 1.35 euros. Convert £240 to euros, to the nearest cent.</p>",
+                "solution": "<p>324.00</p><p>Rate is euros per pound. 240 × 1.35 = €324.00.</p>",
+                "marking": "<ul><li>B1 <p>324.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-073",
+                "title": "Question 43",
+                "marks": 1,
+                "question": "<p>A trader exchanges £320 at £1 = 0.75 euros, then pays a supplier €210. Find the remaining euros to 2 d.p.</p>",
+                "solution": "<p>30.00</p><p>Exchanged amount = €240.00. Subtract supplier payment: €30.00.</p>",
+                "marking": "<ul><li>B1 <p>30.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-089",
+                "title": "Question 44",
+                "marks": 3,
+                "question": "<p>A bureau deducts a £10 fee from £325, then changes the rest at £1 = 1.6 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>504.00</p><p>Amount converted = £315. Multiply by 1.6 to get €504.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Subtracts the fee before exchanging.</p></li><li>B1 <p>m2. Multiplies by rate.</p></li><li>A1 <p>m3. Correct amount received. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-090",
+                "title": "Question 45",
+                "marks": 3,
+                "question": "<p>A bureau deducts a £15 fee from £190, then changes the rest at £1 = 1.2 euros. Calculate the euros received to 2 d.p.</p>",
+                "solution": "<p>210.00</p><p>Amount converted = £175. Multiply by 1.2 to get €210.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Subtracts the fee before exchanging.</p></li><li>B1 <p>m2. Multiplies by rate.</p></li><li>A1 <p>m3. Correct amount received. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-036",
+                "title": "Question 46",
+                "marks": 1,
+                "question": "<p>7 museum postcards cost &#36;1.85 each. Find the change in dollars from &#36;20. Give 2 d.p.</p>",
+                "solution": "<p>7.05</p><p>Total = 7 × 1.85 = &#36;12.95. Change = 20 − 12.95 = &#36;7.05.</p>",
+                "marking": "<ul><li>B1 <p>7.05</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-059",
+                "title": "Question 47",
+                "marks": 1,
+                "question": "<p>A visitor changes £120 into local coins at £1 = 5 coins. They spend 180 coins and change the remainder back at £1 = 4 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>105.00</p><p>Outward amount = 600 coins. Remaining = 420 coins. Divide by 4 to receive £105.00.</p>",
+                "marking": "<ul><li>B1 <p>105.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-076",
+                "title": "Question 48",
+                "marks": 1,
+                "question": "<p>A maker spends &#36;19.25 on materials and &#36;4.80 on packaging. The item sells for &#36;31.50. Calculate profit in dollars to 2 d.p.</p>",
+                "solution": "<p>7.45</p><p>Total cost = &#36;24.05. Profit = &#36;7.45.</p>",
+                "marking": "<ul><li>B1 <p>7.45</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-052",
+                "title": "Question 49",
+                "marks": 1,
+                "question": "<p>At a rate of £1 = 0.8 euros, how many pounds can be bought with €136.00? Give 2 d.p.</p>",
+                "solution": "<p>170.00</p><p>Euros → pounds: divide by euros per pound. 136.00 ÷ 0.8 = £170.00.</p>",
+                "marking": "<ul><li>B1 <p>170.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-085",
+                "title": "Question 50",
+                "marks": 3,
+                "question": "<p>An exchange rate is £1 = 1.48 euros. Convert £125 to euros, to the nearest cent.</p>",
+                "solution": "<p>185.00</p><p>Rate is euros per pound. 125 × 1.48 = €185.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Chooses multiplication in the correct direction.</p></li><li>B1 <p>m2. Correct substitution of amount and rate.</p></li><li>A1 <p>m3. Correct euro amount. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-080",
+                "title": "Question 51",
+                "marks": 3,
+                "question": "<p>A cafe sells 4 rolls at &#36;5.25 each and 9 drinks at &#36;0.65 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>26.85</p><p>Rolls: &#36;21.00; drinks: &#36;5.85. Add: &#36;26.85.</p>",
+                "marking": "<ul><li>M1 <p>m1. Correct multiplication for rolls.</p></li><li>B1 <p>m2. Correct multiplication for drinks.</p></li><li>A1 <p>m3. Adds to correct bill. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-048",
+                "title": "Question 52",
+                "marks": 1,
+                "question": "<p>An exchange rate is £1 = 0.85 euros. Convert £160 to euros, to the nearest cent.</p>",
+                "solution": "<p>136.00</p><p>Rate is euros per pound. 160 × 0.85 = €136.00.</p>",
+                "marking": "<ul><li>B1 <p>136.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-100",
+                "title": "Question 53",
+                "marks": 5,
+                "question": "<p>A printer costs &#36;264 in Shop A and €216 in Shop B. Shop B also charges €9 delivery. The rate is €1 = &#36;1.18. (a) Find the total Shop B cost in dollars. (b) Which shop is cheaper, and by how much?</p>",
+                "solution": "<p>(a) &#36;265.50; (b) Shop A; &#36;1.50</p><p>(a) (216+9)×1.18=265.50. (b) 265.50−264=1.50.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Adds all euro costs.</p></li><li>M1 <p>m2. (a) Converts euros to dollars.</p></li><li>A1 <p>m3. (a) 265.50 Depends on m2.</p></li><li>B1 <p>m4. (b) Correct shop.</p></li><li>A1 <p>m5. (b) Correct difference.</p></li></ul>",
+                "paperNumbers": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-058",
+                "title": "Question 54",
+                "marks": 1,
+                "question": "<p>Two stores sell identical headphones for &#36;110 and €95.00 respectively. €1 = &#36;1.1. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>5.50</p><p>Euro offer in dollars: 95.00 × 1.1 = &#36;104.50. Difference &#36;5.50. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>B1 <p>5.50</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-041",
+                "title": "Question 55",
+                "marks": 1,
+                "question": "<p>A club has &#36;80 to spend. It pays a &#36;8 booking fee and &#36;16 for each of 3 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>24</p><p>Variable expense = &#36;48. Total expense = &#36;56. Balance = &#36;24.</p>",
+                "marking": "<ul><li>B1 <p>24</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-061",
+                "title": "Question 56",
+                "marks": 1,
+                "question": "<p>A visitor changes £160 into local coins at £1 = 6 coins. They spend 240 coins and change the remainder back at £1 = 8 coins. Find the pounds received to 2 d.p.</p>",
+                "solution": "<p>90.00</p><p>Outward amount = 960 coins. Remaining = 720 coins. Divide by 8 to receive £90.00.</p>",
+                "marking": "<ul><li>B1 <p>90.00</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-056",
+                "title": "Question 57",
+                "marks": 1,
+                "question": "<p>Two stores sell identical headphones for &#36;72 and €64.00 respectively. €1 = &#36;1.2. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>4.80</p><p>Euro offer in dollars: 64.00 × 1.2 = &#36;76.80. Difference &#36;4.80. Cheaper offer: dollar.</p>",
+                "marking": "<ul><li>B1 <p>4.80</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-084",
+                "title": "Question 58",
+                "marks": 3,
+                "question": "<p>A technician works 6 h 20 min at &#36;15.00 per hour. Calculate the earnings in dollars to 2 d.p.</p>",
+                "solution": "<p>95.00</p><p>Duration = 6+\\(\\frac{20}{60}\\) = \\(\\frac{19}{3}\\) h. Earnings = \\(\\frac{19}{3}\\) × 15.00 = &#36;95.00.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts minutes to fraction of hour.</p></li><li>B1 <p>m2. Multiplies by hourly pay.</p></li><li>A1 <p>m3. Correct earnings. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-040",
+                "title": "Question 59",
+                "marks": 1,
+                "question": "<p>A cafe sells 7 rolls at &#36;2.15 each and 3 drinks at &#36;3.80 each. Calculate the bill in dollars to 2 d.p.</p>",
+                "solution": "<p>26.45</p><p>Rolls: &#36;15.05; drinks: &#36;11.40. Add: &#36;26.45.</p>",
+                "marking": "<ul><li>B1 <p>26.45</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-075",
+                "title": "Question 60",
+                "marks": 1,
+                "question": "<p>A maker spends &#36;13.50 on materials and &#36;3.45 on packaging. The item sells for &#36;22.00. Calculate profit in dollars to 2 d.p.</p>",
+                "solution": "<p>5.05</p><p>Total cost = &#36;16.95. Profit = &#36;5.05.</p>",
+                "marking": "<ul><li>B1 <p>5.05</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-042",
+                "title": "Question 61",
+                "marks": 1,
+                "question": "<p>A club has &#36;125 to spend. It pays a &#36;15 booking fee and &#36;22 for each of 4 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>22</p><p>Variable expense = &#36;88. Total expense = &#36;103. Balance = &#36;22.</p>",
+                "marking": "<ul><li>B1 <p>22</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-091",
+                "title": "Question 62",
+                "marks": 3,
+                "question": "<p>Two stores sell identical headphones for &#36;84 and €52.00 respectively. €1 = &#36;1.4. Find the absolute price difference in dollars, to 2 d.p. State which offer is cheaper in your working.</p>",
+                "solution": "<p>11.20</p><p>Euro offer in dollars: 52.00 × 1.4 = &#36;72.80. Difference &#36;11.20. Cheaper offer: euro.</p>",
+                "marking": "<ul><li>M1 <p>m1. Converts euro offer into dollars.</p></li><li>B1 <p>m2. Compares like currencies.</p></li><li>A1 <p>m3. Correct positive difference. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-035",
+                "title": "Question 63",
+                "marks": 1,
+                "question": "<p>4 museum postcards cost &#36;2.65 each. Find the change in dollars from &#36;20. Give 2 d.p.</p>",
+                "solution": "<p>9.40</p><p>Total = 4 × 2.65 = &#36;10.60. Change = 20 − 10.60 = &#36;9.40.</p>",
+                "marking": "<ul><li>B1 <p>9.40</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-068",
+                "title": "Question 64",
+                "marks": 1,
+                "question": "<p>Name badges are sold only in packs of 6 for &#36;7.20. At least 17 badges are needed. Find the minimum cost in dollars to 2 d.p.</p>",
+                "solution": "<p>21.60</p><p>\\(\\frac{17}{6}\\) requires 3 whole packs. Cost = 3 × 7.20 = &#36;21.60.</p>",
+                "marking": "<ul><li>B1 <p>21.60</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch16-v1-043",
+                "title": "Question 65",
+                "marks": 1,
+                "question": "<p>A club has &#36;160 to spend. It pays a &#36;25 booking fee and &#36;18 for each of 5 participants. How much of the budget remains, in dollars?</p>",
+                "solution": "<p>45</p><p>Variable expense = &#36;90. Total expense = &#36;115. Balance = &#36;45.</p>",
+                "marking": "<ul><li>B1 <p>45</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Use £1 = €1.35 to convert £84 into euros.</p>",
+        "solution": [
+          "<p>Multiply: 84 × 1.35 = €113.40.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>At £1 = €1.25, convert €187.50 into pounds.</p>",
+        "solution": [
+          "<p>Divide by euros per pound: 187.50 ÷ 1.25 = £150.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>At &#36;1 = 32 coins, a customer needs 800 coins. Find the cost in dollars.</p>",
+        "solution": [
+          "<p>800 ÷ 32 = &#36;25.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>A bureau deducts £6 from £216 and then exchanges at £1 = €1.20. Find euros received.</p>",
+        "solution": [
+          "<p>Amount converted = 216 − 6 = £210. Euros = 210 × 1.20 = €252.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>A camera costs &#36;180 or €150. €1 = &#36;1.24. Which is cheaper and by how much?</p>",
+        "solution": [
+          "<p>Euro offer = 150 × 1.24 = &#36;186. Dollar offer is cheaper by &#36;6.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 6",
+        "question": "<p>Exchange £250 at £1 = 6 coins. Spend 630 coins. Convert the rest back at £1 = 5 coins. How many pounds?</p>",
+        "solution": [
+          "<p>Initial 1500 coins; remaining 870 coins. Return = 870 ÷ 5 = £174.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7",
+        "question": "<p>Pack A: 8 pens for &#36;6; pack B: 12 for &#36;8.40. Which has the lower price per pen?</p>",
+        "solution": [
+          "<p>A = &#36;0.75; B = &#36;0.70. B has lower unit price.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 8",
+        "question": "<p>You need 19 labels. Pack A holds 6 at &#36;3.20; pack B holds 10 at &#36;5.80. Buy only one type. Which is cheaper?</p>",
+        "solution": [
+          "<p>A requires 4 packs: &#36;12.80. B requires 2 packs: &#36;11.60. Choose B, saving &#36;1.20.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Currency conversion</p><p>Multiply in the stated rate direction; divide to reverse it. Apply charges where specified.</p><p><strong>Avoid:</strong> Do not multiply in both directions. Fees in different currencies must be applied at their stated stage.</p><p><strong>Exam tip:</strong> Write the given rate first. Use a unit-rate statement or proportional table to justify the operation.</p><p>## Comparing offers and exchange journeys</p><p>Convert to comparable units. For exchange journeys, apply the correct rate at each step; for packs, enforce whole-number constraints.</p><p><strong>Avoid:</strong> Do not compare different currencies or use the outward rate for the return automatically. Do not round down when an order requires all items.</p><p><strong>Exam tip:</strong> Use a flow diagram and label every stage. State the actual choice, not merely two computed prices.</p>",
+      "checks": "<ul><li>Which currency appears as one unit in the quote?</li><li>Is my fee in the same currency as the amount I subtract it from?</li><li>Have I compared prices in the same currency?</li></ul>",
+      "examTip": "<p>Write the quote first and label both currencies. Keep calculator digits until the final amount or difference.</p>"
+    }
+  }
+}

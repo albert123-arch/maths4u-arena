@@ -397,3 +397,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Time · 11 December 2026
 
 [Chapter 15](arena-stage12g-time.md) is complete locally. Four lessons add six models, clock notation checks, analogue question diagrams, timetable tables and both paper modes. The isolated edition adds 90 tasks and retains 120. Source QA, 80 native tests, eight chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Money · 11 December 2026
+
+[Chapter 16](arena-stage12g-money.md) is complete locally. Two existing lessons add four sections on money calculations and currency conversion, six models and two paper-mode assessments. Both interest lessons retain their existing study material and routes. The isolated edition adds 89 tasks and retains 120. Source QA, 84 native tests, seven chapter Chromium cases and three browser regressions passed.

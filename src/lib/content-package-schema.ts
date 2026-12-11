@@ -71,8 +71,12 @@ export const contentPackageSchema = z.object({ schema_version: z.literal(1), pra
     if(q.fields.some(f=>f.type==='choice'&&(!f.options||typeof f.expected!=='string'||!f.options[f.expected])))fail("Invalid choice: "+q.id);
     for(const text of [q.title,q.prompt_html,q.hint_html,q.solution_html,q.answer_html])if(/Maths4U Original|teacher review pending|AI-assisted|\b(?:June|November)\s+20\d{2}\s+p\d+\s+q\d+/i.test(text))fail("Editorial metadata in teaching content: "+q.id);
   }
-  const quickLimit = p.practice_pool ? 40 : p.course.code === "0862" ? 24 : 10;
+  const defaultQuickLimit = p.practice_pool ? 40 : p.course.code === "0862" ? 24 : 10;
   for (const lesson of p.lessons) {
+    // Each of these lessons combines two Money source sections and retains all earlier checks.
+    const combinedMoneyLesson = p.practice_pool && p.key === "0580-number-money"
+      && (lesson.key === "totals-and-change" || lesson.key === "exchange-rates");
+    const quickLimit = combinedMoneyLesson ? 43 : defaultQuickLimit;
     const quickCount = p.questions.filter(q => q.lesson === lesson.key && q.collection !== "exam").length;
     if (quickCount < 6 || quickCount > quickLimit) fail(`Each lesson needs 6–${quickLimit} quick checks: ${lesson.key}`);
   }
