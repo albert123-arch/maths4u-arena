@@ -23,6 +23,11 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.algebraicForm==="reduced-fraction") return {
+    en:"Give one fraction in lowest terms, or the simplified expression if the denominator is 1. Put brackets around a whole numerator or denominator.",
+    ru:"Запишите одну дробь в сокращённом виде. Если знаменатель равен 1, запишите упрощённое выражение. Числитель и знаменатель целиком заключайте в скобки.",
+    placeholder:"(x+1)/(x-2)",
+  };
   if (f.algebraicForm==="collected") return {
     en:"Expand every bracket and collect like terms. Use ^ for powers and / for fractions.",
     ru:"Раскройте скобки и приведите подобные слагаемые. Для степеней используйте ^, для дробей /.",placeholder:"Expanded and collected expression",

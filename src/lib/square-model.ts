@@ -23,18 +23,19 @@ const igcseExtendedPapers = [2, 4] as const;
 function calculatorChapterPaperPractice(topic: QuadraticTopic) {
   return topic.packageKey === "0580-number-calculator" && topic.version === "1.1.0";
 }
-function extendedNumberPaperPractice(topic: QuadraticTopic) {
+function extendedOnlyPaperPractice(topic: QuadraticTopic) {
   return topic.version === "1.1.0"
-    && (topic.packageKey === "0580-number-exponential-growth-decay" || topic.packageKey === "0580-number-surds");
+    && (topic.packageKey === "0580-number-exponential-growth-decay" || topic.packageKey === "0580-number-surds"
+      || topic.packageKey === "0580-algebraic-fractions");
 }
 export function igcsePaperOptions(topic: QuadraticTopic) {
   if (calculatorChapterPaperPractice(topic)) return igcseCalculatorPapers;
-  if (extendedNumberPaperPractice(topic)) return igcseExtendedPapers;
+  if (extendedOnlyPaperPractice(topic)) return igcseExtendedPapers;
   return igcsePaperNumbers;
 }
 export function igcsePaperPracticeNumber(topic: QuadraticTopic, paper: typeof igcsePaperNumbers[number]) {
   if (calculatorChapterPaperPractice(topic) && (paper === 1 || paper === 2)) return igcseCalculatorPapers[paper-1];
-  if (extendedNumberPaperPractice(topic) && (paper === 1 || paper === 3)) return igcseExtendedPapers[(paper-1)/2];
+  if (extendedOnlyPaperPractice(topic) && (paper === 1 || paper === 3)) return igcseExtendedPapers[(paper-1)/2];
   return paper;
 }
 export function igcsePaperFilter(topic: QuadraticTopic) {
@@ -51,18 +52,20 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return topic.version === "1.1.0" && /-(?:totals-and-change|exchange-rates)$/.test(topic.lessonId)
         ? "Money paper practice" : undefined;
     case "0580-number-exponential-growth-decay":
-      return extendedNumberPaperPractice(topic) ? "Exponential growth and decay paper practice" : undefined;
+      return extendedOnlyPaperPractice(topic) ? "Exponential growth and decay paper practice" : undefined;
     case "0580-number-surds":
-      return extendedNumberPaperPractice(topic) ? "Surds paper practice" : undefined;
+      return extendedOnlyPaperPractice(topic) ? "Surds paper practice" : undefined;
     case "0580-algebra-introduction":
       return topic.version === "1.1.0" ? "Introduction to algebra paper practice" : undefined;
     case "0580-algebraic-manipulation":
       return topic.version === "1.1.0" ? "Algebraic manipulation paper practice" : undefined;
+    case "0580-algebraic-fractions":
+      return extendedOnlyPaperPractice(topic) ? "Algebraic fractions paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
   if (calculatorChapterPaperPractice(topic)) return { papers: igcseCalculatorPapers };
-  if (extendedNumberPaperPractice(topic)) return { papers: igcseExtendedPapers };
+  if (extendedOnlyPaperPractice(topic)) return { papers: igcseExtendedPapers };
   if (topic.packageKey === "0580-algebraic-manipulation" && topic.version === "1.1.0"
     && /-(?:extended-products|grouping-identities|quadratic-cubic-factors|complete-square)$/.test(topic.lessonId))
     return { papers: igcseExtendedPapers, fallback: "igcse-0580-manipulation-common-factors" };

@@ -145,9 +145,9 @@ export function polynomialKey(raw: string, variables: string[] = [], simplifiedS
   return [...p].sort(([a], [b]) => a - b).map(([k, v]) => [k, [...v].sort(([a], [b]) => a - b).map(([d, r]) => [d, r[0].toString(), r[1].toString()])]);
 }
 
-export type AlgebraicAnswerForm = "collected" | "factorised" | "completed-square";
+export type AlgebraicAnswerForm = "collected" | "factorised" | "completed-square" | "reduced-fraction";
 export function isAlgebraicAnswerForm(form: string | undefined): form is AlgebraicAnswerForm {
-  return form === "collected" || form === "factorised" || form === "completed-square";
+  return form === "collected" || form === "factorised" || form === "completed-square" || form === "reduced-fraction";
 }
 
 const isConstantPolynomial = (node: PolynomialNode) => !node.value.size || node.value.size===1 && node.value.has(0);
@@ -220,9 +220,73 @@ function isCompletedSquareTerm(node: PolynomialNode): boolean {
     && [...node.base.value.keys()].every(power=>power===0 || power===1);
 }
 
+function stripOuterParentheses(raw: string) {
+  let value = raw;
+  while (value.startsWith("(") && value.endsWith(")")) {
+    let depth = 0, end = 0;
+    for (;end<value.length;end++) {
+      if (value[end]==="(") depth++;
+      if (value[end]===")") depth--;
+      if (!depth) break;
+    }
+    if (end!==value.length-1) break;
+    value = value.slice(1,-1);
+  }
+  return value;
+}
+
+function fractionPart(raw: string, variables: string[], inFraction: boolean, isDenominator = false) {
+  if (!raw || raw.includes("/")) return;
+  // In a/b+c the + belongs to the whole expression. A sum inside the
+  // numerator or denominator needs parentheses or a displayed fraction bar.
+  if (inFraction) {
+    let depth = 0;
+    for (let i=0;i<raw.length;i++) {
+      const char = raw[i];
+      if (char==="(") depth++;
+      if (char===")") depth--;
+      if (i>0 && !depth && "+-".includes(char) && !"+-*^".includes(raw[i-1])) return;
+    }
+  }
+  const node = parsePolynomial(raw,variables);
+  const unsigned = raw.replace(/^[+-]+/, "");
+  const expression = node.kind==="negate" ? node.operand : node;
+  if (isDenominator && expression.kind==="product" && stripOuterParentheses(unsigned)===unsigned) return;
+  const {value} = node;
+  for (const scalar of value.values()) {
+    if (scalar.size!==1 || scalar.get(1)?.[1]!==BigInt(1)) return;
+  }
+  return value;
+}
+
+function reducedFractionPair(raw: string, variables: string[]) {
+  let value = stripOuterParentheses(normalize(raw)), sign = BigInt(1);
+  while (/^[+-]\(/.test(value)) {
+    const inside = stripOuterParentheses(value.slice(1));
+    if (inside===value.slice(1)) break;
+    if (value[0]==="-") sign = -sign;
+    value = inside;
+  }
+  const parts = split(value,"/");
+  if (parts.length>2) return;
+  const numerator = fractionPart(parts[0],variables,parts.length===2);
+  const denominator = fractionPart(parts[1] ?? "1",variables,parts.length===2,true);
+  if (!numerator || !denominator?.size) return;
+  return {numerator:pmul(numerator,constant(scalar(sign))),denominator};
+}
+
 function matchesAlgebraicForm(input: string, expected: string, variables: string[], form: AlgebraicAnswerForm) {
   if (/sqrt|√|pi|π/.test(input)) return false;
-  const actual = parsePolynomial(input.replace(/\^\{([0-6])\}/g,"^$1"),variables);
+  const notation = input.replace(/\^\{([0-6])\}/g,"^$1");
+  if (form==="reduced-fraction") {
+    const actual = reducedFractionPair(notation,variables), target = reducedFractionPair(expected,variables);
+    if (!actual || !target) return false;
+    // Both sides must match the reduced key up to a common sign. Cross
+    // multiplication would also accept numerical and algebraic common factors.
+    return same(actual.numerator,target.numerator) && same(actual.denominator,target.denominator)
+      || padd(actual.numerator,target.numerator).size===0 && padd(actual.denominator,target.denominator).size===0;
+  }
+  const actual = parsePolynomial(notation,variables);
   const target = parsePolynomial(expected,variables);
   if (!same(actual.value,target.value)) return false;
   if (form==="collected") return isCollected(actual);

@@ -3069,6 +3069,177 @@ def generate_algebraic_manipulation(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
 
 
+def algebraic_fraction_text(text):
+    value = r'[−-]?\d+(?:/\d+)?'
+    exclusions = re.compile(r'([a-z](?:,[a-z])*)\s*≠\s*(' + value + r'(?:,\s*' + value + r')*)')
+    parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text,flags=re.S)
+    for i in range(0,len(parts),2):
+        parts[i] = exclusions.sub(lambda m:r'\('+m[1]+r'\ne '+intro_algebra_tex(m[2])+r'\)',parts[i])
+    return intro_algebra_text(''.join(parts))
+
+
+def generate_algebraic_fractions(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '36aeeff9244b1b0034ceae3bccfe8decf66014f721070b71ca12baff52488c3f'
+    slug = 'algebraic-fractions'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active)==['numerical-denominators','multiply-and-divide','algebraic-denominators','factorise-and-restrict']
+    markup = algebraic_fraction_text
+
+    def short_fields(row):
+        spec = row['accepted_answer_formats']
+        assert spec['kind']=='single-fraction'
+        variables = sorted(set(re.findall(r'[a-z]',spec['canonical']))|set(re.findall(r'([a-z])\s*≠',row['domain_notes'])))
+        return [dict(key='answer',label='One reduced fraction or expression',type='polynomial',
+                     expected=spec['canonical'],variables=variables or ['x'],form='reduced-fraction')]
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter21_Algebraic_Fractions/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(row['tier']=='Extended only' and paper_numbers(row)==[2,4] for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        destinations = ['factorise-and-restrict','multiply-and-divide','algebraic-denominators','factorise-and-restrict']
+        mapping = dict(zip((row['topic_key'] for row in source),destinations,strict=True))
+        numerical = {13,23,24,27,43,57,58,61,62,89,90}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions,skipped = {},{}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            number = int(row['id'][-3:])
+            fingerprint = normal(markup(row['question']))
+            if number==35:
+                assert r'\frac{18 x}{24}' in row['question'] and r'\frac{18x}{24}' in source[0]['key_ideas'][0]
+                skipped[row['id']] = 'simplifying lesson example'
+                continue
+            if kept := seen.get(fingerprint):
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            key = 'numerical-denominators' if number in numerical else mapping[row['topic_key']]
+            question = operations_question(row,key,short_fields=short_fields,markup=markup)
+            if row.get('parts'):
+                question['prompt_html'] = '<ol class="parts" type="a">' + ''.join(
+                    f'<li>{markup(part["question"])}<span class="marks">[{part["marks"]}]</span></li>'
+                    for part in row['parts']) + '</ol>'
+            if row.get('answer_display'):
+                question['answer_html'] = markup(row['answer_display'])
+            if domain := row.get('domain_notes'):
+                if domain not in row['solution']:
+                    question['solution_html'] += markup('Original domain: '+domain+'.')
+            questions[number] = dict(question,paper_numbers=[2,4])
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        assert len(revision)==len(active)
+        summaries = {'numerical-denominators':[revision[2]],'multiply-and-divide':[revision[1]],
+                     'algebraic-denominators':[revision[2]],'factorise-and-restrict':[revision[0],revision[3]]}
+        lessons = {}
+        for key,summaries_for_lesson in summaries.items():
+            uid = active[key]
+            previous = baseline[uid]['revision']
+            updated = dict(previous)
+            for summary in summaries_for_lesson:
+                heading,body,checks,tip = summary.strip().split('\n\n')
+                assert heading.startswith('## ') and checks.startswith('**Avoid:** ') and tip.startswith('**Exam tip:** ')
+                updated['body'] += markup(body)
+                updated['checks'] += markup(checks.removeprefix('**Avoid:** '))
+                updated['examTip'] += markup(tip.removeprefix('**Exam tip:** '))
+            if key=='factorise-and-restrict':
+                # Two source sections share this A4 sheet. Retain the complete
+                # example and diagram and combine their overlapping reminders.
+                _,heading,example = previous['body'].partition('<h2>Quick worked example</h2>')
+                assert heading and example
+                updated = dict(
+                    body='<h2>Factor, cancel and keep the original domain</h2>'+markup(
+                        r'Factor the whole numerator and denominator. Extract common factors, as in \(3x^2+21x=3x(x+7)\), '
+                        r'or use \(A^2-B^2=(A-B)(A+B)\). Cancel only a common nonzero factor.'+'\n\n'+
+                        r'List zeros of the original denominator before cancelling. A cancelled factor \(x-9\) still excludes \(x=9\).'
+                    )+heading+example,
+                    checks=previous['checks'],examTip=previous['examTip'],
+                )
+            lessons[uid] = dict(sections=[],examples=[],extraPractice=[],revision=updated)
+
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        assert set(catalogue)=={'cancel','domain','multiply-divide','align','subtract','quadratic','variable-lcd'}
+        addition = source[2]
+        rational = source[3]
+        sections = [
+            (dict(addition,title='Adding and subtracting with numerical denominators',
+                  worked_examples=addition['worked_examples'][:2],your_turn=addition['your_turn'][::2],stop_think=None),
+             'numerical-denominators',['align','subtract'],58),
+            (source[1],'multiply-and-divide',['multiply-divide'],48),
+            (dict(addition,title='Combining fractions with algebraic denominators',
+                  worked_examples=addition['worked_examples'][2:]+rational['worked_examples'][2:3],
+                  your_turn=addition['your_turn'][1:2]+rational['your_turn'][2:]),
+             'algebraic-denominators',['variable-lcd'],59),
+            (source[0],'factorise-and-restrict',['cancel','domain'],38),
+            (dict(rational,title='Factorising and simplifying rational expressions',
+                  worked_examples=rational['worked_examples'][:2]+rational['worked_examples'][3:],your_turn=rational['your_turn'][:2]),
+             'factorise-and-restrict',['quadratic'],67),
+        ]
+        for row,key,models,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+models[0]
+            layout = lessons[uid]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=markup(row['prerequisites'])),
+                      dict(kind='key',html=markup('\n\n'.join(row['key_ideas'])))]
+            for model_id in models:
+                model = catalogue[model_id]
+                figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for item in row['worked_examples']:
+                offset = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {offset+1}',question=markup(item['question']),
+                                               solution=[markup(item['solution'])]))
+                blocks.append(dict(kind='example',index=offset,tryFirst=True))
+            check = questions[check_number]
+            assert check['lesson']==key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=markup(stop['question']+'\n\n'+stop['answer'])))
+            for model_id in models:
+                model = catalogue[model_id]
+                blocks.append(dict(kind='algebraicFractionsLab',id=uid+'-'+model_id,lab=model_id,
+                                   title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=markup(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=markup(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=markup(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=markup(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='core',
+                requirementStatus='required',syllabusTier='extended',paperNumbers=[2,4],
+                intro=markup('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,gated=False):
+            section = lesson_paper(archive,prefix,'0580-algebraic-fractions-'+ident,title,minutes,items,intro,
+                                   'extended',markup,gated,mark=operations_marks)
+            return dict(section,paperNumbers=[2,4])
+
+        lessons[active['numerical-denominators']]['sections'].append(assessment('diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.'))
+        final = lessons[active['factorise-and-restrict']]['sections']
+        for name in ('A','B'):
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(row['calculator']=='non-calculator' for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                'Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.',True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids']) - skipped.keys()
+        mixed = sorted((row for row in rows if row['id'] in mixed_ids),key=lambda row:sha256(row['id'].encode()).hexdigest())
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.'))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -3077,6 +3248,7 @@ if __name__ == '__main__':
                  '--percentages': generate_percentages, '--calculator': generate_calculator,
                  '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay,
                  '--surds': generate_surds, '--intro-algebra': generate_intro_algebra,
-                 '--algebraic-manipulation': generate_algebraic_manipulation}.get(
+                 '--algebraic-manipulation': generate_algebraic_manipulation,
+                 '--algebraic-fractions': generate_algebraic_fractions}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

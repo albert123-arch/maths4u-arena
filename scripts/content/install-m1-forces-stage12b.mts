@@ -75,6 +75,7 @@ const igcseEditions = {
   "number-surds": { baseline: "1.0.0", version: "1.1.0", keep: 150, add: 88 },
   "algebra-introduction": { baseline: "1.0.0", version: "1.1.0", keep: 90, add: 90 },
   "algebraic-manipulation": { baseline: "1.0.0", version: "1.1.0", keep: 240, add: 90 },
+  "algebraic-fractions": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 89 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

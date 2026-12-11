@@ -161,6 +161,7 @@ import igcseInequalities from "../../content/original/0580/inequalities-study.js
 import igcseEquations from "../../content/original/0580/equations-study.json";
 import igcseIndicesII from "../../content/original/0580/indices-ii-study.json";
 import igcseAlgebraicFractions from "../../content/original/0580/algebraic-fractions-study.json";
+import igcseAlgebraicFractionsStage12GStudy from "../../content/original/0580/algebraic-fractions-stage12g-study.json";
 import igcseManipulation from "../../content/original/0580/algebraic-manipulation-study.json";
 import igcseManipulationStage12GStudy from "../../content/original/0580/algebraic-manipulation-stage12g-study.json";
 import igcseIntroAlgebra from "../../content/original/0580/introduction-to-algebra-study.json";
@@ -319,7 +320,8 @@ const numberStudyEditions = {
     ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy,
     ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy, ...igcsePercentagesStage12GStudy,
     ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy,
-    ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy },
+    ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy,
+    ...igcseAlgebraicFractionsStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 

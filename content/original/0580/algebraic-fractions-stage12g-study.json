@@ -1,0 +1,1761 @@
+{
+  "igcse-0580-af-numerical-denominators": {
+    "sections": [
+      {
+        "id": "igcse-0580-af-numerical-denominators-align",
+        "title": "Adding and subtracting with numerical denominators",
+        "label": "Adding and subtracting with numerical denominators",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Find a common denominator for algebraic fractions.</p><p>Combine numerators with correct signs.</p><p>Reduce to one fraction in simplest form.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>LCM, fraction addition/subtraction and expanding brackets.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Addition and subtraction require a common denominator. With numeric denominators use their LCM; with variable denominators use a common product or the least common denominator after factorising. Multiply numerator and denominator by the same nonzero factor to preserve the fraction.</p><p>For distinct nonzero denominators B and D, \\(\\frac AB\\pm\\frac CD=\\frac{AD\\pm BC}{BD}\\). If they share a factor, using the least common denominator avoids unnecessary factors. Never add or subtract the denominators.</p><p>For subtraction keep the second numerator grouped until the minus sign has been distributed. After combining, expand or factor as useful, cancel any common factor, and keep original exclusions. If a question asks for a single fraction, a sum of two fractions is not a complete answer even when equivalent.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/align.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Common Denominator Alignment",
+              "caption": "<p>Common Denominator Alignment</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/subtract.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Signed Numerator Subtraction",
+              "caption": "<p>Signed Numerator Subtraction</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-af-numerical-denominators-align-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{2 x + 1}{5}-\\frac{x - 4}{3}\\) as a single fraction in simplest form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "One reduced fraction or expression",
+                "type": "polynomial",
+                "expected": "(x+23)/(15)",
+                "variables": [
+                  "x"
+                ],
+                "form": "reduced-fraction"
+              }
+            ],
+            "hint": "<p>Factor or use a common denominator. Check the original denominators.</p>",
+            "solution": "<p>Use common denominator \\(15\\). Rewrite numerators as \\(6 x + 3\\) and \\(5 x - 20\\). Subtract the entire second numerator. The combined numerator is \\(x + 23\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{x + 23}{15}\\).</p>"
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-numerical-denominators-align",
+            "lab": "align",
+            "title": "Common Denominator Alignment",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First coefficient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "b",
+                "label": "First denominator",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "c",
+                "label": "Second coefficient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "d",
+                "label": "Second denominator",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 6
+              }
+            ]
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-numerical-denominators-subtract",
+            "lab": "subtract",
+            "title": "Signed Numerator Subtraction",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First x coefficient",
+                "min": 1,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "First constant",
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "c",
+                "label": "Second x coefficient",
+                "min": 1,
+                "max": 6,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "d",
+                "label": "Second constant",
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "value": -3
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not add denominators; do not subtract only the first term of a second numerator.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the common denominator and both rewritten numerators; keep brackets on the subtraction.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Combine \\(\\frac{5x}{9}\\) + \\(\\frac{x}{6}\\). \\(\\frac{13x}{18}\\)</p><p>Combine \\(\\frac{x+4}{8}-\\frac{3x-2}{4}\\). \\(\\frac{8-5x}{8}\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Common denominator → signed numerator → simplify → retain exclusions.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-algebraic-fractions-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-algebraic-fractions-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch21-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Simplify the numerical fraction \\(\\frac{84}{126}\\).</p>",
+                "solution": "<p>\\(\\frac{2}{3}\\)</p><p>Divide by 42.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Find the highest common factor of 45 and 60.</p>",
+                "solution": "<p>15</p><p>15 divides both.</p>",
+                "marking": "<ul><li>B1 <p>15</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Factorise \\(18x-12\\).</p>",
+                "solution": "<p>\\(6\\cdot (3\\cdot x-2)\\)</p><p>Extract 6.</p>",
+                "marking": "<ul><li>B1 <p>\\(6\\cdot (3\\cdot x-2)\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Evaluate \\(\\frac{7}{12}\\) × \\(\\frac{8}{21}\\).</p>",
+                "solution": "<p>\\(\\frac{2}{9}\\)</p><p>Cancel common factors before multiplying.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2}{9}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Evaluate \\(\\frac{5}{9}\\) ÷ \\(\\frac{10}{27}\\).</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>Multiply by \\(\\frac{27}{10}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Find the reciprocal of \\(-\\frac{7}{11}\\).</p>",
+                "solution": "<p>\\(-\\frac{11}{7}\\)</p><p>Swap numerator and denominator and retain the sign.</p>",
+                "marking": "<ul><li>B1 <p>\\(-\\frac{11}{7}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Evaluate \\(\\frac{5}{14}\\) + \\(\\frac{3}{7}\\).</p>",
+                "solution": "<p>\\(\\frac{11}{14}\\)</p><p>Use common denominator 14.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{11}{14}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Evaluate \\(\\frac{7}{10}\\) − \\(\\frac{2}{15}\\).</p>",
+                "solution": "<p>\\(\\frac{17}{30}\\)</p><p>Use common denominator 30.</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{17}{30}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Factorise \\(x^2-36\\).</p>",
+                "solution": "<p>\\((x-6)\\cdot (x+6)\\)</p><p>Difference of squares.</p>",
+                "marking": "<ul><li>B1 <p>\\((x-6)\\cdot (x+6)\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Factorise \\(x^2+7x+10\\).</p>",
+                "solution": "<p>\\((x+2)\\cdot (x+5)\\)</p><p>2 and 5 have product 10 and sum 7.</p>",
+                "marking": "<ul><li>B1 <p>\\((x+2)\\cdot (x+5)\\)</p></li></ul>"
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Write \\(\\frac{2x+3}{6}+\\frac{x-1}{4}\\) as a single fraction.</p>",
+        "solution": [
+          "<p>LCD 12. Numerator \\(2(2x+3)+3(x-1)=7x+3\\). Answer \\(\\frac{7x+3}{12}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Write \\(\\frac{3x-2}{5}-\\frac{2x+7}{10}\\) as a single fraction.</p>",
+        "solution": [
+          "<p>LCD 10. Numerator \\(2(3x-2)-(2x+7)=4x-11\\). Answer \\(\\frac{4x-11}{10}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What if the denominators are already the same?</h2><p>The fractions count equal-sized parts when their denominators match. Combine their numerators and keep the denominator once.</p><p>The same rule works with algebra in the numerator. \\(\\frac{5x}{9}+\\frac{2x}{9}=\\frac{7x}{9}\\) because both terms count ninths.</p><h2>How do I find a useful common denominator?</h2><p>Use a common multiple of the bottom numbers. The lowest common multiple usually makes the arithmetic shorter.</p><p>For denominators \\(6\\) and \\(15\\), use \\(30\\). Multiply the first numerator by 5 and the second by 2. Scale the whole numerator each time.</p><h2>What does a minus sign subtract?</h2><p>Put the complete second numerator in brackets. The minus sign applies to every term inside those brackets.</p><p>Write an expression without a denominator over \\(1\\). When changing its denominator, multiply each term of that expression.</p><h2>Quick worked example</h2><p>Write \\(\\frac{8 x + 7}{6}+\\frac{x - 13}{6}\\) as a single fraction in simplest form.</p><p>A common denominator is \\(6\\). Multiply the first numerator by 1 and the second by 1.</p><p>The combined fraction is \\(\\frac{1\\left(8 x + 7\\right)+1\\left(x - 13\\right)}{6}\\). Open the brackets, collect terms and reduce any common factor.</p><p>The simplified result is \\(\\frac{3 x - 2}{2}\\).</p><p><img src=\"/assets/study/0580/algebraic-fractions/same-units.svg\" width=\"295\" alt=\"Choose the common bottom. Scale each whole top. Combine the new numerators.\"></p><p>Common denominator → signed numerator → simplify → retain exclusions.</p>",
+      "checks": "<ul><li>Keep whole numerators together.</li><li>Check whether the result reduces further.</li><li>Preserve every original restriction.</li></ul><p>Do not add denominators; do not subtract only the first term of a second numerator.</p>",
+      "examTip": "<p>Write a pair of brackets around a numerator you subtract. Show the scaled numerators above one denominator.</p><p>Show the common denominator and both rewritten numerators; keep brackets on the subtraction.</p>"
+    }
+  },
+  "igcse-0580-af-multiply-and-divide": {
+    "sections": [
+      {
+        "id": "igcse-0580-af-multiply-and-divide-multiply-divide",
+        "title": "Multiplying and dividing algebraic fractions",
+        "label": "Multiplying and dividing algebraic fractions",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Multiply algebraic fractions using factor cancellation.</p><p>Divide by nonzero algebraic fractions using reciprocals.</p><p>Identify restrictions on denominators and divisors.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Numerical products/quotients, factorisation, simplifying rational expressions.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For \\(\\frac AB\\times\\frac CD=\\frac{AC}{BD}\\), B and D must be nonzero. Factor first when it makes cancellation easier. Reduce the final numerator and denominator fully.</p><p>For division, \\(\\frac AB\\div\\frac CD=\\frac AB\\times\\frac DC=\\frac{AD}{BC}\\). The original B and D must not be zero, and C must not be zero because the divisor cannot equal zero. The first fraction stays unchanged; only the divisor is inverted.</p><p>If a factor is cancelled in a quotient, retain all original restrictions. For instance \\(\\frac{x}{2}\\div\\frac{x}{5}=\\frac52\\) only for \\(x\\ne 0\\). A simplified form should have no remaining common polynomial factor, and a positive numerical denominator where convenient.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/multiply-divide.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Product and Reciprocal Lab",
+              "caption": "<p>Product and Reciprocal Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-af-multiply-and-divide-multiply-divide-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{8 x}{15}\\div\\frac{12 x}{25}\\) as a single fraction in simplest form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "One reduced fraction or expression",
+                "type": "polynomial",
+                "expected": "(10)/(9)",
+                "variables": [
+                  "x"
+                ],
+                "form": "reduced-fraction"
+              }
+            ],
+            "hint": "<p>Factor or use a common denominator. Check the original denominators.</p>",
+            "solution": "<p>Multiply by the reciprocal of the second fraction. Combined numerator \\(200 x\\); denominator \\(180 x\\). Cancel common factor \\(20 x\\). Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{10}{9}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>When dividing by \\(\\frac{x-4}{7}\\), what extra value must be excluded?</p><p>\\(x=4\\) makes the divisor zero.</p>"
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-multiply-and-divide-multiply-divide",
+            "lab": "multiply-divide",
+            "title": "Product and Reciprocal Lab",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First coefficient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "b",
+                "label": "First denominator",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "c",
+                "label": "Second coefficient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "d",
+                "label": "Second denominator",
+                "min": 2,
+                "max": 9,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "op",
+                "label": "Operation",
+                "values": [
+                  "multiply",
+                  "divide"
+                ],
+                "value": "divide"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not invert both fractions. Do not cancel terms within a sum. The divisor cannot be zero.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>For division show the reciprocal step. Factor both numerator and denominator before cancellation.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\((\\frac{3x}{10})\\times (\\frac{20}{9x})\\), \\(x\\ne 0\\). \\(\\frac{2}{3}\\)</p><p>Simplify \\((\\frac{5a}{6})\\div (\\frac{15a}{8})\\), \\(a\\ne 0\\). \\(\\frac{4}{9}\\)</p><p>Simplify \\((\\frac{x+1}{5})\\times (\\frac{10}{x+1})\\), \\(x\\ne -1\\). 2</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Multiply across or invert the divisor, factor, cancel and preserve the domain.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Simplify \\(\\frac{5x}{12}\\times\\frac{18}{7x}\\).</p>",
+        "solution": [
+          "<p>Multiply: \\(\\frac{90x}{84x}\\); cancel \\(6x\\). Answer \\(\\frac{15}{14}\\), \\(x\\ne 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Simplify \\(\\frac{7a}{15}\\times\\frac{10a}{21}\\).</p>",
+        "solution": [
+          "<p>Cancel 7 with 21 and 10 with 15. Result \\(\\frac{2a^2}{9}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Simplify \\(\\frac{4p}{9}\\div\\frac{8p}{15}\\).</p>",
+        "solution": [
+          "<p>Multiply by \\(\\frac{15}{8p}\\). Cancel \\(4p\\) and reduce: \\(\\frac{5}{6}\\), \\(p\\ne 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Simplify \\(\\frac{x+5}{x-2}\\div\\frac{2(x+5)}{3}\\).</p>",
+        "solution": [
+          "<p>Multiply by 3/[\\(2(x+5)\\)]. Cancel \\(x+5\\). Result 3/[\\(2(x-2)\\)], \\(x\\ne 2,-5\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What do I multiply first?</h2><p>Multiply the top expressions to make one numerator. Multiply the bottom expressions to make one denominator.</p><p>Cancel any factor that is common to the whole new numerator and denominator. You can also cancel that factor before multiplying when you can see it clearly.</p><h2>Which fraction do I turn over?</h2><p>The second fraction is the amount you divide by. The reciprocal interchanges its top and bottom.</p><p>Keep the first fraction and change division into multiplication by the second fraction's reciprocal. For instance, \\(\\frac{2}{7}\\div\\frac{3}{5}=\\frac{2}{7}\\times\\frac{5}{3}\\).</p><h2>Which values must be excluded before dividing?</h2><p>The two fractions must both be defined. The second fraction must also be non-zero because it is the divisor.</p><p>Find zeros of both original denominators. Also find the zeros of the divisor's numerator. With \\(\\frac{x-4}{x+6}\\) as a divisor, exclude \\(-6\\) and \\(4\\).</p><h2>Quick worked example</h2><p>Simplify \\(\\frac{9 x^{2}}{14}\\times\\frac{8}{11 x}\\) fully.</p><p>Put \\(72 x^{2}\\) above \\(154 x\\). The original denominator was non-zero, so \\(x\\ne 0\\).</p><p>Cancel one factor of x and reduce the numerical factors of the top and bottom.</p><p>The simplified result is \\(\\frac{36 x}{77}\\).</p><p>The original restrictions remain \\(x\\ne 0\\).</p><p><img src=\"/assets/study/0580/algebraic-fractions/division-checks.svg\" width=\"295\" alt=\"Check original denominators. Check the divisor. Use its reciprocal.\"></p><p>Multiply across or invert the divisor, factor, cancel and preserve the domain.</p>",
+      "checks": "<ul><li>Keep whole numerators together.</li><li>Check whether the result reduces further.</li><li>Preserve every original restriction.</li></ul><p>Do not invert both fractions. Do not cancel terms within a sum. The divisor cannot be zero.</p>",
+      "examTip": "<p>Record any zeros of the divisor as well as zeros of the original denominators before simplifying.</p><p>For division show the reciprocal step. Factor both numerator and denominator before cancellation.</p>"
+    }
+  },
+  "igcse-0580-af-algebraic-denominators": {
+    "sections": [
+      {
+        "id": "igcse-0580-af-algebraic-denominators-variable-lcd",
+        "title": "Combining fractions with algebraic denominators",
+        "label": "Combining fractions with algebraic denominators",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Find a common denominator for algebraic fractions.</p><p>Combine numerators with correct signs.</p><p>Reduce to one fraction in simplest form.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>LCM, fraction addition/subtraction and expanding brackets.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Addition and subtraction require a common denominator. With numeric denominators use their LCM; with variable denominators use a common product or the least common denominator after factorising. Multiply numerator and denominator by the same nonzero factor to preserve the fraction.</p><p>For distinct nonzero denominators B and D, \\(\\frac AB\\pm\\frac CD=\\frac{AD\\pm BC}{BD}\\). If they share a factor, using the least common denominator avoids unnecessary factors. Never add or subtract the denominators.</p><p>For subtraction keep the second numerator grouped until the minus sign has been distributed. After combining, expand or factor as useful, cancel any common factor, and keep original exclusions. If a question asks for a single fraction, a sum of two fractions is not a complete answer even when equivalent.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/variable-lcd.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Shared Variable Denominator Lab",
+              "caption": "<p>Shared Variable Denominator Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-af-algebraic-denominators-variable-lcd-check",
+            "title": "Your turn",
+            "prompt": "<p>Write \\(\\frac{5}{x + 3}+\\frac{2}{x - 1}\\) as a single fraction in simplest form.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "One reduced fraction or expression",
+                "type": "polynomial",
+                "expected": "(7*x+1)/(x^2+2*x-3)",
+                "variables": [
+                  "x"
+                ],
+                "form": "reduced-fraction"
+              }
+            ],
+            "hint": "<p>Factor or use a common denominator. Check the original denominators.</p>",
+            "solution": "<p>Use common denominator \\(\\left(x - 1\\right) \\left(x + 3\\right)\\). Rewrite numerators as \\(5 x - 5\\) and \\(2 x + 6\\). Add the numerators. The combined numerator is \\(7 x + 1\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -3,1\\). Final answer: \\(\\frac{7 x + 1}{x^{2} + 2 x - 3}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is \\(\\frac{x-2}{x+3}-\\frac{1}{x+3}\\) equal to \\(\\frac{x-1}{x+3}\\)?</p><p>No. The numerator is \\((x-2)-1=x-3\\).</p>"
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-algebraic-denominators-variable-lcd",
+            "lab": "variable-lcd",
+            "title": "Shared Variable Denominator Lab",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First numerator",
+                "min": 1,
+                "max": 7,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "Second numerator",
+                "min": 1,
+                "max": 7,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "r",
+                "label": "Common root",
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "s",
+                "label": "Other root",
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "value": -3
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not add denominators; do not subtract only the first term of a second numerator.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the common denominator and both rewritten numerators; keep brackets on the subtraction.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Combine \\(\\frac{4}{x+2}-\\frac{1}{x-3}\\). \\((3x-14)/\\)[\\((x+2)(x-3)\\)]</p><p>Combine \\(\\frac{2}{x-1}+5/\\)[\\((x-1)(x+3)\\)]. \\((2x+11)/\\)[\\((x-1)(x+3)\\)], \\(x\\ne 1,-3\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Common denominator → signed numerator → simplify → retain exclusions.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Combine \\(\\frac{5}{x-4}+\\frac{2}{x+1}\\).</p>",
+        "solution": [
+          "<p>Denominator \\((x-4)(x+1)\\); numerator \\(5(x+1)+2(x-4)=7x-3\\). \\(x\\ne 4,-1\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Combine \\(\\frac{3}{x}-\\frac{4}{2x}\\).</p>",
+        "solution": [
+          "<p>Common denominator \\(2x\\). Numerator \\(6-4=2\\). Reduce to \\(\\frac{1}{x}\\), \\(x\\ne 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Combine \\(\\frac{4}{x+1}+\\frac{3}{(x+1)(x-2)}\\).</p>",
+        "solution": [
+          "<p>Use common denominator \\((x+1)(x-2)\\). Numerator \\(4(x-2)+3=4x-5\\). Exclude \\(-1\\) and 2.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>How do I combine two different denominator factors?</h2><p>Look at the factors underneath the fraction bars. The new denominator needs to contain each factor from both old denominators.</p><p>For \\(x+2\\) and \\(x-5\\), use \\((x+2)(x-5)\\). Multiply each numerator by the factor missing from its denominator.</p><h2>When can I reuse a shared factor?</h2><p>Denominators can share a bracket. Use the largest power of each factor needed by either original denominator.</p><p>For \\(4(x-3)\\) and \\(6(x-3)\\), use \\(12(x-3)\\). The numbers 4 and 6 both divide 12, and one copy of the bracket is enough.</p><h2>When can the combined fraction simplify further?</h2><p>Collect the numerator over the common denominator, then try factorising it. A matching factor may cancel after this step.</p><p>Check the original denominator zeros before cancellation. They are still excluded even if the new formula shows fewer denominator factors.</p><h2>Quick worked example</h2><p>Write \\(\\frac{9}{x + 9}+\\frac{3}{x + 10}\\) as a single fraction in simplest form.</p><p>The two different denominator factors give the common denominator \\(\\left(x + 9\\right) \\left(x + 10\\right)\\).</p><p>The new numerator is \\(\\left(9\\right)\\left(x + 10\\right)+3\\left(x + 9\\right)\\). Expand it and collect like terms.</p><p>The simplified result is \\(\\frac{12 x + 117}{\\left(x + 9\\right) \\left(x + 10\\right)}\\).</p><p>The original restrictions remain \\(x\\ne -9,\\quad x\\ne -10\\).</p><p><img src=\"/assets/study/0580/algebraic-fractions/shared-denominator.svg\" width=\"295\" alt=\"List the bottom factors. Use each factor needed. Scale, combine, then simplify.\"></p><p>Common denominator → signed numerator → simplify → retain exclusions.</p>",
+      "checks": "<ul><li>Keep whole numerators together.</li><li>Check whether the result reduces further.</li><li>Preserve every original restriction.</li></ul><p>Do not add denominators; do not subtract only the first term of a second numerator.</p>",
+      "examTip": "<p>After combining over one denominator, factorise the new numerator to check for a possible cancellation.</p><p>Show the common denominator and both rewritten numerators; keep brackets on the subtraction.</p>"
+    }
+  },
+  "igcse-0580-af-factorise-and-restrict": {
+    "sections": [
+      {
+        "id": "igcse-0580-af-factorise-and-restrict-cancel",
+        "title": "Simplifying algebraic fractions",
+        "label": "Simplifying algebraic fractions",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Distinguish common factors from common terms.</p><p>Reduce numerical and algebraic common factors.</p><p>Preserve restrictions from original denominators.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Numerical fractions, HCF, extracting common factors.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>An algebraic fraction is a quotient of expressions. Its denominator cannot equal zero. To simplify, divide numerator and denominator by the same nonzero common factor. For example \\(\\frac{18x}{24}=\\frac{3x}{4}\\).</p><p>Cancellation applies to factors of the entire numerator and denominator, not terms in a sum. In \\(\\frac{6x+9}{3}\\), factor the numerator as \\(3(2x+3)\\), then cancel 3. In \\(\\frac{x+9}{x}\\) there is no common factor x of the numerator.</p><p>The original domain remains important. \\(\\frac{12x}{18x}=\\frac23\\) is valid for \\(x\\ne 0\\). At \\(x=0\\) the original is undefined even though \\(\\frac{2}{3}\\) itself is defined. In Cambridge questions the domain may be assumed; state exclusions when asked and use them to check equivalence.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/cancel.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Common Factor Cancellation",
+              "caption": "<p>Common Factor Cancellation</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/domain.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Cancelled Factor Domain Lab",
+              "caption": "<p>Cancelled Factor Domain Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-af-factorise-and-restrict-cancel-check",
+            "title": "Your turn",
+            "prompt": "<p>Simplify \\(\\frac{16 p^{2} q}{40 p q^{2}}\\) fully.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "One reduced fraction or expression",
+                "type": "polynomial",
+                "expected": "(2*p)/(5*q)",
+                "variables": [
+                  "p",
+                  "q"
+                ],
+                "form": "reduced-fraction"
+              }
+            ],
+            "hint": "<p>Factor or use a common denominator. Check the original denominators.</p>",
+            "solution": "<p>Factor numerator as \\(16 p^{2} q\\) and denominator as \\(40 p q^{2}\\). Cancel the nonzero common factor \\(8 p q\\).  Keep original restrictions: \\(p\\ne 0\\), \\(q\\ne 0\\). Final answer: \\(\\frac{2 p}{5 q}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Can \\(\\frac{a+5}{a}\\) simplify to 5?</p><p>No. The numerator is a sum, not a product with common factor a.</p>"
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-factorise-and-restrict-cancel",
+            "lab": "cancel",
+            "title": "Common Factor Cancellation",
+            "controls": [
+              {
+                "key": "g",
+                "label": "Shared numerical factor",
+                "min": 2,
+                "max": 8,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "a",
+                "label": "Numerator quotient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "b",
+                "label": "Denominator quotient",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 7
+              },
+              {
+                "key": "var",
+                "label": "Common variable",
+                "values": [
+                  "x",
+                  "a",
+                  "p"
+                ],
+                "value": "x"
+              }
+            ]
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-factorise-and-restrict-domain",
+            "lab": "domain",
+            "title": "Cancelled Factor Domain Lab",
+            "controls": [
+              {
+                "key": "r",
+                "label": "Root of cancelled factor",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "s",
+                "label": "Root of remaining factor",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": -2
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not cross out a term inside a sum. Do not lose original denominator restrictions.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Factor first; then cancel the whole common factor and reduce numerical coefficients.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\(\\frac{28x}{35}\\). \\(\\frac{4x}{5}\\)</p><p>Simplify \\(\\frac{18a^2}{24a}\\), \\(a\\ne 0\\). \\(\\frac{3a}{4}\\)</p><p>Simplify \\(\\frac{16x-8}{8}\\). \\(2x-1\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Only common nonzero factors cancel; record original restrictions.</p>"
+          }
+        ]
+      },
+      {
+        "id": "igcse-0580-af-factorise-and-restrict-quadratic",
+        "title": "Factorising and simplifying rational expressions",
+        "label": "Factorising and simplifying rational expressions",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Factorise quadratic numerators and denominators before cancellation.</p><p>Combine expressions using factorised denominators.</p><p>Identify missing points and justify equivalence.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Quadratic factorisation, difference of squares, common denominators.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For rational expressions, factorise the numerator and denominator fully before cancelling. For example \\(\\frac{x^2+5x+6}{x^2+7x+12}=\\frac{(x+2)(x+3)}{(x+3)(x+4)}=\\frac{x+2}{x+4}\\) for \\(x\\ne -3,-4\\). The factor \\(x+3\\) disappears from the formula, not from the original domain.</p><p>Look at the structure before deciding the first step. A product/quotient is often easiest after factoring; an addition with denominators that share a factor is easiest after finding a common denominator. Do not use polynomial division or partial fractions from A Level as required methods here.</p><p>Equivalent rational expressions have matching cross products on the common permitted domain. A numerical check at one permitted x can find a counterexample, but it is not a proof of equivalence. In an exam, provide the factorisation or common denominator and the reduced final expression.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/algebraic-fractions/quadratic.svg",
+              "width": 340,
+              "height": 82,
+              "alt": "Quadratic Factor and Cancel Lab",
+              "caption": "<p>Quadratic Factor and Cancel Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-af-factorise-and-restrict-quadratic-check",
+            "title": "Your turn",
+            "prompt": "<p>Factorise and simplify \\(\\frac{x^{2} + 7 x}{x^{2} + 3 x}\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "One reduced fraction or expression",
+                "type": "polynomial",
+                "expected": "(x+7)/(x+3)",
+                "variables": [
+                  "x"
+                ],
+                "form": "reduced-fraction"
+              }
+            ],
+            "hint": "<p>Factor or use a common denominator. Check the original denominators.</p>",
+            "solution": "<p>Factor numerator: \\(x \\left(x + 7\\right)\\). Factor denominator: \\(x \\left(x + 3\\right)\\). Cancel the common factor \\(x\\), which must be nonzero. Keep original restrictions: \\(x\\ne 0,-3\\). Final answer: \\(\\frac{x + 7}{x + 3}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>If a fraction simplifies to \\(x-2\\), must it be defined at every real x?</p><p>No. Original denominator restrictions still apply.</p>"
+          },
+          {
+            "kind": "algebraicFractionsLab",
+            "id": "igcse-0580-af-factorise-and-restrict-quadratic",
+            "lab": "quadratic",
+            "title": "Quadratic Factor and Cancel Lab",
+            "controls": [
+              {
+                "key": "r",
+                "label": "Shared root",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": -2
+              },
+              {
+                "key": "s",
+                "label": "Other numerator root",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "t",
+                "label": "Other denominator root",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not cancel \\(x^2\\) terms rather than factors. Check both original denominator factors even if one vanishes from the simplified expression.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use complete factorisation and exact coefficients; write the reduced expression as one fraction.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Simplify \\(\\frac{x^2-25}{x^2+8x+15}\\). \\(\\frac{x-5}{x+3}\\), \\(x\\ne -5,-3\\)</p><p>Simplify \\(\\frac{3x^2+12x}{x^2+7x+12}\\). \\(\\frac{3x}{x+3}\\), \\(x\\ne -4,-3\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Factor, choose the operation, simplify, and maintain the original domain.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-algebraic-fractions-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-algebraic-fractions-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch21-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{42 x^{2}}{63 x}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x}{3}\\)</p><p>Factor numerator as \\(42 x^{2}\\) and denominator as \\(63 x\\). Cancel the nonzero common factor \\(21 x\\).  Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{2 x}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{24 a b}{36 a}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot b}{3}\\)</p><p>Factor numerator as \\(24 a b\\) and denominator as \\(36 a\\). Cancel the nonzero common factor \\(12 a\\).  Keep original restrictions: \\(a\\ne 0\\). Final answer: \\(\\frac{2 b}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{7 x}{15}\\times\\frac{20}{21 x}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{4}{9}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(140 x\\); denominator \\(315 x\\). Cancel common factor \\(35 x\\). Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{4}{9}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{9 p}{14}\\div\\frac{3 p}{7}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(63 p\\); denominator \\(42 p\\). Cancel common factor \\(21 p\\). Keep original restrictions: \\(p\\ne 0\\). Final answer: \\(\\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{5 x + 2}{9}+\\frac{x - 1}{6}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{13\\cdot x+1}{18}\\)</p><p>Use common denominator \\(18\\). Rewrite numerators as \\(10 x + 4\\) and \\(3 x - 3\\). Add the numerators. The combined numerator is \\(13 x + 1\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{13 x + 1}{18}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{3}{x + 6}-\\frac{4}{x - 2}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{-x-30}{x^2+4\\cdot x-12}\\)</p><p>Use common denominator \\(\\left(x - 2\\right) \\left(x + 6\\right)\\). Rewrite numerators as \\(3 x - 6\\) and \\(4 x + 24\\). Subtract the entire second numerator. The combined numerator is \\(- x - 30\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -6,2\\). Final answer: \\(\\frac{- x - 30}{x^{2} + 4 x - 12}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} + 9 x + 18}{x^{2} + 11 x + 30}\\).</p>",
+                "solution": "<p>\\(\\frac{x+3}{x+5}\\)</p><p>Factor numerator: \\(\\left(x + 3\\right) \\left(x + 6\\right)\\). Factor denominator: \\(\\left(x + 5\\right) \\left(x + 6\\right)\\). Cancel the common factor \\(x + 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne -5,-6\\). Final answer: \\(\\frac{x + 3}{x + 5}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{16 x^{2} - 9}{4 x^{2} + 5 x - 6}\\).</p>",
+                "solution": "<p>\\(\\frac{4\\cdot x+3}{x+2}\\)</p><p>Factor numerator: \\(\\left(4 x - 3\\right) \\left(4 x + 3\\right)\\). Factor denominator: \\(\\left(x + 2\\right) \\left(4 x - 3\\right)\\). Cancel the common factor \\(4 x - 3\\), which must be nonzero. Keep original restrictions: \\(x\\ne -2,\\frac{3}{4}\\). Final answer: \\(\\frac{4 x + 3}{x + 2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x + 9}{x - 3}\\times\\frac{x - 3}{5}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x+9}{5}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(\\left(x - 3\\right) \\left(x + 9\\right)\\); denominator \\(5 \\left(x - 3\\right)\\). Cancel common factor \\(x - 3\\). Keep original restrictions: \\(x\\ne 3\\). Final answer: \\(\\frac{x + 9}{5}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{2 y}{5}-\\frac{y + 4}{15}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{5\\cdot y-4}{15}\\)</p><p>Use common denominator \\(15\\). Rewrite numerators as \\(6 y\\) and \\(y + 4\\). Subtract the entire second numerator. The combined numerator is \\(5 y - 4\\). Reduce any common factors. Keep original restrictions: all real y. Final answer: \\(\\frac{5 y - 4}{15}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "0580-algebraic-fractions-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-algebraic-fractions-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch21-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{18 p^{3} q}{42 p q^{2}}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot p^2}{7\\cdot q}\\)</p><p>Factor numerator as \\(18 p^{3} q\\) and denominator as \\(42 p q^{2}\\). Cancel the nonzero common factor \\(6 p q\\).  Keep original restrictions: \\(p\\ne 0\\), \\(q\\ne 0\\). Final answer: \\(\\frac{3 p^{2}}{7 q}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{2 x + 8}{x - 7}\\div\\frac{x + 4}{3}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{6}{x-7}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(6 \\left(x + 4\\right)\\); denominator \\(\\left(x - 7\\right) \\left(x + 4\\right)\\). Cancel common factor \\(x + 4\\). Keep original restrictions: \\(x\\ne 7,-4\\). Final answer: \\(\\frac{6}{x - 7}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{3 x - 4}{10}-\\frac{2 x + 7}{15}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{5\\cdot x-26}{30}\\)</p><p>Use common denominator \\(30\\). Rewrite numerators as \\(9 x - 12\\) and \\(4 x + 14\\). Subtract the entire second numerator. The combined numerator is \\(5 x - 26\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{5 x - 26}{30}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x + 3}{x - 2}-\\frac{5}{x + 4}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x^2+2\\cdot x+22}{x^2+2\\cdot x-8}\\)</p><p>Use common denominator \\(\\left(x - 2\\right) \\left(x + 4\\right)\\). Rewrite numerators as \\(x^{2} + 7 x + 12\\) and \\(5 x - 10\\). Subtract the entire second numerator. The combined numerator is \\(x^{2} + 2 x + 22\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 2,-4\\). Final answer: \\(\\frac{x^{2} + 2 x + 22}{x^{2} + 2 x - 8}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{6 x^{2} + 5 x - 6}{4 x^{2} + 4 x - 3}\\).</p>",
+                "solution": "<p>\\(\\frac{3\\cdot x-2}{2\\cdot x-1}\\)</p><p>Factor numerator: \\(\\left(2 x + 3\\right) \\left(3 x - 2\\right)\\). Factor denominator: \\(\\left(2 x - 1\\right) \\left(2 x + 3\\right)\\). Cancel the common factor \\(2 x + 3\\), which must be nonzero. Keep original restrictions: \\(x\\ne \\frac{1}{2},-\\frac{3}{2}\\). Final answer: \\(\\frac{3 x - 2}{2 x - 1}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{3} - 25 x}{x^{2} + 12 x + 35}\\).</p>",
+                "solution": "<p>\\((x\\cdot (x-5))/(x+7)\\)</p><p>Factor numerator: \\(x \\left(x - 5\\right) \\left(x + 5\\right)\\). Factor denominator: \\(\\left(x + 5\\right) \\left(x + 7\\right)\\). Cancel the common factor \\(x + 5\\), which must be nonzero. Keep original restrictions: \\(x\\ne -5,-7\\). Final answer: \\(\\frac{x \\left(x - 5\\right)}{x + 7}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{2}{x - 5}+\\frac{7}{\\left(x - 5\\right) \\left(x + 2\\right)}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x+11}{x^2-3\\cdot x-10}\\)</p><p>Use common denominator \\(\\left(x - 5\\right) \\left(x + 2\\right)\\). Rewrite numerators as \\(2 x + 4\\) and \\(7\\). Add the numerators. The combined numerator is \\(2 x + 11\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 5,-2\\). Final answer: \\(\\frac{2 x + 11}{x^{2} - 3 x - 10}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x^{2} - 36}{x + 6}\\div\\frac{x - 6}{8}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>8</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(8 \\left(x - 6\\right) \\left(x + 6\\right)\\); denominator \\(\\left(x - 6\\right) \\left(x + 6\\right)\\). Cancel common factor \\(x^{2} - 36\\). Keep original restrictions: \\(x\\ne -6,6\\). Final answer: \\(8\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{5 x^{2} - 20}{10 x^{2} + 40 x + 40}\\).</p>",
+                "solution": "<p>\\(\\frac{x-2}{2\\cdot x+4}\\)</p><p>Factor numerator: \\(5 \\left(x - 2\\right) \\left(x + 2\\right)\\). Factor denominator: \\(10 \\left(x + 2\\right)^{2}\\). Cancel the common factor \\(5 x + 10\\), which must be nonzero. Keep original restrictions: \\(x\\ne -2\\). Final answer: \\(\\frac{x - 2}{2 x + 4}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{2 x}{x + 1}-\\frac{x - 3}{x - 1}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x^2+3}{x^2-1}\\)</p><p>Use common denominator \\(\\left(x - 1\\right) \\left(x + 1\\right)\\). Rewrite numerators as \\(2 x^{2} - 2 x\\) and \\(x^{2} - 2 x - 3\\). Subtract the entire second numerator. The combined numerator is \\(x^{2} + 3\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -1,1\\). Final answer: \\(\\frac{x^{2} + 3}{x^{2} - 1}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": "0580-algebraic-fractions-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-algebraic-fractions-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-ch21-v1-040",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{15 a - 25}{10}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot a-5}{2}\\)</p><p>Factor numerator as \\(5 \\left(3 a - 5\\right)\\) and denominator as \\(10\\). Cancel the nonzero common factor \\(5\\).  Keep original restrictions: all real a. Final answer: \\(\\frac{3 a - 5}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot a-5}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-037",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{35 x y}{49 x}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{5\\cdot y}{7}\\)</p><p>Factor numerator as \\(35 x y\\) and denominator as \\(49 x\\). Cancel the nonzero common factor \\(7 x\\).  Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{5 y}{7}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{5\\cdot y}{7}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-074",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{6 x^{2} - 15 x}{4 x^{2} - 25}\\).</p>",
+                "solution": "<p>\\(\\frac{3\\cdot x}{2\\cdot x+5}\\)</p><p>Factor numerator: \\(3 x \\left(2 x - 5\\right)\\). Factor denominator: \\(\\left(2 x - 5\\right) \\left(2 x + 5\\right)\\). Cancel the common factor \\(2 x - 5\\), which must be nonzero. Keep original restrictions: \\(x\\ne -\\frac{5}{2},\\frac{5}{2}\\). Final answer: \\(\\frac{3 x}{2 x + 5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot x}{2\\cdot x+5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-064",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{x}{x + 5}-\\frac{2}{x + 5}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x-2}{x+5}\\)</p><p>Use common denominator \\(x + 5\\). Rewrite numerators as \\(x\\) and \\(2\\). Subtract the entire second numerator. The combined numerator is \\(x - 2\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -5\\). Final answer: \\(\\frac{x - 2}{x + 5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x-2}{x+5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-057",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{x}{8}+\\frac{3 y}{12}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x+2\\cdot y}{8}\\)</p><p>Use common denominator \\(24\\). Rewrite numerators as \\(3 x\\) and \\(6 y\\). Add the numerators. The combined numerator is \\(3 x + 6 y\\). Reduce any common factors. Keep original restrictions: all real x,y. Final answer: \\(\\frac{x + 2 y}{8}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+2\\cdot y}{8}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-063",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{3}{2 x}+\\frac{5}{3 x}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{19}{6\\cdot x}\\)</p><p>Use common denominator \\(6 x\\). Rewrite numerators as \\(9\\) and \\(10\\). Add the numerators. The combined numerator is \\(19\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{19}{6 x}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{19}{6\\cdot x}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-099",
+                "title": "Question 7",
+                "marks": 6,
+                "question": "<p>(a) Factorise and simplify \\(\\frac{x^{2} + x - 30}{x^{2} - 25}\\). [3]</p><p>(b) Factorise and simplify \\(\\frac{2 x^{2} - 18 x}{x^{2} - 81}\\). [3]</p>",
+                "solution": "<p>(a) \\(\\frac{x+6}{x+5}\\); (b) \\(\\frac{2\\cdot x}{x+9}\\)</p><p>(a) Factor numerator: \\(\\left(x - 5\\right) \\left(x + 6\\right)\\). Factor denominator: \\(\\left(x - 5\\right) \\left(x + 5\\right)\\). Cancel the common factor \\(x - 5\\), which must be nonzero. Keep original restrictions: \\(x\\ne 5,-5\\). Final answer: \\(\\frac{x + 6}{x + 5}\\).</p><p>(b) Factor numerator: \\(2 x \\left(x - 9\\right)\\). Factor denominator: \\(\\left(x - 9\\right) \\left(x + 9\\right)\\). Cancel the common factor \\(x - 9\\), which must be nonzero. Keep original restrictions: \\(x\\ne 9,-9\\). Final answer: \\(\\frac{2 x}{x + 9}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. (a) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. (a) Single fraction in simplest form. Depends on m1.</p></li><li>M1 <p>m4. (b) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m5. (b) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m6. (b) Single fraction in simplest form. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-044",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{36 m^{3}}{48 m^{2}}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot m}{4}\\)</p><p>Factor numerator as \\(36 m^{3}\\) and denominator as \\(48 m^{2}\\). Cancel the nonzero common factor \\(12 m^{2}\\).  Keep original restrictions: \\(m\\ne 0\\). Final answer: \\(\\frac{3 m}{4}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot m}{4}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-072",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} + 6 x + 9}{x^{2} - 9}\\).</p>",
+                "solution": "<p>\\(\\frac{x+3}{x-3}\\)</p><p>Factor numerator: \\(\\left(x + 3\\right)^{2}\\). Factor denominator: \\(\\left(x - 3\\right) \\left(x + 3\\right)\\). Cancel the common factor \\(x + 3\\), which must be nonzero. Keep original restrictions: \\(x\\ne 3,-3\\). Final answer: \\(\\frac{x + 3}{x - 3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+3}{x-3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-091",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x - 5}{2 x}-\\frac{3}{4 x}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x-13}{4\\cdot x}\\)</p><p>Use common denominator \\(4 x\\). Rewrite numerators as \\(2 x - 10\\) and \\(3\\). Subtract the entire second numerator. The combined numerator is \\(2 x - 13\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{2 x - 13}{4 x}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-089",
+                "title": "Question 11",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{5 p}{14}-\\frac{3 q}{21}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{5\\cdot p-2\\cdot q}{14}\\)</p><p>Use common denominator \\(42\\). Rewrite numerators as \\(15 p\\) and \\(6 q\\). Subtract the entire second numerator. The combined numerator is \\(15 p - 6 q\\). Reduce any common factors. Keep original restrictions: all real p,q. Final answer: \\(\\frac{5 p - 2 q}{14}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-060",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{4}{x - 7}-\\frac{3}{x + 2}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x+29}{x^2-5\\cdot x-14}\\)</p><p>Use common denominator \\(\\left(x - 7\\right) \\left(x + 2\\right)\\). Rewrite numerators as \\(4 x + 8\\) and \\(3 x - 21\\). Subtract the entire second numerator. The combined numerator is \\(x + 29\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 7,-2\\). Final answer: \\(\\frac{x + 29}{x^{2} - 5 x - 14}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+29}{x^2-5\\cdot x-14}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-055",
+                "title": "Question 13",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{x - 3}{4}\\div\\frac{x - 3}{10}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{5}{2}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(10 \\left(x - 3\\right)\\); denominator \\(4 \\left(x - 3\\right)\\). Cancel common factor \\(2 x - 6\\). Keep original restrictions: \\(x\\ne 3\\). Final answer: \\(\\frac{5}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{5}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-038",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{16 p^{2} q}{40 p q^{2}}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot p}{5\\cdot q}\\)</p><p>Factor numerator as \\(16 p^{2} q\\) and denominator as \\(40 p q^{2}\\). Cancel the nonzero common factor \\(8 p q\\).  Keep original restrictions: \\(p\\ne 0\\), \\(q\\ne 0\\). Final answer: \\(\\frac{2 p}{5 q}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2\\cdot p}{5\\cdot q}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-077",
+                "title": "Question 15",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{12 x - 18}{6}\\) fully.</p>",
+                "solution": "<p>\\(2\\cdot x-3\\)</p><p>Factor numerator as \\(6 \\left(2 x - 3\\right)\\) and denominator as \\(6\\). Cancel the nonzero common factor \\(6\\).  Keep original restrictions: all real x. Final answer: \\(2 x - 3\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-080",
+                "title": "Question 16",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{25 a + 10}{15}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{5\\cdot a+2}{3}\\)</p><p>Factor numerator as \\(5 \\left(5 a + 2\\right)\\) and denominator as \\(15\\). Cancel the nonzero common factor \\(5\\).  Keep original restrictions: all real a. Final answer: \\(\\frac{5 a + 2}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-081",
+                "title": "Question 17",
+                "marks": 6,
+                "question": "<p>(a) Simplify \\(\\frac{24 x^{2} - 12 x}{18 x}\\) fully. [3]</p><p>(b) Simplify \\(\\frac{22 x - 176}{33 x - 264}\\) fully. [3]</p>",
+                "solution": "<p>(a) \\(\\frac{4\\cdot x-2}{3}\\); (b) \\(\\frac{2}{3}\\)</p><p>(a) Factor numerator as \\(12 x \\left(2 x - 1\\right)\\) and denominator as \\(18 x\\). Cancel the nonzero common factor \\(6 x\\).  Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{4 x - 2}{3}\\).</p><p>(b) Factor numerator as \\(22 \\left(x - 8\\right)\\) and denominator as \\(33 \\left(x - 8\\right)\\). Cancel the nonzero common factor \\(11 x - 88\\).  Keep original restrictions: \\(x\\ne 8\\). Final answer: \\(\\frac{2}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. (a) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. (a) Single fraction in simplest form. Depends on m1.</p></li><li>M1 <p>m4. (b) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m5. (b) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m6. (b) Single fraction in simplest form. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-083",
+                "title": "Question 18",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{10 p^{2}}{21 q}\\div\\frac{5 p}{14 q}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{4\\cdot p}{3}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(140 p^{2} q\\); denominator \\(105 p q\\). Cancel common factor \\(35 p q\\). Keep original restrictions: \\(p\\ne 0\\), \\(q\\ne 0\\). Final answer: \\(\\frac{4 p}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-076",
+                "title": "Question 19",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{9 y^{2} - 1}{3 y^{2} + 2 y - 1}\\).</p>",
+                "solution": "<p>\\(\\frac{3\\cdot y+1}{y+1}\\)</p><p>Factor numerator: \\(\\left(3 y - 1\\right) \\left(3 y + 1\\right)\\). Factor denominator: \\(\\left(y + 1\\right) \\left(3 y - 1\\right)\\). Cancel the common factor \\(3 y - 1\\), which must be nonzero. Keep original restrictions: \\(y\\ne -1,\\frac{1}{3}\\). Final answer: \\(\\frac{3 y + 1}{y + 1}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot y+1}{y+1}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-085",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{3 x + 9}{8}\\div\\frac{x + 3}{4}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(12 \\left(x + 3\\right)\\); denominator \\(8 \\left(x + 3\\right)\\). Cancel common factor \\(4 x + 12\\). Keep original restrictions: \\(x\\ne -3\\). Final answer: \\(\\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-041",
+                "title": "Question 21",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{30 x^{2} y}{45 x y}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x}{3}\\)</p><p>Factor numerator as \\(30 x^{2} y\\) and denominator as \\(45 x y\\). Cancel the nonzero common factor \\(15 x y\\).  Keep original restrictions: \\(x\\ne 0\\), \\(y\\ne 0\\). Final answer: \\(\\frac{2 x}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2\\cdot x}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-092",
+                "title": "Question 22",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x + 1}{x - 6}+\\frac{2}{x + 7}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x^2+10\\cdot x-5}{x^2+x-42}\\)</p><p>Use common denominator \\(\\left(x - 6\\right) \\left(x + 7\\right)\\). Rewrite numerators as \\(x^{2} + 8 x + 7\\) and \\(2 x - 12\\). Add the numerators. The combined numerator is \\(x^{2} + 10 x - 5\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 6,-7\\). Final answer: \\(\\frac{x^{2} + 10 x - 5}{x^{2} + x - 42}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-058",
+                "title": "Question 23",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{2 x + 1}{5}-\\frac{x - 4}{3}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x+23}{15}\\)</p><p>Use common denominator \\(15\\). Rewrite numerators as \\(6 x + 3\\) and \\(5 x - 20\\). Subtract the entire second numerator. The combined numerator is \\(x + 23\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{x + 23}{15}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+23}{15}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-043",
+                "title": "Question 24",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{14 x + 21}{7}\\) fully.</p>",
+                "solution": "<p>\\(2\\cdot x+3\\)</p><p>Factor numerator as \\(7 \\left(2 x + 3\\right)\\) and denominator as \\(7\\). Cancel the nonzero common factor \\(7\\).  Keep original restrictions: all real x. Final answer: \\(2 x + 3\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(2\\cdot x+3\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-086",
+                "title": "Question 25",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{6 y}{11}\\times\\frac{22 y}{9}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{4\\cdot y^2}{3}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(132 y^{2}\\); denominator \\(99\\). Cancel common factor \\(33\\). Keep original restrictions: all real y. Final answer: \\(\\frac{4 y^{2}}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-093",
+                "title": "Question 26",
+                "marks": 6,
+                "question": "<p>(a) Write \\(\\frac{5}{x + 2}-\\frac{5}{x - 2}\\) as a single fraction in simplest form. [3]</p><p>(b) Write \\(\\frac{3}{2 x + 1}+\\frac{4}{x - 2}\\) as a single fraction in simplest form. [3]</p>",
+                "solution": "<p>(a) \\(\\frac{-20}{x^2-4}\\); (b) \\(\\frac{11\\cdot x-2}{2\\cdot x^2-3\\cdot x-2}\\)</p><p>(a) Use common denominator \\(\\left(x - 2\\right) \\left(x + 2\\right)\\). Rewrite numerators as \\(5 x - 10\\) and \\(5 x + 10\\). Subtract the entire second numerator. The combined numerator is \\(-20\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -2,2\\). Final answer: \\(- \\frac{20}{x^{2} - 4}\\).</p><p>(b) Use common denominator \\(\\left(x - 2\\right) \\left(2 x + 1\\right)\\). Rewrite numerators as \\(3 x - 6\\) and \\(8 x + 4\\). Add the numerators. The combined numerator is \\(11 x - 2\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -\\frac{1}{2},2\\). Final answer: \\(\\frac{11 x - 2}{2 x^{2} - 3 x - 2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. (a) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. (a) Single fraction in simplest form. Depends on m1.</p></li><li>M1 <p>m4. (b) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m5. (b) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m6. (b) Single fraction in simplest form. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-078",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{45 p^{2} + 15 p}{30 p}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot p+1}{2}\\)</p><p>Factor numerator as \\(15 p \\left(3 p + 1\\right)\\) and denominator as \\(30 p\\). Cancel the nonzero common factor \\(15 p\\).  Keep original restrictions: \\(p\\ne 0\\). Final answer: \\(\\frac{3 p + 1}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-050",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{3 a}{14 b}\\times\\frac{7 b}{12}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{a}{8}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(21 a b\\); denominator \\(168 b\\). Cancel common factor \\(21 b\\). Keep original restrictions: \\(b\\ne 0\\). Final answer: \\(\\frac{a}{8}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{a}{8}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-061",
+                "title": "Question 29",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{3 a}{10}+\\frac{2 a + 1}{15}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{13\\cdot a+2}{30}\\)</p><p>Use common denominator \\(30\\). Rewrite numerators as \\(9 a\\) and \\(4 a + 2\\). Add the numerators. The combined numerator is \\(13 a + 2\\). Reduce any common factors. Keep original restrictions: all real a. Final answer: \\(\\frac{13 a + 2}{30}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{13\\cdot a+2}{30}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-097",
+                "title": "Question 30",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} - 12 x + 36}{x^{2} - 3 x - 18}\\).</p>",
+                "solution": "<p>\\(\\frac{x-6}{x+3}\\)</p><p>Factor numerator: \\(\\left(x - 6\\right)^{2}\\). Factor denominator: \\(\\left(x - 6\\right) \\left(x + 3\\right)\\). Cancel the common factor \\(x - 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne 6,-3\\). Final answer: \\(\\frac{x - 6}{x + 3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-059",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{5}{x + 3}+\\frac{2}{x - 1}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{7\\cdot x+1}{x^2+2\\cdot x-3}\\)</p><p>Use common denominator \\(\\left(x - 1\\right) \\left(x + 3\\right)\\). Rewrite numerators as \\(5 x - 5\\) and \\(2 x + 6\\). Add the numerators. The combined numerator is \\(7 x + 1\\). Reduce any common factors. Keep original restrictions: \\(x\\ne -3,1\\). Final answer: \\(\\frac{7 x + 1}{x^{2} + 2 x - 3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{7\\cdot x+1}{x^2+2\\cdot x-3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-100",
+                "title": "Question 32",
+                "marks": 3,
+                "question": "<p>The expression \\(\\frac{x^2-64}{x-8}\\) is simplified to \\(x+8\\). Explain what happens at \\(x=8\\).</p>",
+                "solution": "<p>Original is undefined at \\(x=8\\).</p><p>Factor \\(x^2-64=(x-8)(x+8)\\). For \\(x\\ne 8\\), cancellation gives \\(x+8\\). At \\(x=8\\) the original has denominator zero, so the simplified formula has an extra value that must not be assigned to the original.</p>",
+                "marking": "<ul><li>M1 <p>m1. Factorise the numerator.</p></li><li>B1 <p>m2. Cancel only for \\(x\\ne 8\\).</p></li><li>A1 <p>m3. Explain the excluded point. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-047",
+                "title": "Question 33",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{5 a}{9}\\times\\frac{27 a}{10}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot a^2}{2}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(135 a^{2}\\); denominator \\(90\\). Cancel common factor \\(45\\). Keep original restrictions: all real a. Final answer: \\(\\frac{3 a^{2}}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot a^2}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-095",
+                "title": "Question 34",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} - 2 x - 24}{x^{2} - 10 x + 24}\\).</p>",
+                "solution": "<p>\\(\\frac{x+4}{x-4}\\)</p><p>Factor numerator: \\(\\left(x - 6\\right) \\left(x + 4\\right)\\). Factor denominator: \\(\\left(x - 6\\right) \\left(x - 4\\right)\\). Cancel the common factor \\(x - 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne 4,6\\). Final answer: \\(\\frac{x + 4}{x - 4}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-066",
+                "title": "Question 35",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{7}{x - 2}-\\frac{x + 1}{x + 3}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{-x^2+8\\cdot x+23}{x^2+x-6}\\)</p><p>Use common denominator \\(\\left(x - 2\\right) \\left(x + 3\\right)\\). Rewrite numerators as \\(7 x + 21\\) and \\(x^{2} - x - 2\\). Subtract the entire second numerator. The combined numerator is \\(- x^{2} + 8 x + 23\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 2,-3\\). Final answer: \\(\\frac{- x^{2} + 8 x + 23}{x^{2} + x - 6}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{-x^2+8\\cdot x+23}{x^2+x-6}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-052",
+                "title": "Question 36",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{x + 4}{3}\\times\\frac{9}{2 x + 8}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(9 \\left(x + 4\\right)\\); denominator \\(6 \\left(x + 4\\right)\\). Cancel common factor \\(3 x + 12\\). Keep original restrictions: \\(x\\ne -4\\). Final answer: \\(\\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-087",
+                "title": "Question 37",
+                "marks": 6,
+                "question": "<p>(a) Write \\(\\frac{14 a}{15 b}\\div\\frac{21 a}{10 b}\\) as a single fraction in simplest form. [3]</p><p>(b) Write \\(\\frac{x^{2} - 25}{x + 5}\\times\\frac{3}{2 x}\\) as a single fraction in simplest form. [3]</p>",
+                "solution": "<p>(a) \\(\\frac{4}{9}\\); (b) \\(\\frac{3\\cdot x-15}{2\\cdot x}\\)</p><p>(a) Multiply by the reciprocal of the second fraction. Combined numerator \\(140 a b\\); denominator \\(315 a b\\). Cancel common factor \\(35 a b\\). Keep original restrictions: \\(a\\ne 0\\), \\(b\\ne 0\\). Final answer: \\(\\frac{4}{9}\\).</p><p>(b) Multiply numerator by numerator and denominator by denominator. Combined numerator \\(3 \\left(x - 5\\right) \\left(x + 5\\right)\\); denominator \\(2 x \\left(x + 5\\right)\\). Cancel common factor \\(x + 5\\). Keep original restrictions: \\(x\\ne -5\\), \\(x\\ne 0\\). Final answer: \\(\\frac{3 x - 15}{2 x}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. (a) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. (a) Single fraction in simplest form. Depends on m1.</p></li><li>M1 <p>m4. (b) Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m5. (b) Correct intermediate numerator and denominator.</p></li><li>A1 <p>m6. (b) Single fraction in simplest form. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-075",
+                "title": "Question 38",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{3} - 16 x}{x^{2} + 9 x + 20}\\).</p>",
+                "solution": "<p>\\((x\\cdot (x-4))/(x+5)\\)</p><p>Factor numerator: \\(x \\left(x - 4\\right) \\left(x + 4\\right)\\). Factor denominator: \\(\\left(x + 4\\right) \\left(x + 5\\right)\\). Cancel the common factor \\(x + 4\\), which must be nonzero. Keep original restrictions: \\(x\\ne -4,-5\\). Final answer: \\(\\frac{x \\left(x - 4\\right)}{x + 5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\((x\\cdot (x-4))/(x+5)\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-036",
+                "title": "Question 39",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{28 a^{2}}{42 a}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot a}{3}\\)</p><p>Factor numerator as \\(28 a^{2}\\) and denominator as \\(42 a\\). Cancel the nonzero common factor \\(14 a\\).  Keep original restrictions: \\(a\\ne 0\\). Final answer: \\(\\frac{2 a}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2\\cdot a}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-042",
+                "title": "Question 40",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{8 x + 24}{20 x + 60}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{2}{5}\\)</p><p>Factor numerator as \\(8 \\left(x + 3\\right)\\) and denominator as \\(20 \\left(x + 3\\right)\\). Cancel the nonzero common factor \\(4 x + 12\\).  Keep original restrictions: \\(x\\ne -3\\). Final answer: \\(\\frac{2}{5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2}{5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-094",
+                "title": "Question 41",
+                "marks": 3,
+                "question": "<p>A learner writes \\(\\frac{1}{x+2}+\\frac{1}{x+5}=\\frac{2}{2x+7}\\). Use \\(x=1\\) to disprove this and explain the correct method.</p>",
+                "solution": "<p>\\(\\frac{1}{3}+\\frac{1}{6}=\\frac{1}{2}\\)≠\\(\\frac{2}{9}\\).</p><p>At \\(x=1\\) the sum is \\(\\frac{1}{2}\\), not \\(\\frac{2}{9}\\). Use denominator \\((x+2)(x+5)\\), giving \\((2x+7)/((x+2)(x+5))\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Evaluate both expressions at a permitted x.</p></li><li>B1 <p>m2. Show the unequal results.</p></li><li>A1 <p>m3. Explain the common-denominator method. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-062",
+                "title": "Question 42",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{x + 2}{6}-\\frac{2 x - 3}{9}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{12-x}{18}\\)</p><p>Use common denominator \\(18\\). Rewrite numerators as \\(3 x + 6\\) and \\(4 x - 6\\). Subtract the entire second numerator. The combined numerator is \\(12 - x\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{12 - x}{18}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{12-x}{18}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-045",
+                "title": "Question 43",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{21 a^{2} b}{14 a b^{2}}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{3\\cdot a}{2\\cdot b}\\)</p><p>Factor numerator as \\(21 a^{2} b\\) and denominator as \\(14 a b^{2}\\). Cancel the nonzero common factor \\(7 a b\\).  Keep original restrictions: \\(a\\ne 0\\), \\(b\\ne 0\\). Final answer: \\(\\frac{3 a}{2 b}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3\\cdot a}{2\\cdot b}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-084",
+                "title": "Question 44",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{x + 2}{x - 5}\\times\\frac{x - 5}{3}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{x+2}{3}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(\\left(x - 5\\right) \\left(x + 2\\right)\\); denominator \\(3 \\left(x - 5\\right)\\). Cancel common factor \\(x - 5\\). Keep original restrictions: \\(x\\ne 5\\). Final answer: \\(\\frac{x + 2}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-069",
+                "title": "Question 45",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{2 x^{2} + 10 x}{x^{2} + 8 x + 15}\\).</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x}{x+3}\\)</p><p>Factor numerator: \\(2 x \\left(x + 5\\right)\\). Factor denominator: \\(\\left(x + 3\\right) \\left(x + 5\\right)\\). Cancel the common factor \\(x + 5\\), which must be nonzero. Keep original restrictions: \\(x\\ne -5,-3\\). Final answer: \\(\\frac{2 x}{x + 3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2\\cdot x}{x+3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-070",
+                "title": "Question 46",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} - 4 x - 12}{x^{2} - 3 x - 18}\\).</p>",
+                "solution": "<p>\\(\\frac{x+2}{x+3}\\)</p><p>Factor numerator: \\(\\left(x - 6\\right) \\left(x + 2\\right)\\). Factor denominator: \\(\\left(x - 6\\right) \\left(x + 3\\right)\\). Cancel the common factor \\(x - 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne 6,-3\\). Final answer: \\(\\frac{x + 2}{x + 3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+2}{x+3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-049",
+                "title": "Question 47",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{21 p}{8}\\times\\frac{4}{7 p}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3}{2}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(84 p\\); denominator \\(56 p\\). Cancel common factor \\(28 p\\). Keep original restrictions: \\(p\\ne 0\\). Final answer: \\(\\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-046",
+                "title": "Question 48",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{7 x}{12}\\times\\frac{18}{5 x}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{21}{10}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(126 x\\); denominator \\(60 x\\). Cancel common factor \\(6 x\\). Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{21}{10}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{21}{10}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-098",
+                "title": "Question 49",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{6 x^{2} + 7 x - 3}{3 x^{2} + 8 x + 5}\\).</p>",
+                "solution": "<p>\\(\\frac{6\\cdot x^2+7\\cdot x-3}{3\\cdot x^2+8\\cdot x+5}\\)</p><p>Factor numerator: \\(\\left(2 x + 3\\right) \\left(3 x - 1\\right)\\). Factor denominator: \\(\\left(x + 1\\right) \\left(3 x + 5\\right)\\). Cancel the common factor \\(1\\), which must be nonzero. Keep original restrictions: \\(x\\ne -1,-\\frac{5}{3}\\). Final answer: \\(\\frac{6 x^{2} + 7 x - 3}{3 x^{2} + 8 x + 5}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-082",
+                "title": "Question 50",
+                "marks": 3,
+                "question": "<p>A student claims \\(\\frac{x+9}{x}=9\\) for every nonzero x. Explain why and give a counterexample.</p>",
+                "solution": "<p>Cannot cancel a term; e.g. \\(x=3\\) gives 4.</p><p>x is not a common factor of the entire numerator. At \\(x=3\\), \\(\\frac{3+9}{3}=4\\), not 9.</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the invalid cancellation.</p></li><li>B1 <p>m2. Use a valid nonzero counterexample.</p></li><li>A1 <p>m3. Explain why the claim fails. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-090",
+                "title": "Question 51",
+                "marks": 3,
+                "question": "<p>Write \\(\\frac{2 x + 3}{4}+\\frac{3 x - 1}{6}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{12\\cdot x+7}{12}\\)</p><p>Use common denominator \\(12\\). Rewrite numerators as \\(6 x + 9\\) and \\(6 x - 2\\). Add the numerators. The combined numerator is \\(12 x + 7\\). Reduce any common factors. Keep original restrictions: all real x. Final answer: \\(\\frac{12 x + 7}{12}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-088",
+                "title": "Question 52",
+                "marks": 3,
+                "question": "<p>Explain why (4/x) ÷ \\((\\frac{2}{x-1})\\) requires \\(x\\ne 0\\) and \\(x\\ne 1\\) even after simplifying.</p>",
+                "solution": "<p>Original denominators must both be nonzero.</p><p>The first denominator excludes 0 and the second excludes 1. The divisor \\(\\frac{2}{x-1}\\) never equals zero on its domain. The simplified expression \\(2\\frac{x-1}{x}\\) retains both restrictions.</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify \\(x\\ne 0\\).</p></li><li>B1 <p>m2. Identify \\(x\\ne 1\\).</p></li><li>A1 <p>m3. Explain that simplification preserves the original domain. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-053",
+                "title": "Question 53",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{a^{2}}{5}\\div\\frac{a}{15}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(3\\cdot a\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(15 a^{2}\\); denominator \\(5 a\\). Cancel common factor \\(5 a\\). Keep original restrictions: \\(a\\ne 0\\). Final answer: \\(3 a\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(3\\cdot a\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-051",
+                "title": "Question 54",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{16 y}{9}\\div\\frac{4 y}{15}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{20}{3}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(240 y\\); denominator \\(36 y\\). Cancel common factor \\(12 y\\). Keep original restrictions: \\(y\\ne 0\\). Final answer: \\(\\frac{20}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{20}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-073",
+                "title": "Question 55",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{2 x^{2} + 7 x + 3}{2 x^{2} + 5 x + 2}\\).</p>",
+                "solution": "<p>\\(\\frac{x+3}{x+2}\\)</p><p>Factor numerator: \\(\\left(x + 3\\right) \\left(2 x + 1\\right)\\). Factor denominator: \\(\\left(x + 2\\right) \\left(2 x + 1\\right)\\). Cancel the common factor \\(2 x + 1\\), which must be nonzero. Keep original restrictions: \\(x\\ne -2,-\\frac{1}{2}\\). Final answer: \\(\\frac{x + 3}{x + 2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+3}{x+2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-054",
+                "title": "Question 56",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{5 x}{6 y}\\times\\frac{9 y}{20 x}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{3}{8}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(45 x y\\); denominator \\(120 x y\\). Cancel common factor \\(15 x y\\). Keep original restrictions: \\(x\\ne 0\\), \\(y\\ne 0\\). Final answer: \\(\\frac{3}{8}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{8}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-068",
+                "title": "Question 57",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} - 49}{x^{2} + 9 x + 14}\\).</p>",
+                "solution": "<p>\\(\\frac{x-7}{x+2}\\)</p><p>Factor numerator: \\(\\left(x - 7\\right) \\left(x + 7\\right)\\). Factor denominator: \\(\\left(x + 2\\right) \\left(x + 7\\right)\\). Cancel the common factor \\(x + 7\\), which must be nonzero. Keep original restrictions: \\(x\\ne -7,-2\\). Final answer: \\(\\frac{x - 7}{x + 2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x-7}{x+2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-048",
+                "title": "Question 58",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{8 x}{15}\\div\\frac{12 x}{25}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{10}{9}\\)</p><p>Multiply by the reciprocal of the second fraction. Combined numerator \\(200 x\\); denominator \\(180 x\\). Cancel common factor \\(20 x\\). Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(\\frac{10}{9}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{10}{9}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-056",
+                "title": "Question 59",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{12 a}{7}\\times\\frac{14}{9 a}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{8}{3}\\)</p><p>Multiply numerator by numerator and denominator by denominator. Combined numerator \\(168 a\\); denominator \\(63 a\\). Cancel common factor \\(21 a\\). Keep original restrictions: \\(a\\ne 0\\). Final answer: \\(\\frac{8}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{8}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-065",
+                "title": "Question 60",
+                "marks": 1,
+                "question": "<p>Write \\(\\frac{2 x}{x - 3}+\\frac{5}{x + 4}\\) as a single fraction in simplest form.</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x^2+13\\cdot x-15}{x^2+x-12}\\)</p><p>Use common denominator \\(\\left(x - 3\\right) \\left(x + 4\\right)\\). Rewrite numerators as \\(2 x^{2} + 8 x\\) and \\(5 x - 15\\). Add the numerators. The combined numerator is \\(2 x^{2} + 13 x - 15\\). Reduce any common factors. Keep original restrictions: \\(x\\ne 3,-4\\). Final answer: \\(\\frac{2 x^{2} + 13 x - 15}{x^{2} + x - 12}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{2\\cdot x^2+13\\cdot x-15}{x^2+x-12}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-067",
+                "title": "Question 61",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{x^{2} + 7 x}{x^{2} + 3 x}\\).</p>",
+                "solution": "<p>\\(\\frac{x+7}{x+3}\\)</p><p>Factor numerator: \\(x \\left(x + 7\\right)\\). Factor denominator: \\(x \\left(x + 3\\right)\\). Cancel the common factor \\(x\\), which must be nonzero. Keep original restrictions: \\(x\\ne 0,-3\\). Final answer: \\(\\frac{x + 7}{x + 3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x+7}{x+3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-096",
+                "title": "Question 62",
+                "marks": 3,
+                "question": "<p>Factorise and simplify \\(\\frac{4 x^{2} - 36}{2 x^{2} + 10 x + 12}\\).</p>",
+                "solution": "<p>\\(\\frac{2\\cdot x-6}{x+2}\\)</p><p>Factor numerator: \\(4 \\left(x - 3\\right) \\left(x + 3\\right)\\). Factor denominator: \\(2 \\left(x + 2\\right) \\left(x + 3\\right)\\). Cancel the common factor \\(2 x + 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne -2,-3\\). Final answer: \\(\\frac{2 x - 6}{x + 2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-079",
+                "title": "Question 63",
+                "marks": 3,
+                "question": "<p>Simplify \\(\\frac{32 x y^{2}}{56 x^{2} y}\\) fully.</p>",
+                "solution": "<p>\\(\\frac{4\\cdot y}{7\\cdot x}\\)</p><p>Factor numerator as \\(32 x y^{2}\\) and denominator as \\(56 x^{2} y\\). Cancel the nonzero common factor \\(8 x y\\).  Keep original restrictions: \\(x\\ne 0\\), \\(y\\ne 0\\). Final answer: \\(\\frac{4 y}{7 x}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Use valid common factors, reciprocal or common denominator.</p></li><li>B1 <p>m2. Correct intermediate numerator and denominator.</p></li><li>A1 <p>m3. Single fraction in simplest form. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-071",
+                "title": "Question 64",
+                "marks": 1,
+                "question": "<p>Factorise and simplify \\(\\frac{3 x^{2} - 12}{6 x^{2} + 12 x}\\).</p>",
+                "solution": "<p>\\(\\frac{x-2}{2\\cdot x}\\)</p><p>Factor numerator: \\(3 \\left(x - 2\\right) \\left(x + 2\\right)\\). Factor denominator: \\(6 x \\left(x + 2\\right)\\). Cancel the common factor \\(3 x + 6\\), which must be nonzero. Keep original restrictions: \\(x\\ne 0,-2\\). Final answer: \\(\\frac{x - 2}{2 x}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{x-2}{2\\cdot x}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch21-v1-039",
+                "title": "Question 65",
+                "marks": 1,
+                "question": "<p>Simplify \\(\\frac{27 x^{2} + 18 x}{9 x}\\) fully.</p>",
+                "solution": "<p>\\(3\\cdot x+2\\)</p><p>Factor numerator as \\(9 x \\left(3 x + 2\\right)\\) and denominator as \\(9 x\\). Cancel the nonzero common factor \\(9 x\\).  Keep original restrictions: \\(x\\ne 0\\). Final answer: \\(3 x + 2\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(3\\cdot x+2\\)</p></li></ul>"
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Simplify \\(\\frac{32a}{48}\\).</p>",
+        "solution": [
+          "<p>Divide both by 16: \\(\\frac{2a}{3}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Simplify \\(\\frac{24x^2y}{36xy^2}\\).</p>",
+        "solution": [
+          "<p>Common factor 12xy. Result \\(\\frac{2x}{3y}\\) for \\(x,y\\ne 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Simplify \\(\\frac{14p-21}{7}\\).</p>",
+        "solution": [
+          "<p>Factor \\(7(2p-3)\\); divide by 7. Answer \\(2p-3\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Simplify \\(\\frac{15(x-2)}{25(x-2)}\\).</p>",
+        "solution": [
+          "<p>Cancel \\(x-2\\) only when \\(x\\ne 2\\) and reduce \\(\\frac{15}{25}\\). Answer \\(\\frac{3}{5}\\) with original exclusion \\(x=2\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>Factorise and simplify \\(\\frac{x^2-16}{x^2+6x+8}\\).</p>",
+        "solution": [
+          "<p>Factor \\((x-4)(x+4)\\) over \\((x+2)(x+4)\\). Cancel \\(x+4\\): \\(\\frac{x-4}{x+2}\\), \\(x\\ne -4,-2\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 6",
+        "question": "<p>Simplify \\(\\frac{6x^2-13x+6}{2x^2-5x+3}\\).</p>",
+        "solution": [
+          "<p>Numerator \\((3x-2)(2x-3)\\); denominator \\((2x-3)(x-1)\\). Result \\(\\frac{3x-2}{x-1}\\), \\(x\\ne \\frac{3}{2},1\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7",
+        "question": "<p>Explain the domain of \\(\\frac{x^2-81}{x-9}\\) after simplification.</p>",
+        "solution": [
+          "<p>Factor numerator as \\((x-9)(x+9)\\). For \\(x\\ne 9\\) this equals \\(x+9\\). At \\(x=9\\) the original is undefined; the simplified line has a missing point (9,18).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Factor, cancel and keep the original domain</h2><p>Factor the whole numerator and denominator. Extract common factors, as in \\(3x^2+21x=3x(x+7)\\), or use \\(A^2-B^2=(A-B)(A+B)\\). Cancel only a common nonzero factor.</p><p>List zeros of the original denominator before cancelling. A cancelled factor \\(x-9\\) still excludes \\(x=9\\).</p><h2>Quick worked example</h2><p>Simplify \\(\\frac{10 x^{2} + 100 x}{x^{2} + 11 x}\\) fully.</p><p>The numerator is \\(10 x \\left(x + 10\\right)\\) and the denominator is \\(x \\left(x + 11\\right)\\).</p><p>Cancel one common factor of \\(x\\). Preserve the two exclusions from the original denominator.</p><p>The simplified result is \\(\\frac{10 x + 100}{x + 11}\\).</p><p>The original restrictions remain \\(x\\ne 0,\\quad x\\ne -11\\).</p><p><img src=\"/assets/study/0580/algebraic-fractions/keep-restrictions.svg\" width=\"295\" alt=\"Record the old restrictions. Factorise and cancel. Keep the same allowed inputs.\"></p>",
+      "checks": "<ul><li>Keep whole numerators together.</li><li>Check whether the result reduces further.</li><li>Preserve every original restriction.</li></ul>",
+      "examTip": "<p>Keep the original restricted values on a separate line next to the simplified result.</p>"
+    }
+  }
+}
