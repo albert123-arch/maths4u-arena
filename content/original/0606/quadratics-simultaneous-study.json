@@ -4,6 +4,195 @@
     "description": "Choose factorisation, the quadratic formula or completing the square. Give every admissible root.",
     "sections": [
       {
+        "id": "chapter-readiness",
+        "title": "Check your starting skills",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Try these questions before the chapter. Check your answers as you go and revisit any skill that needs practice.</p>",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-001-D",
+            "title": "Expand a product",
+            "prompt": "<p>Expand \\((x-4)(x+7)\\). Enter the coefficient of \\(x\\) and the constant term.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "linear",
+                "label": "Coefficient of x",
+                "expected": "3"
+              },
+              {
+                "type": "number",
+                "key": "constant",
+                "label": "Constant term",
+                "expected": "-28"
+              }
+            ],
+            "solution": "<p>Expansion gives \\(x^2+7x-4x-28=x^2+3x-28\\).</p>",
+            "hint": "<p>Multiply each term in the first bracket by both terms in the second.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-002-D",
+            "title": "Find both roots",
+            "prompt": "<p>Use factorisation to solve \\(x^2-8x+15=0\\). Enter both roots.</p>",
+            "fields": [
+              {
+                "type": "set",
+                "key": "roots",
+                "label": "Set of roots",
+                "expected": "{3,5}"
+              }
+            ],
+            "solution": "<p>The quadratic factors as \\((x-3)(x-5)\\), so the roots are 3 and 5.</p>",
+            "hint": "<p>Find two numbers with sum −8 and product 15.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-003-D",
+            "title": "Subtract fractions",
+            "prompt": "<p>Work out \\(\\frac34-\\frac56\\). Give your exact answer.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact difference",
+                "expected": "-1/12"
+              }
+            ],
+            "solution": "<p>\\(\\frac9{12}-\\frac{10}{12}=-\\frac1{12}\\)</p>",
+            "hint": "<p>Use a common denominator of 12.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-004-D",
+            "title": "Rearrange a linear equation",
+            "prompt": "<p>Solve \\(7-3x=19\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Value of x",
+                "expected": "-4"
+              }
+            ],
+            "solution": "<p>Subtract 7 to get \\(-3x=12\\). Dividing by −3 gives \\(x=-4\\).</p>",
+            "hint": "<p>Isolate the term with x before you divide.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-005-D",
+            "title": "Calculate with signed numbers",
+            "prompt": "<p>Work out \\(-2(-3)^2+5(-3)-1\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Exact value",
+                "expected": "-34"
+              }
+            ],
+            "solution": "<p>Since \\((-3)^2=9\\), the expression becomes \\(-18-15-1=-34\\).</p>",
+            "hint": "<p>Square the number inside the brackets before multiplying by −2.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-006-D",
+            "title": "Solve a strict inequality",
+            "prompt": "<p>Solve \\(-4x>12\\). Give your answer as an inequality in \\(x\\).</p>",
+            "fields": [
+              {
+                "type": "set",
+                "key": "answer",
+                "label": "Solution inequality",
+                "expected": "(-inf,-3)"
+              }
+            ],
+            "solution": "<p>Dividing by −4 reverses the inequality sign, so \\(x<-3\\).</p>",
+            "hint": "<p>Think about what division by a negative number does to the order.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-007-D",
+            "title": "Substitute into a line equation",
+            "prompt": "<p>Find the \\(y\\)-coordinate on \\(y=3x-7\\) when \\(x=-2\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "y-coordinate",
+                "expected": "-13"
+              }
+            ],
+            "solution": "<p>\\(y=3(-2)-7=-13\\)</p>",
+            "hint": "<p>Replace x by −2, including its negative sign.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-008-D",
+            "title": "Simplify a square root",
+            "prompt": "<p>Write \\(\\sqrt{72}\\) as \\(a\\sqrt{b}\\), where \\(a\\) and \\(b\\) are positive integers and \\(b\\) has no square factor greater than 1.</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "multiplier",
+                "label": "Multiplier a",
+                "expected": "6"
+              },
+              {
+                "type": "number",
+                "key": "radicand",
+                "label": "Number b under the root",
+                "expected": "2"
+              }
+            ],
+            "solution": "<p>Use \\(72=36\\cdot 2\\), so \\(\\sqrt{72}=6\\sqrt2\\).</p>",
+            "hint": "<p>Find the largest perfect square that divides 72.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-009-D",
+            "title": "Find a midpoint",
+            "prompt": "<p>Find the midpoint of \\((-3,7)\\) and \\((5,-1)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "x",
+                "label": "Midpoint x-coordinate",
+                "expected": "1"
+              },
+              {
+                "type": "number",
+                "key": "y",
+                "label": "Midpoint y-coordinate",
+                "expected": "3"
+              }
+            ],
+            "solution": "<p>Average the horizontal coordinates to get \\((-3+5)/2=1\\). Average the vertical coordinates to get \\((7-1)/2=3\\).</p>",
+            "hint": "<p>Average each coordinate separately.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "M4U-0606-QS-010-D",
+            "title": "Find a gradient",
+            "prompt": "<p>Find the gradient of the line through \\((1,-2)\\) and \\((5,6)\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "answer",
+                "label": "Gradient",
+                "expected": "2"
+              }
+            ],
+            "solution": "<p>The vertical change is \\(6-(-2)=8\\) and the horizontal change is \\(5-1=4\\). The gradient is \\(8/4=2\\).</p>",
+            "hint": "<p>Use vertical change divided by horizontal change, in the same point order.</p>"
+          }
+        ]
+      },
+      {
         "id": "factors",
         "title": "Can I spot two linear factors?",
         "label": "Factors",
