@@ -71,6 +71,7 @@ const igcseEditions = {
   "number-calculator": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 88 },
   "number-time": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
   "number-money": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 89 },
+  "number-exponential-growth-decay": { baseline: "1.0.0", version: "1.1.0", keep: 120, add: 90 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

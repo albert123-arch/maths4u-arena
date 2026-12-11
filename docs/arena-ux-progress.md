@@ -401,3 +401,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Money · 11 December 2026
 
 [Chapter 16](arena-stage12g-money.md) is complete locally. Two existing lessons add four sections on money calculations and currency conversion, six models and two paper-mode assessments. Both interest lessons retain their existing study material and routes. The isolated edition adds 89 tasks and retains 120. Source QA, 84 native tests, seven chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Exponential Growth and Decay · 11 December 2026
+
+[Chapter 17](arena-stage12g-exponential-growth-decay.md) is complete locally. Four Extended lessons add six models, positive-root rate recovery, whole-period thresholds and chapter tests for Papers 2 and 4. The isolated edition adds 90 tasks and retains 120. Source QA, 88 native tests, eight chapter Chromium cases and three browser regressions passed.

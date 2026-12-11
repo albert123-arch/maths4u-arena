@@ -1,0 +1,2053 @@
+{
+  "igcse-0580-exponential-growth-decay-growth": {
+    "sections": [
+      {
+        "id": "igcse-0580-exponential-growth-decay-growth-multiplier",
+        "title": "Multipliers and exponential models",
+        "label": "Multipliers and exponential models",
+        "minutes": 15,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Recognise fixed-percentage rather than fixed-amount change.</p><p>Build a repeated multiplier model.</p><p>Interpret initial value and period count.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Percentages, decimal multipliers and positive integer powers.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A fixed increase of p% multiplies the current value by \\(m=1+\\frac{p}{100}\\). A fixed decrease multiplies it by \\(m=1-\\frac{p}{100}\\). A percentage rate is relative to the current value, not always to the initial value.</p><p>If a positive initial amount A changes by the same multiplier m each complete period, the sequence is A, Am, \\(Am^{2}\\), …, so \\(V_n=Am^n\\). The index n is the number of periods, not automatically the number of years. The initial value is \\(V_0\\) = A.</p><p>For growth, m &gt; 1. For decay, 0 &lt; m &lt; 1. For m = 1 the amount stays constant. A fixed additive change instead produces a linear model. Cambridge E1.17 does not require the number e or logarithms.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/multiplier.svg",
+              "width": 340,
+              "height": 180,
+              "alt": "Multiplier Ladder",
+              "caption": "<p>Multiplier Ladder</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/linear-exp.svg",
+              "width": 340,
+              "height": 180,
+              "alt": "Fixed Amount vs Fixed Percentage",
+              "caption": "<p>Fixed Amount vs Fixed Percentage</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-exponential-growth-decay-growth-multiplier-check",
+            "title": "Your turn",
+            "prompt": "<p>A collection of stamps is valued at &#36;1250. Its estimated value increases by 20% per year. Find its value after 2 complete years in dollars.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "1800",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use the multiplier per period, not a fixed amount.</p>",
+            "solution": "<p>Multiplier 1.2. Value = 1250 × 1.2^2 = 1800 dollars.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Does increasing by 20% for 3 periods give an increase of exactly 60%?</p><p>No: \\(1.2^{3}\\) = 1.728, so the total increase is 72.8%.</p>"
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-growth-multiplier",
+            "lab": "multiplier",
+            "title": "Multiplier Ladder",
+            "controls": [
+              {
+                "key": "P",
+                "label": "Initial amount",
+                "min": 100,
+                "max": 800,
+                "step": 50,
+                "value": 250
+              },
+              {
+                "key": "p",
+                "label": "Signed change (%)",
+                "min": -50,
+                "max": 50,
+                "step": 5,
+                "value": 20
+              },
+              {
+                "key": "n",
+                "label": "Periods",
+                "min": 1,
+                "max": 6,
+                "step": 1,
+                "value": 3
+              }
+            ]
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-growth-linear-exp",
+            "lab": "linear-exp",
+            "title": "Fixed Amount vs Fixed Percentage",
+            "controls": [
+              {
+                "key": "P",
+                "label": "Initial amount",
+                "min": 100,
+                "max": 600,
+                "step": 50,
+                "value": 200
+              },
+              {
+                "key": "r",
+                "label": "Rate (%)",
+                "min": 10,
+                "max": 50,
+                "step": 10,
+                "value": 20
+              },
+              {
+                "key": "n",
+                "label": "Periods",
+                "min": 1,
+                "max": 6,
+                "step": 1,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not multiply by p/100 for the final amount; that gives the first change only. Do not add the percentages of successive periods.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the multiplier with the correct sign of the rate, then raise it to the number of complete periods.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Multiplier for a 9% decrease. 0.91</p><p>Initial 160, increase 50% twice. 360</p><p>Initial 360, retention 0.5 for 3 periods. 45</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Exponential model: \\(V_n\\) = \\(Am^{n}\\). The ratio of consecutive nonzero values is m.</p>"
+          }
+        ]
+      },
+      {
+        "id": "igcse-0580-exponential-growth-decay-growth-doubling",
+        "title": "Population growth and doubling",
+        "label": "Population growth and doubling",
+        "minutes": 15,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Model population growth and doubling.</p><p>Translate time into the number of equal periods.</p><p>Distinguish final population from increase.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Repeated multipliers, integer powers, time conversion and rounding.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A population doubling each period has multiplier 2; tripling has multiplier 3. If it doubles every T hours and t is a whole multiple of T, use n = t/T doubling periods. If a question specifies a constant proportional change, use that model rather than an assumed real population law.</p><p>For a population growing by p% per period, multiply its starting size by \\((1+p/100)^n\\). Growth per period is not fixed in absolute units. A model may produce a non-integer estimate: keep full precision, then round to a whole individual if required.</p><p>If asked for the increase, calculate the final population and subtract the initial population. If asked for the percentage increase over the whole interval, use \\(100(m^n-1)\\%\\).</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/doubling.svg",
+              "width": 340,
+              "height": 180,
+              "alt": "Population Doubling Lab",
+              "caption": "<p>Population Doubling Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 5,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-exponential-growth-decay-growth-doubling-check",
+            "title": "Your turn",
+            "prompt": "<p>A model colony starts with 35 organisms and doubles every 3 hours. Find its size after 12 hours.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "560",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use the multiplier per period, not a fixed amount.</p>",
+            "solution": "<p>Number of periods = \\(\\frac{12}{3}\\) = 4. Population = 35 × 2^4 = 560.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>For 3 equal doubling periods, does a colony become 6 times as large?</p><p>No: \\(2^{3}\\) = 8, so eight times as large.</p>"
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-growth-doubling",
+            "lab": "doubling",
+            "title": "Population Doubling Lab",
+            "controls": [
+              {
+                "key": "P",
+                "label": "Initial population",
+                "min": 10,
+                "max": 200,
+                "step": 10,
+                "value": 50
+              },
+              {
+                "key": "period",
+                "label": "Hours per doubling",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "n",
+                "label": "Complete doubling periods",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not use the elapsed hours as the power if the period lasts several hours. Do not round each intermediate population unless instructed.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show how the exponent comes from the period length. State whether the question asks for final population or change.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>72 organisms double every 6 h. Find the count after 18 h. 576</p><p>800 grows by 10% for 2 periods. 968</p><p>Find the increase from 320 after a 25% rise twice. 180</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Find periods, choose multiplier, compute the power and interpret the result.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-growth-decay-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-growth-decay-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch17-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Give the multiplier for a 16% increase.</p>",
+                "solution": "<p>1.16</p><p>100% + 16% = 116%.</p>",
+                "marking": "<ul><li>B1 <p>1.16</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Give the multiplier for a 22% decrease.</p>",
+                "solution": "<p>0.78</p><p>78% remains.</p>",
+                "marking": "<ul><li>B1 <p>0.78</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Evaluate 1.2 cubed.</p>",
+                "solution": "<p>1.728</p><p>Multiply 1.2 three times.</p>",
+                "marking": "<ul><li>B1 <p>1.728</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Find 160 × \\(0.5^{2}\\).</p>",
+                "solution": "<p>40</p><p>Half twice.</p>",
+                "marking": "<ul><li>B1 <p>40</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>A population begins at 70 and triples once. Find the new population.</p>",
+                "solution": "<p>210</p><p>Multiply by 3.</p>",
+                "marking": "<ul><li>B1 <p>210</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>How many complete 4-hour periods are in 28 hours?</p>",
+                "solution": "<p>7</p><p>Divide time by period length.</p>",
+                "marking": "<ul><li>B1 <p>7</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Find 650 after a single decrease of 40%.</p>",
+                "solution": "<p>390</p><p>Multiply by 0.6.</p>",
+                "marking": "<ul><li>B1 <p>390</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A quantity is halved twice from 360. Find the remainder.</p>",
+                "solution": "<p>90</p><p>Two halves make a quarter.</p>",
+                "marking": "<ul><li>B1 <p>90</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A count doubles once to 156. Find the original count.</p>",
+                "solution": "<p>78</p><p>Reverse by division.</p>",
+                "marking": "<ul><li>B1 <p>78</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Find the positive square root of 1.44.</p>",
+                "solution": "<p>1.2</p><p>\\(1.2^{2}\\) = 1.44.</p>",
+                "marking": "<ul><li>B1 <p>1.2</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Find the multiplier for an increase of 14%.</p>",
+        "solution": [
+          "<p>100% + 14% = 114% = 1.14.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Find the multiplier for a decrease of 35%.</p>",
+        "solution": [
+          "<p>100% − 35% = 65% = 0.65.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A value begins at 240 and grows by 25% per period for 3 periods. Find the value.</p>",
+        "solution": [
+          "<p>240 × \\(1.25^{3}\\) = 468.75.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Model A begins at 100 and adds 20 each period. Model B begins at 100 and increases by 20% per period. Compare after 3 periods.</p>",
+        "solution": [
+          "<p>A = 100 + 3 × 20 = 160. B = 100 × \\(1.2^{3}\\) = 172.8. Fixed percentage produces changing increments.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>A colony contains 45 cells and doubles every 4 hours. Find the number after 20 hours.</p>",
+        "solution": [
+          "<p>\\(\\frac{20}{4}\\) = 5 periods. Population = 45 × \\(2^{5}\\) = 1440.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 6",
+        "question": "<p>A population of 1500 grows by 8% per year for 2 years. Estimate to the nearest individual.</p>",
+        "solution": [
+          "<p>1500 × \\(1.08^{2}\\) = 1749.6, so 1750 individuals.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 7",
+        "question": "<p>A population grows from 200 by 30% for 2 periods. Find its increase.</p>",
+        "solution": [
+          "<p>Final = 200 × \\(1.3^{2}\\) = 338; increase = 138.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 8",
+        "question": "<p>A population starts at 480, grows by 50% and then by 20%. Find the final population.</p>",
+        "solution": [
+          "<p>Use the two successive factors: 480 × 1.5 × 1.2 = 864. The rates differ, so a single constant-rate power is not appropriate.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Multipliers and exponential models</p><p>Exponential model: \\(V_n\\) = \\(Am^{n}\\). The ratio of consecutive nonzero values is m.</p><p><strong>Avoid:</strong> Do not multiply by p/100 for the final amount; that gives the first change only. Do not add the percentages of successive periods.</p><p><strong>Exam tip:</strong> Write the multiplier with the correct sign of the rate, then raise it to the number of complete periods.</p><p>## Population growth and doubling</p><p>Find periods, choose multiplier, compute the power and interpret the result.</p><p><strong>Avoid:</strong> Do not use the elapsed hours as the power if the period lasts several hours. Do not round each intermediate population unless instructed.</p><p><strong>Exam tip:</strong> Show how the exponent comes from the period length. State whether the question asks for final population or change.</p>",
+      "checks": "<ul><li>Adding the same amount each period is a different model. In exponential growth the same factor acts on a growing quantity.</li><li>The exponent applies to the multiplier. If you put the initial amount and the multiplier in the brackets before taking a power, you also raise the initial amount.</li><li>Rounding the amount after each year changes the next year’s base and can shift the final answer.</li></ul>",
+      "examTip": "<p>Count from period zero and round only the last result.</p>"
+    }
+  },
+  "igcse-0580-exponential-growth-decay-decay": {
+    "sections": [
+      {
+        "id": "igcse-0580-exponential-growth-decay-decay-decay",
+        "title": "Depreciation and decay",
+        "label": "Depreciation and decay",
+        "minutes": 15,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Calculate remaining value after depreciation or proportional decay.</p><p>Calculate cumulative loss and half-life models.</p><p>Distinguish a fixed decrement from a fixed percentage.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Multipliers less than 1, powers, positive quantities.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Depreciation means a reduction in value. With annual depreciation p%, the amount retained each year is 100 − p percent, so \\(V_n=A(1-p/100)^n\\). For example 18% depreciation corresponds to m = 0.82.</p><p>In a model where a quantity halves every T days, use multiplier \\(\\frac{1}{2}\\) for each complete T-day period. The ideal model remains positive for positive A and 0 &lt; m &lt; 1; the values approach zero but do not become negative.</p><p>Total loss = initial − remaining. Total percentage loss = \\(100(1-m^n)\\%\\). A fixed amount of depreciation every year is a different, linear model.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/decay.svg",
+              "width": 340,
+              "height": 180,
+              "alt": "Depreciation and Half-life Lab",
+              "caption": "<p>Depreciation and Half-life Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-exponential-growth-decay-decay-decay-check",
+            "title": "Your turn",
+            "prompt": "<p>A vehicle initially worth &#36;1600 loses 25% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "700",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use the multiplier per period, not a fixed amount.</p>",
+            "solution": "<p>Remaining value = 900. Loss = original − remaining = 700 dollars.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Does a 50% decrease followed by a 50% increase restore the original value?</p><p>No: 0.5 × 1.5 = 0.75, so 75% remains.</p>"
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-decay-decay",
+            "lab": "decay",
+            "title": "Depreciation and Half-life Lab",
+            "controls": [
+              {
+                "key": "P",
+                "label": "Initial value",
+                "min": 200,
+                "max": 2000,
+                "step": 100,
+                "value": 1200
+              },
+              {
+                "key": "r",
+                "label": "Loss per period (%)",
+                "min": 10,
+                "max": 50,
+                "step": 5,
+                "value": 25
+              },
+              {
+                "key": "n",
+                "label": "Periods",
+                "min": 1,
+                "max": 8,
+                "step": 1,
+                "value": 4
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not use 0.2 as the remaining factor for 20% depreciation. Do not subtract p% of the original value repeatedly.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check whether the final amount is less than the initial amount, and answer the requested quantity (loss or remaining value).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>A &#36;6400 machine depreciates by 25% twice. Find value. &#36;3600</p><p>Mass 960 g halves four times. 60 g</p><p>Find total percentage loss after 20% decay twice. 36%</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Use the retention factor, then distinguish remaining amount and total loss.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>An instrument costs &#36;1800 and depreciates by 20% yearly. Find the value after 3 years.</p>",
+        "solution": [
+          "<p>Retention = 0.8. 1800 × \\(0.8^{3}\\) = &#36;921.60.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A mass of 560 g halves every 5 days. Find the mass after 15 days.</p>",
+        "solution": [
+          "<p>Three half-lives: 560 × \\(\\left(\\frac12\\right)^{3}\\) = 70 g.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A machine worth &#36;950 loses 30% of its value twice. Find the total loss.</p>",
+        "solution": [
+          "<p>Remaining = 950 × \\(0.7^{2}\\) = &#36;465.50. Loss = &#36;484.50.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>After three periods of 10% decay, find the percentage of the initial value lost.</p>",
+        "solution": [
+          "<p>Remaining proportion = \\(0.9^{3}\\) = 0.729. Loss = 100(1 − 0.729) = 27.1%.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Depreciation and decay</p><p>Use the retention factor, then distinguish remaining amount and total loss.</p><p><strong>Avoid:</strong> Do not use 0.2 as the remaining factor for 20% depreciation. Do not subtract p% of the original value repeatedly.</p><p><strong>Exam tip:</strong> Check whether the final amount is less than the initial amount, and answer the requested quantity (loss or remaining value).</p>",
+      "checks": "<ul><li>For a loss of \\(18\\%\\), a multiplier of \\(0.18\\) would keep only \\(18\\%\\). The model needs the multiplier \\(0.82\\).</li><li>Multiplying the loss rate by the number of periods ignores the fact that each loss acts on a different amount.</li><li>The annual percentage loss can stay the same while the amount lost in pounds becomes smaller.</li></ul>",
+      "examTip": "<p>Use the remaining fraction for the repeated multiplier.</p>"
+    }
+  },
+  "igcse-0580-exponential-growth-decay-recover-model": {
+    "sections": [
+      {
+        "id": "igcse-0580-exponential-growth-decay-recover-model-reverse",
+        "title": "Recovering the initial value and rate",
+        "label": "Recovering the initial value and rate",
+        "minutes": 15,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Recover an initial amount or a constant multiplier.</p><p>Determine a rate from a known overall multiplier.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Powers, roots, reverse percentages and comparisons.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>If final amount F = \\(Am^{n}\\), recover the initial amount by dividing: \\(A=\\frac{F}{m^n}\\). If the rate is unknown and A &gt; 0, n &gt; 0, use the positive root \\(m=\\sqrt[n]{F/A}\\). For growth the percentage is 100(m−1); for decay it is 100(1−m).</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/reverse.svg",
+              "width": 340,
+              "height": 135,
+              "alt": "Reverse Model Lab",
+              "caption": "<p>Reverse Model Lab</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-exponential-growth-decay-recover-model-reverse-check",
+            "title": "Your turn",
+            "prompt": "<p>A positive population model goes from 400 to 576 over 2 equal periods. Find the constant percentage growth per period.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Percentage",
+                "type": "number",
+                "expected": "20",
+                "igcse_format": {
+                  "kind": "percentage-value"
+                }
+              }
+            ],
+            "hint": "<p>Use the multiplier per period, not a fixed amount.</p>",
+            "solution": "<p>Overall factor = 1.44. Positive 2th root = 1.2. Growth = (1.2−1) × 100 = 20%.</p>"
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-recover-model-reverse",
+            "lab": "reverse",
+            "title": "Reverse Model Lab",
+            "controls": [
+              {
+                "key": "scenario",
+                "label": "Scenario number",
+                "min": 1,
+                "max": 11,
+                "step": 1,
+                "value": 7
+              },
+              {
+                "key": "r",
+                "label": "Signed rate (%)",
+                "min": -40,
+                "max": 40,
+                "step": 10,
+                "value": 20
+              },
+              {
+                "key": "n",
+                "label": "Periods",
+                "min": 2,
+                "max": 5,
+                "step": 1,
+                "value": 3
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Divide by the multiplier raised to the number of periods. Use the positive root for the multiplier.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>State the multiplier first and convert it to a percentage growth or depreciation rate.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Final 972 after 2 periods with multiplier 1.2. Find start. 675</p><p>A positive quantity grows by a factor 1.5625 in 2 periods. Find the rate. 25% per period</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Recover the initial value with \\(A=F/m^n\\). Recover the per-period multiplier with the positive root \\(m=\\sqrt[n]{F/A}\\). For growth, use \\(100(m-1)\\%\\). For decay, use \\(100(1-m)\\%\\).</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>After 2 periods of 20% growth a value is 720. Find the initial value.</p>",
+        "solution": [
+          "<p>720 ÷ \\(1.2^{2}\\) = 720 ÷ 1.44 = 500.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>An object falls from &#36;900 to &#36;576 in 2 equal years. Find its annual depreciation rate.</p>",
+        "solution": [
+          "<p>Overall factor \\(\\frac{576}{900}\\) = 0.64. Positive square root = 0.8. Depreciation = 20%.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>Recover the initial value with \\(A=F/m^n\\). Recover the per-period multiplier with the positive root \\(m=\\sqrt[n]{F/A}\\). For growth, use \\(100(m-1)\\%\\). For decay, use \\(100(1-m)\\%\\).</p>",
+      "checks": "<ul><li>A constant ratio may have increasing differences. Subtracting two readings gives a change in units and does not recover the multiplying factor.</li><li>Dividing by \\(m\\) just once undoes one period, even when the question gives a value many periods later.</li><li>Two models can agree at the first step and then separate. Matching the first change does not make the forecasts identical.</li></ul>",
+      "examTip": "<p>For a per-period factor, compare readings one period apart.</p>"
+    }
+  },
+  "igcse-0580-exponential-growth-decay-thresholds": {
+    "sections": [
+      {
+        "id": "igcse-0580-exponential-growth-decay-thresholds-threshold",
+        "title": "Finding the first qualifying period",
+        "label": "Finding the first qualifying period",
+        "minutes": 15,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Find the first complete period meeting a threshold without logarithms.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Powers, roots, reverse percentages and comparisons.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For a whole-period threshold, calculate consecutive values using the multiplier or a table. For an increasing model find the first n for which \\(V_n\\) &gt; target (or ≥, as stated); for a decreasing model use &lt; or ≤. Check both n−1 and n. If the target is already satisfied at n=0, the answer is zero.</p><p>For a growth model with m &gt; 1, a target greater than A will eventually be exceeded. For a positive decay model with 0 &lt; m &lt; 1, a positive target below A will eventually be crossed; zero is never reached exactly. Logarithms are not required. Use efficient successive powers.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/exponential-growth-decay/threshold.svg",
+              "width": 340,
+              "height": 180,
+              "alt": "First Period Threshold Explorer",
+              "caption": "<p>First Period Threshold Explorer</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-exponential-growth-decay-thresholds-threshold-check",
+            "title": "Your turn",
+            "prompt": "<p>A quantity starts at 100 and increases by 100% each period. Find the first whole number of periods when it is strictly above 700. Show the preceding and qualifying values.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "3",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Use the multiplier per period, not a fixed amount.</p>",
+            "solution": "<p>Use multiplier 2. Period 2: 400; period 3: 800. Since the model is monotonic, the first qualifying period is 3.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>A decay model starts below a threshold. What is the first nonnegative period satisfying “below”?</p><p>Period 0 already satisfies it.</p>"
+          },
+          {
+            "kind": "growthDecayLab",
+            "id": "igcse-0580-exponential-growth-decay-thresholds-threshold",
+            "lab": "threshold",
+            "title": "First Period Threshold Explorer",
+            "controls": [
+              {
+                "key": "mode",
+                "label": "Mode",
+                "values": [
+                  "growth",
+                  "decay"
+                ],
+                "value": "decay"
+              },
+              {
+                "key": "r",
+                "label": "Rate (%)",
+                "min": 10,
+                "max": 50,
+                "step": 10,
+                "value": 30
+              },
+              {
+                "key": "target",
+                "label": "Target as % of initial",
+                "min": 20,
+                "max": 180,
+                "step": 20,
+                "value": 60
+              },
+              {
+                "key": "strict",
+                "label": "Threshold",
+                "values": [
+                  "strict",
+                  "inclusive"
+                ],
+                "value": "strict"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not divide by a single multiplier when several periods are involved. Take the positive root. Distinguish strict inequalities from inclusive thresholds.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>For threshold questions show adjacent periods. This justifies the first whole-period answer without using logarithms.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Start 300, double per period. First period strictly above 1200? 3</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Reverse by dividing by \\(m^{n}\\); recover m via a positive root; use consecutive model values for thresholds.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-growth-decay-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Non-calculator. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-growth-decay-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch17-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A collection of stamps is valued at &#36;500. Its estimated value increases by 20% per year. Find its value after 3 complete years in dollars.</p>",
+                "solution": "<p>864</p><p>Multiplier 1.2. Value = 500 × 1.2^3 = 864 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds growth multiplier.</p></li><li>B1 <p>m2. Uses power for all periods.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A piece of equipment costs &#36;4000 new. Its value depreciates by 20% per year. Calculate its value after 2 years in dollars.</p>",
+                "solution": "<p>2560</p><p>Retention factor = 0.8. Multiply original value by 0.8^2. Value = &#36;2560.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Applies repeated decrease.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A model colony starts with 65 organisms and doubles every 7 hours. Find its size after 21 hours.</p>",
+                "solution": "<p>520</p><p>Number of periods = \\(\\frac{21}{7}\\) = 3. Population = 65 × 2^3 = 520.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds number of periods.</p></li><li>B1 <p>m2. Uses correct doubling power.</p></li><li>A1 <p>m3. Correct population. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A substance has mass 864 g and halves every 4 days in a model. Find its mass after 12 days in grams.</p>",
+                "solution": "<p>108</p><p>3 periods. Mass = 864 × (\\(\\frac{1}{2}\\))^3 = 108 g.</p>",
+                "marking": "<ul><li>M1 <p>m1. Calculates number of halvings.</p></li><li>B1 <p>m2. Uses repeated factor \\(\\frac{1}{2}\\).</p></li><li>A1 <p>m3. Correct remaining mass. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A reservoir holds 2000 litres at the start of a monitoring model. Its volume grows by 10% per period for 2 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>420</p><p>Final = 2420 L. Increase = final − 2000 = 420 L.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses growth multiplier raised to correct power.</p></li><li>B1 <p>m2. Finds final amount.</p></li><li>A1 <p>m3. Subtracts original quantity. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A vehicle initially worth &#36;960 loses 25% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+                "solution": "<p>420</p><p>Remaining value = 540. Loss = original − remaining = 420 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses correct decay multiplier.</p></li><li>B1 <p>m2. Calculates remaining value.</p></li><li>A1 <p>m3. Subtracts in correct direction. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>After 2 periods of 25% growth each period, a quantity has value 625. Calculate its initial value.</p>",
+                "solution": "<p>400</p><p>Initial × 1.25^2 = 625. Divide by 1.5625 to find 400.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms full growth multiplier.</p></li><li>B1 <p>m2. Divides final value by multiplier power.</p></li><li>A1 <p>m3. Correct initial value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A machine has value &#36;1536 after 2 years of 20% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>2400</p><p>Original × 0.8^2 = 1536. Original = 1536 ÷ 0.64 = 2400.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Reverses all periods by division.</p></li><li>A1 <p>m3. Correct original price. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A positive population model goes from 125 to 216 over 3 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>20</p><p>Overall factor = 1.728. Positive 3th root = 1.2. Growth = (1.2−1) × 100 = 20%.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds overall ratio final/initial.</p></li><li>B1 <p>m2. Takes positive root for the number of periods.</p></li><li>A1 <p>m3. Converts multiplier to percentage increase. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A quantity starts at 640 and decreases by 50% each period. Find the first whole number of periods when it is strictly below 70. Show the preceding and qualifying values.</p>",
+                "solution": "<p>4</p><p>Use multiplier 0.5. Period 3: 80; period 4: 40. Since the model is monotonic, the first qualifying period is 4.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms correct multiplier.</p></li><li>B1 <p>m2. Shows preceding and qualifying values.</p></li><li>A1 <p>m3. Correct first whole period. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          2
+        ]
+      },
+      {
+        "id": "0580-growth-decay-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Calculator permitted. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-growth-decay-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch17-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A collection of stamps is valued at &#36;2350. Its estimated value increases by 7% per year. Find its value after 6 complete years in dollars to 2 d.p.</p>",
+                "solution": "<p>3526.72</p><p>Multiplier 1.07. Value = 2350 × 1.07^6 = 3526.72 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds growth multiplier.</p></li><li>B1 <p>m2. Uses power for all periods.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A piece of equipment costs &#36;18450 new. Its value depreciates by 13% per year. Calculate its value after 4 years in dollars to 2 d.p.</p>",
+                "solution": "<p>10569.96</p><p>Retention factor = 0.87. Multiply original value by 0.87^4. Value = &#36;10569.96.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Applies repeated decrease.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A model colony starts with 185 organisms and doubles every 2 hours. Find its size after 16 hours.</p>",
+                "solution": "<p>47360</p><p>Number of periods = \\(\\frac{16}{2}\\) = 8. Population = 185 × 2^8 = 47360.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds number of periods.</p></li><li>B1 <p>m2. Uses correct doubling power.</p></li><li>A1 <p>m3. Correct population. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A substance has mass 755 g and halves every 3 days in a model. Find its mass after 15 days in grams to 3 d.p.</p>",
+                "solution": "<p>23.594</p><p>5 periods. Mass = 755 × (\\(\\frac{1}{2}\\))^5 = 23.594 g.</p>",
+                "marking": "<ul><li>M1 <p>m1. Calculates number of halvings.</p></li><li>B1 <p>m2. Uses repeated factor \\(\\frac{1}{2}\\).</p></li><li>A1 <p>m3. Correct remaining mass. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A reservoir holds 940 litres at the start of a monitoring model. Its volume grows by 11% per period for 5 periods. Calculate the increase in litres to 2 d.p.</p>",
+                "solution": "<p>643.95</p><p>Final = 1583.954665794 L. Increase = final − 940 = 643.95 L.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses growth multiplier raised to correct power.</p></li><li>B1 <p>m2. Finds final amount.</p></li><li>A1 <p>m3. Subtracts original quantity. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A vehicle initially worth &#36;21650 loses 17% of its value each year. Calculate the total loss in value over 5 years in dollars to 2 d.p.</p>",
+                "solution": "<p>13121.98</p><p>Remaining value = 8528.022992095. Loss = original − remaining = 13121.98 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses correct decay multiplier.</p></li><li>B1 <p>m2. Calculates remaining value.</p></li><li>A1 <p>m3. Subtracts in correct direction. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>After 3 periods of 12% growth each period, a quantity has value 878.08. Calculate its initial value.</p>",
+                "solution": "<p>625</p><p>Initial × 1.12^3 = 878.08. Divide by 1.404928 to find 625.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms full growth multiplier.</p></li><li>B1 <p>m2. Divides final value by multiplier power.</p></li><li>A1 <p>m3. Correct initial value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A machine has value &#36;1124.4288 after 3 years of 12% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>1650</p><p>Original × 0.88^3 = 1124.4288. Original = 1124.4288 ÷ 0.681472 = 1650.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Reverses all periods by division.</p></li><li>A1 <p>m3. Correct original price. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A positive population model goes from 1800 to 2448.880128 over 4 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>8</p><p>Overall factor = 1.36048896. Positive 4th root = 1.08. Growth = (1.08−1) × 100 = 8%.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds overall ratio final/initial.</p></li><li>B1 <p>m2. Takes positive root for the number of periods.</p></li><li>A1 <p>m3. Converts multiplier to percentage increase. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A quantity starts at 1800 and decreases by 12% each period. Find the first whole number of periods when it is strictly below 1000. Show the preceding and qualifying values.</p>",
+                "solution": "<p>5</p><p>Use multiplier 0.88. Period 4: 1079.451648; period 5: 949.91745024. Since the model is monotonic, the first qualifying period is 5.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms correct multiplier.</p></li><li>B1 <p>m2. Shows preceding and qualifying values.</p></li><li>A1 <p>m3. Correct first whole period. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          4
+        ]
+      },
+      {
+        "id": "0580-growth-decay-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-growth-decay-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-ch17-v1-035",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>A collection of stamps is valued at &#36;1250. Its estimated value increases by 20% per year. Find its value after 2 complete years in dollars.</p>",
+                "solution": "<p>1800</p><p>Multiplier 1.2. Value = 1250 × 1.2^2 = 1800 dollars.</p>",
+                "marking": "<ul><li>B1 <p>1800</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-036",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>A collection of stamps is valued at &#36;800. Its estimated value increases by 10% per year. Find its value after 3 complete years in dollars.</p>",
+                "solution": "<p>1064.8</p><p>Multiplier 1.1. Value = 800 × 1.1^3 = 1064.8 dollars.</p>",
+                "marking": "<ul><li>B1 <p>1064.8</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-037",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>A collection of stamps is valued at &#36;1600. Its estimated value increases by 25% per year. Find its value after 2 complete years in dollars.</p>",
+                "solution": "<p>2500</p><p>Multiplier 1.25. Value = 1600 × 1.25^2 = 2500 dollars.</p>",
+                "marking": "<ul><li>B1 <p>2500</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-038",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>A piece of equipment costs &#36;4800 new. Its value depreciates by 25% per year. Calculate its value after 2 years in dollars.</p>",
+                "solution": "<p>2700</p><p>Retention factor = 0.75. Multiply original value by 0.75^2. Value = &#36;2700.</p>",
+                "marking": "<ul><li>B1 <p>2700</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-039",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>A piece of equipment costs &#36;1250 new. Its value depreciates by 20% per year. Calculate its value after 3 years in dollars.</p>",
+                "solution": "<p>640</p><p>Retention factor = 0.8. Multiply original value by 0.8^3. Value = &#36;640.</p>",
+                "marking": "<ul><li>B1 <p>640</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-040",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>A piece of equipment costs &#36;960 new. Its value depreciates by 50% per year. Calculate its value after 2 years in dollars.</p>",
+                "solution": "<p>240</p><p>Retention factor = 0.5. Multiply original value by 0.5^2. Value = &#36;240.</p>",
+                "marking": "<ul><li>B1 <p>240</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-041",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>A model colony starts with 35 organisms and doubles every 3 hours. Find its size after 12 hours.</p>",
+                "solution": "<p>560</p><p>Number of periods = \\(\\frac{12}{3}\\) = 4. Population = 35 × 2^4 = 560.</p>",
+                "marking": "<ul><li>B1 <p>560</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-042",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A model colony starts with 48 organisms and doubles every 2 hours. Find its size after 10 hours.</p>",
+                "solution": "<p>1536</p><p>Number of periods = \\(\\frac{10}{2}\\) = 5. Population = 48 × 2^5 = 1536.</p>",
+                "marking": "<ul><li>B1 <p>1536</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-043",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A model colony starts with 96 organisms and doubles every 6 hours. Find its size after 18 hours.</p>",
+                "solution": "<p>768</p><p>Number of periods = \\(\\frac{18}{6}\\) = 3. Population = 96 × 2^3 = 768.</p>",
+                "marking": "<ul><li>B1 <p>768</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-044",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>A substance has mass 384 g and halves every 5 days in a model. Find its mass after 15 days in grams.</p>",
+                "solution": "<p>48</p><p>3 periods. Mass = 384 × (\\(\\frac{1}{2}\\))^3 = 48 g.</p>",
+                "marking": "<ul><li>B1 <p>48</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-045",
+                "title": "Question 11",
+                "marks": 1,
+                "question": "<p>A substance has mass 920 g and halves every 4 days in a model. Find its mass after 8 days in grams.</p>",
+                "solution": "<p>230</p><p>2 periods. Mass = 920 × (\\(\\frac{1}{2}\\))^2 = 230 g.</p>",
+                "marking": "<ul><li>B1 <p>230</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-046",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>A substance has mass 640 g and halves every 2 days in a model. Find its mass after 10 days in grams.</p>",
+                "solution": "<p>20</p><p>5 periods. Mass = 640 × (\\(\\frac{1}{2}\\))^5 = 20 g.</p>",
+                "marking": "<ul><li>B1 <p>20</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-047",
+                "title": "Question 13",
+                "marks": 1,
+                "question": "<p>A reservoir holds 250 litres at the start of a monitoring model. Its volume grows by 20% per period for 2 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>110</p><p>Final = 360 L. Increase = final − 250 = 110 L.</p>",
+                "marking": "<ul><li>B1 <p>110</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-048",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>A reservoir holds 640 litres at the start of a monitoring model. Its volume grows by 25% per period for 2 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>360</p><p>Final = 1000 L. Increase = final − 640 = 360 L.</p>",
+                "marking": "<ul><li>B1 <p>360</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-049",
+                "title": "Question 15",
+                "marks": 1,
+                "question": "<p>A reservoir holds 1200 litres at the start of a monitoring model. Its volume grows by 10% per period for 3 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>397.2</p><p>Final = 1597.2 L. Increase = final − 1200 = 397.2 L.</p>",
+                "marking": "<ul><li>B1 <p>397.2</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-050",
+                "title": "Question 16",
+                "marks": 1,
+                "question": "<p>A vehicle initially worth &#36;1600 loses 25% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+                "solution": "<p>700</p><p>Remaining value = 900. Loss = original − remaining = 700 dollars.</p>",
+                "marking": "<ul><li>B1 <p>700</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-051",
+                "title": "Question 17",
+                "marks": 1,
+                "question": "<p>A vehicle initially worth &#36;480 loses 50% of its value each year. Calculate the total loss in value over 3 years in dollars.</p>",
+                "solution": "<p>420</p><p>Remaining value = 60. Loss = original − remaining = 420 dollars.</p>",
+                "marking": "<ul><li>B1 <p>420</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-052",
+                "title": "Question 18",
+                "marks": 1,
+                "question": "<p>A vehicle initially worth &#36;750 loses 20% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+                "solution": "<p>270</p><p>Remaining value = 480. Loss = original − remaining = 270 dollars.</p>",
+                "marking": "<ul><li>B1 <p>270</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-053",
+                "title": "Question 19",
+                "marks": 1,
+                "question": "<p>After 2 periods of 20% growth each period, a quantity has value 360. Calculate its initial value.</p>",
+                "solution": "<p>250</p><p>Initial × 1.2^2 = 360. Divide by 1.44 to find 250.</p>",
+                "marking": "<ul><li>B1 <p>250</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-054",
+                "title": "Question 20",
+                "marks": 1,
+                "question": "<p>After 2 periods of 10% growth each period, a quantity has value 605. Calculate its initial value.</p>",
+                "solution": "<p>500</p><p>Initial × 1.1^2 = 605. Divide by 1.21 to find 500.</p>",
+                "marking": "<ul><li>B1 <p>500</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-055",
+                "title": "Question 21",
+                "marks": 1,
+                "question": "<p>After 2 periods of 25% growth each period, a quantity has value 500. Calculate its initial value.</p>",
+                "solution": "<p>320</p><p>Initial × 1.25^2 = 500. Divide by 1.5625 to find 320.</p>",
+                "marking": "<ul><li>B1 <p>320</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-056",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>A machine has value &#36;360 after 2 years of 25% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>640</p><p>Original × 0.75^2 = 360. Original = 360 ÷ 0.5625 = 640.</p>",
+                "marking": "<ul><li>B1 <p>640</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-057",
+                "title": "Question 23",
+                "marks": 1,
+                "question": "<p>A machine has value &#36;614.4 after 3 years of 20% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>1200</p><p>Original × 0.8^3 = 614.4. Original = 614.4 ÷ 0.512 = 1200.</p>",
+                "marking": "<ul><li>B1 <p>1200</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-058",
+                "title": "Question 24",
+                "marks": 1,
+                "question": "<p>A machine has value &#36;90 after 2 years of 50% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>360</p><p>Original × 0.5^2 = 90. Original = 90 ÷ 0.25 = 360.</p>",
+                "marking": "<ul><li>B1 <p>360</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-059",
+                "title": "Question 25",
+                "marks": 1,
+                "question": "<p>A positive population model goes from 400 to 576 over 2 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>20</p><p>Overall factor = 1.44. Positive 2th root = 1.2. Growth = (1.2−1) × 100 = 20%.</p>",
+                "marking": "<ul><li>B1 <p>20</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-060",
+                "title": "Question 26",
+                "marks": 1,
+                "question": "<p>A positive population model goes from 320 to 500 over 2 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>25</p><p>Overall factor = 1.5625. Positive 2th root = 1.25. Growth = (1.25−1) × 100 = 25%.</p>",
+                "marking": "<ul><li>B1 <p>25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-061",
+                "title": "Question 27",
+                "marks": 1,
+                "question": "<p>A positive population model goes from 120 to 405 over 3 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>50</p><p>Overall factor = 3.375. Positive 3th root = 1.5. Growth = (1.5−1) × 100 = 50%.</p>",
+                "marking": "<ul><li>B1 <p>50</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-062",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>A quantity starts at 100 and increases by 100% each period. Find the first whole number of periods when it is strictly above 700. Show the preceding and qualifying values.</p>",
+                "solution": "<p>3</p><p>Use multiplier 2. Period 2: 400; period 3: 800. Since the model is monotonic, the first qualifying period is 3.</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-063",
+                "title": "Question 29",
+                "marks": 1,
+                "question": "<p>A quantity starts at 625 and decreases by 20% each period. Find the first whole number of periods when it is strictly below 350. Show the preceding and qualifying values.</p>",
+                "solution": "<p>3</p><p>Use multiplier 0.8. Period 2: 400; period 3: 320. Since the model is monotonic, the first qualifying period is 3.</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-064",
+                "title": "Question 30",
+                "marks": 1,
+                "question": "<p>A quantity starts at 80 and increases by 50% each period. Find the first whole number of periods when it is strictly above 500. Show the preceding and qualifying values.</p>",
+                "solution": "<p>5</p><p>Use multiplier 1.5. Period 4: 405; period 5: 607.5. Since the model is monotonic, the first qualifying period is 5.</p>",
+                "marking": "<ul><li>B1 <p>5</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-065",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>Two models begin at 120. A adds 20% of the initial amount each period; B increases by 20% of its current amount. Find B minus A after 2 periods.</p>",
+                "solution": "<p>4.8</p><p>A = 168. B = 172.8. Difference = 4.8.</p>",
+                "marking": "<ul><li>B1 <p>4.8</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-066",
+                "title": "Question 32",
+                "marks": 1,
+                "question": "<p>Two models begin at 250. A adds 40% of the initial amount each period; B increases by 40% of its current amount. Find B minus A after 2 periods.</p>",
+                "solution": "<p>40</p><p>A = 450. B = 490. Difference = 40.</p>",
+                "marking": "<ul><li>B1 <p>40</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-067",
+                "title": "Question 33",
+                "marks": 1,
+                "question": "<p>Two models begin at 640. A adds 25% of the initial amount each period; B increases by 25% of its current amount. Find B minus A after 2 periods.</p>",
+                "solution": "<p>40</p><p>A = 960. B = 1000. Difference = 40.</p>",
+                "marking": "<ul><li>B1 <p>40</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-068",
+                "title": "Question 34",
+                "marks": 1,
+                "question": "<p>A population of 200 increases by 20% in one period and decreases by 25% in the next. Find the final value.</p>",
+                "solution": "<p>180</p><p>First multiplier 1.2, second 0.75. Multiply both: 180.</p>",
+                "marking": "<ul><li>B1 <p>180</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-069",
+                "title": "Question 35",
+                "marks": 1,
+                "question": "<p>A population of 480 increases by 25% in one period and decreases by 20% in the next. Find the final value.</p>",
+                "solution": "<p>480</p><p>First multiplier 1.25, second 0.8. Multiply both: 480.</p>",
+                "marking": "<ul><li>B1 <p>480</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-070",
+                "title": "Question 36",
+                "marks": 1,
+                "question": "<p>A population of 500 increases by 40% in one period and decreases by 10% in the next. Find the final value.</p>",
+                "solution": "<p>630</p><p>First multiplier 1.4, second 0.9. Multiply both: 630.</p>",
+                "marking": "<ul><li>B1 <p>630</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-071",
+                "title": "Question 37",
+                "marks": 1,
+                "question": "<p>A store loses 20% of its remaining stock through waste each week, with no restocking. What percentage of the initial stock is lost after 3 weeks?</p>",
+                "solution": "<p>48.8</p><p>Remaining percentage = 51.2%. Loss = 100 − remaining percentage = 48.8%.</p>",
+                "marking": "<ul><li>B1 <p>48.8</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-072",
+                "title": "Question 38",
+                "marks": 1,
+                "question": "<p>A store loses 25% of its remaining stock through waste each week, with no restocking. What percentage of the initial stock is lost after 2 weeks?</p>",
+                "solution": "<p>43.75</p><p>Remaining percentage = 56.25%. Loss = 100 − remaining percentage = 43.75%.</p>",
+                "marking": "<ul><li>B1 <p>43.75</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-073",
+                "title": "Question 39",
+                "marks": 1,
+                "question": "<p>A store loses 50% of its remaining stock through waste each week, with no restocking. What percentage of the initial stock is lost after 3 weeks?</p>",
+                "solution": "<p>87.5</p><p>Remaining percentage = 12.5%. Loss = 100 − remaining percentage = 87.5%.</p>",
+                "marking": "<ul><li>B1 <p>87.5</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-074",
+                "title": "Question 40",
+                "marks": 1,
+                "question": "<p>A value decreases from 800 to 512 in 2 equal periods. Find the constant percentage decrease per period.</p>",
+                "solution": "<p>20</p><p>Overall retention 0.64. Positive 2th root = 0.8. Decrease = 100(1−0.8) = 20%.</p>",
+                "marking": "<ul><li>B1 <p>20</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-075",
+                "title": "Question 41",
+                "marks": 1,
+                "question": "<p>A value decreases from 1600 to 900 in 2 equal periods. Find the constant percentage decrease per period.</p>",
+                "solution": "<p>25</p><p>Overall retention 0.5625. Positive 2th root = 0.75. Decrease = 100(1−0.75) = 25%.</p>",
+                "marking": "<ul><li>B1 <p>25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-076",
+                "title": "Question 42",
+                "marks": 1,
+                "question": "<p>A value decreases from 500 to 180 in 2 equal periods. Find the constant percentage decrease per period.</p>",
+                "solution": "<p>40</p><p>Overall retention 0.36. Positive 2th root = 0.6. Decrease = 100(1−0.6) = 40%.</p>",
+                "marking": "<ul><li>B1 <p>40</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-077",
+                "title": "Question 43",
+                "marks": 3,
+                "question": "<p>A collection of stamps is valued at &#36;320. Its estimated value increases by 50% per year. Find its value after 3 complete years in dollars.</p>",
+                "solution": "<p>1080</p><p>Multiplier 1.5. Value = 320 × 1.5^3 = 1080 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds growth multiplier.</p></li><li>B1 <p>m2. Uses power for all periods.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-078",
+                "title": "Question 44",
+                "marks": 3,
+                "question": "<p>A collection of stamps is valued at &#36;2500. Its estimated value increases by 20% per year. Find its value after 2 complete years in dollars.</p>",
+                "solution": "<p>3600</p><p>Multiplier 1.2. Value = 2500 × 1.2^2 = 3600 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds growth multiplier.</p></li><li>B1 <p>m2. Uses power for all periods.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-079",
+                "title": "Question 45",
+                "marks": 3,
+                "question": "<p>A piece of equipment costs &#36;16000 new. Its value depreciates by 10% per year. Calculate its value after 2 years in dollars.</p>",
+                "solution": "<p>12960</p><p>Retention factor = 0.9. Multiply original value by 0.9^2. Value = &#36;12960.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Applies repeated decrease.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-080",
+                "title": "Question 46",
+                "marks": 3,
+                "question": "<p>A piece of equipment costs &#36;7200 new. Its value depreciates by 25% per year. Calculate its value after 3 years in dollars.</p>",
+                "solution": "<p>3037.5</p><p>Retention factor = 0.75. Multiply original value by 0.75^3. Value = &#36;3037.5.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Applies repeated decrease.</p></li><li>A1 <p>m3. Correct final value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-081",
+                "title": "Question 47",
+                "marks": 3,
+                "question": "<p>A model colony starts with 75 organisms and doubles every 5 hours. Find its size after 20 hours.</p>",
+                "solution": "<p>1200</p><p>Number of periods = \\(\\frac{20}{5}\\) = 4. Population = 75 × 2^4 = 1200.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds number of periods.</p></li><li>B1 <p>m2. Uses correct doubling power.</p></li><li>A1 <p>m3. Correct population. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-082",
+                "title": "Question 48",
+                "marks": 3,
+                "question": "<p>A model colony starts with 18 organisms and doubles every 4 hours. Find its size after 24 hours.</p>",
+                "solution": "<p>1152</p><p>Number of periods = \\(\\frac{24}{4}\\) = 6. Population = 18 × 2^6 = 1152.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds number of periods.</p></li><li>B1 <p>m2. Uses correct doubling power.</p></li><li>A1 <p>m3. Correct population. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-083",
+                "title": "Question 49",
+                "marks": 3,
+                "question": "<p>A substance has mass 1560 g and halves every 6 days in a model. Find its mass after 18 days in grams.</p>",
+                "solution": "<p>195</p><p>3 periods. Mass = 1560 × (\\(\\frac{1}{2}\\))^3 = 195 g.</p>",
+                "marking": "<ul><li>M1 <p>m1. Calculates number of halvings.</p></li><li>B1 <p>m2. Uses repeated factor \\(\\frac{1}{2}\\).</p></li><li>A1 <p>m3. Correct remaining mass. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-084",
+                "title": "Question 50",
+                "marks": 3,
+                "question": "<p>A substance has mass 3200 g and halves every 7 days in a model. Find its mass after 28 days in grams.</p>",
+                "solution": "<p>200</p><p>4 periods. Mass = 3200 × (\\(\\frac{1}{2}\\))^4 = 200 g.</p>",
+                "marking": "<ul><li>M1 <p>m1. Calculates number of halvings.</p></li><li>B1 <p>m2. Uses repeated factor \\(\\frac{1}{2}\\).</p></li><li>A1 <p>m3. Correct remaining mass. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-085",
+                "title": "Question 51",
+                "marks": 3,
+                "question": "<p>A reservoir holds 360 litres at the start of a monitoring model. Its volume grows by 50% per period for 2 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>450</p><p>Final = 810 L. Increase = final − 360 = 450 L.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses growth multiplier raised to correct power.</p></li><li>B1 <p>m2. Finds final amount.</p></li><li>A1 <p>m3. Subtracts original quantity. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-086",
+                "title": "Question 52",
+                "marks": 3,
+                "question": "<p>A reservoir holds 810 litres at the start of a monitoring model. Its volume grows by 20% per period for 2 periods. Calculate the increase in litres.</p>",
+                "solution": "<p>356.4</p><p>Final = 1166.4 L. Increase = final − 810 = 356.4 L.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses growth multiplier raised to correct power.</p></li><li>B1 <p>m2. Finds final amount.</p></li><li>A1 <p>m3. Subtracts original quantity. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-087",
+                "title": "Question 53",
+                "marks": 3,
+                "question": "<p>A vehicle initially worth &#36;15000 loses 10% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+                "solution": "<p>2850</p><p>Remaining value = 12150. Loss = original − remaining = 2850 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses correct decay multiplier.</p></li><li>B1 <p>m2. Calculates remaining value.</p></li><li>A1 <p>m3. Subtracts in correct direction. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-088",
+                "title": "Question 54",
+                "marks": 3,
+                "question": "<p>A vehicle initially worth &#36;2000 loses 40% of its value each year. Calculate the total loss in value over 2 years in dollars.</p>",
+                "solution": "<p>1280</p><p>Remaining value = 720. Loss = original − remaining = 1280 dollars.</p>",
+                "marking": "<ul><li>M1 <p>m1. Uses correct decay multiplier.</p></li><li>B1 <p>m2. Calculates remaining value.</p></li><li>A1 <p>m3. Subtracts in correct direction. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-089",
+                "title": "Question 55",
+                "marks": 3,
+                "question": "<p>After 3 periods of 50% growth each period, a quantity has value 270. Calculate its initial value.</p>",
+                "solution": "<p>80</p><p>Initial × 1.5^3 = 270. Divide by 3.375 to find 80.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms full growth multiplier.</p></li><li>B1 <p>m2. Divides final value by multiplier power.</p></li><li>A1 <p>m3. Correct initial value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-090",
+                "title": "Question 56",
+                "marks": 3,
+                "question": "<p>After 3 periods of 20% growth each period, a quantity has value 1728. Calculate its initial value.</p>",
+                "solution": "<p>1000</p><p>Initial × 1.2^3 = 1728. Divide by 1.728 to find 1000.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms full growth multiplier.</p></li><li>B1 <p>m2. Divides final value by multiplier power.</p></li><li>A1 <p>m3. Correct initial value. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-091",
+                "title": "Question 57",
+                "marks": 3,
+                "question": "<p>A machine has value &#36;648 after 2 years of 10% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>800</p><p>Original × 0.9^2 = 648. Original = 648 ÷ 0.81 = 800.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Reverses all periods by division.</p></li><li>A1 <p>m3. Correct original price. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-092",
+                "title": "Question 58",
+                "marks": 3,
+                "question": "<p>A machine has value &#36;1800 after 2 years of 40% annual depreciation. Calculate the original price in dollars.</p>",
+                "solution": "<p>5000</p><p>Original × 0.6^2 = 1800. Original = 1800 ÷ 0.36 = 5000.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds retention factor.</p></li><li>B1 <p>m2. Reverses all periods by division.</p></li><li>A1 <p>m3. Correct original price. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-093",
+                "title": "Question 59",
+                "marks": 3,
+                "question": "<p>A positive population model goes from 900 to 1089 over 2 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>10</p><p>Overall factor = 1.21. Positive 2th root = 1.1. Growth = (1.1−1) × 100 = 10%.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds overall ratio final/initial.</p></li><li>B1 <p>m2. Takes positive root for the number of periods.</p></li><li>A1 <p>m3. Converts multiplier to percentage increase. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-094",
+                "title": "Question 60",
+                "marks": 3,
+                "question": "<p>A positive population model goes from 500 to 980 over 2 equal periods. Find the constant percentage growth per period.</p>",
+                "solution": "<p>40</p><p>Overall factor = 1.96. Positive 2th root = 1.4. Growth = (1.4−1) × 100 = 40%.</p>",
+                "marking": "<ul><li>M1 <p>m1. Finds overall ratio final/initial.</p></li><li>B1 <p>m2. Takes positive root for the number of periods.</p></li><li>A1 <p>m3. Converts multiplier to percentage increase. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-095",
+                "title": "Question 61",
+                "marks": 3,
+                "question": "<p>A quantity starts at 400 and decreases by 50% each period. Find the first whole number of periods when it is strictly below 80. Show the preceding and qualifying values.</p>",
+                "solution": "<p>3</p><p>Use multiplier 0.5. Period 2: 100; period 3: 50. Since the model is monotonic, the first qualifying period is 3.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms correct multiplier.</p></li><li>B1 <p>m2. Shows preceding and qualifying values.</p></li><li>A1 <p>m3. Correct first whole period. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-096",
+                "title": "Question 62",
+                "marks": 3,
+                "question": "<p>A quantity starts at 150 and increases by 100% each period. Find the first whole number of periods when it is strictly above 1100. Show the preceding and qualifying values.</p>",
+                "solution": "<p>3</p><p>Use multiplier 2. Period 2: 600; period 3: 1200. Since the model is monotonic, the first qualifying period is 3.</p>",
+                "marking": "<ul><li>M1 <p>m1. Forms correct multiplier.</p></li><li>B1 <p>m2. Shows preceding and qualifying values.</p></li><li>A1 <p>m3. Correct first whole period. Depends on m1.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-097",
+                "title": "Question 63",
+                "marks": 4,
+                "question": "<p>The number of trees in a model reserve begins at 720 and increases by 15% each year. (a) Write a formula for the estimated number T after n years. (b) Calculate T after 3 years to the nearest whole tree.</p>",
+                "solution": "<p>(a) T = 720 × \\(1.15^{n}\\); (b) 1095</p><p>(a) Multiply by 1.15 every year. (b) 720×\\(1.15^{3}\\) = 1095.03, so 1095.</p>",
+                "marking": "<ul><li>B1 <p>m1. (a) 720 as starting value.</p></li><li>B1 <p>m2. (a) Multiplier 1.15 raised to n.</p></li><li>M1 <p>m3. (b) Substitutes n=3 into model.</p></li><li>A1 <p>m4. (b) 1095. Depends on m3.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-098",
+                "title": "Question 64",
+                "marks": 6,
+                "question": "<p>A machine loses 12% of its value each year. It costs &#36;10 500 new. (a) Calculate the loss in value after 2 years. (b) Find the first complete year when the value is strictly below &#36;7000. Show adjacent years.</p>",
+                "solution": "<p>(a) &#36;2368.80; (b) 4</p><p>(a) Remaining=10500×\\(0.88^{2}\\)=8131.20. Loss=2368.80. (b) Year 3: 7155.456, year 4: 6296.80128. First qualifying year 4.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Uses \\(0.88^{2}\\).</p></li><li>M1 <p>m2. (a) Subtracts from initial value.</p></li><li>A1 <p>m3. (a) 2368.80 Depends on m2.</p></li><li>M1 <p>m4. (b) Uses successive powers.</p></li><li>B1 <p>m5. (b) Shows years 3 and 4 straddling threshold.</p></li><li>A1 <p>m6. (b) 4 Depends on m4.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-099",
+                "title": "Question 65",
+                "marks": 5,
+                "question": "<p>A data set begins at 640 and reaches 1000 after 2 equal growth periods. (a) Find the growth percentage per period. (b) If the same model continues, calculate the value after 4 periods.</p>",
+                "solution": "<p>(a) 25%; (b) 1562.5</p><p>(a) \\(\\frac{1000}{640}\\)=1.5625. Positive square root=1.25, giving 25%. (b) 640×\\(1.25^{4}\\)=1562.5.</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Forms ratio.</p></li><li>M1 <p>m2. (a) Takes positive square root.</p></li><li>A1 <p>m3. (a) 25%. Depends on m2.</p></li><li>M1 <p>m4. (b) Uses the multiplier to the fourth power.</p></li><li>A1 <p>m5. (b) 1562.5. Depends on m4.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch17-v1-100",
+                "title": "Question 66",
+                "marks": 5,
+                "question": "<p>A cooling model starts at 400 units and halves each 5 minutes. (a) Write the value V after n complete five-minute periods. (b) Find the earliest recorded minute when V is strictly below 25, if measurements occur every five minutes.</p>",
+                "solution": "<p>(a) V = 400 × \\(\\left(\\frac12\\right)^{n}\\); (b) 25 minutes</p><p>(a) Each period retains half the previous value. (b) At n=4, V=25; at n=5, V=12.5. Strictly below requires 5 periods, 5×5=25 min.</p>",
+                "marking": "<ul><li>B1 <p>m1. (a) Correct initial value.</p></li><li>B1 <p>m2. (a) Correct multiplier power.</p></li><li>M1 <p>m3. (b) Computes adjacent powers.</p></li><li>B1 <p>m4. (b) Excludes equality at n=4.</p></li><li>A1 <p>m5. (b) 25 minutes. Depends on m3.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        ],
+        "paperNumbers": [
+          2,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A quantity starts at 800 and halves every period. Find the first period below 60.</p>",
+        "solution": [
+          "<p>Values: 400, 200, 100, 50. Period 3 gives 100, period 4 gives 50. Answer 4.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A model starts at 100 and doubles per period. First period strictly above 400?</p>",
+        "solution": [
+          "<p>At n=2, value is exactly 400, not above. At n=3, value is 800. Answer 3.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Reverse models and threshold problems</p><p>Reverse by dividing by \\(m^{n}\\); recover m via a positive root; use consecutive model values for thresholds.</p><p><strong>Avoid:</strong> Do not divide by a single multiplier when several periods are involved. Take the positive root. Distinguish strict inequalities from inclusive thresholds.</p><p><strong>Exam tip:</strong> For threshold questions show adjacent periods. This justifies the first whole-period answer without using logarithms.</p>",
+      "checks": "<ul><li>Showing only a successful value leaves open whether an earlier value already worked.</li><li>A value equal to the cutoff is the first successful one only when the instruction includes equality.</li><li>Do not substitute the elapsed hours as an exponent when one multiplier applies to a block of three hours.</li></ul>",
+      "examTip": "<p>Compare unrounded values when checking exact boundaries.</p>"
+    }
+  }
+}

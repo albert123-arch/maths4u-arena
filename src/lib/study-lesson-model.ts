@@ -70,6 +70,7 @@ export type StudyBlock =
   | { kind: "calculatorLab"; id: string; lab: import("./igcse-calculator-model").CalculatorLab; title: string; controls: import("./igcse-calculator-model").CalculatorControl[] }
   | { kind: "timeLab"; id: string; lab: import("./igcse-time-model").TimeLab; title: string; controls: import("./igcse-time-model").TimeControl[] }
   | { kind: "moneyLab"; id: string; lab: import("./igcse-money-model").MoneyLab; title: string; controls: import("./igcse-money-model").MoneyControl[] }
+  | { kind: "growthDecayLab"; id: string; lab: import("./igcse-growth-decay-model").GrowthDecayLab; title: string; controls: import("./igcse-growth-decay-model").GrowthDecayControl[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

@@ -19,14 +19,22 @@ export type SquareExample = { title: string; question: string; solution: string;
 export type SquareLesson<Q extends SquareQuestionSummary = SquareQuestion> = { version: string; topic: QuadraticTopic; title: string; summaryHtml?: string; notes: string; examples: SquareExample[]; study?: StudyLesson; initialUid?: string; initialExamUid?: string; questions: Q[]; practicePaper?: number; draft?:boolean; navigation?:{directionPath:string;directionTitle:string;coursePath:string;courseTitle:string;courseCode?:string;chapterTitle:string;chapterPath?:string;topics:{key:string;title:string;path:string}[]} };
 export const igcsePaperNumbers = [1, 2, 3, 4] as const;
 const igcseCalculatorPapers = [3, 4] as const;
+const igcseExtendedPapers = [2, 4] as const;
 function calculatorChapterPaperPractice(topic: QuadraticTopic) {
   return topic.packageKey === "0580-number-calculator" && topic.version === "1.1.0";
 }
+function growthDecayPaperPractice(topic: QuadraticTopic) {
+  return topic.packageKey === "0580-number-exponential-growth-decay" && topic.version === "1.1.0";
+}
 export function igcsePaperOptions(topic: QuadraticTopic) {
-  return calculatorChapterPaperPractice(topic) ? igcseCalculatorPapers : igcsePaperNumbers;
+  if (calculatorChapterPaperPractice(topic)) return igcseCalculatorPapers;
+  if (growthDecayPaperPractice(topic)) return igcseExtendedPapers;
+  return igcsePaperNumbers;
 }
 export function igcsePaperPracticeNumber(topic: QuadraticTopic, paper: typeof igcsePaperNumbers[number]) {
-  return calculatorChapterPaperPractice(topic) && (paper === 1 || paper === 2) ? igcseCalculatorPapers[paper-1] : paper;
+  if (calculatorChapterPaperPractice(topic) && (paper === 1 || paper === 2)) return igcseCalculatorPapers[paper-1];
+  if (growthDecayPaperPractice(topic) && (paper === 1 || paper === 3)) return igcseExtendedPapers[(paper-1)/2];
+  return paper;
 }
 export function igcsePaperFilter(topic: QuadraticTopic) {
   switch (topic.packageKey) {
@@ -41,10 +49,13 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
     case "0580-number-money":
       return topic.version === "1.1.0" && /-(?:totals-and-change|exchange-rates)$/.test(topic.lessonId)
         ? "Money paper practice" : undefined;
+    case "0580-number-exponential-growth-decay":
+      return growthDecayPaperPractice(topic) ? "Exponential growth and decay paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {
   if (calculatorChapterPaperPractice(topic)) return { papers: igcseCalculatorPapers };
+  if (growthDecayPaperPractice(topic)) return { papers: igcseExtendedPapers };
   if (topic.packageKey === "0580-number-standard-form" && /-(?:multiply-divide|add-subtract)$/.test(topic.lessonId))
     return { papers: [2, 3, 4], fallback: "igcse-0580-standard-form-large-numbers" };
   if (topic.packageKey === "0580-number-limits-of-accuracy" && /-(?:sums-products|quotients-decisions)$/.test(topic.lessonId))

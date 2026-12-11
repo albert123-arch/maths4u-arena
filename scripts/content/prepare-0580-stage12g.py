@@ -1008,7 +1008,7 @@ def operations_marks(row, markup):
     return marks
 
 
-def operations_question(row, key, short_fields=None):
+def operations_question(row, key, short_fields=None, markup=operations_text):
     uid = row['id']
     fields = []
     form = row['accepted_answer_formats']['kind']
@@ -1017,7 +1017,7 @@ def operations_question(row, key, short_fields=None):
         options = dict(zip('ABCDE', row['options']))
         answer, = (k for k, value in options.items() if value == row['correct_answer'])
         fields = [dict(key='answer', label='Answer', type='choice', expected=answer,
-                       options={k: operations_text(value) for k, value in options.items()})]
+                       options={k: markup(value) for k, value in options.items()})]
     elif row['type'] == 'short_answer':
         if short_fields is not None:
             fields = short_fields(row)
@@ -1030,7 +1030,7 @@ def operations_question(row, key, short_fields=None):
             fields = equivalent_fields({**row, **converted})
     else:
         assert row['type'] == 'exam'
-    markings = operations_marks(row, operations_text)
+    markings = operations_marks(row, markup)
     parts = {}
     for original, criterion in zip(row.get('mark_scheme') or [{}], markings, strict=True):
         parts.setdefault(original.get('part_id', 'a'), []).append(criterion)
@@ -1040,8 +1040,8 @@ def operations_question(row, key, short_fields=None):
     label = {'mcq':'Concept check', 'short_answer':'Short answer', 'exam':'Written practice'}[row['type']]
     return dict(id=uid, family_uid=uid, lesson=key, title=label + (' · ' + mode if mode == 'Calculator' else ''),
         collection='short' if fields else 'exam', fields=fields, marks=row.get('marks', 1),
-        prompt_html=operations_text(row['question']), hint_html=operations_text(row['hint']),
-        answer_html=operations_text(row['correct_answer']), solution_html=operations_text(row['solution']),
+        prompt_html=markup(row['question']), hint_html=markup(row['hint']),
+        answer_html=markup(row['correct_answer']), solution_html=markup(row['solution']),
         difficulty={'Foundation': 1, 'Core': 2, 'Exam Standard': 3, 'Advanced': 4}[row['difficulty']],
         parts=[dict(label=label, marking_criteria=marks) for label, marks in parts.items()],
         verification=f'Original owner item {uid}. {row["tier"]}. {mode}. {row["ao"]}. '
@@ -2489,12 +2489,167 @@ def generate_money(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def growth_decay_text(text):
+    # Keep supplied TeX intact and convert the source's Unicode exponential notation.
+    symbols = {'V₀': r'\(V_0\)', 'Vₙ': r'\(V_n\)'}
+    power = re.compile(r'(\(1/2\)|\d+(?:\.\d+)?|[A-Za-z]+)[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+')
+    exponents = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ', '0123456789n')
+
+    def write_power(match):
+        base = match[1]
+        if base == '(1/2)':
+            base = r'\left(\frac12\right)'
+        return r'\(' + base + '^{' + match[0][len(match[1]):].translate(exponents) + r'}\)'
+
+    parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', text, flags=re.S)
+    for index in range(0, len(parts), 2):
+        for symbol, tex in symbols.items():
+            parts[index] = parts[index].replace(symbol, tex)
+        parts[index] = power.sub(write_power, parts[index])
+    return operations_text(''.join(parts))
+
+
+def generate_growth_decay(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '64527b9e4eac19405e5fab2c4a5f7ee7bf82ed0bbb4a9088502b497e1360fc1e'
+    slug = 'exponential-growth-decay'
+    bank = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['key']:lesson['id'] for lesson in bank['lessons']}
+    assert list(active) == ['growth','decay','recover-model','thresholds']
+    markup = growth_decay_text
+
+    def short_fields(row):
+        result = estimation_fields(row)
+        if int(row['id'][-3:]) in {59,60,61,71,72,73,74,75,76}:
+            result[0].update(label='Percentage',igcse_format={'kind':'percentage-value'})
+        return result
+
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter17_Exponential_Growth_and_Decay/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [number_assessment_record(row) for row in load('questions/question_bank.json')]
+        assert len(rows) == len({row['id'] for row in rows}) == 120
+        assert all(row['tier']=='Extended only' and set(paper_numbers(row)) <= {2,4} for row in rows)
+        source = load('theory/lessons.json')
+        assert [row['topic_key'] for row in source] == [row['proposed_key'] for row in load('coverage/topic_map.json')]
+        mapping = {row['topic_key']:key for row,key in zip(source,['growth','growth','decay','recover-model'],strict=True)}
+        threshold_numbers = {32,34,62,63,64,95,96,100}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = {}, {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            number = int(row['id'][-3:])
+            fingerprint = normal(markup(row['question']))
+            if kept := seen.get(fingerprint):
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            key = mapping[row['topic_key']]
+            if number in threshold_numbers:
+                key = 'thresholds'
+            elif number in {12,15,38,39,40}:
+                key = 'decay'
+            elif number == 33:
+                key = 'growth'
+            question = operations_question(row,key,short_fields=short_fields,markup=markup)
+            questions[number] = dict(question,paper_numbers=paper_numbers(row))
+
+        revision = re.split(r'\n(?=## )',archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8'))[1:]
+        assert len(revision)==4
+        revision_for = {
+            'growth':'\n'.join(revision[:2]), 'decay':revision[2],
+            'recover-model':r'Recover the initial value with \(A=F/m^n\). Recover the per-period multiplier with the positive root \(m=\sqrt[n]{F/A}\). For growth, use \(100(m-1)\%\). For decay, use \(100(1-m)\%\).',
+            'thresholds':revision[3],
+        }
+        lessons = {active[key]:dict(sections=[],examples=[],extraPractice=[],
+                   revision=dict(baseline[active[key]]['revision'],body=markup(summary)))
+                   for key,summary in revision_for.items()}
+        catalogue = {model['id']:model for model in load('interactive/catalogue.json')}
+        assert set(catalogue)=={'multiplier','linear-exp','doubling','decay','reverse','threshold'}
+        sections = [
+            (source[0],'growth',['multiplier','linear-exp'],35),
+            (source[1],'growth',['doubling'],41),
+            (source[2],'decay',['decay'],50),
+        ]
+        reverse = source[3]
+        sections.extend([
+            (dict(reverse,title='Recovering the initial value and rate',objectives=reverse['objectives'][:2],
+                  key_ideas=reverse['key_ideas'][:1],worked_examples=reverse['worked_examples'][:2],
+                  your_turn=reverse['your_turn'][:2],stop_think=None,summary=revision_for['recover-model'],
+                  common_mistakes='Divide by the multiplier raised to the number of periods. Use the positive root for the multiplier.',
+                  exam_tip='State the multiplier first and convert it to a percentage growth or depreciation rate.'),
+             'recover-model',['reverse'],59),
+            (dict(reverse,title='Finding the first qualifying period',objectives=reverse['objectives'][2:],
+                  key_ideas=reverse['key_ideas'][1:],worked_examples=reverse['worked_examples'][2:],
+                  your_turn=reverse['your_turn'][2:]),'thresholds',['threshold'],62),
+        ])
+        for row,key,models,check_number in sections:
+            uid = active[key]
+            section_id = uid+'-'+models[0]
+            layout = lessons[uid]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=markup(row['prerequisites'])),
+                      dict(kind='key',html=markup('\n\n'.join(row['key_ideas'])))]
+            for model_id in models:
+                model = catalogue[model_id]
+                figure = public_diagram(archive,prefix,model_id+'.svg',slug)
+                blocks.append(dict(kind='figure',figure=dict(**figure,alt=model['name'],caption=render(model['name']))))
+            for item in row['worked_examples']:
+                offset = len(layout['examples'])
+                layout['examples'].append(dict(title=f'Worked example {offset+1}',question=markup(item['question']),
+                                               solution=[markup(item['solution'])]))
+                blocks.append(dict(kind='example',index=offset,tryFirst=True))
+            check = questions[check_number]
+            assert check['lesson']==key and check['fields']
+            blocks.append(dict(kind='check',id=section_id+'-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            if stop := row['stop_think']:
+                blocks.append(dict(kind='further',title='Stop and think',html=markup(stop['question']+'\n\n'+stop['answer'])))
+            for model_id in models:
+                model = catalogue[model_id]
+                blocks.append(dict(kind='growthDecayLab',id=uid+'-'+model_id,lab=model_id,
+                                   title=model['name'],controls=model['controls']))
+            blocks.append(dict(kind='mistake',html=markup(row['common_mistakes'])))
+            blocks.append(dict(kind='tip',html=markup(row['exam_tip'])))
+            practice = '\n\n'.join(item['question']+' '+item['answer'] for item in row['your_turn'])
+            blocks.append(dict(kind='further',title='More practice',html=markup(practice)))
+            blocks.append(dict(kind='text',title='Summary',html=markup(row['summary'])))
+            layout['sections'].append(dict(id=section_id,title=row['title'],label=row['title'],minutes=15,level='extension',
+                syllabusTier='extended',paperNumbers=[2,4],intro=markup('\n\n'.join(row['objectives'])),blocks=blocks))
+
+        def assessment(ident,title,minutes,items,intro,papers,gated=False):
+            section = lesson_paper(archive,prefix,'0580-growth-decay-'+ident,title,minutes,items,intro,
+                                   'extended',markup,gated,mark=operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],items,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+            return dict(section,paperNumbers=papers)
+
+        lessons[active['growth']]['sections'].append(assessment('diagnostic','Prerequisite diagnostic',12,
+            [row for row in rows if row['type']=='diagnostic'],'Complete these ten questions before studying the chapter.',[2,4]))
+        final = lessons[active['thresholds']]['sections']
+        for name,paper,mode in [('A',2,'Non-calculator.'),('B',4,'Calculator permitted.')]:
+            test = [row for row in rows if row.get('assessment')==name]
+            assert len(test)==10 and sum(row['marks'] for row in test)==30 and all(paper in paper_numbers(row) for row in test)
+            final.append(assessment('test-'+name,'Chapter Test '+name,40,test,
+                mode+' Allow 40 minutes for 30 marks. Show your working.',[paper],True))
+        mixed_ids = set(load('questions/Mixed_Practice.json')['question_ids'])
+        mixed = [row for row in rows if row['id'] in mixed_ids]
+        assert len(mixed)==len(mixed_ids)
+        final.append(assessment('mixed','Mixed practice',25,mixed,'Choose a method before opening the worked solution.',[2,4]))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=list(questions.values())))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions.values()))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
                  '--standard-form': generate_standard_form, '--estimation': generate_estimation,
                  '--limits': generate_limits, '--ratio': generate_ratio, '--rates': generate_rates,
                  '--percentages': generate_percentages, '--calculator': generate_calculator,
-                 '--time': generate_time, '--money': generate_money}.get(
+                 '--time': generate_time, '--money': generate_money, '--growth-decay': generate_growth_decay}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

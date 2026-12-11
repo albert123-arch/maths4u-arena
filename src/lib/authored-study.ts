@@ -165,6 +165,7 @@ import igcseManipulation from "../../content/original/0580/algebraic-manipulatio
 import igcseIntroAlgebra from "../../content/original/0580/introduction-to-algebra-study.json";
 import igcseSurds from "../../content/original/0580/surds-study.json";
 import igcseGrowthDecay from "../../content/original/0580/exponential-growth-decay-study.json";
+import igcseGrowthDecayStage12GStudy from "../../content/original/0580/exponential-growth-decay-stage12g-study.json";
 import igcseMoney from "../../content/original/0580/money-study.json";
 import igcseMoneyStage12GStudy from "../../content/original/0580/money-stage12g-study.json";
 import igcseTime from "../../content/original/0580/time-study.json";
@@ -314,7 +315,7 @@ const numberStudyEditions = {
     ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
     ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy,
     ...igcseRatioProportionStage12GStudy, ...igcseRatesStage12GStudy, ...igcsePercentagesStage12GStudy,
-    ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy },
+    ...igcseCalculatorStage12GStudy, ...igcseTimeStage12GStudy, ...igcseMoneyStage12GStudy, ...igcseGrowthDecayStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
