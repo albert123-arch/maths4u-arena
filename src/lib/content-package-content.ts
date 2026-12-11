@@ -180,6 +180,7 @@ import addmathsStraightLine from "../../content/original/0606/straight-line-grap
 import logarithmsRevision from "../../content/original/0606/logarithms-exponentials-revision.json";
 import logarithmsCodexFoundations from "../../content/original/0606/logarithms-codex-foundations-bank.json";
 import logarithmsCodexEquations from "../../content/original/0606/logarithms-codex-equations-bank.json";
+import logarithmsCodexGraphsModels from "../../content/original/0606/logarithms-codex-graphs-models-bank.json";
 import straightLineRevision from "../../content/original/0606/straight-line-graphs-revision.json";
 import addmathsCircle from "../../content/original/0606/coordinate-circle-v1.json";
 import addmathsCircularMeasure from "../../content/original/0606/circular-measure-v1.json";
@@ -446,8 +447,12 @@ const addmathsLogarithmsFoundations = reviseLearningChapter(addmathsLogarithmsPr
   ...logarithmsCodexFoundations, lessons: addmathsLogarithms.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 });
-bankRevisions.set(addmathsLogarithms.key, reviseLearningChapter(addmathsLogarithmsFoundations.current, {
+const addmathsLogarithmsEquations = reviseLearningChapter(addmathsLogarithmsFoundations.current, {
   ...logarithmsCodexEquations, lessons: addmathsLogarithms.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+});
+bankRevisions.set(addmathsLogarithms.key, reviseLearningChapter(addmathsLogarithmsEquations.current, {
+  ...logarithmsCodexGraphsModels, lessons: addmathsLogarithms.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 }));
 const addmathsRootsRevision = bankRevisions.get(addmathsQuadratics.key)!;
@@ -576,7 +581,8 @@ const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdi
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
   ratioPilotRevision, addmathsRootsRevision, addmathsRootsExtensionRevision, addmathsTurningPointRevision, addmathsSketchRangeRevision,
   addmathsSignDiscriminantRevision, addmathsPolynomialOperations, addmathsPolynomialDivision, addmathsModulusFromQuadratics,
-  addmathsModulusEquations, addmathsModulusIntervals, addmathsLogarithmsPrevious, addmathsLogarithmsFoundations];
+  addmathsModulusEquations, addmathsModulusIntervals, addmathsLogarithmsPrevious, addmathsLogarithmsFoundations,
+  addmathsLogarithmsEquations];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
