@@ -1,0 +1,642 @@
+{
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "M4U-0606-SLG-D02-01",
+      "family_uid": "m4u-0606-slg-d02",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Mark the exact midpoint of a segment",
+      "collection": "exam",
+      "prompt_html": "<p>Plot \\(A(-2,1)\\) and \\(B(1,-2)\\) on a coordinate grid. Find the exact coordinates of the midpoint \\(M\\) and mark it on the segment.</p>",
+      "answer_html": "<p>\\(M=(-1/2,-1/2)\\).</p>",
+      "solution_html": "<p>Average each pair of coordinates: \\((-2+1)/2=-1/2\\) and \\((1-2)/2=-1/2\\).</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives both midpoint coordinates exactly.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Marks the midpoint accurately on a suitable labelled grid.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D02-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-D04-01",
+      "family_uid": "m4u-0606-slg-d04",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Find both positions at a fixed distance",
+      "collection": "exam",
+      "prompt_html": "<p>The points \\(A(-3,2)\\) and \\(B(t,5)\\) are 6 units apart. Find every real value of \\(t\\) exactly.</p>",
+      "answer_html": "<p>\\(t=-3\\pm3\\sqrt3\\).</p>",
+      "solution_html": "<p>The squared distance is \\((t+3)^2+3^2=36\\). Hence \\((t+3)^2=27\\), so \\(t+3=\\pm3\\sqrt3\\).</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives both exact values and no extra values.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D04-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-D05-01",
+      "family_uid": "m4u-0606-slg-d05",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Explain why a proposed distance is impossible",
+      "collection": "exam",
+      "prompt_html": "<p>Let \\(P(2,-1)\\) and \\(Q(t,3)\\). Can their distance be 3 units for some real \\(t\\)? Explain your answer.</p>",
+      "answer_html": "<p>No. The distance is at least 4 units.</p>",
+      "solution_html": "<p>The vertical separation is \\(3-(-1)=4\\), so the distance cannot be smaller than 4 even when the horizontal separation is zero.</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States that no real t works.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Justifies the conclusion by the vertical separation or the squared distance.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D05-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-D06-01",
+      "family_uid": "m4u-0606-slg-d06",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Find a point that is equidistant from two given points",
+      "collection": "exam",
+      "prompt_html": "<p>The point \\(P(t,1)\\) is the same distance from \\(A(0,0)\\) and \\(B(6,2)\\). Find \\(t\\) exactly.</p>",
+      "answer_html": "<p>\\(t=3\\).</p>",
+      "solution_html": "<p>Equate squared distances: \\(t^2+1=(t-6)^2+1\\). This gives \\(12t=36\\), so \\(t=3\\).</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact value t=3.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D06-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-D07-01",
+      "family_uid": "m4u-0606-slg-d07",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Recover a parameter from midpoint coordinates",
+      "collection": "exam",
+      "prompt_html": "<p>The midpoint of \\(A(2t-1,-1)\\) and \\(B(3,6)\\) is \\((5,5/2)\\). Find \\(t\\).</p>",
+      "answer_html": "<p>\\(t=4\\).</p>",
+      "solution_html": "<p>The horizontal midpoint condition gives \\((2t-1+3)/2=5\\), so \\(t+1=5\\). The vertical midpoint is already \\(5/2\\).</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact value t=4.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D07-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-D08-01",
+      "family_uid": "m4u-0606-slg-d08",
+      "lesson": "distance-midpoint-gradient",
+      "title": "Construct the fourth vertex of a parallelogram",
+      "collection": "exam",
+      "prompt_html": "<p>\\(A(1,1)\\), \\(B(5,2)\\) and \\(C(7,6)\\) are consecutive vertices of parallelogram \\(ABCD\\). Find the exact coordinates of \\(D\\). Plot all four vertices in order.</p>",
+      "answer_html": "<p>\\(D=(3,5)\\).</p>",
+      "solution_html": "<p>The movement from B to C is \\((2,4)\\). The same movement from A to D gives \\((1+2,1+4)=(3,5)\\).</p>",
+      "hint_html": "<p>Use coordinate differences, not their sums.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact coordinates of D.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Plots the expected fourth vertex in the correct parallelogram.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-D08-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P01-01",
+      "family_uid": "m4u-0606-slg-p01",
+      "lesson": "parallel-perpendicular",
+      "title": "Distinguish parallel lines from the same line",
+      "collection": "exam",
+      "prompt_html": "<p>Decide whether the lines \\(3x-4y=-10\\) and \\(3x-4y=-36\\) are parallel and distinct, perpendicular, coincident or none of these. Explain your choice.</p>",
+      "answer_html": "<p>Parallel and distinct.</p>",
+      "solution_html": "<p>Both lines have slope \\(3/4\\). Their vertical intercepts are \\(5/2\\) and 9. The equal slopes give the same direction while the intercepts are different.</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Classifies the lines as parallel and distinct.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Uses matching slopes or normals and a difference in the constants or intercepts.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P01-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P02-01",
+      "family_uid": "m4u-0606-slg-p02",
+      "lesson": "parallel-perpendicular",
+      "title": "Read a signed gradient when the axis scales differ",
+      "collection": "exam",
+      "prompt_html": "<p>The grid shows two marked points. Read their coordinates using the labels on both axes. Find the signed gradient, then mark the third corner of a rise-and-run triangle. Use the left point for the horizontal leg and the right point for the vertical leg.</p><img src=\"/assets/study/0606/straight-line-graphs/m4u-0606-slg-p02-01-grid.svg\" width=\"650\" height=\"350\" alt=\"Line through two marked points on axes whose horizontal and vertical scales differ.\">",
+      "answer_html": "<p>Gradient \\(-3/4\\); third corner \\((4,2)\\).</p>",
+      "solution_html": "<p>The marked points are \\((0,2)\\) and \\((4,-1)\\). The run is 4 and the signed rise is \\(-3\\). The horizontal leg ends at \\((4,2)\\) before the vertical leg drops.</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Uses the coordinate scales to obtain a gradient of -3/4.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Marks (4,2) as the specified triangle corner.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P02-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P03-01",
+      "family_uid": "m4u-0606-slg-p03",
+      "lesson": "parallel-perpendicular",
+      "title": "Construct a parallel through a point",
+      "collection": "exam",
+      "prompt_html": "<p>Draw the line through \\(P(1,-2)\\) parallel to \\(3x-4y=-10\\). Give an exact equation of your line.</p>",
+      "answer_html": "<p>\\(3x-4y=11\\).</p>",
+      "solution_html": "<p>A parallel has the form \\(3x-4y=C\\). At \\((1,-2)\\) the left side is \\(3+8=11\\).</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives an equivalent equation of the required parallel.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draws the correct line through P using a suitable scale.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P03-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P04-01",
+      "family_uid": "m4u-0606-slg-p04",
+      "lesson": "parallel-perpendicular",
+      "title": "Construct a perpendicular through a point",
+      "collection": "exam",
+      "prompt_html": "<p>Draw the line through \\(P(1,-2)\\) perpendicular to \\(3x-4y=-10\\). Give an exact equation.</p>",
+      "answer_html": "<p>\\(4x+3y=-2\\).</p>",
+      "solution_html": "<p>The given gradient is \\(3/4\\), so the new gradient is \\(-4/3\\). Substitution at P gives the general equation \\(4x+3y=-2\\).</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives an equation equivalent to the correct perpendicular.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draws the correct line through P.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P04-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P06-01",
+      "family_uid": "m4u-0606-slg-p06",
+      "lesson": "parallel-perpendicular",
+      "title": "Recover a missing coordinate using collinearity",
+      "collection": "exam",
+      "prompt_html": "<p>The points \\(A(1,2)\\), \\(B(3,6)\\) and \\(C(t,10)\\) lie on one straight line. Find \\(t\\) and explain how the collinearity determines it.</p>",
+      "answer_html": "<p>\\(t=5\\).</p>",
+      "solution_html": "<p>Line AB has gradient 2 and equation \\(y=2x\\). Substituting C gives \\(10=2t\\), so \\(t=5\\).</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact value t=5.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Explains it using matching gradients or the common line equation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P06-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P07-01",
+      "family_uid": "m4u-0606-slg-p07",
+      "lesson": "parallel-perpendicular",
+      "title": "Find both locations of a right-angle vertex",
+      "collection": "exam",
+      "prompt_html": "<p>Let \\(A(-3,0)\\), \\(B(3,0)\\) and \\(C(0,t)\\). Find every real value of \\(t\\) for which angle \\(ACB\\) is \\(90^\\circ\\).</p>",
+      "answer_html": "<p>\\(t=-3\\) or \\(t=3\\).</p>",
+      "solution_html": "<p>The gradients of AC and BC are \\(t/3\\) and \\(-t/3\\). Their product is \\(-t^2/9\\). For perpendicular lines it must equal \\(-1\\), so \\(t^2=9\\) and \\(t=\\pm3\\).</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives both values t=-3 and t=3 with no extra values.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P07-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-P08-01",
+      "family_uid": "m4u-0606-slg-p08",
+      "lesson": "parallel-perpendicular",
+      "title": "Correct a claim about opposite gradients",
+      "collection": "exam",
+      "prompt_html": "<p>A learner says the gradients 3 and \\(-3\\) give perpendicular lines. Explain the error and give the gradient of a line perpendicular to a line of gradient 3.</p>",
+      "answer_html": "<p>\\(-1/3\\).</p>",
+      "solution_html": "<p>The product of two finite perpendicular gradients is \\(-1\\). The product \\(3(-3)\\) is \\(-9\\), so the correct partner is the negative reciprocal \\(-1/3\\).</p>",
+      "hint_html": "<p>Check direction and handle vertical lines separately.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact gradient -1/3.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Explains why the two stated gradients are not perpendicular.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-P08-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E01-01",
+      "family_uid": "m4u-0606-slg-e01",
+      "lesson": "line-equations-intersection",
+      "title": "Draw a line from a point and its gradient",
+      "collection": "exam",
+      "prompt_html": "<p>Find an exact equation for the line through \\((-2,1)\\) with gradient \\(3/2\\). Draw the line on a labelled grid and mark two points on it.</p>",
+      "answer_html": "<p>\\(y=3x/2+4\\).</p>",
+      "solution_html": "<p>Use \\(y-1=\\tfrac32(x+2)\\), so \\(y=\\tfrac32x+4\\). The points \\((-2,1)\\) and \\((0,4)\\) determine the line.</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives an equivalent equation through the given point.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draws the correct line using two valid points.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E01-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E02-01",
+      "family_uid": "m4u-0606-slg-e02",
+      "lesson": "line-equations-intersection",
+      "title": "Write a line equation in simple integer general form",
+      "collection": "exam",
+      "prompt_html": "<p>Find the equation of the straight line through \\((-2,1)\\) and \\((2,4)\\). Give it as \\(Ax+By=C\\), with integer coefficients that have no common factor greater than 1.</p>",
+      "answer_html": "<p>\\(3x-4y=-10\\).</p>",
+      "solution_html": "<p>The gradient is \\(3/4\\). Use \\(y-1=\\tfrac34(x+2)\\) and multiply by 4. Rearranging gives \\(3x-4y=-10\\) or its negative.</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the correct line in the requested primitive integer form.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E02-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E03-01",
+      "family_uid": "m4u-0606-slg-e03",
+      "lesson": "line-equations-intersection",
+      "title": "Construct a line from its two axis intercepts",
+      "collection": "exam",
+      "prompt_html": "<p>A line meets the horizontal axis at \\((4,0)\\) and the vertical axis at \\((0,-2)\\). Draw it on labelled axes and find an exact equation.</p>",
+      "answer_html": "<p>\\(y=x/2-2\\).</p>",
+      "solution_html": "<p>The gradient is \\((0-(-2))/(4-0)=1/2\\) and the vertical intercept is \\(-2\\). The equivalent general form is \\(x-2y=4\\).</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives an exact equivalent equation.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draws and labels the line through the two stated points.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E03-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E04-01",
+      "family_uid": "m4u-0606-slg-e04",
+      "lesson": "line-equations-intersection",
+      "title": "Normalise the coefficients of a line equation",
+      "collection": "exam",
+      "prompt_html": "<p>Rewrite \\(3x-6y=9\\) in the form \\(Ax+By=C\\). The integer coefficients must have no common factor greater than 1. Make the first nonzero coefficient among \\(A\\) and \\(B\\) positive.</p>",
+      "answer_html": "<p>\\(x-2y=3\\).</p>",
+      "solution_html": "<p>Divide the entire equation by 3. The first coefficient is then 1 and the coefficients have no common factor greater than 1.</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the required normalised equation.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E04-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E05-01",
+      "family_uid": "m4u-0606-slg-e05",
+      "lesson": "line-equations-intersection",
+      "title": "Find and mark the intersection of two general-form lines",
+      "collection": "exam",
+      "prompt_html": "<p>Find the exact intersection of \\(2x+3y=1\\) and \\(x-2y=4\\). Draw the two lines on labelled axes and mark the intersection.</p>",
+      "answer_html": "<p>\\((2,-1)\\).</p>",
+      "solution_html": "<p>Use \\(x=4+2y\\) in the first equation: \\(8+7y=1\\). Then \\(y=-1\\) and \\(x=2\\). Both equations hold at that point.</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact intersection coordinates.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draws the two lines and marks the correct intersection.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E05-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E06-01",
+      "family_uid": "m4u-0606-slg-e06",
+      "lesson": "line-equations-intersection",
+      "title": "Explain why two line equations have no common solution",
+      "collection": "exam",
+      "prompt_html": "<p>How many ordered pairs satisfy both \\(x-2y=1\\) and \\(2x-4y=3\\)? Explain using the equations or the graph.</p>",
+      "answer_html": "<p>No ordered pairs.</p>",
+      "solution_html": "<p>Dividing the second equation by 2 gives \\(x-2y=3/2\\). Its left side is identical to the first equation, but the right side differs. The two lines are parallel and distinct.</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>States that there is no solution.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Explains the contradiction or the distinct parallel graphs.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E06-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E07-01",
+      "family_uid": "m4u-0606-slg-e07",
+      "lesson": "line-equations-intersection",
+      "title": "Find a missing coefficient using a point on the line",
+      "collection": "exam",
+      "prompt_html": "<p>The point \\((2,-1)\\) lies on the line \\(2x+ky=1\\). Find \\(k\\).</p>",
+      "answer_html": "<p>\\(k=3\\).</p>",
+      "solution_html": "<p>Substitution gives \\(4-k=1\\), so \\(k=3\\).</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 2,
+      "fields": [],
+      "marks": 1,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact value k=3.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E07-01; exact coordinate geometry and written criteria independently reviewed."
+    },
+    {
+      "id": "M4U-0606-SLG-E08-01",
+      "family_uid": "m4u-0606-slg-e08",
+      "lesson": "line-equations-intersection",
+      "title": "Extend a line segment using its midpoint and verify it",
+      "collection": "exam",
+      "prompt_html": "<p>\\(P(-2,1)\\) and \\(Q(2,4)\\) lie on a line. The point \\(R\\) is beyond \\(Q\\) and \\(Q\\) is the midpoint of \\(PR\\). Find \\(R\\) and verify that it lies on the line through \\(P\\) and \\(Q\\).</p>",
+      "answer_html": "<p>\\(R=(6,7)\\).</p>",
+      "solution_html": "<p>The movement from P to Q is \\((4,3)\\), which is also the movement from Q to R. Line PQ has equation \\(3x-4y=-10\\) and R gives \\(3(6)-4(7)=-10\\).</p>",
+      "hint_html": "<p>Use independent conditions to determine the line.</p>",
+      "difficulty": 3,
+      "fields": [],
+      "marks": 2,
+      "parts": [
+        {
+          "label": "a",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Gives the exact coordinates of R.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Verifies the point using the original line or matching gradients.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Owner-supplied Chapter 06, M4U-0606-SLG-E08-01; exact coordinate geometry and written criteria independently reviewed."
+    }
+  ]
+}
