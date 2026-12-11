@@ -17,7 +17,7 @@ import pack from "../../content/original/completing-square-20261105-v1.json";
 import { monicEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
-import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, standardFormCalculation, igcsePaperFilter } from "./square-model";
+import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, restrictedPaperPractice, igcsePaperFilter } from "./square-model";
 import type { MarkingRow, SupportKind } from "./question-support-model";
 import { packageQuestions, packageTeaching, packageTopic } from "./content-package-content";
 import { legacyQuadraticsStudy, studyLayout } from "./authored-study";
@@ -134,8 +134,9 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
     : undefined;
+  const legacyPapers = paper ? restrictedPaperPractice(topic)?.papers : undefined;
   const source = questionsForTopic(topic.key, topic.version).filter(q =>
-    (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? (paper && standardFormCalculation(topic) ? [2, 3, 4] : undefined)));
+    (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? legacyPapers));
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];

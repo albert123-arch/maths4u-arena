@@ -19,12 +19,22 @@ export type SquareExample = { title: string; question: string; solution: string;
 export type SquareLesson<Q extends SquareQuestionSummary = SquareQuestion> = { version: string; topic: QuadraticTopic; title: string; summaryHtml?: string; notes: string; examples: SquareExample[]; study?: StudyLesson; initialUid?: string; initialExamUid?: string; questions: Q[]; practicePaper?: number; draft?:boolean; navigation?:{directionPath:string;directionTitle:string;coursePath:string;courseTitle:string;courseCode?:string;chapterTitle:string;chapterPath?:string;topics:{key:string;title:string;path:string}[]} };
 export const igcsePaperNumbers = [1, 2, 3, 4] as const;
 export function igcsePaperFilter(topic: QuadraticTopic) {
-  return (topic.packageKey === "0580-number-standard-form" || topic.packageKey === "0580-number-estimation") && topic.version !== "1.0.0";
+  switch (topic.packageKey) {
+    case "0580-number-standard-form": return topic.version !== "1.0.0" ? "Standard form paper practice" : undefined;
+    case "0580-number-estimation": return topic.version !== "1.0.0" ? "Estimation paper practice" : undefined;
+    case "0580-number-limits-of-accuracy": return topic.version !== "1.0.1" ? "Limits of accuracy paper practice" : undefined;
+  }
 }
-export const standardFormConversionLesson = "igcse-0580-standard-form-large-numbers";
-export function standardFormCalculation(topic: QuadraticTopic) {
-  return topic.packageKey === "0580-number-standard-form" &&
-    (topic.lessonId.endsWith("-multiply-divide") || topic.lessonId.endsWith("-add-subtract"));
+export function restrictedPaperPractice(topic: QuadraticTopic) {
+  if (topic.packageKey === "0580-number-standard-form" && /-(?:multiply-divide|add-subtract)$/.test(topic.lessonId))
+    return { papers: [2, 3, 4], fallback: "igcse-0580-standard-form-large-numbers" };
+  if (topic.packageKey === "0580-number-limits-of-accuracy" && /-(?:sums-products|quotients-decisions)$/.test(topic.lessonId))
+    return { papers: [2, 4], fallback: "igcse-0580-bounds-error-intervals" };
+}
+export function paperPracticePath(topic: QuadraticTopic, paper: number) {
+  const restriction = restrictedPaperPractice(topic);
+  return restriction && !restriction.papers.includes(paper)
+    ? topic.path.replace(topic.lessonId,restriction.fallback) : topic.path;
 }
 export type CheckEvent = { eventKey: string; uid: string; answers: Record<string, string>; helpUsed: boolean; at: number };
 export type CheckResult = { valid: boolean; correct: boolean; fields: Record<string, { correct: boolean; message: string; formatError?: true }>; error?: string };

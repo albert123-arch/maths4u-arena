@@ -48,10 +48,13 @@ const OperationsExplorer = dynamic(() => import("./four-operations-explorer"));
 const IndicesExplorer = dynamic(() => import("./indices-i-explorer"));
 const StandardFormExplorer = dynamic(() => import("./standard-form-explorer"));
 const EstimationExplorer = dynamic(() => import("./estimation-explorer"));
+const LimitsOfAccuracyExplorer = dynamic(() => import("./limits-of-accuracy-explorer"));
 const ComplexNumbersExplorer = dynamic(() => import("./p3-complex-numbers-explorer"));
 
 export function StudyExplorer({ block }: { block: ExplorerBlock }) {
   switch (block.kind) {
+    case "limitsLab":
+      return <LimitsOfAccuracyExplorer key={block.id} lab={block.lab} controls={block.controls} methods={block.methods} />;
     case "estimationLab":
       return <EstimationExplorer key={block.id} {...block} />;
     case "standardFormLab":

@@ -12,7 +12,7 @@ import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } fr
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
 import { firstStoredValue } from "@/lib/square-device-progress";
 import { questionTitle } from "@/lib/square-presentation";
-import { igcsePaperNumbers, standardFormCalculation, standardFormConversionLesson, igcsePaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
+import { igcsePaperNumbers, paperPracticePath, igcsePaperFilter, quadraticTopics, nextSquareReview, type SquareLesson, type SquareQuestion, type SquareQuestionSummary } from "@/lib/square-model";
 
 import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
@@ -30,6 +30,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const study = lesson.study;
   const [activeNote, setActiveNote] = useState(study?.sections[0]?.id ?? "");
   const topic = lesson.topic, actor = useContext(ActorContext), state = useSquareProgress(sessionReady, topic);
+  const paperPracticeLabel = igcsePaperFilter(topic);
   const [questionCache] = useState(() => new Map<string, SquareQuestion>());
   const [questionListOpened, setQuestionListOpened] = useState(false);
   const checkpoints = useStudyCheckpoints(topic.lessonId, !!study && !lesson.draft, studySession);
@@ -190,14 +191,10 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
       {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
     </header>
-    {!lesson.draft && igcsePaperFilter(topic) && <nav className="row" aria-label={topic.packageKey === "0580-number-estimation" ? "Estimation paper practice" : "Standard form paper practice"} style={{ flexWrap: "wrap" }}>
+    {!lesson.draft && paperPracticeLabel && <nav className="row" aria-label={paperPracticeLabel} style={{ flexWrap: "wrap" }}>
       <a href={topic.path + "#practice"} aria-current={!lesson.practicePaper ? "page" : undefined}>All practice</a>
-      {igcsePaperNumbers.map(paper => {
-        const path = paper === 1 && standardFormCalculation(topic)
-          ? topic.path.replace(topic.lessonId, standardFormConversionLesson) : topic.path;
-        return <a key={paper} href={path + "?paper=" + paper + "#practice"}
-          aria-current={lesson.practicePaper === paper ? "page" : undefined}>Paper {paper}</a>;
-      })}
+      {igcsePaperNumbers.map(paper => <a key={paper} href={paperPracticePath(topic,paper) + "?paper=" + paper + "#practice"}
+        aria-current={lesson.practicePaper === paper ? "page" : undefined}>Paper {paper}</a>)}
     </nav>}
     {!inCourseReader && navigation.topics.length > 1 && <details className="square-topic-picker" onKeyDown={event => {
       const picker = event.currentTarget;

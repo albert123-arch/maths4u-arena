@@ -172,6 +172,7 @@ import igcsePercentages from "../../content/original/0580/percentages-study.json
 import igcseRates from "../../content/original/0580/rates-study.json";
 import igcseRatioProportion from "../../content/original/0580/ratio-proportion-study.json";
 import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accuracy-study.json";
+import igcseLimitsOfAccuracyStage12GStudy from "../../content/original/0580/limits-of-accuracy-stage12g-study.json";
 import igcseFourOperations from "../../content/original/0580/four-operations-study.json";
 import igcseFourOperationsStage12GStudy from "../../content/original/0580/four-operations-stage12g-study.json";
 import igcseEquivalentForms from "../../content/original/0580/fractions-decimals-percentages-study.json";
@@ -305,7 +306,7 @@ const furtherCalculus = { ...pure3FurtherCalculusDifferentiation, ...pure3Furthe
 const numberStudyEditions = {
   "1.1.0": { ...igcseNumberSetsStage12GStudy, ...igcsePowersRootsStage12GStudy, ...igcseEquivalentFormsStage12GStudy,
     ...igcseOrderingStage12GStudy, ...igcseFourOperationsStage12GStudy, ...igcseIndicesIStage12GStudy,
-    ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy },
+    ...igcseStandardFormStage12GStudy, ...igcseEstimationStage12GStudy, ...igcseLimitsOfAccuracyStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 

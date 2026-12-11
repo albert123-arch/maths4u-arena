@@ -1,0 +1,3833 @@
+{
+  "igcse-0580-bounds-single-measurements": {
+    "sections": [
+      {
+        "id": "igcse-0580-bounds-single-measurements-owner",
+        "title": "Rounding units and individual bounds",
+        "label": "Rounding units and individual bounds",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Identify the rounding unit from the stated accuracy.</p><p>Find lower and upper bounds of a recorded measurement.</p><p>Handle decimal places, significant figures and unit conversion.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Place value, rounding and powers of ten (Chapters 7–9).</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A rounded measurement is not an exact measurement. If a positive value is reported as r to the nearest unit u, the two limiting values are halfway to its neighbours. \\(L=r-\\frac{u}{2},\\qquad U=r+\\frac{u}{2}\\). The half-unit is the largest possible magnitude of the rounding error (as a bound).</p><p>Choose u from the stated accuracy, not from the size of the number. Nearest 10 means u=10; 2 d.p. means u=0.01. For a typical significant-figure measurement, identify the place value of the final significant digit. For example 0.00642 to 3 s.f. has u=0.00001. At a power-of-ten transition the adjacent significant-figure rounding levels can be uneven; use the stated place precision or the actual adjacent rounding thresholds rather than assuming a symmetric significant-figure interval without checking.</p><p>Convert the reported measurement and rounding unit to the same unit before adding or subtracting half a unit. Bounds are not rounded again unless the question specifies a precision. For signed values, numerical lower/upper bounds are still obtained by subtracting/adding half the stated fixed unit; exact halfway inclusion depends on the rounding convention. This chapter uses positive measurements for standard half-open error intervals.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/limits-of-accuracy/rounding_unit.svg",
+              "width": 520,
+              "height": 145,
+              "alt": "Rounding units and individual bounds",
+              "caption": "<p>Rounding units and individual bounds</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-bounds-single-measurements-bounds-check",
+            "title": "Your turn",
+            "prompt": "<p>A length is recorded as 4.8 cm, correct to 1 d.p. Give the lower and upper bounds in cm, in that order.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Lower; upper",
+                "type": "number",
+                "expected": "[\"4.75\", \"4.85\"]",
+                "igcse_format": {
+                  "kind": "ordered-values"
+                }
+              }
+            ],
+            "hint": "<p>Find the rounding unit, then halve it.</p>",
+            "solution": "<p>The rounding unit is 0.1 cm. Half a unit is 0.05 cm. Lower bound = 4.8 − 0.05 = 4.75; upper bound = 4.8 + 0.05 = 4.85 cm.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Does a recorded value of 4.50 m give the same accuracy as 4.5 m when each is given to its displayed decimal places?</p><p>No. The rounding units are 0.01 m and 0.1 m. The first interval is ten times narrower.</p>"
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-single-measurements-rounding-window",
+            "lab": "rounding-window",
+            "controls": [
+              {
+                "key": "r",
+                "label": "Recorded value",
+                "min": 2,
+                "max": 80,
+                "step": 1,
+                "value": 24
+              },
+              {
+                "key": "u",
+                "label": "Rounding unit",
+                "options": [
+                  [
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "0.1",
+                    "0.1"
+                  ],
+                  [
+                    "0.01",
+                    "0.01"
+                  ]
+                ],
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-single-measurements-precision-ladder",
+            "lab": "precision-ladder",
+            "controls": [
+              {
+                "key": "r",
+                "label": "Underlying value in thousandths",
+                "min": 1021,
+                "max": 3987,
+                "step": 1,
+                "value": 2374
+              },
+              {
+                "key": "dp",
+                "label": "Decimal places",
+                "options": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "2",
+                    "2"
+                  ]
+                ],
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding and subtracting a full unit instead of half.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Misreading the last significant digit.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dropping meaningful zeros or mixing units.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>S</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>-</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>q</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>K</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Find the two bounds of 38 cm (nearest cm), 0.035 kg (3 d.p.) and 2460 (3 s.f.).</p><p>37.5 and 38.5; 0.0345 and 0.0355; 2455 and 2465.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Identify the precision, halve the unit, subtract for lower and add for upper.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-bounds-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-bounds-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch10-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>A length is recorded as 43 cm, correct to the nearest cm. Write down the lower bound in cm.</p>",
+                "solution": "<p>42.5</p><p>The rounding unit is 1 cm. Half a unit is 0.5 cm. Lower bound = 43 − 0.5 = 42.5; upper bound = 43 + 0.5 = 43.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>42.5</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>A length is recorded as 6.1 cm, correct to 1 d.p. Write down the upper bound in cm.</p>",
+                "solution": "<p>6.15</p><p>The rounding unit is 0.1 cm. Half a unit is 0.05 cm. Lower bound = 6.1 − 0.05 = 6.05; upper bound = 6.1 + 0.05 = 6.15 cm.</p>",
+                "marking": "<ul><li>B1 <p>6.15</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>A length is recorded as 720 cm, correct to the nearest 10 cm. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>715; 725</p><p>The rounding unit is 10 cm. Half a unit is 5 cm. Lower bound = 720 − 5 = 715; upper bound = 720 + 5 = 725 cm.</p>",
+                "marking": "<ul><li>B1 <p>715; 725</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>A length is recorded as 0.32 cm, correct to 2 d.p. Write down the lower bound in cm.</p>",
+                "solution": "<p>0.315</p><p>The rounding unit is 0.01 cm. Half a unit is 0.005 cm. Lower bound = 0.32 − 0.005 = 0.315; upper bound = 0.32 + 0.005 = 0.325 cm.</p>",
+                "marking": "<ul><li>B1 <p>0.315</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>A length is recorded as 90 cm, correct to the nearest 10 cm. Write down the upper bound in cm.</p>",
+                "solution": "<p>95</p><p>The rounding unit is 10 cm. Half a unit is 5 cm. Lower bound = 90 − 5 = 85; upper bound = 90 + 5 = 95 cm.</p>",
+                "marking": "<ul><li>B1 <p>95</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>A length is recorded as 1200 cm, correct to the nearest 100 cm. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>1150; 1250</p><p>The rounding unit is 100 cm. Half a unit is 50 cm. Lower bound = 1200 − 50 = 1150; upper bound = 1200 + 50 = 1250 cm.</p>",
+                "marking": "<ul><li>B1 <p>1150; 1250</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>A length is recorded as 14.2 cm, correct to 1 d.p. Write an error interval for the actual value x.</p>",
+                "solution": "<p>14.15 ≤ x &lt; 14.25</p><p>The rounding unit is 0.1 cm. Half a unit is 0.05 cm. Lower bound = 14.2 − 0.05 = 14.15; upper bound = 14.2 + 0.05 = 14.25 cm. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 14.15 ≤ x &lt; 14.25.</p>",
+                "marking": "<ul><li>B1 <p>14.15 ≤ x &lt; 14.25</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A length is recorded as 75 cm, correct to the nearest 5 cm. Write down the lower bound in cm.</p>",
+                "solution": "<p>72.5</p><p>The rounding unit is 5 cm. Half a unit is 2.5 cm. Lower bound = 75 − 2.5 = 72.5; upper bound = 75 + 2.5 = 77.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>72.5</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A length is recorded as 3.25 cm, correct to 2 d.p. Write down the upper bound in cm.</p>",
+                "solution": "<p>3.255</p><p>The rounding unit is 0.01 cm. Half a unit is 0.005 cm. Lower bound = 3.25 − 0.005 = 3.245; upper bound = 3.25 + 0.005 = 3.255 cm.</p>",
+                "marking": "<ul><li>B1 <p>3.255</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>A length is recorded as 800 cm, correct to the nearest 100 cm. Write down the lower bound in cm.</p>",
+                "solution": "<p>750</p><p>The rounding unit is 100 cm. Half a unit is 50 cm. Lower bound = 800 − 50 = 750; upper bound = 800 + 50 = 850 cm.</p>",
+                "marking": "<ul><li>B1 <p>750</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A pipe is 86 mm long to the nearest millimetre. Find both bounds.</p>",
+        "solution": [
+          "<p>Unit = 1 mm; half = 0.5 mm. Lower = 85.5 mm; upper = 86.5 mm.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A sample has mass 2.37 kg to 2 d.p. Find its bounds.</p>",
+        "solution": [
+          "<p>Unit 0.01 kg; half 0.005 kg. Lower 2.365 kg; upper 2.375 kg.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A population estimate is 72 400 to 3 s.f. Find the bounds.</p>",
+        "solution": [
+          "<p>The third significant digit is the hundreds digit 4. Unit 100; half 50. Bounds 72 350 and 72 450.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>A length is 0.84 m to the nearest centimetre. Find both bounds in centimetres.</p>",
+        "solution": [
+          "<p>0.84 m = 84 cm, unit = 1 cm. Bounds 83.5 and 84.5 cm.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Rounding units and individual bounds</p><p>Identify the precision, halve the unit, subtract for lower and add for upper.</p><p>Show the rounding unit and the half-unit if working is requested. Keep the extra decimal digit in the bounds.</p><p>## Error intervals and interpretation</p><p>Bounds describe limits, not necessarily attainable values. Recover midpoint and width when working backwards.</p><p>For a positive fixed-unit measurement use the inclusive lower and exclusive upper inequality. If asked about a whole count, respect the integer restriction.</p><p>## Bounds of sums, differences and products</p><p>Work from measured input bounds and monotonicity. Use exact constants unchanged.</p><p>Write down the actual endpoint choices; marks usually reward the correct method before the final answer.</p><p>## Bounds of quotients and contextual decisions</p><p>Use positive monotonicity, exact endpoints and a valid conclusion. Distinguish Core interpretation from Extended calculation.</p><p>Draw a numerator ↑ / denominator ↓ reminder. State which input bound you used and why.</p>",
+      "checks": "<ol><li><p>A roll of fabric measures 35 m to the nearest metre. Give the lower bound in metres.</p><p><strong>Answer.</strong> \\(34.5\\)</p></li><li><p>A roll of fabric measures 38 m to the nearest metre. Give the upper bound in metres.</p><p><strong>Answer.</strong> \\(38.5\\)</p></li></ol>",
+      "examTip": "<p>For two decimal places, subtracting 0.05 uses the wrong scale.</p>"
+    }
+  },
+  "igcse-0580-bounds-error-intervals": {
+    "sections": [
+      {
+        "id": "igcse-0580-bounds-error-intervals-owner",
+        "title": "Error intervals and interpretation",
+        "label": "Error intervals and interpretation",
+        "minutes": 16,
+        "level": "core",
+        "syllabusTier": "core",
+        "intro": "<p>Write and interpret error intervals for positive measurements.</p><p>Distinguish an upper bound from an attainable maximum.</p><p>Recover the recorded value and accuracy from an interval.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Ordering and inequality symbols (Chapter 5); rounding units.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>For positive measurements rounded to the nearest fixed unit, use \\(L\\leq x&lt;U\\). The lower midpoint rounds up to the recorded value; the upper midpoint rounds up to the next recorded value. Use a filled dot at L and an open dot at U. A value may approach U arbitrarily closely without equalling U.</p><p>To decide whether a possible value belongs, test both inequalities, not just whether it is close. If the measured variable is a whole-number count, only integers in the interval are possible; the upper numerical boundary can still be non-attainable. If bounds are asked for, give the boundaries, not a guessed last decimal digit.</p><p>For a fixed rounding unit, the interval width U−L is the rounding unit and its midpoint (L+U)/2 is the reported value. When given a signed measurement and a specific tie convention, check both endpoints individually; for negative values rounded away from zero, the lower midpoint is excluded and the upper midpoint included.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/limits-of-accuracy/error_intervals.svg",
+              "width": 520,
+              "height": 145,
+              "alt": "Error intervals and interpretation",
+              "caption": "<p>Error intervals and interpretation</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 4,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-bounds-error-intervals-bounds-check",
+            "title": "Your turn",
+            "prompt": "<p>A length is recorded as 260 cm, correct to the nearest ten. Write an error interval for the actual value x.</p>",
+            "fields": [
+              {
+                "key": "interval",
+                "label": "Error interval for values of x",
+                "type": "set",
+                "variables": [
+                  "x"
+                ],
+                "expected": "[255,265)"
+              }
+            ],
+            "hint": "<p>Use the two midpoints and check endpoint inclusion.</p>",
+            "solution": "<p>The rounding unit is 10 cm. Half a unit is 5 cm. Lower bound = 260 − 5 = 255; upper bound = 260 + 5 = 265 cm. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 255 ≤ x &lt; 265.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is 12.4999 always a better upper bound than 12.5 for 12 kg to nearest kg?</p><p>No. Values between 12.4999 and 12.5 are also possible. 12.5 is the least upper bound.</p>"
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-error-intervals-endpoint",
+            "lab": "endpoint",
+            "controls": [
+              {
+                "key": "r",
+                "label": "Reading to nearest whole unit",
+                "min": 5,
+                "max": 30,
+                "step": 1,
+                "value": 17
+              },
+              {
+                "key": "offset",
+                "label": "Candidate offset (hundredths)",
+                "min": -75,
+                "max": 75,
+                "step": 1,
+                "value": 50
+              }
+            ]
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-error-intervals-method",
+            "lab": "method",
+            "controls": [
+              {
+                "key": "q",
+                "label": "Scenario",
+                "options": [
+                  [
+                    "0",
+                    "Scenario 1"
+                  ],
+                  [
+                    "1",
+                    "Scenario 2"
+                  ],
+                  [
+                    "2",
+                    "Scenario 3"
+                  ],
+                  [
+                    "3",
+                    "Scenario 4"
+                  ]
+                ],
+                "value": "0"
+              }
+            ],
+            "methods": [
+              [
+                "A mass is 3.8 kg to 1 d.p. What first?",
+                "Find half the rounding unit",
+                "The unit is 0.1; half is 0.05."
+              ],
+              [
+                "An interval is [4.35,4.45). Recover the reading.",
+                "Find the midpoint",
+                "The midpoint is 4.4."
+              ],
+              [
+                "Can the upper endpoint occur in a positive fixed-unit interval?",
+                "Check whether the endpoint is included",
+                "The upper endpoint rounds to the next value."
+              ],
+              [
+                "A count estimate is rounded to nearest 50. What determines interval width?",
+                "Use the stated rounding unit",
+                "The interval width is 50."
+              ]
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using ≤ at both ends of a positive rounding interval.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating the upper bound as the last possible decimal.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Confusing interval width and half-width.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>F</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>v</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>-</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>v</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>x</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>v</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>q</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>I</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>,</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>g</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>A reading is 9.20 cm to 2 d.p. Write its error interval; decide whether 9.205 is possible.</p><p>9.195 ≤ x &lt; 9.205; no.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Bounds describe limits, not necessarily attainable values. Recover midpoint and width when working backwards.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-bounds-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Core non-calculator. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-bounds-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch10-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A board length is recorded as 63 cm, correct to the nearest cm. (a) State the rounding unit. (b) Give the lower and upper bounds in cm.</p>",
+                "solution": "<p>1; 62.5; 63.5</p><p>The rounding unit is 1 cm. Half a unit is 0.5 cm. Lower bound = 63 − 0.5 = 62.5; upper bound = 63 + 0.5 = 63.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 1.</p></li><li>B1 <p>m2. Lower bound 62.5.</p></li><li>B1 <p>m3. Upper bound 63.5.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A mass is recorded as 12.4 kg, correct to 1 d.p. Write an error interval for the actual value x.</p>",
+                "solution": "<p>12.35 ≤ x &lt; 12.45</p><p>The rounding unit is 0.1 kg. Half a unit is 0.05 kg. Lower bound = 12.4 − 0.05 = 12.35; upper bound = 12.4 + 0.05 = 12.45 kg. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 12.35 ≤ x &lt; 12.45.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 12.35.</p></li><li>B1 <p>m2. Upper endpoint 12.45.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A distance is recorded as 780 m, correct to the nearest 10. (a) State the rounding unit. (b) Give the lower and upper bounds in m.</p>",
+                "solution": "<p>10; 775; 785</p><p>The rounding unit is 10 m. Half a unit is 5 m. Lower bound = 780 − 5 = 775; upper bound = 780 + 5 = 785 m.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 10.</p></li><li>B1 <p>m2. Lower bound 775.</p></li><li>B1 <p>m3. Upper bound 785.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A volume is recorded as 0.072 L, correct to 2 s.f. Write an error interval for the actual value x.</p>",
+                "solution": "<p>0.0715 ≤ x &lt; 0.0725</p><p>The rounding unit is 0.001 L. Half a unit is 0.0005 L. Lower bound = 0.072 − 0.0005 = 0.0715; upper bound = 0.072 + 0.0005 = 0.0725 L. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 0.0715 ≤ x &lt; 0.0725.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 0.0715.</p></li><li>B1 <p>m2. Upper endpoint 0.0725.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A distance is recorded as 45 km, correct to the nearest 5. (a) State the rounding unit. (b) Give the lower and upper bounds in km.</p>",
+                "solution": "<p>5; 42.5; 47.5</p><p>The rounding unit is 5 km. Half a unit is 2.5 km. Lower bound = 45 − 2.5 = 42.5; upper bound = 45 + 2.5 = 47.5 km.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 5.</p></li><li>B1 <p>m2. Lower bound 42.5.</p></li><li>B1 <p>m3. Upper bound 47.5.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A width is recorded as 8.56 mm, correct to 2 d.p. Write an error interval for the actual value x.</p>",
+                "solution": "<p>8.555 ≤ x &lt; 8.565</p><p>The rounding unit is 0.01 mm. Half a unit is 0.005 mm. Lower bound = 8.56 − 0.005 = 8.555; upper bound = 8.56 + 0.005 = 8.565 mm. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 8.555 ≤ x &lt; 8.565.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 8.555.</p></li><li>B1 <p>m2. Upper endpoint 8.565.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A mass is recorded as 2400 g, correct to 2 s.f. (a) State the rounding unit. (b) Give the lower and upper bounds in g.</p>",
+                "solution": "<p>100; 2350; 2450</p><p>The rounding unit is 100 g. Half a unit is 50 g. Lower bound = 2400 − 50 = 2350; upper bound = 2400 + 50 = 2450 g.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 100.</p></li><li>B1 <p>m2. Lower bound 2350.</p></li><li>B1 <p>m3. Upper bound 2450.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A distance is recorded as 600 m, correct to the nearest 50. Write an error interval for the actual value x.</p>",
+                "solution": "<p>575 ≤ x &lt; 625</p><p>The rounding unit is 50 m. Half a unit is 25 m. Lower bound = 600 − 25 = 575; upper bound = 600 + 25 = 625 m. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 575 ≤ x &lt; 625.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 575.</p></li><li>B1 <p>m2. Upper endpoint 625.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A length is recorded as 2.34 m, correct to 3 s.f. (a) State the rounding unit. (b) Give the lower and upper bounds in m.</p>",
+                "solution": "<p>0.01; 2.335; 2.345</p><p>The rounding unit is 0.01 m. Half a unit is 0.005 m. Lower bound = 2.34 − 0.005 = 2.335; upper bound = 2.34 + 0.005 = 2.345 m.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 0.01.</p></li><li>B1 <p>m2. Lower bound 2.335.</p></li><li>B1 <p>m3. Upper bound 2.345.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>A mass is recorded as 1820 g, correct to 3 s.f. Write an error interval for the actual value x.</p>",
+                "solution": "<p>1815 ≤ x &lt; 1825</p><p>The rounding unit is 10 g. Half a unit is 5 g. Lower bound = 1820 − 5 = 1815; upper bound = 1820 + 5 = 1825 g. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 1815 ≤ x &lt; 1825.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 1815.</p></li><li>B1 <p>m2. Upper endpoint 1825.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "0580-bounds-mixed-core",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-bounds-mixed-core",
+            "questions": [
+              {
+                "id": "ig0580-new-ch10-v1-056",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>A length is recorded as 8400 cm, correct to 2 s.f. Write an error interval for the actual value x.</p>",
+                "solution": "<p>8350 ≤ x &lt; 8450</p><p>The rounding unit is 100 cm. Half a unit is 50 cm. Lower bound = 8400 − 50 = 8350; upper bound = 8400 + 50 = 8450 cm. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 8350 ≤ x &lt; 8450.</p>",
+                "marking": "<ul><li>B1 <p>8350 ≤ x &lt; 8450</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-054",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>A length is recorded as 0.00461 cm, correct to 3 s.f. Write down the lower bound in cm.</p>",
+                "solution": "<p>0.004605</p><p>The rounding unit is 0.00001 cm. Half a unit is 0.000005 cm. Lower bound = 0.00461 − 0.000005 = 0.004605; upper bound = 0.00461 + 0.000005 = 0.004615 cm.</p>",
+                "marking": "<ul><li>B1 <p>0.004605</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-092",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>A roll is labelled 26 m, to the nearest 2 m. (a) Give the two bounds. (b) Can its actual length be exactly 27 m? Explain.</p>",
+                "solution": "<p>25, 27; no</p><p>Half of 2 is 1. Bounds are 25 and 27 m. The upper endpoint rounds to 28 m, not 26 m.</p>",
+                "marking": "<ul><li>B1 <p>m1. Both numerical bounds correct.</p></li><li>B1 <p>m2. No.</p></li><li>B1 <p>m3. Upper endpoint rounds to the next multiple of 2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-040",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>A ribbon is 1.7 m long to the nearest 10 cm. Write the lower and upper bounds in centimetres. State whether 165 cm is possible.</p>",
+                "solution": "<p>165; 175; yes</p><p>Convert 1.7 m to 170 cm. The rounding unit is 10 cm; half is 5 cm. The interval is [165,175) cm. The lower endpoint is included.</p>",
+                "marking": "<ul><li>B1 <p>165; 175; yes</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-053",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>A length is recorded as 2500 cm, correct to the nearest 500. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>2250; 2750</p><p>The rounding unit is 500 cm. Half a unit is 250 cm. Lower bound = 2500 − 250 = 2250; upper bound = 2500 + 250 = 2750 cm.</p>",
+                "marking": "<ul><li>B1 <p>2250; 2750</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-049",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>A rectangular panel has width 8.1 cm (1 d.p.) and height 14 cm (nearest cm). Without calculating its area, give the lower and upper bounds of each dimension.</p>",
+                "solution": "<p>8.05, 8.15; 13.5, 14.5</p><p>Width unit = 0.1 cm; half = 0.05. Height unit = 1 cm; half = 0.5. Subtract and add each half-unit separately.</p>",
+                "marking": "<ul><li>B1 <p>8.05, 8.15; 13.5, 14.5</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-043",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>A laboratory balance displays 0.085 g to 3 decimal places. A second balance displays 0.0850 g to 4 decimal places. Which gives a narrower possible interval? Give the width of each interval.</p>",
+                "solution": "<p>Second balance; 0.001 g, 0.0001 g</p><p>The first rounding unit is 0.001 g, the second 0.0001 g. Each interval width equals its rounding unit. The second interval is one tenth as wide.</p>",
+                "marking": "<ul><li>B1 <p>Second balance; 0.001 g, 0.0001 g</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-050",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A length is recorded as 675 cm, correct to the nearest 5. Write down the upper bound in cm.</p>",
+                "solution": "<p>677.5</p><p>The rounding unit is 5 cm. Half a unit is 2.5 cm. Lower bound = 675 − 2.5 = 672.5; upper bound = 675 + 2.5 = 677.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>677.5</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-044",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A length is recorded as 260 cm, correct to the nearest ten. Write an error interval for the actual value x.</p>",
+                "solution": "<p>255 ≤ x &lt; 265</p><p>The rounding unit is 10 cm. Half a unit is 5 cm. Lower bound = 260 − 5 = 255; upper bound = 260 + 5 = 265 cm. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 255 ≤ x &lt; 265.</p>",
+                "marking": "<ul><li>B1 <p>255 ≤ x &lt; 265</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-038",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>A length is recorded as 32000 cm, correct to the nearest thousand. Write down the lower bound in cm.</p>",
+                "solution": "<p>31500</p><p>The rounding unit is 1000 cm. Half a unit is 500 cm. Lower bound = 32000 − 500 = 31500; upper bound = 32000 + 500 = 32500 cm.</p>",
+                "marking": "<ul><li>B1 <p>31500</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-051",
+                "title": "Question 11",
+                "marks": 1,
+                "question": "<p>A length is recorded as 8.43 cm, correct to 2 d.p. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>8.425; 8.435</p><p>The rounding unit is 0.01 cm. Half a unit is 0.005 cm. Lower bound = 8.43 − 0.005 = 8.425; upper bound = 8.43 + 0.005 = 8.435 cm.</p>",
+                "marking": "<ul><li>B1 <p>8.425; 8.435</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-048",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>A length is recorded as 56 cm, correct to the nearest 2. Write down the lower bound in cm.</p>",
+                "solution": "<p>55</p><p>The rounding unit is 2 cm. Half a unit is 1 cm. Lower bound = 56 − 1 = 55; upper bound = 56 + 1 = 57 cm.</p>",
+                "marking": "<ul><li>B1 <p>55</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-045",
+                "title": "Question 13",
+                "marks": 1,
+                "question": "<p>A length is recorded as 360 cm, correct to the nearest 5. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>357.5; 362.5</p><p>The rounding unit is 5 cm. Half a unit is 2.5 cm. Lower bound = 360 − 2.5 = 357.5; upper bound = 360 + 2.5 = 362.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>357.5; 362.5</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-080",
+                "title": "Question 14",
+                "marks": 3,
+                "question": "<p>A roll is labelled 22 m, to the nearest 2 m. (a) Give the two bounds. (b) Can its actual length be exactly 23 m? Explain.</p>",
+                "solution": "<p>21, 23; no</p><p>Half of 2 is 1. Bounds are 21 and 23 m. The upper endpoint rounds to 24 m, not 22 m.</p>",
+                "marking": "<ul><li>B1 <p>m1. Both numerical bounds correct.</p></li><li>B1 <p>m2. No.</p></li><li>B1 <p>m3. Upper endpoint rounds to the next multiple of 2.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-089",
+                "title": "Question 15",
+                "marks": 3,
+                "question": "<p>A carpenter records a shelf width of 84 cm to the nearest centimetre. (a) State the rounding unit. (b) Give the lower and upper bounds in cm.</p>",
+                "solution": "<p>1; 83.5; 84.5</p><p>The rounding unit is 1 cm. Half a unit is 0.5 cm. Lower bound = 84 − 0.5 = 83.5; upper bound = 84 + 0.5 = 84.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 1.</p></li><li>B1 <p>m2. Lower bound 83.5.</p></li><li>B1 <p>m3. Upper bound 84.5.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-036",
+                "title": "Question 16",
+                "marks": 1,
+                "question": "<p>A temperature is recorded as −7.3°C to 1 decimal place. Give the numerical lower and upper bounds in °C, in that order.</p>",
+                "solution": "<p>-7.35; -7.25</p><p>The rounding unit is 0.1°C, so half is 0.05°C. Lower = −7.3 − 0.05 = −7.35; upper = −7.3 + 0.05 = −7.25. These are numerical bounds regardless of the halfway convention.</p>",
+                "marking": "<ul><li>B1 <p>-7.35; -7.25</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-077",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>A carpenter records a shelf width of 74 cm to the nearest centimetre. (a) State the rounding unit. (b) Give the lower and upper bounds in cm.</p>",
+                "solution": "<p>1; 73.5; 74.5</p><p>The rounding unit is 1 cm. Half a unit is 0.5 cm. Lower bound = 74 − 0.5 = 73.5; upper bound = 74 + 0.5 = 74.5 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Rounding unit 1.</p></li><li>B1 <p>m2. Lower bound 73.5.</p></li><li>B1 <p>m3. Upper bound 74.5.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-047",
+                "title": "Question 18",
+                "marks": 1,
+                "question": "<p>A length is recorded as 0.04 cm, correct to 2 d.p. Write down the upper bound in cm.</p>",
+                "solution": "<p>0.045</p><p>The rounding unit is 0.01 cm. Half a unit is 0.005 cm. Lower bound = 0.04 − 0.005 = 0.035; upper bound = 0.04 + 0.005 = 0.045 cm.</p>",
+                "marking": "<ul><li>B1 <p>0.045</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-035",
+                "title": "Question 19",
+                "marks": 1,
+                "question": "<p>A length is recorded as 4.8 cm, correct to 1 d.p. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>4.75; 4.85</p><p>The rounding unit is 0.1 cm. Half a unit is 0.05 cm. Lower bound = 4.8 − 0.05 = 4.75; upper bound = 4.8 + 0.05 = 4.85 cm.</p>",
+                "marking": "<ul><li>B1 <p>4.75; 4.85</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-037",
+                "title": "Question 20",
+                "marks": 1,
+                "question": "<p>The error interval of a positive length L in metres is 2.35 ≤ L &lt; 2.45. State the reported length and its accuracy. Explain how you found them.</p>",
+                "solution": "<p>2.4 m; nearest 0.1 m</p><p>The midpoint is (2.35+2.45)/2 = 2.4 m. The width of the interval is 0.10 m, so the length was rounded to 1 d.p. (nearest 0.1 m).</p>",
+                "marking": "<ul><li>B1 <p>2.4 m; nearest 0.1 m</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-041",
+                "title": "Question 21",
+                "marks": 1,
+                "question": "<p>A length is recorded as 0.0078 cm, correct to 2 s.f. Give the lower and upper bounds in cm, in that order.</p>",
+                "solution": "<p>0.00775; 0.00785</p><p>The rounding unit is 0.0001 cm. Half a unit is 0.00005 cm. Lower bound = 0.0078 − 0.00005 = 0.00775; upper bound = 0.0078 + 0.00005 = 0.00785 cm.</p>",
+                "marking": "<ul><li>B1 <p>0.00775; 0.00785</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-046",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>A race time is 21.8 s to 1 d.p. Explain why 21.85 s is an upper bound but not a possible actual time. Give an example of a possible time greater than 21.84 s.</p>",
+                "solution": "<p>21.85 rounds to 21.9; e.g. 21.849 s</p><p>The allowed interval is [21.75,21.85). Its upper endpoint is a limiting value and is excluded. 21.849 lies inside it.</p>",
+                "marking": "<ul><li>B1 <p>21.85 rounds to 21.9; e.g. 21.849 s</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-090",
+                "title": "Question 23",
+                "marks": 3,
+                "question": "<p>A mass is recorded as 6.7 kg, correct to 1 decimal place. Write an error interval for the actual value x.</p>",
+                "solution": "<p>6.65 ≤ x &lt; 6.75</p><p>The rounding unit is 0.1 kg. Half a unit is 0.05 kg. Lower bound = 6.7 − 0.05 = 6.65; upper bound = 6.7 + 0.05 = 6.75 kg. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 6.65 ≤ x &lt; 6.75.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 6.65.</p></li><li>B1 <p>m2. Upper endpoint 6.75.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-088",
+                "title": "Question 24",
+                "marks": 3,
+                "question": "<p>A parcel width is 35.0 cm, correct to 1 d.p. A slot has exact width 35.05 cm. (a) State the parcel upper bound. (b) Is every possible parcel strictly narrower than the slot? Explain.</p>",
+                "solution": "<p>35.05 cm; yes</p><p>The parcel width is less than 35.05 cm (the upper endpoint is excluded). It is therefore strictly smaller than the exact slot width.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct upper bound.</p></li><li>B1 <p>m2. Yes.</p></li><li>B1 <p>m3. Explains that the upper endpoint is not included.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-078",
+                "title": "Question 25",
+                "marks": 3,
+                "question": "<p>A mass is recorded as 5.7 kg, correct to 1 decimal place. Write an error interval for the actual value x.</p>",
+                "solution": "<p>5.65 ≤ x &lt; 5.75</p><p>The rounding unit is 0.1 kg. Half a unit is 0.05 kg. Lower bound = 5.7 − 0.05 = 5.65; upper bound = 5.7 + 0.05 = 5.75 kg. For this positive measurement the lower endpoint is included; the upper endpoint rounds to the next value. Thus 5.65 ≤ x &lt; 5.75.</p>",
+                "marking": "<ul><li>B1 <p>m1. Lower endpoint 5.65.</p></li><li>B1 <p>m2. Upper endpoint 5.75.</p></li><li>B1 <p>m3. Correct inequality symbols, including only the lower endpoint.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-042",
+                "title": "Question 26",
+                "marks": 1,
+                "question": "<p>A length is recorded as 34500 cm, correct to 3 s.f. Write down the upper bound in cm.</p>",
+                "solution": "<p>34550</p><p>The rounding unit is 100 cm. Half a unit is 50 cm. Lower bound = 34500 − 50 = 34450; upper bound = 34500 + 50 = 34550 cm.</p>",
+                "marking": "<ul><li>B1 <p>34550</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-091",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>A digital timer displays 18.00 s correct to 2 d.p. Write the error interval and give a value in the interval that has more than two decimal places.</p>",
+                "solution": "<p>17.995 ≤ t &lt; 18.005; e.g. 18.002</p><p>Half the unit is 0.005. Lower boundary 17.995, upper 18.005 excluded. 18.002 s is inside.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct lower.</p></li><li>B1 <p>m2. Correct upper.</p></li><li>B1 <p>m3. Correct interval notation and a valid example.</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-039",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>A length is recorded as 0.482 cm, correct to 3 s.f. Write down the upper bound in cm.</p>",
+                "solution": "<p>0.4825</p><p>The rounding unit is 0.001 cm. Half a unit is 0.0005 cm. Lower bound = 0.482 − 0.0005 = 0.4815; upper bound = 0.482 + 0.0005 = 0.4825 cm.</p>",
+                "marking": "<ul><li>B1 <p>0.4825</p></li></ul>",
+                "paperNumbers": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A positive temperature rise is recorded as 6.4°C to 1 d.p. Write its error interval.</p>",
+        "solution": [
+          "<p>Half unit 0.05°C, so 6.35 ≤ x &lt; 6.45.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A positive length has error interval 18.75 ≤ L &lt; 18.85 cm. State its recorded value and accuracy.</p>",
+        "solution": [
+          "<p>Midpoint is 18.8 cm and interval width 0.1 cm, so 18.8 cm to 1 d.p.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A positive mass is 12 kg to the nearest kg. Can it be 11.5 kg? Can it be 12.5 kg?</p>",
+        "solution": [
+          "<p>11.5 ≤ x &lt; 12.5. The first value is possible, the second is excluded.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>An estimate of 50 people is rounded to nearest 10. State the boundaries and all possible integer counts.</p>",
+        "solution": [
+          "<p>Boundaries 45 and 55. Whole counts are 45, 46, …, 54. The upper boundary is not the largest possible whole count.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 5",
+        "question": "<p>Core: a positive object width is 12 cm to nearest cm. Exact opening width is 12.5 cm. Is its width always strictly smaller?</p>",
+        "solution": [
+          "<p>Yes. Width &lt;12.5 cm because the upper boundary is excluded.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Rounding units and individual bounds</p><p>Identify the precision, halve the unit, subtract for lower and add for upper.</p><p>Show the rounding unit and the half-unit if working is requested. Keep the extra decimal digit in the bounds.</p><p>## Error intervals and interpretation</p><p>Bounds describe limits, not necessarily attainable values. Recover midpoint and width when working backwards.</p><p>For a positive fixed-unit measurement use the inclusive lower and exclusive upper inequality. If asked about a whole count, respect the integer restriction.</p><p>## Bounds of sums, differences and products</p><p>Work from measured input bounds and monotonicity. Use exact constants unchanged.</p><p>Write down the actual endpoint choices; marks usually reward the correct method before the final answer.</p><p>## Bounds of quotients and contextual decisions</p><p>Use positive monotonicity, exact endpoints and a valid conclusion. Distinguish Core interpretation from Extended calculation.</p><p>Draw a numerator ↑ / denominator ↓ reminder. State which input bound you used and why.</p>",
+      "checks": "<ol><li><p>A measurement of \\(x\\) m is recorded as 380 m to the nearest 10 m. Give the error interval for \\(x\\).</p><p><strong>Answer.</strong> \\(375\\le x&lt;385\\)</p></li><li><p>A mass \\(x\\) g is recorded as 360 g correct to 2 significant figures. Give the error interval for \\(x\\).</p><p><strong>Answer.</strong> \\(355\\le x&lt;365\\)</p></li></ol>",
+      "examTip": "<p>Checking how each midpoint itself rounds is a quick way to choose the inequality signs.</p>"
+    }
+  },
+  "igcse-0580-bounds-sums-products": {
+    "sections": [
+      {
+        "id": "igcse-0580-bounds-sums-products-owner",
+        "title": "Bounds of sums, differences and products",
+        "label": "Bounds of sums, differences and products",
+        "minutes": 16,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Select bounds for sums, differences and positive products.</p><p>Find bounds of perimeter, area and volume.</p><p>Recognise dependency when a measured quantity occurs more than once.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Individual bounds; four operations; area and volume formulas.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Extended only: for independent positive measured quantities a and b, use subscripts L and U for lower and upper bounds. Sum: \\(a_L+b_L\\;\\text{to}\\;a_U+b_U\\). Difference a−b: \\(a_L-b_U\\;\\text{to}\\;a_U-b_L\\). Product: \\(a_Lb_L\\;\\text{to}\\;a_Ub_U\\). The product rule here assumes positive quantities. For signed inputs consider all four endpoint combinations.</p><p>Find the bounds of each measured input before applying the formula. An exact constant such as 2 in perimeter 2(l+w) does not have measurement uncertainty. Area and volume use the original dimensions, not an error added to the rounded area. A square has one shared side measurement, and squaring is increasing for positive sides.</p><p>Endpoint values can be limits even when they are not attained; report lower and upper bounds unless a correct inequality is explicitly requested. For differences of two independent positive half-open intervals, neither extreme is generally attained. Do not automatically use the same half-open symbols for every derived result.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/limits-of-accuracy/sum_product.svg",
+              "width": 520,
+              "height": 205,
+              "alt": "Bounds of sums, differences and products",
+              "caption": "<p>Bounds of sums, differences and products</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-bounds-sums-products-bounds-check",
+            "title": "Your turn",
+            "prompt": "<p>Independent positive quantities x = 20 and y = 6, both to the nearest whole number. For x + y, Calculate the lower bound. Give an exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "25",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Think about how each input changes the required result.</p>",
+            "solution": "<p>First input: [19.5, 20.5); second input: [5.5, 6.5). A sum increases with both inputs. Lower bound = 19.5 + 5.5 = 25.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Why is the lower bound of a−b not usually aL−bL?</p><p>To make a−b small, subtract a large b from a small a.</p>"
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-sums-products-endpoint-ops",
+            "lab": "endpoint-ops",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First measured value (nearest whole)",
+                "min": 4,
+                "max": 24,
+                "step": 1,
+                "value": 12
+              },
+              {
+                "key": "b",
+                "label": "Second measured value (nearest whole)",
+                "min": 2,
+                "max": 16,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "op",
+                "label": "Operation",
+                "options": [
+                  [
+                    "+",
+                    "Sum"
+                  ],
+                  [
+                    "-",
+                    "Difference"
+                  ],
+                  [
+                    "×",
+                    "Product"
+                  ]
+                ],
+                "value": "-"
+              },
+              {
+                "key": "w",
+                "label": "Bound",
+                "options": [
+                  [
+                    "lower",
+                    "Lower"
+                  ],
+                  [
+                    "upper",
+                    "Upper"
+                  ]
+                ],
+                "value": "lower"
+              }
+            ]
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-sums-products-rect-bounds",
+            "lab": "rect-bounds",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Length (nearest cm)",
+                "min": 3,
+                "max": 18,
+                "step": 1,
+                "value": 12
+              },
+              {
+                "key": "b",
+                "label": "Width (nearest cm)",
+                "min": 3,
+                "max": 16,
+                "step": 1,
+                "value": 7
+              },
+              {
+                "key": "w",
+                "label": "Bound",
+                "options": [
+                  [
+                    "upper",
+                    "Upper"
+                  ],
+                  [
+                    "lower",
+                    "Lower"
+                  ]
+                ],
+                "value": "upper"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Choosing both lower bounds for subtraction.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding half a centimetre directly to an area.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Rounding an intermediate endpoint prematurely.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>W</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>;</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>k</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>f</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>l</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Two measured positive lengths are 15 cm and 6 cm to nearest cm. Find the upper difference and lower area bounds.</p><p>Upper difference 15.5−5.5=10 cm; lower area 14.5×5.5=79.75 \\(cm^{2}\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Work from measured input bounds and monotonicity. Use exact constants unchanged.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Two lengths are 7 cm and 13 cm, each nearest cm. Find upper bound of total length.</p>",
+        "solution": [
+          "<p>Upper lengths 7.5 and 13.5 cm; add to obtain 21 cm.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>A container holds 24.6 L and 8.2 L is removed; both 1 d.p. Find lower bound of remaining volume.</p>",
+        "solution": [
+          "<p>Use 24.55 − 8.25 = 16.30 L. Small starting volume and large removed amount.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A rectangle is 8.4 cm by 5.2 cm, both 1 d.p. Find upper area bound.</p>",
+        "solution": [
+          "<p>Upper sides 8.45 and 5.25. Product = 44.3625 \\(cm^{2}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>A square has side 9 cm to nearest cm. Find lower perimeter and lower area bounds.</p>",
+        "solution": [
+          "<p>Lower side 8.5. Perimeter 4×8.5=34 cm; area 8.\\(5^{2}\\)=72.25 \\(cm^{2}\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Rounding units and individual bounds</p><p>Identify the precision, halve the unit, subtract for lower and add for upper.</p><p>Show the rounding unit and the half-unit if working is requested. Keep the extra decimal digit in the bounds.</p><p>## Error intervals and interpretation</p><p>Bounds describe limits, not necessarily attainable values. Recover midpoint and width when working backwards.</p><p>For a positive fixed-unit measurement use the inclusive lower and exclusive upper inequality. If asked about a whole count, respect the integer restriction.</p><p>## Bounds of sums, differences and products</p><p>Work from measured input bounds and monotonicity. Use exact constants unchanged.</p><p>Write down the actual endpoint choices; marks usually reward the correct method before the final answer.</p><p>## Bounds of quotients and contextual decisions</p><p>Use positive monotonicity, exact endpoints and a valid conclusion. Distinguish Core interpretation from Extended calculation.</p><p>Draw a numerator ↑ / denominator ↓ reminder. State which input bound you used and why.</p>",
+      "checks": "<ol><li><p>Two strips measure 33 cm and 17 cm, each to the nearest centimetre. Find the upper bound for their combined length in centimetres.</p><p><strong>Answer.</strong> \\(51\\)</p></li><li><p>A shelf opening measures 39 cm and a case measures 16 cm, both to the nearest centimetre. Find the lower bound for the unused width in centimetres.</p><p><strong>Answer.</strong> \\(22\\)</p></li></ol>",
+      "examTip": "<p>Use square units for area. Keep any decimal parts in the lengths.</p>"
+    }
+  },
+  "igcse-0580-bounds-quotients-decisions": {
+    "sections": [
+      {
+        "id": "igcse-0580-bounds-quotients-decisions-owner",
+        "title": "Bounds of quotients and contextual decisions",
+        "label": "Bounds of quotients and contextual decisions",
+        "minutes": 16,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Choose numerator and denominator endpoints for positive quotients (Extended).</p><p>Apply the method to speed and density bounds.</p><p>Reason about guaranteed fit, comparisons and shared variables.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Individual bounds; division and positive ratios; speed = distance/time (preview of Chapter 12).</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Core: interpret individual bounds. Extended: a quotient of independent positive quantities increases as its numerator increases, and decreases as its denominator increases. Thus \\(\\mathrm{LB}(a/b)=\\frac{a_L}{b_U},\\quad\\mathrm{UB}(a/b)=\\frac{a_U}{b_L}\\), provided bL &gt; 0. A denominator approaching zero needs separate analysis and is outside routine tasks here.</p><p>For speed use total distance divided by elapsed time; for density use mass divided by volume (formula supplied when required). Keep units consistent and round only the final reported bound when requested. A rounded decimal is an approximation to a bound, not automatically an exact interval boundary.</p><p>For a guaranteed fit compare the largest possible object with the smallest possible opening. If the upper object bound equals the included lower opening bound but the object upper endpoint is excluded, every actual object is strictly narrower. For separate measured variables, endpoint choices can be independent; repeated occurrences of the same variable cannot be varied independently. Simplify first, for example \\((x+c)/x=1+c/x\\).</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/limits-of-accuracy/quotient.svg",
+              "width": 520,
+              "height": 138,
+              "alt": "Bounds of quotients and contextual decisions",
+              "caption": "<p>Bounds of quotients and contextual decisions</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-bounds-quotients-decisions-bounds-check",
+            "title": "Your turn",
+            "prompt": "<p>Independent positive quantities x = 26 and y = 9, both to the nearest whole number. For x ÷ y, Calculate the lower bound. Give an exact value.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "51/19",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>For positive quantities, a larger denominator makes the quotient smaller.</p>",
+            "solution": "<p>First input: [25.5, 26.5); second input: [8.5, 9.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 25.5 ÷ 9.5 = \\(\\frac{51}{19}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>For a positive ratio, can increasing the numerator AND denominator guarantee that the quotient increases?</p><p>No. The changes have opposite effects. Their relative sizes determine the result.</p>"
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-quotients-decisions-quotient",
+            "lab": "quotient",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Distance (nearest km)",
+                "min": 20,
+                "max": 90,
+                "step": 1,
+                "value": 54
+              },
+              {
+                "key": "b",
+                "label": "Time (tenths of an hour)",
+                "min": 10,
+                "max": 50,
+                "step": 1,
+                "value": 18
+              },
+              {
+                "key": "w",
+                "label": "Bound",
+                "options": [
+                  [
+                    "lower",
+                    "Lower"
+                  ],
+                  [
+                    "upper",
+                    "Upper"
+                  ]
+                ],
+                "value": "lower"
+              }
+            ]
+          },
+          {
+            "kind": "limitsLab",
+            "id": "igcse-0580-bounds-quotients-decisions-fit",
+            "lab": "fit",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Object width (tenths cm)",
+                "min": 300,
+                "max": 330,
+                "step": 1,
+                "value": 319
+              },
+              {
+                "key": "b",
+                "label": "Opening width (tenths cm)",
+                "min": 300,
+                "max": 330,
+                "step": 1,
+                "value": 320
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Dividing two lower bounds for minimum speed.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Choosing bounds after calculating the rounded ratio.</p>"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating the same measured quantity as independent in numerator and denominator.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>D</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>↑</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>/</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>↓</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>m</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>r</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>S</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>c</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>i</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>p</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>t</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>b</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>o</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>u</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>s</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>e</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>a</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>n</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>d</p>"
+          },
+          {
+            "kind": "tip",
+            "html": ""
+          },
+          {
+            "kind": "tip",
+            "html": "<p>w</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>h</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>y</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Extended: a distance of 90 km (nearest 10 km) takes 2.5 h (1 d.p.). Find the upper speed bound exactly.</p><p>\\(\\frac{95}{2}\\).45 = \\(\\frac{1900}{49}\\) km/h.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Use positive monotonicity, exact endpoints and a valid conclusion. Distinguish Core interpretation from Extended calculation.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-bounds-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Extended, calculator allowed. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-bounds-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch10-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A rectangular tile has sides 19 cm and 11 cm, both to the nearest centimetre. Calculate the upper bound of its area in \\(cm^{2}\\). Give an exact value.</p>",
+                "solution": "<p>224.25</p><p>First input: [18.5, 19.5); second input: [10.5, 11.5). A product of positive quantities increases with either input. Upper bound = 19.5 × 11.5 = 224.25 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (19.5, 11.5).</p></li><li>M1 <p>m2. Use 19.5 × 11.5 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 224.25. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>A tank contains 42 L and 16 L is drained. Each volume is rounded to the nearest 2 L. Calculate the lower bound of the remaining volume in L. Give an exact value.</p>",
+                "solution": "<p>24</p><p>First input: [41, 43); second input: [15, 17). A difference increases with the first input and decreases with the second. Lower bound = 41 − 17 = 24 L.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (41, 17).</p></li><li>M1 <p>m2. Use 41 − 17 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 24. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Two loads have reported masses 80 and 50 kg, each to the nearest 10 kg. Calculate the upper bound of the total mass in kg. Give an exact value.</p>",
+                "solution": "<p>140</p><p>First input: [75, 85); second input: [45, 55). A sum increases with both inputs. Upper bound = 85 + 55 = 140 kg.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (85, 55).</p></li><li>M1 <p>m2. Use 85 + 55 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 140. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A vehicle travels 120 km, to the nearest 10 km, in 8 h, to the nearest 2 h. Calculate the lower bound of the average speed in km/h. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{115}{9}\\)</p><p>First input: [115, 125); second input: [7, 9). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 115 ÷ 9 = \\(\\frac{115}{9}\\) km/h.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (115, 9).</p></li><li>M1 <p>m2. Use 115 ÷ 9 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound \\(\\frac{115}{9}\\). Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A rectangle measures 16 cm by 10 cm, each to the nearest cm. Find the upper bound of its perimeter in cm.</p>",
+                "solution": "<p>54</p><p>Use both upper dimensions: 16.5 and 10.5. Perimeter = 2(16.5 + 10.5) = 54 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Both upper dimensions.</p></li><li>M1 <p>m2. Use twice the sum of the upper dimensions.</p></li><li>A1 <p>m3. Correct perimeter bound. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A cube has side 13 cm, measured to the nearest cm. Find the upper bound of its volume in \\(cm^{3}\\).</p>",
+                "solution": "<p>2460.375</p><p>Upper edge = 13.5 cm. Volume increases with the positive edge. 13.\\(5^{3}\\) = 2460.375 \\(cm^{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct upper edge.</p></li><li>M1 <p>m2. Cube this upper edge.</p></li><li>A1 <p>m3. Correct volume bound. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>A specimen has mass 88 g to the nearest 2 g and volume 11 \\(cm^{3}\\) to the nearest \\(cm^{3}\\). Density = mass ÷ volume. Find its lower density bound to 3 significant figures, in g/\\(cm^{3}\\).</p>",
+                "solution": "<p>7.57</p><p>Mass lower = 87 g; volume upper = 11.5 \\(cm^{3}\\). Divide: 87 ÷ 11.5 = \\(\\frac{174}{23}\\) exactly, or 7.57 to 3 s.f.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct lower mass and upper volume.</p></li><li>M1 <p>m2. Divide lower mass by upper volume.</p></li><li>A1 <p>m3. Correct rounded result. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A rectangular tile has sides 20 cm and 12 cm, both to the nearest centimetre. Calculate the upper bound of its area in \\(cm^{2}\\). Give an exact value.</p>",
+                "solution": "<p>256.25</p><p>First input: [19.5, 20.5); second input: [11.5, 12.5). A product of positive quantities increases with either input. Upper bound = 20.5 × 12.5 = 256.25 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (20.5, 12.5).</p></li><li>M1 <p>m2. Use 20.5 × 12.5 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 256.25. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>A tank contains 44 L and 18 L is drained. Each volume is rounded to the nearest 2 L. Calculate the lower bound of the remaining volume in L. Give an exact value.</p>",
+                "solution": "<p>24</p><p>First input: [43, 45); second input: [17, 19). A difference increases with the first input and decreases with the second. Lower bound = 43 − 19 = 24 L.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (43, 19).</p></li><li>M1 <p>m2. Use 43 − 19 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 24. Depends on m2.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch10-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Two loads have reported masses 90 and 60 kg, each to the nearest 10 kg. Calculate the upper bound of the total mass in kg. Give an exact value.</p>",
+                "solution": "<p>160</p><p>First input: [85, 95); second input: [55, 65). A sum increases with both inputs. Upper bound = 95 + 65 = 160 kg.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (95, 65).</p></li><li>M1 <p>m2. Use 95 + 65 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 160. Depends on m2.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ],
+        "paperNumbers": [
+          4
+        ]
+      },
+      {
+        "id": "0580-bounds-mixed-extended",
+        "title": "Extended mixed practice",
+        "label": "Extended mixed practice",
+        "minutes": 25,
+        "level": "extension",
+        "syllabusTier": "extended",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-bounds-mixed-extended",
+            "questions": [
+              {
+                "id": "ig0580-new-ch10-v1-058",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>A shelf opening is 45.0 cm to 1 d.p. and a box is 44.9 cm to 1 d.p. Assume only their widths matter. Is the box guaranteed to be strictly narrower than the opening? Justify.</p>",
+                "solution": "<p>Yes</p><p>Opening ≥44.95 cm; box &lt;44.95 cm. Therefore every possible box width is strictly less than every possible opening width.</p>",
+                "marking": "<ul><li>B1 <p>Yes</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-061",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 28 and y = 10, both to the nearest whole number. For x + y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>39</p><p>First input: [27.5, 28.5); second input: [9.5, 10.5). A sum increases with both inputs. Upper bound = 28.5 + 10.5 = 39.</p>",
+                "marking": "<ul><li>B1 <p>39</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-068",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 42 and y = 17, both to the nearest whole number. For x ÷ y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{85}{33}\\)</p><p>First input: [41.5, 42.5); second input: [16.5, 17.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Upper bound = 42.5 ÷ 16.5 = \\(\\frac{85}{33}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{85}{33}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-064",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 34 and y = 13, both to the nearest whole number. For x ÷ y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>2.76</p><p>First input: [33.5, 34.5); second input: [12.5, 13.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Upper bound = 34.5 ÷ 12.5 = 2.76.</p>",
+                "marking": "<ul><li>B1 <p>2.76</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-082",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>A tank contains 38 L and 12 L is drained. Each volume is rounded to the nearest 2 L. Calculate the lower bound of the remaining volume in L. Give an exact value.</p>",
+                "solution": "<p>24</p><p>First input: [37, 39); second input: [11, 13). A difference increases with the first input and decreases with the second. Lower bound = 37 − 13 = 24 L.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (37, 13).</p></li><li>M1 <p>m2. Use 37 − 13 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 24. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-087",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>A rectangle has length 20 cm and width 10 cm, both correct to the nearest centimetre. A student says the upper area bound is 200.5 \\(cm^{2}\\). Explain their error and give the correct upper bound.</p>",
+                "solution": "<p>215.25 \\(cm^{2}\\)</p><p>The 0.5 cm uncertainty applies to lengths, not to area. Multiply 20.5 by 10.5 = 215.25 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Identifies wrong addition of 0.5 to area.</p></li><li>M1 <p>m2. Uses 20.5×10.5.</p></li><li>A1 <p>m3. 215.25 \\(cm^{2}\\). Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-071",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 48 and y = 20, both to the nearest whole number. For x × y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>994.25</p><p>First input: [47.5, 48.5); second input: [19.5, 20.5). A product of positive quantities increases with either input. Upper bound = 48.5 × 20.5 = 994.25.</p>",
+                "marking": "<ul><li>B1 <p>994.25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-079",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A positive number x is recorded as 4.6 to 1 d.p. Find the exact upper bound of (x+3)/x. Explain why using the upper numerator and lower denominator independently is invalid.</p>",
+                "solution": "<p>\\(\\frac{151}{91}\\)</p><p>Rewrite (x+3)/x = 1+3/x. This decreases as positive x increases. Use x = 4.55 = \\(\\frac{91}{20}\\): 1+3/(\\(\\frac{91}{20}\\)) = \\(\\frac{151}{91}\\). The same x must be used throughout.</p>",
+                "marking": "<ul><li>M1 <p>m1. Simplifies to 1+3/x.</p></li><li>M1 <p>m2. Uses x=4.55 consistently.</p></li><li>A1 <p>m3. \\(\\frac{151}{91}\\) exactly. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-060",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 26 and y = 9, both to the nearest whole number. For x ÷ y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{51}{19}\\)</p><p>First input: [25.5, 26.5); second input: [8.5, 9.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 25.5 ÷ 9.5 = \\(\\frac{51}{19}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{51}{19}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-062",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 30 and y = 11, both to the nearest whole number. For x - y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>20</p><p>First input: [29.5, 30.5); second input: [10.5, 11.5). A difference increases with the first input and decreases with the second. Upper bound = 30.5 − 10.5 = 20.</p>",
+                "marking": "<ul><li>B1 <p>20</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-099",
+                "title": "Question 11",
+                "marks": 3,
+                "question": "<p>A specimen has mass 80 g to the nearest 2 g and volume 10 \\(cm^{3}\\) to the nearest \\(cm^{3}\\). Density = mass ÷ volume. Find its lower density bound to 3 significant figures, in g/\\(cm^{3}\\).</p>",
+                "solution": "<p>7.52</p><p>Mass lower = 79 g; volume upper = 10.5 \\(cm^{3}\\). Divide: 79 ÷ 10.5 = \\(\\frac{158}{21}\\) exactly, or 7.52 to 3 s.f.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct lower mass and upper volume.</p></li><li>M1 <p>m2. Divide lower mass by upper volume.</p></li><li>A1 <p>m3. Correct rounded result. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-093",
+                "title": "Question 12",
+                "marks": 3,
+                "question": "<p>A rectangular tile has sides 18 cm and 10 cm, both to the nearest centimetre. Calculate the upper bound of its area in \\(cm^{2}\\). Give an exact value.</p>",
+                "solution": "<p>194.25</p><p>First input: [17.5, 18.5); second input: [9.5, 10.5). A product of positive quantities increases with either input. Upper bound = 18.5 × 10.5 = 194.25 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (18.5, 10.5).</p></li><li>M1 <p>m2. Use 18.5 × 10.5 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 194.25. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-052",
+                "title": "Question 13",
+                "marks": 1,
+                "question": "<p>A square and a rectangle are cut from separate sheets. The square has side 6 cm, the rectangle is 8 cm by 5 cm. Every length is to the nearest cm. Find the upper bound of the total area.</p>",
+                "solution": "<p>89 \\(cm^{2}\\)</p><p>Upper square side = 6.5. Rectangle upper sides = 8.5 and 5.5. Total upper area = 6.\\(5^{2}\\) + 8.5×5.5 = 42.25 + 46.75 = 89 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>89 \\(cm^{2}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-063",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 32 and y = 12, both to the nearest whole number. For x × y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>362.25</p><p>First input: [31.5, 32.5); second input: [11.5, 12.5). A product of positive quantities increases with either input. Lower bound = 31.5 × 11.5 = 362.25.</p>",
+                "marking": "<ul><li>B1 <p>362.25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-057",
+                "title": "Question 15",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 20 and y = 6, both to the nearest whole number. For x + y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>25</p><p>First input: [19.5, 20.5); second input: [5.5, 6.5). A sum increases with both inputs. Lower bound = 19.5 + 5.5 = 25.</p>",
+                "marking": "<ul><li>B1 <p>25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-067",
+                "title": "Question 16",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 40 and y = 16, both to the nearest whole number. For x × y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>668.25</p><p>First input: [39.5, 40.5); second input: [15.5, 16.5). A product of positive quantities increases with either input. Upper bound = 40.5 × 16.5 = 668.25.</p>",
+                "marking": "<ul><li>B1 <p>668.25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-081",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>A rectangular tile has sides 17 cm and 9 cm, both to the nearest centimetre. Calculate the upper bound of its area in \\(cm^{2}\\). Give an exact value.</p>",
+                "solution": "<p>166.25</p><p>First input: [16.5, 17.5); second input: [8.5, 9.5). A product of positive quantities increases with either input. Upper bound = 17.5 × 9.5 = 166.25 \\(cm^{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (17.5, 9.5).</p></li><li>M1 <p>m2. Use 17.5 × 9.5 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 166.25. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-070",
+                "title": "Question 18",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 46 and y = 19, both to the nearest whole number. For x - y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>28</p><p>First input: [45.5, 46.5); second input: [18.5, 19.5). A difference increases with the first input and decreases with the second. Upper bound = 46.5 − 18.5 = 28.</p>",
+                "marking": "<ul><li>B1 <p>28</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-083",
+                "title": "Question 19",
+                "marks": 3,
+                "question": "<p>A car travels 80 km to the nearest 10 km in 2.0 hours to 1 d.p. Another car travels at exactly 35 km/h. Is the first car certainly faster? Use the lower speed bound.</p>",
+                "solution": "<p>Yes; \\(\\frac{1500}{41}\\) km/h</p><p>Lower distance 75 km, upper time 2.05 h. The lower speed bound is \\(\\frac{75}{2}\\).05 = \\(\\frac{1500}{41}\\) ≈ 36.585 km/h, above 35. Therefore certainly faster.</p>",
+                "marking": "<ul><li>B1 <p>m1. 75 and 2.05.</p></li><li>M1 <p>m2. Uses \\(\\frac{75}{2}\\).05.</p></li><li>A1 <p>m3. Correct comparison and conclusion. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-094",
+                "title": "Question 20",
+                "marks": 3,
+                "question": "<p>A tank contains 40 L and 14 L is drained. Each volume is rounded to the nearest 2 L. Calculate the lower bound of the remaining volume in L. Give an exact value.</p>",
+                "solution": "<p>24</p><p>First input: [39, 41); second input: [13, 15). A difference increases with the first input and decreases with the second. Lower bound = 39 − 15 = 24 L.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (39, 15).</p></li><li>M1 <p>m2. Use 39 − 15 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 24. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-084",
+                "title": "Question 21",
+                "marks": 3,
+                "question": "<p>A vehicle travels 100 km, to the nearest 10 km, in 6 h, to the nearest 2 h. Calculate the lower bound of the average speed in km/h. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{95}{7}\\)</p><p>First input: [95, 105); second input: [5, 7). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 95 ÷ 7 = \\(\\frac{95}{7}\\) km/h.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (95, 7).</p></li><li>M1 <p>m2. Use 95 ÷ 7 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound \\(\\frac{95}{7}\\). Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-073",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 52 and y = 22, both to the nearest whole number. For x + y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>75</p><p>First input: [51.5, 52.5); second input: [21.5, 22.5). A sum increases with both inputs. Upper bound = 52.5 + 22.5 = 75.</p>",
+                "marking": "<ul><li>B1 <p>75</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-098",
+                "title": "Question 23",
+                "marks": 3,
+                "question": "<p>A cube has side 12 cm, measured to the nearest cm. Find the upper bound of its volume in \\(cm^{3}\\).</p>",
+                "solution": "<p>1953.125</p><p>Upper edge = 12.5 cm. Volume increases with the positive edge. 12.\\(5^{3}\\) = 1953.125 \\(cm^{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct upper edge.</p></li><li>M1 <p>m2. Cube this upper edge.</p></li><li>A1 <p>m3. Correct volume bound. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-076",
+                "title": "Question 24",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 58 and y = 25, both to the nearest whole number. For x ÷ y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{117}{49}\\)</p><p>First input: [57.5, 58.5); second input: [24.5, 25.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Upper bound = 58.5 ÷ 24.5 = \\(\\frac{117}{49}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{117}{49}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-055",
+                "title": "Question 25",
+                "marks": 1,
+                "question": "<p>A tube has length 14.2 cm correct to 1 d.p. An end is cut off with an exact length of 3 cm. Give the bounds of the remaining length. Explain why only one uncertainty is used.</p>",
+                "solution": "<p>11.15 cm, 11.25 cm</p><p>Original bounds: 14.15 and 14.25 cm. Subtract exactly 3 from both. There is no rounding uncertainty in the exact cut length.</p>",
+                "marking": "<ul><li>B1 <p>11.15 cm, 11.25 cm</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-075",
+                "title": "Question 26",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 56 and y = 24, both to the nearest whole number. For x × y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>1304.25</p><p>First input: [55.5, 56.5); second input: [23.5, 24.5). A product of positive quantities increases with either input. Lower bound = 55.5 × 23.5 = 1304.25.</p>",
+                "marking": "<ul><li>B1 <p>1304.25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-097",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>A rectangle measures 15 cm by 9 cm, each to the nearest cm. Find the upper bound of its perimeter in cm.</p>",
+                "solution": "<p>50</p><p>Use both upper dimensions: 15.5 and 9.5. Perimeter = 2(15.5 + 9.5) = 50 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Both upper dimensions.</p></li><li>M1 <p>m2. Use twice the sum of the upper dimensions.</p></li><li>A1 <p>m3. Correct perimeter bound. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-059",
+                "title": "Question 28",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 24 and y = 8, both to the nearest whole number. For x × y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>208.25</p><p>First input: [23.5, 24.5); second input: [7.5, 8.5). A product of positive quantities increases with either input. Upper bound = 24.5 × 8.5 = 208.25.</p>",
+                "marking": "<ul><li>B1 <p>208.25</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-095",
+                "title": "Question 29",
+                "marks": 3,
+                "question": "<p>Two loads have reported masses 70 and 40 kg, each to the nearest 10 kg. Calculate the upper bound of the total mass in kg. Give an exact value.</p>",
+                "solution": "<p>120</p><p>First input: [65, 75); second input: [35, 45). A sum increases with both inputs. Upper bound = 75 + 45 = 120 kg.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (75, 45).</p></li><li>M1 <p>m2. Use 75 + 45 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound 120. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-066",
+                "title": "Question 30",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 38 and y = 15, both to the nearest whole number. For x - y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>22</p><p>First input: [37.5, 38.5); second input: [14.5, 15.5). A difference increases with the first input and decreases with the second. Lower bound = 37.5 − 15.5 = 22.</p>",
+                "marking": "<ul><li>B1 <p>22</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-069",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 44 and y = 18, both to the nearest whole number. For x + y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>61</p><p>First input: [43.5, 44.5); second input: [17.5, 18.5). A sum increases with both inputs. Lower bound = 43.5 + 17.5 = 61.</p>",
+                "marking": "<ul><li>B1 <p>61</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-072",
+                "title": "Question 32",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 50 and y = 21, both to the nearest whole number. For x ÷ y, Calculate the lower bound. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{99}{43}\\)</p><p>First input: [49.5, 50.5); second input: [20.5, 21.5). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 49.5 ÷ 21.5 = \\(\\frac{99}{43}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{99}{43}\\)</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-086",
+                "title": "Question 33",
+                "marks": 3,
+                "question": "<p>A cube has side 11 cm, measured to the nearest cm. Find the upper bound of its volume in \\(cm^{3}\\).</p>",
+                "solution": "<p>1520.875</p><p>Upper edge = 11.5 cm. Volume increases with the positive edge. 11.\\(5^{3}\\) = 1520.875 \\(cm^{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct upper edge.</p></li><li>M1 <p>m2. Cube this upper edge.</p></li><li>A1 <p>m3. Correct volume bound. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-074",
+                "title": "Question 34",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 54 and y = 23, both to the nearest whole number. For x - y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>32</p><p>First input: [53.5, 54.5); second input: [22.5, 23.5). A difference increases with the first input and decreases with the second. Upper bound = 54.5 − 22.5 = 32.</p>",
+                "marking": "<ul><li>B1 <p>32</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-096",
+                "title": "Question 35",
+                "marks": 3,
+                "question": "<p>A vehicle travels 110 km, to the nearest 10 km, in 8 h, to the nearest 2 h. Calculate the lower bound of the average speed in km/h. Give an exact value.</p>",
+                "solution": "<p>\\(\\frac{35}{3}\\)</p><p>First input: [105, 115); second input: [7, 9). For positive quantities, the quotient increases with its numerator and decreases with its denominator. Lower bound = 105 ÷ 9 = \\(\\frac{35}{3}\\) km/h.</p>",
+                "marking": "<ul><li>B1 <p>m1. Correct relevant first and second bounds (105, 9).</p></li><li>M1 <p>m2. Use 105 ÷ 9 or equivalent.</p></li><li>A1 <p>m3. Correct exact bound \\(\\frac{35}{3}\\). Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-085",
+                "title": "Question 36",
+                "marks": 3,
+                "question": "<p>A rectangle measures 14 cm by 8 cm, each to the nearest cm. Find the upper bound of its perimeter in cm.</p>",
+                "solution": "<p>46</p><p>Use both upper dimensions: 14.5 and 8.5. Perimeter = 2(14.5 + 8.5) = 46 cm.</p>",
+                "marking": "<ul><li>B1 <p>m1. Both upper dimensions.</p></li><li>M1 <p>m2. Use twice the sum of the upper dimensions.</p></li><li>A1 <p>m3. Correct perimeter bound. Depends on m2.</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": "ig0580-new-ch10-v1-065",
+                "title": "Question 37",
+                "marks": 1,
+                "question": "<p>Independent positive quantities x = 36 and y = 14, both to the nearest whole number. For x + y, Calculate the upper bound. Give an exact value.</p>",
+                "solution": "<p>51</p><p>First input: [35.5, 36.5); second input: [13.5, 14.5). A sum increases with both inputs. Upper bound = 36.5 + 14.5 = 51.</p>",
+                "marking": "<ul><li>B1 <p>51</p></li></ul>",
+                "paperNumbers": [
+                  2,
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Extended: a journey is 54 km to nearest km in 1.8 h to 1 d.p. Find exact lower speed bound.</p>",
+        "solution": [
+          "<p>Distance lower 53.5, time upper 1.85. Speed lower = 53.\\(\\frac{5}{1}\\).85 = \\(\\frac{1070}{37}\\) km/h.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Extended: mass is 48 g to nearest g, volume 8 \\(cm^{3}\\) to nearest \\(cm^{3}\\). Find upper density bound.</p>",
+        "solution": [
+          "<p>Mass upper 48.5 g, volume lower 7.5 \\(cm^{3}\\). Upper density = 48.\\(\\frac{5}{7}\\).5 = \\(\\frac{97}{15}\\) g/\\(cm^{3}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Extended reasoning: x is 5.2 to 1 d.p. Find the upper bound of x/x.</p>",
+        "solution": [
+          "<p>The expression is exactly 1 for all possible positive x. Both bounds are 1; the repeated x is not independent.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<p>## Rounding units and individual bounds</p><p>Identify the precision, halve the unit, subtract for lower and add for upper.</p><p>Show the rounding unit and the half-unit if working is requested. Keep the extra decimal digit in the bounds.</p><p>## Error intervals and interpretation</p><p>Bounds describe limits, not necessarily attainable values. Recover midpoint and width when working backwards.</p><p>For a positive fixed-unit measurement use the inclusive lower and exclusive upper inequality. If asked about a whole count, respect the integer restriction.</p><p>## Bounds of sums, differences and products</p><p>Work from measured input bounds and monotonicity. Use exact constants unchanged.</p><p>Write down the actual endpoint choices; marks usually reward the correct method before the final answer.</p><p>## Bounds of quotients and contextual decisions</p><p>Use positive monotonicity, exact endpoints and a valid conclusion. Distinguish Core interpretation from Extended calculation.</p><p>Draw a numerator ↑ / denominator ↓ reminder. State which input bound you used and why.</p>",
+      "checks": "<ol><li><p>A robot travels 68 m to the nearest metre in 13 s to the nearest second. Find the lower bound of average speed in metres per second. Give your answer exactly.</p><p><strong>Answer.</strong> \\(5\\)</p></li><li><p>A robot travels 73 m to the nearest metre in 14 s to the nearest second. Find the upper bound of average speed in metres per second. Give your answer exactly.</p><p><strong>Answer.</strong> \\(\\frac{49}{9}\\)</p></li></ol>",
+      "examTip": "<p>If some allowed lengths exceed the available space, the fit is uncertain. It may still fit for shorter lengths.</p>"
+    }
+  }
+}

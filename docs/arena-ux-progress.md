@@ -373,3 +373,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Estimation · 11 December 2026
 
 [Chapter 9](arena-stage12g-estimation.md) is complete locally. Four lessons include nine models, exact precision checks and separate calculator and non-calculator tests. The edition adds 90 tasks and retains 120. The combined native suite passed 56/56. The local read-back verified 1,936 mapped tasks across all nine 0580 packages and completes the authorized queue.
+
+## Stage 12G · IGCSE 0580 Limits of Accuracy · 11 December 2026
+
+[Chapter 10](arena-stage12g-limits-of-accuracy.md) is complete locally. Four lessons include eight models, exact bounds and interval checks, Core and Extended paper filtering and two gated chapter tests. The isolated edition adds 89 tasks and retains 120. Source QA passed, as did 60 native tests and 12 Chromium checks including regressions for chapters 8 and 9.

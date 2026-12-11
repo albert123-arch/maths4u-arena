@@ -1589,9 +1589,141 @@ def generate_estimation(path):
                           checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
 
 
+def accuracy_fields(row):
+    spec = row['accepted_answer_formats']
+    kind = spec['kind']
+    if kind == 'manual':
+        return []
+    expected = spec['canonical'].replace('−', '-')
+    if kind == 'interval':
+        lower, variable, upper = re.fullmatch(r'(.+?)\s*≤\s*([a-z])\s*<\s*(.+)', expected).groups()
+        return [dict(key='interval', label=f'Error interval for values of {variable}', type='set',
+                     variables=[variable], expected=f'[{lower},{upper})')]
+    if kind == 'ordered-values':
+        expected = json.dumps([value.strip() for value in expected.split(';')])
+        label = 'Lower; upper'
+    else:
+        assert kind == 'exact-number'
+        kind, label = 'exact-rational', 'Exact answer'
+    return [dict(key='answer', label=label, type='number', expected=expected, igcse_format={'kind':kind})]
+
+
+def generate_limits(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '49b8693455385d77f8b3e7f2ec041b0c5e0b3f68d3d2b9be35af7ea5f61ffb6a'
+    slug = 'limits-of-accuracy'
+    bank = json.loads((content / (slug + '-v1.json')).read_bytes())
+    baseline = json.loads((content / (slug + '-study.json')).read_bytes())
+    active = {l['key']:l['id'] for l in bank['lessons']}
+    mapping = dict(rounding_unit='single-measurements',error_intervals='error-intervals',
+                   sum_product='sums-products',quotient='quotients-decisions')
+    assert list(active) == list(mapping.values())
+    with ZipFile(path) as archive:
+        prefix = '0580_Chapter10_Limits_of_Accuracy/'
+        load = lambda name: json.loads(archive.read(prefix+name))
+        rows = [estimation_record(r) for r in load('questions/question_bank.json')]
+        assert len(rows) == len({r['id'] for r in rows}) == 120
+        assert {r['proposed_title'] for r in load('coverage/topic_map.json')} == {
+            l['title'] for l in load('theory/lessons.json')}
+        seen = {normal(q['prompt_html']):q['id'] for q in bank['questions']}
+        questions, skipped = [], {}
+        for row in rows:
+            if row['type'] in ('diagnostic','test'):
+                continue
+            fingerprint = normal(operations_text(row['question']))
+            kept = seen.get(fingerprint)
+            if row['id'].endswith('-100'):
+                # Both fit questions use an exact opening equal to the same upper-bound offset.
+                kept = row['id'].removesuffix('100')+'088'
+                assert kept in seen.values()
+            if kept:
+                skipped[row['id']] = kept
+                continue
+            seen[fingerprint] = row['id']
+            extended = row['tier'] == 'Extended only'
+            key = mapping[row['topic_key']]
+            if key == 'quotients-decisions' and not extended:
+                key = 'error-intervals'
+            assert extended == (key in ('sums-products','quotients-decisions')), row['id']
+            question = operations_question(row, key, short_fields=accuracy_fields)
+            question['paper_numbers'] = paper_numbers(row)
+            if extended:
+                question['title'] += ' · Extended'
+            questions.append(question)
+
+        catalogue = {m['id']:m for m in load('interactive/catalogue.json')}
+        assert set(catalogue) == {'rounding-window','precision-ladder','endpoint','endpoint-ops','rect-bounds','quotient','fit','method'}
+        methods = archive.read(prefix+'interactive/models.js').decode('utf-8')
+        methods = literal_eval(re.search(r"choice\('method','Choose the Method','Core and Extended',(\[.+?\])\)\],",methods)[1])
+        revision = archive.read(prefix+'theory/Revision_Sheet.md').decode('utf-8').split('\n\n',1)[1]
+        labs = {'rounding_unit':['rounding-window','precision-ladder'], 'error_intervals':['endpoint','method'],
+                'sum_product':['endpoint-ops','rect-bounds'], 'quotient':['quotient','fit']}
+        source = {l['topic_key']:l for l in load('theory/lessons.json')}
+        lessons = {}
+        for skill, row in source.items():
+            key, uid = mapping[skill], active[mapping[skill]]
+            extended = skill in ('sum_product','quotient')
+            examples = [example for example in row['worked_examples'] if not example['question'].startswith('Core:')]
+            if skill == 'error_intervals':
+                examples += [example for example in source['quotient']['worked_examples'] if example['question'].startswith('Core:')]
+            blocks = [dict(kind='text',title='Prerequisite knowledge',html=operations_text(row['prerequisite_knowledge'])),
+                      dict(kind='key',html=operations_text('\n\n'.join(row['key_ideas'])))]
+            figure = public_diagram(archive,prefix,row['visual'],slug)
+            blocks.append(dict(kind='figure',figure=dict(**figure,alt=row['title'],caption=render(row['title']))))
+            blocks.extend(dict(kind='example',index=i,tryFirst=True) for i in range(len(examples)))
+            check = next(q for q in questions if q['lesson']==key and q['fields'] and q['fields'][0]['type']!='choice')
+            blocks.append(dict(kind='check',id=uid+'-bounds-check',title='Your turn',prompt=check['prompt_html'],
+                               fields=check['fields'],hint=check['hint_html'],solution=check['solution_html']))
+            prompt, feedback = row['stop_and_think']
+            blocks.append(dict(kind='further',title='Stop and think',html=operations_text(prompt+'\n\n'+feedback)))
+            for model in labs[skill]:
+                controls = catalogue[model]['controls']
+                blocks.append(dict(kind='limitsLab',id=uid+'-'+model,lab=model,controls=controls,
+                    **({'methods':methods} if model=='method' else {})))
+            blocks.extend(dict(kind='mistake',html=operations_text(t)) for t in row['common_mistakes'])
+            blocks.extend(dict(kind='tip',html=operations_text(t)) for t in row['exam_tips'])
+            practice, answer = row['your_turn']
+            blocks.append(dict(kind='further',title='More practice',html=operations_text(practice+'\n\n'+answer)))
+            blocks.append(dict(kind='text',title='Summary',html=operations_text(row['summary'])))
+            section = dict(id=uid+'-owner',title=row['title'],label=row['title'],minutes=16,
+                level='extension' if extended else 'core', syllabusTier='extended' if extended else 'core',
+                intro=operations_text('\n\n'.join(row['learning_objectives'])),blocks=blocks)
+            lessons[uid] = dict(sections=[section],examples=[dict(title=f'Worked example {i}',question=operations_text(e['question']),
+                solution=[operations_text(e['solution'])]) for i,e in enumerate(examples,1)],
+                extraPractice=[],revision=dict(baseline[uid]['revision'],body=operations_text(revision)))
+        lessons[active['single-measurements']]['sections'].append(lesson_paper(archive,prefix,'0580-bounds-diagnostic',
+            'Prerequisite diagnostic',12,[r for r in rows if r['type']=='diagnostic'],
+            'Complete these ten questions before studying the chapter.','core',operations_text,mark=operations_marks))
+        mixed_ids = set(load('assessments/Mixed_Practice.json')['question_ids'])
+        for name,papers,tier,key,mode in [
+            ('A',[1,2],'core','error-intervals','Core non-calculator.'),
+            ('B',[4],'extended','quotients-decisions','Extended, calculator allowed.'),
+        ]:
+            test = [r for r in rows if r.get('assessment')==name]
+            assert len(test)==10 and sum(r['marks'] for r in test)==30
+            assert all(paper_numbers(r)==papers for r in test)
+            target = lessons[active[key]]['sections']
+            section = lesson_paper(archive,prefix,'0580-bounds-test-'+name,'Chapter Test '+name,40,test,
+                mode+' Allow 40 minutes for 30 marks. Show your working.',tier,operations_text,True,mark=operations_marks)
+            target.append(dict(section,paperNumbers=papers))
+            mixed = sorted((r for r in rows if r['id'] in mixed_ids and r['id'] not in skipped
+                            and (r['tier']=='Extended only')==(tier=='extended')),key=lambda r:sha256(r['id'].encode()).hexdigest())
+            section = lesson_paper(archive,prefix,'0580-bounds-mixed-'+tier,
+                'Extended mixed practice' if tier=='extended' else 'Mixed practice',25,mixed,
+                'Choose a method before opening the worked solution.',tier,operations_text,mark=operations_marks)
+            for item,row in zip(section['blocks'][0]['questions'],mixed,strict=True):
+                item['paperNumbers'] = paper_numbers(row)
+            target.append(section)
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    print(json.dumps(dict(sha256=digest,imported=len(questions),skipped=skipped,
+                          checks=Counter(q['fields'][0]['type'] if q['fields'] else 'written' for q in questions))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
-                 '--standard-form': generate_standard_form, '--estimation': generate_estimation}.get(
+                 '--standard-form': generate_standard_form, '--estimation': generate_estimation,
+                 '--limits': generate_limits}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

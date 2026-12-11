@@ -63,6 +63,7 @@ export type StudyBlock =
   | { kind: "indicesLab"; id: string; lab: import("./indices-i-model").IndicesLab; methodCases?: import("./indices-i-model").IndexMethod[] }
   | { kind: "standardFormLab"; id: string; lab: import("./standard-form-model").StandardFormLab; cases?: import("./standard-form-model").StandardFormCase[]; methods?: import("./standard-form-model").StandardFormMethod[] }
   | ({ kind: "estimationLab"; id: string; lab: import("./estimation-model").EstimationLab } & import("./estimation-model").EstimationScenarios)
+  | { kind: "limitsLab"; id: string; lab: import("./limits-of-accuracy-model").LimitsLab; controls: import("./limits-of-accuracy-model").LimitsControl[]; methods?: import("./limits-of-accuracy-model").LimitsMethod[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
