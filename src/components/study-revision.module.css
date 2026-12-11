@@ -12,6 +12,7 @@
 .heading { border-bottom: 2px solid #12306b; padding-bottom: var(--sp-3); margin-bottom: var(--sp-4); }
 .heading p { color: #2457d6; font-weight: 650; margin: 0 0 var(--sp-1); font-size: var(--fs-small); }
 .heading h1 { margin: 0; }
+.constructionGrid { display: block; width: min(100%, 160mm); height: auto; margin: 0 auto; }
 .sheet :global(.math-content) { font-size: var(--fs-small); line-height: var(--lh-compact); }
 .sheet :global(.math-content) h2 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-h3); }
 .sheet :global(.math-content) :is(p, ul, ol) { margin-block: var(--sp-2); }
@@ -40,6 +41,7 @@
   :global(html:root):has(.revisionPage), :global(body):has(.revisionPage) { background: #fff; color-scheme: only light; }
   .revisionPage { max-width: none; margin: 0; padding: 0; }
   .toolbar { display: none; }
+  .constructionGrid { width: 160mm; height: 133mm; }
   .sheet { page: arena-revision; border: 0; border-radius: 0; padding: 0; background: white; }
   .heading { margin-bottom: 3mm; padding-bottom: 2.5mm; }
   .heading h1 { font-size: 20pt; line-height: 1.12; }

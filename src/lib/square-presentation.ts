@@ -98,6 +98,7 @@ export function answerFormat(f: SquareField): { en: string; ru: string; placehol
   };
 
   if (f.type === "number" && f.classroom) {
+    if (f.classroom === "geometry-term") return { en: "Enter the requested term, label or short answer.", ru: "Введите нужный термин, обозначение или краткий ответ.", placeholder: "Term or label" };
     if (f.classroom === "count") return { en: "Enter the whole-number count.", ru: "Введите количество целым числом.", placeholder: "12" };
     if (f.classroom === "bearing") return { en: "Enter a three-figure bearing, for example 065°.", ru: "Укажите трёхзначный пеленг, например 065°.", placeholder: "065°" };
     if (f.classroom === "percentage") return { en: "Enter the percentage, for example 20% or 20.", ru: "Введите процент, например 20% или 20.", placeholder: "20%" };

@@ -2,7 +2,7 @@ import { disjointCommaBounds, type ExactField } from "./exact-answer";
 
 export const igcseClockLabel = "Time (24-hour clock)";
 export const igcsePercentageLabel = "Percentage (number before %)";
-export type ClassroomAnswerKind = "number" | "count" | "angle" | "bearing" | "percentage" | "probability" | "money";
+export type ClassroomAnswerKind = "number" | "count" | "angle" | "bearing" | "percentage" | "probability" | "money" | "geometry-term";
 
 export function classroomAnswerKind(label: string, prompt = ""): ClassroomAnswerKind {
   const plain = (value: string) => value.replace(/<[^>]+>/g, " ").trim();

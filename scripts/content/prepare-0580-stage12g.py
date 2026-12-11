@@ -124,8 +124,12 @@ def normal(html):
 
 
 def source_figure(archive, path):
-    data = archive.read(path)
+    return validated_figure(archive.read(path), path)
+
+
+def validated_figure(data, path):
     root = ElementTree.fromstring(data)
+    assert root.tag == '{http://www.w3.org/2000/svg}svg', path
     for node in root.iter():
         tag = node.tag.removeprefix('{http://www.w3.org/2000/svg}')
         assert tag in {'svg', 'style', 'g', 'rect', 'circle', 'text', 'line', 'polygon', 'path', 'polyline', 'ellipse',
@@ -5191,6 +5195,233 @@ def generate_coordinate_geometry(path):
     print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
 
 
+def generate_geometry(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'b00aa64d135bb13ac36942771fc6349c8b86df912ffa813f858db6157a2feae2'
+    slug, prefix = 'geometry', '0580_Chapter33_Geometry/'
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    all_papers = [1,2,3,4]
+    # These cases ask for the same geometric fact or the same calculation
+    # with the same givens as the existing chapter, including subquestions.
+    duplicate_groups = {
+        '01': [4,7,8,9,10,11,12,16,19,20,22],
+        '02': [1,2,3,4,5,6,7,8,9,10,12,19,22,23],
+        '03': [1,5,9],
+        '10': [9],
+        '12': [1,2,5,6,9],
+        '13': [1,2,5,6,9,10,12],
+        '14': [6,10],
+    }
+    duplicates = {f'M4U-0580-PKG33-{topic}-Q{n:03}' for topic,items in duplicate_groups.items() for n in items}
+    titles = {
+        'plane-figures':'Recognise a plane figure','solids-circle-terms':'Identify a solid or circle feature',
+        'geometrical-constructions':'Measure or construct a figure','nets-of-solids':'Reason from a net',
+        'scale-and-bearings':'Use a scale or bearing','similar-lengths':'Match corresponding lengths',
+        'similar-areas-volumes':'Use area and volume scale factors','plane-symmetry':'Use reflection and rotation',
+        'solid-symmetry':'Identify solid symmetry','angle-facts':'Use the angle facts',
+        'parallel-line-angles':'Use angles on parallel lines','polygon-angles':'Find polygon angles',
+        'circle-core-theorems':'Use a diameter or tangent','circle-angle-theorems':'Apply the circle-angle theorems',
+        'circle-chords-tangents':'Reason with chords and tangents',
+    }
+
+    def markup(text):
+        # Keep angle names and degree measurements in the same notation
+        # across the question, solution and explanation.
+        parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text)
+        for i in range(0,len(parts),2):
+            chunk = re.sub(r'(?:\bAngle\s+|∠)([A-Z]{3})',r'\\(\\angle \1\\)',parts[i])
+            parts[i] = re.sub(r'(?<![\w.])(\d+(?:\.\d+)?)°',r'\\(\1^\\circ\\)',chunk)
+        return equations_text(''.join(parts))
+
+    def core(row):
+        return row['tier']=='Core & Extended' and row.get('uid')!='M4U-0580-PKG33-01-W014'
+
+    def papers(row,assessment=False):
+        assert row['tier'] in ('Core & Extended','Extended')
+        return ([3,4] if assessment else all_papers) if core(row) else ([4] if assessment else [2,4])
+
+    def list_html(items,tag):
+        return '<'+tag+'>'+''.join('<li>'+item.removeprefix('<p>').removesuffix('</p>')+'</li>' for item in items)+'</'+tag+'>'
+
+    def criteria(row):
+        marks = []
+        for entry in row['mark_scheme']:
+            code,points,description = re.fullmatch(r'([MABR](\d+)):\s*(.+)',entry).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(mark['marks'] for mark in marks)==row['marks'],row['uid']
+        return marks
+
+    def rubric(marks):
+        return list_html([mark['code']+' '+mark['description_html'].removeprefix('<p>').removesuffix('</p>') for mark in marks],'ul')
+
+    def summary(row):
+        return list_html([markup(f['label']+': '+f['exact']) for f in row['answer']['fields']],'ul')
+
+    def steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def checks(row):
+        source = row['answer']['fields']
+        if any(f['kind']=='manual' and f['label']!='Geometrical reason' for f in source):
+            return []
+        result = []
+        for f in source:
+            kind,label,expected = (f[k] for k in ('kind','label','exact'))
+            if kind=='manual':
+                continue
+            if kind=='text':
+                if re.fullmatch(r'\d{3}',expected) and 'bearing' in label.lower():
+                    assert int(expected)<360
+                    fmt = dict(kind='three-figure-bearing')
+                elif re.fullmatch(r'\d+:\d+',expected):
+                    fmt = dict(kind='integer-ratio')
+                else:
+                    fmt = dict(kind='geometry-term',**({'aliases':f['aliases']} if f.get('aliases') else {}))
+            else:
+                assert kind=='number'
+                fmt = dict(kind='geometry-number')
+                if unit := re.search(r'\((degrees|cm|km|cm²|cm³)\)$',label):
+                    fmt['unit'] = unit[1]
+                if f.get('tolerance',0)>1e-6:
+                    assert f['tolerance'] in (0.1,2) and row['skill']=='geometrical-constructions'
+                    fmt['tolerance'] = f['tolerance']
+            result.append(dict(key='answer'+str(len(result)+1),label=label,type='number',expected=expected,igcse_format=fmt))
+        return result
+
+    def caption(row,role):
+        skill = row['skill']
+        return ('Reference diagram for ' if role=='SOLUTION' else 'Question diagram for ')+titles[skill].lower()+'.'
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,sources,tests,models = (load(name) for name in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json','assets/models.json'))
+        examples = [r for lesson in sources for r in lesson['worked_examples']]
+        held = [r for test in tests for r in test['questions']]
+        assert (len(records),len(examples),len(held),len(models))==(241,30,30,15)
+        assert len({r['uid'] for r in records+examples+held})==301
+        assert {r['topic_slug'] for r in sources}=={r['topic_slug'] for r in models}==active.keys()
+        assert duplicates<={r['uid'] for r in records}
+        notes = {r['topic_slug']:r['study_notes'] for r in sources}
+        questions,assets = [],[]
+        target = Path('public/assets/study/0580')/slug
+        target.mkdir(parents=True,exist_ok=True)
+
+        def public_asset(data,w,h,alt,name):
+            (target/name).write_bytes(data)
+            return dict(src='/'+(target/name).relative_to('public').as_posix(),width=w,height=h,alt=alt)
+
+        def image_html(fig):
+            return f'<figure><img src="{fig["src"]}" alt="{escape(fig["alt"],quote=True)}" width="{fig["width"]}" height="{fig["height"]}"></figure>'
+
+        def public_art(row,key,role):
+            if not (asset := row[key]):
+                return ''
+            data,w,h = source_figure(archive,prefix+asset)
+            return image_html(public_asset(data,w,h,caption(row,role),'edition-'+Path(asset).name.lower()))
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            if uid in duplicates:
+                continue
+            assert not row['calculator']
+            statement = markup(row['prompt'])
+            support = list_html(steps(row),'ol')
+            for key,role in [('diagram_asset','STATEMENT'),('answer_diagram_asset','SOLUTION')]:
+                if asset := row[key]:
+                    diagram = bank_diagram(archive,prefix,asset,uid,role,assets,slug,escape(caption(row,role),quote=True))
+                    if role=='STATEMENT':
+                        statement += diagram
+                    else:
+                        support += diagram
+            fields,marks = checks(row),criteria(row)
+            if fields:
+                if any(f['kind']=='manual' for f in row['answer']['fields']):
+                    statement += '<p>Record the geometrical reason on paper for review.</p>'
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(marks)+'</details>'
+                parts = [dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(field['label']))])
+                         for i,field in enumerate(fields)]
+            else:
+                parts = [dict(label='a',marking_criteria=marks)]
+            syllabus = row['syllabus']
+            codes = ', '.join(syllabus.replace('C/E',tier) for tier in ('C','E')) if 'C/E' in syllabus else syllabus
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=titles[row['skill']],collection='short' if fields else 'exam',
+                fields=fields,marks=len(fields) if fields else row['marks'],difficulty={'foundation':1,'standard':2,'exam-style':3}[row['difficulty']],
+                prompt_html=statement,answer_html=summary(row),solution_html=support,hint_html=markup(notes[topic]['exam_tip']),parts=parts,paper_numbers=papers(row),
+                verification=f'Original owner item {uid}. {row["tier"]}. {codes}.'))
+
+        model_by_lesson = {m['topic_slug']:m for m in models}
+        lessons = {}
+        for source in sources:
+            uid = source['topic_slug']
+            note,model = notes[uid],model_by_lesson[uid]
+            variants = []
+            for i,case in enumerate(model['states'],1):
+                key = f'geometry-model-{model["id"]}-{i:02}'
+                def model_art(source,label):
+                    data,w,h = validated_figure(source.encode(),key)
+                    name = f'edition-model-{sha256(data).hexdigest()[:20]}.svg'
+                    if key=='geometry-model-scale-and-bearings-10' and label.startswith('Reference'):
+                        # Separate the two north labels at a bearing of 355°.
+                        original = b'x="186.073" y="13.000"'
+                        assert data.count(original)==1
+                        data = data.replace(original,b'x="164.073" y="13.000"')
+                    return public_asset(data,w,h,label,name)
+                fig = model_art(case['svg'],model['title']+' · '+case['label'])
+                solution = markup(case['feedback'])
+                if case['reveal_svg']:
+                    solution += image_html(model_art(case['reveal_svg'],'Reference diagram · '+case['label']))
+                variant = dict(id=key,label=case['label'],prediction=markup(case['prediction']),figure=fig,solution=solution)
+                if model['id']=='geometrical-constructions':
+                    a,b,c = (int(n) for n in re.fullmatch(r'AB (\d+), AC (\d+), BC (\d+)',case['label']).groups())
+                    assert abs(b-c)<a<b+c and max(a,b,c)<=9
+                    variant['construction'] = [a,b,c]
+                variants.append(variant)
+            blocks = [dict(kind='key',html=markup(note['key_idea']))]
+            blocks.extend(dict(kind='text',title=s['title'],html=markup(s['body'])) for s in note['sections'])
+            worked,extended_examples = [],[]
+            for row in source['worked_examples']:
+                example = dict(kind='example',index=len(worked),tryFirst=bool(worked))
+                (extended_examples if core(source) and not core(row) else blocks).append(example)
+                figure = public_art(row,'answer_diagram_asset','SOLUTION')
+                worked.append(dict(title=f'Worked example {len(worked)+1}',question=markup(row['prompt'])+public_art(row,'diagram_asset','STATEMENT'),
+                                   solution=steps(row)+([figure] if figure else [])))
+            blocks.extend([dict(kind='igcseGeometryLab',id=uid+'-lab',lessonId=uid,title=model['title'],description=model['description'],variants=variants),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            tier = 'core' if core(source) else 'extended'
+            section = dict(id=uid+'-owner',title=source['title'],label=source['title'],minutes=25,level='core',requirementStatus='required',
+                           syllabusTier=tier,paperNumbers=papers(source),intro=markup(source['objective']),blocks=blocks)
+            sections = [section]
+            if extended_examples:
+                sections.append(dict(section,id=uid+'-extended-example',title='Congruent figures',label='Congruent figures',minutes=5,
+                                     syllabusTier='extended',paperNumbers=[2,4],intro='',blocks=extended_examples))
+            prev = baseline[uid]['revision']
+            lessons[uid] = dict(sections=sections,examples=worked,revision=dict(prev,examTip=prev['examTip']+markup(note['exam_tip'])))
+        assert sum(len(b['variants']) for l in lessons.values() for s in l['sections'] for b in s['blocks'] if b['kind']=='igcseGeometryLab')==138
+
+        staff_papers = []
+        for test,name in zip(tests,['A','B'],strict=True):
+            assert test['id']==name and len(test['questions'])==15 and sum(r['marks'] for r in test['questions'])==test['total_marks']==35
+            assert sum(r['marks'] for r in test['questions'] if core(r))==test['core_marks']==25
+            items = []
+            for i,row in enumerate(test['questions'],1):
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                            solution=summary(row)+list_html(steps(row),'ol'),marking=rubric(criteria(row)),paperNumbers=papers(row,True))
+                for key,role,graphic in [('diagram_asset','STATEMENT','statementGraphic'),('answer_diagram_asset','SOLUTION','solutionGraphic')]:
+                    if asset := row[key]:
+                        data,w,h = source_figure(archive,prefix+asset)
+                        item[graphic] = dict(svgBase64=b64encode(data).decode('ascii'),alt=caption(row,role),width=w,height=h)
+                items.append(item)
+            staff_papers.append(dict(id=name,title=f'Chapter Test {name}',calculatorPolicy=test['calculator_policy'],
+                                     marks=35,coreMarks=25,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff_papers)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets),duplicates=len(duplicates))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -5205,6 +5436,6 @@ if __name__ == '__main__':
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
                  '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
                  '--differentiation': generate_differentiation, '--functions': generate_functions,
-                 '--coordinate-geometry': generate_coordinate_geometry}.get(
+                 '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

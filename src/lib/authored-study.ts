@@ -124,6 +124,7 @@ import igcseEstimationStage12GStudy from "../../content/original/0580/estimation
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-study.json";
 import igcseCoordinateStage12GStudy from "../../content/original/0580/coordinate-geometry-stage12g-study.json";
 import igcseGeometry from "../../content/original/0580/geometry-study.json";
+import igcseGeometryStage12GStudy from "../../content/original/0580/geometry-stage12g-study.json";
 import igcseMensuration from "../../content/original/0580/mensuration-study.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-study.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-study.json";
@@ -208,7 +209,7 @@ import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision, studyPrecisionPolicy, type LessonPrecision } from "./lesson-answer-precision";
 import { mixedNumberFeedback } from "./mixed-number";
-import type { SketchCurvesVariant, StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
+import type { GeometryLabVariant, SketchCurvesVariant, StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
 import type { SquareExample } from "./square-model";
 
 import {mechanicsInput} from "./mechanics-answer-spec";
@@ -221,7 +222,10 @@ type AuthoredCheck = { kind: "check"; solution: string } & Omit<StudyCheck, "fie
 type AuthoredSketchLab = Omit<Extract<StudyBlock, { kind: "sketchCurvesLab" }>, "variants"> & {
   variants: (Omit<SketchCurvesVariant, "check"> & { check: AuthoredCheck })[];
 };
-type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" }> | AuthoredCheck | AuthoredSketchLab;
+type AuthoredGeometryLab = Omit<Extract<StudyBlock, { kind: "igcseGeometryLab" }>, "variants"> & {
+  variants: (GeometryLabVariant & { solution: string })[];
+};
+type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" | "igcseGeometryLab" }> | AuthoredCheck | AuthoredSketchLab | AuthoredGeometryLab;
 type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previousChecks"> & {
   updatedOn: string;
   description: string;
@@ -338,7 +342,7 @@ const numberStudyEditions = {
     ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
     ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy,
     ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy,
-    ...igcseFunctionsStage12GStudy },
+    ...igcseFunctionsStage12GStudy, ...igcseGeometryStage12GStudy },
   "1.2.0": { ...igcseNumberTypesStage12GStudy, ...igcseCoordinateStage12GStudy },
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -606,6 +610,9 @@ function publicCheck(check: AuthoredCheck, policy: LessonPrecision | undefined, 
 }
 
 function publicBlock(block: AuthoredBlock, policy: LessonPrecision | undefined, optionShift: (check: AuthoredCheck) => number): StudyBlock {
+  if (block.kind === "igcseGeometryLab") return { ...block, variants: block.variants.map(({ id, label, prediction, figure, construction }) => ({
+    id, label, prediction: renderContent(prediction), figure, ...(construction && { construction }),
+  })) };
   if (block.kind === "sketchCurvesLab") return { ...block, variants: block.variants.map(v => ({
     ...v, check: publicCheck(v.check, policy, optionShift(v.check)),
   })) };
@@ -656,6 +663,10 @@ export function studyLayout(lessonId: string, version?: string, includeExampleSo
       ...(version === "1.2.0" && Object.hasOwn(igcseCoordinateStage12GStudy, lessonId) && {
         syllabusTier: /-(?:coordinate-gradients|midpoint-length|general-form-lines|perpendicular|perpendicular-bisectors)$/.test(lessonId)
           ? "extended" as const : "core" as const,
+      }),
+      ...(version === "1.1.0" && Object.hasOwn(igcseGeometryStage12GStudy, lessonId) &&
+        ["irregular-polygons", "regions-extended-terms", "polygons-and-lines"].includes(section.id) && {
+        syllabusTier: "extended" as const, paperNumbers: [2, 4],
       }),
       intro: section.intro ? renderContent(section.intro) : "",
       blocks: section.blocks.map(block => publicBlock(block, policy, optionShift)),
@@ -768,11 +779,25 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
 
 /** Explicitly enabled self-study help; never returns a private lesson or answer key. */
 export function studyCheckSolution(lessonId: string, id: string, version?: string) {
+  if (id.startsWith("geometry-model-")) {
+    const variant = geometryLabVariant(lessonId, id, version);
+    return variant ? renderContent(variant.solution) : undefined;
+  }
   if (!/^(?:roots-v3-|rational-v2-|series-v2-|matrices-v1-|polar-v1-|vectors-v1-|induction-v2-|hyperbolic-v2-|matrices2-v2-|fp2-integration-v1-|fp2-complex-v1-|fp2-ode-v1-|fp2-differentiation-v1-|fs-crv-v1-|fs-inference-v1-|fs-chi2-v1-|fs-nonparam-v1-|fs-pgf-v1-|fm-projectiles-v1-|fm-equilibrium-v1-|fm-circular-v1-|hl9231-|lm9231-|mo9231-)/.test(id)) return undefined;
   const lesson = lessonById(lessonId, version);
   const check = lesson?.sections.flatMap(section => section.blocks).find(block => block.kind === "check" && block.id === id)
     ?? lesson?.extraPractice?.find(block => block.id === id);
   return check?.kind === "check" ? renderContent(check.solution) : undefined;
+}
+
+function geometryLabVariant(lessonId: string, id: string, version?: string) {
+  const lab = lessonById(lessonId, version)?.sections.flatMap(section => section.blocks)
+    .find((block): block is AuthoredGeometryLab => block.kind === "igcseGeometryLab");
+  return lab?.variants.find(variant => variant.id === id);
+}
+
+export function studyGeometryConstruction(lessonId: string, id: string, version?: string) {
+  return geometryLabVariant(lessonId, id, version)?.construction;
 }
 
 export function studyPaperSolutions(lessonId: string, id: string, version?: string) {

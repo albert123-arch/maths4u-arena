@@ -14,7 +14,8 @@ import { topicContent } from './catalog';
 import { arenaOrigin, publicChapters, chapterMetadata, matchPublicChapter, furtherCourseName, learningStructuredData, safeJsonLd } from './public-chapters';
 import { Platform } from "@/components/platform";
 import { StudyRevision } from "@/components/study-revision";
-import { hasOriginalRevisionStudy, studyLayout, studyMetadata, studyRevision } from "./authored-study";
+import { GeometryConstructionSheet } from "@/components/geometry-construction-sheet";
+import { hasOriginalRevisionStudy, studyGeometryConstruction, studyLayout, studyMetadata, studyRevision } from "./authored-study";
 import type { DiscoveryProps } from "@/components/discovery-home";
 import { publicDiscovery } from "./discovery";
 import { studentSearchCourses } from "./home-role-routing";
@@ -91,7 +92,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
     : path === '/' ? 'Study Cambridge Maths from Stage 7 to A Level: 0862, 0580, 0606, 9709 and 9231. Choose a course for notes, worked examples and practice with feedback.' : description);
   return {
     title: finalTitle, description: finalDescription, alternates,
-    ...(path === "/search" || query.view === "revision" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
+    ...(path === "/search" || query.view === "revision" || query.view === "construction" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: finalTitle, description: finalDescription, url: canonical, siteName: "Maths4U", type: "website", images: [shareImage] },
     twitter: { card: "summary_large_image", title: finalTitle, description: finalDescription, images: [shareImage] },
   };
@@ -142,6 +143,12 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   const schema=structured?<script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd(structured)}}/>:null;
   const previous = quadraticTopics.find(t => t.path === path);
   const previousRequested=previous&&(search.practice==="previous"||!!search.item&&questionsForTopic(previous.key).some(q=>q.id===search.item));
+  if (search.view === "construction" && search.case && locale === "en" && packaged?.path === path) {
+    await assertLessonVisible(null, packaged.lessonId);
+    const sides = studyGeometryConstruction(packaged.lessonId, search.case, packaged.version);
+    if (!sides) notFound();
+    return <GeometryConstructionSheet sides={sides} path={path} />;
+  }
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
     const revision = studyRevision(packaged.lessonId, packaged.version);
     if (revision) {

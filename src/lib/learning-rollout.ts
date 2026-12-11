@@ -14,6 +14,7 @@ const igcseReaderPackages = new Set([
   "0580-differentiation",
   "0580-functions",
   "0580-coordinate-geometry",
+  "0580-geometry",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);

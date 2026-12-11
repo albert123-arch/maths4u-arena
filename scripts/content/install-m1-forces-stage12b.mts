@@ -87,6 +87,7 @@ const igcseEditions = {
   "differentiation": { baseline: "1.0.0", version: "1.1.0", keep: 150, add: 120 },
   "functions": { baseline: "1.0.0", version: "1.1.0", keep: 180, add: 120 },
   "coordinate-geometry": { baseline: "1.1.0", version: "1.2.0", keep: 300, add: 168 },
+  "geometry": { baseline: "1.0.2", version: "1.1.0", keep: 450, add: 198 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

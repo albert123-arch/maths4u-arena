@@ -145,6 +145,7 @@ import igcseEstimationStage12G from "../../content/original/0580/estimation-stag
 import igcseCoordinate from "../../content/original/0580/coordinate-geometry-v1.json";
 import igcseCoordinateStage12G from "../../content/original/0580/coordinate-geometry-stage12g-bank.json";
 import igcseGeometry from "../../content/original/0580/geometry-v1.json";
+import igcseGeometryStage12G from "../../content/original/0580/geometry-stage12g-bank.json";
 import igcseMensuration from "../../content/original/0580/mensuration-v1.json";
 import igcseTrigonometry from "../../content/original/0580/trigonometry-v1.json";
 import igcseTransformations from "../../content/original/0580/transformations-vectors-v1.json";
@@ -383,6 +384,7 @@ const p3DifferentiationRevision = bankRevisions.get(p3Differentiation.key)!;
 const p3IntegrationRevision = bankRevisions.get(p3Integration.key)!;
 const p3DifferentialEquationsRevision = bankRevisions.get(p3DifferentialEquations.key)!;
 const percentagesRevision = bankRevisions.get(igcsePercentages.key)!;
+const geometryRevision = bankRevisions.get(igcseGeometry.key)!;
 bankRevisions.set(p3Differentiation.key, reviseLearningChapter(p3DifferentiationRevision.current, {
   ...p3FurtherCalculusDifferentiation, lessons: p3Differentiation.lessons,
 }));
@@ -425,6 +427,7 @@ for (const [base, edition] of [
   [igcseDiff, igcseDiffStage12G],
   [igcseFunctions, igcseFunctionsStage12G],
   [igcseCoordinate, igcseCoordinateStage12G],
+  [geometryRevision.current, igcseGeometryStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
@@ -432,7 +435,7 @@ for (const [base, edition] of [
 }
 const revisionHistory: BankRevision[]=[...bankRevisions.values(), p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
-  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision];
+  circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
@@ -442,6 +445,13 @@ export function packageAncestors(pack:ContentPackage){
  }
  return result;
 }
+const geometryLegacyExtended = new Set([
+  "plane-figures-P5-0", "plane-figures-E5-2", "plane-figures-E5-3",
+  "solids-circle-terms-P5-1", "solids-circle-terms-E4-2", "solids-circle-terms-E4-3",
+  "solids-circle-terms-E5-0", "solids-circle-terms-E5-3",
+  "polygon-angles-P5-0", "polygon-angles-P5-1", "polygon-angles-E5-0",
+  "polygon-angles-E5-1", "polygon-angles-E5-2", "polygon-angles-E5-3",
+].map(key => "igcse-0580-geometry-" + key));
 export function contentPackageVersions(key:string){const latest=contentPackages.find(p=>p.key===key);return latest?[latest,...packageAncestors(latest)]:[];}
 export function questionPackageVersion(p:ContentPackage,uid:string):string{
  const revision=bankRevision(p.key,p.version);
@@ -540,7 +550,8 @@ export function packageQuestions(key:string, version?: string) {
       ...(revisedQuestions.has(q.id) && { revisedBank: true }),
       answer_html:q.answer_html,solution_html:q.solution_html,hint_html:q.hint_html,marks:q.marks,difficulty:q.difficulty,fields:q.fields,parts:q.parts,
       ...(precisionPolicy && { precisionPolicy }),
-      ...(q.paper_numbers && { paperNumbers: q.paper_numbers }),
+      ...(q.paper_numbers ? { paperNumbers: q.paper_numbers } : p.key === "0580-geometry" && p.version === "1.1.0" && geometryLegacyExtended.has(q.id)
+        ? { paperNumbers: [2, 4] } : {}),
       ...(q.variant_index!==undefined?{variant_index:q.variant_index}:{})};
   });
 }

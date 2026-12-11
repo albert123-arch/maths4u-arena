@@ -74,6 +74,24 @@ function csvCell(value: unknown) {
   const s = String(value ?? "");
   return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"';
 }
+const staffStudyPapers = new Map([
+  ["learning/differentiation-assessments", {
+    anchor: "igcse-0580-diff-tangent-estimates", packageKey: "0580-differentiation", version: "1.1.0",
+    load: () => import("../../../../content/original/0580/differentiation-stage12g-assessments.json"),
+  }],
+  ["learning/functions-assessments", {
+    anchor: "igcse-0580-functions-notation", packageKey: "0580-functions", version: "1.1.0",
+    load: () => import("../../../../content/original/0580/functions-stage12g-assessments.json"),
+  }],
+  ["learning/coordinate-geometry-assessments", {
+    anchor: "igcse-0580-coordinate-coordinates", packageKey: "0580-coordinate-geometry", version: "1.2.0",
+    load: () => import("../../../../content/original/0580/coordinate-geometry-stage12g-assessments.json"),
+  }],
+  ["learning/geometry-assessments", {
+    anchor: "igcse-0580-geometry-plane-figures", packageKey: "0580-geometry", version: "1.1.0",
+    load: () => import("../../../../content/original/0580/geometry-stage12g-assessments.json"),
+  }],
+]);
 async function dispatch(request: Request, context: { params: Promise<{ path: string[] }> }) {
   let administrative = false;
   try {
@@ -126,20 +144,15 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
-    if (method === "GET" && (route === "learning/differentiation-assessments" || route === "learning/functions-assessments" ||
-      route === "learning/coordinate-geometry-assessments")) {
+    const staffPaper = method === "GET" ? staffStudyPapers.get(route) : undefined;
+    if (staffPaper) {
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
       teacher(await requireActor(request));
-      const functions = route === "learning/functions-assessments";
-      const coordinates = route === "learning/coordinate-geometry-assessments";
-      const anchor = coordinates ? "igcse-0580-coordinate-coordinates" : functions ? "igcse-0580-functions-notation" : "igcse-0580-diff-tangent-estimates";
+      const { anchor, packageKey, version } = staffPaper;
       const lesson = await publicLearningTopic(anchor);
-      const packageKey = coordinates ? "0580-coordinate-geometry" : functions ? "0580-functions" : "0580-differentiation";
-      ensure(lesson?.packageKey === packageKey && lesson.version === (coordinates ? "1.2.0" : "1.1.0"), 404, "NOT_FOUND");
+      ensure(lesson?.packageKey === packageKey && lesson.version === version, 404, "NOT_FOUND");
       await assertLessonVisible(null, anchor);
-      const { default: papers } = coordinates ? await import("../../../../content/original/0580/coordinate-geometry-stage12g-assessments.json")
-        : functions ? await import("../../../../content/original/0580/functions-stage12g-assessments.json")
-          : await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
+      const { default: papers } = await staffPaper.load();
       return json(papers.map(paper => ({ ...paper, questions: paper.questions.map(question => ({
         ...question, question: renderContent(question.question), solution: renderContent(question.solution),
         marking: renderContent(question.marking),

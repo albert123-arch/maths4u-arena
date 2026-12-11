@@ -11,6 +11,10 @@ export const igcseAnswerFormat = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("exact-root-set") }).strict(),
   z.object({ kind: z.literal("exact-coordinate-pair") }).strict(),
   z.object({ kind: z.literal("undefined-gradient") }).strict(),
+  z.object({ kind: z.literal("geometry-term"), aliases: z.array(z.string().min(1).max(80)).max(8).optional() }).strict(),
+  z.object({ kind: z.literal("three-figure-bearing") }).strict(),
+  z.object({ kind: z.literal("geometry-number"), unit: z.enum(["degrees","cm","km","cm²","cm³"]).optional(),
+    tolerance: z.number().positive().max(2).optional() }).strict(),
   z.object({ kind: z.literal("graph-reading"), tolerance: z.number().finite().positive().max(50),
     interval: z.tuple([z.number().finite(),z.number().finite()]).refine(([lo,hi])=>lo<hi).optional(),
     roots: z.literal(true).optional() }).strict(),
@@ -233,6 +237,24 @@ export function checkIgcseFormat(
       return checkExactCoordinate(raw,expected,equivalent);
     case "undefined-gradient":
       return expected === "undefined" && /^(?:undefined|not defined)$/i.test(raw);
+    case "geometry-term": {
+      const term = (word: string) => word.trim().toLowerCase().replace(/[‐–-]/g," ").replace(/\s+/g," ");
+      return [expected,...(format.aliases ?? [])].some(value => term(raw) === term(value));
+    }
+    case "three-figure-bearing": {
+      const digits = /^(\d{3})\s*°?$/.exec(raw)?.[1];
+      return digits === expected && Number(digits) < 360;
+    }
+    case "geometry-number": {
+      const units = {degrees:/\s*(?:°|degrees?)$/i,cm:/\s*cm$/i,km:/\s*km$/i,"cm²":/\s*cm(?:²|\^2|2)$/i,"cm³":/\s*cm(?:³|\^3|3)$/i};
+      const value = format.unit ? raw.replace(units[format.unit],"") : raw;
+      if (value.includes("%")) return false;
+      if (format.tolerance === undefined) return compareRationalValues(value,expected) === 0;
+      const rational = rationalValue(value);
+      if (!rational) return false;
+      const observed = Number(rational.numerator) / Number(rational.denominator), target = Number(expected);
+      return Number.isFinite(observed) && Math.abs(observed-target) <= format.tolerance+1e-12;
+    }
     case "graph-reading":
       return checkGraphReading(format,raw,expected);
     case "clock-time": {

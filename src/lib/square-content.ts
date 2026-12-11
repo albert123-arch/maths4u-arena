@@ -130,6 +130,10 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   if (layout && paper) layout.study.sections = layout.study.sections.filter(s => allowed(s.paperNumbers)).map(s => ({
     ...s, blocks: s.blocks.map(b => b.kind === "paperTest" ? { ...b, questions: b.questions.filter(q => allowed(q.paperNumbers)) } : b),
   }));
+  if (layout && topic.packageKey === "0580-geometry" && (paper === 1 || paper === 3)) {
+    const examples = new Set(layout.study.sections.flatMap(s => s.blocks.flatMap(b => b.kind === "example" ? [b.index] : [])));
+    layout.examples = layout.examples.map((example,index) => examples.has(index) ? example : { title: "", question: "", solution: "", steps: [] });
+  }
   const teaching = (layout ? undefined : legacyQuadraticsStudy(topic.lessonId)) ?? packaged ?? (topic.code === "CS" ? { notes, examples } : quadraticsTeaching[topic.key]);
   const summaryHtml = topic.summary.match(mathPattern)
     ? renderContent((/^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId)?hookeHtml(topic.summary):topic.summary).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
@@ -178,6 +182,8 @@ function matchesFeedbackPattern(f: ExactField, input: string) {
   try { return checkExact(f, input); } catch { return false; }
 }
 function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision: ReturnType<typeof lessonAnswerPrecision>) {
+  if (f.igcse_format?.kind === "three-figure-bearing") return "Measure clockwise from north and use three digits, including any leading zero.";
+  if (f.igcse_format?.kind === "geometry-term") return answerFormat({...f,...precision}).en;
   if (precision.sketchFeature) return answerFormat({...f,...precision}).en;
   if (precision.graphReading || precision.orderedValues) return answerFormat({...f,...precision}).en;
   if (f.graph_estimate) return "Check both axis scales. Use two well-separated points on the straight tangent and divide rise by run.";

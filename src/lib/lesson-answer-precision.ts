@@ -56,6 +56,8 @@ export function lessonAnswerPrecision(policy: LessonPrecision | undefined, id: s
   if (field.igcse_format?.kind === "exact-feature") return { sketchFeature: "number" };
   if (field.igcse_format?.kind === "exact-root-set") return { sketchFeature: "roots" };
   if (field.igcse_format?.kind === "exact-coordinate-pair") return { sketchFeature: "pair" };
+  if (field.igcse_format?.kind === "three-figure-bearing") return { classroom: "bearing" };
+  if (field.igcse_format?.kind === "geometry-term") return { classroom: "geometry-term" };
   if (isAlgebraicAnswerForm(field.form)) return { algebraicForm:field.form };
   if (field.igcse_format?.kind === "simplified-surd") return { simplifiedSurd: true };
   if (field.igcse_format?.kind === "index-monomial") return { indexMonomial: true };

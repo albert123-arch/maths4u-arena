@@ -88,6 +88,7 @@ export type StudyBlock =
   | { kind: "igcseDifferentiationLab"; id: string; title: string; lab: import("./igcse-differentiation-model").DifferentiationLab; introduction: string }
   | { kind: "igcseFunctionsLab"; id: string; title: string; lab: import("./igcse-functions-model").FunctionsLab }
   | { kind: "igcseCoordinatesLab"; id: string; title: string; lab: import("./igcse-coordinates-model").CoordinatesLab }
+  | { kind: "igcseGeometryLab"; id: string; lessonId: string; title: string; description: string; variants: GeometryLabVariant[] }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}
@@ -114,6 +115,14 @@ export type StudySection = {
   objectiveCodes?: string[];
   intro: string;
   blocks: StudyBlock[];
+};
+
+export type GeometryLabVariant = {
+  id: string;
+  label: string;
+  prediction: string;
+  figure: Omit<StudyFigure, "caption">;
+  construction?: readonly [number, number, number];
 };
 
 export type StudyPaperQuestion = {
