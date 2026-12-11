@@ -256,6 +256,7 @@ import stage9SequencesFunctionsGraphs from "../../content/original/0862/stage-9-
 import stage9Transformations from "../../content/original/0862/stage-9-transformations-v1.json";
 import stage9Statistics from "../../content/original/0862/stage-9-statistics-v1.json";
 import stage9CheckpointReview from "../../content/original/0862/stage-9-checkpoint-review-v1.json";
+import stage9CheckpointPracticeBank from "../../content/original/0862/stage-9-checkpoint-practice-bank.json";
 import stage9MathematicalThinking from "../../content/original/0862/stage-9-mathematical-thinking-v1.json";
 import inductionCurriculum from "../../content/original/9231-fp1/induction-curriculum-revision.json";
 import crvCurriculum from "../../content/original/9231-statistics/crv-curriculum-revision.json";
@@ -380,6 +381,9 @@ const bankRevisions = new Map<string, BankRevision>([
   }),
   reviseLearningChapter(stage9FractionsRatioProportion, {
     ...stage9RatioModelsBank, lessons: stage9FractionsRatioProportion.lessons, retiredQuestions: [], preserveAllQuestions: true,
+  }),
+  reviseLearningChapter(stage9CheckpointReview, {
+    ...stage9CheckpointPracticeBank, lessons: stage9CheckpointReview.lessons, retiredQuestions: [], preserveAllQuestions: true,
   }),
   reviseQuestionBank(addmathsLogarithms, logarithmsRevision),
   reviseQuestionBank(addmathsStraightLine, straightLineRevision),

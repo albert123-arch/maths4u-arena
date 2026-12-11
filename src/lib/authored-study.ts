@@ -167,6 +167,7 @@ import stage9Study from "../../content/original/0862/stage-9-study.json";
 import stage9RatioModels from "../../content/original/0862/stage-9-ratio-models-study.json";
 import stage9RatioModelsBank from "../../content/original/0862/stage-9-ratio-models-bank.json";
 import stage9Thinking from "../../content/original/0862/stage-9-thinking-study.json";
+import { checkpointPracticeBlock, checkpointPracticeTitle, checkpointPracticeVersion } from "./0862-checkpoint-practice";
 import igcseFunctions from "../../content/original/0580/functions-study.json";
 import igcseFunctionsStage12GStudy from "../../content/original/0580/functions-stage12g-study.json";
 import igcseDiff from "../../content/original/0580/differentiation-study.json";
@@ -365,6 +366,35 @@ const numberStudyEditions = {
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  if (version === checkpointPracticeVersion && id.startsWith("lower-0862-s9-checkpoint-")) {
+    const paper = checkpointPracticeBlock(id);
+    if (paper?.print) {
+      const lesson = lessons[id];
+      const { paperNumber, minutes } = paper.print;
+      const marks = paper.questions.reduce((total, question) => total + question.marks, 0);
+      const counterpart = paperNumber === 1 ? "calculator" : "no-calculator";
+      const calculator = paperNumber === 1 ? "Work without a calculator." : "You may use a calculator.";
+      return {
+        ...lesson,
+        updatedOn: "2026-12-11",
+        sections: [
+          ...lesson.sections,
+          {
+            id: "checkpoint-written-practice",
+            title: checkpointPracticeTitle,
+            label: "Written practice",
+            minutes,
+            level: "extension",
+            requirementStatus: "optional",
+            intro: `<p><strong>Paper ${paperNumber} · ${minutes} minutes · ${marks} marks</strong></p><p>${calculator} Answer all questions on paper. Show your working and open the solutions after you finish.</p>`,
+            blocks: [paper],
+            studyLinks: [{ title: "Open Paper " + (paperNumber === 1 ? 2 : 1),
+              href: "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-" + counterpart + "#checkpoint-written-practice" }],
+          },
+        ],
+      };
+    }
+  }
   if (id === "lower-0862-s8-straight-lines" && version === stage8StraightLinesBank.version) {
     const lesson = lessons[id];
     const course = "/courses/maths4u-0862-stage-8/topics/";
@@ -971,4 +1001,16 @@ export function studyPaperSolutions(lessonId: string, id: string, version?: stri
     solution: renderContent(q.solution), ...(q.marking && { marking: renderContent(q.marking) }),
     ...(q.solutionGraphic && { solutionGraphic: q.solutionGraphic }),
   }]));
+}
+
+export function studyPaperForPrint(lessonId: string, version?: string) {
+  const paper = lessonById(lessonId, version)?.sections.flatMap(section => section.blocks)
+    .find(block => block.kind === "paperTest" && block.gated && block.print);
+  if (paper?.kind !== "paperTest" || !paper.print) return;
+  return {
+    ...paper.print,
+    questions: paper.questions.map(({ id, title, marks, question }) => ({
+      id, title, marks, question: renderContent(question),
+    })),
+  };
 }

@@ -192,8 +192,10 @@ function LessonFigure({ figure }: { figure: import("@/lib/study-lesson-model").S
 const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, session }: { block: StudyBlock; lesson: StudyTeaching; onCheckpoint?: RecordCheckpoint; session: StudySessionState }) {
   switch (block.kind) {
     case "paperTest":
-      return <div data-chapter-test={block.id}><StudyWrittenQuestions questions={block.questions}
-        paper={block.gated ? { id: block.id, lessonId: lesson.topic.lessonId } : undefined} /></div>;
+      return <div data-chapter-test={block.id}>
+        {block.print && <p><ButtonLink href={lesson.topic.path + "?view=paper"}>Print question paper (A4)</ButtonLink></p>}
+        <StudyWrittenQuestions questions={block.questions} openQuestions={!!block.print}
+          paper={block.gated ? { id: block.id, lessonId: lesson.topic.lessonId } : undefined} /></div>;
     case "motionlab":
     case "hooke":
     case "mechanics":
@@ -361,10 +363,11 @@ export function StaffStudyAssessments({ chapter }: { chapter: keyof typeof asses
   </section>;
 }
 
-export function StudyWrittenQuestions({ questions, paper, showTier }: {
+export function StudyWrittenQuestions({ questions, paper, showTier, openQuestions }: {
   questions: StudyPaperQuestion[];
   paper?: { id: string; lessonId: string };
   showTier?: boolean;
+  openQuestions?: boolean;
 }) {
   const [solutions, setSolutions] = useState<PaperReview>();
   const [loading, setLoading] = useState(false);
@@ -372,7 +375,7 @@ export function StudyWrittenQuestions({ questions, paper, showTier }: {
   const support = !paper || !!solutions;
   return <>{questions.map(q => {
     const graphic = solutions?.[q.id]?.solutionGraphic ?? q.solutionGraphic;
-    return <details key={q.id} id={q.id} className="exam-starter">
+    return <details key={q.id} id={q.id} className="exam-starter" open={openQuestions || undefined}>
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks
       {showTier && q.paperNumbers && (q.paperNumbers.some(p=>p===1||p===3) ? " · Core & Extended" : " · Extended")}</span></summary>
     <MathContent html={q.question} />

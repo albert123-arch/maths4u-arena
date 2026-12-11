@@ -21,9 +21,16 @@
 .sheet :global(.math-content) th { text-align: left; background: #eef2f8; }
 .sheet :global(.math-content) :is(td,th) { padding: var(--sp-2); }
 .footer { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--sp-2); margin-top: var(--sp-4); color: #5a6478; font-size: var(--fs-meta); }
+.practiceSheet + .practiceSheet { margin-top: var(--sp-4); }
+.printQuestion { margin-block: var(--sp-4); }
+.printQuestion h2, .practiceSheet .heading h2 { margin: 0; font-size: var(--fs-h3); }
+.printQuestion h2 span { font-size: var(--fs-small); font-weight: 400; }
+.workingLines { margin-block: var(--sp-2); }
+.workingLines div { height: 7mm; border-bottom: 1px solid var(--line); }
 
 .sheet :global(.math-content) ul { list-style: disc; }
 .sheet :global(.math-content) ol { list-style: decimal; }
+.practiceSheet :global(.math-content ol[type="a"]) { list-style-type: lower-alpha; }
 .reminders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
 .reminders aside { min-width: 0; padding: var(--sp-3); border: 1px solid; border-radius: var(--radius-control); }
 .reminders h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-body); }
@@ -55,6 +62,10 @@
   .sheet :global(.math-content) table { font-size: inherit; margin: 1.5mm 0; }
   .sheet :global(.math-content) img { max-height: 45mm; width: auto; max-width: 100%; }
   .sheet :global(.table-scroll) { overflow: visible; }
+  .practiceSheet + .practiceSheet { margin-top: 0; break-before: page; }
+  .printQuestion { margin-block: 5mm; break-inside: avoid; }
+  .printQuestion h2 { font-size: 12pt; }
+  .practiceSheet .printQuestion :global(.math-content) img { max-height: 65mm; }
   .reminders { margin-top: 2.5mm; gap: 2.5mm; break-inside: avoid; }
   .reminders aside { padding: 2.5mm; }
   .reminders h2 { font-size: 11pt; }

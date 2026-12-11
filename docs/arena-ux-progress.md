@@ -542,3 +542,18 @@ Prompt 8 adds [an optional game](http://127.0.0.1:3197/courses/maths4u-0862-stag
 Twenty-three focused native tests and independent arithmetic checks covered stock limits, both previous package editions, the review trail and the new marking rubric. The whole-pack test checked all 169 stocks offered in the design round.
 
 TypeScript and ESLint passed. Chromium verified the lesson and both rounds on a 375 px touch screen and at 1280 px with a keyboard. The game left the synthetic learner's checkpoint evidence unchanged. The paper link opened the exact transfer task, with worked solutions available to the learner and in View as student. Classroom Mode, the existing A4 revision view and local HTTP health passed.
+
+## Cambridge 0862 Stage 9 · Checkpoint written practice · 11 December 2026
+
+Prompt 9 adds **Original Arena Checkpoint-style practice** to both existing lessons. The supplied April 2025 papers, marking schemes and May examiner report calibrated the reading load, rounding and partial-credit guidance. The four reused questions come from the existing original Arena bank.
+
+| Paper | Planned time | Marks | Mathematical decisions |
+| --- | --- | --- | --- |
+| [1 · Without a calculator](http://127.0.0.1:3197/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-no-calculator#checkpoint-written-practice) | 20 min | 17 | Divide by a fraction and explain the effect, apply Pythagoras and area, distinguish centre from spread, and plot a line from an implicit equation |
+| [2 · Calculator allowed](http://127.0.0.1:3197/courses/maths4u-0862-stage-9/topics/lower-0862-s9-checkpoint-calculator#checkpoint-written-practice) | 16 min | 13 | Use radius and round at the appropriate step, track compound units and scale mass, and choose and compare two probability models |
+
+The three new tasks add fraction reasoning, a blank unit coordinate grid for the written plot, and two sample spaces for the envelope draw. The test shows questions first and releases worked solutions and indicative Maths4U marking after the learner confirms completion. Each question paper has a dedicated A4 view with writing space.
+
+The isolated `0862-s9-checkpoint-review@1.1.0` import retained all 96 prior tasks, versions and mappings, both lessons and ten checked groups of assessment and progress rows. Replay returned `ALREADY_APPLIED` with 99 skips. Independent calculations verified all seven keys and both totals. Twenty-six focused tests, TypeScript and ESLint passed.
+
+Chromium checked both lesson routes at 375 px and 1280 px, release after completion, rejection of wrong lesson and paper IDs, and solution access in View as student. Both files printed on two A4 pages with lettered subparts, working space and the Paper 1 grid. The local dev log also showed a concurrent duplicate request failing on the existing lesson-open counter while its companion request and the paper routes succeeded.

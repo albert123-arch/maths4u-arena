@@ -1,0 +1,78 @@
+{
+  "version": "1.1.0",
+  "questions": [
+    {
+      "id": "lower-0862-s9-checkpoint-no-calculator-fraction-reasoning",
+      "family_uid": "lower-0862-s9-checkpoint-no-calculator-fraction-reasoning",
+      "lesson": "checkpoint-no-calculator",
+      "title": "Divide by a fraction",
+      "collection": "exam",
+      "prompt_html": "<ol type=\"a\" class=\"parts\"><li><p>Work out \\(1\\frac{3}{4}\\div\\frac{7}{12}\\). Show how you worked it out.</p><span class=\"marks\">[2]</span></li><li><p>Lea says the answer must be less than \\(1\\frac{3}{4}\\) because division makes numbers smaller. Explain why this does not apply here.</p><span class=\"marks\">[1]</span></li></ol>",
+      "answer_html": "<p>(a) 3. (b) Dividing by a positive number less than 1 makes this positive starting number larger.</p>",
+      "hint_html": "<p>Try writing both amounts in twelfths.</p>",
+      "solution_html": "<p>(a) \\(1\\frac{3}{4}=\\frac{21}{12}\\). There are three groups of seven twelfths in twenty-one twelfths, so the answer is 3.</p><p>Alternatively, multiply by the reciprocal. \\(\\frac{7}{4}\\times\\frac{12}{7}=\\frac{12}{4}=3\\).</p><p>(b) Each group here is smaller than 1. The question counts how many groups of that smaller size fit inside the starting amount. Equivalently, the division multiplies the starting amount by \\(\\frac{12}{7}\\), which is greater than 1.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        { "label": "a", "marking_criteria": [
+          { "code": "M1", "marks": 1, "description_html": "<p>Uses \\(\\frac{21}{12}\\) and groups of \\(\\frac{7}{12}\\), or multiplies \\(\\frac{7}{4}\\) by \\(\\frac{12}{7}\\), or gives another complete valid method.</p>" },
+          { "code": "A1", "marks": 1, "description_html": "<p>Obtains 3.</p>" }
+        ] },
+        { "label": "b", "marking_criteria": [
+          { "code": "E1", "marks": 1, "description_html": "<p>Explains the effect of dividing a positive amount by a number between 0 and 1, using groups, the reciprocal or a clear comparison.</p>" }
+        ] }
+      ],
+      "verification": "Independently authored for Maths4U. Exact fractions, alternative methods and rubric checked."
+    },
+    {
+      "id": "lower-0862-s9-checkpoint-no-calculator-implicit-plot",
+      "family_uid": "lower-0862-s9-checkpoint-no-calculator-implicit-plot",
+      "lesson": "checkpoint-no-calculator",
+      "title": "Plot the line from its equation",
+      "collection": "exam",
+      "prompt_html": "<p>The equation of a line is \\(x+2y=4\\).</p><ol type=\"a\" class=\"parts\"><li><p>Find y when x is −2, 0 and 4.</p><span class=\"marks\">[1]</span></li><li><p>Plot the three points on the grid, then draw the line.</p><span class=\"marks\">[2]</span></li><li><p>By how much does y change when x increases by 2?</p><span class=\"marks\">[1]</span></li></ol><img src=\"/assets/study/0862/stage-9/checkpoint-coordinate-grid.svg\" width=\"392\" height=\"247\" alt=\"Blank square coordinate grid. The x-axis runs from −3 to 5 and the y-axis from −1 to 4, both in steps of one.\">",
+      "answer_html": "<p>(a) 3, 2 and 0. (b) A straight line through (−2, 3), (0, 2) and (4, 0). (c) y decreases by 1.</p>",
+      "hint_html": "<p>Substitute each x value and solve for y.</p>",
+      "solution_html": "<p>(a) At x = −2, the equation gives \\(2y=6\\), so y = 3. At x = 0 it gives y = 2, and at x = 4 it gives y = 0.</p><p>(b) Plot (−2, 3), (0, 2) and (4, 0). Use a ruler to join them with one straight line. You can also rearrange to \\(y=2-\\frac{x}{2}\\) and use its intercept and gradient to check the line.</p><p>(c) Between (−2, 3) and (0, 2), x increases by 2 and y falls by 1. The same change follows from the gradient of \\(-\\frac{1}{2}\\).</p>",
+      "marks": 4,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        { "label": "a", "marking_criteria": [{ "code": "B1", "marks": 1, "description_html": "<p>Gives 3, 2, 0 in the stated order.</p>" }] },
+        { "label": "b", "marking_criteria": [
+          { "code": "B1", "marks": 1, "description_html": "<p>Plots the three points in their correct positions. Accept a clear straight-line construction through those locations.</p>" },
+          { "code": "B2", "marks": 1, "description_html": "<p>Draws one straight line of the correct gradient through these points. Accept a correct line based on an intercept and a step from the gradient.</p>" }
+        ] },
+        { "label": "c", "marking_criteria": [{ "code": "B1", "marks": 1, "description_html": "<p>States a decrease of 1 or a change of −1.</p>" }] }
+      ],
+      "verification": "Independently authored for Maths4U. Substitution, plot grid and gradient verified."
+    },
+    {
+      "id": "lower-0862-s9-checkpoint-calculator-envelope-draws",
+      "family_uid": "lower-0862-s9-checkpoint-calculator-envelope-draws",
+      "lesson": "checkpoint-calculator",
+      "title": "Compare two ways to draw envelopes",
+      "collection": "exam",
+      "prompt_html": "<p>Each of two boxes contains 5 plain envelopes and 3 striped envelopes.</p><ol type=\"a\" class=\"parts\"><li><p>Draw two envelopes at random from the first box, without putting the first one back. Find the probability of drawing one plain and one striped envelope.</p><span class=\"marks\">[3]</span></li><li><p>Start again with full boxes. This time draw one envelope at random from each box. Is the probability of drawing one of each type greater, smaller or the same as in part (a)? Show how you know.</p><span class=\"marks\">[2]</span></li></ol>",
+      "answer_html": "<p>(a) \\(\\frac{15}{28}\\). (b) Smaller. The probability is \\(\\frac{15}{32}\\).</p>",
+      "hint_html": "<p>Which two orders give one envelope of each type? Count the envelopes available for the second draw in each version.</p>",
+      "solution_html": "<p>(a) Plain then striped has probability \\(\\frac58\\times\\frac37\\). Striped then plain has probability \\(\\frac38\\times\\frac57\\). Adding gives \\(\\frac{30}{56}=\\frac{15}{28}\\).</p><p>Alternatively, there are 15 unordered pairs with one of each type, out of 28 equally likely pairs of envelopes from one box.</p><p>(b) With one draw from each full box, the second denominator is 8. The two mixed orders now give \\(\\frac58\\times\\frac38+\\frac38\\times\\frac58=\\frac{15}{32}\\). This is smaller than \\(\\frac{15}{28}\\). An array of the 64 ordered pairs also gives 30 mixed pairs.</p>",
+      "marks": 5,
+      "difficulty": 4,
+      "fields": [],
+      "parts": [
+        { "label": "a", "marking_criteria": [
+          { "code": "M1", "marks": 1, "description_html": "<p>Finds the probability of one correct order using 7 for the second denominator, or counts equally likely pairs correctly.</p>" },
+          { "code": "M2", "marks": 1, "description_html": "<p>Accounts for both orders, or counts all mixed pairs in a consistent sample space.</p>" },
+          { "code": "A1", "marks": 1, "description_html": "<p>Gives \\(\\frac{15}{28}\\) or an equivalent probability. Accept a decimal rounded to at least 3 significant figures.</p>" }
+        ] },
+        { "label": "b", "marking_criteria": [
+          { "code": "M1", "marks": 1, "description_html": "<p>Uses 8 possible envelopes on each draw and considers both orders, or uses a consistent count of equally likely pairs.</p>" },
+          { "code": "A1", "marks": 1, "description_html": "<p>Gives \\(\\frac{15}{32}\\) or an equivalent probability and concludes it is smaller. Accept a decimal rounded to at least 3 significant figures.</p>" }
+        ] }
+      ],
+      "verification": "Independently authored for Maths4U. Both sample spaces, exact probabilities and partial-credit criteria verified."
+    }
+  ]
+}

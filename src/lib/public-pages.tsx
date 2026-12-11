@@ -14,8 +14,10 @@ import { topicContent } from './catalog';
 import { arenaOrigin, publicChapters, chapterMetadata, matchPublicChapter, furtherCourseName, learningStructuredData, safeJsonLd } from './public-chapters';
 import { Platform } from "@/components/platform";
 import { StudyRevision } from "@/components/study-revision";
+import { StudyPaperPrint } from "@/components/study-paper-print";
 import { GeometryConstructionSheet } from "@/components/geometry-construction-sheet";
-import { hasOriginalRevisionStudy, studyGeometryConstruction, studyLayout, studyMetadata, studyRevision } from "./authored-study";
+import { hasOriginalRevisionStudy, studyGeometryConstruction, studyLayout, studyMetadata, studyPaperForPrint, studyRevision } from "./authored-study";
+import { checkpointPracticeTitle } from "./0862-checkpoint-practice";
 import type { DiscoveryProps } from "@/components/discovery-home";
 import { publicDiscovery } from "./discovery";
 import { studentSearchCourses } from "./home-role-routing";
@@ -92,7 +94,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
     : path === '/' ? 'Study Cambridge Maths from Stage 7 to A Level: 0862, 0580, 0606, 9709 and 9231. Choose a course for notes, worked examples and practice with feedback.' : description);
   return {
     title: finalTitle, description: finalDescription, alternates,
-    ...(path === "/search" || query.view === "revision" || query.view === "construction" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
+    ...(path === "/search" || query.view === "revision" || query.view === "construction" || query.view === "paper" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: finalTitle, description: finalDescription, url: canonical, siteName: "Maths4U", type: "website", images: [shareImage] },
     twitter: { card: "summary_large_image", title: finalTitle, description: finalDescription, images: [shareImage] },
   };
@@ -148,6 +150,12 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     const sides = studyGeometryConstruction(packaged.lessonId, search.case, packaged.version);
     if (!sides) notFound();
     return <GeometryConstructionSheet sides={sides} path={path} />;
+  }
+  if (search.view === "paper" && locale === "en" && packaged?.path === path) {
+    await assertLessonVisible(null, packaged.lessonId);
+    const paper = studyPaperForPrint(packaged.lessonId, packaged.version);
+    if (!paper) notFound();
+    return <StudyPaperPrint paper={paper} path={path} title={checkpointPracticeTitle} />;
   }
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
     if ((packaged.packageKey === "0580-mensuration" || packaged.packageKey === "0580-trigonometry"
