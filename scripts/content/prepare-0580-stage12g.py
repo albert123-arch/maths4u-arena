@@ -129,11 +129,11 @@ def source_figure(archive, path):
     for node in root.iter():
         tag = node.tag.removeprefix('{http://www.w3.org/2000/svg}')
         assert tag in {'svg', 'style', 'g', 'rect', 'circle', 'text', 'line', 'polygon', 'path', 'polyline', 'ellipse',
-                       'defs', 'clipPath', 'mask', 'title', 'desc'}, (path, tag)
+                       'defs', 'clipPath', 'mask', 'marker', 'title', 'desc'}, (path, tag)
         for attribute, value in node.attrib.items():
             assert not attribute.startswith('on') and ':' not in attribute and '{' not in attribute, path
             if re.search(r'url\s*\(', value, flags=re.I):
-                assert attribute in {'mask', 'clip-path'} and re.fullmatch(r'url\(#[a-zA-Z][\w-]*\)', value), path
+                assert attribute in {'mask', 'clip-path', 'marker-end'} and re.fullmatch(r'url\(#[a-zA-Z][\w-]*\)', value), path
         if tag == 'style':
             assert re.fullmatch(r'[\w\s.#,:;{}-]+', node.text or ''), path
     _, _, width, height = (int(value) for value in root.attrib['viewBox'].split())
@@ -4809,6 +4809,171 @@ def generate_differentiation(path):
     print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
 
 
+def generate_functions(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == '2b7f0f4950e2382666ceae525312b7b968702d5cf1191ac42ed856bd66d06ce8'
+    slug, prefix = 'functions', '0580_Chapter31_Functions/'
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    statements = {normal(q['prompt_html']) for q in legacy['questions']}
+    titles = {
+        'compare_composites':'Compare the two orders', 'composite_quadratic_equation':'Solve the quadratic composition',
+        'equal_function_values':'Find where the outputs agree', 'excluded_input':'Find the excluded input',
+        'finite_range':'Find the distinct outputs', 'interval_range':'Find the interval range',
+        'inverse_domain_range':'Swap domain and range', 'inverse_equation':'Solve the inverse equation',
+        'inverse_exponential_value':'Reverse the exponential output', 'inverse_value':'Find the inverse value',
+        'linear_inverse':'Find the linear inverse', 'mapping_read':'Read the mapping diagram',
+        'negative_substitution':'Substitute a negative input', 'nonlinear_fraction_composite':'Compose as one fraction',
+        'not_one_to_one':'Justify whether an inverse exists', 'numeric_composite':'Evaluate the composition',
+        'quadratic_range':'Find the quadratic range boundary', 'rational_composite':'Simplify the rational composition',
+        'rational_equation':'Solve and check the denominator', 'rational_inverse':'Find the rational inverse',
+        'reflection':'Reflect the point across the diagonal', 'restricted_inverse':'Choose the inverse branch',
+        'restricted_value':'Evaluate the permitted branch', 'self_composite':'Compose the function with itself',
+        'self_composite_equation':'Solve the repeated composition', 'solve_value':'Find the original input',
+        'sqrt_domain':'Find the square-root boundary', 'symbolic_substitution':'Substitute a whole expression',
+        'two_inputs':'Find both inputs',
+    }
+
+    def markup(text):
+        parts = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])',text)
+        for i in range(1,len(parts),2):
+            parts[i] = re.sub(r'\+\s*-','-',parts[i])
+        return equations_text(''.join(parts))
+
+    def criteria(row):
+        marks = []
+        for entry in row['mark_scheme']:
+            code,points,description = re.fullmatch(r'([MABR](\d+)):\s*(.+)',entry).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(mark['marks'] for mark in marks)==row['marks'],row['uid']
+        return marks
+
+    def items_html(items):
+        return ''.join('<li>'+item.removeprefix('<p>').removesuffix('</p>')+'</li>' for item in items)
+
+    def rubric(marks):
+        return '<ul>'+items_html([mark['code']+' '+mark['description_html'].removeprefix('<p>').removesuffix('</p>') for mark in marks])+'</ul>'
+
+    def steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def summary(row):
+        values = [markup(f['label']+' = '+(f['exact'] if f['kind']=='choice' else r'\('+f['latex']+r'\)'))
+                  for f in row['answer']['fields']]
+        return '<ul>'+items_html(values)+'</ul>'
+
+    def checks(row):
+        fields = row['answer']['fields']
+        if row['skill'] in ('reflection','finite_range'):
+            pair = row['skill']=='reflection'
+            return [dict(key='answer1',label='Coordinates on the inverse graph' if pair else 'Distinct outputs in increasing order',
+                         type='number',expected=json.dumps([field['exact'] for field in fields]),
+                         igcse_format=dict(kind='exact-coordinate-pair' if pair else 'ordered-values'))]
+        result = []
+        for i,field in enumerate(fields,1):
+            kind,expected,label = (field[key] for key in ('kind','exact','label'))
+            question = dict(key=f'answer{i}',label=label)
+            if kind=='polynomial':
+                question.update(type='polynomial',variables=['x'],expected=expected)
+            elif kind=='choice':
+                # Vary the presentation order independently of the correct option.
+                choices = field['options'][::-1] if int(row['uid'][-3:]) % 2 else field['options']
+                question.update(type='choice',expected=f'option{choices.index(expected)+1}',
+                                options={f'option{j}':option.capitalize() for j,option in enumerate(choices,1)})
+            else:
+                assert kind=='number'
+                question.update(type='number',expected=expected,igcse_format=dict(kind='exact-feature',**({'axis':'x'} if label=='x' else {})))
+            result.append(question)
+        return result
+
+    def mapping_caption(row):
+        data = row['oracle']
+        return 'Mapping arrows: '+ '; '.join(f'{x} maps to {y}' for x,y in zip(data['inputs'],data['outputs'],strict=True))+'.'
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,sources,tests = (load(name) for name in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json'))
+        examples = [row for source in sources for row in source['worked_examples']]
+        held = [row for test in tests for row in test['questions']]
+        assert (len(records),len(examples),len(held))==(120,12,24)
+        assert len({row['uid'] for row in records+examples+held})==156
+        assert {source['topic_slug'] for source in sources}==active.keys()
+        known = set()
+        for row in records+examples+held:
+            assert row['tier']=='Extended' and row['syllabus']=='E2.13' and not row['calculator']
+            prompt = normal(markup(row['prompt']))
+            fingerprint = (row['skill'],json.dumps(row['oracle'],sort_keys=True))
+            assert prompt not in statements and fingerprint not in known,row['uid']
+            statements.add(prompt)
+            known.add(fingerprint)
+
+        notes = {source['topic_slug']:source['study_notes'] for source in sources}
+        questions,assets = [],[]
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            statement = ''
+            if art := row['diagram_asset']:
+                statement = bank_diagram(archive,prefix,art,uid,'STATEMENT',assets,slug,escape(mapping_caption(row),quote=True))
+            fields = checks(row) if row['grading']=='auto_final_teacher_method' else []
+            marks = criteria(row)
+            support = '<ol>'+items_html(steps(row))+'</ol>'
+            if fields:
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(marks)+'</details>'
+                parts = [dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(field['label']))])
+                         for i,field in enumerate(fields)]
+            else:
+                parts = [dict(label='a',marking_criteria=marks)]
+            assert len(fields)!=1 or fields[0]['type']!='choice'
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=titles[row['skill']],
+                collection='short' if fields else 'exam',fields=fields,marks=len(fields) if fields else row['marks'],
+                difficulty={'foundation':1,'standard':2,'exam':3}[row['difficulty']],
+                prompt_html=markup(row['prompt'])+statement,answer_html=summary(row),solution_html=support,
+                hint_html=markup(notes[topic]['exam_tip']),parts=parts,paper_numbers=[2,4],
+                verification=f'Original owner item {uid}. Extended. E2.13. Non-calculator.'))
+
+        lessons = {}
+        names = ('Function machine','Range and endpoints','Reflect an inverse','Choose an inverse branch','Composition machine','Solve by intersecting')
+        for source,title in zip(sources,names,strict=True):
+            uid = source['topic_slug']
+            note = notes[uid]
+            data,w,h = source_figure(archive,prefix+note['diagram_asset'])
+            target = Path('public/assets/study/0580')/slug/('edition-'+Path(note['diagram_asset']).name)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            figure = dict(src='/'+target.relative_to('public').as_posix(),width=w,height=h,alt=note['diagram_caption'],caption=markup(note['diagram_caption']))
+            blocks = [dict(kind='key',html=markup(note['key_idea'])),dict(kind='figure',figure=figure)]
+            blocks.extend(dict(kind='text',title=section['title'],html=markup(section['body'])) for section in note['sections'])
+            worked = []
+            for row in source['worked_examples']:
+                blocks.append(dict(kind='example',index=len(worked),tryFirst=bool(worked)))
+                worked.append(dict(title=titles[row['skill']],question=markup(row['prompt']),solution=steps(row)))
+            blocks.extend([dict(kind='igcseFunctionsLab',id=uid+'-lab',title=title,lab=active[uid]),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            section = dict(id=uid+'-owner',title=source['title'],label=source['title'],minutes=25,level='core',
+                           requirementStatus='required',syllabusTier='extended',paperNumbers=[2,4],intro=markup(source['objective']),blocks=blocks)
+            prev = baseline[uid]['revision']
+            lessons[uid] = dict(sections=[section],examples=worked,revision=dict(prev,examTip=prev['examTip']+markup(note['exam_tip'])))
+
+        staff_papers = []
+        for test,name in zip(tests,['A','B'],strict=True):
+            assert test['id']==name and len(test['questions'])==12 and sum(row['marks'] for row in test['questions'])==test['total_marks']==28
+            items = []
+            for i,row in enumerate(test['questions'],1):
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                            solution=summary(row)+'<ol>'+items_html(steps(row))+'</ol>',marking=rubric(criteria(row)))
+                if asset := row['diagram_asset']:
+                    data,w,h = source_figure(archive,prefix+asset)
+                    item['statementGraphic'] = dict(svgBase64=b64encode(data).decode('ascii'),alt=mapping_caption(row),width=w,height=h)
+                items.append(item)
+            staff_papers.append(dict(id=name,title=f'Chapter Test {name}',calculatorPolicy=test['calculator_policy'],marks=28,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff_papers)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -4822,6 +4987,6 @@ if __name__ == '__main__':
                  '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
                  '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
-                 '--differentiation': generate_differentiation}.get(
+                 '--differentiation': generate_differentiation, '--functions': generate_functions}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

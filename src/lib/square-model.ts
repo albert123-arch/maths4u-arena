@@ -30,7 +30,7 @@ function extendedOnlyPaperPractice(topic: QuadraticTopic) {
   return topic.version === "1.1.0"
     && (topic.packageKey === "0580-number-exponential-growth-decay" || topic.packageKey === "0580-number-surds"
       || topic.packageKey === "0580-algebraic-fractions" || topic.packageKey === "0580-algebra-proportion"
-      || topic.packageKey === "0580-differentiation");
+      || topic.packageKey === "0580-differentiation" || topic.packageKey === "0580-functions");
 }
 export function igcsePaperOptions(topic: QuadraticTopic) {
   if (calculatorChapterPaperPractice(topic)) return igcseCalculatorPapers;
@@ -83,6 +83,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return topic.version === "1.1.0" ? "Sketching curves paper practice" : undefined;
     case "0580-differentiation":
       return extendedOnlyPaperPractice(topic) ? "Differentiation paper practice" : undefined;
+    case "0580-functions":
+      return extendedOnlyPaperPractice(topic) ? "Functions paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {

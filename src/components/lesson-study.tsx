@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { Button, ButtonLink } from "./controls";
 import { api, MathContent } from "./ui";
 import type { SquareExample, SquareLesson } from "@/lib/square-model";
-import type { DifferentiationAssessment, StudyBlock, StudyCheck, StudyCheckpoint, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
+import type { StaffStudyAssessment, StudyBlock, StudyCheck, StudyCheckpoint, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
 import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-progress";
 import { YourTurn } from "./study-your-turn";
 import styles from "./lesson-study.module.css";
@@ -250,6 +250,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "functionGraphsLab":
     case "sketchCurvesLab":
     case "igcseDifferentiationLab":
+    case "igcseFunctionsLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -312,20 +313,20 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-export function DifferentiationAssessments() {
-  const [papers, setPapers] = useState<DifferentiationAssessment[]>([]);
+export function StaffStudyAssessments({ chapter }: { chapter: "differentiation" | "functions" }) {
+  const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
   return <section className="card">
-    <h2>Differentiation assessments</h2>
+    <h2>{chapter === "functions" ? "Functions" : "Differentiation"} assessments</h2>
     {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);
       setFailed(false);
-      try { setPapers(await api<DifferentiationAssessment[]>("learning/differentiation-assessments", "GET")); }
+      try { setPapers(await api<StaffStudyAssessment[]>(`learning/${chapter}-assessments`, "GET")); }
       catch { setFailed(true); }
       finally { setLoading(false); }
     }}>{loading ? "Loading assessments…" : "Load teacher assessments"}</Button>}
     {failed && <p role="alert">The assessments could not be loaded. Try again.</p>}
-    {papers.map(paper => <details key={paper.id} data-differentiation-assessment={paper.id}>
+    {papers.map(paper => <details key={paper.id} {...{ [`data-${chapter}-assessment`]: paper.id }}>
       <summary>{paper.title} · {paper.marks} marks</summary>
       <p>{paper.calculatorPolicy}. Use the Maths4U marking guidance to review the written work.</p>
       <StudyWrittenQuestions questions={paper.questions} />

@@ -12,6 +12,7 @@ const igcseReaderPackages = new Set([
   "0580-algebra-inequalities", "0580-sequences", "0580-algebra-proportion", "0580-algebra-practical-graphs", "0580-algebra-graphs-functions",
   "0580-algebra-sketching-curves",
   "0580-differentiation",
+  "0580-functions",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);

@@ -151,6 +151,7 @@ import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.j
 import stage9Study from "../../content/original/0862/stage-9-study.json";
 import stage9Thinking from "../../content/original/0862/stage-9-thinking-study.json";
 import igcseFunctions from "../../content/original/0580/functions-study.json";
+import igcseFunctionsStage12GStudy from "../../content/original/0580/functions-stage12g-study.json";
 import igcseDiff from "../../content/original/0580/differentiation-study.json";
 import igcseDiffStage12GStudy from "../../content/original/0580/differentiation-stage12g-study.json";
 import igcseGraphsFunctions from "../../content/original/0580/graphs-of-functions-study.json";
@@ -335,7 +336,8 @@ const numberStudyEditions = {
     ...igcseSurdsStage12GStudy, ...igcseIntroAlgebraStage12GStudy, ...igcseManipulationStage12GStudy,
     ...igcseAlgebraicFractionsStage12GStudy, ...igcseIndicesIIStage12GStudy, ...igcseEquationsStage12GStudy,
     ...igcseInequalitiesStage12GStudy, ...igcseSequencesStage12GStudy, ...igcseDirectInverseStage12GStudy,
-    ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy },
+    ...igcsePracticalGraphsStage12GStudy, ...igcseGraphsFunctionsStage12GStudy, ...igcseSketchingStage12GStudy, ...igcseDiffStage12GStudy,
+    ...igcseFunctionsStage12GStudy },
   "1.2.0": igcseNumberTypesStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
@@ -647,7 +649,7 @@ export function studyLayout(lessonId: string, version?: string, includeExampleSo
   const study: StudyLesson = {
     sections: lesson.sections.map(section => ({
       ...section,
-      ...(version === "1.1.0" && Object.hasOwn(igcseDiffStage12GStudy, lessonId) && {
+      ...(version === "1.1.0" && (Object.hasOwn(igcseDiffStage12GStudy, lessonId) || Object.hasOwn(igcseFunctionsStage12GStudy, lessonId)) && {
         syllabusTier: "extended" as const, paperNumbers: [2, 4],
       }),
       intro: section.intro ? renderContent(section.intro) : "",

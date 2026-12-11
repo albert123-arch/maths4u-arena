@@ -7,7 +7,7 @@ import { Button, ButtonLink } from "./controls";
 import { ActorContext, api, MathContent, useLocale } from "./ui";
 import { LessonPresentations } from "./lesson-presentations";
 import { LessonTools, useStaffTools } from "./contextual-tools";
-import { DifferentiationAssessments, ExtraStudyPractice, LessonStudy, StudyExampleList, StudyWrittenQuestions } from "./lesson-study";
+import { StaffStudyAssessments, ExtraStudyPractice, LessonStudy, StudyExampleList, StudyWrittenQuestions } from "./lesson-study";
 import { StudyCheckpointReview, useStudyCheckpoints, type StudySessionState } from "./study-checkpoint-progress";
 import { useSquareProgress, SquareSaveNotice } from "./square-progress";
 import { firstStoredValue } from "@/lib/square-device-progress";
@@ -224,7 +224,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}>{markRead}</LessonStudy>
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&
-      <DifferentiationAssessments />}
+      <StaffStudyAssessments key="differentiation" chapter="differentiation" />}
+    {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
+      <StaffStudyAssessments key="functions" chapter="functions" />}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
     <section id="practice" className="card square-practice"><h2>{t("Практика метода", "Practise the method")}</h2>
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}

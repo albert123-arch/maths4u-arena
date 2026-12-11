@@ -457,3 +457,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Differentiation · 11 December 2026
 
 [Chapter 30](arena-stage12g-differentiation.md) is complete locally. Five Extended lessons add live gradient and stationary-point models, drawing export, five A4 revision sheets and two teacher-only assessments. The isolated edition adds 120 tasks and retains 150. Source QA, 181 native tests, ten chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Functions · 11 December 2026
+
+[Chapter 31](arena-stage12g-functions.md) is complete locally. Six Extended lessons add interactive functions and mapping diagrams, twelve worked examples, six A4 revision sheets and two teacher-only assessments. The isolated edition adds 120 tasks and retains 180. Source QA, 185 native tests, thirteen chapter Chromium cases and three browser regressions passed.

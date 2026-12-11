@@ -1,0 +1,614 @@
+{
+  "igcse-0580-functions-notation": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-notation-owner",
+        "title": "Function notation and mapping diagrams",
+        "label": "Function notation and mapping diagrams",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Every allowed input has exactly one output.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Every allowed input has exactly one output.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-1-concept.svg",
+              "width": 480,
+              "height": 150,
+              "alt": "Evaluate f(x)=3x−1 at x=−2: the input flows through the two operations.",
+              "caption": "<p>Evaluate \\(f(x)=3x-1\\) at \\(x=-2\\): the input flows through the two operations.</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Inputs and outputs",
+            "html": "<p>A function takes an allowed input and assigns exactly one output. In a mapping diagram each input has one outgoing arrow; two inputs may share an output. The notation \\(f(x)\\) names the output, not multiplication.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Substitute the whole input",
+            "html": "<p>For \\(f(x)=2x^2-3\\), \\(f(-4)=2(-4)^2-3=29\\). A negative input must remain inside brackets. For \\(f(t+1)\\), replace every x by the entire expression.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Work backwards",
+            "html": "<p>If \\(f(x)=5x-2\\) and \\(f(x)=18\\), solve \\(5x-2=18\\) to obtain \\(x=4\\). Evaluation gives an output; solving finds an input. A quadratic can give two inputs.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Predict and check",
+            "html": "<p>Before evaluating, predict the sign and approximate size. For a mapping diagram trace the arrow from the given input; do not start at the output unless asked to work backwards.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-notation-lab",
+            "title": "Function machine",
+            "lab": "notation"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating f(x) as f times x; solving \\(f(a)=b\\) when only evaluation is asked.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Read the input in brackets, then replace every occurrence of x. Use brackets around a negative input.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Substitute a negative input",
+        "question": "<p>\\(f(x)=2 x^{2} - 5 x - 6\\). Find \\(f(2)\\).</p>",
+        "solution": [
+          "<p>Replace every x by \\(2\\).</p>",
+          "<p>\\(f(2)=2\\left(2\\right)^2-5\\left(2\\right)-6=-8\\).</p>"
+        ]
+      },
+      {
+        "title": "Substitute a whole expression",
+        "question": "<p>\\(f(x)=\\frac{8}{5} - x\\). Find and simplify \\(f(x + 2)\\).</p>",
+        "solution": [
+          "<p>Substitute the entire expression: \\(- x - \\frac{2}{5}\\).</p>",
+          "<p>Collect terms: \\(- x - \\frac{2}{5}\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Read the input and the output</th><td>In \\(f(3)=5\\), the input is \\(3\\) and its output is \\(5\\). The mapping \\(f:x\\mapsto 2x-1\\) states the same rule as \\(f(x)=2x-1\\).</td></tr><tr><th scope='row'>Evaluate the rule</th><td>Replace every \\(x\\) by the indicated input. For a negative input, keep brackets around it before finding powers.</td></tr><tr><th scope='row'>Keep the input as a whole</th><td>For \\(h(x+2)\\), replace each \\(x\\) by \\((x+2)\\). If the output is given, set the original rule equal to that value and solve.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/mapping.svg\" alt=\"Arrows from inputs 1 and 3 both reach output 5. An arrow from input 4 reaches output 8.\"></p><h2>Worked line</h2><p>\\(h(x)=4x-1\\) gives \\(h(-2)=4(-2)-1=-9\\)</p><h2>Check yourself</h2><p>Given that rule, find \\(h(x+3)\\).</p><p><strong>Answer</strong> \\(4x+11\\)</p>",
+      "checks": "<ul><li>Several inputs can give the same output. One input with two different outputs fails the function rule.</li><li>\\((-3)^2=9\\) but \\(-3^2=-9\\). The brackets change which part is squared.</li><li>\\(h(x+2)\\) applies the rule to \\(x+2\\). It usually has a different value from \\(h(x)+2\\).</li></ul>",
+      "examTip": "<p>Ask whether the question supplies an input or an output before writing the first calculation.</p><p>Read the input in brackets, then replace every occurrence of x. Use brackets around a negative input.</p>"
+    }
+  },
+  "igcse-0580-functions-domain-range": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-domain-range-owner",
+        "title": "Domain and range",
+        "label": "Domain and range",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Domain means permitted inputs; range means outputs actually attained.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Domain means permitted inputs; range means outputs actually attained.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-2-concept.svg",
+              "width": 330,
+              "height": 330,
+              "alt": "For f(x)=−2x+1, −2 ≤ x < 3: the filled point is included and the open point is excluded. Range: −5 < f(x) ≤ 5.",
+              "caption": "<p>For \\(f(x)=-2x+1\\), \\(-2 \\le  x\\) &lt; 3: the filled point is included and the open point is excluded. Range: \\(-5\\) &lt; \\(f(x) \\le  5\\).</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Finite domains",
+            "html": "<p>List the allowed inputs; evaluate each and remove duplicate outputs. If \\(f(x)=x^2+1\\) on \\(\\{-2,0,2\\}\\), the range is \\(\\{1,5\\}\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Intervals",
+            "html": "<p>For \\(f(x)=3-2x\\) with \\(-1\\leq x&lt;4\\), the largest output is 5 (included); the lower bound is \\(-5\\) (excluded). Thus \\(-5&lt;f(x)\\leq5\\). A decreasing function reverses the order.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Restrictions",
+            "html": "<p>A denominator must not be zero. In real-number work, the expression inside a square root must be non-negative. For \\(f(x)=\\frac{7}{x-2}\\), \\(x\\ne2\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Curved graphs",
+            "html": "<p>For \\(f(x)=2(x-3)^2-4\\) on all real x, the least value is \\(-4\\); hence \\(f(x)\\geq-4\\). For a restricted interval, inspect both ends and any turning point in the interval. Finding domain/range of composite functions is not required by E2.13.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-domain-range-lab",
+            "title": "Range and endpoints",
+            "lab": "domain-range"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing the whole real line as the range of a quadratic, or confusing range with codomain.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>When a domain is given, use it. Include endpoints only when they are allowed.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Find the distinct outputs",
+        "question": "<p>\\(f(x)=3 x^{2} + 4\\) has domain \\(\\left\\{-5, 0, 5, 6\\right\\}\\). List the distinct range values in increasing order.</p>",
+        "solution": [
+          "<p>Evaluate each allowed input: \\(79\\), \\(4\\), \\(79\\), \\(112\\).</p>",
+          "<p>Remove duplicates and sort: \\(\\left\\{4, 79, 112\\right\\}\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the interval range",
+        "question": "<p>\\(f(x)=2 x + 6\\) for \\(-2\\leq x&lt;3\\). Give the range, including endpoint information.</p>",
+        "solution": [
+          "<p>Evaluate both endpoint expressions: \\(2\\) and \\(12\\).</p>",
+          "<p>The output at \\(x=-2\\) is included; the output at \\(x=3\\) is excluded.</p>",
+          "<p>Range: \\(2\\leq f(x) &lt;12\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Read inputs and possible outputs</th><td>For a finite domain, substitute every allowed input and write each distinct output only once. With an increasing linear rule, input order and output order agree.</td></tr><tr><th scope='row'>Locate every possible extreme</th><td>Calculate the two boundary outputs. For a quadratic, check its vertex when it lies within the interval. Include an extreme output if some permitted input attains it.</td></tr><tr><th scope='row'>Check where the rule is defined</th><td>Exclude a value that makes the denominator zero. Inside a square root, allow zero and positive values. A square root in a denominator must be strictly positive.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/domain-range.svg\" alt=\"A parabola from input 0 to 3 has a minimum at (1,2), and ranges from output 2 to 6.\"></p><h2>Worked line</h2><p>\\(f(x)=x+2,\\ 1&lt;x\\le4\\) gives \\(3&lt;y\\le6\\)</p><h2>Check yourself</h2><p>What changes if the input 1 is also allowed?</p><p><strong>Answer</strong> \\(3\\le y\\le6\\)</p>",
+      "checks": "<ul><li>A range describes the function values. When using an inequality for the range, write it in terms of \\(y\\) or \\(f(x)\\).</li><li>An open boundary for the input can correspond to the upper or lower output boundary, depending on the rule.</li><li>An expression can be zero. The problem is division by zero, which is undefined.</li></ul>",
+      "examTip": "<p>State the allowed variable clearly. A condition on \\(x\\) ordinarily describes the input domain.</p><p>When a domain is given, use it. Include endpoints only when they are allowed.</p>"
+    }
+  },
+  "igcse-0580-functions-inverse-linear": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-inverse-linear-owner",
+        "title": "Finding inverse functions",
+        "label": "Finding inverse functions",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>An inverse reverses the original operations in reverse order.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An inverse reverses the original operations in reverse order.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-3-concept.svg",
+              "width": 330,
+              "height": 330,
+              "alt": "Blue: f(x)=2x+2. Teal: inverse. The points (1,4) and (4,1) reflect in the dashed line y=x.",
+              "caption": "<p>Blue: \\(f(x)=2x+2\\). Teal: inverse. The points \\((1,4)\\) and \\((4,1)\\) reflect in the dashed line \\(y=x\\).</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Reverse the machine",
+            "html": "<p>If \\(f(x)=4x-7\\), forward steps are multiply by 4 then subtract 7. Backwards add 7 then divide by 4: \\(f^{-1}(x)=\\frac{x+7}{4}\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Algebraic method",
+            "html": "<p>Write \\(y=f(x)\\), isolate x, then replace y with x in the result. For a variable denominator, rearrange carefully: if \\(y=\\frac{6}{x+1}+2\\), then \\(x=\\frac{6}{y-2}-1\\), so \\(f^{-1}(x)=\\frac{6}{x-2}-1\\). \\(f^{-1}(x)\\ne 1/f(x)\\) in general.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Verify",
+            "html": "<p>For any allowed input, \\(f^{-1}(f(x))=x\\). Also \\(f(f^{-1}(x))=x\\) on the range of f. Check the algebra or a simple input.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "A reflection",
+            "html": "<p>If \\((a,b)\\) lies on the original graph, then \\((b,a)\\) lies on the inverse graph. The two graphs are reflections in \\(y=x\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-inverse-linear-lab",
+            "title": "Reflect an inverse",
+            "lab": "inverse-linear"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Confusing the inverse with the reciprocal or undoing the operations in the original order.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use \\(y=f(x)\\), rearrange for x and then rename the input. Check by substituting a value.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Find the linear inverse",
+        "question": "<p>\\(f(x)=- 2 x - 9\\). Find \\(f^{-1}(x)\\).</p>",
+        "solution": [
+          "<p>Write \\(y = - 2 x - 9\\).</p>",
+          "<p>Rearrange for x: \\(x = - \\frac{y}{2} - \\frac{9}{2}\\).</p>",
+          "<p>Rename the input: \\(f^{-1}(x)=- \\frac{x}{2} - \\frac{9}{2}\\). Check by composing.</p>"
+        ]
+      },
+      {
+        "title": "Find the rational inverse",
+        "question": "<p>\\(f(x)=-2 + \\frac{3}{x + 2}\\) for \\(x\\ne -2\\). Find \\(f^{-1}(x)\\).</p>",
+        "solution": [
+          "<p>Write \\(y = -2 + \\frac{3}{x + 2}\\).</p>",
+          "<p>Subtract \\(-2\\) and rearrange: \\(x = -2 + \\frac{3}{y + 2}\\).</p>",
+          "<p>Rename input: \\(f^{-1}(x)=\\frac{- 2 x - 1}{x + 2}\\); inverse input cannot equal \\(-2\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Undo the last operation first</th><td>If the forward rule multiplies by \\(3\\) and then adds \\(5\\), the reverse rule subtracts \\(5\\) and then divides by \\(3\\). A negative multiplier is still undone by division by that multiplier.</td></tr><tr><th scope='row'>Make the original input the subject</th><td>Rearrange to express the original \\(x\\) in terms of \\(y\\). Then write \\(f^{-1}(x)\\), with \\(x\\) as its new input letter.</td></tr><tr><th scope='row'>Follow a pair back</th><td>If \\(f(2)=11\\), then \\(f^{-1}(11)=2\\). Applying one rule and then the other returns the starting input, provided the original pair is allowed.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/inverse-machine.svg\" alt=\"A forward arrow maps input 2 to output 11. A return arrow maps 11 back to 2.\"></p><h2>Worked line</h2><p>\\(f(x)=3x+5\\) gives \\(f^{-1}(x)=\\frac{x-5}{3}\\)</p><h2>Check yourself</h2><p>Find \\(f^{-1}(17)\\) for this rule.</p><p><strong>Answer</strong> \\(4\\)</p>",
+      "checks": "<ul><li>Undo the operations in reverse order. Subtracting after division generally produces a different function.</li><li>On a rule divided by a constant, multiply both sides first. Keep the full numerator together.</li><li>The superscript in \\(f^{-1}\\) means inverse function. The reciprocal \\(\\frac{1}{f(x)}\\) divides 1 by one output.</li></ul>",
+      "examTip": "<p>Label the end of a backwards calculation with the inverse notation so its direction is clear.</p><p>Use \\(y=f(x)\\), rearrange for x and then rename the input. Check by substituting a value.</p>"
+    }
+  },
+  "igcse-0580-functions-inverse-restrictions": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-inverse-restrictions-owner",
+        "title": "Inverse functions and restrictions",
+        "label": "Inverse functions and restrictions",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>An inverse function exists when each output identifies exactly one original input.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An inverse function exists when each output identifies exactly one original input.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-4-concept.svg",
+              "width": 330,
+              "height": 330,
+              "alt": "Blue: f(x)=(x−1)² on x≥1. Teal: inverse. The marked output 4 has the unique input 3.",
+              "caption": "<p>Blue: \\(f(x)=(x-1)^2\\) on \\(x\\ge 1\\). Teal: inverse. The marked output 4 has the unique input 3.</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Why restrict?",
+            "html": "<p>For \\(f(x)=x^2\\) on all real numbers, 4 comes from both 2 and \\(-2\\). The inverse would have two outputs for one input. Restrict to \\(x\\geq0\\) or \\(x\\leq0\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Select the branch",
+            "html": "<p>For \\(f(x)=(x-2)^2+3\\) on \\(x\\leq2\\), rearrange \\((x-2)^2=y-3\\). Since \\(x-2\\leq0\\), choose \\(f^{-1}(x)=2-\\sqrt{x-3}\\) for \\(x\\geq3\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Swap domain and range",
+            "html": "<p>The inverse takes original outputs as inputs and returns original inputs. Endpoint inclusion follows the original mapping. Use this to reject an invalid inverse value.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Inverse values without a formula",
+            "html": "<p>If \\(h^{-1}(u)=4\\), then \\(u=h(4)\\). For \\(h(x)=3^x\\), this gives \\(u=81\\), without requiring logarithms. The graphical branch investigation is conceptual support; avoid advanced inverse theory.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-inverse-restrictions-lab",
+            "title": "Choose an inverse branch",
+            "lab": "inverse-restrictions"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Writing ± for an inverse function, or choosing a positive root even on the left branch.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>If a quadratic is restricted to one side of its vertex, select the square-root sign using the stated domain.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Evaluate the permitted branch",
+        "question": "<p>\\(f(x)=\\left(x - 2\\right)^{2} + 1\\) for \\(x\\geq2\\). Find \\(f^{-1}(10)\\).</p>",
+        "solution": [
+          "<p>Solve \\(\\left(x - 2\\right)^{2} + 1 = 10\\).</p>",
+          "<p>The roots are \\(-1\\) and \\(5\\). The stated domain selects \\(5\\).</p>"
+        ]
+      },
+      {
+        "title": "Choose the inverse branch",
+        "question": "<p>\\(f(x)=\\left(x - 8\\right)^{2} - 6\\) for \\(x\\leq8\\). Find \\(f^{-1}(x)\\). Give a single-valued inverse.</p>",
+        "solution": [
+          "<p>Let \\(y = \\left(x - 8\\right)^{2} - 6\\).</p>",
+          "<p>Take the square root and choose negative branch from the given domain.</p>",
+          "<p>Inverse: \\(8 - \\sqrt{x + 6}\\) for \\(x\\geq -6\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Check uniqueness on the way back</th><td>A quadratic such as \\(q(x)=(x-2)^2+1\\) takes the same value for inputs equally far from \\(2\\). Restrict the domain to one side of the vertex to make the reverse unique.</td></tr><tr><th scope='row'>Use the original input restriction</th><td>For \\(y=(x-h)^2+k\\), rearrange to \\(x-h=\\pm\\sqrt{y-k}\\). Retain the non-negative branch if \\(x\\ge h\\), or the non-positive branch if \\(x\\le h\\).</td></tr><tr><th scope='row'>Swap input and output sets</th><td>For a reciprocal rule, rearrange the equation and check the new denominator. For a restricted square, use the original range of outputs as the input interval of the inverse.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/inverse-branch.svg\" alt=\"A horizontal line meets a quadratic on two branches. Only the solid branch on and to the right of the vertex is allowed.\"></p><h2>Worked line</h2><p>\\(q(x)=(x-2)^2+1,\\ x\\ge2\\) gives \\(q^{-1}(x)=2+\\sqrt{x-1}\\)</p><h2>Check yourself</h2><p>Where would \\(q^{-1}(17)\\) be on this branch?</p><p><strong>Answer</strong> \\(6\\)</p>",
+      "checks": "<ul><li>A horizontal line crossing the graph twice shows two possible inputs. A single crossing in the allowed region identifies one input.</li><li>Keep the original vertex when the domain includes it. The branches give the same boundary output at that point.</li><li>The excluded value of the original denominator and the excluded value of the inverse denominator can differ.</li></ul>",
+      "examTip": "<p>Carry the endpoint inclusion or exclusion along when you swap the sets.</p><p>If a quadratic is restricted to one side of its vertex, select the square-root sign using the stated domain.</p>"
+    }
+  },
+  "igcse-0580-functions-composition": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-composition-owner",
+        "title": "Composite functions",
+        "label": "Composite functions",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>In fg(x), apply g first, then f. Composition is not multiplication.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>In fg(x), apply g first, then f. Composition is not multiplication.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-5-concept.svg",
+              "width": 480,
+              "height": 150,
+              "alt": "For f(x)=2x+3 and g(x)=x²−1, apply g first: fg(2)=9.",
+              "caption": "<p>For \\(f(x)=2x+3\\) and \\(g(x)=x^2-1\\), apply g first: \\(fg(2)=9\\).</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Two machines",
+            "html": "<p>Cambridge writes \\(fg(x)=f(g(x))\\). The right-hand function acts first. If \\(f(x)=2x+5\\) and \\(g(x)=x^2-1\\), then \\(fg(3)=f(8)=21\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Compare the orders",
+            "html": "<p>With the same rules, \\(fg(x)=2(x^2-1)+5=2x^2+3\\), while \\(gf(x)=(2x+5)^2-1\\). The two expressions usually differ.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Algebraic fractions",
+            "html": "<p>If \\(f(x)=\\frac{4}{x+1}\\) and \\(g(x)=2x-3\\), then \\(fg(x)=\\frac{4}{2x-2}=\\frac{2}{x-1}\\). Simplify the entire fraction, not just one term.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Repeat a rule",
+            "html": "<p>\\(ff(x)=f(f(x))\\), not \\([f(x)]^2\\). A named composition is defined only where both applications make sense; finding its domain and range is not an exam requirement in E2.13.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-composition-lab",
+            "title": "Composition machine",
+            "lab": "composition"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Applying functions left to right, multiplying f(x) and g(x), or dropping brackets.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the inner expression in brackets and substitute it everywhere in the outer rule.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Evaluate the composition",
+        "question": "<p>\\(f(x)=5 x - 9\\), \\(g(x)=x^{2} - 2\\). Find \\(fg(-3)\\).</p>",
+        "solution": [
+          "<p>Apply g first: \\(7\\).</p>",
+          "<p>Apply f to that output: \\(26\\).</p>"
+        ]
+      },
+      {
+        "title": "Compare the two orders",
+        "question": "<p>\\(f(x)=6 x + 6\\), \\(g(x)=x^{2} - 2\\). Find and simplify both \\(fg(x)\\) and \\(gf(x)\\).</p>",
+        "solution": [
+          "<p>fg: substitute \\(x^{2} - 2\\) into f, obtaining \\(6 x^{2} - 6\\).</p>",
+          "<p>gf: substitute \\(6 x + 6\\) into g, obtaining \\(36 x^{2} + 72 x + 34\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Read the notation from the input outwards</th><td>In Cambridge notation \\(gf(x)=g(f(x))\\). Work out \\(f(x)\\) first, then feed it into \\(g\\). In \\(fg(x)\\), start with \\(g\\).</td></tr><tr><th scope='row'>Track the intermediate output</th><td>For an algebraic input to an outer rule, replace every occurrence of its variable with the inner expression as a whole.</td></tr><tr><th scope='row'>Use the form the question asks for</th><td>For \\(g(x)=1+\\frac{3}{x+2}\\), substitute the inner rule into the denominator. Write 1 over that denominator before combining.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/composition.svg\" alt=\"Input 2 passes through f to become 7, then through g to become 9.\"></p><h2>Worked line</h2><p>\\(f(x)=2x+3,\\ g(x)=x+2\\) gives \\(gf(2)=g(7)=9\\)</p><h2>Check yourself</h2><p>Find \\(fg(2)\\) for these rules.</p><p><strong>Answer</strong> \\(11\\)</p>",
+      "checks": "<ul><li>The functions are written from outermost to innermost. The calculation begins with the rule nearest to the input.</li><li>\\((2x-3)^2\\) means square the whole bracket. Squaring each term separately would omit the cross term.</li><li>The original denominator must stay non-zero. Regrouping the expression does not make a forbidden input valid.</li></ul>",
+      "examTip": "<p>Check a simple allowed value using both the original two stages and your final formula.</p><p>Write the inner expression in brackets and substitute it everywhere in the outer rule.</p>"
+    }
+  },
+  "igcse-0580-functions-combining-functions": {
+    "sections": [
+      {
+        "id": "igcse-0580-functions-combining-functions-owner",
+        "title": "Combining functions and solving equations",
+        "label": "Combining functions and solving equations",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Translate the notation into an ordinary equation before solving.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Translate the notation into an ordinary equation before solving.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/functions/edition-lesson-6-concept.svg",
+              "width": 330,
+              "height": 330,
+              "alt": "Blue: (x+1)². Gold: y=9. The two teal intersections give x=−4 and x=2.",
+              "caption": "<p>Blue: \\((x+1)^{2}\\). Gold: \\(y=9\\). The two teal intersections give \\(x=-4\\) and \\(x=2\\).</p>"
+            }
+          },
+          {
+            "kind": "text",
+            "title": "Compose then solve",
+            "html": "<p>For \\(f(x)=3x+2\\), \\(ff(x)=3(3x+2)+2=9x+8\\). Thus \\(ff(x)=35\\) gives \\(x=3\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Both roots",
+            "html": "<p>If \\(f(x)=x^2\\), \\(g(x)=2x-1\\), then \\(fg(x)=25\\) becomes \\((2x-1)^2=25\\). Solve both linear equations, giving \\(x=3,-2\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Undo the inverse",
+            "html": "<p>If \\(f^{-1}(x)=k\\), apply f to both sides to get \\(x=f(k)\\), provided k is an allowed original input. No need to find a formula for the inverse.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Check restrictions and exactness",
+            "html": "<p>If a fraction appears, reject any candidate making the original denominator zero. Keep exact fractions unless a decimal accuracy is explicitly requested. Explain the method for multi-mark problems.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": false
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "id": "igcse-0580-functions-combining-functions-lab",
+            "title": "Solve by intersecting",
+            "lab": "combining-functions"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Forgetting the second root, accepting a zero denominator, or solving \\(f(x)=k\\) instead of \\(ff(x)=k\\).</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the composite expression or inverse step, then solve and check every candidate in the original question.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Solve the repeated composition",
+        "question": "<p>\\(f(x)=3 x + 6\\). Solve \\(ff(x)=69\\).</p>",
+        "solution": [
+          "<p>Compose: \\(ff(x)=9 x + 24\\).</p>",
+          "<p>Solve \\(9 x + 24 = 69\\).</p>",
+          "<p>Check \\(5\\).</p>"
+        ]
+      },
+      {
+        "title": "Solve the quadratic composition",
+        "question": "<p>\\(f(x)=x^{2} + 4\\), \\(g(x)=5 x + 3\\). Solve \\(fg(x)=629\\). Give the smaller solution first.</p>",
+        "solution": [
+          "<p>Compose: \\(\\left(5 x + 3\\right)^{2} + 4 = 629\\).</p>",
+          "<p>Isolate the square; \\(5 x + 3=\\pm 25\\).</p>",
+          "<p>Both roots: \\(\\left\\{- \\frac{28}{5}, \\frac{22}{5}\\right\\}\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Methods</h2><div class=\"table-scroll\"><table><thead><tr><th scope='col'>Check</th><th scope='col'>Method</th></tr></thead><tbody><tr><th scope='row'>Tell nesting from multiplication</th><td>For \\(gf(2)\\), find \\(f(2)\\) then apply \\(g\\) to that number. For \\(g(2)f(2)\\), calculate both at input 2 and multiply.</td></tr><tr><th scope='row'>Form the rule then solve</th><td>For a composite equation, write out the two-stage rule first. Solve the resulting equation, check the stated domain and substitute the retained answer.</td></tr><tr><th scope='row'>Check the intermediate value</th><td>Use the first rule to find the intermediate value. For an outer fraction, test this value in its original denominator before simplifying.</td></tr></tbody></table></div><p><img width=\"310\" src=\"/assets/study/0580/functions/input-check.svg\" alt=\"An input travels through the first machine. A gate before the second machine identifies a restricted intermediate value.\"></p><h2>Worked line</h2><p>\\(f(x)=x+2,\\ g(x)=x^2\\) gives \\(gf(3)=25\\) and \\(g(3)f(3)=45\\)</p><h2>Check yourself</h2><p>Using these rules, evaluate \\(gf(1)\\).</p><p><strong>Answer</strong> \\(9\\)</p>",
+      "checks": "<ul><li>The symbolic strings look similar. Rewrite the composite with nested brackets when comparing them.</li><li>When a square gives two algebraic roots, do not report a root that is outside the domain in the question.</li><li>Cancellation can remove a factor from the final formula. It does not fill the gap at an input that made the original expression undefined.</li></ul>",
+      "examTip": "<p>When the question gives an exclusion, carry it through the substitution before cancelling.</p><p>Show the composite expression or inverse step, then solve and check every candidate in the original question.</p>"
+    }
+  }
+}

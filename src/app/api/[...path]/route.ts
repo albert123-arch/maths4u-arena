@@ -126,14 +126,17 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
-    if (method === "GET" && route === "learning/differentiation-assessments") {
+    if (method === "GET" && (route === "learning/differentiation-assessments" || route === "learning/functions-assessments")) {
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
       teacher(await requireActor(request));
-      const anchor = "igcse-0580-diff-tangent-estimates";
+      const functions = route === "learning/functions-assessments";
+      const anchor = functions ? "igcse-0580-functions-notation" : "igcse-0580-diff-tangent-estimates";
       const lesson = await publicLearningTopic(anchor);
-      ensure(lesson?.packageKey === "0580-differentiation" && lesson.version === "1.1.0", 404, "NOT_FOUND");
+      ensure(lesson?.packageKey === (functions ? "0580-functions" : "0580-differentiation") && lesson.version === "1.1.0", 404, "NOT_FOUND");
       await assertLessonVisible(null, anchor);
-      const { default: papers } = await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
+      const { default: papers } = functions
+        ? await import("../../../../content/original/0580/functions-stage12g-assessments.json")
+        : await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
       return json(papers.map(paper => ({ ...paper, questions: paper.questions.map(question => ({
         ...question, question: renderContent(question.question), solution: renderContent(question.solution),
         marking: renderContent(question.marking),
