@@ -1,0 +1,1425 @@
+{
+  "igcse-0580-intro-algebra-letters": {
+    "sections": [
+      {
+        "id": "igcse-0580-intro-algebra-letters-language",
+        "title": "Algebraic language and notation",
+        "label": "Algebraic language and notation",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "intro": "<p>Read coefficients, variables, terms and constants.</p><p>Distinguish expressions, equations and formulas.</p><p>Translate simple general rules into algebraic notation.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Signed numbers, operations, fractions and order of operations.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A variable is a letter representing a number. In \\(7x-4\\), x is the variable, 7 is its coefficient, and \\(-4\\) is the constant term. The expression has two terms: \\(7x\\) and \\(-4\\). Adjacent letters or a coefficient and a letter mean multiplication; a power counts repeated factors, not repeated additions.</p><p>An expression represents a value; an equation states that two expressions have equal values. A formula is a general equation relating quantities. For example \\(2(l+w)\\) is an expression, while \\(P=2(l+w)\\) is a formula for perimeter. In this chapter, read and use expressions; solving equations and changing the subject are taught later.</p><p>Translate language in the order described. “Three more than twice x” means \\(2x+3\\). “Twice the sum of x and 3” means \\(2(x+3)\\). “5 less than x” means \\(x-5\\), not \\(5-x\\). A fraction bar groups its whole numerator and denominator. A variable must satisfy any restrictions in its context.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/introduction-to-algebra/language.svg",
+              "width": 340,
+              "height": 120,
+              "alt": "Expression Machine",
+              "caption": "<p>Expression Machine</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/introduction-to-algebra/coefficient.svg",
+              "width": 340,
+              "height": 107,
+              "alt": "Coefficient and Term Lens",
+              "caption": "<p>Coefficient and Term Lens</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-intro-algebra-letters-language-check",
+            "title": "Your turn",
+            "prompt": "<p>There are n counters. Six are removed and the rest shared equally between four trays. Write the number per tray.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Expression in n",
+                "type": "polynomial",
+                "expected": "n/4-3/2",
+                "variables": [
+                  "n"
+                ]
+              }
+            ],
+            "hint": "<p>Decide which quantity is multiplied, added or grouped.</p>",
+            "solution": "<p>Remove six first; divide the remaining amount by 4. Final answer: \\(\\frac{n}{4} - \\frac{3}{2}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Is \\(3(a+2)\\) the same as \\(3a+2\\)? Explain.</p><p>No. If \\(a=1\\), the values are 9 and 5. The 3 multiplies both terms.</p>"
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "igcse-0580-intro-algebra-letters-language",
+            "lab": "language",
+            "title": "Expression Machine",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Multiplier",
+                "min": 2,
+                "max": 8,
+                "step": 1,
+                "value": 3
+              },
+              {
+                "key": "b",
+                "label": "Fixed amount",
+                "min": 1,
+                "max": 9,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "order",
+                "label": "Operation order",
+                "values": [
+                  "multiply then add",
+                  "add then multiply"
+                ],
+                "value": "multiply then add"
+              }
+            ]
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "igcse-0580-intro-algebra-letters-coefficient",
+            "lab": "coefficient",
+            "title": "Coefficient and Term Lens",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Coefficient of x²",
+                "min": -8,
+                "max": 8,
+                "step": 1,
+                "value": -3
+              },
+              {
+                "key": "b",
+                "label": "Coefficient of y",
+                "min": -8,
+                "max": 8,
+                "step": 1,
+                "value": 5
+              },
+              {
+                "key": "c",
+                "label": "Constant",
+                "min": -9,
+                "max": 9,
+                "step": 1,
+                "value": 4
+              },
+              {
+                "key": "ask",
+                "label": "Identify",
+                "values": [
+                  "x² coefficient",
+                  "y coefficient",
+                  "constant term"
+                ],
+                "value": "x² coefficient"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not treat x as the multiplication sign. Do not drop a coefficient’s negative sign. Do not confuse “less than” with subtraction in the opposite order.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Keep brackets around a quantity described as a whole. Avoid adding an unnecessary equals sign to an expression.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>State the constant in \\(8x-11\\). \\(-11\\)</p><p>Write five fewer than three times k. \\(3k-5\\)</p><p>Write the sum of a and b divided by 6. \\(\\frac{a+b}{6}\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Letters stand for numbers. Read the structure and preserve the intended order of operations.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-intro-algebra-diagnostic",
+        "title": "Prerequisite diagnostic",
+        "label": "Prerequisite diagnostic",
+        "minutes": 12,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Complete these ten questions before studying the chapter.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-intro-algebra-diagnostic",
+            "questions": [
+              {
+                "id": "ig0580-new-ch19-v1-001",
+                "title": "Question 1",
+                "marks": 1,
+                "question": "<p>Write the coefficient of x in \\(13x\\).</p>",
+                "solution": "<p>13</p><p>13 is the factor multiplying x.</p>",
+                "marking": "<ul><li>B1 <p>13</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-002",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>How many terms are in \\(8a-3b+11\\)?</p>",
+                "solution": "<p>3</p><p>The terms are \\(8a\\), \\(-3b\\) and 11.</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-003",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Write 9 × p using algebraic notation.</p>",
+                "solution": "<p>\\(9\\cdot p\\)</p><p>Write the numerical coefficient first.</p>",
+                "marking": "<ul><li>B1 <p>\\(9\\cdot p\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-004",
+                "title": "Question 4",
+                "marks": 1,
+                "question": "<p>Evaluate \\(7-(-4)\\).</p>",
+                "solution": "<p>11</p><p>Subtracting a negative is adding.</p>",
+                "marking": "<ul><li>B1 <p>11</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-005",
+                "title": "Question 5",
+                "marks": 1,
+                "question": "<p>Evaluate \\((-6)^2\\).</p>",
+                "solution": "<p>36</p><p>The brackets make the base \\(-6\\).</p>",
+                "marking": "<ul><li>B1 <p>36</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-006",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Evaluate 3 × \\((-2)\\) + 9.</p>",
+                "solution": "<p>3</p><p>Multiply first: \\(-6+9=3\\).</p>",
+                "marking": "<ul><li>B1 <p>3</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-007",
+                "title": "Question 7",
+                "marks": 1,
+                "question": "<p>Evaluate \\(\\frac{5}{8}\\) of 24.</p>",
+                "solution": "<p>15</p><p>24 ÷ 8 × 5 = 15.</p>",
+                "marking": "<ul><li>B1 <p>15</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-008",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>A rectangle is 14 cm by 3 cm. Calculate its area in \\(\\mathrm{cm}^2\\).</p>",
+                "solution": "<p>42</p><p>14 × 3 = 42.</p>",
+                "marking": "<ul><li>B1 <p>42</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-009",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A journey is 90 km in 3 h. Find average speed in km/h.</p>",
+                "solution": "<p>30</p><p>90 ÷ 3 = 30.</p>",
+                "marking": "<ul><li>B1 <p>30</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-010",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Convert 2.75 hours to minutes.</p>",
+                "solution": "<p>165</p><p>2.75 × 60 = 165.</p>",
+                "marking": "<ul><li>B1 <p>165</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Identify the terms and coefficient of b in \\(9a-6b+2\\).</p>",
+        "solution": [
+          "<p>The terms are \\(9a\\), \\(-6b\\) and 2. The coefficient of b is \\(-6\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Write twice the difference between n and 4.</p>",
+        "solution": [
+          "<p>Difference first: \\(n-4\\). Double the entire difference: \\(2(n-4)\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A shelf holds x books. Six shelves have x books each; 8 books are removed altogether. Write the number remaining.</p>",
+        "solution": [
+          "<p>Start with \\(6x\\), subtract 8 once: \\(6x-8\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Write the average of the numbers p, \\(p+3\\) and \\(p+6\\).</p>",
+        "solution": [
+          "<p>Add the three quantities then divide by 3: \\(\\frac{p+(p+3)+(p+6)}3=p+3\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What can a letter represent?</h2><p>Write \\(3n\\) for three copies of \\(n\\). The coefficient counts the copies.</p><h2>Where do I start with a difference?</h2><p>Seven less than \\(x\\) is \\(x-7\\).</p><h2>When does a group need brackets?</h2><p>For four copies of \\(a+3\\), write \\(4(a+3)\\).</p><p><img width=\"260\" src=\"/assets/study/0580/introduction-to-algebra/groups.svg\" alt=\"Three equal bags followed by three loose counters.\"></p><p>Letters stand for numbers. Read the structure and preserve the intended order of operations.</p>",
+      "checks": "<ol><li><p>There are 6 bags with \\(n\\) counters in each bag, plus 7 loose counters. Write an expression for the total.</p><p><strong>Answer.</strong> \\(6n+7\\)</p></li><li><p>Write an expression for 8 less than a number \\(x\\).</p><p><strong>Answer.</strong> \\(x-8\\)</p></li></ol><p>Do not treat x as the multiplication sign. Do not drop a coefficient’s negative sign. Do not confuse “less than” with subtraction in the opposite order.</p>",
+      "examTip": "<p>Keeping brackets links the fixed and changing parts of the same group.</p><p>Keep brackets around a quantity described as a whole. Avoid adding an unnecessary equals sign to an expression.</p>"
+    }
+  },
+  "igcse-0580-intro-algebra-substitution": {
+    "sections": [
+      {
+        "id": "igcse-0580-intro-algebra-substitution-substitution",
+        "title": "Substituting into expressions",
+        "label": "Substituting into expressions",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "intro": "<p>Substitute whole, negative and fractional values accurately.</p><p>Use brackets to preserve signs and powers.</p><p>Evaluate expressions involving several variables.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Number operations, BIDMAS, squares and cubes, equivalent fractions.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>Substitution replaces every occurrence of a specified variable by its given value. Write the new numerical expression before evaluating. For \\(x=-4\\), \\(3x^2=3(-4)^2=48\\), not \\(-48\\). For \\(-x^2\\), the minus sign is outside the square.</p><p>For multiple variables, keep their assignments separate and use brackets around negative values. In \\(2ab-b^2\\), the first term is a product and the second is a square. Work in the correct order: grouped expressions, powers, multiplication/division, then addition/subtraction.</p><p>A fractional substitution can be evaluated exactly. For \\(x=\\frac34\\), \\(x^2=\\frac9{16}\\). In a fraction such as \\(\\frac{a+b}{c-d}\\), calculate numerator and denominator separately; the denominator must not be zero. If only some letters have assigned values, the other letters remain variables.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/introduction-to-algebra/substitution.svg",
+              "width": 340,
+              "height": 120,
+              "alt": "Substitution Workshop",
+              "caption": "<p>Substitution Workshop</p>"
+            }
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/introduction-to-algebra/sign-square.svg",
+              "width": 340,
+              "height": 100,
+              "alt": "Signed Square Comparator",
+              "caption": "<p>Signed Square Comparator</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-intro-algebra-substitution-substitution-check",
+            "title": "Your turn",
+            "prompt": "<p>Given \\(x=- \\frac{1}{2}\\), evaluate \\(3 x + \\frac{1}{4}\\).</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "-5/4",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Replace each letter with its stated value, in brackets.</p>",
+            "solution": "<p>Substitute: \\(3 x + \\frac{1}{4}\\) becomes \\(3 \\left(-1\\right) \\frac{1}{2} + 1 \\cdot \\frac{1}{4}\\). Apply the order of operations. Final answer: \\(- \\frac{5}{4}\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>For \\(x=-5\\), compare \\((-x)^2\\) and \\(-x^2\\).</p><p>\\((-x)^2=25\\), but \\(-x^2=-25\\). The grouping determines which quantity is squared.</p>"
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "igcse-0580-intro-algebra-substitution-substitution",
+            "lab": "substitution",
+            "title": "Substitution Workshop",
+            "controls": [
+              {
+                "key": "a",
+                "label": "Value of x",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": -3
+              },
+              {
+                "key": "b",
+                "label": "Value of y",
+                "min": -6,
+                "max": 6,
+                "step": 1,
+                "value": 2
+              },
+              {
+                "key": "c",
+                "label": "Multiplier",
+                "min": 1,
+                "max": 5,
+                "step": 1,
+                "value": 2
+              }
+            ]
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "igcse-0580-intro-algebra-substitution-sign-square",
+            "lab": "sign-square",
+            "title": "Signed Square Comparator",
+            "controls": [
+              {
+                "key": "x",
+                "label": "Value of x",
+                "min": -9,
+                "max": 9,
+                "step": 1,
+                "value": -4
+              },
+              {
+                "key": "form",
+                "label": "Expression",
+                "values": [
+                  "-x²",
+                  "(-x)²",
+                  "(-2x)²",
+                  "-2x²"
+                ],
+                "value": "-x²"
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not square the coefficient unless it is in the squared bracket. Do not substitute into just one occurrence of a repeated variable.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show the substitution line. In particular use brackets around negative numbers and fractions.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Evaluate \\(6-3x\\) for \\(x=-2\\). 12</p><p>Evaluate \\(2p^2-q\\) for \\(p=-4\\), \\(q=-1\\). 33</p><p>Evaluate \\(\\frac{a+b}{a-b}\\) for \\(a=5\\), \\(b=2\\). \\(\\frac{7}{3}\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Substitute carefully, respect grouping, evaluate exactly and check the original denominator.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Given \\(x=-7\\), evaluate \\(2x+19\\).</p>",
+        "solution": [
+          "<p>Substitute \\(2(-7)+19=-14+19=5\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Given \\(p=-3\\), \\(q=2\\), evaluate \\(p^2-4pq\\).</p>",
+        "solution": [
+          "<p>Compute \\((-3)^2=9\\) and \\(-4(-3)(2)=24\\). Total 33.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>Given \\(x=\\frac{3}{5}\\), evaluate \\(2x^2+\\frac15\\).</p>",
+        "solution": [
+          "<p>\\(2\\left(\\frac35\\right)^2+\\frac15=\\frac{18}{25}+\\frac5{25}=\\frac{23}{25}\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>For \\(a=-2\\), \\(b=6\\), evaluate \\(\\frac{(a-b)^2}{a+b}\\).</p>",
+        "solution": [
+          "<p>Numerator \\((-2-6)^2=64\\). Denominator \\(-2+6=4\\). Result 16.</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>What does substituting a value mean?</h2><p>If \\(x=7\\), then \\(2x+5\\) becomes \\(2\\times7+5\\).</p><h2>What changes when the number is negative?</h2><p>The base in \\((-4)^2\\) is the whole number \\(-4\\).</p><h2>How do I substitute a fraction?</h2><p>Multiply or divide before adding or subtracting unless brackets change the order.</p><p><img width=\"260\" src=\"/assets/study/0580/introduction-to-algebra/change.svg\" alt=\"Two boxes for the two successive steps in a number rule.\"></p><p>Substitute carefully, respect grouping, evaluate exactly and check the original denominator.</p>",
+      "checks": "<ol><li><p>Find the value of \\(8x+10\\) when \\(x=6\\).</p><p><strong>Answer.</strong> \\(58\\)</p></li><li><p>Find the value of \\(x^2-10\\) when \\(x=-7\\).</p><p><strong>Answer.</strong> \\(39\\)</p></li></ol><p>Do not square the coefficient unless it is in the squared bracket. Do not substitute into just one occurrence of a repeated variable.</p>",
+      "examTip": "<p>A coefficient multiplies the entire substituted fraction.</p><p>Show the substitution line. In particular use brackets around negative numbers and fractions.</p>"
+    }
+  },
+  "igcse-0580-intro-algebra-formulae": {
+    "sections": [
+      {
+        "id": "igcse-0580-intro-algebra-formulae-formula",
+        "title": "Using formulas in context",
+        "label": "Using formulas in context",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "intro": "<p>Read a formula and identify the quantities represented.</p><p>Use compatible units and substitute into multi-step formulas.</p><p>Interpret a numerical result and distinguish valid from invalid inputs.</p>",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Prerequisite knowledge",
+            "html": "<p>Substitution, unit conversion, simple perimeter, area and rates.</p>"
+          },
+          {
+            "kind": "key",
+            "html": "<p>A formula states a relationship. Identify the output and the input quantities before calculating. If \\(C=F+rn\\), then F is the fixed amount and rn is the variable charge. Substituting \\(n=0\\) gives F, a useful check of meaning.</p><p>Use units consistent with the formula. In \\(d=st\\), a speed in km/h requires time in hours for d in km; 45 min = \\(\\frac{3}{4}\\) h. In \\(A=lw\\), lengths in cm produce area in \\(\\mathrm{cm}^2\\). The value of a formula is not necessarily meaningful for all real inputs.</p><p>Evaluate grouped operations and powers before multiplying or adding the remaining terms. Keep exact fractions or full calculator precision until the final instruction. If the answer is a physical quantity, attach its units and check its magnitude.</p>"
+          },
+          {
+            "kind": "figure",
+            "figure": {
+              "src": "/assets/study/0580/introduction-to-algebra/formula.svg",
+              "width": 340,
+              "height": 160,
+              "alt": "Formula Area Studio",
+              "caption": "<p>Formula Area Studio</p>"
+            }
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 2,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 3,
+            "tryFirst": true
+          },
+          {
+            "kind": "check",
+            "id": "igcse-0580-intro-algebra-formulae-formula-check",
+            "title": "Your turn",
+            "prompt": "<p>Use \\(d=st\\). Find distance in km at \\(s=84\\) km/h for 35 minutes.</p>",
+            "fields": [
+              {
+                "key": "answer",
+                "label": "Exact answer",
+                "type": "number",
+                "expected": "49",
+                "igcse_format": {
+                  "kind": "exact-rational"
+                }
+              }
+            ],
+            "hint": "<p>Write the formula, check units and substitute before rounding.</p>",
+            "solution": "<p>Convert 35 minutes to \\(\\frac{35}{60}\\) hours. Final answer: \\(49\\).</p>"
+          },
+          {
+            "kind": "further",
+            "title": "Stop and think",
+            "html": "<p>Why is 1.45 h not 1 h 45 min?</p><p>0.45 \\(h = 27\\) minutes; 1 h 45 min is 1.75 h.</p>"
+          },
+          {
+            "kind": "introAlgebraLab",
+            "id": "igcse-0580-intro-algebra-formulae-formula",
+            "lab": "formula",
+            "title": "Formula Area Studio",
+            "controls": [
+              {
+                "key": "a",
+                "label": "First parallel side (cm)",
+                "min": 2,
+                "max": 15,
+                "step": 1,
+                "value": 6
+              },
+              {
+                "key": "b",
+                "label": "Second parallel side (cm)",
+                "min": 2,
+                "max": 15,
+                "step": 1,
+                "value": 10
+              },
+              {
+                "key": "h",
+                "label": "Perpendicular height (cm)",
+                "min": 2,
+                "max": 10,
+                "step": 1,
+                "value": 5
+              }
+            ]
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not mix minutes and hours. Do not change the formula to force a plausible answer. Do not confuse a squared variable with doubling it.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the formula, the substituted expression and the answer with units. If the answer is exact, do not round unnecessarily.</p>"
+          },
+          {
+            "kind": "further",
+            "title": "More practice",
+            "html": "<p>Use \\(C=8+2.5n\\) for \\(n=12\\). 38</p><p>Use \\(V=lwh\\) for 3, 7 and 4 cm. 84 \\(\\mathrm{cm}^3\\)</p><p>Use \\(A=\\frac{bh}{2}\\) for \\(b=13\\), \\(h=8\\) cm. 52 \\(\\mathrm{cm}^2\\)</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Summary",
+            "html": "<p>Identify inputs, align units, substitute in the correct order and interpret the result.</p>"
+          }
+        ]
+      },
+      {
+        "id": "0580-intro-algebra-test-A",
+        "title": "Chapter Test A",
+        "label": "Chapter Test A",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-intro-algebra-test-A",
+            "questions": [
+              {
+                "id": "ig0580-new-ch19-v1-101",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A tank contains v litres. A pump adds r litres per minute for t minutes. Write its new volume.</p>",
+                "solution": "<p>\\(r\\cdot t+v\\)</p><p>The added volume is rate times time. Final answer: \\(r t + v\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-102",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Given \\(a=-3,b=4\\), evaluate \\(- \\left(a - b\\right)^{2} + \\left(a + b\\right)^{2}\\).</p>",
+                "solution": "<p>-48</p><p>Substitute: \\(- \\left(a - b\\right)^{2} + \\left(a + b\\right)^{2}\\) becomes \\(- \\left(\\left(-1\\right) 4 - 3\\right)^{2} + \\left(-3 + 4\\right)^{2}\\). Apply the order of operations. Final answer: \\(-48\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-103",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Use \\(C=0.18n+12\\). Find the cost in dollars for 250 units.</p>",
+                "solution": "<p>57</p><p>Multiply by the unit charge and add the fixed fee. Final answer: \\(57\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-104",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A number n is tripled and then decreased by 11. Write the result.</p>",
+                "solution": "<p>\\(3\\cdot n-11\\)</p><p>Multiply by three and subtract eleven. Final answer: \\(3 n - 11\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-105",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Given \\(x=-5\\), evaluate \\(4 x^{2} + 3 x\\).</p>",
+                "solution": "<p>85</p><p>Substitute: \\(4 x^{2} + 3 x\\) becomes \\(3 \\left(-5\\right) + 4 \\left(-5\\right)^{2}\\). Apply the order of operations. Final answer: \\(85\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-106",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Use \\(W=3q+2\\). Find W when \\(q=19\\).</p>",
+                "solution": "<p>59</p><p>Multiply before adding. Final answer: \\(59\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-107",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Given \\(x=1\\), evaluate \\(\\frac{x - 5}{x + 3}\\).</p>",
+                "solution": "<p>-1</p><p>Substitute: \\(\\frac{x - 5}{x + 3}\\) becomes \\(\\frac{1 - 5}{1 + 3}\\). Apply the order of operations. Final answer: \\(-1\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-108",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>A rectangle has width b and length \\(b+9\\). Write its area.</p>",
+                "solution": "<p>\\(b^2+9\\cdot b\\)</p><p>Multiply width by length. Final answer: \\(b^{2} + 9 b\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-109",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Use \\(P=5s\\). Calculate P for a regular pentagon with side 7.8 cm.</p>",
+                "solution": "<p>39</p><p>Five equal sides. Final answer: \\(39\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-110",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Given \\(a=-1,b=4\\), evaluate \\(3 a b - 2 b^{2}\\).</p>",
+                "solution": "<p>-44</p><p>Substitute: \\(3 a b - 2 b^{2}\\) becomes \\(- 2 \\cdot 4^{2} + 3 \\left(-1\\right) 4\\). Apply the order of operations. Final answer: \\(-44\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-intro-algebra-test-B",
+        "title": "Chapter Test B",
+        "label": "Chapter Test B",
+        "minutes": 40,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Non-calculator ready. Allow 40 minutes for 30 marks. Show your working.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-intro-algebra-test-B",
+            "questions": [
+              {
+                "id": "ig0580-new-ch19-v1-111",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A cyclist has a route of d km. After covering one fifth, they travel a further 7 km. Write the distance still remaining.</p>",
+                "solution": "<p>\\(4\\cdot \\frac{d}{5}-7\\)</p><p>Subtract \\(\\frac{d}{5}\\) and then 7 from d. Final answer: \\(\\frac{4 d}{5} - 7\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-112",
+                "title": "Question 2",
+                "marks": 3,
+                "question": "<p>Given \\(x=3\\), evaluate \\(\\frac{5 x + 10}{\\left(x - 1\\right)^{2}}\\).</p>",
+                "solution": "<p>\\(\\frac{25}{4}\\)</p><p>Substitute: \\(\\frac{5 x + 10}{\\left(x - 1\\right)^{2}}\\) becomes \\(\\frac{5 \\left(2 + 3\\right)}{\\left(3 - 1\\right)^{2}}\\). Apply the order of operations. Final answer: \\(\\frac{25}{4}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-113",
+                "title": "Question 3",
+                "marks": 3,
+                "question": "<p>Use V=πr²h, taking π=\\(\\frac{22}{7}\\). Find V in \\(\\mathrm{cm}^3\\) for \\(r=7\\) and \\(h=9\\).</p>",
+                "solution": "<p>1386</p><p>Use the specified approximation to π and square r. Final answer: \\(1386\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-114",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A painter uses n tins each containing 3.5 litres and spills 0.4 litres in total. Write the paint left.</p>",
+                "solution": "<p>\\(7\\cdot \\frac{n}{2}-\\frac{2}{5}\\)</p><p>Multiply by the amount per tin and subtract the spill. Final answer: \\(\\frac{7 n}{2} - \\frac{2}{5}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-115",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Given \\(a=-3,b=2\\), evaluate \\(b + \\left(a - 2 b\\right)^{2}\\).</p>",
+                "solution": "<p>51</p><p>Substitute: \\(b + \\left(a - 2 b\\right)^{2}\\) becomes \\(2 + \\left(- 2 \\cdot 2 - 3\\right)^{2}\\). Apply the order of operations. Final answer: \\(51\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-116",
+                "title": "Question 6",
+                "marks": 3,
+                "question": "<p>Use \\(F=\\frac{9C}{5}+32\\). Evaluate F for \\(C=25\\).</p>",
+                "solution": "<p>77</p><p>Scale then add. Final answer: \\(77\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-117",
+                "title": "Question 7",
+                "marks": 3,
+                "question": "<p>Write an expression for the difference between twice the square of p and the square of twice p.</p>",
+                "solution": "<p>\\(-2\\cdot p^2\\)</p><p>The two squares have different coefficients. Final answer: \\(- 2 p^{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-118",
+                "title": "Question 8",
+                "marks": 3,
+                "question": "<p>Given \\(x=-4,y=2\\), evaluate \\(\\frac{2 x + y}{x - y}\\).</p>",
+                "solution": "<p>1</p><p>Substitute: \\(\\frac{2 x + y}{x - y}\\) becomes \\(\\frac{2 \\left(-4\\right) + 2}{-4 - 2}\\). Apply the order of operations. Final answer: \\(1\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-119",
+                "title": "Question 9",
+                "marks": 3,
+                "question": "<p>Use \\(s=(v+u)\\frac{t}{2}\\). Evaluate s for \\(v=11\\), \\(u=5\\) and \\(t=3.5\\).</p>",
+                "solution": "<p>28</p><p>Take the mean then multiply by time. Final answer: \\(28\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-120",
+                "title": "Question 10",
+                "marks": 3,
+                "question": "<p>Use \\(A=2lw+2lh+2wh\\). Find the surface area in \\(\\mathrm{cm}^2\\) for \\(l=5\\), \\(w=3\\), \\(h=2\\).</p>",
+                "solution": "<p>62</p><p>Calculate the three paired face areas. Final answer: \\(62\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              }
+            ],
+            "gated": true
+          }
+        ]
+      },
+      {
+        "id": "0580-intro-algebra-mixed",
+        "title": "Mixed practice",
+        "label": "Mixed practice",
+        "minutes": 25,
+        "level": "further",
+        "syllabusTier": "core",
+        "intro": "<p>Choose a method before opening the worked solution.</p>",
+        "blocks": [
+          {
+            "kind": "paperTest",
+            "id": "0580-intro-algebra-mixed",
+            "questions": [
+              {
+                "id": "ig0580-new-ch19-v1-095",
+                "title": "Question 1",
+                "marks": 3,
+                "question": "<p>A stadium sells n adult tickets for &#36;11 and \\((n+6)\\) junior tickets for &#36;7. Write the total revenue.</p>",
+                "solution": "<p>\\(18\\cdot n+42\\)</p><p>Multiply the count of each type by its price and add. Final answer: \\(18 n + 42\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-073",
+                "title": "Question 2",
+                "marks": 1,
+                "question": "<p>Use \\(R=\\frac{a+b+c}{3}\\). Find R for \\(a=17\\), \\(b=21\\), \\(c=28\\).</p>",
+                "solution": "<p>22</p><p>Sum the three numbers then divide by 3. Final answer: \\(22\\).</p>",
+                "marking": "<ul><li>B1 <p>22</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-066",
+                "title": "Question 3",
+                "marks": 1,
+                "question": "<p>Use \\(C=3+1.4n\\) for a delivery charge in dollars. Find C for \\(n=15\\).</p>",
+                "solution": "<p>24</p><p>Multiply the charge per item by 15, then add 3. Final answer: \\(24\\).</p>",
+                "marking": "<ul><li>B1 <p>24</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-091",
+                "title": "Question 4",
+                "marks": 3,
+                "question": "<p>A formula is \\(N=120-4t\\). Find N when \\(t=18.5\\).</p>",
+                "solution": "<p>46</p><p>Calculate \\(4t\\) then subtract from 120. Final answer: \\(46\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-088",
+                "title": "Question 5",
+                "marks": 3,
+                "question": "<p>Given \\(x=\\frac{5}{2}\\), evaluate \\(4 - \\left(2 x - 7\\right)^{2}\\).</p>",
+                "solution": "<p>0</p><p>Substitute: \\(4 - \\left(2 x - 7\\right)^{2}\\) becomes \\(4 - \\left(\\left(-1\\right) 7 + 2 \\cdot 5 \\cdot \\frac{1}{2}\\right)^{2}\\). Apply the order of operations. Final answer: \\(0\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-056",
+                "title": "Question 6",
+                "marks": 1,
+                "question": "<p>Given \\(x=- \\frac{1}{2}\\), evaluate \\(3 x + \\frac{1}{4}\\).</p>",
+                "solution": "<p>\\(-\\frac{5}{4}\\)</p><p>Substitute: \\(3 x + \\frac{1}{4}\\) becomes \\(3 \\left(-1\\right) \\frac{1}{2} + 1 \\cdot \\frac{1}{4}\\). Apply the order of operations. Final answer: \\(- \\frac{5}{4}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(-\\frac{5}{4}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-100",
+                "title": "Question 7",
+                "marks": 6,
+                "question": "<p>(a) A school buys x packs of 24 notebooks and has 13 notebooks already. Write the total. [3]</p><p>(b) Use \\(C=\\frac{4a+3b}{5}\\). Evaluate C for \\(a=11\\), \\(b=7\\). [3]</p>",
+                "solution": "<p>(a) \\(24\\cdot x+13\\); (b) 13</p><p>(a) Add the existing stock. Final answer: \\(24 x + 13\\).</p><p>(b) Weight the two values before division. Final answer: \\(13\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. (a) Represent each operation in the correct order.</p></li><li>A1 <p>m3. (a) Correct expression. Depends on m1.</p></li><li>M1 <p>m4. (b) Select or identify the given formula.</p></li><li>B1 <p>m5. (b) Substitute with compatible units.</p></li><li>A1 <p>m6. (b) Correct answer in the requested units. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-068",
+                "title": "Question 8",
+                "marks": 1,
+                "question": "<p>Use \\(F=\\frac{9C}{5}+32\\). Find F when \\(C=-10\\).</p>",
+                "solution": "<p>14</p><p>Substitute \\(-10\\) in brackets; divide before adding 32. Final answer: \\(14\\).</p>",
+                "marking": "<ul><li>B1 <p>14</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-042",
+                "title": "Question 9",
+                "marks": 1,
+                "question": "<p>A bag contains q marbles. Five bags each have q marbles; three marbles are removed from each bag. Write the number left altogether.</p>",
+                "solution": "<p>\\(5\\cdot q-15\\)</p><p>Each bag has \\(q-3\\) left; multiply by five. Final answer: \\(5 q - 15\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(5\\cdot q-15\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-049",
+                "title": "Question 10",
+                "marks": 1,
+                "question": "<p>Given \\(x=-4\\), evaluate \\(7 x - 9\\).</p>",
+                "solution": "<p>-37</p><p>Substitute: \\(7 x - 9\\) becomes \\(7 \\left(-4\\right) - 9\\). Apply the order of operations. Final answer: \\(-37\\).</p>",
+                "marking": "<ul><li>B1 <p>-37</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-054",
+                "title": "Question 11",
+                "marks": 1,
+                "question": "<p>Given \\(x=-2\\), evaluate \\(\\frac{4 x}{3} + \\frac{5}{3}\\).</p>",
+                "solution": "<p>-1</p><p>Substitute: \\(\\frac{4 x}{3} + \\frac{5}{3}\\) becomes \\(\\frac{4 \\left(-2\\right) + 5}{3}\\). Apply the order of operations. Final answer: \\(-1\\).</p>",
+                "marking": "<ul><li>B1 <p>-1</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-063",
+                "title": "Question 12",
+                "marks": 1,
+                "question": "<p>Use \\(A=lw\\). Find the area in \\(\\mathrm{cm}^2\\) when \\(l=12.5\\) cm and \\(w=6\\) cm.</p>",
+                "solution": "<p>75</p><p>Multiply 12.5 by 6. Final answer: \\(75\\).</p>",
+                "marking": "<ul><li>B1 <p>75</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-046",
+                "title": "Question 13",
+                "marks": 1,
+                "question": "<p>Three boxes contain a objects each and two boxes contain b objects each. Write the total.</p>",
+                "solution": "<p>\\(3\\cdot a+2\\cdot b\\)</p><p>Combine the two groups. Final answer: \\(3 a + 2 b\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(3\\cdot a+2\\cdot b\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-061",
+                "title": "Question 14",
+                "marks": 1,
+                "question": "<p>Given \\(x=-1\\), evaluate \\(\\frac{12}{2 x - 1}\\).</p>",
+                "solution": "<p>-4</p><p>Substitute: \\(\\frac{12}{2 x - 1}\\) becomes \\(\\frac{12}{2 \\left(-1\\right) - 1}\\). Apply the order of operations. Final answer: \\(-4\\).</p>",
+                "marking": "<ul><li>B1 <p>-4</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-065",
+                "title": "Question 15",
+                "marks": 1,
+                "question": "<p>Use \\(A=\\frac{bh}{2}\\). Find the triangle area in \\(\\mathrm{cm}^2\\) for \\(b=18\\) and \\(h=7\\).</p>",
+                "solution": "<p>63</p><p>Multiply base and perpendicular height and halve. Final answer: \\(63\\).</p>",
+                "marking": "<ul><li>B1 <p>63</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-085",
+                "title": "Question 16",
+                "marks": 3,
+                "question": "<p>Given \\(a=4,b=-7\\), evaluate \\(\\frac{3 a}{a + b}\\).</p>",
+                "solution": "<p>-4</p><p>Substitute: \\(\\frac{3 a}{a + b}\\) becomes \\(3 \\cdot 4 \\frac{1}{-7 + 4}\\). Apply the order of operations. Final answer: \\(-4\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-080",
+                "title": "Question 17",
+                "marks": 3,
+                "question": "<p>Two packs cost a dollars each. A voucher reduces the combined price by b dollars. Write the total paid.</p>",
+                "solution": "<p>\\(2\\cdot a-b\\)</p><p>Subtract the voucher once, not once per pack. Final answer: \\(2 a - b\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-048",
+                "title": "Question 18",
+                "marks": 1,
+                "question": "<p>Write an expression for the mean of three numbers a, b and c.</p>",
+                "solution": "<p>\\(\\frac{a}{3}+\\frac{b}{3}+\\frac{c}{3}\\)</p><p>Add all three, then divide by the number of values. Final answer: \\(\\frac{a}{3} + \\frac{b}{3} + \\frac{c}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{a}{3}+\\frac{b}{3}+\\frac{c}{3}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-083",
+                "title": "Question 19",
+                "marks": 3,
+                "question": "<p>Given \\(x=-4,y=6\\), evaluate \\(2 x y - 3 x + 3 y\\).</p>",
+                "solution": "<p>-18</p><p>Substitute: \\(2 x y - 3 x + 3 y\\) becomes \\(2 \\left(-4\\right) 6 - 3 \\left(\\left(-1\\right) 6 - 4\\right)\\). Apply the order of operations. Final answer: \\(-18\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-041",
+                "title": "Question 20",
+                "marks": 1,
+                "question": "<p>Two adjacent sides of a rectangle are a cm and b cm. Write its perimeter.</p>",
+                "solution": "<p>\\(2\\cdot a+2\\cdot b\\)</p><p>Opposite sides are equal, so two copies of each side. Final answer: \\(2 a + 2 b\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(2\\cdot a+2\\cdot b\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-045",
+                "title": "Question 21",
+                "marks": 1,
+                "question": "<p>A rectangular board has length \\(x+6\\) cm and width x cm. Write an expression for its area.</p>",
+                "solution": "<p>\\(x^2+6\\cdot x\\)</p><p>Multiply the two lengths. Final answer: \\(x^{2} + 6 x\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(x^2+6\\cdot x\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-040",
+                "title": "Question 22",
+                "marks": 1,
+                "question": "<p>A hall contains r rows of 12 chairs and a separate row of 8 chairs. Write the total number of chairs.</p>",
+                "solution": "<p>\\(12\\cdot r+8\\)</p><p>Regular rows contribute \\(12r\\); add the separate row. Final answer: \\(12 r + 8\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(12\\cdot r+8\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-093",
+                "title": "Question 23",
+                "marks": 3,
+                "question": "<p>Use \\(A=(a+b)\\frac{h}{2}\\). Find the area in \\(\\mathrm{cm}^2\\) for parallel sides 14 and 21 and height 8.</p>",
+                "solution": "<p>140</p><p>Find the mean of parallel sides times height. Final answer: \\(140\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-082",
+                "title": "Question 24",
+                "marks": 3,
+                "question": "<p>A club has n members. One quarter pay &#36;8 and the rest pay &#36;12. Write its total income.</p>",
+                "solution": "<p>\\(11\\cdot n\\)</p><p>One quarter contribute 8 each, three quarters contribute 12 each. Final answer: \\(11 n\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-037",
+                "title": "Question 25",
+                "marks": 1,
+                "question": "<p>Write the square of the difference between x and 5.</p>",
+                "solution": "<p>\\(x^2-10\\cdot x+25\\)</p><p>Subtract 5 before squaring. Final answer: \\(x^{2} - 10 x + 25\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(x^2-10\\cdot x+25\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-072",
+                "title": "Question 26",
+                "marks": 1,
+                "question": "<p>Use \\(s=ut+\\frac{at^2}{2}\\). Find s when \\(u=4\\), \\(a=3\\), \\(t=6\\).</p>",
+                "solution": "<p>78</p><p>Square time only in the second term. Final answer: \\(78\\).</p>",
+                "marking": "<ul><li>B1 <p>78</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-081",
+                "title": "Question 27",
+                "marks": 3,
+                "question": "<p>A square has side \\(x+4\\) cm. Write its area without needing to expand.</p>",
+                "solution": "<p>\\(x^2+8\\cdot x+16\\)</p><p>The side is squared. Final answer: \\(x^{2} + 8 x + 16\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-098",
+                "title": "Question 28",
+                "marks": 6,
+                "question": "<p>(a) A factory makes n batches of 18 items; 7 items are rejected altogether. Write the number accepted. [3]</p><p>(b) Given \\(x=-2,y=2\\), evaluate \\(\\frac{\\left(3 x - y\\right)^{2}}{4}\\). [3]</p>",
+                "solution": "<p>(a) \\(18\\cdot n-7\\); (b) 16</p><p>(a) Subtract seven from the total, not from each batch. Final answer: \\(18 n - 7\\).</p><p>(b) Substitute: \\(\\frac{\\left(3 x - y\\right)^{2}}{4}\\) becomes \\(\\frac{\\left(3 \\left(-2\\right) - 2\\right)^{2}}{4}\\). Apply the order of operations. Final answer: \\(16\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. (a) Represent each operation in the correct order.</p></li><li>A1 <p>m3. (a) Correct expression. Depends on m1.</p></li><li>M1 <p>m4. (b) Substitute every value in the correct position.</p></li><li>B1 <p>m5. (b) Apply the order of operations, including signs.</p></li><li>A1 <p>m6. (b) Correct exact value. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-092",
+                "title": "Question 29",
+                "marks": 3,
+                "question": "<p>Use \\(H=(a-b)\\frac{c}{4}\\). Evaluate H for \\(a=-3\\), \\(b=9\\), \\(c=-2\\).</p>",
+                "solution": "<p>6</p><p>Bracket = \\(-12\\); multiplication by \\(-2\\) gives 24. Final answer: \\(6\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-055",
+                "title": "Question 30",
+                "marks": 1,
+                "question": "<p>Given \\(a=-7,b=2\\), evaluate \\(a b + b^{2}\\).</p>",
+                "solution": "<p>-10</p><p>Substitute: \\(a b + b^{2}\\) becomes \\(\\left(-7\\right) 2 + 2^{2}\\). Apply the order of operations. Final answer: \\(-10\\).</p>",
+                "marking": "<ul><li>B1 <p>-10</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-043",
+                "title": "Question 31",
+                "marks": 1,
+                "question": "<p>A number y is divided by 8, then 1.5 is added. Write the result.</p>",
+                "solution": "<p>\\(\\frac{y}{8}+\\frac{3}{2}\\)</p><p>Divide y first, then add 1.5. Final answer: \\(\\frac{y}{8} + \\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{y}{8}+\\frac{3}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-089",
+                "title": "Question 32",
+                "marks": 3,
+                "question": "<p>A plumber uses \\(C=22+16h\\). Find the charge in dollars for 2 hours 45 minutes.</p>",
+                "solution": "<p>66</p><p>Convert 45 minutes to 0.75 h, then substitute. Final answer: \\(66\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-062",
+                "title": "Question 33",
+                "marks": 1,
+                "question": "<p>Given \\(p=-5,q=3\\), evaluate \\(p^{2} - q^{2}\\).</p>",
+                "solution": "<p>16</p><p>Substitute: \\(p^{2} - q^{2}\\) becomes \\(- 3^{2} + \\left(-5\\right)^{2}\\). Apply the order of operations. Final answer: \\(16\\).</p>",
+                "marking": "<ul><li>B1 <p>16</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-051",
+                "title": "Question 34",
+                "marks": 1,
+                "question": "<p>Given \\(p=-2,q=5\\), evaluate \\(4 p - 3 q\\).</p>",
+                "solution": "<p>-23</p><p>Substitute: \\(4 p - 3 q\\) becomes \\(- 3 \\cdot 5 + 4 \\left(-2\\right)\\). Apply the order of operations. Final answer: \\(-23\\).</p>",
+                "marking": "<ul><li>B1 <p>-23</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-087",
+                "title": "Question 35",
+                "marks": 3,
+                "question": "<p>Given \\(x=-3,y=2\\), evaluate \\(x^{2} + x y + y^{2}\\).</p>",
+                "solution": "<p>7</p><p>Substitute: \\(x^{2} + x y + y^{2}\\) becomes \\(\\left(-3\\right) 2 + 2^{2} + \\left(-3\\right)^{2}\\). Apply the order of operations. Final answer: \\(7\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-090",
+                "title": "Question 36",
+                "marks": 3,
+                "question": "<p>Use \\(E=\\frac{mv^2}{2}\\). Evaluate E for \\(m=12\\) and \\(v=5\\).</p>",
+                "solution": "<p>150</p><p>Square v, multiply by m and halve. Final answer: \\(150\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-084",
+                "title": "Question 37",
+                "marks": 3,
+                "question": "<p>Given \\(x=-2\\), evaluate \\(\\left(3 x + 2\\right)^{2} - 5\\).</p>",
+                "solution": "<p>11</p><p>Substitute: \\(\\left(3 x + 2\\right)^{2} - 5\\) becomes \\(\\left(-1\\right) 5 + \\left(3 \\left(-2\\right) + 2\\right)^{2}\\). Apply the order of operations. Final answer: \\(11\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-070",
+                "title": "Question 38",
+                "marks": 1,
+                "question": "<p>Use \\(m=\\rho V\\) with \\(\\rho =2.7\\) \\(\\frac{g}{cm^3}\\) and \\(V=40\\) \\(\\mathrm{cm}^3\\). Find mass in g.</p>",
+                "solution": "<p>108</p><p>Multiply density and volume. Final answer: \\(108\\).</p>",
+                "marking": "<ul><li>B1 <p>108</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-052",
+                "title": "Question 39",
+                "marks": 1,
+                "question": "<p>Given \\(x=-3,y=-4\\), evaluate \\(3 x^{2} - 2 y\\).</p>",
+                "solution": "<p>35</p><p>Substitute: \\(3 x^{2} - 2 y\\) becomes \\(- \\left(-4\\right) 2 + 3 \\left(-3\\right)^{2}\\). Apply the order of operations. Final answer: \\(35\\).</p>",
+                "marking": "<ul><li>B1 <p>35</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-076",
+                "title": "Question 40",
+                "marks": 1,
+                "question": "<p>Use \\(D=(u+v)\\frac{t}{2}\\). Evaluate D for \\(u=12\\), \\(v=18\\), \\(t=7\\).</p>",
+                "solution": "<p>105</p><p>Add u and v before multiplying by \\(\\frac{t}{2}\\). Final answer: \\(105\\).</p>",
+                "marking": "<ul><li>B1 <p>105</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-050",
+                "title": "Question 41",
+                "marks": 1,
+                "question": "<p>Given \\(a=-3\\), evaluate \\(a^{2} - 5 a\\).</p>",
+                "solution": "<p>24</p><p>Substitute: \\(a^{2} - 5 a\\) becomes \\(\\left(-3\\right)^{2} - 5 \\left(-3\\right)\\). Apply the order of operations. Final answer: \\(24\\).</p>",
+                "marking": "<ul><li>B1 <p>24</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-078",
+                "title": "Question 42",
+                "marks": 3,
+                "question": "<p>A basket has n fruit. Two thirds of the fruit are sold. Write the number left.</p>",
+                "solution": "<p>\\(\\frac{n}{3}\\)</p><p>The unsold fraction is \\(1-\\frac{2}{3}=\\frac{1}{3}\\). Final answer: \\(\\frac{n}{3}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-075",
+                "title": "Question 43",
+                "marks": 1,
+                "question": "<p>Use \\(K=5\\frac{F-32}{9}\\). Find K when \\(F=14\\).</p>",
+                "solution": "<p>-10</p><p>Subtract 32 inside the bracket; then multiply and divide. Final answer: \\(-10\\).</p>",
+                "marking": "<ul><li>B1 <p>-10</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-067",
+                "title": "Question 44",
+                "marks": 1,
+                "question": "<p>Use \\(V=lwh\\). Find volume in \\(\\mathrm{cm}^3\\) for dimensions 2.5 cm, 8 cm and 4 cm.</p>",
+                "solution": "<p>80</p><p>Multiply the three dimensions. Final answer: \\(80\\).</p>",
+                "marking": "<ul><li>B1 <p>80</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-079",
+                "title": "Question 45",
+                "marks": 3,
+                "question": "<p>A rectangle has width w and length three times its width plus 2. Write its perimeter.</p>",
+                "solution": "<p>\\(8\\cdot w+4\\)</p><p>Add the two different sides, then double. Final answer: \\(8 w + 4\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-036",
+                "title": "Question 46",
+                "marks": 1,
+                "question": "<p>There are n counters. Six are removed and the rest shared equally between four trays. Write the number per tray.</p>",
+                "solution": "<p>\\(\\frac{n}{4}-\\frac{3}{2}\\)</p><p>Remove six first; divide the remaining amount by 4. Final answer: \\(\\frac{n}{4} - \\frac{3}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{n}{4}-\\frac{3}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-035",
+                "title": "Question 47",
+                "marks": 1,
+                "question": "<p>A ticket costs &#36;k. Write an expression for the cost of seven tickets and a &#36;3 booking fee.</p>",
+                "solution": "<p>\\(7\\cdot k+3\\)</p><p>Seven tickets cost \\(7k\\); the fixed fee is added once. Final answer: \\(7 k + 3\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(7\\cdot k+3\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-047",
+                "title": "Question 48",
+                "marks": 1,
+                "question": "<p>A number is n. Write the next even integer if n is even.</p>",
+                "solution": "<p>\\(n+2\\)</p><p>Consecutive even integers differ by 2. Final answer: \\(n + 2\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(n+2\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-097",
+                "title": "Question 49",
+                "marks": 6,
+                "question": "<p>(a) A coach uses \\(P=48+7n\\). Calculate P when \\(n=16\\). [3]</p><p>(b) Use \\(A=(p+q)\\frac{h}{2}\\). Find A for \\(p=5\\), \\(q=13\\), \\(h=9\\). [3]</p>",
+                "solution": "<p>(a) 160; (b) 81</p><p>(a) Substitute the number of participants. Final answer: \\(160\\).</p><p>(b) Use the sum of parallel sides. Final answer: \\(81\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Select or identify the given formula.</p></li><li>B1 <p>m2. (a) Substitute with compatible units.</p></li><li>A1 <p>m3. (a) Correct answer in the requested units. Depends on m1.</p></li><li>M1 <p>m4. (b) Select or identify the given formula.</p></li><li>B1 <p>m5. (b) Substitute with compatible units.</p></li><li>A1 <p>m6. (b) Correct answer in the requested units. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-096",
+                "title": "Question 50",
+                "marks": 3,
+                "question": "<p>Given \\(a=-2,b=4\\), evaluate \\(- 3 a + 2 \\left(a - b\\right)^{2}\\).</p>",
+                "solution": "<p>78</p><p>Substitute: \\(- 3 a + 2 \\left(a - b\\right)^{2}\\) becomes \\(- \\left(-2\\right) 3 + 2 \\left(\\left(-1\\right) 4 - 2\\right)^{2}\\). Apply the order of operations. Final answer: \\(78\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-057",
+                "title": "Question 51",
+                "marks": 1,
+                "question": "<p>Given \\(p=8,q=-2\\), evaluate \\(\\frac{p + q}{p - q}\\).</p>",
+                "solution": "<p>\\(\\frac{3}{5}\\)</p><p>Substitute: \\(\\frac{p + q}{p - q}\\) becomes \\(\\frac{-2 + 8}{8 - -2}\\). Apply the order of operations. Final answer: \\(\\frac{3}{5}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{3}{5}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-074",
+                "title": "Question 52",
+                "marks": 1,
+                "question": "<p>Use \\(P=6a^2\\) for surface area of a cube. Find P in \\(\\mathrm{cm}^2\\) for \\(a=4.5\\) cm.</p>",
+                "solution": "<p>\\(\\frac{243}{2}\\)</p><p>Square 4.5 and multiply by 6. Final answer: \\(\\frac{243}{2}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{243}{2}\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-053",
+                "title": "Question 53",
+                "marks": 1,
+                "question": "<p>Given \\(a=3,b=7\\), evaluate \\(2 \\left(a - b\\right)^{2}\\).</p>",
+                "solution": "<p>32</p><p>Substitute: \\(2 \\left(a - b\\right)^{2}\\) becomes \\(2 \\left(3 - 7\\right)^{2}\\). Apply the order of operations. Final answer: \\(32\\).</p>",
+                "marking": "<ul><li>B1 <p>32</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-064",
+                "title": "Question 54",
+                "marks": 1,
+                "question": "<p>Use \\(P=2(l+w)\\). Find the perimeter in metres when \\(l=8.4\\) and \\(w=3.6\\).</p>",
+                "solution": "<p>24</p><p>Add the lengths, then double. Final answer: \\(24\\).</p>",
+                "marking": "<ul><li>B1 <p>24</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-094",
+                "title": "Question 55",
+                "marks": 3,
+                "question": "<p>An activity score is \\(S=2w+3d-l\\). Find S for \\(w=8\\), \\(d=3\\) and \\(l=5\\).</p>",
+                "solution": "<p>20</p><p>Multiply each score by its weight and combine. Final answer: \\(20\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Select or identify the given formula.</p></li><li>B1 <p>m2. Substitute with compatible units.</p></li><li>A1 <p>m3. Correct answer in the requested units. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-071",
+                "title": "Question 56",
+                "marks": 1,
+                "question": "<p>Use \\(Q=5n\\frac{n+1}{2}\\). Find Q when \\(n=7\\).</p>",
+                "solution": "<p>140</p><p>Compute the bracket and divide the product by 2. Final answer: \\(140\\).</p>",
+                "marking": "<ul><li>B1 <p>140</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-044",
+                "title": "Question 57",
+                "marks": 1,
+                "question": "<p>Write the product of 4 and the sum of a and b.</p>",
+                "solution": "<p>\\(4\\cdot a+4\\cdot b\\)</p><p>The sum is grouped before multiplying. Final answer: \\(4 a + 4 b\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(4\\cdot a+4\\cdot b\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-039",
+                "title": "Question 58",
+                "marks": 1,
+                "question": "<p>The first box contains p books. The second has four fewer than twice this number. Write the number in the second box.</p>",
+                "solution": "<p>\\(2\\cdot p-4\\)</p><p>Double p then subtract four. Final answer: \\(2 p - 4\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(2\\cdot p-4\\)</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-059",
+                "title": "Question 59",
+                "marks": 1,
+                "question": "<p>Given \\(x=6\\), evaluate \\(15 - 7 x\\).</p>",
+                "solution": "<p>-27</p><p>Substitute: \\(15 - 7 x\\) becomes \\(5 \\left(3 - 6\\right) - 2 \\cdot 6\\). Apply the order of operations. Final answer: \\(-27\\).</p>",
+                "marking": "<ul><li>B1 <p>-27</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-086",
+                "title": "Question 60",
+                "marks": 3,
+                "question": "<p>Given \\(p=\\frac{7}{2},q=-3\\), evaluate \\(\\frac{p}{2} - \\frac{q}{4}\\).</p>",
+                "solution": "<p>\\(\\frac{5}{2}\\)</p><p>Substitute: \\(\\frac{p}{2} - \\frac{q}{4}\\) becomes \\(\\frac{\\left(-1\\right) \\left(-3\\right) + 2 \\cdot 7 \\cdot \\frac{1}{2}}{4}\\). Apply the order of operations. Final answer: \\(\\frac{5}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Substitute every value in the correct position.</p></li><li>B1 <p>m2. Apply the order of operations, including signs.</p></li><li>A1 <p>m3. Correct exact value. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-077",
+                "title": "Question 61",
+                "marks": 3,
+                "question": "<p>A taxi has a fixed fare of &#36;4.50 and charges &#36;1.20 for each kilometre x. Write the fare.</p>",
+                "solution": "<p>\\(6\\cdot \\frac{x}{5}+\\frac{9}{2}\\)</p><p>Add the fixed fare to 1.20 times the distance. Final answer: \\(\\frac{6 x}{5} + \\frac{9}{2}\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. Identify the variable and the fixed quantities.</p></li><li>B1 <p>m2. Represent each operation in the correct order.</p></li><li>A1 <p>m3. Correct expression. Depends on m1.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-058",
+                "title": "Question 62",
+                "marks": 1,
+                "question": "<p>Given \\(x=-2\\), evaluate \\(x^{3} - 2 x^{2}\\).</p>",
+                "solution": "<p>-16</p><p>Substitute: \\(x^{3} - 2 x^{2}\\) becomes \\(\\left(-2\\right)^{3} - 2 \\left(-2\\right)^{2}\\). Apply the order of operations. Final answer: \\(-16\\).</p>",
+                "marking": "<ul><li>B1 <p>-16</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-069",
+                "title": "Question 63",
+                "marks": 1,
+                "question": "<p>Use \\(d=st\\). Find distance in km at \\(s=84\\) km/h for 35 minutes.</p>",
+                "solution": "<p>49</p><p>Convert 35 minutes to \\(\\frac{35}{60}\\) hours. Final answer: \\(49\\).</p>",
+                "marking": "<ul><li>B1 <p>49</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-060",
+                "title": "Question 64",
+                "marks": 1,
+                "question": "<p>Given \\(a=\\frac{3}{2},b=-5\\), evaluate \\(2 a^{2} + \\frac{b}{2}\\).</p>",
+                "solution": "<p>2</p><p>Substitute: \\(2 a^{2} + \\frac{b}{2}\\) becomes \\(- \\frac{5}{2} + 2 \\left(\\frac{3}{2}\\right)^{2}\\). Apply the order of operations. Final answer: \\(2\\).</p>",
+                "marking": "<ul><li>B1 <p>2</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-099",
+                "title": "Question 65",
+                "marks": 6,
+                "question": "<p>(a) A reservoir model is \\(W=320+rt\\). Evaluate W for \\(r=-8\\), \\(t=15\\). [3]</p><p>(b) Given \\(a=-2,b=-5\\), evaluate \\(2 a^{3} - b^{2}\\). [3]</p>",
+                "solution": "<p>(a) 200; (b) -41</p><p>(a) Negative rate decreases volume. Final answer: \\(200\\).</p><p>(b) Substitute: \\(2 a^{3} - b^{2}\\) becomes \\(- \\left(-5\\right)^{2} + 2 \\left(-2\\right)^{3}\\). Apply the order of operations. Final answer: \\(-41\\).</p>",
+                "marking": "<ul><li>M1 <p>m1. (a) Select or identify the given formula.</p></li><li>B1 <p>m2. (a) Substitute with compatible units.</p></li><li>A1 <p>m3. (a) Correct answer in the requested units. Depends on m1.</p></li><li>M1 <p>m4. (b) Substitute every value in the correct position.</p></li><li>B1 <p>m5. (b) Apply the order of operations, including signs.</p></li><li>A1 <p>m6. (b) Correct exact value. Depends on m4.</p></li></ul>"
+              },
+              {
+                "id": "ig0580-new-ch19-v1-038",
+                "title": "Question 66",
+                "marks": 1,
+                "question": "<p>A ribbon of length l cm is cut into three equal pieces. Write the length of one piece.</p>",
+                "solution": "<p>\\(\\frac{l}{3}\\)</p><p>One piece is one third of the original length. Final answer: \\(\\frac{l}{3}\\).</p>",
+                "marking": "<ul><li>B1 <p>\\(\\frac{l}{3}\\)</p></li></ul>"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>A parking charge is \\(C=2.5+1.2h\\) dollars. Find the charge for 2.5 hours.</p>",
+        "solution": [
+          "<p>\\(C=2.5+1.2\\times 2.5=2.5+3\\)=&#36;5.50.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>Use \\(A=\\frac{(a+b)h}{2}\\) to find A for \\(a=9\\) cm, \\(b=16\\) cm, \\(h=12\\) cm.</p>",
+        "solution": [
+          "<p>\\((9+16)\\times \\frac{12}{2}=150\\) \\(\\mathrm{cm}^2\\).</p>"
+        ]
+      },
+      {
+        "title": "Worked example 3",
+        "question": "<p>A runner travels at 12 km/h for 25 minutes. Use \\(d=st\\).</p>",
+        "solution": [
+          "<p>25 \\(min=\\frac{25}{60}\\) h. Distance=12×\\(\\frac{25}{60}\\)=5 km.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 4",
+        "question": "<p>Use \\(K=\\frac12mv^2\\) for \\(m=8\\), \\(v=7\\).</p>",
+        "solution": [
+          "<p>Square v to get 49. Then \\(\\frac{1}{2}\\times 8\\times 49=196\\).</p>"
+        ]
+      }
+    ],
+    "extraPractice": [],
+    "revision": {
+      "body": "<h2>Which number belongs in which place?</h2><p>Substitute the given number for each occurrence of the matching letter.</p><h2>Which value changes and which stays fixed?</h2><p>Only multiply the part of the formula that contains the variable being replaced.</p><h2>What happens above and below the fraction bar?</h2><p>Preserve brackets and fraction bars when replacing values.</p><p><img width=\"260\" src=\"/assets/study/0580/introduction-to-algebra/matching.svg\" alt=\"Two labelled input cards with separate arrows to the two slots.\"></p><p>Identify inputs, align units, substitute in the correct order and interpret the result.</p>",
+      "checks": "<ol><li><p>Evaluate \\(7a-b\\) for \\(a=6\\) and \\(b=-8\\).</p><p><strong>Answer.</strong> \\(50\\)</p></li><li><p>A workshop charges \\(C=8+7n\\) pounds for \\(n\\) tickets. Find the total cost when the group buys 9 tickets.</p><p><strong>Answer.</strong> \\(71\\)</p></li></ol><p>Do not mix minutes and hours. Do not change the formula to force a plausible answer. Do not confuse a squared variable with doubling it.</p>",
+      "examTip": "<p>Dividing one part of the numerator separately changes the formula.</p><p>Write the formula, the substituted expression and the answer with units. If the answer is exact, do not round unnecessarily.</p>"
+    }
+  }
+}

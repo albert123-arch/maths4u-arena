@@ -1,20 +1,21 @@
 export const mechanicsReaderSlug = "maths4u-9231-mechanics";
 
 const readerCourses = new Set([mechanicsReaderSlug, "maths4u-9231-fp2", "maths4u-0862-stage-7"]);
-const numberReaderPackages = new Set([
+const igcseReaderPackages = new Set([
   "0580-number-types", "0580-number-sets", "0580-number-powers", "0580-number-equivalent-forms", "0580-number-ordering",
   "0580-number-four-operations", "0580-number-indices",
   "0580-number-standard-form", "0580-number-estimation",
   "0580-number-limits-of-accuracy", "0580-number-ratio-proportion", "0580-number-rates",
   "0580-number-percentages", "0580-number-calculator", "0580-number-time",
   "0580-number-exponential-growth-decay", "0580-number-surds",
+  "0580-algebra-introduction",
 ]);
 const energyReaderLessons = new Set(["orig_9709_m1_energy_work_done", "orig_9709_m1_energy_kinetic_potential_energy",
   "orig_9709_m1_energy_energy_principle", "orig_9709_m1_energy_power"]);
 
 export function usesSharedCourseReader(slug: string, packageKey?: string, lessonId?: string) {
   return readerCourses.has(slug)
-    || (slug === "maths4u-0580" && packageKey !== undefined && numberReaderPackages.has(packageKey))
+    || (slug === "maths4u-0580" && packageKey !== undefined && igcseReaderPackages.has(packageKey))
     || (slug === "maths4u-0580" && packageKey === "0580-number-money"
       && (lessonId === undefined || lessonId === "igcse-0580-money-totals-and-change" || lessonId === "igcse-0580-money-exchange-rates"))
     || (slug === "maths4u-9709-p3" && (

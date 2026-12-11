@@ -54,6 +54,8 @@ export function igcsePaperFilter(topic: QuadraticTopic) {
       return extendedNumberPaperPractice(topic) ? "Exponential growth and decay paper practice" : undefined;
     case "0580-number-surds":
       return extendedNumberPaperPractice(topic) ? "Surds paper practice" : undefined;
+    case "0580-algebra-introduction":
+      return topic.version === "1.1.0" ? "Introduction to algebra paper practice" : undefined;
   }
 }
 export function restrictedPaperPractice(topic: QuadraticTopic): { papers: readonly number[]; fallback?: string } | undefined {

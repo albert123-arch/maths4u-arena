@@ -409,3 +409,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Surds · 11 December 2026
 
 [Chapter 18](arena-stage12g-surds.md) is complete locally. Five Extended lessons add seven models, exact simplified-surd grading, rationalisation and two chapter tests for Papers 2 and 4. The isolated edition adds 88 tasks and retains 150. Source QA, 133 native tests, nine chapter Chromium cases and three browser regressions passed.
+
+## Stage 12G · IGCSE 0580 Introduction to Algebra · 11 December 2026
+
+[Chapter 19](arena-stage12g-introduction-to-algebra.md) is complete locally. Three Core and Extended lessons add five models, exact expression and substitution checks and two chapter tests for all four Papers. The isolated edition adds 90 tasks and retains 90. Source QA, 137 native tests, seven chapter Chromium cases and three browser regressions passed.
