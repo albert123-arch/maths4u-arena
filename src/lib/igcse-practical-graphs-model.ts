@@ -28,6 +28,10 @@ export const practicalGraphsControls: Record<PracticalGraphsLab,Control[]> = {
 
 export const graphNumber=(value:number)=>String(Number(value.toFixed(5)));
 
+export function rateGraphIntersection(startA: number, rateA: number, startB: number, rateB: number) {
+  return rateA === rateB ? null : (startB - startA) / (rateA - rateB);
+}
+
 export function practicalGraphsModel(lab:PracticalGraphsLab,state:Record<string,number>):Model {
   switch(lab){
     case "conversion": {
@@ -48,7 +52,7 @@ export function practicalGraphsModel(lab:PracticalGraphsLab,state:Record<string,
         headers:["Section","Time (min)","Speed (km/h)"],rows:[["Outward",t,60*d/t],["Stop",s,s?0:"No stop"],["Return",r,60*d/r]] };
     }
     case "rates": {
-      const {a,b,c,d}=state, crossing=b===d?null:(c-a)/(b-d);
+      const {a,b,c,d}=state, crossing=rateGraphIntersection(a,b,c,d);
       const result=crossing===null ? (a===c?"The lines coincide.":"Equal gradients. The lines do not meet.")
         : `Intersection at ${graphNumber(crossing)} km${crossing<0?" (outside the non-negative domain)":crossing>10?" (beyond the plotted range)":""}.`;
       return { xLabel:"Distance (km)",yLabel:"Cost (credits)",maxX:10,maxY:Math.max(a+10*b,c+10*d)*1.1,

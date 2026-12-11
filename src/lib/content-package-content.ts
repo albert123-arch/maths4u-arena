@@ -240,6 +240,7 @@ import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-
 import stage8Probability from "../../content/original/0862/stage-8-probability-v1.json";
 import stage8AnglesConstruction from "../../content/original/0862/stage-8-angles-construction-v1.json";
 import stage8SequencesGraphs from "../../content/original/0862/stage-8-sequences-graphs-v1.json";
+import stage8StraightLinesBank from "../../content/original/0862/stage-8-straight-lines-bank.json";
 import stage8Transformations from "../../content/original/0862/stage-8-transformations-v1.json";
 import stage8Statistics from "../../content/original/0862/stage-8-statistics-v1.json";
 import stage8MathematicalThinking from "../../content/original/0862/stage-8-mathematical-thinking-v1.json";
@@ -372,6 +373,9 @@ const bankRevisions = new Map<string, BankRevision>([
   }),
   reviseLearningChapter(stage8FractionsRatio, {
     ...stage8RatioMassBank, lessons: stage8FractionsRatio.lessons, retiredQuestions: [], preserveAllQuestions: true,
+  }),
+  reviseLearningChapter(stage8SequencesGraphs, {
+    ...stage8StraightLinesBank, lessons: stage8SequencesGraphs.lessons, retiredQuestions: [], preserveAllQuestions: true,
   }),
   reviseLearningChapter(stage9FractionsRatioProportion, {
     ...stage9RatioModelsBank, lessons: stage9FractionsRatioProportion.lessons, retiredQuestions: [], preserveAllQuestions: true,

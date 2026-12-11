@@ -159,6 +159,8 @@ import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.j
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
+import stage8StraightLines from "../../content/original/0862/stage-8-straight-lines-study.json";
+import stage8StraightLinesBank from "../../content/original/0862/stage-8-straight-lines-bank.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
 import stage9Study from "../../content/original/0862/stage-9-study.json";
 import stage9RatioModels from "../../content/original/0862/stage-9-ratio-models-study.json";
@@ -362,6 +364,32 @@ const numberStudyEditions = {
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  if (id === "lower-0862-s8-straight-lines" && version === stage8StraightLinesBank.version) {
+    const lesson = lessons[id];
+    const course = "/courses/maths4u-0862-stage-8/topics/";
+    const practiceLinks = stage8StraightLinesBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
+      title: question.title,
+      href: course + id + "?item=" + question.id + "#practice",
+    }));
+    return {
+      ...lesson,
+      updatedOn: stage8StraightLines.updatedOn,
+      sections: lesson.sections.map(section => {
+        if (section.id !== "gradient") return section;
+        return {
+          ...section,
+          minutes: 13,
+          blocks: [...section.blocks, ...(stage8StraightLines.blocks as AuthoredBlock[])],
+          studyLinks: [
+            { title: "Before the lab · Plot points from a table", href: course + "lower-0862-s8-linear-functions#plot" },
+            { title: "Next week · Revisit the flat section of a journey", href: "/courses/maths4u-0862-stage-7/topics/lower-0862-s7-rate-graphs#stopped" },
+          ],
+          practiceLinks,
+        };
+      }),
+      revision: stage8StraightLines.revision,
+    };
+  }
   if (id === "lower-0862-s9-ratio-models" && version === stage9RatioModelsBank.version) {
     const lesson = lessons[id];
     const course = "/courses/maths4u-0862-stage-9/topics/";

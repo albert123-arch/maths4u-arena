@@ -522,3 +522,13 @@ Twenty focused tests, independent arithmetic and marking checks, KaTeX, TypeScri
 Four written tasks and four fresh versions cover model choice, completing a table with units, challenging a claim and transfer to paint coverage. The isolated import retained 220 prior tasks, their versions and mappings, five lesson records and the checked assessment and progress rows. Replay returned `ALREADY_APPLIED` with 228 skips.
 
 Twenty-six focused tests, independent arithmetic, marking checks, KaTeX, TypeScript and ESLint passed. Chromium used the standard Stage 9 route at 375 and 1280 px and checked touch, keyboard input, prerequisite links, exact predictions, saved progress, the written solution, Classroom Mode and View as student. The mixed review link opened its intended check. The revision table printed on one A4 page.
+
+## Cambridge 0862 Stage 8 · Gradient and intersections · 11 December 2026
+
+Card G8 from prompt 7 updates [Gradient, intercepts and graph stories](http://127.0.0.1:3197/courses/maths4u-0862-stage-8/topics/lower-0862-s8-straight-lines#gradient) in `0862-s8-sequences-graphs@1.1.0`. Pupils start from plotting points from a table. For 8As.06 they relate integer gradients and intercepts to steady rates and starting positions. For 8As.07 they explain why the lines meet or stay apart and read a time and a position with units. Constant rates and a shared time origin keep the model within Stage 8.
+
+The lab reuses the 0580 line-intersection calculation and plot. Pupils predict the outcome, then compare the graph and time table for a catch, parallel lines and an exact finish. The independent camera check asks for change per second from two observations. Four original written tasks and four fresh versions cover recovering an intercept, challenging an interpretation, designing two lines and using a falling line for movement towards the start. The lesson links back to the Stage 7 journey graph for the following week.
+
+The isolated import preserved 140 prior tasks, versions and mappings, three lesson records and all ten checked groups of progress and assessment rows. Replay returned `ALREADY_APPLIED` with 148 skips. Twenty-five focused tests, independent arithmetic and rubric checks, TypeScript and ESLint passed.
+
+Chromium verified the guest at 375 px and the student at 1280 px, including graph scales, reconstructed coordinates, touch and keyboard operation, exact checkpoint feedback and saved evidence, fresh written practice, Classroom Mode and View as student. The original 0580 interactive rates chart still passed. The revision sheet printed as one A4 page.
