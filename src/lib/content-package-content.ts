@@ -246,6 +246,7 @@ import igcseRatioProportionStage12G from "../../content/original/0580/ratio-prop
 import igcseLimitsOfAccuracy from "../../content/original/0580/limits-of-accuracy-v1.json";
 import igcseLimitsOfAccuracyStage12G from "../../content/original/0580/limits-of-accuracy-stage12g-bank.json";
 import stage7NumberCalculation from "../../content/original/0862/stage-7-number-calculation-v1.json";
+import stage7NumberClarity from "../../content/original/0862/stage-7-number-clarity-bank.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
 import stage7FractionsRatio from "../../content/original/0862/stage-7-fractions-ratio-v1.json";
@@ -607,7 +608,17 @@ bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.cu
   }),
   assets: mensurationEdition.current.assets!.map(asset=>mensurationDiagramPatches.get(asset.question_uid)?.asset ?? asset),
 }));
-const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
+const stage7NumberClarityRevision = reviseQuestionBank(stage7NumberCalculation, {
+  version: stage7NumberClarity.clarityVersion,
+  questions: stage7NumberClarity.updatedQuestions,
+});
+bankRevisions.set(stage7NumberCalculation.key, reviseLearningChapter(stage7NumberClarityRevision.current, {
+  version: stage7NumberClarity.version,
+  lessons: stage7NumberCalculation.lessons,
+  questions: stage7NumberClarity.questions,
+  retiredQuestions: [], preserveAllQuestions: true,
+}));
+const revisionHistory: BankRevision[]=[...bankRevisions.values(), stage7NumberClarityRevision, mensurationEdition, p3DifferentiationRevision, p3IntegrationRevision, p3DifferentialEquationsRevision,
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
   ratioPilotRevision, addmathsRootsRevision, addmathsRootsExtensionRevision, addmathsTurningPointRevision, addmathsSketchRangeRevision,
