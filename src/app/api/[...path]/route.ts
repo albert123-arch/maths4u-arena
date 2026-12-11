@@ -379,8 +379,12 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if(parts.length===2&&method==="GET")return json(await contentPackageStatus(actor));
       const key=parts[2];
       if(parts.length===4&&method==="POST"){
-        if(parts[3]==="dry-run")return json(await planContentPackage(actor,key));
-        if(parts[3]==="apply")return json(await applyContentPackage(actor,key,input));
+        if(parts[3]==="dry-run"||parts[3]==="apply"){
+          const version = url.searchParams.get("version") ?? undefined;
+          ensure(version === undefined || (key === "0580-mensuration" && version === "1.3.0"),400,"INVALID_PACKAGE_VERSION");
+          if(parts[3]==="dry-run")return json(await planContentPackage(actor,key,version));
+          return json(await applyContentPackage(actor,key,input,version));
+        }
         if(parts[3]==="state")return json(await changeContentPackage(actor,key,input));
       }
       if(parts.length===5&&parts[3]==="lessons"&&method==="GET"){

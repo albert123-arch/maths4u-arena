@@ -7,7 +7,9 @@ test('three-variable planes preserve old polynomial keys and the independent exa
  const f={key:'plane',label:'Plane equation',type:'equation',variables:['x','y','z'],expected:'x-7*y-5*z+9'};
  for(const v of ['x-7y-5z=-9','-2x+14y+10z=18','(x-7y-5z)/2=-9/2','sqrt(2)*(x-7y-5z)=-9sqrt(2)'])assert(checkExact(f,v),v);
  for(const v of ['x-7y+5z=-9','x-7y-5z=9','0=0','x-7y-5z+xyz=-9'])assert(!checkExact(f,v),v);
- assert.throws(()=>polynomialKey('z^7',['x','y','z']));assert.throws(()=>polynomialKey('w',['x','y','z','w']));
+ assert.throws(()=>polynomialKey('z^7',['x','y','z']));
+ assert.deepEqual(polynomialKey('w',['x','y','z','w']),[[2401,[[1,'1','1']]]]);
+ assert.throws(()=>polynomialKey('v',['x','y','z','w','v']));
 });
 test('a geometric normal accepts nonzero parallel vectors, while a unit normal also enforces length one',()=>{
  const f={key:'normal',label:'Normal vector',type:'matrix',rows:3,columns:1,vectorMode:'direction' as const,expected:'2;-1;2'};

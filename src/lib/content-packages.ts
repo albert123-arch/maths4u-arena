@@ -115,8 +115,7 @@ async function plan(client:Client,p:ContentPackage){
   const installed=state?{state:state.state,version:state.version,fingerprint:state.fingerprint}:null;
   return {key:p.key,version:p.version,fingerprint,token,state:release?"ALREADY_APPLIED":"DRY_RUN",create,update,skip,retire,retiredProgress,lessonChanges,installed};
 }
-/** A trusted maintenance caller may explicitly install a known intermediate
- * edition. Public API callers still select the latest; tokens bind the edition. */
+/** Maintenance callers can select a known edition. Dry-run tokens bind the edition. */
 export async function planContentPackage(actor:Actor,key:string,version?:string){permit(actor);return plan(db(),contentPackage(key,version));}
 export async function applyContentPackage(actor:Actor,key:string,input:unknown,version?:string){
   permit(actor);const {token}=z.object({token:z.string().length(64)}).strict().parse(input),p=contentPackage(key,version);
