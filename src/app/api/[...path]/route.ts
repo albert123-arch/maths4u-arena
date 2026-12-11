@@ -103,6 +103,10 @@ const staffStudyPapers = new Map([
     anchor: "igcse-0580-tv-translations", packageKey: "0580-transformations-vectors", version: "1.1.0",
     load: () => import("../../../../content/original/0580/transformations-vectors-stage12g-assessments.json"),
   }],
+  ["learning/probability-assessments", {
+    anchor: "igcse-0580-prob-single-events", packageKey: "0580-probability", version: "1.1.0",
+    load: () => import("../../../../content/original/0580/probability-stage12g-assessments.json"),
+  }],
 ]);
 async function dispatch(request: Request, context: { params: Promise<{ path: string[] }> }) {
   let administrative = false;
@@ -210,7 +214,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       ensure(published?.packageKey && published.version === url.searchParams.get("version"), 404, "NOT_FOUND");
       await assertLessonVisible(null, published.lessonId);
       const paper = (published.packageKey === "0580-mensuration" || published.packageKey === "0580-trigonometry"
-        || published.packageKey === "0580-transformations-vectors") && igcsePaperFilter(published)
+        || published.packageKey === "0580-transformations-vectors" || published.packageKey === "0580-probability") && igcsePaperFilter(published)
         ? igcsePaperNumbers.find(n => String(n) === url.searchParams.get("paper")) : undefined;
       if (url.searchParams.get("batch") === "1") {
         ensure(usesExamQuestionViewer(published), 404, "NOT_FOUND");

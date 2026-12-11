@@ -1,0 +1,859 @@
+{
+  "igcse-0580-prob-single-events": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-single-events-owner",
+        "title": "Single events and complements",
+        "label": "Single events and complements",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Probability is a number between 0 and 1.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Probability is a number between 0 and 1.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[0\\le P(A)\\le1,\\quad P(A\\prime)=1-P(A)\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>For equally likely outcomes, divide the number of favourable outcomes by the total number of outcomes.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>A complement contains every outcome not in the named event. Its probability is 1 minus the original probability.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Use the same whole when comparing fractions, decimals and percentages. Impossible = 0; certain = 1.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-single-events-lab",
+            "model": "single-events",
+            "title": "Single events and complements explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Counting colours rather than individual equally likely objects.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check the answer is in [0, 1]. A probability of 0.25 is the same as \\(\\frac{1}{4}\\) or \\(25\\%\\).</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Find a probability",
+        "question": "<p>A pouch contains 2 green and 12 purple tokens. One token is taken at random. Find the probability of taking a green token.</p>",
+        "solution": [
+          "<p>There are \\(2+12=14\\) equally likely tokens.</p>",
+          "<p>There are 2 favourable tokens.</p>",
+          "<p>Probability = \\(\\frac{2}{14}\\) = \\(\\frac{1}{7}\\).</p>"
+        ]
+      },
+      {
+        "title": "Find the number of outcomes",
+        "question": "<p>A box contains 200 equally likely cards. The probability of selecting a star is \\(\\frac{1}{5}\\). How many cards show a star?</p>",
+        "solution": [
+          "<p>Number of stars = total × probability.</p>",
+          "<p>200 × \\(\\frac{1}{5}\\) = 40.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Where can a probability sit?</h2><p>A probability measures how likely one named event is. A value of 0 means impossible, \\(\\frac{1}{2}\\) means an even chance, and 1 means certain.</p><p>Check the outcome described before judging its chance. The same probability can be written in different ways, such as \\(\\frac{1}{4}=0.25=25\\%\\).</p><h2>What goes in the denominator?</h2><p>When the individual outcomes are equally likely, use \\(\\frac{\\text{number of favourable outcomes}}{\\text{number of all possible outcomes}}\\).</p><p>Count everything that might be chosen. Then count the items that match the event. Read each relevant row of a frequency table.</p><h2>How can I find the chance of the opposite?</h2><p>An event and its complement cover every outcome. Their probabilities add to 1.</p><p>Find the chance of the easier event, then subtract it from 1 where the question asks for its complement. If a table of distinct outcomes has one missing probability, subtract all the given probabilities from 1.</p><h2>Quick worked example</h2><p>A machine assigns integers from 1 to 6, each equally likely. Consider the event that the selected number is at most 6. Which description matches the event?</p><ol type=\"A\"><li>Certain</li><li>Impossible</li><li>Unlikely, but possible</li><li>Equally likely to happen or not happen</li></ol><p>Every possible outcome meets the event.</p><p>Its position on the scale is \\(1\\). This means certain.</p><p><img src=\"/assets/study/0580/probability/probability-scale.svg\" width=\"260\" alt=\"A probability scale from zero, impossible, to one, certain, via one half, an even chance.\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check the answer is in [0, 1]. A probability of 0.25 is the same as \\(\\frac{1}{4}\\) or \\(25\\%\\).</p>"
+    }
+  },
+  "igcse-0580-prob-relative-frequency": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-relative-frequency-owner",
+        "title": "Relative and expected frequencies",
+        "label": "Relative and expected frequencies",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>An observed proportion is an estimate, not a guarantee.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>An observed proportion is an estimate, not a guarantee.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\text{relative frequency}=\\frac{f}{n},\\quad \\text{expected frequency}=np\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>Relative frequency = observed successes / number of trials. Expected frequency = number of future trials × estimated or theoretical probability.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>For a fair die or equal-sector spinner, the individual faces or sectors are equally likely. A repeated label can have a higher probability; unequal sectors are weighted by angle. Bias favours particular outcomes beyond the stated model. Random does not mean every short run is balanced. A larger sample is usually more stable, but is not guaranteed to be closer.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Use the known theoretical probability if supplied; otherwise use observed data to estimate. Keep exact fractions until the last calculation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-relative-frequency-lab",
+            "model": "relative-frequency",
+            "title": "Relative and expected frequencies explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reporting a probability as a frequency, or claiming the predicted count must occur.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Explain uncertainty: the expected count is an average prediction, not an exact promise.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Estimate a probability",
+        "question": "<p>A button is pressed 200 times. It lights up on 190 presses. Estimate the probability that it lights up on the next press.</p>",
+        "solution": [
+          "<p>Relative frequency = \\(\\frac{190}{200}\\) = \\(\\frac{19}{20}\\).</p>",
+          "<p>This is an estimate, not a guarantee.</p>"
+        ]
+      },
+      {
+        "title": "Compare expectation and observation",
+        "question": "<p>A fair spinner has 5 equal sectors, two marked A. In 1200 spins, the spinner lands on A 1128 times. Find the expected number of A outcomes for a fair spinner, and the observed relative frequency.</p>",
+        "solution": [
+          "<p>Theoretical probability = \\(\\frac{2}{5}\\), so expected count = 1200 × \\(\\frac{2}{5}\\) = 480.</p>",
+          "<p>Observed relative frequency = \\(\\frac{1128}{1200}\\) = \\(\\frac{47}{50}\\).</p>",
+          "<p>The difference alone does not establish bias.</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do the results estimate probability?</h2><p>Relative frequency is the proportion of actual trials in which an event occurred. It estimates the chance under similar conditions.</p><p>Divide the observed success count by the number of trials. To pool comparable results, add the successes and add the trial totals before dividing.</p><h2>How do I turn a chance into an expected count?</h2><p>The expected frequency is \\(\\text{number of trials}\\times\\text{probability per trial}\\).</p><p>Identify the event, check which trials are being predicted, then multiply the future trial count by the chance per trial.</p><h2>Do unequal counts prove a process is biased?</h2><p>A fair two-outcome model gives the two named outcomes equal chances. Random outcomes can still produce different observed counts.</p><p>Use randomly chosen trials under consistent conditions. Collect comparable evidence before concluding that one outcome is favoured.</p><h2>Quick worked example</h2><p>A paper propeller lands upright in 21 of 87 trials. Use relative frequency to estimate the probability of an upright landing. Give an exact fraction or decimal.</p><p>Use the observed results. Divide upright landings by the total number of trials, including unsuccessful landings.</p><p>This estimates the chance in similar trials. Repeating the experiment may give a different observed relative frequency.</p><p>The answer is \\(\\frac{7}{29}\\).</p><p><img src=\"/assets/study/0580/probability/observed-frequency.svg\" width=\"260\" alt=\"Upright: 21; Other: 66\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Explain uncertainty: the expected count is an average prediction, not an exact promise.</p>"
+    }
+  },
+  "igcse-0580-prob-sample-spaces": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-sample-spaces-owner",
+        "title": "Sample space diagrams",
+        "label": "Sample space diagrams",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>List ordered outcomes exactly once.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>List ordered outcomes exactly once.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P(A)=\\frac{\\text{favourable outcomes}}{\\text{all outcomes}}\\quad(\\text{equally likely})\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>Place outcomes of the first experiment on one axis and outcomes of the second on the other. Each cell represents one ordered pair.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>If all cells are equally likely, count selected cells and divide by the full number of cells. If they are not equally likely, count-based probability is not valid; use weights or a tree.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Translate exactly one, at least one, both and neither before counting. A sum and a product are different events.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-sample-spaces-lab",
+            "model": "sample-spaces",
+            "title": "Sample space diagrams explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Treating \\((1, 3)\\) and \\((3, 1)\\) as one outcome.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check every row and column and include boundary values when the wording says at least.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Select outcomes in a sample space",
+        "question": "<p>Two independent fair spinners are numbered 1 to 5 and 1 to 6. Spin each once. Select every cell for which the sum is 9. Find the probability.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-03-w001.svg\" alt=\"Sample space of ordered outcomes\" width=\"620\" height=\"280\"></figure>",
+        "solution": [
+          "<p>The grid contains 5 × \\(6 = 30\\) equally likely ordered outcomes.</p>",
+          "<p>The number meeting the condition is 3.</p>",
+          "<p>Probability = \\(\\frac{3}{30}\\) = \\(\\frac{1}{10}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-03-w001_answer.svg\" alt=\"Completed sample space of ordered outcomes\" width=\"620\" height=\"280\"></figure>"
+        ]
+      },
+      {
+        "title": "Select outcomes in a sample space",
+        "question": "<p>Two independent fair spinners are numbered 1 to 6 and 1 to 6. Spin each once. Select every cell for which the numbers are equal. Find the probability.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-03-w004.svg\" alt=\"Sample space of ordered outcomes\" width=\"620\" height=\"319\"></figure>",
+        "solution": [
+          "<p>The grid contains 6 × \\(6 = 36\\) equally likely ordered outcomes.</p>",
+          "<p>The number meeting the condition is 6.</p>",
+          "<p>Probability = \\(\\frac{6}{36}\\) = \\(\\frac{1}{6}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-03-w004_answer.svg\" alt=\"Completed sample space of ordered outcomes\" width=\"620\" height=\"319\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I make a sample-space grid?</h2><p>Write first outcomes down the side and second outcomes across the top. Each cell represents one ordered pair.</p><p>Enter the sum or product in every cell if the question asks for one. When the pairs have equal chances, count matching cells and divide by all cells.</p><h2>Which outcomes meet the wording?</h2><p>‘Greater than’ leaves out equality. ‘At least’ includes equality.</p><p>Mark all satisfying cells before counting. Leave unmatched cells in the total number of outcomes.</p><h2>Can the same label occur twice?</h2><p>Replacing the first item makes it available again for the second draw.</p><p>List the same choices for both draws. Include the diagonal of equal labels when suitable, then test the condition.</p><h2>Quick worked example</h2><p>A fair spinner is numbered 4 to 6. A second fair spinner is numbered 7 to 10. The spins are independent. Find the probability that the two numbers add to 14. Give an exact fraction or decimal.</p><table><caption>Totals from the two spinners</caption><thead><tr><th scope=\"col\">First / second</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">4</th><td>11</td><td>12</td><td>13</td><td>14</td></tr><tr><th scope=\"row\">5</th><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><th scope=\"row\">6</th><td>13</td><td>14</td><td>15</td><td>16</td></tr></tbody></table><p>There are 3 choices for the first spinner and 4 for the second, giving 12 equally likely pairs.</p><p>Exactly 3 ordered pairs give the required total. Count those cells in the grid.</p><p>The answer is \\(\\frac{1}{4}\\).</p><p><img src=\"/assets/study/0580/probability/spinner-sample-space.svg\" width=\"260\" alt=\"Two fair spinners. First: 4, 5, 6. Second: 7, 8, 9, 10.\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check every row and column and include boundary values when the wording says at least.</p>"
+    }
+  },
+  "igcse-0580-prob-two-set-venn": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-two-set-venn-owner",
+        "title": "Two-set Venn diagrams",
+        "label": "Two-set Venn diagrams",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Each person belongs in exactly one disjoint region.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Each person belongs in exactly one disjoint region.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[n(A\\cup B)=n(A)+n(B)-n(A\\cap B)\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>Start with the overlap. Subtract it from each set total to obtain the two only-regions. The remainder lies outside both circles.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>Both means the overlap. At least one includes all three interior regions. Exactly one excludes the overlap. Neither is outside both circles.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Count selected regions and divide by the total population. A Venn diagram does not imply that the events are independent.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-two-set-venn-lab",
+            "model": "two-set-venn",
+            "title": "Two-set Venn diagrams explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding both set totals and counting the overlap twice.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check that the four region counts sum to the total, and that all counts are non-negative.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a Venn diagram",
+        "question": "<p>A survey of 35 people records membership of clubs A and B. 12 are in A, 19 are in B and 6 are in both A and B. Complete every region of the Venn diagram. One person is selected at random. Find the probability that the person is in both clubs.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-04-w001.svg\" alt=\"Venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>",
+        "solution": [
+          "<p>Overlap = 6. A only = 12 − \\(6 = 6\\). B only = 19 − \\(6 = 13\\). Outside = 35 − (6 + 13 + 6) = 10.</p>",
+          "<p>Fill disjoint regions: Neither: 10; A and not B: 6; not A and B: 13; A and B: 6.</p>",
+          "<p>Favourable count = 6; whole sample count = 35.</p>",
+          "<p>Probability = \\(\\frac{6}{35}\\) = \\(\\frac{6}{35}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-04-w001_answer.svg\" alt=\"Completed venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>"
+        ]
+      },
+      {
+        "title": "Complete a Venn diagram",
+        "question": "<p>A survey of 27 people records membership of clubs A and B. 11 are in A, 11 are in B and 3 are in both A and B. Complete every region of the Venn diagram. One person is selected at random. Find the probability that the person is in neither club.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-04-w004.svg\" alt=\"Venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>",
+        "solution": [
+          "<p>Overlap = 3. A only = 11 − \\(3 = 8\\). B only = 11 − \\(3 = 8\\). Outside = 27 − (8 + 8 + 3) = 8.</p>",
+          "<p>Fill disjoint regions: Neither: 8; A and not B: 8; not A and B: 8; A and B: 3.</p>",
+          "<p>Favourable count = 8; whole sample count = 27.</p>",
+          "<p>Probability = \\(\\frac{8}{27}\\) = \\(\\frac{8}{27}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-04-w004_answer.svg\" alt=\"Completed venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What belongs in each of the four regions?</h2><p>The overlap holds people belonging to both sets. Each single-set region contains only members who are absent from the other set.</p><p>Put the given shared count in the overlap first. Subtract it from each full set total to get the two single-set regions.</p><h2>Where does ‘neither’ go?</h2><p>The area inside the rectangle and outside both circles represents members of neither named set.</p><p>Count all three occupied circle regions once each. Subtract their combined number from the survey total.</p><h2>How is exactly one different from at least one?</h2><p>Exactly one keeps the two single-set regions. At least one includes the overlap as well.</p><p>Mark every qualifying region first, then add its counts and use the total population as the denominator.</p><h2>Quick worked example</h2><p>At a school, 23 students attend Art, 22 attend Coding and 7 attend both clubs. There are 46 students altogether. One is chosen at random. Find the probability that this student attends at least one of these clubs. Give an exact fraction or decimal.</p><p>Adding the two group totals counts the 7 students in both groups twice. Subtract their overlap once.</p><p>Use 38 students who attend at least one club out of 46.</p><p>The answer is \\(\\frac{19}{23}\\).</p><p><img src=\"/assets/study/0580/probability/two-set-regions.svg\" width=\"260\" alt=\"Art only 16; both 7; Coding only 15; neither 8.\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check that the four region counts sum to the total, and that all counts are non-negative.</p>"
+    }
+  },
+  "igcse-0580-prob-trees-with-replacement": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-trees-with-replacement-owner",
+        "title": "Tree diagrams with replacement",
+        "label": "Tree diagrams with replacement",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "core",
+        "paperNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "intro": "<p>Multiply along one complete path; add mutually exclusive paths.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Multiply along one complete path; add mutually exclusive paths.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P(\\text{path})=p_1p_2\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>With replacement, the object goes back before the next draw. Branch probabilities for the same draw remain unchanged in a fixed bag. Separate independent experiments may have different probabilities.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>Each node has outgoing probabilities summing to 1. Put event labels at branch ends and probabilities along the branches.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Exactly one success includes success-failure and failure-success. For at least one success, subtract the no-success probability from 1 or add all successful paths.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-trees-with-replacement-lab",
+            "model": "trees-with-replacement",
+            "title": "Tree diagrams with replacement explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Adding branch probabilities along a path, or ignoring the other order.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check that all terminal path probabilities sum to 1.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a probability tree",
+        "question": "<p>A bag contains 4 red and 8 blue counters. Two counters are drawn at random with replacement after the first draw. Complete the missing branch probabilities. Select all paths for which both outcomes are red. Find the probability of this event.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-05-w001.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Each split sums to 1. First split: \\(\\frac{1}{3}\\), \\(\\frac{2}{3}\\). Second split after red: \\(\\frac{1}{3}\\), \\(\\frac{2}{3}\\); after blue: \\(\\frac{1}{3}\\), \\(\\frac{2}{3}\\).</p>",
+          "<p>Multiply along each selected path: red → red = \\(\\frac{1}{9}\\).</p>",
+          "<p>Add the disjoint path probabilities: \\(\\frac{1}{9}\\) = \\(\\frac{1}{9}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-05-w001_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      },
+      {
+        "title": "Complete a probability tree",
+        "question": "<p>A bag contains 9 red and 2 blue counters. Two counters are drawn at random with replacement after the first draw. Complete the missing branch probabilities. Select all paths for which the two outcomes are the same. Find the probability of this event.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-05-w004.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Each split sums to 1. First split: \\(\\frac{9}{11}\\), \\(\\frac{2}{11}\\). Second split after red: \\(\\frac{9}{11}\\), \\(\\frac{2}{11}\\); after blue: \\(\\frac{9}{11}\\), \\(\\frac{2}{11}\\).</p>",
+          "<p>Multiply along each selected path: red → red = \\(\\frac{81}{121}\\); blue → blue = \\(\\frac{4}{121}\\).</p>",
+          "<p>Add the disjoint path probabilities: \\(\\frac{81}{121}\\) + \\(\\frac{4}{121}\\) = \\(\\frac{85}{121}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-05-w004_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What changes when I put the first item back?</h2><p>With replacement, the first item is returned before the next selection. The second draw uses the original counts.</p><p>Draw two first branches. From the end of each branch, draw the next possibilities. Each split shows chances out of the full count for that draw.</p><h2>Where do I multiply the branch probabilities?</h2><p>A complete outcome is a path from the start of the tree to one end.</p><p>Choose the required first branch and second branch. Multiply their probabilities. Read both results in order.</p><h2>When do I add path probabilities?</h2><p>Two different complete paths cannot both occur on one run. Add their probabilities when either path qualifies.</p><p>List blue then amber and amber then blue separately for exactly one blue. For at least one blue you can subtract the all-amber path from 1.</p><h2>Quick worked example</h2><p>A bag contains 12 blue discs and 20 amber discs. Two discs are drawn at random. The first is replaced before the second draw. Find the probability that both discs are blue. Give an exact fraction or decimal.</p><p><img src=\"/assets/study/0580/probability/audit-tree-9fca772d9dd3.svg\" alt=\"First stage, Blue: 12 out of 32, Amber: 20 out of 32. After Blue, Blue: 12 out of 32, Amber: 20 out of 32. After Amber, Blue: 12 out of 32, Amber: 20 out of 32.\" width=\"300\" height=\"201\"></p><p>The first disc is put back. The branch counts stay the same.</p><p>The blue-then-blue path is \\(\\frac{12}{32}\\) multiplied by \\(\\frac{12}{32}\\).</p><p>The answer is \\(\\frac{9}{64}\\).</p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check that all terminal path probabilities sum to 1.</p>"
+    }
+  },
+  "igcse-0580-prob-extended-venn": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-extended-venn-owner",
+        "title": "Extended Venn diagrams",
+        "label": "Extended Venn diagrams",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Use disjoint regions to interpret set notation.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Use disjoint regions to interpret set notation.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P(A\\cap B)=\\frac{n(A\\cap B)}{n(\\xi)},\\quad P(A\\cup B)=\\frac{n(A\\cup B)}{n(\\xi)}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>The intersection is AND, the union is inclusive OR, and a complement is everything outside the specified set within the universal set.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>For three-set diagrams begin with the central triple intersection, then pair-only regions, then single-only regions, and finally the outside region. Pair totals include the triple overlap.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>The selected disjoint region counts form the numerator; divide by the population. For a conditional question, restrict the population first.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-extended-venn-lab",
+            "model": "extended-venn",
+            "title": "Extended Venn diagrams explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Confusing \\(A \\cap  B\\) with \\(A \\cup  B\\), or counting the central region repeatedly.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check each set total by adding every region it contains.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a Venn diagram",
+        "question": "<p>A survey of 28 people records membership of clubs A and B. 18 are in A, 11 are in B and 8 are in both A and B. Complete every region of the Venn diagram. One person is selected at random. Find the probability that the person belongs to \\(A \\cap  B\\).</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-06-w001.svg\" alt=\"Venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>",
+        "solution": [
+          "<p>Overlap = 8. A only = 18 − \\(8 = 10\\). B only = 11 − \\(8 = 3\\). Outside = 28 − (10 + 3 + 8) = 7.</p>",
+          "<p>Fill disjoint regions: Neither: 7; A and not B: 10; not A and B: 3; A and B: 8.</p>",
+          "<p>Favourable count = 8; whole sample count = 28.</p>",
+          "<p>Probability = \\(\\frac{8}{28}\\) = \\(\\frac{2}{7}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-06-w001_answer.svg\" alt=\"Completed venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>"
+        ]
+      },
+      {
+        "title": "Complete a Venn diagram",
+        "question": "<p>A survey of 56 people records membership of clubs A and B and C. 24 are in A, 28 are in B and 15 are in both A and B. 27 are in C, 14 are in both A and C, 18 are in both B and C, and 11 are in all three clubs. Pair totals include people in all three. Complete every region of the Venn diagram. One person is selected at random. Find the probability that the person is in A but not C.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-06-w004.svg\" alt=\"Venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>",
+        "solution": [
+          "<p>Place the triple overlap first. Subtract it from each pair total to obtain pair-only counts; then subtract all relevant overlaps from each individual set total.</p>",
+          "<p>Fill disjoint regions: Outside all sets: 13; A and not B and not C: 6; not A and B and not C: 6; A and B and not C: 4; not A and not B and C: 6; A and not B and C: 3; not A and B and C: 7; A and B and C: 11.</p>",
+          "<p>Favourable count = 10; whole sample count = 56.</p>",
+          "<p>Probability = \\(\\frac{10}{56}\\) = \\(\\frac{5}{28}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-06-w004_answer.svg\" alt=\"Completed venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do the symbols tell me which regions to use?</h2><p>\\(A\\cap B\\) means in both A and B. \\(A\\cup B\\) means in A or B or both. \\(A'\\) means outside A.</p><p>Read the symbol as words, select the regions, then divide their counts by everyone in the universal set.</p><h2>How do I read an overlap when there are three sets?</h2><p>The region inside all three circles also belongs to each pairwise intersection.</p><p>Trace both requested boundaries. Every part inside both circles is included unless the question adds ‘only’.</p><h2>Which regions meet a longer event description?</h2><p>With three sets, use the eight separate regions, including the outside and the central regions.</p><p>Translate the description into a list of qualifying regions before adding. Exactly one keeps three single-set regions.</p><h2>Quick worked example</h2><p>One person is selected at random from the groups in the diagram below. Find \\(P(A\\cap B)\\). Give an exact fraction or decimal.</p><p>Everyone in both A and B also includes those in all three sets. Add the two relevant regions.</p><p>There are 5 people in the stated event out of 46.</p><p>The answer is \\(\\frac{5}{46}\\).</p><p><img src=\"/assets/study/0580/probability/three-set-regions.svg\" width=\"260\" alt=\"None: 6; A only: 7; B only: 5; C only: 14; A and B only: 2; A and C only: 5; B and C only: 4; All three: 3\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check each set total by adding every region it contains.</p>"
+    }
+  },
+  "igcse-0580-prob-trees-without-replacement": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-trees-without-replacement-owner",
+        "title": "Tree diagrams without replacement",
+        "label": "Tree diagrams without replacement",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Without replacement, the second draw depends on the first.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Without replacement, the second draw depends on the first.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[P(RR)=\\frac{r}{r+b}\\times\\frac{r-1}{r+b-1}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>After the first draw the total decreases by one, and the count of the selected colour decreases by one. Recompute both second-stage branches separately.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>Multiply the probabilities on each complete path. When a path is impossible its probability is zero.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>For different colours, include both orders. If there are three draws, update counts at each stage.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-trees-without-replacement-lab",
+            "model": "trees-without-replacement",
+            "title": "Tree diagrams without replacement explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Reusing the first-draw denominator or subtracting one from both colours.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Check every split sums to 1 and retain fractions until the end.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Complete a probability tree",
+        "question": "<p>A bag contains 11 red and 8 blue counters. Two counters are drawn at random without replacement. Complete the missing branch probabilities. Select all paths for which both outcomes are red. Find the probability of this event.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-07-w001.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Each split sums to 1. First split: \\(\\frac{11}{19}\\), \\(\\frac{8}{19}\\). Second split after red: \\(\\frac{5}{9}\\), \\(\\frac{4}{9}\\); after blue: \\(\\frac{11}{18}\\), \\(\\frac{7}{18}\\).</p>",
+          "<p>Multiply along each selected path: red → red = \\(\\frac{55}{171}\\).</p>",
+          "<p>Add the disjoint path probabilities: \\(\\frac{55}{171}\\) = \\(\\frac{55}{171}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-07-w001_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      },
+      {
+        "title": "Complete a probability tree",
+        "question": "<p>A bag contains 3 red and 4 blue counters. Two counters are drawn at random without replacement. Complete the missing branch probabilities. Select all paths for which the two outcomes are the same. Find the probability of this event.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-07-w004.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Each split sums to 1. First split: \\(\\frac{3}{7}\\), \\(\\frac{4}{7}\\). Second split after red: \\(\\frac{1}{3}\\), \\(\\frac{2}{3}\\); after blue: \\(\\frac{1}{2}\\), \\(\\frac{1}{2}\\).</p>",
+          "<p>Multiply along each selected path: red → red = \\(\\frac{1}{7}\\); blue → blue = \\(\\frac{2}{7}\\).</p>",
+          "<p>Add the disjoint path probabilities: \\(\\frac{1}{7}\\) + \\(\\frac{2}{7}\\) = \\(\\frac{3}{7}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-07-w004_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I change the counts on each branch?</h2><p>If the first item stays out, the next draw is from one fewer item. Only the count for the colour drawn drops.</p><p>After blue, reduce the blue count and the total. After amber, reduce the amber count and the total.</p><h2>How do I complete an incomplete split?</h2><p>The two outgoing branches from one node describe all results for the next draw from that state.</p><p>Use the remaining counts, or subtract the other probability at the same split from 1.</p><h2>Does the order change which paths to keep?</h2><p>Exactly one blue can occur as blue then amber or amber then blue. Both count.</p><p>Calculate each ordered path with the appropriate updated row. For at least one blue, the all-amber path gives a quicker complement.</p><h2>Quick worked example</h2><p>A bag contains 8 blue discs and 9 amber discs. Two discs are drawn at random. The first is set aside and is not replaced before the second draw. Find the probability that both discs are blue. Give an exact fraction or decimal.</p><p><img src=\"/assets/study/0580/probability/audit-tree-a5cb0584d7f2.svg\" alt=\"First stage, Blue: 8 out of 17, Amber: 9 out of 17. After Blue, Blue: 7 out of 16, Amber: 9 out of 16. After Amber, Blue: 8 out of 16, Amber: 8 out of 16.\" width=\"300\" height=\"201\"></p><p>The second draw has 16 discs. Reduce the count of the first colour by one.</p><p>The blue-then-blue path is \\(\\frac{8}{17}\\) multiplied by \\(\\frac{7}{16}\\).</p><p>The answer is \\(\\frac{7}{34}\\).</p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Check every split sums to 1 and retain fractions until the end.</p>"
+    }
+  },
+  "igcse-0580-prob-conditional-groups": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-conditional-groups-owner",
+        "title": "Conditional probability from groups",
+        "label": "Conditional probability from groups",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Known information changes the group you are choosing from.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Known information changes the group you are choosing from.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\text{probability within group}=\\frac{\\text{favourable within group}}{\\text{size of group}}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>Read the condition first. Circle or highlight only the row, column or Venn regions satisfying it.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>Count favourable outcomes within that restricted group. Divide by the restricted group total, not the original survey size.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>If the condition is NOT A, use the regions outside A. A conditional question can be read directly from counts, without formal notation.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-conditional-groups-lab",
+            "model": "conditional-groups",
+            "title": "Conditional probability from groups explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using the overall total as the denominator.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>A different condition may produce a different answer even when the intersection stays the same.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Restrict to the known group",
+        "question": "<p>A survey of 29 people records membership of clubs A and B. 17 are in A, 15 are in B and 7 are in both A and B. Complete every region of the Venn diagram. One person is selected at random. Find the probability that the person is in B, given that the person is in A.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-08-w001.svg\" alt=\"Venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>",
+        "solution": [
+          "<p>Overlap = 7. A only = 17 − \\(7 = 10\\). B only = 15 − \\(7 = 8\\). Outside = 29 − (10 + 8 + 7) = 4.</p>",
+          "<p>Fill disjoint regions: Neither: 4; A and not B: 10; not A and B: 8; A and B: 7.</p>",
+          "<p>Favourable count = 7; restricted group count = 17.</p>",
+          "<p>Probability = \\(\\frac{7}{17}\\) = \\(\\frac{7}{17}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-08-w001_answer.svg\" alt=\"Completed venn diagram of disjoint regions\" width=\"620\" height=\"305\"></figure>"
+        ]
+      },
+      {
+        "title": "Restrict to the known group",
+        "question": "<p>A survey of 28 students records chess club membership and travel by bus. Complete the two-way table using the totals. Select the cells satisfying the known condition. One person is selected at random. Find the probability that the person travels by bus, given that the person does not play chess.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-08-w004.svg\" alt=\"Two-way frequency table\" width=\"620\" height=\"230\"></figure>",
+        "solution": [
+          "<p>Fill disjoint regions: Neither: 7; A and not B: 6; not A and B: 3; A and B: 12.</p>",
+          "<p>Favourable count = 3; restricted group count = 10.</p>",
+          "<p>Probability = \\(\\frac{3}{10}\\) = \\(\\frac{3}{10}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-08-w004_answer.svg\" alt=\"Completed two-way frequency table\" width=\"620\" height=\"230\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How does known information change the total?</h2><p>‘It is known that’ gives information about the selected person. Restrict the possible outcomes to everyone who meets that information.</p><p>In a Venn diagram, keep the whole circle for the given group. Count the qualifying region inside that circle.</p><h2>Which row or column becomes the new sample space?</h2><p>One cell of a two-way table meets both a row description and a column description. The margin of the given group is the denominator.</p><p>Underline the information already known. Follow its row or column to the margin, then read the shared cell.</p><h2>What if the condition says ‘not’?</h2><p>The new total can comprise more than one region. Given ‘not in Art’, every region outside Art remains possible.</p><p>Trace or list the regions that survive the condition. Within that list, count only the regions answering the question.</p><h2>Quick worked example</h2><p>A group has 30 students. 23 attend Art, 10 attend Coding and 4 attend both. One student is chosen at random from the group. It is known that this student attends Art. Find the probability the student also attends Coding. Give an exact fraction or decimal.</p><p>Keep only the Art circle. It has 23 possible students.</p><p>Within that circle, 4 attend Coding as well.</p><p>The answer is \\(\\frac{4}{23}\\).</p><p><img src=\"/assets/study/0580/probability/given-venn.svg\" width=\"260\" alt=\"Art only 19; both 4; Coding only 6; neither 1. The Art circle is highlighted.\"></p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>A different condition may produce a different answer even when the intersection stays the same.</p>"
+    }
+  },
+  "igcse-0580-prob-conditional-trees": {
+    "sections": [
+      {
+        "id": "igcse-0580-prob-conditional-trees-owner",
+        "title": "Conditional probability from trees",
+        "label": "Conditional probability from trees",
+        "minutes": 24,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Conditioning on a later outcome means comparing complete paths.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>Conditioning on a later outcome means comparing complete paths.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<p>\\[\\frac{\\text{probability of favourable paths within group}}{\\text{probability of all paths in group}}\\]</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Understand",
+            "html": "<p>Compute the probability of every terminal path. Select all paths consistent with the known outcome, then sum their probabilities.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Build the representation",
+            "html": "<p>The numerator is the total of paths that also meet the requested event; the denominator is the total of paths meeting the known condition.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Calculate and check",
+            "html": "<p>Different first-stage groups can have different success rates. A branch probability describes its own history, not the whole population.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseProbabilityLab",
+            "id": "igcse-0580-prob-conditional-trees-lab",
+            "model": "conditional-trees",
+            "title": "Conditional probability from trees explorer"
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Using a second-stage branch probability as the answer to a reversed conditional question.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the denominator as a sum of relevant path probabilities before dividing.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Condition on a set of paths",
+        "question": "<p>A factory uses machine X for \\(\\frac{1}{2}\\) of its items and machine Y for the rest. The probability that an item passes inspection is \\(\\frac{7}{10}\\) on X and \\(\\frac{7}{10}\\) on Y. Complete the probability tree. One item is selected at random. Given that it passed inspection, find the probability it came from machine X.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-09-w001.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Complete each split using its complement.</p>",
+          "<p>Path probabilities: X → Pass = \\(\\frac{7}{20}\\); X → Fail = \\(\\frac{3}{20}\\); Y → Pass = \\(\\frac{7}{20}\\); Y → Fail = \\(\\frac{3}{20}\\).</p>",
+          "<p>The known group is all items that passed. Its probability is \\(\\frac{7}{20}\\) + \\(\\frac{7}{20}\\) = \\(\\frac{7}{10}\\).</p>",
+          "<p>The target path probability is \\(\\frac{7}{20}\\). Divide: \\(\\frac{7}{20}\\) ÷ \\(\\frac{7}{10}\\) = \\(\\frac{1}{2}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-09-w001_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      },
+      {
+        "title": "Condition on a set of paths",
+        "question": "<p>A factory uses machine X for \\(\\frac{2}{5}\\) of its items and machine Y for the rest. The probability that an item passes inspection is \\(\\frac{4}{5}\\) on X and \\(\\frac{1}{2}\\) on Y. Complete the probability tree. One item is selected at random. Given that it failed inspection, find the probability it came from machine Y.</p><figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-09-w004.svg\" alt=\"Two-stage probability tree\" width=\"620\" height=\"300\"></figure>",
+        "solution": [
+          "<p>Complete each split using its complement.</p>",
+          "<p>Path probabilities: X → Pass = \\(\\frac{8}{25}\\); X → Fail = \\(\\frac{2}{25}\\); Y → Pass = \\(\\frac{3}{10}\\); Y → Fail = \\(\\frac{3}{10}\\).</p>",
+          "<p>The known group is all items that failed. Its probability is \\(\\frac{2}{25}\\) + \\(\\frac{3}{10}\\) = \\(\\frac{19}{50}\\).</p>",
+          "<p>The target path probability is \\(\\frac{3}{10}\\). Divide: \\(\\frac{3}{10}\\) ÷ \\(\\frac{19}{50}\\) = \\(\\frac{15}{19}\\).</p>",
+          "<figure><img src=\"/assets/study/0580/probability/edition-m4u-0580-pkg37-09-w004_answer.svg\" alt=\"Completed two-stage probability tree\" width=\"620\" height=\"300\"></figure>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What if I already know the first branch?</h2><p>When the first result is given, work from that node. The probabilities leaving it describe the possible next results.</p><p>Ignore the branch leading to the other node. Read the second-stage proportion from the given group.</p><h2>How do I work backwards from the outcome?</h2><p>If the final result is known, keep every complete path with that result. These paths can have different probabilities.</p><p>Multiply along the retained paths. Divide the relevant path probability by the sum of the retained path probabilities.</p><h2>How do I tell a joint event from a condition?</h2><p>A joint event names what must happen at both stages of the original trial. A condition limits what still counts as possible.</p><p>For a joint event use the full path's probability. If a final event is known, use its total probability as the new denominator.</p><h2>Quick worked example</h2><p>A selector chooses bag A with probability \\(\\frac{8}{17}\\) and bag B otherwise. Bag A contains 7 copper tiles out of 11. Bag B contains 6 copper tiles out of 14. Once a bag is chosen, a tile is drawn at random from it. It is known that the tile is copper. Find the probability the selector chose bag A. Give an exact fraction or decimal.</p><p><img src=\"/assets/study/0580/probability/audit-bag-tree-d7457b39e99a.svg\" alt=\"First stage, Bag A: 8 out of 17, Bag B: 9 out of 17. After Bag A, Copper: 7 out of 11, Other: 4 out of 11. After Bag B, Copper: 6 out of 14, Other: 8 out of 14.\" width=\"300\" height=\"201\"></p><p>The two ways to reach copper are bag A then copper and bag B then copper. Their probabilities are \\(\\frac{56}{187}\\) and \\(\\frac{27}{119}\\).</p><p>Only copper outcomes are still possible. The total weight of those two paths is \\(\\frac{689}{1309}\\). Divide the bag A copper path's weight by that total.</p><p>The answer is \\(\\frac{392}{689}\\).</p>",
+      "checks": "<ul><li>Write the requested event in words.</li><li>Identify the relevant denominator.</li><li>Check your probability is between 0 and 1.</li></ul>",
+      "examTip": "<p>Write the denominator as a sum of relevant path probabilities before dividing.</p>"
+    }
+  }
+}

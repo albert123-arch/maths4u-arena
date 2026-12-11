@@ -95,6 +95,7 @@ export type StudyBlock =
   | { kind: "igcseMensurationLab"; id: string; model: MensurationModel; title: string; core: boolean }
   | { kind: "igcseTrigonometryLab"; id: string; model: TrigonometryModel; title: string }
   | { kind: "igcseTransformationsLab"; id: string; model: TransformationsModel; title: string }
+  | { kind: "igcseProbabilityLab"; id:string; model:import("./igcse-probability-model").ProbabilityModel; title:string }
   | { kind: "figure"; figure: StudyFigure }
   | {kind:"motionlab";id:string;chapter:"variable"|"momentum";mode:number}
   | {kind:"paperTest";id:string;questions:StudyPaperQuestion[];gated?:true}

@@ -91,6 +91,7 @@ const igcseEditions = {
   "mensuration": { baseline: "1.2.0", version: "1.3.0", keep: 394, add: 284 },
   "trigonometry": { baseline: "1.0.1", version: "1.1.0", keep: 300, add: 249 },
   "transformations-vectors": { baseline: "1.0.0", version: "1.1.0", keep: 300, add: 244 },
+  probability: { baseline: "1.0.0", version: "1.1.0", keep: 270, add: 195 },
 };
 const igcseFlags = Object.entries(igcseEditions).filter(([flag]) => process.argv.includes("--igcse-" + flag));
 const igcseEdition = igcseFlags[0];

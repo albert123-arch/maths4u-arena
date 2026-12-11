@@ -1,6 +1,7 @@
 import { restrictedMaterial, restrictedWhere, approvedWhere } from "./content-access";
 import { checkExact } from "./exact-answer";
 import { gradeTransformationDrawing } from "./transformation-drawing";
+import { gradeProbabilityDiagram } from "./igcse-probability-answer";
 import { igcseNumberInput } from "./igcse-number-input";
 import { requireVisibleTasks, requireVisibleWork } from "./cambridge-access";
 import { z } from "zod";
@@ -125,6 +126,10 @@ export function automaticPoints(part: ScorablePart, response: z.infer<typeof res
   if(part.kind==="SHORT"&&part.acceptedAnswers.length===1&&part.acceptedAnswers[0].value.startsWith('{"checker":"arena-exact-v1"')){
     try {
       const { field } = JSON.parse(part.acceptedAnswers[0].value);
+      if (field.igcse_format?.kind==="probability-diagram") {
+        const grade=gradeProbabilityDiagram(field.igcse_format.diagram,field.expected,value);
+        return Math.min(part.maxPoints,grade.automaticPoints);
+      }
       if (field.igcse_format?.kind==="transformation-drawing") {
         const mark=gradeTransformationDrawing(field.igcse_format.grid,field.expected,value);
         return Number(!!mark?.correct)+Number(part.maxPoints===2 && mark?.verticesCorrect===true);

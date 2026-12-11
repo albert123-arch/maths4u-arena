@@ -22,8 +22,11 @@ export function packageTask(p:ContentPackage,q:PackageQuestion) {
   const manual=q.collection==="exam",choice=q.fields.length===1&&q.fields[0].type==="choice",f=q.fields[0];
   const criteria=q.parts.flatMap(p=>p.marking_criteria.map(c=>'<p>'+p.label+' · '+c.code+': '+c.description_html+'</p>')).join('');
   const drawing=f?.igcse_format?.kind==="transformation-drawing";
-  const methodCriteria=drawing ? q.parts.flatMap(part=>part.marking_criteria.filter(c=>c.code.startsWith("M")))
+  const probability=f?.igcse_format?.kind==="probability-diagram";
+  const methodCriteria=drawing || probability ? q.parts.flatMap(part=>part.marking_criteria.filter(c=>c.code.startsWith("M")))
     .map(c=>c.description_html).join("") : "";
+  const probabilityScalar=f?.igcse_format?.kind==="probability-value";
+  const probabilityMethod=probabilityScalar ? q.parts.at(-1)?.marking_criteria ?? [] : [];
   return taskSchema.parse({visibility:"PRIVATE",materialCategory:manual?"EXAM":"TRAINING",difficulty:q.difficulty,difficultyKnown:true,
     source:"Maths4U",sourceUid:q.id,syllabus:p.course.code,component:p.course.title,topicIds:[p.chapter.id],
     // Source exam metadata is not copied into public TaskVersion columns.
@@ -36,11 +39,19 @@ export function packageTask(p:ContentPackage,q:PackageQuestion) {
       {kind:"MANUAL",maxPoints:1,texts:[{locale:"en",prompt:"<p>Show how you used the stated transformation.</p>",
         rubric:methodCriteria,markSchemeText:methodCriteria,markSchemeStatus:"DRAFT"}]},
     ]
+      :probability?[
+      {kind:"SHORT",maxPoints:q.marks-2,acceptedAnswers:[JSON.stringify({checker:"arena-exact-v1",field:f})],
+        texts:[{locale:"en",prompt:"<p>Complete the diagram and enter the final probability.</p>",answer:q.answer_html}]},
+      {kind:"MANUAL",maxPoints:2,texts:[{locale:"en",prompt:"<p>Explain how you identified the relevant outcomes and calculated the probability.</p>",
+        rubric:methodCriteria,markSchemeText:methodCriteria,markSchemeStatus:"DRAFT"}]},
+    ]
       :choice?[{kind:"CHOICE",maxPoints:q.marks,texts:[{locale:"en",prompt:"",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}]
       :manual?[{kind:"MANUAL",maxPoints:q.marks,texts:[{locale:"en",prompt:"",answer:q.answer_html,rubric:criteria,markSchemeText:criteria,markSchemeStatus:"DRAFT"}]}]
-      :q.fields.map(f=>f.type==="choice"
+      :[...q.fields.map(f=>f.type==="choice"
         ?{kind:"CHOICE",maxPoints:1,texts:[{locale:"en",prompt:"<p>"+f.label+"</p>",answer:q.answer_html}],options:Object.entries(f.options!).map(([key,text])=>({correct:key===f.expected,texts:[{locale:"en",text}]}))}
         :{kind:"SHORT",maxPoints:1,acceptedAnswers:[JSON.stringify({checker:"arena-exact-v1",field:f})],texts:[{locale:"en",prompt:"<p>"+f.label+"</p>",answer:q.answer_html,rubric:"One mark for this complete field."}]}),
+          ...probabilityMethod.length ? [{kind:"MANUAL" as const,maxPoints:probabilityMethod.reduce((sum,c)=>sum+c.marks,0),
+            texts:[{locale:"en" as const,prompt:"<p>Show how you calculated the result.</p>",rubric:probabilityMethod.map(c=>c.description_html).join("")}]}] : []],
   });
 }
 function lessonText(p:ContentPackage,l:ContentPackage["lessons"][number]){

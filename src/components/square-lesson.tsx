@@ -237,6 +237,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <StaffStudyAssessments key="trigonometry" chapter="trigonometry" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-tv-translations" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="transformations-vectors" chapter="transformations-vectors" />}
+    {teacher && !lesson.draft && topic.lessonId === "igcse-0580-prob-single-events" && topic.version === "1.1.0" &&
+      <StaffStudyAssessments key="probability" chapter="probability" />}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
     <section id="practice" className="card square-practice"><h2>{t("Практика метода", "Practise the method")}</h2>
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}

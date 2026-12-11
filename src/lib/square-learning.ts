@@ -13,6 +13,7 @@ import { taskPermission } from "./catalog";
 import { quadraticTopic, squareSnapshot, type Evidence, type QuadraticTopic } from "./square-model";
 import { databaseConfig } from "./database-url";
 import { grantPackageHelp } from "./content-package-assets";
+import { probabilityDraftLimit } from "./igcse-probability-answer";
 import { packageCheckVersionAliases, type CompatibleCheckVersion } from "./content-package-progress";
 
 export function squareTask(q: SourceQuestion, topic: QuadraticTopic = quadraticTopic()) {
@@ -72,7 +73,9 @@ export const squareMappings = cache(async (key = "completing-square", version?: 
   ensure(lesson && !lesson.archivedAt && lesson.topic.course.published && !lesson.topic.course.archivedAt && !lesson.topic.course.featureKey, 404, "NOT_FOUND");
   return mappings;
 });
-const eventSchema = z.object({ eventKey: z.string().uuid(), uid: z.string().max(80), answers: z.record(z.string().max(50), z.string().max(400)).refine(v => Object.keys(v).length <= 12), helpUsed: z.boolean(), at: z.number().finite().nonnegative() }).strict();
+const squareAnswers = z.record(z.string().max(50), z.string().max(probabilityDraftLimit)).refine(values=>
+  Object.entries(values).every(([key,value])=>key==="probability-diagram" || value.length<=400));
+const eventSchema = z.object({ eventKey: z.string().uuid(), uid: z.string().max(80), answers: squareAnswers.refine(v => Object.keys(v).length <= 12), helpUsed: z.boolean(), at: z.number().finite().nonnegative() }).strict();
 const requestSchema = (topic: QuadraticTopic) => eventSchema.extend({ version: z.literal(topic.version) });
 const answerKey = (value: unknown) => JSON.stringify(Object.entries(value as Record<string,string>).sort(([a],[b])=>a.localeCompare(b)));
 async function recordCheck(actor: Actor, event: z.infer<typeof eventSchema>, mappings: Map<string,string>, imported: boolean, topic: QuadraticTopic, aliases: ReadonlyMap<string, CompatibleCheckVersion> = new Map(), contentVersion = topic.version) {
@@ -101,12 +104,15 @@ export async function checkSquare(actor: Actor | null, input: unknown, topic: Qu
   return result;
 }
 export async function helpSquare(input: unknown, topic: QuadraticTopic = quadraticTopic(), actor:Actor|null=null) {
-  const { uid, kind, version, access, answers } = z.object({ uid: z.string().max(80), kind: z.enum(["hint", "solution", "guidance"]), version: z.literal(topic.version), access: z.enum(["attempt", "stuck", "paper"]).optional(), answers: z.record(z.string().max(50),z.string().max(400)).optional() }).strict().parse(input);
+  const { uid, kind, version, access, answers } = z.object({ uid: z.string().max(80), kind: z.enum(["hint", "solution", "guidance"]), version: z.literal(topic.version), access: z.enum(["attempt", "stuck", "paper"]).optional(), answers: squareAnswers.optional() }).strict().parse(input);
   const mappings=await visibleSquareMappings(actor,topic);
   ensure(version === topic.version && mappings.has(uid), 404, "NOT_FOUND");
   const q = squareQuestion(uid, topic.key, topic.version);
   ensure(kind === "hint" || !!access, 403, "CHECK_ANSWER_FIRST");
   ensure(kind === "hint" || access !== "attempt" || (answers && Object.keys(answers).length === q.fields.length && q.fields.every(f => Object.hasOwn(answers,f.key)) && Object.values(answers).some(v => v.trim())), 403, "CHECK_ANSWER_FIRST");
+  if (kind !== "hint" && access === "attempt" && q.fields.some(f=>f.igcse_format?.kind==="probability-diagram")) {
+    ensure(answers && gradeSquare(q,answers).valid,403,"CHECK_ANSWER_FIRST");
+  }
   ensure(access !== "paper" || usesWrittenPractice(q), 400, "INVALID_INPUT");
   return kind === "guidance" ? { rows: squareMarkingRows(q), total: q.marks } : { html: await grantPackageHelp(squareHelp(q, kind),mappings.get(uid)!,kind,actor) };
 }

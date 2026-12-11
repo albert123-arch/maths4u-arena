@@ -151,7 +151,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   }
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
     if ((packaged.packageKey === "0580-mensuration" || packaged.packageKey === "0580-trigonometry"
-      || packaged.packageKey === "0580-transformations-vectors") && igcsePaperFilter(packaged)) {
+      || packaged.packageKey === "0580-transformations-vectors" || packaged.packageKey === "0580-probability") && igcsePaperFilter(packaged)) {
       const paper = igcsePaperNumbers.find(n => String(n) === search.paper);
       const destination = paper ? paperPracticePath(packaged,paper) : path;
       if (destination !== path) redirect(destination + "?view=revision&paper=" + paper);

@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import { probabilityFraction as fraction, twoDrawModel, type ProbabilityModel } from "@/lib/igcse-probability-model";
+import { Button } from "./controls";
+import { ProbabilityText, VennCanvas } from "./probability-diagram-input";
+import styles from "./probability-diagram.module.css";
+
+function Slider({label,value,min=0,max,onChange}: {label:string;value:number;min?:number;max:number;onChange:(value:number)=>void}) {
+  return <label>{label} <strong>{value}</strong><input aria-label={label} type="range" min={min} max={max} value={value} onChange={e=>onChange(+e.target.value)} /></label>;
+}
+
+function SingleEvent() {
+  const [red,setRed]=useState(4);
+  return <><Slider label="Red tokens out of ten" value={red} max={10} onChange={setRed} />
+    <progress value={red} max={10} aria-label="Red share" />
+    <p role="status">Red <ProbabilityText value={fraction(red,10)}/> · Not red <ProbabilityText value={fraction(10-red,10)}/>. The two probabilities add to 1.</p></>;
+}
+
+function Frequency() {
+  const [chance,setChance]=useState(40);
+  const [{n,hits},setTally]=useState({n:0,hits:0});
+  function run(batch:number) {
+    const successes=Array.from({length:batch},()=>Math.random()<chance/100).filter(Boolean).length;
+    setTally(previous=>({n:previous.n+batch,hits:previous.hits+successes}));
+  }
+  return <><Slider label="Theoretical success chance (%)" value={chance} max={100} onChange={value=>{setChance(value);setTally({n:0,hits:0});}} />
+    <div className={styles.simulation}>{[10,100,1000].map(n=><Button key={n} onClick={()=>run(n)}>Run {n}</Button>)}
+      <Button onClick={()=>setTally({n:0,hits:0})}>Reset</Button></div>
+    <p role="status">Trials {n} · Successes {hits} · Observed <ProbabilityText value={n ? fraction(hits,n) : "—"}/> · Expected successes {n*chance/100}</p></>;
+}
+
+function SampleSpace() {
+  const faces=[1,2,3,4], [threshold,setThreshold]=useState(6);
+  const good=faces.flatMap(row=>faces.map(col=>row+col)).filter(total=>total>=threshold).length;
+  return <><Slider label="Minimum total" value={threshold} min={2} max={9} onChange={setThreshold} />
+    <table className={styles.table}><caption>Ordered pair and its sum</caption><thead><tr><th scope="col">1st / 2nd</th>
+      {faces.map(n=><th scope="col" key={n}>{n}</th>)}</tr></thead>
+      <tbody>{faces.map(row=><tr key={row}><th scope="row">{row}</th>{faces.map(col=><td key={col}
+        className={row+col>=threshold?styles.highlight:undefined}>{row+col}</td>)}</tr>)}</tbody></table>
+    <p role="status">{good} of 16 ordered outcomes qualify. Probability <ProbabilityText value={fraction(good,16)}/>.</p></>;
+}
+
+function VennModel({three,conditional}:{three:boolean;conditional:boolean}) {
+  const [onlyA,setOnlyA]=useState(5),[overlap,setOverlap]=useState(4),[condition,setCondition]=useState("union");
+  const counts=three?[2,onlyA,5,overlap,4,3,1,2]:[6,onlyA,8,overlap];
+  const ids=counts.map((_,i)=>i);
+  const eligible=ids.filter(i=>conditional ? (condition==="outside" ? !(i&1) : !!(i&1))
+    : condition==="overlap" ? (i&3)===3 : i>0);
+  const target=conditional ? eligible.filter(i=>i&2) : eligible;
+  const total=(items:number[])=>items.reduce((sum,i)=>sum+counts[i],0);
+  return <><Slider label="A only" value={onlyA} max={12} onChange={setOnlyA} />
+    <Slider label={three?"A and B only":"In both sets"} value={overlap} max={12} onChange={setOverlap} />
+    <label>{conditional?"Known group":"Event"} <select value={condition} onChange={e=>setCondition(e.target.value)}>
+      {conditional ? <><option value="union">In A</option><option value="outside">Outside A</option></>
+      : <><option value="union">At least one set</option><option value="overlap">Both A and B</option></>}
+    </select></label>
+    <VennCanvas names={three?["A","B","C"]:["A","B"]} region={id=><span className={eligible.includes(+id)?styles.highlight:undefined}>{counts[+id]}</span>} />
+    <p role="status">{conditional?"In B within the group":"Favourable count"} {total(target)} · {conditional?"Known group":"Population"} {total(conditional?eligible:ids)}.
+      Probability <ProbabilityText value={fraction(total(target),total(conditional?eligible:ids))}/>.</p></>;
+}
+
+function TreeModel({replacement,conditional}:{replacement:boolean;conditional:boolean}) {
+  const [red,setRed]=useState(3),[event,setEvent]=useState(false);
+  const tree=twoDrawModel(red,5,replacement), names=["Red → Red","Red → Blue","Blue → Red","Blue → Blue"];
+  const indices=conditional ? (event?[2,3]:[0,2]) : (event?[1,2]:[0,3]);
+  const weights=indices.map(i=>tree.weights[i]);
+  const sum=weights[0]+weights[1];
+  return <><Slider label="Red counters (with five blue)" min={0} max={10} value={red} onChange={setRed} />
+    <label>{conditional?"Known group":"Event"} <select value={event?"other":"first"} onChange={e=>setEvent(e.target.value==="other")}>
+      {conditional ? <><option value="first">Second red</option><option value="other">First blue</option></>
+      : <><option value="first">Same colour</option><option value="other">Different colours</option></>}
+    </select></label>
+    <table className={styles.table}><caption>{replacement?"With replacement":"Without replacement"}</caption>
+      <thead><tr>{["Terminal path","First branch","Second branch","Path probability"].map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
+      <tbody>{names.map((name,i)=><tr key={name} className={indices.includes(i)?styles.highlight:undefined}><th scope="row">{name}</th>
+        <td><ProbabilityText value={tree.first[i>>1]}/></td><td><ProbabilityText value={i<2 && !red && !replacement ? "—" : tree.second[i]}/></td>
+        <td><ProbabilityText value={fraction(tree.weights[i],tree.total)}/></td></tr>)}</tbody></table>
+    <p role="status">{conditional ? <>Known group probability <ProbabilityText value={fraction(sum,tree.total)}/>. {event?"Second red given first blue":"First red given second red"} <ProbabilityText value={fraction(weights[0],sum)}/>.</>
+      : <>Probability <ProbabilityText value={fraction(sum,tree.total)}/>. Multiply along a path, then add the selected path probabilities.</>}</p></>;
+}
+
+export default function IgcseProbabilityExplorer({model,title}:{model:ProbabilityModel;title:string}) {
+  const demos={"single-events":<SingleEvent/>,"relative-frequency":<Frequency/>,"sample-spaces":<SampleSpace/>,
+    "two-set-venn":<VennModel three={false} conditional={false}/>,"extended-venn":<VennModel three conditional={false}/>,
+    "conditional-groups":<VennModel three={false} conditional/>,"trees-with-replacement":<TreeModel replacement conditional={false}/>,
+    "trees-without-replacement":<TreeModel replacement={false} conditional={false}/>,"conditional-trees":<TreeModel replacement={false} conditional/>};
+  return <section className={styles.explorer} data-probability-model={model}><h3>{title}</h3>{demos[model]}</section>;
+}

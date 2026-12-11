@@ -154,6 +154,7 @@ import igcseTrigonometryStage12G from "../../content/original/0580/trigonometry-
 import igcseTransformations from "../../content/original/0580/transformations-vectors-v1.json";
 import igcseTransformationsStage12G from "../../content/original/0580/transformations-vectors-stage12g-bank.json";
 import igcseProbability from "../../content/original/0580/probability-v1.json";
+import igcseProbabilityStage12G from "../../content/original/0580/probability-stage12g-bank.json";
 import igcseStatistics from "../../content/original/0580/statistics-v1.json";
 import addmathsFunctions from "../../content/original/0606/functions-v1.json";
 import addmathsQuadratics from "../../content/original/0606/quadratics-simultaneous-v1.json";
@@ -445,6 +446,9 @@ for (const [base, edition] of [
     ...edition, lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],
   }));
 }
+bankRevisions.set(igcseProbability.key, reviseLearningChapter(igcseProbability, {
+  ...igcseProbabilityStage12G, lessons:igcseProbability.lessons, practicePool:true, preserveAllQuestions:true, retiredQuestions:[],
+}));
 const mensurationEdition = bankRevisions.get(igcseMensuration.key)!;
 const mensurationDiagramPatches = new Map(igcseMensurationDiagrams.map(patch=>[patch.asset.question_uid,patch]));
 bankRevisions.set(igcseMensuration.key, reviseQuestionBank(mensurationEdition.current, {

@@ -3,6 +3,7 @@ import { requireVisibleTasks } from "./cambridge-access";
 import sanitizeHtml from "sanitize-html";
 import katex from "katex";
 import { z } from "zod";
+import { probabilityFromAcceptedAnswer } from "./igcse-probability-answer";
 import { drawingFromAcceptedAnswer } from "./transformation-drawing";
 import { db } from "./prisma";
 import { ensure } from "./errors";
@@ -227,6 +228,7 @@ export function publicVersion(v: Version, lang: string, solutions = false, revea
     parts: v.parts.map(p => {
       const pt = localized(p.texts, lang);
       const plainAnswer = p.kind === "NUMERIC" ? String(p.numericAnswer) : p.acceptedAnswers.map(a => a.value).join(" / ");
+      const probabilityDiagram=p.kind==="SHORT" ? probabilityFromAcceptedAnswer(p.acceptedAnswers[0]?.value) : undefined;
       const drawing=p.kind==="SHORT" ? drawingFromAcceptedAnswer(p.acceptedAnswers[0]?.value) : undefined;
       const answer = pt.answer || plainAnswer.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
       // This reviewed teaching family stores the full marking labels privately.
@@ -236,6 +238,7 @@ export function publicVersion(v: Version, lang: string, solutions = false, revea
         : pt.prompt;
       return { id: p.id, kind: p.kind, maxPoints: p.maxPoints, prompt: render(prompt),
         ...(drawing ? {drawing} : {}),
+        ...(probabilityDiagram ? {probabilityDiagram} : {}),
         ...(p.kind === "NUMERIC" && isPure1ShortUid(v.sourceUid) ? {answerFormat:"number-or-fraction" as const} : {}),
         ...(show("answer") ? { answer: render(answer) } : {}), ...(show("markScheme") ? { rubric: render(pt.rubric) } : {}),
         ...(show("markScheme") ? {markScheme:render(pt.markScheme ?? ""),markSchemeText:render(pt.markSchemeText ?? ""),markSchemeSource:anonymousTitle === undefined ? pt.markSchemeSource : undefined,markSchemeStatus:internalEditorial ? pt.markSchemeStatus : undefined} : {}),

@@ -79,6 +79,9 @@ export const contentPackageSchema = z.object({ schema_version: z.literal(1), pra
     if(q.fields.some(f=>f.igcse_format?.kind==="transformation-drawing")
       && (p.key!=="0580-transformations-vectors"||q.fields.length!==1||drawing?.kind!=="transformation-drawing"
         || q.collection!=="short"||q.marks!==(drawing.grid.intermediate ? 3 : 2)))fail("Invalid transformation drawing: "+q.id);
+    if(q.fields.some(f=>f.igcse_format?.kind==="probability-diagram")
+      && (p.key!=="0580-probability" || q.collection!=="short" || q.fields.length!==1 || ![3,4,5].includes(q.marks)))
+      fail("Invalid probability diagram: "+q.id);
     if(q.fields.some(f=>f.type==='choice'&&(!f.options||typeof f.expected!=='string'||!f.options[f.expected])))fail("Invalid choice: "+q.id);
     for(const text of [q.title,q.prompt_html,q.hint_html,q.solution_html,q.answer_html])if(/Maths4U Original|teacher review pending|AI-assisted|\b(?:June|November)\s+20\d{2}\s+p\d+\s+q\d+/i.test(text))fail("Editorial metadata in teaching content: "+q.id);
   }

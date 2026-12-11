@@ -6121,6 +6121,189 @@ def generate_transformations_vectors(path):
                           drawings=sum(q['fields'] and q['fields'][0].get('igcse_format',{}).get('kind')=='transformation-drawing' for q in questions if q['fields']))))
 
 
+def generate_probability(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'bec00f9d2b5724279059ed92e463365785ab9700b0cc24ea430a0148782447ae'
+    slug, prefix = 'probability', '0580_Chapter37_Probability/'
+    base = json.loads((content/(slug+'-v1.json')).read_bytes())
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in base['lessons']}
+    duplicate_ids = {'M4U-0580-PKG37-05-P009':'M4U-0580-PR-trees-with-replacement-P3-1'}
+    assert set(duplicate_ids.values()) <= {q['id'] for q in base['questions']}
+    titles = dict(single_probability='Find a probability',reverse_count='Find the number of outcomes',
+                  expected_count='Estimate an expected frequency',relative_frequency='Estimate a probability',
+                  theoretical_vs_observed='Compare expectation and observation',reasoning_frequency='Explain variation',
+                  select_sample_space='Select outcomes in a sample space',complete_venn='Complete a Venn diagram',
+                  complete_tree='Complete a probability tree',conditional_group='Restrict to the known group',
+                  conditional_tree='Condition on a set of paths',transfer='Apply probability in a new situation')
+    diagram_names = dict(grid='Sample space of ordered outcomes',venn='Venn diagram of disjoint regions',
+                         tree='Two-stage probability tree',table='Two-way frequency table')
+
+    def markup(raw):
+        def math(m):
+            token = m[0]
+            if '/' in token:
+                tex = r'\frac{' + token.replace('/', '}{') + '}'
+            elif '%' in token:
+                tex = token.replace('%',r'\%')
+            else:
+                tex = token.translate(str.maketrans({'∪':r'\cup ', '∩':r'\cap ', '′':r'\prime ', 'ξ':r'\xi '}))
+            return r'\('+tex+r'\)'
+        return equations_text(re.sub(r'\b\d+/\d+\b|\b\d+(?:\.\d+)?%|\b[A-C] [∪∩] [A-C](?: [∪∩] [A-C])?|ξ|\b[A-C]′',math,raw))
+
+    def listing(rows, tag='ol'):
+        return '<'+tag+'>'+''.join('<li>'+r.removeprefix('<p>').removesuffix('</p>')+'</li>' for r in rows)+'</'+tag+'>'
+
+    def core(row):
+        assert row['tier'] in ('Core & Extended','Extended')
+        return row['tier']=='Core & Extended'
+
+    def papers(row, assessment=False):
+        return ([3,4] if core(row) else [4]) if not assessment and row['calculator'] else ([1,2,3,4] if core(row) else [2,4])
+
+    def marks(row):
+        criteria = []
+        for item in row.get('manual_rubric',row['mark_scheme']):
+            code,points,description = re.fullmatch(r'([MAB](\d+)):\s*(.+)',item).groups()
+            criteria.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(c['marks'] for c in criteria)==row['marks'],row['uid']
+        return criteria
+
+    def rubric(criteria):
+        return listing([c['code']+' '+c['description_html'].removeprefix('<p>').removesuffix('</p>') for c in criteria],'ul')
+
+    def summary(row):
+        return listing([markup(f['label']+' · '+f['display']) for f in row['answer']['fields']],'ul')
+
+    def diagram_field(row,criteria):
+        src = row['diagram']
+        fields = row['answer']['fields']
+        assert len(fields)==1 and fields[0]['kind']=='probability'
+        diagram = dict(kind=src['kind'],selectionLabel=row['selection']['label'],
+                       slots=[dict(id=s['id'],label=s['label'],**({} if s['blank'] else {'given':str(s['value'])})) for s in src['slots']])
+        for name in ('first','second','names','rows','cols'):
+            if name in src:
+                diagram[name] = list(map(str,src[name]))
+        if src['kind']=='table':
+            diagram.update(rowTotals=list(map(str,src['row_totals'])),colTotals=list(map(str,src['col_totals'])),total=str(src['total']))
+        key = dict(slots={s['id']:str(s['value']) for s in src['slots'] if s['blank']},
+                   target=row['selection']['target'],answer=fields[0]['reference'],
+                   entryMarks=sum(c['marks'] for c in criteria if c['code'].startswith('B')))
+        return dict(key='probability-diagram', label='Diagram and probability', type='number',expected=json.dumps(key,separators=(',',':')),
+                    igcse_format=dict(kind='probability-diagram',diagram=diagram))
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records,sources,tests = (load(n) for n in ('question_bank/questions.json','lessons.json','assessments/heldout_tests.json'))
+        all_records = records+[row for lesson in sources for row in lesson['worked_examples']]+[row for paper in tests for row in paper['questions']]
+        assert len(records)==196 and len({row['uid'] for row in all_records})==len(all_records)==242
+        assert all(row['source']=='original author-created' for row in records)
+        assert {lesson['topic_slug'] for lesson in sources}==active.keys()
+        notes = {lesson['topic_slug']:lesson['study_notes'] for lesson in sources}
+        existing = {normal(q['prompt_html']) for q in base['questions']}
+        signatures,skipped,questions,assets = set(),[],[],[]
+        public = Path('public/assets/study/0580')/slug
+        public.mkdir(parents=True,exist_ok=True)
+
+        def role_svg(data):
+            return re.sub(rb'(<svg\b[^>]*>)',rb'\1<desc>Worked probability solution</desc>',data,count=1)
+
+        def reference_image(asset,caption):
+            data,w,h = source_figure(archive,prefix+asset)
+            name = public/('edition-'+Path(asset).name.lower())
+            name.write_bytes(data)
+            return f'<figure><img src="/{name.relative_to("public").as_posix()}" alt="{caption}" width="{w}" height="{h}"></figure>'
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            stem = normal(row['prompt'])
+            # The same wording may accompany a different set of table givens.
+            signature = (stem, json.dumps(row.get('diagram'),sort_keys=True))
+            if stem in existing or signature in signatures or uid in duplicate_ids:
+                skipped.append(uid)
+                continue
+            signatures.add(signature)
+            criteria = marks(row)
+            written = row['grading']=='teacher_review'
+            prompt,support = markup(row['prompt']),listing([markup(step) for step in row['solution']])
+            if diagram := row.get('diagram'):
+                fields = [diagram_field(row,criteria)]
+                caption = 'Completed '+diagram_names[diagram['kind']].lower()
+                support += bank_diagram(archive,prefix,row['answer_diagram_asset'],uid,'SOLUTION',assets,'probability-assets',caption,role_svg)
+                parts = [dict(label='a',marking_criteria=criteria)]
+            elif written:
+                fields = []
+                parts = [dict(label='a',marking_criteria=criteria)]
+            else:
+                fields = [dict(key=f'answer{i}',label=f['label'],type='number',expected=f['reference'],
+                               igcse_format=dict(kind='probability-value',valueKind=f['kind']))
+                          for i,f in enumerate(row['answer']['fields'],1)]
+                automatic = [c for c in criteria if c['code'].startswith('A') or len(fields)==2 and c['code']=='B1']
+                manual = [c for c in criteria if c not in automatic]
+                assert sum(c['marks'] for c in automatic)==len(fields)
+                parts = [dict(label=chr(97+i),marking_criteria=[c]) for i,c in enumerate(automatic)]
+                parts.append(dict(label=chr(97+len(automatic)),marking_criteria=manual))
+            if not written:
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(criteria)+'</details>'
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=titles[row['skill']],collection='exam' if written else 'short',
+                fields=fields,marks=row['marks'],difficulty={'developing':2,'exam':3,'foundation':1}[row['difficulty']],
+                prompt_html=prompt,answer_html=summary(row),solution_html=support,hint_html=markup(notes[topic]['exam_tip']),parts=parts,
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. {row["tier"]}. {row["syllabus"]}.'))
+
+        lessons = {}
+        for lesson in sources:
+            uid,title = lesson['topic_slug'],lesson['title']
+            note = notes[uid]
+            formula = note['formula_latex']
+            if active[uid]=='sample-spaces':
+                formula = r'P(A)=\frac{\text{favourable outcomes}}{\text{all outcomes}}\quad(\text{equally likely})'
+            elif active[uid]=='trees-with-replacement':
+                formula = r'P(\text{path})=p_1p_2'
+            elif active[uid]=='conditional-trees':
+                formula = r'\frac{\text{probability of favourable paths within group}}{\text{probability of all paths in group}}'
+            blocks = [dict(kind='key',html=markup(note['key_idea'])),dict(kind='text',html=r'<p>\['+formula+r'\]</p>')]
+            blocks.extend(dict(kind='text',title=s['title'],html=markup(s['body'])) for s in note['sections'])
+            examples = []
+            for row in lesson['worked_examples']:
+                prompt,support = markup(row['prompt']),[markup(step) for step in row['solution']]
+                if row.get('diagram'):
+                    caption = diagram_names[row['diagram']['kind']]
+                    prompt += reference_image(row['diagram_asset'],caption)
+                    support.append(reference_image(row['answer_diagram_asset'],'Completed '+caption.lower()))
+                blocks.append(dict(kind='example',index=len(examples),tryFirst=True))
+                examples.append(dict(title=titles[row['skill']],question=prompt,solution=support))
+            blocks.extend([dict(kind='igcseProbabilityLab',id=uid+'-lab',model=active[uid],title=title+' explorer'),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            section = dict(id=uid+'-owner',title=title,label=title,minutes=24,level='core',requirementStatus='required',
+                           syllabusTier='core' if core(lesson) else 'extended',paperNumbers=papers(lesson,True),
+                           intro=markup(lesson['objective']),blocks=blocks)
+            revision = dict(baseline[uid]['revision'],examTip=markup(note['exam_tip']))
+            if active[uid]=='extended-venn':
+                # The labelled figure already gives every disjoint region count.
+                revision['body'] = re.sub(r'<table>.*?</table>','',revision['body'],count=1).replace('groups in the table','groups in the diagram below')
+            lessons[uid] = dict(sections=[section],examples=examples,revision=revision)
+
+        staff = []
+        for paper in tests:
+            assert len(paper['questions'])==14 and sum(r['marks'] for r in paper['questions'])==paper['total_marks']==50
+            assert sum(r['marks'] for r in paper['questions'] if core(r))==paper['core_marks']==23
+            items = []
+            for i,row in enumerate(paper['questions'],1):
+                item = dict(id=row['uid'],title=f'Question {i}',marks=row['marks'],question=markup(row['prompt']),
+                            solution=summary(row)+listing([markup(step) for step in row['solution']]),marking=rubric(marks(row)),paperNumbers=papers(row,True))
+                for key,graphic in [('diagram_asset','statementGraphic'),('answer_diagram_asset','solutionGraphic')]:
+                    if asset := row.get(key):
+                        data,w,h = source_figure(archive,prefix+asset)
+                        item[graphic] = dict(svgBase64=b64encode(data).decode('ascii'),alt=diagram_names[row['diagram']['kind']],width=w,height=h)
+                items.append(item)
+            staff.append(dict(id=paper['id'],title=paper['title'],calculatorPolicy='Follow the calculator policy for your selected paper',
+                              marks=50,coreMarks=23,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets),skipped=skipped)))
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -6137,6 +6320,6 @@ if __name__ == '__main__':
                  '--differentiation': generate_differentiation, '--functions': generate_functions,
                  '--coordinate-geometry': generate_coordinate_geometry, '--geometry': generate_geometry,
                  '--mensuration': generate_mensuration, '--trigonometry': generate_trigonometry,
-                 '--transformations-vectors': generate_transformations_vectors}.get(
+                 '--transformations-vectors': generate_transformations_vectors, '--probability': generate_probability}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

@@ -481,3 +481,7 @@ The [Chapter 11 edition](arena-stage12d-complex-numbers.md) adds 35 tasks, nine 
 ## Stage 12G · IGCSE 0580 Transformations and vectors · 11 December 2026
 
 [Chapter 36](arena-stage12g-transformations-vectors.md) is complete locally. The edition adds 244 tasks and retains 300 across ten lessons. It adds 101 drawing tasks with a shared construction editor, ten explorers, 20 worked examples and two protected teacher tests.
+
+## Stage 12G · IGCSE 0580 Probability · 11 December 2026
+
+[Chapter 37](arena-stage12g-probability.md) upgrades nine lessons with nine explorers, 18 worked examples, nine A4 revision views and two protected teacher tests. It adds 195 tasks, including 145 with structured diagrams, and retains 270 previous tasks.
