@@ -161,6 +161,8 @@ import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-stud
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
 import stage9Study from "../../content/original/0862/stage-9-study.json";
+import stage9RatioModels from "../../content/original/0862/stage-9-ratio-models-study.json";
+import stage9RatioModelsBank from "../../content/original/0862/stage-9-ratio-models-bank.json";
 import stage9Thinking from "../../content/original/0862/stage-9-thinking-study.json";
 import igcseFunctions from "../../content/original/0580/functions-study.json";
 import igcseFunctionsStage12GStudy from "../../content/original/0580/functions-stage12g-study.json";
@@ -360,6 +362,36 @@ const numberStudyEditions = {
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
+  if (id === "lower-0862-s9-ratio-models" && version === stage9RatioModelsBank.version) {
+    const lesson = lessons[id];
+    const course = "/courses/maths4u-0862-stage-9/topics/";
+    const practiceLinks = stage9RatioModelsBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
+      title: question.title,
+      href: course + id + "?item=" + question.id + "#practice",
+    }));
+    return {
+      ...lesson,
+      updatedOn: stage9RatioModels.updatedOn,
+      sections: lesson.sections.map(section => {
+        if (section.id === "direct") return {
+          ...section,
+          blocks: [...section.blocks, stage9RatioModels.bridge as AuthoredBlock],
+          studyLinks: [
+            { title: "Revisit equal parts in Stage 7", href: ratioLabLink.href },
+            { title: "Revisit a fixed unit rate in Stage 8", href: "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-ratio-proportion#proportion" },
+          ],
+        };
+        if (section.id === "inverse") return {
+          ...section,
+          blocks: [...section.blocks, stage9RatioModels.lab as AuthoredBlock],
+          practiceLinks,
+          studyLinks: [{ title: "Checkpoint mixed review · Find a unit rate", href: course + "lower-0862-s9-checkpoint-calculator#study-check-s3-try-1" }],
+        };
+        return section;
+      }),
+      revision: stage9RatioModels.revision,
+    };
+  }
   if (id === "lower-0862-s8-ratio-proportion" && version === stage8RatioMassBank.version) {
     const lesson = lessons[id];
     const practiceLinks = stage8RatioMassBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({

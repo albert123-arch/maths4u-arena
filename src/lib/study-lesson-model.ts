@@ -75,6 +75,7 @@ export type StudyBlock =
   | { kind: "ratioLab"; id: string; lab: import("./ratio-proportion-model").RatioLab; title: string; controls: import("./ratio-proportion-model").RatioControl[]; methods?: import("./ratio-proportion-model").RatioMethod[] }
   | { kind: "twoPartRatioLab"; id: string }
   | { kind: "massRatioLab"; id: string }
+  | { kind: "proportionTableLab"; id: string }
   | { kind: "ratesLab"; id: string; lab: import("./igcse-rates-model").RatesLab; title: string; controls: import("./igcse-rates-model").RatesControl[]; methods?: import("./igcse-rates-model").RatesMethod[] }
   | { kind: "percentagesLab"; id: string; lab: import("./igcse-percentages-model").PercentagesLab; title: string; controls: import("./igcse-percentages-model").PercentagesControl[] }
   | { kind: "calculatorLab"; id: string; lab: import("./igcse-calculator-model").CalculatorLab; title: string; controls: import("./igcse-calculator-model").CalculatorControl[] }

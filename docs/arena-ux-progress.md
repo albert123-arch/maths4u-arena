@@ -514,3 +514,11 @@ Fourteen focused tests, TypeScript and ESLint passed. Local Chromium verified th
 Four new written tasks and four fresh versions cover pack comparison, conversion errors, open design and direct-proportion transfer. The isolated import kept all 144 prior tasks, their versions and mappings, three lesson records, and the checked progress and assessment rows. Replay returned `ALREADY_APPLIED` with 152 skips.
 
 Twenty focused tests, independent arithmetic and marking checks, KaTeX, TypeScript and ESLint passed. Chromium used the standard Stage 8 route at 375 and 1280 px, including the Stage 7 return, saved progress, written feedback, Classroom Mode and View as student. The revision table printed on one A4 page.
+
+## Cambridge 0862 Stage 9 · Direct and inverse proportion · 11 December 2026
+
+`0862-s9-fractions-ratio-proportion@1.1.0` updates [Ratio and direct or inverse proportion](http://127.0.0.1:3197/courses/maths4u-0862-stage-9/topics/lower-0862-s9-ratio-models#inverse). Pupils predict the two missing table values and choose a model under the stated assumption. They can then compare the exact quotient and product as the input changes. A falling battery reading gives a counterexample. The lesson links to equal parts in Stage 7, a fixed unit rate in Stage 8 and the Stage 9 Checkpoint density check.
+
+Four written tasks and four fresh versions cover model choice, completing a table with units, challenging a claim and transfer to paint coverage. The isolated import retained 220 prior tasks, their versions and mappings, five lesson records and the checked assessment and progress rows. Replay returned `ALREADY_APPLIED` with 228 skips.
+
+Twenty-six focused tests, independent arithmetic, marking checks, KaTeX, TypeScript and ESLint passed. Chromium used the standard Stage 9 route at 375 and 1280 px and checked touch, keyboard input, prerequisite links, exact predictions, saved progress, the written solution, Classroom Mode and View as student. The mixed review link opened its intended check. The revision table printed on one A4 page.

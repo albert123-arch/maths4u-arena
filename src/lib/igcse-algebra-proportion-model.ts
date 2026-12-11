@@ -44,6 +44,14 @@ function scaledValue(k:number,x:number,model:Power) {
   return model.inverse?fraction(k,value):String(k*value);
 }
 
+export function compareProportionRows(x: number) {
+  const rate = 3, product = 24;
+  return {
+    direct: { y: scaledValue(rate, x, { power: 1, root: 1, inverse: false }), quotient: String(rate), product: String(rate * x * x) },
+    inverse: { y: scaledValue(product, x, { power: 1, root: 1, inverse: true }), quotient: fraction(product, x * x), product: String(product) },
+  };
+}
+
 export function algebraProportionModel(lab:AlgebraProportionLab,state:Record<string,string|number>):Model {
   const k=Number(state.k), x=Number(state.x), scale=Number(state.s);
   const model={

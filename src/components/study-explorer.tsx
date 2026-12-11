@@ -52,6 +52,7 @@ const LimitsOfAccuracyExplorer = dynamic(() => import("./limits-of-accuracy-expl
 const RatioProportionExplorer = dynamic(() => import("./ratio-proportion-explorer"));
 const TwoPartRatioExplorer = dynamic(() => import("./two-part-ratio-explorer"));
 const MassRatioExplorer = dynamic(() => import("./mass-ratio-explorer"));
+const ProportionTableExplorer = dynamic(() => import("./proportion-table-explorer"));
 const IgcseRatesExplorer = dynamic(() => import("./igcse-rates-explorer"));
 const IgcsePercentagesExplorer = dynamic(() => import("./igcse-percentages-explorer"));
 const IgcseCalculatorExplorer = dynamic(() => import("./igcse-calculator-explorer"));
@@ -143,6 +144,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <TwoPartRatioExplorer key={block.id} />;
     case "massRatioLab":
       return <MassRatioExplorer key={block.id} />;
+    case "proportionTableLab":
+      return <ProportionTableExplorer key={block.id} />;
     case "limitsLab":
       return <LimitsOfAccuracyExplorer key={block.id} lab={block.lab} controls={block.controls} methods={block.methods} />;
     case "estimationLab":

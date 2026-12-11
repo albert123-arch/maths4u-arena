@@ -12,6 +12,7 @@ import { checkMassInUnit, checkMassRatio, massInUnit, ratioPrediction, ratioShar
 import { gradeStudyCheck, studyLayout, studyRevision } from "../src/lib/authored-study";
 import { classroomLessonSlides } from "../src/lib/classroom-presentation";
 import { ratioReviewSuggestion, ratioStudyTrail, ratioWholeCheck, ratioWholeRetry, ratioMixedLink } from "../src/lib/stage7-ratio-review";
+import { compareProportionRows } from "../src/lib/igcse-algebra-proportion-model";
 
 test("0862 stages use separate school routes and can import twelve practice pairs per lesson", () => {
   for (const stage of [7, 8, 9]) {
@@ -154,4 +155,43 @@ test("Stage 8 preserves the previous package and adds the lab at the canonical l
     .some(slide => slide.kind === "explorer" && slide.block.kind === "massRatioLab"));
   assert.match(studyRevision(id, current.version)!.body, /<td>300<\/td>.*<td>450<\/td>.*<td>750<\/td>/);
   assert.equal(packageTopic(id)?.path, "/courses/maths4u-0862-stage-8/topics/" + id);
+});
+
+test("the Stage 9 table lab uses exact outputs, quotients and products", () => {
+  const rows = [2, 4, 8].map(compareProportionRows);
+  assert.deepEqual(rows.map(row => row.direct), [
+    { y: "6", quotient: "3", product: "12" },
+    { y: "12", quotient: "3", product: "48" },
+    { y: "24", quotient: "3", product: "192" },
+  ]);
+  assert.deepEqual(rows.map(row => row.inverse), [
+    { y: "12", quotient: "6", product: "24" },
+    { y: "6", quotient: "\\frac{3}{2}", product: "24" },
+    { y: "3", quotient: "\\frac{3}{8}", product: "24" },
+  ]);
+  assert.deepEqual(compareProportionRows(5).inverse, { y: "\\frac{24}{5}", quotient: "\\frac{24}{25}", product: "24" });
+});
+
+test("Stage 9 preserves the old ratio package and connects the new table lab, paper practice and Checkpoint review", () => {
+  const key = "0862-s9-fractions-ratio-proportion", id = "lower-0862-s9-ratio-models";
+  const previous = contentPackage(key, "1.0.0"), current = contentPackage(key, "1.1.0");
+  assert.deepEqual(current.lessons, previous.lessons);
+  assert.deepEqual(current.questions.slice(0, previous.questions.length), previous.questions);
+  const added = current.questions.slice(previous.questions.length);
+  assert.equal(added.length, 8);
+  assert(added.every(q => q.lesson === "ratio-models" && q.fields.length === 0));
+  for (const family of ["choose-model", "pump-table", "criticise", "paint-transfer"]) {
+    assert.equal(added.filter(q => q.family_uid === id + "-" + family).length, 2);
+  }
+  const oldLayout = studyLayout(id, previous.version)!;
+  assert(!oldLayout.study.sections.some(section => section.blocks.some(block => block.kind === "proportionTableLab")));
+  const layout = studyLayout(id, current.version, false)!;
+  const inverse = layout.study.sections.find(section => section.id === "inverse")!;
+  assert.equal(inverse.practiceLinks?.length, 4);
+  assert(classroomLessonSlides("Proportion", layout, undefined, "#practice")
+    .some(slide => slide.kind === "explorer" && slide.block.kind === "proportionTableLab"));
+  const checkpoint = "lower-0862-s9-checkpoint-calculator";
+  assert(inverse.studyLinks?.some(link => link.href.endsWith(checkpoint+"#study-check-s3-try-1")));
+  assert.equal(gradeStudyCheck(checkpoint, "s3-try-1", "0.6", packageTopic(checkpoint)?.version)?.status, "correct");
+  assert.match(studyRevision(id, current.version)!.body, /<td>12, 6, 3<\/td>/);
 });
