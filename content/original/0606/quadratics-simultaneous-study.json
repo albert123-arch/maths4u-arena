@@ -717,6 +717,16 @@
                 "feedback": "<p>Set the bracket equal to zero to find the input at the turning point.</p>"
               }
             ]
+          },
+          {
+            "kind": "parabola",
+            "id": "quadratic-forms-explorer"
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Sketch a parabola on a restricted domain",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-quadratics-simultaneous-bounded-range#sketch-restricted-parabolas"
           }
         ]
       },
@@ -1141,6 +1151,106 @@
             },
             "solution": "<p>Use the smallest and the largest attained outputs.</p><p>The graph is continuous and takes every value from \\(-197\\) to \\(-5\\).</p><p>Final answer: \\(-197\\le y\\le -5\\).</p>",
             "hint": "<p>Use the smallest and the largest attained outputs.</p>"
+          }
+        ]
+      },
+      {
+        "id": "sketch-restricted-parabolas",
+        "title": "Sketch a restricted parabola",
+        "label": "Sketch a parabola",
+        "minutes": 12,
+        "level": "core",
+        "requirementStatus": "optional",
+        "intro": "<p>Predict the roots and range, then draw the part of the parabola that belongs to the given domain. Use an open circle for an excluded endpoint.</p>",
+        "blocks": [
+          {
+            "kind": "sketchCurvesLab",
+            "id": "0606-bounded-parabola-lab",
+            "lessonId": "addmaths-0606-quadratics-simultaneous-bounded-range",
+            "title": "Restricted parabola sketch lab",
+            "variants": [
+              {
+                "id": "0606-sketch-open-parabola",
+                "axes": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-axes.svg",
+                "reference": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-open-parabola.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-sketch-open-parabola-features",
+                  "title": "Predict the features",
+                  "prompt": "<p>Sketch \\(y=(x-1)^2-4\\) on \\(-1<x<4\\). Mark the endpoints as included or excluded. Give the complete set of included roots and the range.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "label": "Included roots",
+                      "type": "set",
+                      "expected": "{3}"
+                    },
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "[-4,5)"
+                    }
+                  ],
+                  "hint": "<p>Check whether the vertex belongs to the domain. Compare the endpoint values and decide which of those heights the curve actually attains.</p>",
+                  "solution": "<p>The vertex is \\((1,-4)\\). Only \\(x=3\\) is an included root. The excluded left endpoint \\((-1,0)\\) is not an intercept. The excluded right endpoint \\((4,5)\\) gives the upper limit. The range is \\(-4\\le y<5\\).</p>"
+                }
+              },
+              {
+                "id": "0606-sketch-closed-decreasing",
+                "axes": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-axes.svg",
+                "reference": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-closed-decreasing.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-sketch-closed-decreasing-features",
+                  "title": "Predict the features",
+                  "prompt": "<p>Sketch \\(y=5-x^2\\) on \\(1\\le x\\le3\\). Mark the endpoints as included or excluded. Give the complete set of included roots and the range.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "label": "Included roots",
+                      "type": "set",
+                      "expected": "{sqrt(5)}"
+                    },
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "[-4,4]"
+                    }
+                  ],
+                  "hint": "<p>Check whether the vertex belongs to the domain. Compare the endpoint values and decide which of those heights the curve actually attains.</p>",
+                  "solution": "<p>The vertex at \\(x=0\\) lies outside the domain. The graph decreases from \\((1,4)\\) to \\((3,-4)\\). Its only intercept on this domain is at \\(x=\\sqrt5\\). Both endpoint heights are attained.</p>"
+                }
+              },
+              {
+                "id": "0606-sketch-closed-maximum",
+                "axes": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-axes.svg",
+                "reference": "/assets/study/0606/quadratics-simultaneous/codex-quadratic-sketch-closed-maximum.svg",
+                "check": {
+                  "kind": "check",
+                  "id": "0606-sketch-closed-maximum-features",
+                  "title": "Predict the features",
+                  "prompt": "<p>Sketch \\(y=4-(x-1)^2\\) on \\(-2\\le x\\le3\\). Mark the endpoints as included or excluded. Give the complete set of included roots and the range.</p>",
+                  "fields": [
+                    {
+                      "key": "roots",
+                      "label": "Included roots",
+                      "type": "set",
+                      "expected": "{-1,3}"
+                    },
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "[-5,4]"
+                    }
+                  ],
+                  "hint": "<p>Check whether the vertex belongs to the domain. Compare the endpoint values and decide which of those heights the curve actually attains.</p>",
+                  "solution": "<p>The downward parabola reaches 4 at \\(x=1\\). The endpoint values are \\(-5\\) and 0, so the range is \\([-5,4]\\). The zeros at \\(x=-1\\) and \\(x=3\\) are both included.</p>"
+                }
+              }
+            ]
           }
         ]
       }
