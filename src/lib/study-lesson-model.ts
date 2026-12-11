@@ -41,6 +41,7 @@ export type StudyBlock =
   | { kind: "arcChord"; id: string }
   | { kind: "circularMeasureLab"; id: string; mode: import("./circular-measure-lab").CircularMeasureMode | "inverse" }
   | { kind: "unitCircle"; id: string }
+  | { kind: "addmathsTrigLab"; id: string; mode: import("./addmaths-trigonometry-lab").TrigStudioMode }
   | { kind: "seriesConvergence"; id: string }
   | { kind: "pascalBinomial"; id: string }
   | { kind: "secantTangent"; id: string }

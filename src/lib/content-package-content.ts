@@ -189,6 +189,7 @@ import circleCodexBank from "../../content/original/0606/circles-codex-bank.json
 import addmathsCircularMeasure from "../../content/original/0606/circular-measure-v1.json";
 import circularMeasureCodexBank from "../../content/original/0606/circular-measure-codex-bank.json";
 import addmathsTrigonometry from "../../content/original/0606/trigonometry-v1.json";
+import trigonometryCodexBank from "../../content/original/0606/trig-codex-bank.json";
 import addmathsCounting from "../../content/original/0606/permutations-combinations-v1.json";
 import addmathsSeries from "../../content/original/0606/series-v1.json";
 import addmathsDifferentiation1 from "../../content/original/0606/differentiation-1-v1.json";
@@ -474,6 +475,10 @@ bankRevisions.set(addmathsCircle.key, reviseLearningChapter(addmathsCircle, {
 }));
 bankRevisions.set(addmathsCircularMeasure.key, reviseLearningChapter(addmathsCircularMeasure, {
   ...circularMeasureCodexBank, lessons: addmathsCircularMeasure.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+}));
+bankRevisions.set(addmathsTrigonometry.key, reviseLearningChapter(addmathsTrigonometry, {
+  ...trigonometryCodexBank, lessons: addmathsTrigonometry.lessons,
   retiredQuestions: [], preserveAllQuestions: true,
 }));
 const addmathsRootsRevision = bankRevisions.get(addmathsQuadratics.key)!;

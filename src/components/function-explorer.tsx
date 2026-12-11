@@ -6,11 +6,12 @@ import { DiagramZoom } from "./diagram-zoom";
 import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
 export function FunctionGraph({ bounds: [left, right, low, high], curves, axes = ["x", "y"], vertical, trail, solid, title,
-  markers, xTicks, yTicks }: FunctionPlot & {
+  markers, xTicks, yTicks, verticals }: FunctionPlot & {
   title: string;
   markers?: [number, number][];
   xTicks?: number[];
   yTicks?: number[];
+  verticals?: number[];
 }) {
   const clip = useId();
   const x = (value: number) => 25 + 240 * (value - left) / (right - left);
@@ -26,6 +27,7 @@ export function FunctionGraph({ bounds: [left, right, low, high], curves, axes =
     <path d={`M25 ${axisY}H265 M${axisX} 15V255`} stroke="currentColor" opacity=".5" />
     <g clipPath={`url(#${clip})`}>
       {vertical !== undefined && <path d={`M${x(vertical)} 15V255`} fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />}
+      {verticals?.map(value => <path key={value} d={`M${x(value)} 15V255`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />)}
       {curves.map((curve, index) => {
         let penDown = false;
         const path = Array.from({ length: 161 }, (_, i) => {

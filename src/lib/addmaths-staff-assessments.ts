@@ -70,4 +70,13 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7. Give exact values unless rounding is requested.",
     load: () => import("../../content/original/0606/circular-measure-codex-assessments.json"),
   }],
+  ["learning/addmaths-trigonometry-assessments", {
+    anchor: "addmaths-0606-trig-exact-values",
+    packageKey: "0606-trigonometry",
+    version: "1.1.0",
+    panelId: "addmaths-trigonometry-assessments",
+    pageSizes: [1, 1, 1, 3, 1, 1, 1, 1, 2],
+    calculatorInstruction: "Work without a calculator for questions 1–6. You may use a calculator for questions 7–12.",
+    load: () => import("../../content/original/0606/trig-codex-assessments.json"),
+  }],
 ]);

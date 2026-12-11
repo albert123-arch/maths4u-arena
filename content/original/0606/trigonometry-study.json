@@ -4,6 +4,208 @@
     "description": "Use the unit circle to find the value and sign of sine, cosine and tangent in degrees or radians.",
     "sections": [
       {
+        "id": "trigonometry-readiness",
+        "title": "Check angle units, exact values and algebra",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-1",
+            "title": "Convert a positive degree measurement",
+            "prompt": "<p>Convert \\(75^\\circ\\) to radians exactly.</p>",
+            "hint": "<p>A half-turn is π radians.</p>",
+            "solution": "<p>\\(75^\\circ\\times\\pi/180^\\circ=5\\pi/12\\) radians.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Angle in radians",
+              "type": "number",
+              "expected": "5*pi/12",
+              "constant": {
+                "kind": "pi"
+              }
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-2",
+            "title": "Convert a negative rotation to degrees",
+            "prompt": "<p>Convert \\(-7\\pi/6\\) radians to degrees.</p>",
+            "hint": "<p>Multiply by 180 divided by π.</p>",
+            "solution": "<p>\\((-7\\pi/6)(180/\\pi)=-210^\\circ\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Angle in degrees",
+              "type": "number",
+              "expected": "-210"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-3",
+            "title": "Find the terminal direction",
+            "prompt": "<p>Find the terminal direction of \\(-420^\\circ\\) as an angle from \\(0^\\circ\\) up to but excluding \\(360^\\circ\\).</p>",
+            "hint": "<p>Adding a whole turn leaves the terminal ray in place.</p>",
+            "solution": "<p>Add two complete turns: \\(-420^\\circ+720^\\circ=300^\\circ\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Terminal direction in degrees",
+              "type": "number",
+              "expected": "300"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-4",
+            "title": "Find an acute angle to the horizontal axis",
+            "prompt": "<p>Find the acute reference angle of \\(200^\\circ\\) in degrees.</p>",
+            "hint": "<p>Use the nearest direction on the horizontal axis.</p>",
+            "solution": "<p>The terminal ray is in quadrant III. It lies \\(200^\\circ-180^\\circ=20^\\circ\\) from the negative horizontal axis.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Reference angle in degrees",
+              "type": "number",
+              "expected": "20"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-5",
+            "title": "Evaluate an exact cosine",
+            "prompt": "<p>Find \\(\\cos 30^\\circ\\) exactly.</p>",
+            "hint": "<p>Use the 30°–60°–90° triangle.</p>",
+            "solution": "<p>\\(\\cos30^\\circ=\\sqrt3/2\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact cosine",
+              "type": "number",
+              "expected": "sqrt(3)/2"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-6",
+            "title": "Simplify a ratio with a surd",
+            "prompt": "<p>Evaluate \\(2/\\sqrt8\\) exactly.</p>",
+            "hint": "<p>Factor a square out of 8.</p>",
+            "solution": "<p>\\(\\sqrt8=2\\sqrt2\\), so \\(2/\\sqrt8=1/\\sqrt2=\\sqrt2/2\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact value",
+              "type": "number",
+              "expected": "sqrt(2)/2"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-7",
+            "title": "Recover a missing triangle side",
+            "prompt": "<p>A right triangle has hypotenuse 17 and one leg 8. Find the other leg.</p>",
+            "hint": "<p>Use Pythagoras with 17 as the hypotenuse.</p>",
+            "solution": "<p>\\(\\sqrt{17^2-8^2}=\\sqrt{225}=15\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Missing length",
+              "type": "number",
+              "expected": "15"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-8",
+            "title": "Locate the first positive maximum of sine",
+            "prompt": "<p>At which first positive angle in radians does sine reach 1?</p>",
+            "hint": "<p>Think of the height of the moving point on the unit circle.</p>",
+            "solution": "<p>The first point of height 1 on the unit circle is at \\(\\pi/2\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "First positive angle in radians",
+              "type": "number",
+              "expected": "pi/2",
+              "constant": {
+                "kind": "pi"
+              }
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-9",
+            "title": "Factor and solve a quadratic",
+            "prompt": "<p>Solve \\(t^2-7t+10=0\\). Give every real value of \\(t\\).</p>",
+            "hint": "<p>Find two integers whose product is 10 and sum is 7.</p>",
+            "solution": "<p>From \\((t-2)(t-5)=0\\), the values are 2 and 5.</p>",
+            "field": {
+              "key": "answer",
+              "label": "All real values of t",
+              "type": "set",
+              "expected": "{2,5}"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-10",
+            "title": "Preserve a zero factor",
+            "prompt": "<p>Solve \\(t(t+4)=0\\). Give every real value of \\(t\\).</p>",
+            "hint": "<p>Set each factor equal to zero without dividing by t.</p>",
+            "solution": "<p>Each factor can be zero, so \\(t=0\\) or \\(t=-4\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "All real values of t",
+              "type": "set",
+              "expected": "{-4,0}"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-11",
+            "title": "Find a denominator exclusion",
+            "prompt": "<p>What real value of \\(x\\) is excluded from \\(1/(x+3)\\)?</p>",
+            "hint": "<p>Ask when the denominator vanishes.</p>",
+            "solution": "<p>The denominator is zero at \\(x=-3\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Excluded value of x",
+              "type": "number",
+              "expected": "-3"
+            }
+          },
+          {
+            "kind": "check",
+            "id": "0606-ch09-diagnostic-a-diag-12",
+            "title": "Distinguish inversion from taking a reciprocal",
+            "prompt": "<p>Let \\(f(x)=3x\\). Give \\(f^{-1}(6)\\) and \\(1/f(6)\\).</p>",
+            "hint": "<p>The inverse finds an input, while the reciprocal takes one divided by an output.</p>",
+            "solution": "<p>\\(f^{-1}(6)=2\\) because \\(f(2)=6\\). In contrast, \\(1/f(6)=1/18\\).</p>",
+            "fields": [
+              {
+                "key": "inverse",
+                "label": "f inverse of 6",
+                "type": "number",
+                "expected": "2"
+              },
+              {
+                "key": "reciprocal",
+                "label": "One divided by f of 6",
+                "type": "number",
+                "expected": "1/18"
+              }
+            ]
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Review rotation and radians",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-angles-in-radians#rotation-measure-studio"
+          },
+          {
+            "title": "Review quadratic roots",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-quadratics-simultaneous-quadratic-roots"
+          }
+        ]
+      },
+      {
         "id": "unit-circle",
         "title": "How does an angle become a point on a circle?",
         "label": "Unit circle",
@@ -158,6 +360,11 @@
           {
             "kind": "tip",
             "html": "<p>Leave exact values in fractions or surds. Use angle units only on angles.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -227,6 +434,91 @@
           {
             "kind": "tip",
             "html": "<p>Leave exact values in fractions or surds. Use angle units only on angles.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "rotation-trig-studio",
+        "title": "Track a signed rotation and its terminal direction",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict how two angles that differ by a full turn can have the same ratios. Test a negative rotation from the horizontal ray.</p>"
+          },
+          {
+            "kind": "unitCircle",
+            "id": "addmaths-trig-unit-circle"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "rotation-trig-checks",
+            "title": "Track a signed rotation and its terminal direction · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-rotation",
+                "title": "Convert and reduce a signed angle",
+                "prompt": "<p>Convert \\(-690^\\circ\\) to radians exactly and give its terminal direction in \\([0^\\circ,360^\\circ)\\).</p>",
+                "fields": [
+                  {
+                    "key": "rad",
+                    "label": "Exact total angle in radians",
+                    "type": "number",
+                    "expected": "-23*pi/6",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "deg",
+                    "label": "Terminal direction in degrees",
+                    "type": "number",
+                    "expected": "30"
+                  }
+                ],
+                "hint": "<p>The total angle and terminal direction are different measurements.</p>",
+                "solution": "<p>The total is \\(-23\\pi/6\\). Adding \\(720^\\circ\\) to the original degree angle gives its terminal direction \\(30^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-rotation-ratio",
+                "title": "Use quadrants to select both signs",
+                "prompt": "<p>An angle in quadrant III has \\(\\cos\\theta=-12/13\\). Find its exact sine and tangent.</p>",
+                "fields": [
+                  {
+                    "key": "sin",
+                    "label": "Exact sine",
+                    "type": "number",
+                    "expected": "-5/13"
+                  },
+                  {
+                    "key": "tan",
+                    "label": "Exact tangent",
+                    "type": "number",
+                    "expected": "5/12"
+                  }
+                ],
+                "hint": "<p>In quadrant III the vertical coordinate is negative.</p>",
+                "solution": "<p>\\(\\sin^2\\theta=1-(12/13)^2=25/169\\). The sine is \\(-5/13\\), so the tangent is \\(5/12\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-exact-values?item=0606-ch09-trig-A03-v1#practice"
           }
         ]
       }
@@ -288,6 +580,27 @@
           "<p>Use \\(\\sin^2x=1-\\cos^2x\\). The two square roots have the same positive magnitude.</p>",
           "<p>The interval places the angle in quadrant 3, so choose the negative value.</p>",
           "<p>Answer: \\(-\\frac{21}{29}\\).</p>"
+        ]
+      },
+      {
+        "title": "Follow a negative rotation back to a standard angle",
+        "question": "<p>Convert \\(-750^\\circ\\) to radians exactly. Give its terminal direction in \\([0^\\circ,360^\\circ)\\) and its exact sine and cosine.</p>",
+        "solution": [
+          "<p>Multiply −750 by π/180 to get \\(- \\frac{25 \\pi}{6}\\).</p>",
+          "<p>Add three complete turns to locate the ray at 330°. Its reference angle is 30° and it lies in quadrant IV.</p>",
+          "<p>Sine is negative and cosine is positive.</p>",
+          "<p>Final checks: Angle in radians: \\(- \\frac{25 \\pi}{6}\\); Terminal direction in degrees: \\(330\\); Sine: \\(- \\frac{1}{2}\\); Cosine: \\(\\frac{\\sqrt{3}}{2}\\).</p>",
+          "<p>\\(-25\\pi/6\\) radians. The terminal direction is \\(330^\\circ\\), giving sine \\(-1/2\\) and cosine \\(\\sqrt3/2\\).</p>"
+        ]
+      },
+      {
+        "title": "Recover both ratios in quadrant II",
+        "question": "<p>A terminal ray lies in quadrant II and \\(\\tan\\theta=-12/5\\). Find \\(\\sin\\theta\\) and \\(\\cos\\theta\\) exactly.</p>",
+        "solution": [
+          "<p>Take signed coordinates x=−5, y=12. The distance from the origin is \\(13\\).</p>",
+          "<p>Use y/r and x/r respectively. The signs follow from the quadrant.</p>",
+          "<p>Final checks: Sine: \\(\\frac{12}{13}\\); Cosine: \\(- \\frac{5}{13}\\).</p>",
+          "<p>The hypotenuse is 13, with positive vertical coordinate and negative horizontal coordinate. Sine is \\(12/13\\) and cosine is \\(-5/13\\).</p>"
         ]
       }
     ],
@@ -504,6 +817,11 @@
           {
             "kind": "tip",
             "html": "<p>Label the angle units on your horizontal axis before adding quarter-turn marks.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -655,6 +973,106 @@
           {
             "kind": "tip",
             "html": "<p>Label the angle units on your horizontal axis before adding quarter-turn marks.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "basic-graphs-trig-studio",
+        "title": "Build a graph from a circle and its landmarks",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict the heights at each quarter-turn. Compare the circle and sine wave before drawing a whole cycle.</p>"
+          },
+          {
+            "kind": "unitCircle",
+            "id": "addmaths-trig-circle-graph"
+          },
+          {
+            "kind": "sketchCurvesLab",
+            "id": "negative-sine-sketch",
+            "lessonId": "addmaths-0606-trig-periodic-graphs",
+            "title": "Draw a negative sine cycle",
+            "variants": [
+              {
+                "id": "negative-sine",
+                "axes": "/assets/study/0606/trigonometry/0606-ch09-example-cex-1-student.svg",
+                "reference": "/assets/study/0606/trigonometry/0606-ch09-example-cex-1-solution.svg",
+                "requiredStrokes": 1,
+                "check": {
+                  "kind": "check",
+                  "id": "0606-studio-trig-negative-sine",
+                  "title": "Draw a negative sine cycle",
+                  "prompt": "<p>Draw \\(y=\\sin x\\) on \\([-360^\\circ,0^\\circ]\\), showing the five quarter-turn points. Give its full range.</p>",
+                  "fields": [
+                    {
+                      "key": "range",
+                      "label": "Range of y",
+                      "type": "set",
+                      "expected": "[-1,1]"
+                    }
+                  ],
+                  "hint": "<p>Work out the key angles first and consider the stated domain.</p>",
+                  "solution": "<p>The values at successive quarter-turns are 0, 1, 0, −1, 0.</p>"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "basic-graphs-trig-checks",
+            "title": "Build a graph from a circle and its landmarks · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-basic-range",
+                "title": "Read extrema on a restricted cosine interval",
+                "prompt": "<p>Find the full range of \\(y=\\cos x\\) for \\(-60^\\circ\\leq x\\leq120^\\circ\\).</p>",
+                "fields": [
+                  {
+                    "key": "range",
+                    "label": "Range of y",
+                    "type": "set",
+                    "expected": "[-1/2,1]"
+                  }
+                ],
+                "hint": "<p>Check the endpoints and any maximum or minimum in between.</p>",
+                "solution": "<p>The maximum at \\(0^\\circ\\) is 1. The endpoint values are \\(1/2\\) and \\(-1/2\\), so the minimum here is \\(-1/2\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-basic-intersections",
+                "title": "Count shared x-values across a full cycle",
+                "prompt": "<p>Give every exact solution of \\(\\sin x=\\cos x\\) on \\(-180^\\circ\\leq x&lt;180^\\circ\\).</p>",
+                "fields": [
+                  {
+                    "key": "angles",
+                    "label": "All exact angles in degrees",
+                    "type": "set",
+                    "expected": "{-135,45}"
+                  }
+                ],
+                "hint": "<p>Check separately whether a zero cosine could be a solution.</p>",
+                "solution": "<p>Cosine zero cannot satisfy the equation, so divide by cosine. The tangent solutions in this interval are \\(-135^\\circ\\) and \\(45^\\circ\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-periodic-graphs?item=0606-ch09-trig-C08-v1#practice"
           }
         ]
       }
@@ -715,6 +1133,30 @@
           "<p>Within a full period, the argument is \\(0\\). Repeat by adding or subtracting \\(\\pi\\).</p>",
           "<p>The given interval for the full argument \\(u=\\frac{5}{6}x\\) is \\(- \\frac{3 \\pi}{2}\\le u\\le\\frac{\\pi}{2}\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Answer: \\(x=- \\frac{6 \\pi}{5},\\quad 0\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch a full sine cycle to the left of the origin",
+        "question": "<p>Sketch \\(y=\\sin x\\) on \\(-360^\\circ\\leq x\\leq0^\\circ\\). Label the endpoints, extrema and intercepts. Give the amplitude, fundamental period and range.</p>",
+        "solution": [
+          "<p>Use the stated interval and degrees.</p>",
+          "<p>Find the base period \\(360\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(-360\\), \\(0\\)), (\\(-270\\), \\(1\\)), (\\(-180\\), \\(0\\)), (\\(-90\\), \\(-1\\)), (\\(0\\), \\(0\\)). Correct curve, domain and labels are required.</p>",
+          "<p>Join the landmarks smoothly, except at genuine modulus corners.</p>",
+          "<p>Final checks: Amplitude: \\(1\\); Period: \\(360\\); Range on this interval: \\(-1\\leq y \\leq1\\).</p>",
+          "<p>The labelled ordinates at \\(-360^\\circ,-270^\\circ,-180^\\circ,-90^\\circ,0^\\circ\\) are \\(0,1,0,-1,0\\). The amplitude is 1, the period is \\(360^\\circ\\) and the range is \\([-1,1]\\).</p>"
+        ]
+      },
+      {
+        "title": "Separate tangent branches on a radian interval",
+        "question": "<p>Sketch \\(y=\\tan x\\) on \\(-\\pi\\leq x\\leq\\pi\\). Label the endpoints, zeros and vertical asymptotes, and give the fundamental period.</p>",
+        "solution": [
+          "<p>Use the stated interval and radians.</p>",
+          "<p>Find the base period \\(\\pi\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(- \\pi\\), \\(0\\)), (\\(- \\frac{3 \\pi}{4}\\), \\(1\\)), (\\(- \\frac{\\pi}{4}\\), \\(-1\\)), (\\(0\\), \\(0\\)), (\\(\\frac{\\pi}{4}\\), \\(1\\)), (\\(\\frac{3 \\pi}{4}\\), \\(-1\\)), (\\(\\pi\\), \\(0\\)). Asymptotes: \\(- \\frac{\\pi}{2}\\), \\(\\frac{\\pi}{2}\\). Correct curve, domain and labels are required.</p>",
+          "<p>Draw separate tangent branches; never cross an asymptote.</p>",
+          "<p>Final checks: Period: \\(\\pi\\).</p>",
+          "<p>The zeros lie at \\(-\\pi,0,\\pi\\). The poles are \\(x=\\pm\\pi/2\\). Draw three separate increasing branches. The period is \\(\\pi\\).</p>"
         ]
       }
     ],
@@ -941,6 +1383,11 @@
           {
             "kind": "tip",
             "html": "<p>Show the endpoints and one full repeat clearly. Use enough vertical scale to label the midline and extrema.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1016,6 +1463,11 @@
           {
             "kind": "tip",
             "html": "<p>Show the endpoints and one full repeat clearly. Use enough vertical scale to label the midline and extrema.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1087,6 +1539,132 @@
             "html": "<p>Show the endpoints and one full repeat clearly. Use enough vertical scale to label the midline and extrema.</p>"
           }
         ]
+      },
+      {
+        "id": "wave-trig-studio",
+        "title": "Change amplitude, period and midline separately",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict which parameter changes only the horizontal scale. Try an argument multiplier below 1.</p>"
+          },
+          {
+            "kind": "addmathsTrigLab",
+            "id": "addmaths-wave-model",
+            "mode": "wave"
+          },
+          {
+            "kind": "sketchCurvesLab",
+            "id": "cosine-fractional-sketch",
+            "lessonId": "addmaths-0606-trig-scaled-waves",
+            "title": "Draw a fractionally scaled cosine on a restricted interval",
+            "variants": [
+              {
+                "id": "cosine-fractional",
+                "axes": "/assets/study/0606/trigonometry/0606-ch09-trig-d05-v1-student.svg",
+                "reference": "/assets/study/0606/trigonometry/0606-ch09-trig-d05-v1-solution.svg",
+                "requiredStrokes": 1,
+                "check": {
+                  "kind": "check",
+                  "id": "0606-studio-trig-cosine-fractional",
+                  "title": "Draw a fractionally scaled cosine on a restricted interval",
+                  "prompt": "<p>Draw \\(y=2\\cos(x/8)-1\\) on \\([-2\\pi,4\\pi]\\) and mark the y-intercept. Give the fundamental period.</p>",
+                  "fields": [
+                    {
+                      "key": "period",
+                      "label": "Exact period in radians",
+                      "type": "number",
+                      "expected": "16*pi",
+                      "constant": {
+                        "kind": "pi"
+                      }
+                    }
+                  ],
+                  "hint": "<p>Work out the key angles first and consider the stated domain.</p>",
+                  "solution": "<p>The period is \\(16\\pi\\). The y-intercept is 1 and the endpoints have heights \\(-1+\\sqrt2\\) and \\(-1\\).</p>"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "wave-trig-checks",
+            "title": "Change amplitude, period and midline separately · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-wave-parameters",
+                "title": "Recover the three coefficients of a wave",
+                "prompt": "<p>A graph has equation \\(y=a\\cos(bx)+c\\) with positive \\(a,b\\) and angles in degrees. The maximum is 7, the minimum is \\(-1\\) and its fundamental period is \\(120^\\circ\\). Find \\(a,b,c\\).</p>",
+                "fields": [
+                  {
+                    "key": "a",
+                    "label": "a",
+                    "type": "number",
+                    "expected": "4"
+                  },
+                  {
+                    "key": "b",
+                    "label": "b",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "c",
+                    "label": "c",
+                    "type": "number",
+                    "expected": "3"
+                  }
+                ],
+                "hint": "<p>Use half the height difference, its midpoint, and the ratio of the basic and actual periods.</p>",
+                "solution": "<p>\\(a=(7-(-1))/2=4\\), \\(c=(7+(-1))/2=3\\) and \\(b=360/120=3\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-wave-partial",
+                "title": "Find the range over a partial cycle",
+                "prompt": "<p>Give the amplitude, fundamental period in radians and smallest value of \\(y=3\\sin(x/2)-1\\) on \\(0\\leq x\\leq\\pi/3\\).</p>",
+                "fields": [
+                  {
+                    "key": "amplitude",
+                    "label": "Amplitude",
+                    "type": "number",
+                    "expected": "3"
+                  },
+                  {
+                    "key": "period",
+                    "label": "Period in radians",
+                    "type": "number",
+                    "expected": "4*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "minimum",
+                    "label": "Smallest displayed y",
+                    "type": "number",
+                    "expected": "-1"
+                  }
+                ],
+                "hint": "<p>The full wave and the restricted display can have different minima.</p>",
+                "solution": "<p>The full wave has amplitude 3 and period \\(4\\pi\\). The argument runs from 0 to \\(\\pi/6\\), where sine increases, so the displayed minimum is \\(-1\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-scaled-waves?item=0606-ch09-trig-D07-v1#practice"
+          }
+        ]
       }
     ],
     "examples": [
@@ -1143,6 +1721,30 @@
           "<p>Within a full period, the argument is \\(90^\\circ,\\ 270^\\circ\\). Repeat by adding or subtracting \\(360^\\circ\\).</p>",
           "<p>The given interval for the full argument \\(u=3x\\) is \\(-360^\\circ\\le u\\le180^\\circ\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Answer: \\(x=-90^\\circ,\\quad -30^\\circ,\\quad 30^\\circ\\).</p>"
+        ]
+      },
+      {
+        "title": "Sketch a wave whose displayed period is two turns",
+        "question": "<p>Sketch \\(y=3\\sin(x/2)+2\\) on \\(0^\\circ\\leq x\\leq720^\\circ\\). Label the endpoints, extrema, axis intercepts and midline crossings. Give the amplitude, fundamental period and range.</p>",
+        "solution": [
+          "<p>Use the stated interval and degrees.</p>",
+          "<p>Find the base period \\(720\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(0\\), \\(2\\)), (\\(180\\), \\(5\\)), (\\(360\\), \\(2\\)), (\\(\\frac{360 \\operatorname{asin}{\\left(\\frac{2}{3} \\right)}}{\\pi} + 360\\), \\(0\\)), (\\(540\\), \\(-1\\)), (\\(- \\frac{360 \\operatorname{asin}{\\left(\\frac{2}{3} \\right)}}{\\pi} + 720\\), \\(0\\)), (\\(720\\), \\(2\\)). Correct curve, domain and labels are required.</p>",
+          "<p>Join the landmarks smoothly, except at genuine modulus corners.</p>",
+          "<p>Final checks: Amplitude: \\(3\\); Period: \\(720\\); Range on this interval: \\(-1\\leq y \\leq5\\).</p>",
+          "<p>The amplitude is 3 and the period is \\(720^\\circ\\). The range is \\([-1,5]\\). There are two x-intercepts on the lower half of the wave.</p>"
+        ]
+      },
+      {
+        "title": "Read the range across only half a cycle",
+        "question": "<p>Sketch \\(y=2\\cos(3x/4)-1\\) on \\(0\\leq x\\leq4\\pi/3\\). Label both endpoints, the midline crossing and the axis intercepts. Give the amplitude, fundamental period and range on this interval.</p>",
+        "solution": [
+          "<p>Use the stated interval and radians.</p>",
+          "<p>Find the base period \\(\\frac{8 \\pi}{3}\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(0\\), \\(1\\)), (\\(\\frac{4 \\pi}{9}\\), \\(0\\)), (\\(\\frac{2 \\pi}{3}\\), \\(-1\\)), (\\(\\frac{4 \\pi}{3}\\), \\(-3\\)). Correct curve, domain and labels are required.</p>",
+          "<p>Join the landmarks smoothly, except at genuine modulus corners.</p>",
+          "<p>Final checks: Amplitude: \\(2\\); Period: \\(\\frac{8 \\pi}{3}\\); Range on this interval: \\(-3\\leq y \\leq1\\).</p>",
+          "<p>The endpoints are \\((0,1)\\) and \\((4\\pi/3,-3)\\). The amplitude is 2, the period is \\(8\\pi/3\\) and the interval range is \\([-3,1]\\).</p>"
         ]
       }
     ],
@@ -1375,6 +1977,11 @@
           {
             "kind": "tip",
             "html": "<p>Keep every excluded x-coordinate after reflecting the graph.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1457,6 +2064,11 @@
           {
             "kind": "tip",
             "html": "<p>Keep every excluded x-coordinate after reflecting the graph.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1528,6 +2140,108 @@
             "html": "<p>Keep every excluded x-coordinate after reflecting the graph.</p>"
           }
         ]
+      },
+      {
+        "id": "modulus-trig-studio",
+        "title": "Reflect negative ordinates and retain the poles",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Compare the original and reflected curves. Try vertical shifts 0 and 1, then predict which period changes.</p>"
+          },
+          {
+            "kind": "addmathsTrigLab",
+            "id": "addmaths-modulus-model",
+            "mode": "modulus"
+          },
+          {
+            "kind": "sketchCurvesLab",
+            "id": "modulus-tangent-sketch",
+            "lessonId": "addmaths-0606-trig-tangent-modulus",
+            "title": "Draw the separate modulus tangent branches",
+            "variants": [
+              {
+                "id": "modulus-tangent",
+                "axes": "/assets/study/0606/trigonometry/0606-ch09-trig-e06-v1-student.svg",
+                "reference": "/assets/study/0606/trigonometry/0606-ch09-trig-e06-v1-solution.svg",
+                "requiredStrokes": 3,
+                "check": {
+                  "kind": "check",
+                  "id": "0606-studio-trig-modulus-tangent",
+                  "title": "Draw the separate modulus tangent branches",
+                  "prompt": "<p>Draw \\(y=|2\\tan x+1|\\) for \\(-180^\\circ\\leq x\\leq180^\\circ\\). Use separate strokes for the branches and give both pole positions.</p>",
+                  "fields": [
+                    {
+                      "key": "poles",
+                      "label": "Both pole positions in degrees",
+                      "type": "set",
+                      "expected": "{-90,90}"
+                    }
+                  ],
+                  "hint": "<p>Work out the key angles first and consider the stated domain.</p>",
+                  "solution": "<p>The vertical asymptotes are \\(x=\\pm90^\\circ\\). Reflections create corners at x-intercepts, away from the poles.</p>"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "modulus-trig-checks",
+            "title": "Reflect negative ordinates and retain the poles · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-modulus-period",
+                "title": "Separate unshifted and shifted modulus periods",
+                "prompt": "<p>Give the fundamental periods in degrees of \\(y=|\\sin(3x)|\\) and \\(y=|\\sin(3x)+2|\\).</p>",
+                "fields": [
+                  {
+                    "key": "first",
+                    "label": "Unshifted modulus period in degrees",
+                    "type": "number",
+                    "expected": "60"
+                  },
+                  {
+                    "key": "second",
+                    "label": "Shifted modulus period in degrees",
+                    "type": "number",
+                    "expected": "120"
+                  }
+                ],
+                "hint": "<p>Ask whether taking the modulus changes any ordinates in the second function.</p>",
+                "solution": "<p>The unshifted graph repeats after a half-cycle of the sine, so its period is \\(60^\\circ\\). The shifted graph is always positive and retains period \\(120^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-modulus-poles",
+                "title": "Keep the vertical asymptotes after reflection",
+                "prompt": "<p>For \\(y=|\\tan(2x)-1|\\), find all vertical asymptotes with \\(0^\\circ\\leq x\\leq180^\\circ\\). Enter their x-coordinates.</p>",
+                "fields": [
+                  {
+                    "key": "poles",
+                    "label": "All asymptote positions in degrees",
+                    "type": "set",
+                    "expected": "{45,135}"
+                  }
+                ],
+                "hint": "<p>The modulus does not define the original tangent at its poles.</p>",
+                "solution": "<p>Tangent is undefined at \\(2x=90^\\circ,270^\\circ\\) in the doubled interval. The poles are \\(45^\\circ\\) and \\(135^\\circ\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-tangent-modulus?item=0606-ch09-trig-E09-v1#practice"
+          }
+        ]
       }
     ],
     "examples": [
@@ -1586,6 +2300,30 @@
           "<p>Within a full period, the argument is \\(\\frac{\\pi}{2}\\). Repeat by adding or subtracting \\(\\pi\\).</p>",
           "<p>The given interval for the full argument \\(u=\\frac{3}{4}x\\) is \\(- 3 \\pi\\le u\\le0\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Answer: \\(x=- \\frac{10 \\pi}{3},\\quad - 2 \\pi,\\quad - \\frac{2 \\pi}{3}\\).</p>"
+        ]
+      },
+      {
+        "title": "Locate the poles after a horizontal stretch",
+        "question": "<p>Sketch \\(y=3\\tan(x/2)+2\\) on \\(-360^\\circ\\leq x\\leq360^\\circ\\). Label endpoints, all vertical asymptotes, and the axis intercepts. Give the fundamental period.</p>",
+        "solution": [
+          "<p>Use the stated interval and degrees.</p>",
+          "<p>Find the base period \\(360\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(-360\\), \\(2\\)), (\\(-270\\), \\(5\\)), (\\(-90\\), \\(-1\\)), (\\(- \\frac{360 \\operatorname{atan}{\\left(\\frac{2}{3} \\right)}}{\\pi}\\), \\(0\\)), (\\(0\\), \\(2\\)), (\\(90\\), \\(5\\)), (\\(270\\), \\(-1\\)), (\\(- \\frac{360 \\operatorname{atan}{\\left(\\frac{2}{3} \\right)}}{\\pi} + 360\\), \\(0\\)), (\\(360\\), \\(2\\)). Asymptotes: \\(-180\\), \\(180\\). Correct curve, domain and labels are required.</p>",
+          "<p>Draw separate tangent branches; never cross an asymptote.</p>",
+          "<p>Final checks: Period: \\(360\\).</p>",
+          "<p>The poles are \\(x=\\pm180^\\circ\\) and the period is \\(360^\\circ\\). Separate the three branches.</p>"
+        ]
+      },
+      {
+        "title": "Reflect a shifted cosine to create two corners",
+        "question": "<p>Sketch \\(y=|2\\cos x-1|\\) on \\(0\\leq x\\leq2\\pi\\). Label the endpoints, both zeros and the maximum. Give the range on this interval.</p>",
+        "solution": [
+          "<p>Use the stated interval and radians.</p>",
+          "<p>Find the base period \\(2 \\pi\\) and map the landmarks by dividing their angles by b. Apply vertical scaling and translation.</p>",
+          "<p>Key points: (\\(0\\), \\(1\\)), (\\(\\frac{\\pi}{3}\\), \\(0\\)), (\\(\\frac{\\pi}{2}\\), \\(1\\)), (\\(\\pi\\), \\(3\\)), (\\(\\frac{3 \\pi}{2}\\), \\(1\\)), (\\(\\frac{5 \\pi}{3}\\), \\(0\\)), (\\(2 \\pi\\), \\(1\\)). Correct curve, domain and labels are required.</p>",
+          "<p>Join the landmarks smoothly, except at genuine modulus corners.</p>",
+          "<p>Final checks: Range on this interval: \\(0\\leq y \\leq3\\).</p>",
+          "<p>The zeros are \\(\\pi/3\\) and \\(5\\pi/3\\) with sharp corners. The middle maximum is 3 at \\(\\pi\\). The range is \\([0,3]\\).</p>"
         ]
       }
     ],
@@ -1899,6 +2637,16 @@
           {
             "kind": "tip",
             "html": "<p>Map the endpoints to the full argument domain before you list angle candidates.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -1970,6 +2718,78 @@
             "html": "<p>Map the endpoints to the full argument domain before you list angle candidates.</p>"
           }
         ]
+      },
+      {
+        "id": "interval-trig-studio",
+        "title": "Enumerate all roots and keep endpoint inclusion",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict how a negative multiplier reverses the transformed bounds. Try a level outside the range and a level that touches a peak.</p>"
+          },
+          {
+            "kind": "addmathsTrigLab",
+            "id": "addmaths-trig-interval-model",
+            "mode": "interval"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "interval-trig-checks",
+            "title": "Enumerate all roots and keep endpoint inclusion · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-interval-negative",
+                "title": "Reverse and carry both endpoint types",
+                "prompt": "<p>Solve \\(\\cos(60^\\circ-2x)=0\\) on \\(-45^\\circ&lt;x\\leq120^\\circ\\). Give the interval for \\(u=60^\\circ-2x\\) and all \\(x\\) values.</p>",
+                "fields": [
+                  {
+                    "key": "interval",
+                    "label": "Transformed interval for u in degrees",
+                    "type": "set",
+                    "expected": "[-180,150)"
+                  },
+                  {
+                    "key": "angles",
+                    "label": "All solutions in degrees",
+                    "type": "set",
+                    "expected": "{-15,75}"
+                  }
+                ],
+                "hint": "<p>The larger original x-value maps to the lower bound of u.</p>",
+                "solution": "<p>The transformed interval is \\([-180^\\circ,150^\\circ)\\). The admissible arguments are \\(-90^\\circ,90^\\circ\\), which map to \\(75^\\circ,-15^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-interval-open",
+                "title": "Use both periodic families and an open endpoint",
+                "prompt": "<p>Solve \\(\\sin(2x+30^\\circ)=1/2\\) on \\(0^\\circ\\leq x&lt;360^\\circ\\). Give every exact value.</p>",
+                "fields": [
+                  {
+                    "key": "angles",
+                    "label": "All answers in degrees",
+                    "type": "set",
+                    "expected": "{0,60,180,240}"
+                  }
+                ],
+                "hint": "<p>Use every periodic argument value below the upper transformed endpoint.</p>",
+                "solution": "<p>The argument ranges from \\(30^\\circ\\) to \\(750^\\circ\\), excluding the latter. The admissible arguments \\(30^\\circ,150^\\circ,390^\\circ,510^\\circ\\) give \\(0^\\circ,60^\\circ,180^\\circ,240^\\circ\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-interval-solutions?item=0606-ch09-trig-F10-v1#practice"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2030,6 +2850,30 @@
           "<p>The given interval for the full argument \\(u=2x+\\frac{\\pi}{4}\\) is \\(- \\frac{11 \\pi}{12}\\le u<\\frac{13 \\pi}{12}\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Within a full period, the argument is \\(\\frac{\\pi}{2},\\ \\frac{3 \\pi}{2}\\). Repeat by adding or subtracting \\(2 \\pi\\).</p>",
           "<p>Answer: \\(x=- \\frac{3 \\pi}{8},\\quad \\frac{\\pi}{8}\\).</p>"
+        ]
+      },
+      {
+        "title": "Apply the open endpoint before reversing a substitution",
+        "question": "<p>Let \\(u=2x+60^\\circ\\). Solve \\(\\sin u=1/2\\) for \\(-60^\\circ\\leq x&lt;180^\\circ\\). Give the transformed interval, all admissible values of \\(u\\) and the exact \\(x\\) values.</p>",
+        "solution": [
+          "<p>Use the whole argument \\(u=2 x + 60\\); its endpoints are \\(-60\\) and \\(420\\). Keep the stated endpoint inclusion.</p>",
+          "<p>Solve the sin equation using its principal family and periodic repeats. Retain every admissible branch.</p>",
+          "<p>Admissible argument values: \\(30\\), \\(150\\), \\(390\\).</p>",
+          "<p>Undo the substitution and check the original equation and interval. \\(-15\\), \\(45\\), \\(165\\).</p>",
+          "<p>Final checks: Lower bound of transformed argument: \\(-60\\); Upper bound of transformed argument: \\(420\\); Endpoint inclusion (lower, upper): closed, open; All admissible argument values: \\(30\\), \\(150\\), \\(390\\); All distinct solutions: \\(-15\\), \\(45\\), \\(165\\).</p>",
+          "<p>\\(-60^\\circ\\leq u&lt;420^\\circ\\) gives \\(u=30^\\circ,150^\\circ,390^\\circ\\). The solutions are \\(x=-15^\\circ,45^\\circ,165^\\circ\\).</p>"
+        ]
+      },
+      {
+        "title": "Keep both boundary cotangent solutions",
+        "question": "<p>Let \\(u=2x-\\pi/4\\). Solve \\(\\cot u=-1\\) for \\(-\\pi\\leq x\\leq2\\pi\\). Give the transformed interval, all admissible values of \\(u\\) and the exact \\(x\\) values.</p>",
+        "solution": [
+          "<p>Use the whole argument \\(u=2 x - \\frac{\\pi}{4}\\); its endpoints are \\(- \\frac{9 \\pi}{4}\\) and \\(\\frac{15 \\pi}{4}\\). Keep the stated endpoint inclusion.</p>",
+          "<p>Solve the cot equation using its principal family and periodic repeats. Retain every admissible branch.</p>",
+          "<p>Admissible argument values: \\(- \\frac{9 \\pi}{4}\\), \\(- \\frac{5 \\pi}{4}\\), \\(- \\frac{\\pi}{4}\\), \\(\\frac{3 \\pi}{4}\\), \\(\\frac{7 \\pi}{4}\\), \\(\\frac{11 \\pi}{4}\\), \\(\\frac{15 \\pi}{4}\\).</p>",
+          "<p>Undo the substitution and check the original equation and interval. \\(- \\pi\\), \\(- \\frac{\\pi}{2}\\), \\(0\\), \\(\\frac{\\pi}{2}\\), \\(\\pi\\), \\(\\frac{3 \\pi}{2}\\), \\(2 \\pi\\).</p>",
+          "<p>Final checks: Lower bound of transformed argument: \\(- \\frac{9 \\pi}{4}\\); Upper bound of transformed argument: \\(\\frac{15 \\pi}{4}\\); Endpoint inclusion (lower, upper): closed, closed; All admissible argument values: \\(- \\frac{9 \\pi}{4}\\), \\(- \\frac{5 \\pi}{4}\\), \\(- \\frac{\\pi}{4}\\), \\(\\frac{3 \\pi}{4}\\), \\(\\frac{7 \\pi}{4}\\), \\(\\frac{11 \\pi}{4}\\), \\(\\frac{15 \\pi}{4}\\); All distinct solutions: \\(- \\pi\\), \\(- \\frac{\\pi}{2}\\), \\(0\\), \\(\\frac{\\pi}{2}\\), \\(\\pi\\), \\(\\frac{3 \\pi}{2}\\), \\(2 \\pi\\).</p>",
+          "<p>\\(u\\) ranges from \\(-9\\pi/4\\) to \\(15\\pi/4\\), inclusive. The final angles are \\(-\\pi,-\\pi/2,0,\\pi/2,\\pi,3\\pi/2,2\\pi\\).</p>"
         ]
       }
     ],
@@ -2262,6 +3106,11 @@
           {
             "kind": "tip",
             "html": "<p>A reciprocal definition carries its own exclusion even when a simplified expression no longer shows it.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -2331,6 +3180,11 @@
           {
             "kind": "tip",
             "html": "<p>A reciprocal definition carries its own exclusion even when a simplified expression no longer shows it.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2408,6 +3262,90 @@
             "html": "<p>A reciprocal definition carries its own exclusion even when a simplified expression no longer shows it.</p>"
           }
         ]
+      },
+      {
+        "id": "reciprocals-trig-studio",
+        "title": "Keep reciprocity and the original domain separate",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict what happens to secant when the cosine underneath it vanishes, and when the reciprocal stays finite.</p>"
+          },
+          {
+            "kind": "trigonometryLab",
+            "id": "addmaths-trig-reciprocal-explorer",
+            "lab": "reciprocal"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "reciprocals-trig-checks",
+            "title": "Keep reciprocity and the original domain separate · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-reciprocals-axis",
+                "title": "Distinguish a zero from an undefined ratio",
+                "prompt": "<p>At \\(x=90^\\circ\\), enter the values of cotangent and cosecant. Then decide whether secant and tangent are defined.</p>",
+                "fields": [
+                  {
+                    "key": "cot",
+                    "label": "Cotangent",
+                    "type": "number",
+                    "expected": "0"
+                  },
+                  {
+                    "key": "cosec",
+                    "label": "Cosecant",
+                    "type": "number",
+                    "expected": "1"
+                  },
+                  {
+                    "key": "defined",
+                    "label": "Secant and tangent",
+                    "type": "choice",
+                    "expected": "neither",
+                    "options": {
+                      "both": "Both are defined",
+                      "neither": "Neither is defined",
+                      "sec": "Only secant is defined",
+                      "tan": "Only tangent is defined"
+                    }
+                  }
+                ],
+                "hint": "<p>Use sine and cosine as the numerators or denominators of the original definitions.</p>",
+                "solution": "<p>\\(\\cot x=\\cos x/\\sin x=0\\). Cosecant is 1. Both secant and tangent are undefined because \\(\\cos x=0\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-reciprocals-domain",
+                "title": "Find the poles after scaling the argument",
+                "prompt": "<p>Give every angle \\(x\\) in \\(0^\\circ\\leq x&lt;360^\\circ\\) for which \\(\\sec(2x)\\) is undefined.</p>",
+                "fields": [
+                  {
+                    "key": "angles",
+                    "label": "All excluded angles in degrees",
+                    "type": "set",
+                    "expected": "{45,135,225,315}"
+                  }
+                ],
+                "hint": "<p>First locate the zeros of cosine over the entire doubled angle interval.</p>",
+                "solution": "<p>\\(2x=90^\\circ,270^\\circ,450^\\circ,630^\\circ\\), giving \\(x=45^\\circ,135^\\circ,225^\\circ,315^\\circ\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-reciprocal-functions?item=0606-ch09-trig-B10-v1#practice"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2468,6 +3406,30 @@
           "<p>The given interval for the full argument \\(u=x-15^\\circ\\) is \\(-150^\\circ\\le u<390^\\circ\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Within a full period, the argument is \\(0\\). Repeat by adding or subtracting \\(180^\\circ\\).</p>",
           "<p>Answer: \\(x=15^\\circ,\\quad 195^\\circ,\\quad 375^\\circ\\).</p>"
+        ]
+      },
+      {
+        "title": "Explain how cotangent can equal zero",
+        "question": "<p>Give all six trigonometric ratios at \\(3\\pi/2\\), writing undefined where needed. Explain why cotangent is zero.</p>",
+        "solution": [
+          "<p>The point is (0,−1). Thus sine is −1 and cosine is zero.</p>",
+          "<p>Tan and sec have zero denominators. Cosec is −1. Cot is cos/sin=0/(−1)=0.</p>",
+          "<p>Final checks: sin: \\(-1\\); cos: \\(0\\); tan: Undefined; sec: Undefined; cosec: \\(-1\\); cot: \\(0\\).</p>",
+          "<p>Sine, cosine and tangent are \\(-1\\), 0 and undefined. Secant, cosecant and cotangent are undefined, \\(-1\\) and 0. Cotangent is \\(0/(-1)\\).</p>"
+        ]
+      },
+      {
+        "title": "Prove a squared reciprocal identity with its domain",
+        "question": "<p>Prove \\(- \\tan^{2}{\\left(x \\right)} + \\sec^{2}{\\left(x \\right)}=1\\) on its common domain. List excluded angles for one turn, \\(0^\\circ\\leq x&lt;360^\\circ\\).</p>",
+        "solution": [
+          "<p>Start from one side, keeping the original domain.</p>",
+          "<p>Exclude 90° + 360°k, 270° + 360°k (integer k).</p>",
+          "<p>\\(- \\tan^{2}{\\left(x \\right)} + \\sec^{2}{\\left(x \\right)}\\)</p>",
+          "<p>\\(\\frac{1 - \\sin^{2}{\\left(x \\right)}}{\\cos^{2}{\\left(x \\right)}}\\) — Write both terms over cos² x.</p>",
+          "<p>\\(1\\) — Use 1−sin² x=cos² x.</p>",
+          "<p>\\(1\\) — Cancel the nonzero denominator.</p>",
+          "<p>Final checks: Excluded angles in degrees within one turn: \\(90\\), \\(270\\).</p>",
+          "<p>\\(\\sec^2x-\\tan^2x=(1-\\sin^2x)/\\cos^2x=1\\) whenever \\(\\cos x\\ne0\\). The excluded angles in the stated turn are \\(90^\\circ\\) and \\(270^\\circ\\).</p>"
         ]
       }
     ],
@@ -2698,6 +3660,11 @@
           {
             "kind": "tip",
             "html": "<p>Write both function values before you derive the angle lists. Test the old denominator at the end.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -2773,6 +3740,11 @@
           {
             "kind": "tip",
             "html": "<p>Write both function values before you derive the angle lists. Test the old denominator at the end.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2850,6 +3822,78 @@
             "html": "<p>Write both function values before you derive the angle lists. Test the old denominator at the end.</p>"
           }
         ]
+      },
+      {
+        "id": "equation-trig-studio",
+        "title": "Keep all factor branches and reject impossible values",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict which factors yield angles before plotting. Try two matching factors, then move one beyond the cosine range.</p>"
+          },
+          {
+            "kind": "addmathsTrigLab",
+            "id": "addmaths-trig-quadratic-model",
+            "mode": "quadratic"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "equation-trig-checks",
+            "title": "Keep all factor branches and reject impossible values · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-equation-screen",
+                "title": "Screen the roots of a quadratic in cosine",
+                "prompt": "<p>Solve \\(\\cos^2x-\\tfrac52\\cos x-\\tfrac32=0\\) for \\(0^\\circ\\leq x&lt;360^\\circ\\). Give all admissible cosine values and all final angles.</p>",
+                "fields": [
+                  {
+                    "key": "values",
+                    "label": "Admissible values of cosine",
+                    "type": "set",
+                    "expected": "{-1/2}"
+                  },
+                  {
+                    "key": "angles",
+                    "label": "All solutions in degrees",
+                    "type": "set",
+                    "expected": "{120,240}"
+                  }
+                ],
+                "hint": "<p>Factor the quadratic in cosine and check its roots against the cosine range.</p>",
+                "solution": "<p>The factors are \\((\\cos x-3)(\\cos x+1/2)\\). Reject cosine 3. Cosine \\(-1/2\\) gives \\(120^\\circ\\) and \\(240^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-equation-zero",
+                "title": "Keep a factor that can be zero",
+                "prompt": "<p>Solve \\(\\sin x(2\\cos x+1)=0\\) for \\(-180^\\circ\\leq x&lt;180^\\circ\\).</p>",
+                "fields": [
+                  {
+                    "key": "angles",
+                    "label": "All solutions in degrees",
+                    "type": "set",
+                    "expected": "{-180,-120,0,120}"
+                  }
+                ],
+                "hint": "<p>Do not divide by sine. Solve separately when each factor is zero.</p>",
+                "solution": "<p>Sine gives \\(-180^\\circ\\) and \\(0^\\circ\\). Cosine equal to \\(-1/2\\) gives \\(-120^\\circ\\) and \\(120^\\circ\\).</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-nonlinear-solutions?item=0606-ch09-trig-G10-v1#practice"
+          }
+        ]
       }
     ],
     "examples": [
@@ -2916,6 +3960,28 @@
           "<p>The given interval for the full argument \\(u=\\frac{5}{6}x+\\frac{\\pi}{12}\\) is \\(- \\frac{49 \\pi}{72}\\le u<\\frac{95 \\pi}{72}\\). Solve for \\(x\\) after listing the possible arguments.</p>",
           "<p>Within a full period, the argument is \\(0,\\ \\frac{\\pi}{4}\\). Repeat by adding or subtracting \\(\\pi\\).</p>",
           "<p>Answer: \\(x=- \\frac{\\pi}{10},\\quad \\frac{\\pi}{5},\\quad \\frac{11 \\pi}{10},\\quad \\frac{7 \\pi}{5}\\).</p>"
+        ]
+      },
+      {
+        "title": "Combine both zero-factor branches",
+        "question": "<p>Solve \\(\\cos x(2\\sin x-1)=0\\) for \\(0\\leq x\\leq2\\pi\\). Give every solution exactly.</p>",
+        "solution": [
+          "<p>By the zero-product rule, cos x=0 or sin x=1/2.</p>",
+          "<p>The cosine branch gives π/2 and 3π/2. The sine branch gives π/6 and 5π/6.</p>",
+          "<p>All four angles satisfy the original product equation.</p>",
+          "<p>Final checks: All distinct solutions: \\(\\frac{\\pi}{6}\\), \\(\\frac{\\pi}{2}\\), \\(\\frac{5 \\pi}{6}\\), \\(\\frac{3 \\pi}{2}\\).</p>",
+          "<p>The cosine factor gives \\(\\pi/2,3\\pi/2\\), and the sine factor gives \\(\\pi/6,5\\pi/6\\).</p>"
+        ]
+      },
+      {
+        "title": "Keep the original secant exclusions when substituting",
+        "question": "<p>Solve \\(\\sec^2x-\\tan x-3=0\\) on \\(0^\\circ\\leq x&lt;360^\\circ\\). Give every solution in degrees to one decimal place.</p>",
+        "solution": [
+          "<p>Require cos x≠0. Substitute sec² x=1+tan² x.</p>",
+          "<p>Let u=tan x: u²−u−2=0, or (u+1)(u−2)=0.</p>",
+          "<p>For u=−1, the angles are 135° and 315°. For u=2, they are 63.4, 243.4 degrees. Check both branches and round only at the end.</p>",
+          "<p>Final checks: Tangent roots: \\(-1\\), \\(2\\); All distinct solutions: 63.4, 135.0, 243.4, 315.0.</p>",
+          "<p>Keep \\(90^\\circ\\) and \\(270^\\circ\\) excluded. Set \\(u=\\tan x\\), so \\((u+1)(u-2)=0\\). The solutions are \\(63.4^\\circ,135.0^\\circ,243.4^\\circ,315.0^\\circ\\).</p>"
         ]
       }
     ],
@@ -3202,6 +4268,11 @@
           {
             "kind": "tip",
             "html": "<p>Follow one chain of equalities from the complex expression and state the restrictions from the original expression.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -3271,6 +4342,99 @@
           {
             "kind": "tip",
             "html": "<p>Follow one chain of equalities from the complex expression and state the restrictions from the original expression.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "proof-trig-studio",
+        "title": "Keep domain restrictions throughout a proof",
+        "label": "Interactive lab",
+        "minutes": 15,
+        "level": "core",
+        "requirementStatus": "required",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict what can go wrong if you cancel an expression that may equal zero. In the workbench use s for sin x and c for cos x.</p>"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "proof-trig-checks",
+            "title": "Keep domain restrictions throughout a proof · exact answers",
+            "prompt": "<p>Use the given angle units, and include all solutions on the stated domain.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-proof-sine",
+                "title": "Enter the valid replacement and its exclusions",
+                "prompt": "<p>Prove \\((1-\\cos^2x)/\\sin x=\\sin x\\) wherever the original fraction is defined. Let \\(s=\\sin x\\). Enter the numerator as a polynomial in \\(s\\), the simplified result as a polynomial in \\(s\\), and the excluded angles on \\([0^\\circ,360^\\circ)\\).</p>",
+                "fields": [
+                  {
+                    "key": "numerator",
+                    "label": "Numerator using s",
+                    "type": "polynomial",
+                    "expected": "s^2",
+                    "variables": [
+                      "s"
+                    ]
+                  },
+                  {
+                    "key": "result",
+                    "label": "Simplified expression using s",
+                    "type": "polynomial",
+                    "expected": "s",
+                    "variables": [
+                      "s"
+                    ]
+                  },
+                  {
+                    "key": "excluded",
+                    "label": "Excluded angles in degrees",
+                    "type": "set",
+                    "expected": "{0,180}"
+                  }
+                ],
+                "hint": "<p>Use the Pythagorean identity before cancelling a factor.</p>",
+                "solution": "<p>\\(1-\\cos^2x=s^2\\). Divide by \\(s\\) only where \\(s\\ne0\\). The excluded angles on this interval are \\(0^\\circ\\) and \\(180^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-studio-trig-proof-excluded-root",
+                "title": "Use the simplified equation and check its domain",
+                "prompt": "<p>Solve \\((1-\\sin^2x)/(1-\\sin x)=2\\) on \\(0^\\circ\\leq x&lt;360^\\circ\\). With \\(s=\\sin x\\), give the simplified left-hand expression, then give every admissible angle.</p>",
+                "fields": [
+                  {
+                    "key": "expression",
+                    "label": "Simplified expression using s",
+                    "type": "polynomial",
+                    "expected": "1+s",
+                    "variables": [
+                      "s"
+                    ]
+                  },
+                  {
+                    "key": "angles",
+                    "label": "All admissible angles in degrees",
+                    "type": "set",
+                    "expected": "none"
+                  }
+                ],
+                "hint": "<p>Factor the numerator, then consider when the denominator was zero.</p>",
+                "solution": "<p>Where \\(s\\ne1\\), the expression equals \\(1+s\\). The equation requires \\(s=1\\), which the original denominator excludes. No solutions remain.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-trig-identity-proofs?item=0606-ch09-trig-H09-v1#practice"
           }
         ]
       }
@@ -3342,6 +4506,29 @@
           "<p>The common denominator is \\((1-\\sin x)(1+\\sin x)\\). The numerator of the difference is \\((1+\\sin x)-(1-\\sin x)=2\\sin x\\).</p>",
           "\\[\\frac{2\\sin x}{(1-\\sin x)(1+\\sin x)}=\\frac{2\\sin x}{1-\\sin^2 x}=\\frac{2\\sin x}{\\cos^2 x}.\\]",
           "<p>Split the denominator into two cosine factors. This produces \\(\\dfrac{2\\sin x}{\\cos x}\\cdot\\dfrac{1}{\\cos x}=2\\tan x\\sec x\\), the right-hand side.</p>"
+        ]
+      },
+      {
+        "title": "Use a conjugate with its common domain",
+        "question": "<p>Prove \\(\\frac{1 - \\sin{\\left(x \\right)}}{\\cos{\\left(x \\right)}}=\\frac{\\cos{\\left(x \\right)}}{\\sin{\\left(x \\right)} + 1}\\) on its common domain. List excluded angles for one turn, \\(0^\\circ\\leq x&lt;360^\\circ\\).</p>",
+        "solution": [
+          "<p>Start from one side, keeping the original domain.</p>",
+          "<p>Exclude 90° + 360°k, 270° + 360°k (integer k).</p>",
+          "<p>\\(\\frac{1 - \\sin{\\left(x \\right)}}{\\cos{\\left(x \\right)}}\\) — Multiply numerator and denominator by the nonzero conjugate.</p>",
+          "<p>\\(\\frac{1 - \\sin{\\left(x \\right)}}{\\cos{\\left(x \\right)}}\\)</p>",
+          "<p>\\(\\frac{\\cos{\\left(x \\right)}}{\\sin{\\left(x \\right)} + 1}\\) — Apply the Pythagorean identity.</p>",
+          "<p>\\(\\frac{\\cos{\\left(x \\right)}}{\\sin{\\left(x \\right)} + 1}\\) — Cancel the nonzero cosine factor.</p>",
+          "<p>Final checks: Excluded angles in degrees within one turn: \\(90\\), \\(270\\).</p>",
+          "<p>Multiply the numerator and denominator of the left side by \\(1+\\sin x\\), which is nonzero on the common domain. The excluded first-turn angles are \\(90^\\circ\\) and \\(270^\\circ\\).</p>"
+        ]
+      },
+      {
+        "title": "Reject a root excluded by the original quotient",
+        "question": "<p>Prove \\((1-\\cos^2x)/(1+\\cos x)=1-\\cos x\\) on its common domain. In \\(0\\leq x\\leq2\\pi\\), list the original exclusion. Hence solve the original quotient equal to 2.</p>",
+        "solution": [
+          "<p>Factor the numerator as \\((1-\\cos x)(1+\\cos x)\\).</p>",
+          "<p>Cancel only where \\(1+\\cos x\\ne0\\).</p>",
+          "<p>The factor \\(1+\\cos x\\) is zero at \\(\\pi\\). The simplified equation requires \\(\\cos x=-1\\), giving only that excluded angle. There is no solution.</p>"
         ]
       }
     ],
