@@ -1,0 +1,64 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+}
+
+.region {
+  fill: var(--c-primary);
+  fill-opacity: .22;
+}
+
+.edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-opacity: .65;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.edge[data-selected="true"] {
+  stroke: var(--c-primary);
+  stroke-width: 4px;
+  stroke-opacity: 1;
+}
+
+.edges,
+.regions {
+  min-width: 0;
+  margin-block: .7rem;
+}
+
+.edges label {
+  display: block;
+  padding-block: .25rem;
+}
+
+.regions label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  margin-block: .45rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .65rem;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

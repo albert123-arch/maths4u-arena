@@ -243,6 +243,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-circles-equations-of-circles" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="addmaths-circles" chapter="addmaths-circles"
         handoutPath="?view=assessment-handout&form=" panelId="circles-assessments" />}
+    {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-circular-angles-in-radians" && topic.version === "1.1.0" &&
+      <StaffStudyAssessments key="addmaths-circular-measure" chapter="addmaths-circular-measure"
+        handoutPath="?view=assessment-handout&form=" panelId="circular-measure-assessments" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-functions-notation" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="functions" chapter="functions" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-coordinate-coordinates" && topic.version === "1.2.0" &&

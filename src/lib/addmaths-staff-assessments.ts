@@ -61,4 +61,13 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7. Use labelled axes for sketches.",
     load: () => import("../../content/original/0606/circles-codex-assessments.json"),
   }],
+  ["learning/addmaths-circular-measure-assessments", {
+    anchor: "addmaths-0606-circular-angles-in-radians",
+    packageKey: "0606-circular-measure",
+    version: "1.1.0",
+    panelId: "circular-measure-assessments",
+    pageSizes: [2, 1, 1, 1, 1, 1],
+    calculatorInstruction: "Work without a calculator for questions 1–4. You may use a calculator for questions 5–7. Give exact values unless rounding is requested.",
+    load: () => import("../../content/original/0606/circular-measure-codex-assessments.json"),
+  }],
 ]);

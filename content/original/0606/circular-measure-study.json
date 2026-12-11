@@ -4,6 +4,175 @@
     "description": "Move between degrees, radians and numbers of turns.",
     "sections": [
       {
+        "id": "circular-measure-readiness",
+        "title": "Check the geometry and algebra for circular measure",
+        "label": "Readiness check",
+        "minutes": 10,
+        "level": "core",
+        "requirementStatus": "optional",
+        "blocks": [
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-01",
+            "title": "Relate an angle to a full rotation",
+            "prompt": "<p>What fraction of a circle is a 75° sector?</p>",
+            "field": {
+              "key": "answer",
+              "label": "Fraction of one turn",
+              "type": "number",
+              "expected": "5/24"
+            },
+            "hint": "<p>A full turn is 360 degrees.</p>",
+            "solution": "<p>\\(75/360=5/24\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-02",
+            "title": "Find an exact circumference",
+            "prompt": "<p>Find the circumference of a circle of radius 11 cm exactly.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Exact circumference",
+              "type": "number",
+              "expected": "22*pi",
+              "constant": {
+                "kind": "pi"
+              }
+            },
+            "hint": "<p>Use the circle's diameter.</p>",
+            "solution": "<p>Use \\(2\\pi r=22\\pi\\) cm.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-03",
+            "title": "Simplify a conversion fraction",
+            "prompt": "<p>Give the value of \\(84/180\\) as a fraction.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Fraction",
+              "type": "number",
+              "expected": "7/15"
+            },
+            "hint": "<p>Find a common factor of 84 and 180.</p>",
+            "solution": "<p>Divide numerator and denominator by 12 to get \\(7/15\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-04",
+            "title": "Find an angle in radian mode",
+            "prompt": "<p>The hypotenuse of a right triangle is 15 cm. The side opposite an acute angle is 9 cm. Find the angle in radians to three significant figures.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Angle in radians",
+              "type": "approximate",
+              "expected": "0.6435011087932844",
+              "absolute_tolerance": 0.0005,
+              "significant_figures": 3
+            },
+            "hint": "<p>Choose the ratio that uses the opposite side and hypotenuse.</p>",
+            "solution": "<p>Compute \\(\\sin^{-1}(9/15)\\approx0.644\\) radians.</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-05",
+            "title": "Use Pythagoras to find the second leg",
+            "prompt": "<p>Find the missing leg of a right triangle with hypotenuse 17 and other leg 8.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Missing length",
+              "type": "number",
+              "expected": "15"
+            },
+            "hint": "<p>Subtract the square of the shorter known side from the square of the hypotenuse.</p>",
+            "solution": "<p>The missing leg is \\(\\sqrt{17^2-8^2}=15\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-06",
+            "title": "Recall the tangent–radius angle",
+            "prompt": "<p>Give the angle in degrees between a radius and the tangent at its endpoint.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Angle in degrees",
+              "type": "number",
+              "expected": "90"
+            },
+            "hint": "<p>Think about the perpendicular distance from the centre to the tangent.</p>",
+            "solution": "<p>A tangent is perpendicular to the radius at the point of contact, giving \\(90^\\circ\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-07",
+            "title": "Use two sides and their included angle",
+            "prompt": "<p>A triangle has sides of length 9 cm and 10 cm enclosing \\(30^\\circ\\). Find its exact area.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Area in square centimetres",
+              "type": "number",
+              "expected": "45/2"
+            },
+            "hint": "<p>Use the area formula for two sides and the angle between them.</p>",
+            "solution": "<p>\\(\\tfrac12(9)(10)\\sin30^\\circ=45/2\\) cm².</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-08",
+            "title": "Extract the positive value from a square",
+            "prompt": "<p>Solve \\(4u^2=100\\) given \\(u&gt;0\\).</p>",
+            "field": {
+              "key": "answer",
+              "label": "Value of u",
+              "type": "number",
+              "expected": "5"
+            },
+            "hint": "<p>First isolate the square.</p>",
+            "solution": "<p>Divide by 4 to get \\(u^2=25\\). The positive solution is \\(u=5\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-09",
+            "title": "Find the reflex angle between two rays",
+            "prompt": "<p>The smaller central angle between two radii is \\(110^\\circ\\). Find the reflex central angle in degrees.</p>",
+            "field": {
+              "key": "answer",
+              "label": "Reflex angle in degrees",
+              "type": "number",
+              "expected": "250"
+            },
+            "hint": "<p>Use the sum of the two sweeps.</p>",
+            "solution": "<p>The two sweeps add to \\(360^\\circ\\), so the reflex sweep is \\(250^\\circ\\).</p>"
+          },
+          {
+            "kind": "check",
+            "id": "0606-cm-diag-10",
+            "title": "Identify an internal join",
+            "prompt": "<p>Two rectangles share a full edge. Should that edge be included in the perimeter of their union?</p>",
+            "field": {
+              "key": "answer",
+              "label": "Include the shared edge?",
+              "type": "choice",
+              "expected": "no",
+              "options": {
+                "yes": "Yes",
+                "no": "No"
+              }
+            },
+            "hint": "<p>Trace the outside of the combined shape.</p>",
+            "solution": "<p>The join lies inside the combined shape, so it is excluded from the perimeter.</p>"
+          }
+        ],
+        "studyLinks": [
+          {
+            "title": "Review the radius and tangent",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circles-equations-of-tangents#tangent-circle-studio"
+          },
+          {
+            "title": "Review the discriminant for quadratic equations",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-quadratics-simultaneous-discriminant"
+          }
+        ]
+      },
+      {
         "id": "units",
         "title": "What does one radian measure?",
         "label": "Units",
@@ -64,6 +233,11 @@
           {
             "kind": "tip",
             "html": "<p>Write the units beside each answer when the question switches between degrees and radians.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -121,6 +295,11 @@
           {
             "kind": "tip",
             "html": "<p>Check using 90 degrees. Its radian measure must be half of pi.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -178,6 +357,86 @@
           {
             "kind": "tip",
             "html": "<p>Give the total angle and the reduced angle separately if both are requested.</p>"
+          }
+        ]
+      },
+      {
+        "id": "rotation-measure-studio",
+        "title": "Follow a rotation beyond one turn",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict where the end ray lands after an extra full turn. Use the slider and switch the angle display to radians.</p>"
+          },
+          {
+            "kind": "unitCircle",
+            "id": "circular-measure-turn-explorer"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "rotation-measure-exact",
+            "title": "Follow a rotation beyond one turn · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-rotation-turns",
+                "title": "Separate full turns from a remainder",
+                "prompt": "<p>A wheel turns anticlockwise through \\(35\\pi/6\\) radians. Give the number of full turns and the remaining angle in degrees.</p>",
+                "fields": [
+                  {
+                    "key": "turns",
+                    "label": "Number of full turns",
+                    "type": "number",
+                    "expected": "2"
+                  },
+                  {
+                    "key": "angle",
+                    "label": "Remaining angle in degrees",
+                    "type": "number",
+                    "expected": "330"
+                  }
+                ],
+                "hint": "<p>Set aside as many full rotations as possible before converting the remainder.</p>",
+                "solution": "<p>Two full turns take \\(4\\pi\\). The remaining angle \\(11\\pi/6\\) equals \\(330^\\circ\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-rotation-scale",
+                "title": "Compare one radian with scaled lengths",
+                "prompt": "<p>On one circle the arc length is 7 cm and the radius is 7 cm. On another circle the same angle cuts off an arc of length 21 cm. Find the angle in radians and the second radius.</p>",
+                "fields": [
+                  {
+                    "key": "angle",
+                    "label": "Angle in radians",
+                    "type": "number",
+                    "expected": "1"
+                  },
+                  {
+                    "key": "radius",
+                    "label": "Second radius in centimetres",
+                    "type": "number",
+                    "expected": "21"
+                  }
+                ],
+                "hint": "<p>Compare arc length with radius.</p>",
+                "solution": "<p>The first ratio is \\(7/7=1\\), so the other radius is 21 cm.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-angles-in-radians?item=M4U-0606-CM-R08-01#practice"
           }
         ]
       }
@@ -261,6 +520,22 @@
           "<p>\\(48\\pi\\) cm.</p>",
           "<p><strong>(c)</strong> Each whole turn is \\(2\\pi\\). Remove \\(1\\) complete turns.</p>",
           "<p>\\(\\pi\\) rad.</p>"
+        ]
+      },
+      {
+        "title": "Convert a reflex degree angle to radians",
+        "question": "<p>Convert 225° to radians exactly.</p>",
+        "solution": [
+          "<p>Multiply by \\(\\pi/180\\): \\(\\frac{5 \\pi}{4}\\) radians.</p>",
+          "<p>Multiply by \\(\\pi/180\\). This gives \\(225^\\circ=5\\pi/4\\) radians.</p>"
+        ]
+      },
+      {
+        "title": "Explain the unit radian with two radii",
+        "question": "<p>A circle of radius 9 cm has an arc exactly 9 cm long. A second circle has twice the radius and twice the arc length. State the angle and explain why it is unchanged.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-1-2.svg\" width=\"620\" height=\"390\" alt=\"Two sectors whose arc lengths are equal to their radii.\">",
+        "solution": [
+          "<p>One radian is defined by equal arc length and radius. Scaling both lengths leaves the ratio unchanged.</p>",
+          "<p>Both ratios are equal: \\(9/9=18/18=1\\). The two angles each measure 1 radian.</p>"
         ]
       }
     ],
@@ -430,6 +705,11 @@
           {
             "kind": "tip",
             "html": "<p>Check a full turn. It gives the familiar circumference \\(2\\pi r\\).</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -487,6 +767,11 @@
           {
             "kind": "tip",
             "html": "<p>Sketch radii and arc in different colours when the question gives a perimeter.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -544,6 +829,90 @@
           {
             "kind": "tip",
             "html": "<p>Check that the angle you find is physically possible for the described part of a circle.</p>"
+          }
+        ]
+      },
+      {
+        "id": "sector-measure-studio",
+        "title": "Trace a boundary before calculating its length",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict whether a radial edge is part of the boundary after a full turn. Try the reflex sector and the disk.</p>"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-sector",
+            "mode": "sector"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "sector-measure-exact",
+            "title": "Trace a boundary before calculating its length · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-sector-arc",
+                "title": "Use the arc to recover a sector angle",
+                "prompt": "<p>A sector of radius 8 cm has arc length \\(4\\pi\\) cm. Give its central angle in radians and its exact perimeter.</p>",
+                "fields": [
+                  {
+                    "key": "angle",
+                    "label": "Central angle in radians",
+                    "type": "number",
+                    "expected": "pi/2",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "perimeter",
+                    "label": "Exact perimeter in centimetres",
+                    "type": "number",
+                    "expected": "16+4*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Divide the arc length by its radius and trace the boundary.</p>",
+                "solution": "<p>The central angle is \\(4\\pi/8=\\pi/2\\). Two radii and the arc total \\((16+4\\pi)\\) cm.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-sector-full-turn",
+                "title": "Find the boundary after one full turn",
+                "prompt": "<p>A radius of 3 cm sweeps out one full turn. What is the exact perimeter of the resulting disk?</p>",
+                "fields": [
+                  {
+                    "key": "perimeter",
+                    "label": "Exact perimeter in centimetres",
+                    "type": "number",
+                    "expected": "6*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Check what still lies on the boundary after a full turn.</p>",
+                "solution": "<p>Only the full circumference forms the boundary, so \\(P=2\\pi(3)=6\\pi\\) cm.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-arcs-and-perimeters?item=M4U-0606-CM-B08-01#practice"
           }
         ]
       }
@@ -641,6 +1010,22 @@
           "<p><strong>(c)</strong> With \\(s\\) fixed, \\(\\theta=s/r\\) decreases as the radius increases.</p>",
           "<p>For a fixed arc length, the angle is inversely proportional to radius.</p>",
           "<p><img src=\"/assets/study/0606/circular-measure/audit-equal-arc-117259f22061.svg\" alt=\"Sectors on the same scale have equal arcs. Their radii are 10 cm and 13 cm, and their angles are 2/5 and 4/13 times pi radians.\" width=\"400\" height=\"254\"></p>"
+        ]
+      },
+      {
+        "title": "Use radians to calculate arc length",
+        "question": "<p>Find the exact arc length of a sector with radius \\(8\\) cm and central angle \\(\\frac{\\pi}{3}\\) radians.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-2-1.svg\" width=\"620\" height=\"390\" alt=\"A sector with centre O and endpoints A and B.\">",
+        "solution": [
+          "<p>\\(s=r\\theta\\) = \\(\\frac{8 \\pi}{3}\\) cm.</p>",
+          "<p>The arc measures \\(8\\pi/3\\) cm.</p>"
+        ]
+      },
+      {
+        "title": "Trace the boundary of a reflex sector",
+        "question": "<p>A reflex sector has radius 9 cm and angle \\(4\\pi/3\\) radians. Identify the edges forming its boundary and give the exact perimeter.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-2-2.svg\" width=\"620\" height=\"390\" alt=\"A reflex sector bounded by a major arc and two radial edges.\">",
+        "solution": [
+          "<p>Trace the major arc and both radii: \\(12 \\pi\\) + 18 = \\(18 + 12 \\pi\\).</p>",
+          "<p>The major arc has length \\(12\\pi\\) cm. Add both radii to get \\((18+12\\pi)\\) cm.</p>"
         ]
       }
     ],
@@ -872,6 +1257,11 @@
           {
             "kind": "tip",
             "html": "<p>Keep all factors of pi until they can cancel algebraically.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -929,6 +1319,87 @@
           {
             "kind": "tip",
             "html": "<p>One of the two equations should lose its angle when you combine them.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "inverse-measure-studio",
+        "title": "Find every feasible radius and angle",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Estimate whether area and perimeter can determine more than one sector. Build two matching examples before solving another case algebraically.</p>"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-inverse",
+            "mode": "inverse"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "inverse-measure-exact",
+            "title": "Find every feasible radius and angle · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-inverse-pairs",
+                "title": "Find both sector designs",
+                "prompt": "<p>A sector has perimeter 26 cm and area 36 cm². Find every possible pair \\((r,\\theta)\\) with radius in cm and angle in radians.</p>",
+                "fields": [
+                  {
+                    "key": "answer",
+                    "label": "All (radius, angle) pairs",
+                    "type": "pairs",
+                    "expected": "{(4,9/2),(9,8/9)}",
+                    "dimension": 2
+                  }
+                ],
+                "hint": "<p>Eliminate the angle to get a quadratic for the radius.</p>",
+                "solution": "<p>Set \\(36=\\tfrac12r(26-2r)\\). The roots are \\(4\\) and \\(9\\), giving \\((4,9/2)\\) and \\((9,8/9)\\). Both sweeps are less than a full turn.</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-inverse-arc",
+                "title": "Recover a radius from arc length and area",
+                "prompt": "<p>A sector has arc length 6 cm and area 15 cm². Find its radius and exact angle in radians.</p>",
+                "fields": [
+                  {
+                    "key": "radius",
+                    "label": "Radius in centimetres",
+                    "type": "number",
+                    "expected": "5"
+                  },
+                  {
+                    "key": "angle",
+                    "label": "Exact angle in radians",
+                    "type": "number",
+                    "expected": "6/5"
+                  }
+                ],
+                "hint": "<p>Write sector area in terms of radius and arc length.</p>",
+                "solution": "<p>Since \\(A=rs/2\\), the radius is \\(2(15)/6=5\\) cm. The angle is \\(6/5\\) radians.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-areas-of-sectors?item=M4U-0606-CM-A06-01#practice"
           }
         ]
       }
@@ -1020,6 +1491,23 @@
           "<p><strong>(c)</strong> The angle stays unchanged. Doubling the radius multiplies its square by four.</p>",
           "<p>\\(\\frac{196}{3}\\pi\\) cm².</p>",
           "<p><img src=\"/assets/study/0606/circular-measure/audit-sector-area-3e594cd00694.svg\" alt=\"The sector is shaded. Radius 7 cm. Angle 2/3 times pi radians.\" width=\"400\" height=\"254\"></p>"
+        ]
+      },
+      {
+        "title": "Recover radius and angle from arc length and area",
+        "question": "<p>A sector has arc length \\(32\\) cm and area \\(128\\) cm². Find its radius and angle.</p>",
+        "solution": [
+          "<p>Eliminate θ using A=rs/2. Then recover θ=s/r.</p>",
+          "<p>Radius 8, angle \\(4\\).</p>",
+          "<p>Use \\(A=rs/2\\), so \\(r=2(128)/32=8\\). Then \\(\\theta=32/8=4\\) radians.</p>"
+        ]
+      },
+      {
+        "title": "Find both sector designs with the same area and perimeter",
+        "question": "<p>A sector has perimeter 42 cm and area 98 cm². Find every possible pair \\((r,\\theta)\\), with radius in centimetres and angle in radians.</p>",
+        "solution": [
+          "<p>Use \\(A=r(P-2r)/2\\), so \\(r^2-21r+98=0\\). The radii are 7 and 14. Recover θ=P/r−2 and retain both sweeps in (0,2π).</p>",
+          "<p>The radius equation is \\((r-7)(r-14)=0\\). The possible pairs \\((r,\\theta)\\) are \\((7,4)\\) and \\((14,1)\\).</p>"
         ]
       }
     ],
@@ -1194,6 +1682,11 @@
           {
             "kind": "tip",
             "html": "<p>Use the half-angle for the right triangle, and the full angle for the arc.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1315,6 +1808,90 @@
           {
             "kind": "tip",
             "html": "<p>Check that the major segment area is at least half the disc.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "segment-measure-studio",
+        "title": "Separate a segment from its sector",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict which arc bounds the larger segment, then find two valid region decompositions for each side of the same chord.</p>"
+          },
+          {
+            "kind": "arcChord",
+            "id": "circular-measure-arc-chord"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-segment",
+            "mode": "segment"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "segment-measure-exact",
+            "title": "Separate a segment from its sector · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-segment-minor",
+                "title": "Calculate a minor segment area",
+                "prompt": "<p>A chord of a circle of radius 6 cm subtends the smaller angle \\(\\pi/3\\) at the centre. Give the exact minor segment area.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact area in square centimetres",
+                    "type": "number",
+                    "expected": "6*pi-9*sqrt(3)",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Compare the 60-degree sector with the central triangle.</p>",
+                "solution": "<p>Subtract triangle area \\(9\\sqrt3\\) from sector area \\(6\\pi\\) to get \\((6\\pi-9\\sqrt3)\\) cm².</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-segment-major",
+                "title": "Use the rest of the disk",
+                "prompt": "<p>The same circle has radius 6 cm and smaller central angle \\(\\pi/3\\). Give the exact major segment area.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact area in square centimetres",
+                    "type": "number",
+                    "expected": "30*pi+9*sqrt(3)",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>The two segments partition the full disk.</p>",
+                "solution": "<p>Subtract the minor area \\((6\\pi-9\\sqrt3)\\) from \\(36\\pi\\) to get \\((30\\pi+9\\sqrt3)\\) cm².</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-chords-and-segments?item=M4U-0606-CM-S07-01#practice"
           }
         ]
       }
@@ -1410,6 +1987,23 @@
           "<p>\\(23\\) cm.</p>",
           "<p><strong>(c)</strong> The arc has length \\(\\frac{115}{3}\\pi\\) cm. The straight edge is the chord of length \\(23\\) cm.</p>",
           "<p>\\(\\frac{115}{3}\\pi+23\\) cm.</p>"
+        ]
+      },
+      {
+        "title": "Use a half-angle to find a chord",
+        "question": "<p>Find the exact chord length for a circle with radius \\(8\\) cm and central angle \\(\\frac{\\pi}{3}\\) radians.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-4-1.svg\" width=\"620\" height=\"390\" alt=\"A chord AB with the two radii to its endpoints and the centre-to-chord perpendicular.\">",
+        "solution": [
+          "<p>Bisect the isosceles triangle: half chord = r sin(θ/2). Double it.</p>",
+          "<p>The midpoint perpendicular gives chord length \\(2(8)\\sin(\\pi/6)=8\\) cm.</p>"
+        ]
+      },
+      {
+        "title": "Add the central triangle to the reflex sector",
+        "question": "<p>A chord in a circle of radius 9 cm subtends the smaller angle \\(2\\pi/3\\) radians. Describe a decomposition for the major segment and calculate its exact area.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-4-2.svg\" width=\"620\" height=\"390\" alt=\"The major segment separated from the minor segment by chord AB.\">",
+        "solution": [
+          "<p>Subtract the minor segment from the full disk, or add the triangle to the major sector.</p>",
+          "<p>Result: \\(\\frac{81 \\sqrt{3}}{4} + 54 \\pi\\) cm².</p>",
+          "<p>The area is \\((54\\pi+81\\sqrt3/4)\\) cm².</p>"
         ]
       }
     ],
@@ -1588,6 +2182,11 @@
           {
             "kind": "tip",
             "html": "<p>Use the sum of arc lengths for perimeter and the difference of sector areas for area.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
           }
         ]
       },
@@ -1716,6 +2315,104 @@
           {
             "kind": "tip",
             "html": "<p>Mark the right angles and the half-angle before working with trigonometry.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "compound-measure-studio",
+        "title": "Trace exposed edges and account for holes",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict whether the inner arc or a shared join belongs in the perimeter. Build the boundary and area separately.</p>"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-compound",
+            "mode": "compound"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "compound-measure-exact",
+            "title": "Trace exposed edges and account for holes · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-compound-ring",
+                "title": "Calculate the annular boundary and area",
+                "prompt": "<p>An annular sector has outer radius 9 cm, inner radius 4 cm and angle \\(\\pi/2\\) radians. Give its exact perimeter and area.</p>",
+                "fields": [
+                  {
+                    "key": "perimeter",
+                    "label": "Exact perimeter in centimetres",
+                    "type": "number",
+                    "expected": "10+13*pi/2",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "area",
+                    "label": "Exact area in square centimetres",
+                    "type": "number",
+                    "expected": "65*pi/4",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Include both arcs and the two connectors, and subtract the smaller sector for area.</p>",
+                "solution": "<p>The two arcs total \\(13\\pi/2\\) and the connectors total 10 cm. The area is \\((81-16)\\pi/4=65\\pi/4\\) cm².</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-compound-hole",
+                "title": "Include a hole without counting the join",
+                "prompt": "<p>A semicircle is attached outside a 12 cm by 6 cm rectangle, with its diameter on one entire side of length 6 cm. Remove a square hole of side 2 cm wholly inside the rectangle. Find the exact remaining area and total boundary length.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact area in square centimetres",
+                    "type": "number",
+                    "expected": "68+9*pi/2",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "perimeter",
+                    "label": "Exact total boundary length in centimetres",
+                    "type": "number",
+                    "expected": "38+3*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Subtract the hole area and include all four of its edges in total boundary length.</p>",
+                "solution": "<p>The area is \\(72+9\\pi/2-4\\) cm². The perimeter is \\(12+12+6+3\\pi+8\\) cm.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-compound-circular-shapes?item=M4U-0606-CM-C03-01#practice"
           }
         ]
       }
@@ -1803,6 +2500,22 @@
           "<p><strong>(c)</strong> The minor sector uses angle \\(\\frac{2}{3}\\pi\\) and has area \\(\\frac{400}{3}\\pi\\) cm².</p>",
           "<p>Subtract this sector from the full quadrilateral.</p>",
           "<p>\\(400\\sqrt{3}-\\frac{400}{3}\\pi\\) cm².</p>"
+        ]
+      },
+      {
+        "title": "Count the inner arc as part of the boundary",
+        "question": "<p>An annular sector has radii 6 cm and 11 cm and angle \\(\\pi/3\\) radians. Name its boundary edges, describe how to find its area, and calculate the exact perimeter and area.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-5-1.svg\" width=\"620\" height=\"390\" alt=\"An annular sector with inner and outer arcs and two radial connectors.\">",
+        "solution": [
+          "<p>Subtract inner sector from outer sector. Both arcs and both radial differences are exposed.</p>",
+          "<p>\\(P=10+17\\pi/3\\) cm and \\(A=85\\pi/6\\) cm².</p>"
+        ]
+      },
+      {
+        "title": "Subtract a sector from the gap's enclosing region",
+        "question": "<p>Two tangents from \\(T\\) touch a circle with radius 12 cm at \\(A\\) and \\(B\\). The smaller central angle \\(AOB\\) is \\(2\\pi/3\\) radians. Find the exact area and perimeter of the gap bounded by the tangents and the minor arc.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-5-2.svg\" width=\"620\" height=\"390\" alt=\"Two tangent segments and their minor arc, with centre O marked.\">",
+        "solution": [
+          "<p>OT bisects the minor central angle. Each tangent length is r tan(θ/2). Two right triangles minus the minor sector give the gap.</p>",
+          "<p>The perimeter is \\((8\\pi+24\\sqrt3)\\) cm and the area is \\((144\\sqrt3-48\\pi)\\) cm².</p>"
         ]
       }
     ],
@@ -1977,6 +2690,16 @@
           {
             "kind": "tip",
             "html": "<p>Find the angle for each original centre, then calculate each segment.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 6,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 7,
+            "tryFirst": true
           }
         ]
       },
@@ -2034,6 +2757,11 @@
           {
             "kind": "tip",
             "html": "<p>Check the direction of change before simplifying the new angle.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 8,
+            "tryFirst": true
           }
         ]
       },
@@ -2098,6 +2826,188 @@
           {
             "kind": "tip",
             "html": "<p>Confirm that the inferred angle is less than a full turn and use it to verify the perimeter.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 9,
+            "tryFirst": true
+          }
+        ]
+      },
+      {
+        "id": "overlap-measure-studio",
+        "title": "Compare overlap with union",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict which arcs remain when the shaded shape changes from the overlap to the union. Try the internally tangent case as well.</p>"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-overlap",
+            "mode": "overlap"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "overlap-measure-exact",
+            "title": "Compare overlap with union · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-overlap-equal",
+                "title": "Find the overlap of two equal disks",
+                "prompt": "<p>Two disks have equal radii 6 cm and centres \\(6\\sqrt2\\) cm apart. Give the exact area of their overlap.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact overlap area in square centimetres",
+                    "type": "number",
+                    "expected": "18*pi-36",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Find the central angle subtended by the common chord at each centre.</p>",
+                "solution": "<p>Each central angle is \\(\\pi/2\\). Add two equal segments, each of area \\((9\\pi-18)\\) cm².</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-overlap-contained",
+                "title": "Measure a union at internal tangency",
+                "prompt": "<p>Two disks of radii 7 cm and 4 cm have centres 3 cm apart. Give the exact area and perimeter of their union.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact union area in square centimetres",
+                    "type": "number",
+                    "expected": "49*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "perimeter",
+                    "label": "Exact union perimeter in centimetres",
+                    "type": "number",
+                    "expected": "14*pi",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Compare the centre distance with the difference of the radii.</p>",
+                "solution": "<p>The distance equals the radius difference. The smaller disk lies wholly inside the larger, so the union is the larger disk.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-multistep-circular-models?item=M4U-0606-CM-M03-01#practice"
+          }
+        ]
+      },
+      {
+        "id": "modelling-measure-studio",
+        "title": "Build the area of a gap or cutout",
+        "label": "Interactive lab",
+        "minutes": 14,
+        "level": "core",
+        "requirementStatus": "required",
+        "objectiveCodes": [
+          "9.1"
+        ],
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "Make a prediction",
+            "html": "<p>Predict which straight lengths remain after the cut. Trace them before deciding what area to add or subtract.</p>"
+          },
+          {
+            "kind": "circularMeasureLab",
+            "id": "circular-measure-modelling",
+            "mode": "modelling"
+          },
+          {
+            "kind": "guidedChecks",
+            "id": "modelling-measure-exact",
+            "title": "Build the area of a gap or cutout · exact answers",
+            "prompt": "<p>Use the new measurements below. Keep exact values through the calculation.</p>",
+            "checks": [
+              {
+                "kind": "check",
+                "id": "0606-circular-modelling-gap",
+                "title": "Calculate a tangent gap exactly",
+                "prompt": "<p>A tangent \\(TA\\) of length 6 cm touches a circle with centre \\(O\\) and radius 6 cm at \\(A\\). The segment \\(OT\\) meets the circumference at \\(B\\). Find the exact perimeter and area of the gap bounded by \\(TA\\), \\(TB\\) and the minor arc \\(AB\\).</p>",
+                "fields": [
+                  {
+                    "key": "perimeter",
+                    "label": "Exact gap perimeter in centimetres",
+                    "type": "number",
+                    "expected": "6*sqrt(2)+3*pi/2",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "area",
+                    "label": "Exact gap area in square centimetres",
+                    "type": "number",
+                    "expected": "18-9*pi/2",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>First find OT and the central angle using triangle OAT.</p>",
+                "solution": "<p>\\(OT=6\\sqrt2\\) and the angle is \\(\\pi/4\\). The boundary is \\(6+(6\\sqrt2-6)+6\\pi/4\\). The gap area is \\(18-36\\pi/8\\).</p>"
+              },
+              {
+                "kind": "check",
+                "id": "0606-circular-modelling-cut",
+                "title": "Rebuild a perimeter after a sector cut",
+                "prompt": "<p>An equilateral triangle has side 8 cm. A sector of radius 2 cm centred at one vertex and bounded by the adjacent sides is removed. Give the exact remaining area and perimeter.</p>",
+                "fields": [
+                  {
+                    "key": "area",
+                    "label": "Exact remaining area in square centimetres",
+                    "type": "number",
+                    "expected": "16*sqrt(3)-2*pi/3",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  },
+                  {
+                    "key": "perimeter",
+                    "label": "Exact perimeter in centimetres",
+                    "type": "number",
+                    "expected": "20+2*pi/3",
+                    "constant": {
+                      "kind": "pi"
+                    }
+                  }
+                ],
+                "hint": "<p>Use the triangle angle as the central angle. Update both adjacent straight lengths.</p>",
+                "solution": "<p>The removed area is \\(2\\pi/3\\) cm². The edge length is \\(24-4+2\\pi/3\\) cm.</p>"
+              }
+            ]
+          }
+        ],
+        "practiceLinks": [
+          {
+            "title": "Try an independent written problem",
+            "href": "/courses/maths4u-0606/topics/addmaths-0606-circular-multistep-circular-models?item=M4U-0606-CM-X08-01#practice"
           }
         ]
       }
@@ -2195,6 +3105,39 @@
           "<p><strong>(c)</strong> The shared angle is \\(\\frac{2}{15}\\pi\\) radians. The two radii differ by \\(8\\) cm.</p>",
           "<p>\\(\\frac{16}{15}\\pi\\) cm.</p>",
           "<p><img src=\"/assets/study/0606/circular-measure/audit-ring-a9c1c56f0e89.svg\" alt=\"Ring sector with inner radius 10 cm, outer radius 18 cm and common angle 2/15 times pi radians.\" width=\"400\" height=\"254\"></p>"
+        ]
+      },
+      {
+        "title": "Add matching segments in an equal-circle overlap",
+        "question": "<p>Two disks have equal radii 8 cm and centre separation \\(8 \\sqrt{2}\\) cm. Find their overlap area exactly.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-6-1.svg\" width=\"620\" height=\"390\" alt=\"Two equal disks with a shaded overlap and two named centres.\">",
+        "solution": [
+          "<p>The centre triangle is right isosceles; each half-angle is π/4. Add the two minor segments.</p>",
+          "<p>Each central sweep is \\(\\pi/2\\). Two matching segments have combined area \\((32\\pi-64)\\) cm².</p>"
+        ]
+      },
+      {
+        "title": "Use two angles for unequal circles",
+        "question": "<p>Two overlapping disks have radii 25 cm and 60 cm, with centres 65 cm apart. Find their overlap area to three significant figures.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-6-2.svg\" width=\"620\" height=\"390\" alt=\"Two unequal disks with common chord PQ and a shaded overlap.\">",
+        "solution": [
+          "<p>Use the cosine rule in the centre triangle to obtain both half-angles.</p>",
+          "<p>Half-angles 1.176005, 0.394791 rad. Add the two segments, then round to 656.</p>",
+          "<p>Find the two half-angles separately and use the full sweeps in the segment formulas. The total is 656 cm² to three significant figures.</p>"
+        ]
+      },
+      {
+        "title": "Calculate a small gap beside one tangent",
+        "question": "<p>A circle of centre \\(O\\) has radius 11 cm. Tangent \\(TA\\) has length 9 cm and touches at \\(A\\). The segment \\(OT\\) crosses the circumference at \\(B\\). Find angle \\(AOT\\) in radians and the perimeter and area of the gap bounded by \\(TA\\), \\(TB\\) and the minor arc \\(AB\\). Round all three to three significant figures.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-7-1.svg\" width=\"620\" height=\"390\" alt=\"A tangent, the minor arc and the outside part of OT enclose the shaded gap.\">",
+        "solution": [
+          "<p>Use tan(θ)=TA/OA in radians and Pythagoras for OT. Subtract r to get TB. Then add the three exposed lengths; subtract sector from triangle.</p>",
+          "<p>The angle is 0.686 radians, the perimeter is 19.8 cm and the area is 8.01 cm².</p>"
+        ]
+      },
+      {
+        "title": "Shorten two sides when removing a sector",
+        "question": "<p>Two sides of a triangle have lengths 11 cm and 22 cm and enclose \\(\\pi/3\\) radians. A sector of radius 7 cm centred at their common vertex is removed. Find the exact area and perimeter of the remaining shape.</p><img src=\"/assets/study/0606/circular-measure/cm-ex-7-2.svg\" width=\"620\" height=\"390\" alt=\"A triangle with a circular cutout at one vertex.\">",
+        "solution": [
+          "<p>Find the opposite side by cosine rule and triangle area by ½ab sin C. Remove the sector area, and replace the two cut radial portions by the circular arc.</p>",
+          "<p>The area is \\((121\\sqrt3/2-49\\pi/6)\\) cm². The perimeter is \\((19+11\\sqrt3+7\\pi/3)\\) cm.</p>"
         ]
       }
     ],

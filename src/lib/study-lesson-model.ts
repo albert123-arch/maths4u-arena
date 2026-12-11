@@ -39,6 +39,7 @@ export type StudyBlock =
   | { kind: "lineCircle"; id: string }
   | { kind: "circleConstruction"; id: string; studio: import("./circle-construction").CircleStudio }
   | { kind: "arcChord"; id: string }
+  | { kind: "circularMeasureLab"; id: string; mode: import("./circular-measure-lab").CircularMeasureMode | "inverse" }
   | { kind: "unitCircle"; id: string }
   | { kind: "seriesConvergence"; id: string }
   | { kind: "pascalBinomial"; id: string }

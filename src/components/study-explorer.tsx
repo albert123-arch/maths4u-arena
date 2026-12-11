@@ -21,6 +21,7 @@ const InverseReflectionExplorer = dynamic(() => import("./inverse-reflection-exp
 const LineCircleExplorer = dynamic(() => import("./line-circle-explorer"));
 const CircleConstruction = dynamic(() => import("./circle-construction"));
 const ArcChordExplorer = dynamic(() => import("./arc-chord-explorer"));
+const CircularMeasureLab = dynamic(() => import("./circular-measure-lab"));
 const UnitCircleExplorer = dynamic(() => import("./unit-circle-explorer"));
 const SeriesConvergenceExplorer = dynamic(() => import("./series-convergence-explorer"));
 const PascalBinomialExplorer = dynamic(() => import("./pascal-binomial-explorer"));
@@ -243,6 +244,8 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <CircleConstruction studio={block.studio} />;
     case "arcChord":
       return <ArcChordExplorer />;
+    case "circularMeasureLab":
+      return <CircularMeasureLab mode={block.mode} />;
     case "unitCircle":
       return <UnitCircleExplorer />;
     case "seriesConvergence":

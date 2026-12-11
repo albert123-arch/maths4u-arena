@@ -230,6 +230,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "lineCircle":
     case "circleConstruction":
     case "arcChord":
+    case "circularMeasureLab":
     case "unitCircle":
     case "seriesConvergence":
     case "pascalBinomial":
@@ -366,7 +367,7 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
-const assessmentTitles = { "addmaths-circles": "Additional Mathematics coordinate geometry of the circle", "addmaths-lines": "Additional Mathematics straight line graphs", "addmaths-logarithms": "Additional Mathematics logarithms and exponentials", "addmaths-equations": "Additional Mathematics equations and graphs", "addmaths-polynomials": "Additional Mathematics polynomials", "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
+const assessmentTitles = { "addmaths-circular-measure": "Additional Mathematics circular measure", "addmaths-circles": "Additional Mathematics coordinate geometry of the circle", "addmaths-lines": "Additional Mathematics straight line graphs", "addmaths-logarithms": "Additional Mathematics logarithms and exponentials", "addmaths-equations": "Additional Mathematics equations and graphs", "addmaths-polynomials": "Additional Mathematics polynomials", "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
 export function StaffStudyAssessments({ chapter, handoutPath, panelId }: {
   chapter: keyof typeof assessmentTitles; handoutPath?: string; panelId?: string;
 }) {
