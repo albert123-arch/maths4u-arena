@@ -1,7 +1,7 @@
 import type { ExactField } from "./exact-answer";
 import type { Coordinate } from "./igcse-function-graphs-model";
 
-export type FunctionsLab = "notation" | "domain-range" | "inverse-linear" | "inverse-restrictions" | "composition" | "combining-functions";
+export type FunctionsLab = "notation" | "domain-range" | "inverse-linear" | "inverse-restrictions" | "inverse-quadratic" | "quadratic-modulus" | "composition" | "combining-functions";
 type Control = { key: string; label: string; initial: number } &
   ({ min: number; max: number; step?: number } | { options: readonly (readonly [number, string])[] });
 const range = (key: string, label: string, min: number, max: number, initial: number, step?: number): Control =>
@@ -9,15 +9,27 @@ const range = (key: string, label: string, min: number, max: number, initial: nu
 const slope = (key: string, values: number[], initial: number): Control =>
   ({ key, label: "Slope", initial, options: values.map(n => [n, String(n)]) });
 const input = (initial: number) => range("u", "Input", -3, 3, initial, .5);
+const inverseBranch: Control[] = [
+  range("b", "Vertex x-coordinate", -2, 2, 1),
+  range("c", "Vertex height", -2, 2, 0),
+  { key: "branch", label: "Domain", initial: 1, options: [[1, "Right branch"], [-1, "Left branch"], [0, "All real inputs"]] },
+  range("d", "Distance from vertex", 1, 2, 2),
+];
 
 export const functionsControls: Record<FunctionsLab, Control[]> = {
   notation: [input(-2), range("a", "Multiplier", -4, 4, 3), range("b", "Constant term", -5, 5, -1)],
   "domain-range": [range("a", "Slope", -3, 3, -2), range("b", "Intercept", -3, 3, 1),
     range("lo", "Left endpoint (included)", -4, 0, -2), range("hi", "Right endpoint (excluded)", 1, 4, 3)],
   "inverse-linear": [input(1), slope("a", [2,-2,3,-3], 2), range("b", "Intercept", -3, 3, 2)],
-  "inverse-restrictions": [range("b", "Vertex x-coordinate", -2, 2, 1), range("c", "Vertex height", -2, 2, 0),
-    { key: "branch", label: "Domain", initial: 1, options: [[1,"Right branch"],[-1,"Left branch"],[0,"All real inputs"]] },
-    range("d", "Distance from vertex", 1, 2, 2)],
+  "inverse-restrictions": inverseBranch,
+  "inverse-quadratic": [
+    { key: "a", label: "Parabola opens", initial: -1, options: [[1, "Upwards"], [-1, "Downwards"]] },
+    ...inverseBranch,
+  ],
+  "quadratic-modulus": [
+    range("b", "Vertex x-coordinate", -2, 2, 1), range("c", "Original vertex height", -4, 3, -4),
+    range("target", "Horizontal level k", -2, 6, 2),
+  ],
   composition: [input(2), range("a", "Multiplier of f", 1, 4, 2), range("b", "Constant term of f", -4, 4, 3),
     range("c", "Constant term of g", -4, 4, -1),
     { key: "order", label: "Composition", initial: 0, options: [[0,"fg(x): apply g first"],[1,"gf(x): apply f first"]] }],
@@ -73,22 +85,45 @@ export function functionsModel(lab: FunctionsLab, values: Record<string, number>
           points:[point([u,y],"function",{label:"P"}),point([y,u],"inverse",{after:true,label:"P′"})]},
         reasoning: "Undo the addition, then undo the multiplication. Reflection in the diagonal exchanges the two coordinates." };
     }
-    case "inverse-restrictions": {
-      const y = c + d*d, left = b-d, right = b+d, selected = b+branch*d;
+    case "inverse-restrictions":
+    case "inverse-quadratic": {
+      const direction = lab === "inverse-quadratic" ? a : 1;
+      const y = c + direction*d*d, left = b-d, right = b+d, selected = b+branch*d;
       const domain = branch === 0 ? "x\\in\\mathbb{R}" : `x${branch > 0 ? "\\geq" : "\\leq"}${b}`;
       const boundary = b === 0 ? "x" : `(x${shift(-b)})`;
-      const original: Curve = { kind:"function", valueAt:x => branch*(x-b)>=0 ? (x-b)**2+c : null };
+      const original: Curve = { kind:"function", valueAt:x => branch*(x-b)>=0 ? direction*(x-b)**2+c : null };
       const guide: Curve = { kind:"guide",valueAt:()=>y,straight:true };
-      return { formula:`f(x)=${boundary}^2${shift(c)},\\quad ${domain},\\quad f(x)=${y}`,
+      return { formula:`f(x)=${direction < 0 ? "-" : ""}${boundary}^2${shift(c)},\\quad ${domain},\\quad f(x)=${y}`,
         prediction:branch ? numeric("Predict the inverse value",selected)
           : {key:"prediction",label:"Does an inverse function exist?",type:"choice",expected:"no",options:{yes:"Yes",no:"No"}},
         plot:{limit:extent(y,left,right),curves:[mirror,original,guide,
-          ...(branch ? [{kind:"inverse" as const,valueAt:(x:number)=>x>=c ? b+branch*Math.sqrt(x-c) : null,after:true as const}] : [])],
+          ...(branch ? [{kind:"inverse" as const,valueAt:(x:number)=>direction*(x-c)>=0
+            ? b+branch*Math.sqrt(direction*(x-c)) : null,after:true as const}] : [])],
           points:[point([b,c],"function"),...(branch ? [point([c,b],"inverse",{after:true}),
             point([selected,y],"function",{after:true}),point([y,selected],"inverse",{after:true})]
             : [point([left,y],"function",{after:true}),point([right,y],"function",{after:true})])]},
-        reasoning:branch ? `The allowed input is ${selected}. It lies on the ${branch > 0 ? "right" : "left"} branch.`
+        reasoning:branch ? `The allowed input is ${selected}. It lies on the ${branch > 0 ? "right" : "left"} branch.` +
+          (lab === "inverse-quadratic" ? ` The inverse accepts inputs ${direction > 0 ? "at least" : "at most"} ${c}.` : "")
           : `Both ${left} and ${right} give ${y}. Their common output would have two inverse values.` };
+    }
+    case "quadratic-modulus": {
+      const boundary = b === 0 ? "x" : `(x${shift(-b)})`;
+      const original = (x: number) => (x-b)**2+c;
+      const squareValues = target < 0 ? [] : [...new Set([target-c, -target-c])].filter(value => value >= 0);
+      const roots = squareValues.flatMap(value => value === 0 ? [b] : [b-Math.sqrt(value), b+Math.sqrt(value)]);
+      return {
+        formula: `y=\\left|${boundary}^2${shift(c)}\\right|,\\quad k=${target}`,
+        prediction: numeric("Number of distinct intersections with y = k", roots.length),
+        plot: { limit: extent(b, c, target, ...roots),
+          curves: [
+            { kind: "guide", valueAt: () => target, straight: true },
+            { kind: "function", valueAt: original },
+            { kind: "inverse", valueAt: x => Math.abs(original(x)), after: true },
+          ],
+          points: roots.map(x => point([x,target],"inverse",{after:true})) },
+        reasoning: target < 0 ? "An absolute value cannot be negative, so there are no intersections."
+          : `Blue is the original parabola. Teal is its modulus, which reflects negative outputs across the x-axis. The number of intersections is ${roots.length}. When k is zero the two algebraic branches coincide.`,
+      };
     }
     case "composition": {
       const inner = order ? f(u) : g(u), result = order ? g(inner) : f(inner);

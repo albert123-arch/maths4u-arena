@@ -1519,6 +1519,28 @@
             "kind": "further",
             "title": "Compare with the completed sketch",
             "html": "<p><img src=\"/assets/study/0606/functions/modulus-paper-check.svg\" alt=\"The graph of the modulus of x squared minus 4x has corners at (0,0) and (4,0), a smooth local maximum at (2,4), and unchanged upward outer branches. The original arc below the x-axis is dashed.\" width=\"350\" height=\"250\"></p><ol><li>\\(x(x-4)=0\\) puts the corners at \\((0,0)\\) and \\((4,0)\\). Here the origin is also the \\(y\\)-intercept.</li><li>Between the roots reflect the original vertex from \\((2,-4)\\) to \\((2,4)\\). The middle arc curves downwards there.</li><li>Keep the upward branches to the left of \\(0\\) and right of \\(4\\). The final sketch has no points below the \\(x\\)-axis.</li></ol><p>Use this diagram to check your paper sketch.</p>"
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "lab": "quadratic-modulus",
+            "id": "0606-quadratic-modulus-lab",
+            "title": "Fold a parabola and count intersections"
+          },
+          {
+            "kind": "check",
+            "id": "0606-quadratic-modulus-transfer",
+            "title": "Try a new case",
+            "prompt": "<p>Find all distinct real solutions of \\(\\left|(x+2)^2-9\\right|=9\\). Enter the exact roots as a set.</p>",
+            "fields": [
+              {
+                "type": "set",
+                "key": "roots",
+                "label": "Distinct real roots",
+                "expected": "{-2-3sqrt(2),-2,-2+3sqrt(2)}"
+              }
+            ],
+            "hint": "<p>Set the expression inside the modulus equal to both 9 and −9. Count a repeated root once.</p>",
+            "solution": "<p>The two branches give \\((x+2)^2=18\\) and \\((x+2)^2=0\\). Hence the three distinct roots are \\(-2-3\\sqrt2,-2,-2+3\\sqrt2\\).</p>"
           }
         ]
       }
@@ -2270,6 +2292,34 @@
                 "feedback": "<p>That input is on the other branch.</p>"
               }
             ]
+          },
+          {
+            "kind": "igcseFunctionsLab",
+            "lab": "inverse-quadratic",
+            "id": "0606-inverse-quadratic-lab",
+            "title": "Choose an inverse branch of a parabola"
+          },
+          {
+            "kind": "check",
+            "id": "0606-inverse-quadratic-transfer",
+            "title": "Try a new case",
+            "prompt": "<p>Let \\(f(x)=7-(x-2)^2\\) for \\(x\\le2\\). Find \\(f^{-1}(3)\\) and give the full domain of \\(f^{-1}\\).</p>",
+            "fields": [
+              {
+                "type": "number",
+                "key": "value",
+                "label": "Inverse value at 3",
+                "expected": "0"
+              },
+              {
+                "type": "set",
+                "key": "domain",
+                "label": "Domain of the inverse",
+                "expected": "(-inf,7]"
+              }
+            ],
+            "hint": "<p>Use the left branch of the parabola. The domain of its inverse is the range of the original function.</p>",
+            "solution": "<p>The equation \\(7-(x-2)^2=3\\) has candidate inputs 0 and 4. The restriction \\(x\\le2\\) keeps 0. The original outputs are at most 7, so the inverse domain is \\(x\\le7\\).</p>"
           }
         ]
       }
