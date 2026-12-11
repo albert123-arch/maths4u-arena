@@ -1,0 +1,492 @@
+{
+  "igcse-0580-diff-tangent-estimates": {
+    "sections": [
+      {
+        "id": "igcse-0580-diff-tangent-estimates-owner",
+        "title": "Estimate gradients of curves",
+        "label": "Estimate gradients of curves",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Draw a tangent, use two widely separated points on it, and estimate signed gradient.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A tangent measures the direction of a curve at one point.</p>"
+          },
+          {
+            "kind": "text",
+            "html": "<figure><img src=\"/api/files/pkg_0580_f97cb1a3c901c26b6146a579723301e7f923526b659f1f826a93fba20530763d\" alt=\"Curve with point P and two marked points on its tangent\" width=\"560\" height=\"340\"></figure>"
+          },
+          {
+            "kind": "text",
+            "title": "From chord to tangent",
+            "html": "<p>A secant joins two points. For \\(y=x^2\\), the slope between \\(x=a\\) and \\(x=a+h\\) is \\(2a+h\\). As the second point approaches the first, this approaches \\(2a\\). This is a visual explanation, not a first-principles exam requirement.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Draw it",
+            "html": "<p>Put a ruler through the marked point, align it to the local direction, and extend the line on both sides. A tangent can cross a curve; it need not touch only once.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Read the scales",
+            "html": "<p>Choose two well-separated points on the straight tangent. Calculate \\(m=\\frac{y_2-y_1}{x_2-x_1}\\). Subtract in the same order. A falling line has a negative gradient.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Estimate, do not overclaim",
+            "html": "<p>A graph gives an approximate answer. Record a sensible precision; use the tolerance supported by that particular graph. When asked to draw the tangent, show the line and the triangle.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseDifferentiationLab",
+            "id": "igcse-0580-diff-tangent-estimates-lab",
+            "title": "Secant to tangent",
+            "lab": "tangent-estimates",
+            "introduction": "Move the point and h; predict the gradient; reduce h and compare."
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not divide horizontal change by vertical change or ignore the scales.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Use points on the tangent, not two points on the curve. A long rise/run triangle reduces reading error.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>The graph shows \\(y=3 x^{2} - x + 3\\) with point P at \\(x=2\\). The dashed line is the tangent at P. Use the scales and the two marked points on the line to estimate its gradient. Show your calculation.</p><p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-01-w025-question.svg\" alt=\"Curve with point P and two marked points on its tangent\" width=\"560\" height=\"340\"></p>",
+        "solution": [
+          "<p>Align a straight line with the curve at P. In the ideal tangent, two usable points are \\(\\left( 1, \\  2\\right)\\) and \\(\\left( 3, \\  24\\right)\\).</p>",
+          "<p>Gradient ≈ rise/run = \\(\\frac{22}{2}=11\\). Your drawn line may give a slightly different estimate.</p>",
+          "<p>Use the graph and the two points on YOUR tangent; differentiation is only the reference oracle.</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-01-w025-reference.svg\" alt=\"Reference tangent with two points and a rise/run triangle\" width=\"560\" height=\"340\"></p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The graph shows \\(y=- 3 x^{2} + 2 x + 3\\) with point P at \\(x=0\\). The dashed line is the tangent at P. Use the scales and the two marked points on the line to estimate its gradient. Show your calculation.</p><p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-01-w028-question.svg\" alt=\"Curve with point P and two marked points on its tangent\" width=\"560\" height=\"340\"></p>",
+        "solution": [
+          "<p>Align a straight line with the curve at P. In the ideal tangent, two usable points are \\(\\left( -1, \\  1\\right)\\) and \\(\\left( 1, \\  5\\right)\\).</p>",
+          "<p>Gradient ≈ rise/run = \\(\\frac{4}{2}=2\\). Your drawn line may give a slightly different estimate.</p>",
+          "<p>Use the graph and the two points on YOUR tangent; differentiation is only the reference oracle.</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-01-w028-reference.svg\" alt=\"Reference tangent with two points and a rise/run triangle\" width=\"560\" height=\"340\"></p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I place a ruler to draw the tangent?</h2><p>The tangent is a straight line through the point that matches the local direction of the curve. Look just to the left and right of the point when lining up the ruler.</p><p>Mark the point first. Follow the curve for a short distance near it and adjust the ruler until the line has the same direction there. Draw that line long enough to read two separated points.</p><h2>Which two points should I use?</h2><p>Use points on the line you drew. Pick easy-to-read points well apart, preferably at grid intersections. A shallow line might need quite a long run.</p><p>Find \\(\\dfrac{y_2-y_1}{x_2-x_1}\\). Keep the order of subtraction the same above and below the fraction bar. Count actual axis units rather than squares when the scales differ.</p><h2>Why is my answer an estimate?</h2><p>A line drawn by eye and coordinates read from a grid have limited precision. Your estimate should have the right sign and be supported by the line and the points you used.</p><p>Draw the tangent with a ruler, give the two coordinates and show the gradient calculation. A falling tangent must give a negative gradient when read from left to right.</p><h2>Quick worked example</h2><p>Two measured points on a tangent at \\(P\\) are \\(A(1,-4)\\) and \\(B(5,4)\\). Calculate the gradient of the marked tangent.</p><p>Go from A to B. The signed change in height is \\(8\\) and the change in x is \\(4\\).</p><p>Divide the change in height by the change in x. The gradient is \\(2\\).</p><p><img src=\"/assets/study/0580/differentiation/tangent-and-triangle.svg\" width=\"310\" alt=\"Cartesian graph of a curve through P at (3,0). A straight tangent through P includes A at (1,-4) and B at (5,4). A right-angled triangle shows the rise and run.\"></p>",
+      "checks": "<ul><li>Distinguish the curve and its derivative.</li><li>Check which quantity the question asks for.</li><li>Justify any estimate or classification.</li></ul>",
+      "examTip": "<p>For a graph estimate, mark the tangent and the two points on it. Show the signed rise and run.</p><p>Use points on the tangent, not two points on the curve. A long rise/run triangle reduces reading error.</p>"
+    }
+  },
+  "igcse-0580-diff-power-rule": {
+    "sections": [
+      {
+        "id": "igcse-0580-diff-power-rule-owner",
+        "title": "Differentiate powers and sums",
+        "label": "Differentiate powers and sums",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Apply the power rule to each term and evaluate gradients or find unknown coefficients.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>The derivative gives a rule for the gradient at any x.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "One term",
+            "html": "<p>For integer \\(n\\geq1\\), \\(\\frac{d}{dx}(ax^n)=anx^{n-1}\\). For a constant, the derivative is zero. For example, \\(\\frac{d}{dx}(-3x^4)=-12x^3\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Several terms",
+            "html": "<p>Differentiate each term separately: \\(y=\\frac{2}{3}x^3-5x+8\\) gives \\(\\frac{dy}{dx}=2x^2-5\\). Keep the signs and simplify.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "A gradient is a number",
+            "html": "<p>At \\(x=-2\\), substitute into the derivative, not y: \\(2(-2)^2-5=3\\). The curve value and gradient are different quantities.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Reverse the process",
+            "html": "<p>If \\(y=kx^2+3x\\) has gradient 15 at \\(x=2\\), then \\(4k+3=15\\), so \\(k=3\\). If a gradient is specified, equate the derivative to that gradient and solve for every required x.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseDifferentiationLab",
+            "id": "igcse-0580-diff-power-rule-lab",
+            "title": "Power rule explorer",
+            "lab": "power-rule",
+            "introduction": "Change coefficient and power; predict derivative and reveal its graph."
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>A constant disappears; the derivative of x is 1. Do not reduce every exponent without multiplying by it.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Write the derivative before substituting a value of x. Keep exact fractions in Paper 2.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>Differentiate \\(y=- \\frac{7 x^{7}}{2}\\) with respect to x. Give \\(\\frac{dy}{dx}\\).</p>",
+        "solution": [
+          "<p>Differentiate term by term: \\(\\frac{dy}{dx}=- \\frac{49 x^{6}}{2}\\).</p>",
+          "<p>Multiply the coefficient by the original power, subtract 1 from that power, and remove the constant.</p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The curve \\(y=kx^2-7x\\) has gradient \\(59\\) at \\(x=6\\). Find k.</p>",
+        "solution": [
+          "<p>\\(\\frac{dy}{dx}=2kx-7\\)</p>",
+          "<p>At \\(6\\), \\(12k-7=59\\).</p>",
+          "<p>Solve to obtain \\(k=\\frac{11}{2}\\).</p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>How do I differentiate one power of x?</h2><p>For \\(y=ax^n\\) with positive whole-number exponent \\(n\\), use \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=anx^{n-1}\\).</p><p>Multiply the old coefficient by the old exponent. Then reduce the exponent by one. Fractions in the coefficient work in exactly the same way.</p><h2>What happens to a term in x or a constant?</h2><p>A term \\(bx\\) has constant gradient \\(b\\). A constant has zero gradient because its graph is horizontal.</p><p>Differentiate each term separately, including its sign, and add the results. For example, \\(y=2x^5-7x+3\\) gives \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=10x^4-7\\).</p><h2>How do I get the gradient at a specific x?</h2><p>The derivative is a rule for gradient. The original formula is a rule for height on the curve. Use the correct formula for the quantity you want.</p><p>Find \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\) first. Then substitute the x-coordinate. Use brackets around a negative value of x before squaring or cubing it.</p><h2>Quick worked example</h2><p>Given \\(y=\\frac{7}{2}x^5\\), find \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\). Give the expression for the derivative.</p><p>Multiply the coefficient of each power by its original exponent. Reduce the exponent by one. A term in x becomes its coefficient.</p><p>A constant contributes zero. Combine the remaining terms to obtain \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{35}{2}x^4\\).</p><p><img src=\"/assets/study/0580/differentiation/slopes-at-points.svg\" width=\"310\" alt=\"A parabola with negative, zero and positive tangent slopes at x-values minus 2, 0 and 2.\"></p>",
+      "checks": "<ul><li>Distinguish the curve and its derivative.</li><li>Check which quantity the question asks for.</li><li>Justify any estimate or classification.</li></ul>",
+      "examTip": "<p>Use \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\) to label the derivative. Keep it separate from the original y equation.</p><p>Write the derivative before substituting a value of x. Keep exact fractions in Paper 2.</p>"
+    }
+  },
+  "igcse-0580-diff-stationary-coordinates": {
+    "sections": [
+      {
+        "id": "igcse-0580-diff-stationary-coordinates-owner",
+        "title": "Find stationary coordinates",
+        "label": "Find stationary coordinates",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Find every required stationary x-value and substitute into the original function.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A stationary point has gradient zero.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "The workflow",
+            "html": "<p>Differentiate y. Solve \\(\\frac{dy}{dx}=0\\). Substitute each solution into the ORIGINAL equation. Report coordinates in pairs.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Quadratic",
+            "html": "<p>For \\(y=2x^2-12x+5\\), \\(\\frac{dy}{dx}=4x-12\\). At a stationary point \\(4x-12=0\\), so \\(x=3\\) and \\(y=-13\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Cubic with two turns",
+            "html": "<p>For \\(y=x^3-6x^2+9x\\), \\(\\frac{dy}{dx}=3(x-1)(x-3)\\). Both \\(x=1\\) and \\(x=3\\) must be retained; the points are \\((1,4)\\) and \\((3,0)\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Check",
+            "html": "<p>Substitute each x into the derivative to confirm zero. Then check y using the original curve. Being stationary alone does not prove a maximum or minimum.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseDifferentiationLab",
+            "id": "igcse-0580-diff-stationary-coordinates-lab",
+            "title": "Stationary point detective",
+            "lab": "stationary-coordinates",
+            "introduction": "Adjust a curve with known stationary locations; solve and reveal points."
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not solve \\(y=0\\) instead. Do not divide by x and lose a possible solution.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Give coordinates (x, y), not just x. Show the equation \\(\\frac{dy}{dx}=0\\) and solve it.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>The curve has equation \\(y=- 3 x^{2} - 18 x - 12\\). Find \\(\\frac{dy}{dx}\\) and the coordinates of the stationary point. Give exact answers.</p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=- 6 x - 18\\).</p>",
+          "<p>Solve \\(- 6 x - 18=0\\): \\(- 6 \\left(x + 3\\right)=0\\); x-values: \\(-3\\).</p>",
+          "<p>Substitute \\(x=-3\\) into y: \\(\\left( -3, \\  15\\right)\\).</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-03-w025-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The curve has equation \\(y=x^{3} + \\frac{3 x^{2}}{2} - 126 x\\). Find \\(\\frac{dy}{dx}\\) and the coordinates of both stationary points, in increasing order of x. Give exact answers in increasing order of x.</p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=3 x^{2} + 3 x - 126\\).</p>",
+          "<p>Solve \\(3 x^{2} + 3 x - 126=0\\): \\(3 \\left(x - 6\\right) \\left(x + 7\\right)=0\\); x-values: \\(-7\\), \\(6\\).</p>",
+          "<p>Substitute \\(x=-7\\) into y: \\(\\left( -7, \\  \\frac{1225}{2}\\right)\\).</p>",
+          "<p>Substitute \\(x=6\\) into y: \\(\\left( 6, \\  -486\\right)\\).</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-03-w028-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What does a horizontal tangent tell me?</h2><p>A horizontal line has gradient zero. At a stationary point, \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0\\).</p><p>Differentiate first and set the result equal to zero. Solve that equation for x. This gives where the tangent is horizontal.</p><h2>How do I find both coordinates?</h2><p>Use the derivative to find x. Use the curve equation to find y. These two substitutions have different purposes.</p><p>After finding a stationary x-value, put that x into the original equation and write the answer as an ordered pair.</p><h2>What if the derivative has two zeros?</h2><p>A cubic can yield a polynomial of degree two when differentiated. Its zero-gradient equation can have two different solutions.</p><p>Solve the resulting equation. For instance, \\(x^2=16\\) gives both \\(x=4\\) and \\(x=-4\\). Find a separate y-value for each and keep the pairs matched.</p><h2>Quick worked example</h2><p>At which values of \\(x\\) is the tangent to \\(y=x^3-3x+2\\) horizontal?</p><p>Horizontal means \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0\\). Solve \\(3x^2-3=0\\).</p><p>Both \\(-1\\) and \\(1\\) satisfy that equation.</p><p><img src=\"/assets/study/0580/differentiation/horizontal-tangents.svg\" width=\"310\" alt=\"Cubic curve with horizontal tangents at (-1,4) and (1,0).\"></p>",
+      "checks": "<ul><li>Distinguish the curve and its derivative.</li><li>Check which quantity the question asks for.</li><li>Justify any estimate or classification.</li></ul>",
+      "examTip": "<p>When asked for stationary points, give coordinate pairs for all the solutions. Keep both signs when solving a squared equation.</p><p>Give coordinates (x, y), not just x. Show the equation \\(\\frac{dy}{dx}=0\\) and solve it.</p>"
+    }
+  },
+  "igcse-0580-diff-classify-turns": {
+    "sections": [
+      {
+        "id": "igcse-0580-diff-classify-turns-owner",
+        "title": "Classify maxima and minima",
+        "label": "Classify maxima and minima",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Distinguish a local maximum from a local minimum with valid reasoning.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A maximum changes from increasing to decreasing; a minimum changes from decreasing to increasing.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Read the sign",
+            "html": "<p>Positive \\(\\frac{dy}{dx}\\) means rising; negative means falling. At a local maximum the signs are + then −. At a local minimum the signs are − then +.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Choose nearby values",
+            "html": "<p>For \\(y=x^3-12x\\), the derivative \\(3x^2-12\\) vanishes at \\(x=-2,2\\). Test on the intervals separated by these two values: +, −, +. The left point is a maximum, the right is a minimum.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Second derivative",
+            "html": "<p>Differentiate again. If \\(\\frac{d^2y}{dx^2}&gt;0\\) at a stationary point it is a minimum; if negative it is a maximum. For the example, \\(\\frac{d^2y}{dx^2}=6x\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Boundary of the course",
+            "html": "<p>If the second derivative is zero, the test alone tells you nothing. Recognising why zero gradient is not automatically a turn is useful; naming or classifying points of inflection is not an E2.12 exam requirement.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseDifferentiationLab",
+            "id": "igcse-0580-diff-classify-turns-lab",
+            "title": "Gradient sign laboratory",
+            "lab": "classify-turns",
+            "introduction": "Compare a cubic with its derivative; classify using sign changes."
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Do not use the sign of y to classify a turn. A zero second derivative is inconclusive.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Show one valid method: a clear sketch, signs of the gradient, or the second derivative.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>The curve has equation \\(y=- 3 x^{2} - 18 x - 12\\). Find the stationary point and determine whether each is a maximum or a minimum. Justify using a valid method.</p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=- 6 x - 18\\).</p>",
+          "<p>Solve \\(- 6 x - 18=0\\): \\(- 6 \\left(x + 3\\right)=0\\); x-values: \\(-3\\).</p>",
+          "<p>Substitute \\(x=-3\\) into y: \\(\\left( -3, \\  15\\right)\\).</p>",
+          "<p>At \\(-3\\), \\(\\frac{d^2y}{dx^2}=-6\\), so this is a local maximum. Alternatively gradient signs are positive then negative.</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-04-w025-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The curve has equation \\(y=x^{3} + \\frac{3 x^{2}}{2} - 126 x\\). Find the stationary points and determine whether each is a maximum or a minimum. Justify using a valid method.</p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=3 x^{2} + 3 x - 126\\).</p>",
+          "<p>Solve \\(3 x^{2} + 3 x - 126=0\\): \\(3 \\left(x - 6\\right) \\left(x + 7\\right)=0\\); x-values: \\(-7\\), \\(6\\).</p>",
+          "<p>Substitute \\(x=-7\\) into y: \\(\\left( -7, \\  \\frac{1225}{2}\\right)\\).</p>",
+          "<p>At \\(-7\\), \\(\\frac{d^2y}{dx^2}=-39\\), so this is a local maximum. Alternatively gradient signs are positive then negative.</p>",
+          "<p>Substitute \\(x=6\\) into y: \\(\\left( 6, \\  -486\\right)\\).</p>",
+          "<p>At \\(6\\), \\(\\frac{d^2y}{dx^2}=39\\), so this is a local minimum. Alternatively gradient signs are negative then positive.</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-04-w028-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>What does the graph do on either side?</h2><p>Read the curve from left to right. An increasing branch has positive gradient and a decreasing branch has negative gradient.</p><p>Positive to negative gives a local maximum. Negative to positive gives a local minimum. The horizontal tangent at the point itself has gradient zero in both cases.</p><h2>How do I use the first derivative to justify a turn?</h2><p>Choose a test x-value in the interval immediately on either side of the proposed stationary point. Avoid crossing a different stationary point.</p><p>Substitute each test value into \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\). Record the two signs and say whether the curve changes from rising to falling or falling to rising.</p><h2>How can the second derivative distinguish the two?</h2><p>Differentiate \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\) once more to get \\(\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}\\). Use this test only after you know the point is stationary.</p><p>At the stationary x-value, a positive \\(\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}\\) indicates a local minimum and a negative value indicates a local maximum. If it gives zero, check the first derivative on both sides or use a sketch.</p><h2>Quick worked example</h2><p>The curve is smooth near \\(x=8\\). At this stationary point its tangent is horizontal. The gradient is \\(-2\\) just before it and \\(5\\) just after it. What is the nature of the point?</p><ol type=\"A\"><li>Local minimum</li><li>Local maximum</li><li>The y-coordinate is zero.</li><li>The gradient data cannot distinguish the two cases.</li></ol><p>The signed gradients go from negative to positive.</p><p>That means the curve turns at a local minimum.</p><p><img src=\"/assets/study/0580/differentiation/turning-signs.svg\" width=\"310\" alt=\"The minimum has negative gradient on its left and positive gradient on its right. The maximum has positive gradient on its left and negative gradient on its right. Both have horizontal tangents.\"></p>",
+      "checks": "<ul><li>Distinguish the curve and its derivative.</li><li>Check which quantity the question asks for.</li><li>Justify any estimate or classification.</li></ul>",
+      "examTip": "<p>Justify the type using either the sign change or the sign of the second derivative at the stationary point.</p><p>Show one valid method: a clear sketch, signs of the gradient, or the second derivative.</p>"
+    }
+  },
+  "igcse-0580-diff-sketching-with-turns": {
+    "sections": [
+      {
+        "id": "igcse-0580-diff-sketching-with-turns-owner",
+        "title": "Use differentiation to sketch curves",
+        "label": "Use differentiation to sketch curves",
+        "minutes": 25,
+        "level": "core",
+        "requirementStatus": "required",
+        "syllabusTier": "extended",
+        "paperNumbers": [
+          2,
+          4
+        ],
+        "intro": "<p>Combine intercepts, turning points, gradient signs and tangent geometry in an exam-style sketch.</p>",
+        "blocks": [
+          {
+            "kind": "key",
+            "html": "<p>A good sketch assembles algebraic and graphical evidence.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Combine earlier chapters",
+            "html": "<p>For \\(y=x^3-9x\\), the roots are \\(-3,0,3\\). The derivative \\(3x^2-9\\) is zero at \\(x=\\pm\\sqrt3\\). Classify the two turns and position them relative to the roots.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Sketch versus plot",
+            "html": "<p>A sketch shows the correct shape, relative placement, axes, intercepts and labelled turns. No exact scale is required unless the question says plot or draw to scale.</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Tangent equation",
+            "html": "<p>At \\(x=a\\), calculate \\(m=f&#x27;(a)\\) and \\(b=f(a)\\). The tangent is \\(y-b=m(x-a)\\). For \\(y=x^2+3x\\) at \\(x=1\\), \\(m=5\\), \\(b=4\\), hence \\(y=5x-1\\).</p>"
+          },
+          {
+            "kind": "text",
+            "title": "Connect to the exam",
+            "html": "<p>Find the tangent intercept by setting \\(x=0\\) or \\(y=0\\), as requested. Check that the tangent passes through the specified point. If the question asks for a sketch, use the actual graphical evidence and show the complete curve.</p>"
+          },
+          {
+            "kind": "example",
+            "index": 0,
+            "tryFirst": true
+          },
+          {
+            "kind": "example",
+            "index": 1,
+            "tryFirst": true
+          },
+          {
+            "kind": "igcseDifferentiationLab",
+            "id": "igcse-0580-diff-sketching-with-turns-lab",
+            "title": "Sketch and tangent laboratory",
+            "lab": "sketching-with-turns",
+            "introduction": "Predict roots and turns; draw your own sketch; compare reference."
+          },
+          {
+            "kind": "mistake",
+            "html": "<p>Never label an x-intercept as a stationary point without checking the derivative.</p>"
+          },
+          {
+            "kind": "tip",
+            "html": "<p>Mark relevant intercepts, turning points and end directions. A tangent equation uses BOTH a gradient and a point.</p>"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Worked example 1",
+        "question": "<p>The curve has equation \\(y=3 x^{3} - 9 x^{2}\\). Find the x-intercepts and stationary points. Classify each turn and sketch the complete curve, labelling these points and the axes.</p><p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-05-w025-question.svg\" alt=\"Coordinate grid for sketching the curve\" width=\"560\" height=\"340\"></p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=9 x^{2} - 18 x\\).</p>",
+          "<p>Solve \\(9 x^{2} - 18 x=0\\): \\(9 x \\left(x - 2\\right)=0\\); x-values: \\(0\\), \\(2\\).</p>",
+          "<p>Substitute \\(x=0\\) into y: \\(\\left( 0, \\  0\\right)\\).</p>",
+          "<p>At \\(0\\), \\(\\frac{d^2y}{dx^2}=-18\\), so this is a local maximum. Alternatively gradient signs are positive then negative.</p>",
+          "<p>Substitute \\(x=2\\) into y: \\(\\left( 2, \\  -12\\right)\\).</p>",
+          "<p>At \\(2\\), \\(\\frac{d^2y}{dx^2}=18\\), so this is a local minimum. Alternatively gradient signs are negative then positive.</p>",
+          "<p>Set \\(y=0\\): factor \\(3 x^{2} \\left(x - 3\\right)\\); x-intercepts: \\(0\\), \\(3\\). Draw the correct curve through the intercepts and turns, extending the branches.</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-05-w025-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      },
+      {
+        "title": "Worked example 2",
+        "question": "<p>The curve has equation \\(y=6 x^{3} - 21 x^{2}\\). Find \\(\\frac{dy}{dx}\\), the gradient at the given point and the equation of the tangent at \\(x=3\\), in the form \\(y=mx+c\\). Find its y-intercept coordinates.</p>",
+        "solution": [
+          "<p>Differentiate: \\(\\frac{dy}{dx}=18 x^{2} - 42 x\\).</p>",
+          "<p>At \\(3\\), the gradient is \\(36\\) and curve value is \\(-27\\).</p>",
+          "<p>Use point-gradient form: \\(y=36 x - 135\\). The y-intercept is \\(\\left( 0, \\  -135\\right)\\).</p>",
+          "<p><img src=\"/assets/study/0580/differentiation/edition-m4u-0580-pkg30-05-w030-reference.svg\" alt=\"Reference curve with labelled stationary points\" width=\"560\" height=\"340\"></p>"
+        ]
+      }
+    ],
+    "revision": {
+      "body": "<h2>Which points should I put on the sketch first?</h2><p>Mark the axes, plot the stationary points and identify the y-intercept. Their relative positions make it easier to link the branches.</p><p>Find the stationary x-values from the derivative and their heights from the original formula. Use \\(x=0\\) in the original equation for the y-intercept.</p><h2>Which way should the curve go between the turns?</h2><p>The derivative tells you where the graph rises or falls. Its sign in each interval fixes the direction of the branch there.</p><p>An upward curve that turns down makes a local maximum. The next turn can reverse the direction again. Mark both types before joining the points with a smooth graph.</p><h2>How can I check the completed sketch?</h2><p>Read across the sketch in increasing x. Check that the curve has the calculated y-intercept and goes through each stationary point with the expected direction change.</p><p>Label the stationary coordinates and name the types. A sketch does not require a table of many values, but it must show their relative positions and the local shape correctly.</p><h2>Quick worked example</h2><p>For a sketch of \\(y=-2x^3+24x-5\\), find the y-intercept. Give its coordinates.</p><p>On the y-axis, \\(x=0\\). Substitute into the original equation.</p><p>Every power of x vanishes. The constant gives \\(y=-5\\).</p><p>The resulting coordinates are \\((0,-5)\\).</p><p><img src=\"/assets/study/0580/differentiation/cubic-key-points.svg\" width=\"310\" alt=\"Cubic curve with horizontal tangents at (-2,-37) and (2,27). Its marked y-intercept is (0,-5).\"></p>",
+      "checks": "<ul><li>Distinguish the curve and its derivative.</li><li>Check which quantity the question asks for.</li><li>Justify any estimate or classification.</li></ul>",
+      "examTip": "<p>Label the extrema and the intercept, then show smooth horizontal turns and branches in the correct directions.</p><p>Mark relevant intercepts, turning points and end directions. A tangent equation uses BOTH a gradient and a point.</p>"
+    }
+  }
+}

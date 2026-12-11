@@ -4621,6 +4621,194 @@ def generate_sketching_curves(path):
                           structured=sum(bool(q['fields']) for q in questions.values()))))
 
 
+def generate_differentiation(path):
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest == 'e36b502cf129158fbb5bb7bf3b652a9999796320570850e6c0dc40b0dad51c6a'
+    slug, prefix = 'differentiation', '0580_Chapter30_Differentiation/'
+    baseline = json.loads((content/(slug+'-study.json')).read_bytes())
+    legacy = json.loads((content/(slug+'-v1.json')).read_bytes())
+    active = {lesson['id']:lesson['key'] for lesson in legacy['lessons']}
+    statements = {normal(q['prompt_html']) for q in legacy['questions']}
+
+    def markup(text):
+        text = text.replace(r'f\prime(a)', "f'(a)")
+        pieces = re.split(r'(\\\(.*?\\\)|\\\[.*?\\\])', text)
+        for i in range(0,len(pieces),2):
+            piece = pieces[i].replace('dy/dx=0', r'\(\frac{dy}{dx}=0\)').replace('dy/dx = 0', r'\(\frac{dy}{dx}=0\)')
+            pieces[i] = piece.replace('dy/dx', r'\(\frac{dy}{dx}\)').replace('y = mx + c', r'\(y=mx+c\)')
+        return equations_text(''.join(pieces))
+
+    def prompt(row):
+        text = row['prompt'].replace('all stationary point.', 'the stationary point.')
+        if any(f['label']=='Left stationary point x' for f in row['answer']['fields']):
+            text = text.replace('all stationary points.', 'both stationary points, in increasing order of x.')
+        if row['skill'] == 'tangent_equation':
+            text = text.replace('Find the equation', r'Find \(\frac{dy}{dx}\), the gradient at the given point and the equation')
+        return markup(text)
+
+    def papers(row):
+        assert row['tier']=='Extended'
+        return [4] if row['calculator'] else [2,4]
+
+    def criteria(row):
+        marks = []
+        for line in row['mark_scheme']:
+            code,points,description = re.fullmatch(r'([MABR](\d+)):\s*(.+)',line).groups()
+            marks.append(dict(code=code,marks=int(points),description_html=markup(description)))
+        assert sum(item['marks'] for item in marks)==row['marks'],row['uid']
+        return marks
+
+    def rubric(marks):
+        return '<ul>'+''.join(f'<li>{mark["code"]} {mark["description_html"].removeprefix("<p>").removesuffix("</p>")}</li>' for mark in marks)+'</ul>'
+
+    def steps(row):
+        return [markup(step) for step in row['solution']]
+
+    def solution(row):
+        return '<ol>'+''.join('<li>'+step+'</li>' for step in steps(row))+'</ol>'
+
+    labels = {'dy/dx':'Derivative expression','Tangent RHS (mx+c)':'Tangent expression (right side of y = mx + c)'}
+
+    def checks(row):
+        result = []
+        for i,field in enumerate(row['answer']['fields'],1):
+            kind,expected,label = (field[k] for k in ('kind','exact','label'))
+            label = labels.get(label,label)
+            if kind=='polynomial':
+                result.append(dict(key=f'answer{i}', label=label, type='polynomial', variables=['x'], expected=expected.replace('**','^')))
+            else:
+                assert kind=='numeric'
+                if label=='y-intercept value':
+                    result.append(dict(key=f'answer{i}',label='y-intercept coordinates',type='number',expected=json.dumps(['0',expected]),
+                                       igcse_format=dict(kind='exact-coordinate-pair')))
+                else:
+                    result.append(dict(key=f'answer{i}',label=label,type='number',expected=expected,igcse_format=dict(kind='exact-feature')))
+        return result
+
+    def summary(row):
+        items = []
+        for field in row['answer']['fields']:
+            label = labels.get(field['label'],field['label'])
+            value = field['exact'] if field['kind']=='choice' else r'\('+field['latex']+r'\)'
+            items.append('<li>'+markup(label+(': approximately ' if field['kind']=='estimate' else ': ')+value)
+                         .removeprefix('<p>').removesuffix('</p>')+'</li>')
+        return '<ul>'+''.join(items)+'</ul>'
+
+    with ZipFile(path) as archive:
+        load = lambda name: json.loads(archive.read(prefix+name))
+        records = load('question_bank/questions.json')
+        sources = load('lessons.json')
+        tests = load('assessments/heldout_tests.json')
+        held = [row for test in tests for row in test['questions']]
+        examples = [row for lesson in sources for row in lesson['worked_examples']]
+        assert len(records)==120 and len(examples)==10 and len(held)==20
+        assert len({r['uid'] for r in records+examples+held})==150
+        assert {row['topic_slug'] for row in sources}==active.keys()
+        for row in records+examples+held:
+            key = normal(prompt(row))
+            assert key not in statements,row['uid']
+            statements.add(key)
+
+        notes = {row['topic_slug']:row['study_notes'] for row in sources}
+        questions,assets,question_art = [],[],{}
+
+        def caption(row,role):
+            if row['skill'] in ('draw_tangent','read_tangent'):
+                if role=='SOLUTION':
+                    return 'Reference tangent with two points and a rise/run triangle'
+                if row['skill']=='read_tangent':
+                    return 'Curve with point P and two marked points on its tangent'
+                return 'Curve and point P for constructing a tangent'
+            if role=='STATEMENT':
+                return 'Coordinate grid for sketching the curve'
+            return 'Reference curve with labelled stationary points'
+
+        def public_art(row,role):
+            asset = row['diagram_asset' if role=='STATEMENT' else 'answer_diagram_asset']
+            if not asset:
+                return ''
+            data,w,h = source_figure(archive,prefix+asset)
+            target = Path('public/assets/study/0580')/slug/('edition-'+Path(asset).name.lower())
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            return f'<p><img src="/{target.relative_to("public").as_posix()}" alt="{caption(row,role)}" width="{w}" height="{h}"></p>'
+
+        def graphic(row,role):
+            if asset := row['diagram_asset' if role=='STATEMENT' else 'answer_diagram_asset']:
+                data,w,h = source_figure(archive,prefix+asset)
+                return dict(svgBase64=b64encode(data).decode('ascii'),alt=caption(row,role),width=w,height=h)
+
+        for row in records:
+            uid,topic = row['uid'],row['topic_slug']
+            statement,support = '',solution(row)
+            if art := row['diagram_asset']:
+                statement = bank_diagram(archive,prefix,art,uid,'STATEMENT',assets,slug,caption(row,'STATEMENT'))
+            if art := row['answer_diagram_asset']:
+                support += bank_diagram(archive,prefix,art,uid,'SOLUTION',assets,slug,caption(row,'SOLUTION'))
+            question_art[uid] = statement
+            fields = checks(row) if row['grading']=='structured' else []
+            marks = criteria(row)
+            if fields:
+                support += '<details><summary>Suggested marks for written working</summary>'+rubric(marks)+'</details>'
+                parts = [dict(label=chr(97+i),marking_criteria=[dict(code='B1',marks=1,description_html=markup(field['label']))])
+                         for i,field in enumerate(fields)]
+            else:
+                parts = [dict(label='a',marking_criteria=marks)]
+            title = {'read_tangent':'Read the tangent gradient','draw_tangent':'Draw and measure the tangent',
+                'differentiate':'Differentiate the expression','evaluate_gradient':'Find the gradient',
+                'gradient_locations':'Find both locations','unknown_coefficient':'Find the coefficient',
+                'stationary_coordinates':'Find stationary coordinates','classify':'Classify and justify the turns',
+                'sketch':'Sketch the curve with its turns','tangent_equation':'Find the tangent equation'}[row['skill']]
+            questions.append(dict(id=uid,family_uid=uid,lesson=active[topic],title=title,
+                collection='short' if fields else 'exam',fields=fields,marks=len(fields) if fields else row['marks'],
+                difficulty={'foundation':1,'standard':2,'exam':3}[row['difficulty']],prompt_html=prompt(row)+statement,
+                solution_html=support,answer_html=summary(row),hint_html=markup(notes[topic]['exam_tip']),parts=parts,
+                paper_numbers=papers(row),verification=f'Original owner item {uid}. Extended. E2.12.'))
+
+        lessons = {}
+        for source in sources:
+            uid = source['topic_slug']
+            note,model = notes[uid],source['interactive_model']
+            prev = baseline[uid]
+            blocks = [dict(kind='key',html=markup(note['key_idea']))]
+            blocks.extend(dict(kind='text',title=s['title'],html=markup(s['body'])) for s in note['sections'])
+            worked = []
+            for row in source['worked_examples']:
+                blocks.append(dict(kind='example',index=len(worked),tryFirst=True))
+                worked.append(dict(title=f'Worked example {len(worked)+1}',question=prompt(row)+public_art(row,'STATEMENT'),
+                    solution=steps(row)+([public_art(row,'SOLUTION')] if row['answer_diagram_asset'] else [])))
+            # Show a learning figure before the model without giving away a Try-first example.
+            figure_row = next((row for row in records if row['topic_slug']==uid and row['skill']=='read_tangent'),None)
+            if figure_row:
+                blocks.insert(1,dict(kind='text',html=question_art[figure_row['uid']]))
+            blocks.extend([dict(kind='igcseDifferentiationLab',id=uid+'-lab',title=model['title'],lab=active[uid],
+                                introduction=model['description']),
+                           dict(kind='mistake',html=markup(note['common_mistake'])),dict(kind='tip',html=markup(note['exam_tip']))])
+            section_id = uid+'-owner'
+            section = dict(id=section_id,title=source['title'],label=source['title'],minutes=25,level='core',requirementStatus='required',
+                syllabusTier='extended',paperNumbers=[2,4],intro=markup(source['objective']),blocks=blocks)
+            lessons[uid] = dict(sections=[section],examples=worked,
+                revision=dict(prev['revision'],examTip=prev['revision']['examTip']+markup(note['exam_tip'])))
+
+        staff_papers = []
+        for test,name,total in zip(tests,['A','B'],[45,44],strict=True):
+            assert test['id']==name and sum(row['marks'] for row in test['questions'])==test['total_marks']==total
+            items = []
+            for i,row in enumerate(test['questions'],1):
+                item = dict(id=row['uid'], title=f'Question {i}', marks=row['marks'], question=prompt(row),
+                            solution=summary(row)+solution(row),marking=rubric(criteria(row)))
+                for role,key in [('STATEMENT','statementGraphic'),('SOLUTION','solutionGraphic')]:
+                    if image := graphic(row,role):
+                        item[key] = image
+                items.append(item)
+            staff_papers.append(dict(id=name,title=f'Chapter Test {name}',calculatorPolicy=test['calculator_policy'],marks=total,questions=items))
+
+    emit(content/(slug+'-stage12g-bank.json'),dict(version='1.1.0',questions=questions,assets=assets))
+    emit(content/(slug+'-stage12g-study.json'),lessons)
+    emit(content/(slug+'-stage12g-assessments.json'),staff_papers)
+    print(json.dumps(dict(sha256=digest,items=Counter(q['collection'] for q in questions),assets=len(assets))))
+
+
 if __name__ == '__main__':
     generator = {'--sets': generate_sets, '--powers': generate_powers, '--equivalent-forms': generate_equivalent_forms,
                  '--ordering': generate_ordering, '--four-operations': generate_operations, '--indices': generate_indices,
@@ -4633,6 +4821,7 @@ if __name__ == '__main__':
                  '--algebraic-fractions': generate_algebraic_fractions, '--indices-ii': generate_indices_ii,
                  '--equations': generate_equations, '--inequalities': generate_inequalities, '--sequences': generate_sequences,
                  '--algebra-proportion': generate_algebra_proportion, '--practical-graphs': generate_practical_graphs,
-                 '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves}.get(
+                 '--graphs-of-functions': generate_graphs_of_functions, '--sketching-curves': generate_sketching_curves,
+                 '--differentiation': generate_differentiation}.get(
         sys.argv[2] if len(sys.argv) > 2 else '', generate_types)
     generator(Path(sys.argv[1]))

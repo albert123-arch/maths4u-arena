@@ -172,6 +172,7 @@ import integrationRevision from "../../content/original/0606/integration-revisio
 import addmathsKinematics from "../../content/original/0606/kinematics-v1.json";
 import igcseFunctions from "../../content/original/0580/functions-v1.json";
 import igcseDiff from "../../content/original/0580/differentiation-v1.json";
+import igcseDiffStage12G from "../../content/original/0580/differentiation-stage12g-bank.json";
 import igcseGraphsFunctions from "../../content/original/0580/graphs-of-functions-v1.json";
 import igcseGraphsFunctionsStage12G from "../../content/original/0580/graphs-of-functions-stage12g-bank.json";
 import igcseSketching from "../../content/original/0580/sketching-curves-v1.json";
@@ -419,6 +420,7 @@ for (const [base, edition] of [
   [igcsePracticalGraphs, igcsePracticalGraphsStage12G],
   [igcseGraphsFunctions, igcseGraphsFunctionsStage12G],
   [igcseSketching, igcseSketchingStage12G],
+  [igcseDiff, igcseDiffStage12G],
 ] as const) {
   bankRevisions.set(base.key, reviseLearningChapter(base, {
     ...edition, lessons: base.lessons, practicePool: true, preserveAllQuestions: true, retiredQuestions: [],

@@ -2,7 +2,7 @@ import { z, ZodError } from "zod";
 import { hasExamArchiveAccess } from "@/lib/exam-archive-access";
 import { db } from "@/lib/prisma";
 import { AppError, ensure } from "@/lib/errors";
-import { actorForToken, tokenFrom, register, login, logout, sessionCookie, requireActor, admin, changeUser, issueRecovery, recover, rateLimit, userSelect } from "@/lib/security";
+import { actorForToken, tokenFrom, register, login, logout, sessionCookie, requireActor, admin, teacher, changeUser, issueRecovery, recover, rateLimit, userSelect } from "@/lib/security";
 import { library, saveTask, editorTask, exportTask, renderContent } from "@/lib/content";
 import { catalogSupport, saveSelfMarks, squareSelfMarks } from "@/lib/question-support";
 import { teacherTaskPreview, teacherPackageTaskPreview } from "@/lib/teacher-task-preview";
@@ -126,6 +126,19 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       if (parts.length === 5 && parts[4] === "check" && method === "POST") return json(await checkPreview(parts[2], parts[3], input, lang));
     }
     if (method === "GET" && route === "learning/course-choices") return json(await courseChoices(await actorForToken(tokenFrom(request)), url.searchParams.get("counts") === "lessons"));
+    if (method === "GET" && route === "learning/differentiation-assessments") {
+      ensure(!requestView()?.lens, 403, "FORBIDDEN");
+      teacher(await requireActor(request));
+      const anchor = "igcse-0580-diff-tangent-estimates";
+      const lesson = await publicLearningTopic(anchor);
+      ensure(lesson?.packageKey === "0580-differentiation" && lesson.version === "1.1.0", 404, "NOT_FOUND");
+      await assertLessonVisible(null, anchor);
+      const { default: papers } = await import("../../../../content/original/0580/differentiation-stage12g-assessments.json");
+      return json(papers.map(paper => ({ ...paper, questions: paper.questions.map(question => ({
+        ...question, question: renderContent(question.question), solution: renderContent(question.solution),
+        marking: renderContent(question.marking),
+      })) })), 200, { "Cache-Control": "private, no-store" });
+    }
     if (route === "learning/study-solution" && method === "POST") {
       const { lessonId, id, completedPaper } = z.object({
         lessonId: studyCheckpointLesson, id: z.string().min(1).max(128), completedPaper: z.literal(true).optional(),

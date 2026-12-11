@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { Button, ButtonLink } from "./controls";
 import { api, MathContent } from "./ui";
 import type { SquareExample, SquareLesson } from "@/lib/square-model";
-import type { StudyBlock, StudyCheck, StudyCheckpoint, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
+import type { DifferentiationAssessment, StudyBlock, StudyCheck, StudyCheckpoint, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
 import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-progress";
 import { YourTurn } from "./study-your-turn";
 import styles from "./lesson-study.module.css";
@@ -249,6 +249,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, onCheckpoint, ses
     case "practicalGraphsLab":
     case "functionGraphsLab":
     case "sketchCurvesLab":
+    case "igcseDifferentiationLab":
     case "signedArea":
     case "secantTangent":
       return <StudyExplorer block={block} />;
@@ -311,6 +312,27 @@ export function ExtraStudyPractice({ checks, lessonId, onCheckpoint, session = "
 
 type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking" | "solutionGraphic">>;
 
+export function DifferentiationAssessments() {
+  const [papers, setPapers] = useState<DifferentiationAssessment[]>([]);
+  const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
+  return <section className="card">
+    <h2>Differentiation assessments</h2>
+    {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
+      setLoading(true);
+      setFailed(false);
+      try { setPapers(await api<DifferentiationAssessment[]>("learning/differentiation-assessments", "GET")); }
+      catch { setFailed(true); }
+      finally { setLoading(false); }
+    }}>{loading ? "Loading assessments…" : "Load teacher assessments"}</Button>}
+    {failed && <p role="alert">The assessments could not be loaded. Try again.</p>}
+    {papers.map(paper => <details key={paper.id} data-differentiation-assessment={paper.id}>
+      <summary>{paper.title} · {paper.marks} marks</summary>
+      <p>{paper.calculatorPolicy}. Use the Maths4U marking guidance to review the written work.</p>
+      <StudyWrittenQuestions questions={paper.questions} />
+    </details>)}
+  </section>;
+}
+
 export function StudyWrittenQuestions({ questions, paper }: {
   questions: StudyPaperQuestion[];
   paper?: { id: string; lessonId: string };
@@ -324,6 +346,8 @@ export function StudyWrittenQuestions({ questions, paper }: {
     return <details key={q.id} id={q.id} className="exam-starter">
     <summary><strong>{q.title}</strong> <span className="muted">{q.marks} marks</span></summary>
     <MathContent html={q.question} />
+    {q.statementGraphic && <Image unoptimized src={`data:image/svg+xml;base64,${q.statementGraphic.svgBase64}`} alt={q.statementGraphic.alt}
+      width={q.statementGraphic.width} height={q.statementGraphic.height} style={{maxWidth:"100%",height:"auto"}} />}
     {support && <>
       {q.hint && <details><summary>Hint</summary><MathContent html={q.hint} /></details>}
       <details><summary>Worked solution</summary><MathContent html={solutions?.[q.id]?.solution ?? q.solution} />

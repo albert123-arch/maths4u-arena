@@ -76,6 +76,7 @@ Source directory `D:\new_books\my books\0580`. The supplied archives are listed 
 | 27 | `0580_Chapters25-27_Codex.zip` | `0580-algebra-practical-graphs` | [Complete locally](arena-stage12g-practical-graphs.md) |
 | 28 | `0580_Chapter28_Graphs_of_functions_Codex.zip` | `0580-algebra-graphs-functions` | [Complete locally](arena-stage12g-graphs-of-functions.md) |
 | 29 | `0580_Chapter29_Sketching_curves_Codex.zip` | `0580-algebra-sketching-curves` | [Complete locally](arena-stage12g-sketching-curves.md) |
+| 30 | `0580_Chapter30_Differentiation_Codex.zip` | `0580-differentiation` | [Complete locally](arena-stage12g-differentiation.md) |
 
 The first nine chapters cover 38 lessons and 1,936 mapped tasks, including 1,144 retained and 792 added. The new tasks comprise 221 multiple-choice, 329 short-answer and 242 written items. The isolated read-back also confirmed 2,191 Statistics 1 and 902 Pure 3 mappings.
 
@@ -118,3 +119,5 @@ Chapter 27 adds 120 tasks and retains 150 across five Core and Extended lessons.
 Chapter 28 adds 140 tasks and retains 210 across seven Core and Extended lessons. The native suite passed 173 tests, including graph scales, exact tables, distinct root sets and domain restrictions.
 
 Chapter 29 adds 120 tasks and retains 180 across six Core and Extended lessons. The native suite passed 177 tests, including exact roots, ordered coordinates and all 60 interactive sketch cases.
+
+Chapter 30 adds 120 tasks and retains 150 across five Extended lessons. The chapter includes five interactive models, five A4 revision sheets and two teacher-only assessments.
