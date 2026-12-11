@@ -4,14 +4,15 @@ import {gradeSquare} from '../src/lib/square-content';import {renderContent} fro
 import correction from '../content/original/9231-fp1/rational-domains-v1.1.1.json';
 import {publishedPackage} from '../src/lib/public-learning-topic';import {packageFingerprint,packageTask,matchesPackageMember} from '../src/lib/content-packages';
 import {readSquareDevice} from '../src/lib/square-device-progress';
-const p=contentPackage('9231-fp1-rational'),old=contentPackage(p.key,'1.1.0'),original=contentPackage(p.key,'1.0.1'),changed=new Set(correction.questions.map(q=>q.id));
+const latest=contentPackage('9231-fp1-rational'),p=contentPackage(latest.key,'1.1.1'),old=contentPackage(p.key,'1.1.0'),original=contentPackage(p.key,'1.0.1'),changed=new Set(correction.questions.map(q=>q.id));
 test('eight domain corrections retain the immutable owner edition, 53 authored exams, all UIDs and all lesson URLs',()=>{
  assert.equal(p.version,'1.1.1');assert.equal(changed.size,8);assert.equal(p.questions.length,115);assert.deepEqual(p.lessons,old.lessons);
- assert.deepEqual(contentPackageVersions(p.key).map(p=>p.version),['1.1.1','1.1.0','1.0.1']);
+ const versions=contentPackageVersions(p.key).map(pack=>pack.version);
+ assert(versions.includes(p.version));assert.deepEqual(versions.slice(versions.indexOf(p.version)),['1.1.1','1.1.0','1.0.1']);
  for(const q of old.questions){const current=p.questions.find(n=>n.id===q.id)!;assert(current);if(!changed.has(q.id)){assert.deepEqual(current,q);assert.deepEqual(packageTask(p,current),packageTask(old,q));}}
  for(const q of p.questions.filter(q=>q.collection==='exam')){assert.deepEqual(q,original.questions.find(n=>n.id===q.id));assert.equal(questionPackageVersion(p,q.id),'1.0.1');assert.deepEqual(packageTask(p,q),packageTask(original,q));}
  for(const q of p.questions.filter(q=>q.collection!=='exam'))assert.equal(questionPackageVersion(p,q.id),changed.has(q.id)?'1.1.1':'1.1.0');
- const t=packageTopic('fp1_rational_asymptotes')!;assert(t.compatibleVersions?.includes('1.1.0'));assert(t.compatibleVersions?.includes('1.0.1'));assert(t.retiredQuestions?.length);assert(t.revisedQuestions?.every(uid=>changed.has(uid)));
+ const t=packageTopic('fp1_rational_asymptotes',p.version)!;assert(t.compatibleVersions?.includes('1.1.0'));assert(t.compatibleVersions?.includes('1.0.1'));assert(t.retiredQuestions?.length);assert(t.revisedQuestions?.every(uid=>changed.has(uid)));
 });
 test('corrected domains exclude the genuine denominator zero and the old all-real answer is rejected',()=>{
  for(const q of p.questions.filter(q=>changed.has(q.id))){const fields=Object.fromEntries(q.fields.map(f=>[f.key,Array.isArray(f.expected)?f.expected.join(';'):f.expected]));
@@ -20,8 +21,8 @@ test('corrected domains exclude the genuine denominator zero and the old all-rea
   for(const html of[q.answer_html,q.solution_html]){assert(html.includes('\\ne '));assert(!renderContent(html).includes('katex-error'));assert(!html.includes('excluded: \\(x\\in \\mathbb{R}\\)'));}
  }
 });
-test('a rolling release can still serve both exact prior editions and refuses a changed receipt',()=>{
- for(const prior of[old,original]){assert.equal(publishedPackage(p,{state:'PUBLISHED',version:prior.version,fingerprint:packageFingerprint(prior)}),contentPackage(p.key,prior.version));assert.equal(publishedPackage(p,{state:'PUBLISHED',version:prior.version,fingerprint:'0'.repeat(64)}),undefined);}
+test('a rolling release can still serve the exact historical editions and refuses a changed receipt',()=>{
+ for(const prior of[p,old,original]){assert.equal(publishedPackage(latest,{state:'PUBLISHED',version:prior.version,fingerprint:packageFingerprint(prior)}),contentPackage(p.key,prior.version));assert.equal(publishedPackage(latest,{state:'PUBLISHED',version:prior.version,fingerprint:'0'.repeat(64)}),undefined);}
  const topic=packageTopic('fp1_rational_introduction')!;const device={version:'1.0.1',events:[{eventKey:'old',uid:'old-uid',answers:{x:'1'},result:{uid:'old-uid',family:'old-family',correct:true,helpUsed:false,at:1}}]};assert.equal(readSquareDevice(JSON.stringify(device),topic).events[0].contentVersion,'1.0.1');
 });
 
