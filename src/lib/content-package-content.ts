@@ -169,6 +169,7 @@ import addmathsQuadraticsCodexFunctions from "../../content/original/0606/quadra
 import addmathsQuadraticsCodexModulusEquations from "../../content/original/0606/quadratics-codex-modulus-equations-bank.json";
 import addmathsPolynomials from "../../content/original/0606/factors-polynomials-v1.json";
 import addmathsPolynomialsCodexOperations from "../../content/original/0606/polynomials-codex-operations-bank.json";
+import addmathsPolynomialsCodexDivisionRemainders from "../../content/original/0606/polynomials-codex-division-remainders-bank.json";
 import addmathsEquations from "../../content/original/0606/equations-inequalities-graphs-v1.json";
 import addmathsLogarithms from "../../content/original/0606/logarithms-exponentials-v1.json";
 import addmathsStraightLine from "../../content/original/0606/straight-line-graphs-v1.json";
@@ -412,6 +413,11 @@ const bankRevisions = new Map<string, BankRevision>([
   reviseQuestionBank(addmathsDifferentiation2, differentiation2Revision),
   reviseQuestionBank(addmathsIntegration, integrationRevision),
 ].map(revision => [revision.current.key, revision]));
+const addmathsPolynomialOperations = bankRevisions.get(addmathsPolynomials.key)!;
+bankRevisions.set(addmathsPolynomials.key, reviseLearningChapter(addmathsPolynomialOperations.current, {
+  ...addmathsPolynomialsCodexDivisionRemainders, lessons: addmathsPolynomials.lessons,
+  retiredQuestions: [], preserveAllQuestions: true,
+}));
 const addmathsRootsRevision = bankRevisions.get(addmathsQuadratics.key)!;
 const addmathsRootsExtensionRevision = reviseLearningChapter(addmathsRootsRevision.current, {
   ...addmathsQuadraticsCodexRootsExtension, lessons: addmathsQuadratics.lessons,
@@ -537,7 +543,7 @@ const revisionHistory: BankRevision[]=[...bankRevisions.values(), mensurationEdi
   workEnergyRevision,velocityRevision,frictionForcesRevision,frictionDynamicsRevision,forcesLearningRevision,newtonLearningRevision,
   circularLearningRevision,rationalLearningRevision,inductionNotationRevision,crvCurriculumRevision,percentagesRevision,geometryRevision,trigonometryRevision,
   ratioPilotRevision, addmathsRootsRevision, addmathsRootsExtensionRevision, addmathsTurningPointRevision, addmathsSketchRangeRevision,
-  addmathsSignDiscriminantRevision];
+  addmathsSignDiscriminantRevision, addmathsPolynomialOperations];
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
