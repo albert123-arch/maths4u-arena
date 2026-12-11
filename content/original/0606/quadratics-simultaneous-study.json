@@ -607,8 +607,18 @@
             "title": "Transfer the method to a negative inner coefficient",
             "prompt": "<p>Write \\(2x^2-10x+9\\) in the form \\(2(x-h)^2+k\\). Enter the exact values of \\(h\\) and \\(k\\).</p>",
             "fields": [
-              { "type": "number", "key": "h", "label": "h", "expected": "5/2" },
-              { "type": "number", "key": "k", "label": "k", "expected": "-7/2" }
+              {
+                "type": "number",
+                "key": "h",
+                "label": "h",
+                "expected": "5/2"
+              },
+              {
+                "type": "number",
+                "key": "k",
+                "label": "k",
+                "expected": "-7/2"
+              }
             ],
             "hint": "<p>After factoring 2 from the variable terms, halve −5. Remember that the new square term is multiplied by 2.</p>",
             "solution": "<p>\\(2x^2-10x+9=2(x-\\frac52)^2-\\frac72\\). The square supplies a constant of \\(2(\\frac52)^2=\\frac{25}{2}\\), so the outside constant must be \\(9-\\frac{25}{2}=-\\frac72\\).</p>"
@@ -1579,6 +1589,25 @@
                 "feedback": "<p>A negative discriminant gives no real roots. Choose the positive side of the threshold.</p>"
               }
             ]
+          },
+          {
+            "kind": "quadraticDecision",
+            "mode": "discriminant",
+            "id": "0606-quadratic-discriminant-lab"
+          },
+          {
+            "kind": "check",
+            "id": "0606-quadratic-discriminant-transfer",
+            "title": "Try a new case",
+            "prompt": "<p>Find every real \\(k\\) for which \\((k-2)x^2-4x+1=0\\) is quadratic and has two distinct real roots.</p>",
+            "hint": "<p>Check for a zero leading coefficient before imposing the condition on the discriminant.</p>",
+            "solution": "<p>The coefficient of \\(x^2\\) is zero at \\(k=2\\), so exclude it. The discriminant is \\(16-4(k-2)=24-4k\\), which is positive when \\(k<6\\). The answer is \\(k<2\\) or \\(2<k<6\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "Solution set",
+              "expected": "(-inf,2)U(2,6)"
+            }
           }
         ]
       },
@@ -1875,6 +1904,25 @@
             },
             "solution": "<p>Mark the roots and check the sign in each region.</p><p>The solution lies between the roots. Exclude equality at either root.</p><p>Final answer: \\(-3<x<4\\).</p>",
             "hint": "<p>Mark the roots and check the sign in each region.</p>"
+          },
+          {
+            "kind": "quadraticDecision",
+            "mode": "signs",
+            "id": "0606-quadratic-signs-lab"
+          },
+          {
+            "kind": "check",
+            "id": "0606-quadratic-signs-transfer",
+            "title": "Try a new case",
+            "prompt": "<p>Solve \\((2x+1)(x-4)<0\\). Give the complete solution set.</p>",
+            "hint": "<p>Test a number between the two roots. Check whether the two roots themselves satisfy the inequality.</p>",
+            "solution": "<p>The roots are \\(-\\frac12\\) and 4. Between them the two factors have opposite signs, so the product is negative. Both roots are excluded: \\(-\\frac12<x<4\\).</p>",
+            "field": {
+              "type": "set",
+              "key": "answer",
+              "label": "Solution set",
+              "expected": "(-1/2,4)"
+            }
           }
         ]
       },
