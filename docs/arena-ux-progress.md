@@ -935,3 +935,7 @@ Corrected Stage 7 authoring imports after the full Linux lint run. All 116 gener
 ### 2026-12-13 · Mobile release follow-up
 
 Wrapped related problem titles with the existing lesson navigation rule. Added WebKit checks for vectors, induction, hyperbolic equations and matrices. No horizontal page overflow on the four reproductions after the change. See [acceptance](arena-night-progress.md).
+
+### 2026-12-13 · N10 released
+
+Arena b238f33d live. All 33 package receipts matched after refresh. The guest first-question comparison passed on 409 routes. Board, role preview, worked examples and the fixed graph overview were exercised live. See [the release receipt](arena-night-progress.md).
