@@ -665,3 +665,13 @@ The existing probability simulation now puts theory and observed frequency on th
 Seven native tests covered the revised bank, the ratio game and related Stage 7 material. Four Edge checks covered the seven lessons at 375 and 1280 px, the simulation and the written route exercise. TypeScript and the Git whitespace check passed.
 
 This finishes the Stage 7 visual batches in the graphs, data and models queue. The next batch is Stage 8. The Stage 7 work is local and awaits classroom observation.
+
+## 2026-12-12 • 0862 Stage 8 statistics and data displays
+
+Edition 1.1.1 adds 156 statement figures in Sampling, Tables and charts, Grouped data and graphs, and Comparing data. Ten existing weekly visitor graphs remain in the bank. Thirty classification and table-reading questions retain the shorter statement or table format. The new charts show coverage of a school survey, partial Venn diagrams, stacked votes, unlabelled pie sectors, grouped times, pictograms and pairs of dot plots on a common scale. Empty grids support written construction tasks without pre-plotting the data.
+
+The four lessons now show figures in all 40 worked examples. This adds 35 SVGs and retains five earlier illustrations. Existing solution steps stay intact. In the optional comparison lab, learners move the outside readings in one group and check how the range changes while the median stays fixed.
+
+The isolated import revised 156 existing tasks with zero creations or retirements. Its repeat plan returned already applied and ten learner and assignment tables kept identical snapshots. Six native tests covered the figures, original bank, worked examples and formative check. Four Edge scenarios covered all four lessons in Notes and Practice at 375 and 1280 px, the spread investigation and the blank frequency grid. Fifteen representative figures were reviewed visually. TypeScript and the Git whitespace check passed.
+
+The next Stage 8 block covers sequences, functions and graphs. This work is local and awaits classroom observation.

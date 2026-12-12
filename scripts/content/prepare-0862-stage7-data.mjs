@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
 import { validatePackageSvg } from "../../src/lib/content-package-svg.ts";
 import { blue, width, escape, fixed, pair, line, label, canvas } from "./0862-geometry-svg.mjs";
+import { tableRows, niceStep, frequencyPlot } from "./0862-data-svg.mjs";
 
 const root = "content/original/0862";
 const assetRoot = root + "/data-svg";
@@ -13,13 +14,6 @@ const key = "0862-s7-statistics", previousVersion = "1.1.0", version = "1.1.1";
 const grid = { color: "#c7d8e5", weight: 1 };
 const circle = (x, y, r, fill) =>
   `<circle cx="${fixed(x)}" cy="${fixed(y)}" r="${r}" fill="${fill}" stroke="${blue}" stroke-width="2"/>`;
-
-function tableRows(html) {
-  const table = html.match(/<tbody>(.*?)<\/tbody>/)?.[1];
-  assert(table);
-  return [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(row =>
-    [...row[1].matchAll(/<td>(.*?)<\/td>/g)].map(cell => cell[1]));
-}
 
 function sets(stem) {
   const data = /holds (\d+) shapes\. Of these, (\d+) are blue and (\d+) are triangles\. Exactly (\d+) of the shapes are blue triangles/.exec(stem);
@@ -34,35 +28,6 @@ function sets(stem) {
     + label(220, 159, both, 24)
     + label(220, 251, "Overlap = blue triangles", 15);
   return canvas(drawing, `The box contains ${total} shapes. The blue set has ${blueCount}, the triangle set has ${triangleCount}, and the overlap has ${both}.`, { height: 281 });
-}
-
-function niceStep(span, ticks = 6) {
-  const ideal = span / ticks;
-  const power = 10 ** Math.floor(Math.log10(Math.max(1, ideal)));
-  return Math.max(1, ([1, 2, 5, 10].find(n => n * power >= ideal) ?? 10) * power);
-}
-
-function frequencyPlot(groups, { continuous, xLabel, yLabel }) {
-  const max = Math.max(...groups.map(group => group.count));
-  const step = niceStep(max, 5);
-  const ceiling = Math.ceil(max / step) * step;
-  const left = 75, right = 413, top = 49, base = 211;
-  const y = value => base - (base - top) * value / ceiling;
-  const bin = (right - left) / groups.length;
-  let drawing = label(122, 19, yLabel, 16) + label((left + right) / 2, 262, xLabel, 18);
-  for (let tick = 0; tick <= ceiling; tick += step) {
-    drawing += line([left, y(tick)], [right, y(tick)], grid) + label(left - 18, y(tick) + 5, tick, 15);
-  }
-  for (const [index, group] of groups.entries()) {
-    const x = left + index * bin, gap = continuous ? 0 : bin * .18;
-    const height = base - y(group.count);
-    drawing += `<rect x="${fixed(x + gap)}" y="${fixed(y(group.count))}" width="${fixed(bin - 2 * gap)}" height="${fixed(height)}" fill="#b6dcef" stroke="${blue}" stroke-width="2"/>`
-      + label(x + bin / 2, y(group.count) - 8, group.count, 16)
-      + label(continuous ? x : x + bin / 2, 235, group.start, 17);
-  }
-  if (continuous) drawing += label(right, 235, groups.at(-1).end, 17);
-  drawing += line([left, top], [left, base]) + line([left, base], [right, base]);
-  return drawing;
 }
 
 function groupedTimes(html) {

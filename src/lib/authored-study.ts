@@ -161,6 +161,7 @@ import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-ord
 import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratioWholeCheck, ratioWholeRetry } from "./stage7-ratio-review";
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
+import stage8WorkedData from "../../content/original/0862/stage8-worked-data.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
@@ -905,6 +906,23 @@ const stage7GraphInvestigations: Record<string, { after: string; section: Author
   },
 };
 
+const stage8SpreadInvestigation: AuthoredLesson["sections"][number] = {
+  id: "same-median-different-range", title: "Keep the centre, change the spread", label: "Investigate",
+  minutes: 5, level: "core", requirementStatus: "optional",
+  intro: "<p>The two plots share a scale. Move Group B’s outside points and predict what stays the same. Then compare the actual medians and ranges.</p>",
+  blocks: [
+    { kind: "igcseStatisticsLab", model: "compare-spread", id: "compare-two-dot-plots", title: "Compare two sets of readings" },
+    {
+      kind: "check", id: "difference-between-walk-times", title: "Compare two new sets of times",
+      prompt: "<p>One group records walk times of 8, 10, 10, 10 and 12 minutes. Another records 5, 8, 10, 12 and 15 minutes. Both medians are 10 minutes. By how many minutes is the second range larger?</p>",
+      field: { key: "difference", label: "Difference between the two ranges in minutes", type: "number", expected: "6" },
+      hint: "<p>Subtract the shortest time from the longest in each group. Then compare those two results.</p>",
+      solution: "<p>The first range is 12 − 8 = 4 minutes. The second is 15 − 5 = 10 minutes. The difference is 10 − 4 = 6 minutes.</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Compare two different groups in Practice", href: "?item=lower-0862-s8-compare-data-P02-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   // This visual edition of the practice bank retains the established ratio lesson.
   if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
@@ -912,7 +930,9 @@ function lessonById(id: string, version?: string) {
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
   const lesson = rawLessonById(id, coordinateVersion);
   if (!lesson) return undefined;
-  const diagramQuestions = version === "1.1.3" ? (stage7WorkedGeometry as Record<string, (string | null)[]>)[id] : undefined;
+  const workedFigures: Record<string, (string | null)[]> | undefined =
+    version === "1.1.3" ? stage7WorkedGeometry : version === "1.1.1" ? stage8WorkedData : undefined;
+  const diagramQuestions = workedFigures?.[id];
   const raw = diagramQuestions ? {
     ...lesson,
     examples: lesson.examples.map((example, index) => ({ ...example, question: diagramQuestions[index] ?? example.question })),
@@ -943,6 +963,10 @@ function lessonById(id: string, version?: string) {
   if (graphInvestigation && version === "1.1.1") {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === graphInvestigation.after ? [section, graphInvestigation.section] : [section]) };
+  }
+  if (id === "lower-0862-s8-compare-data" && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "compare" ? [section, stage8SpreadInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {

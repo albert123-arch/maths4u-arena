@@ -8,7 +8,7 @@ import { DiagramZoom } from "./diagram-zoom";
 import styles from "./statistics-chart.module.css";
 
 export type StatisticsModel="data-and-tables"|"averages-and-range"|"frequency-tables"|"bar-charts-and-pictograms"|"pie-charts"|"stem-and-leaf"
-  |"scatter-diagrams"|"quartiles-and-spread"|"grouped-data"|"cumulative-frequency"|"percentiles-from-graphs"|"histograms"|"venn-overlap";
+  |"scatter-diagrams"|"quartiles-and-spread"|"grouped-data"|"cumulative-frequency"|"percentiles-from-graphs"|"histograms"|"venn-overlap"|"compare-spread";
 const categories=["Art","Music","Sport","Drama"];
 const coordinateScale={xMax:20,yMax:20,xLabel:"Time (minutes)",stepX:1,stepY:1};
 
@@ -91,6 +91,56 @@ function VennModel({ overlap }: { overlap: number }) {
   </>;
 }
 
+function CompareSpread({ distance }: { distance: number }) {
+  const groups = [
+    { name: "Group A", values: [6, 8, 8, 8, 10], color: "#9ecdec" },
+    { name: "Group B", values: [8 - distance, 8, 8, 8, 8 + distance], color: "#f6d487" },
+  ];
+  const x = (value: number) => 87 + value * 19;
+  const alt = groups.map(({ name, values }) => name + ": " + values.join(", ")).join(". ");
+  return <>
+    <p>Change how far the two outside readings in Group B are from 8. Predict what happens to its median and range.</p>
+    <div style={{ maxWidth: 420 }}><DiagramZoom>
+      <svg viewBox="0 0 420 213" width="420" height="213" role="img" aria-label={alt}
+        style={{ width: "100%", height: "auto", display: "block" }}>
+        <rect width="420" height="213" rx="5" fill="#f8fbfe" />
+        <g fontSize="15" fontFamily="system-ui, sans-serif" fill="#173650">
+          {groups.map(({ name, values, color }, index) => {
+            const axis = 81 + 84 * index, seen = new Map<number, number>();
+            return <g key={name}>
+              <text x="13" y={axis - 18}>{name}</text>
+              <line x1={x(0)} y1={axis} x2={x(16)} y2={axis} stroke="#225778" strokeWidth="2" />
+              {[0, 4, 8, 12, 16].map(value => (
+                <g key={value} textAnchor="middle">
+                  <line x1={x(value)} y1={axis} x2={x(value)} y2={axis + 7} stroke="#225778" />
+                  <text x={x(value)} y={axis + 25}>{value}</text>
+                </g>
+              ))}
+              {values.map((value, i) => {
+                const repeats = seen.get(value) ?? 0;
+                seen.set(value, repeats + 1);
+                return <circle key={i} cx={x(value)} cy={axis - 11 - repeats * 15}
+                  r="6" fill={color} stroke="#225778" strokeWidth="1.5" />;
+              })}
+            </g>;
+          })}
+          <text x="235" y="205" textAnchor="middle">Reading</text>
+        </g>
+      </svg>
+    </DiagramZoom></div>
+    <details key={distance}>
+      <summary>Check the medians and ranges</summary>
+      <table className={styles.table}>
+        <thead><tr><th scope="col">Group</th><th scope="col">Median</th><th scope="col">Range</th></tr></thead>
+        <tbody>{groups.map(({ name, values }) => (
+          <tr key={name}><th scope="row">{name}</th><td>{values[2]}</td><td>{values[4] - values[0]}</td></tr>
+        ))}</tbody>
+      </table>
+      <p>The middle reading stays at 8. The range depends on the distance between the two outside readings.</p>
+    </details>
+  </>;
+}
+
 function TableModel({model,n}:{model:StatisticsModel;n:number}) {
   const [grouping,setGrouping]=useState("exact");
   if(model==="grouped-data"){
@@ -120,10 +170,11 @@ export default function IgcseStatisticsExplorer({model,title}:{model:StatisticsM
   const parameter=model==="scatter-diagrams"?"Last score adjustment":model==="histograms"?"Second class density adjustment":
     model==="cumulative-frequency"||model==="percentiles-from-graphs"?"Middle class boundary adjustment":
       model==="stem-and-leaf"?"Final leaf in stem 3":model==="averages-and-range"||model==="quartiles-and-spread"?"Largest value adjustment":
-        model==="venn-overlap"?"Number who chose both":"First category adjustment";
+        model==="venn-overlap"?"Number who chose both":model==="compare-spread"?"Group B distance from 8":"First category adjustment";
   return <section className={styles.explorer} data-statistics-explorer={model}><h3>{title}</h3>
     <label>{parameter} <strong>{n}</strong><input type="range" min="1" max="8" value={n} onChange={e=>setN(+e.target.value)}/></label>
     {view ? <><StatisticsPreview chart={view.chart} draft={view.draft}/><p role="status">{view.status}</p></>
-      : model === "venn-overlap" ? <VennModel overlap={n}/> : <TableModel model={model} n={n}/>}
+      : model === "venn-overlap" ? <VennModel overlap={n}/>
+        : model === "compare-spread" ? <CompareSpread distance={n}/> : <TableModel model={model} n={n}/>}
   </section>;
 }
